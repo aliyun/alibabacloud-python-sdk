@@ -17,36 +17,27 @@ class SearchAtiAgentRegisterInfoMarketRequest(DaraModel):
         status: str = None,
         trust_level: str = None,
     ):
-        # Ensures the idempotency of the request. Generate a unique parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length.
-        # 
-        # If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.
+        # Ensures the idempotence of the request. You can generate a value for this parameter on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
         self.client_token = client_token
-        # The keyword for searching. Matches against agent name, domain name, and description.
+        # The keyword used for search. The keyword matches the agent name, domain name, and description.
         self.keyword = keyword
-        # The number of entries per batch query.
+        # The number of entries to return per query.
         self.max_results = max_results
-        # The pagination token for the next query.
+        # The token used to start the next query.
         self.next_token = next_token
-        # The current page number. Minimum value: **1**. Default value: **1**.
+        # The page number. Pages start from page **1**. Default value: **1**.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries per page for the paged query. Settings: maximum value: 100. Default value: 20. This parameter controls paging behavior.
+        # The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The communication protocol that the agent endpoint follows, which determines how callers interact with the agent.
-        # 
-        # Valid values:
-        # - MCP: Model Context Protocol, an agent tool calling protocol developed by Anthropic.
-        # - A2A: Agent-to-Agent Protocol, a cross-agent communication protocol developed by Google.
-        # - OpenAPI: Standard RESTful API specification (Swagger/OpenAPI).
-        # 
-        # Other agents or clients use this protocol identifier to determine how to communicate with the agent. For example, MCP uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.
+        # The communication protocol standard followed by the agent endpoint, which determines how callers invoke and interact with the agent. Protocols and descriptions: MCP: Model Context Protocol, an agent tool calling protocol introduced by Anthropic. A2A: Agent-to-Agent Protocol, a cross-agent communication protocol introduced by Google. OpenAPI: standard RESTful API specification (Swagger/OpenAPI). Purpose: this protocol identity tells other agents or clients how to communicate with the agent. For example, the MCP protocol uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.
         self.protocol = protocol
-        # Queries agents based on the agent status.
+        # The agent status used to query agents.
         self.status = status
-        # Queries agents based on the trust level.
+        # The trust level used to query agents.
         self.trust_level = trust_level
 
     def validate(self):

@@ -12,11 +12,11 @@ class UpdateAtiAgentRegisterInfoResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denial details. This field is returned only when RAM authentication fails.
+        # The detailed information about the access denial. This field is returned only when RAM authentication fails.
         self.access_denied_detail = access_denied_detail
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # - true: Successful.
         # - false: Failed.
         self.success = success
@@ -68,17 +68,17 @@ class UpdateAtiAgentRegisterInfoResponseBodyAccessDeniedDetail(DaraModel):
     ):
         # The unauthorized operation that was attempted.
         self.auth_action = auth_action
-        # The display name of the authorization principal.
+        # The display name of the authorized principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The owner ID of the authorization principal.
+        # The ID of the owner of the authorized principal.
         self.auth_principal_owner_id = auth_principal_owner_id
         # The identity type.
         self.auth_principal_type = auth_principal_type
-        # The encoded diagnostic message.
+        # The encoded full diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The reason why the authentication failed. Valid values:
-        # - ExplicitDeny: Explicit denial.
-        # - ImplicitDeny: Implicit denial.
+        # The cause of the authentication failure. Valid values:
+        # - ExplicitDeny: Explicitly denied.
+        # - ImplicitDeny: Implicitly denied.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

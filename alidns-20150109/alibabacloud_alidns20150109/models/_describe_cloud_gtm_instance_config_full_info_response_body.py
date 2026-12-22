@@ -36,95 +36,95 @@ class DescribeCloudGtmInstanceConfigFullInfoResponseBody(DaraModel):
         update_timestamp: int = None,
         version_code: str = None,
     ):
-        # The load balancing policy for the address pools.
+        # The load balancing policy among address pools. Valid values:
         # 
-        # - round_robin: Returns all address pools for any DNS request. The address pools are rotated in order for each request.
+        # - round_robin: round-robin. For DNS queries from any source, all address pools are returned, and the address pools are rotated and sorted each time.
         # 
-        # - sequence: Returns the address pool with the smallest ordinal number for any DNS request. The ordinal number indicates the priority of the address pool. A smaller value indicates a higher priority. If the address pool with the smallest ordinal number is unavailable, the address pool with the next smallest ordinal number is returned.
+        # - sequence: sequence. For DNS queries from any source, the address pool with the smaller sequence number is returned. The sequence number indicates the priority of the address pool. A smaller sequence number indicates a higher priority. If the address pool with the smaller sequence number is unavailable, the address pool with the next smaller sequence number is returned.
         # 
-        # - weight: Returns address pools based on the specified weight for each address pool.
+        # - weight: weight. You can set different weight values for each address pool to return address pools based on the weight ratio for DNS queries.
         # 
-        # - source_nearest: Returns different address pools based on the source of the DNS requests. This implements proximity-based access for users.
+        # - source_nearest: nearest access. This is the intelligent DNS resolution feature. GTM can return different address pools based on the source of the DNS query to achieve nearest access for users.
         self.address_pool_lb_strategy = address_pool_lb_strategy
-        # The address pools.
         self.address_pools = address_pools
         # The alert notification configuration.
         self.alert_config = alert_config
-        # The alert group.
+        # The alert notification group.
         self.alert_group = alert_group
-        # The service availability status of the instance.
+        # The service availability status of the domain name instance. Valid values:
         # 
-        # - `available`: The instance is enabled and its health status is Normal. The service is available for the access domain name.
+        # - available: available. The domain name is **enabled** and its health status is **normal**. The service availability status of the access domain name is **available**.
         # 
-        # - `unavailable`: The instance is disabled or its health status is abnormal. The service is unavailable for the access domain name.
+        # - unavailable: unavailable. The domain name is **disabled** or its health status is **abnormal**. The service availability status of the access domain name is **unavailable**.
         self.available_status = available_status
-        # The commodity code.
+        # The commodity code. Valid values:
         # 
-        # - dns_gtm_public_cn: The commodity code for the China site (aliyun.com).
+        # - dns_gtm_public_cn: the commodity code for the China site.
         # 
-        # - dns_gtm_public_intl: The commodity code for the international site (alibabacloud.com).
+        # - dns_gtm_public_intl: the commodity code for the international site.
         self.commodity_code = commodity_code
-        # The ID of the instance configuration. You can configure both A and AAAA records for the same access domain name and Global Traffic Manager (GTM) instance. In this case, the GTM instance has two configurations. The ConfigId uniquely identifies an instance configuration.
+        # The ID of the domain name instance configuration.
+        # If the same access domain name and the same GTM instance are configured with both A and AAAA records, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.
         self.config_id = config_id
-        # The time when the instance was created.
+        # The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.create_time = create_time
-        # The UNIX timestamp that indicates when the instance was created.
+        # The timestamp of when the instance was created.
         self.create_timestamp = create_timestamp
-        # The enabled status of the instance.
+        # The enablement status of the domain name instance. Valid values:
         # 
-        # - enable: The GTM instance is enabled and its intelligent scheduling policy is active.
+        # - enable: enabled. The intelligent scheduling policy of the GTM instance takes effect.
         # 
-        # - disable: The GTM instance is disabled and its intelligent scheduling policy is inactive.
+        # - disable: disabled. The intelligent scheduling policy of the GTM instance is unavailable.
         self.enable_status = enable_status
-        # The health status of the instance.
+        # The health status of the domain name instance. Valid values:
         # 
-        # - ok: Normal. All address pools referenced by the access domain name are available.
+        # - ok: normal. All address pools referenced by the access domain name are available.
         # 
-        # - ok_alert: Warning. Some of the address pools referenced by the access domain name are unavailable. In this state, DNS requests are resolved to the available address pools, but not to the unavailable ones.
+        # - ok_alert: warning. Some address pools referenced by the access domain name are unavailable. In the warning state, available address pools are resolved normally, and unavailable address pools stop being resolved.
         # 
-        # - exceptional: Abnormal. All address pools referenced by the access domain name are unavailable. In this case, DNS requests are resolved to the addresses in the non-empty address pool with the smallest ordinal number as a failover measure. This helps ensure that clients can receive DNS responses.
+        # - exceptional: abnormal. All address pools referenced by the access domain name are unavailable. In this case, addresses in the non-empty address pool with the smaller sequence number referenced by the instance are used for fallback resolution to help the client obtain the resolution result as much as possible.
         self.health_status = health_status
-        # The ID of the Global Traffic Manager 3.0 instance.
+        # The instance ID of the Global Traffic Manager (GTM) 3.0.
         self.instance_id = instance_id
-        # The name of the GTM instance.
+        # The name of the scheduling instance.
         self.instance_name = instance_name
-        # The remarks on the instance configuration.
+        # The remark of the domain name instance configuration.
         self.remark = remark
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # The GTM access domain name. The format is ScheduleHostname + ScheduleZoneName.
+        # The GTM access domain name. The format is the host record of the access domain name (the value of the ScheduleHostname parameter) plus the primary domain or subdomain (the value of the ScheduleZoneName parameter).
         self.schedule_domain_name = schedule_domain_name
         # The host record of the GTM access domain name.
         self.schedule_hostname = schedule_hostname
-        # The DNS record type of the GTM access domain name.
+        # The DNS record type of the scheduling domain name. Valid values:
         # 
         # - A: IPv4 address
         # 
         # - AAAA: IPv6 address
         # 
-        # - CNAME: canonical name
+        # - CNAME: domain name
         self.schedule_rr_type = schedule_rr_type
-        # The assignment mode of the access domain name.
+        # The allocation mode for the access domain name. Valid values:
         # 
-        # - custom: You can customize the host record and associate it with a primary domain name or a subdomain name under the account to which the GTM instance belongs. This generates the access domain name.
+        # - custom: custom access domain name. You can specify a custom host record and associate it with the primary domain or subdomain under the account to which the GTM instance belongs to generate the access domain name.
         # 
-        # - sys_assign: The system assigns a default access domain name. This feature is no longer supported. Do not select this mode.
+        # - sys_assign: system-allocated access domain name. This feature is no longer supported. Do not select this mode.
         self.schedule_zone_mode = schedule_zone_mode
-        # The primary domain name (example.com) or subdomain name (a.example.com) of the GTM access domain name. This is typically a domain name hosted in the authoritative zone of the Alibaba Cloud DNS console under the account to which the GTM instance belongs.
+        # The primary domain (example.com) or subdomain (a.example.com) of the GTM access domain name. Generally, this is a domain name hosted in the authoritative resolution of the Alibaba Cloud DNS console under the account to which the GTM instance belongs.
         self.schedule_zone_name = schedule_zone_name
-        # When the load balancing policy for address pools is sequence, this parameter specifies the service recovery mode for a resource that becomes available again.
+        # The service mode when a preceding resource recovers from an exception and the load balancing policy among address pools is set to sequence. Valid values:
         # 
-        # - preemptive: The address pool with the smaller ordinal number is preferentially used.
+        # - preemptive: preemptive mode. When the preceding resource recovers, the address pool with the smaller sequence number is preferentially used.
         # 
-        # - non_preemptive: The current address pool is still used.
+        # - non_preemptive: non-preemptive mode. When the preceding resource recovers, the current address pool is still used.
         self.sequence_lb_strategy_mode = sequence_lb_strategy_mode
-        # The global time to live (TTL) in seconds. This is the TTL value for the DNS records that map the access domain name to the addresses in the address pool. It affects the cache duration of the DNS records on carrier Local DNS servers. You can customize the TTL value.
+        # The global time-to-live (TTL) in seconds. This is the TTL value for resolving the access domain name to the addresses in the address pool. It affects the cache duration of the DNS record in the local DNS of the ISP. Custom TTL values are supported.
         self.ttl = ttl
-        # The time when the instance was last modified.
+        # The time when the instance was last updated. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.update_time = update_time
-        # The UNIX timestamp that indicates when the instance was last modified.
+        # The timestamp of when the instance was last updated.
         self.update_timestamp = update_timestamp
-        # The edition of the Global Traffic Manager 3.0 instance.
+        # The edition of the GTM 3.0 instance. Valid values:
         # 
         # - standard: Standard Edition
         # 

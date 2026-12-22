@@ -10,7 +10,10 @@ class DescribeIspFlushCacheTaskRequest(DaraModel):
         lang: str = None,
         task_id: str = None,
     ):
+        # The language of the response. Valid values: zh for Chinese, en for English.
         self.lang = lang
+        # The ID of the cache refresh task to query.
+        # 
         # This parameter is required.
         self.task_id = task_id
 

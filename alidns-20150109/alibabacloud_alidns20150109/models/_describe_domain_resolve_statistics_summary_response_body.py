@@ -17,11 +17,11 @@ class DescribeDomainResolveStatisticsSummaryResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The page number. The value starts from 1. The default value is 1.
+        # The page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries returned on each page. The maximum value is 100. The default value is 20.
+        # The number of entries per page in the paging Settings for a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
-        # The unique ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The list of statistics.
         self.statistics = statistics
@@ -95,15 +95,13 @@ class DescribeDomainResolveStatisticsSummaryResponseBodyStatistics(DaraModel):
         domain_name: str = None,
         domain_type: str = None,
     ):
-        # The number of requests.
+        # The request volume.
         self.count = count
         # The domain name.
         self.domain_name = domain_name
-        # The type of the domain name.
-        # 
-        # - PUBLIC: Authoritative domain name
-        # 
-        # - CACHE: Authoritative proxy domain name
+        # The domain name type. Valid values:
+        # - PUBLIC: authoritative hosted domain name.
+        # - CACHE: authoritative proxy domain name.
         self.domain_type = domain_type
 
     def validate(self):

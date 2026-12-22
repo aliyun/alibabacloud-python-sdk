@@ -39,102 +39,88 @@ class DescribeDnsGtmAccessStrategyResponseBody(DaraModel):
     ):
         # The switchover policy for the address pool group. Valid values:
         # 
-        # - AUTO: automatic switchover.
-        # 
-        # - DEFAULT: the primary address pool group.
-        # 
-        # - FAILOVER: the secondary address pool group.
+        # - AUTO: automatic switchover
+        # - DEFAULT: primary address pool group
+        # - FAILOVER: failover address pool group
         self.access_mode = access_mode
-        # The time when the access policy was created.
+        # The creation time in the YYYY-MM-DDTHH:mmZ format. The time is displayed in UTC.
         self.create_time = create_time
-        # The time when the access policy was created. This value is a UNIX timestamp.
+        # The creation time in the UNIX timestamp format.
         self.create_timestamp = create_timestamp
         # The status of the primary address pool group. Valid values:
         # 
-        # - AVAILABLE
-        # 
-        # - NOT_AVAILABLE
+        # - AVAILABLE: Available.
+        # - NOT_AVAILABLE: Unavailable.
         self.default_addr_pool_group_status = default_addr_pool_group_status
         # The type of the primary address pool. Valid values:
         # 
         # - IPV4
-        # 
         # - IPV6
-        # 
         # - DOMAIN
         self.default_addr_pool_type = default_addr_pool_type
         self.default_addr_pools = default_addr_pools
-        # The number of available addresses in the primary address pool.
+        # The current number of available addresses in the primary address pool.
         self.default_available_addr_num = default_available_addr_num
-        # Indicates whether latency-based scheduling is enabled for the primary address pool group. Valid values:
+        # Specifies whether latency-based resolution scheduling optimization is enabled for the primary address pool group. Valid values:
         # 
-        # - OPEN: enabled.
-        # 
-        # - CLOSE: disabled.
+        # - OPEN: Enabled.
+        # - CLOSE: Disabled.
         self.default_latency_optimization = default_latency_optimization
-        # The load balancing policy for the primary address pool group. Valid values:
+        # The load balancing policy of the primary address pool group. Valid values:
         # 
-        # - ALL_RR: returns all addresses.
-        # 
-        # - RATIO: returns addresses by weight.
+        # - ALL_RR: Returns all addresses.
+        # - RATIO: Returns addresses based on weights.
         self.default_lba_strategy = default_lba_strategy
-        # The maximum number of addresses that can be returned from the primary address pool group.
+        # The maximum number of addresses returned from the primary address pool group.
         self.default_max_return_addr_num = default_max_return_addr_num
         # The minimum number of available addresses in the primary address pool group.
         self.default_min_available_addr_num = default_min_available_addr_num
-        # The type of the address pool group that is currently in effect. Valid values:
+        # The type of the currently effective address pool group. Valid values:
         # 
-        # - DEFAULT: the primary address pool group.
-        # 
-        # - FAILOVER: the secondary address pool group.
+        # - DEFAULT: primary address pool group
+        # - FAILOVER: failover address pool group
         self.effective_addr_pool_group_type = effective_addr_pool_group_type
-        # The status of the secondary address pool group. Valid values:
+        # The status of the failover address pool group. Valid values:
         # 
-        # - AVAILABLE
-        # 
-        # - NOT_AVAILABLE
+        # - AVAILABLE: Available.
+        # - NOT_AVAILABLE: Unavailable.
         self.failover_addr_pool_group_status = failover_addr_pool_group_status
-        # The type of the secondary address pool. Valid values:
+        # The type of the failover address pool. Valid values:
         # 
         # - IPV4
-        # 
         # - IPV6
-        # 
         # - DOMAIN
         self.failover_addr_pool_type = failover_addr_pool_type
         self.failover_addr_pools = failover_addr_pools
-        # The number of available addresses in the secondary address pool.
+        # The current number of available addresses in the failover address pool.
         self.failover_available_addr_num = failover_available_addr_num
-        # Indicates whether latency-based scheduling is enabled for the secondary address pool group. Valid values:
+        # Specifies whether latency-based resolution scheduling optimization is enabled for the failover address pool group. Valid values:
         # 
-        # - OPEN: enabled.
-        # 
-        # - CLOSE: disabled.
+        # - OPEN: Enabled.
+        # - CLOSE: Disabled.
         self.failover_latency_optimization = failover_latency_optimization
-        # The load balancing policy for the secondary address pool group. Valid values:
+        # The load balancing policy of the failover address pool group. Valid values:
         # 
-        # - ALL_RR: returns all addresses.
-        # 
-        # - RATIO: returns addresses by weight.
+        # - ALL_RR: Returns all addresses.
+        # - RATIO: Returns addresses based on weights.
         self.failover_lba_strategy = failover_lba_strategy
-        # The maximum number of addresses that can be returned from the secondary address pool group.
+        # The maximum number of addresses returned from the failover address pool group.
         self.failover_max_return_addr_num = failover_max_return_addr_num
-        # The minimum number of available addresses in the secondary address pool group.
+        # The minimum number of available addresses in the failover address pool group.
         self.failover_min_available_addr_num = failover_min_available_addr_num
         # The ID of the associated Global Traffic Manager (GTM) instance.
         self.instance_id = instance_id
         self.lines = lines
-        # The unique request ID.
+        # The unique ID of the request.
         self.request_id = request_id
         # The ID of the access policy.
         self.strategy_id = strategy_id
         # The type of the access policy. Valid values:
         # 
-        # - GEO: a geolocation-based access policy.
-        # 
-        # - LATENCY: a latency-based access policy.
+        # - GEO: geo-based access policy
+        # - LATENCY: latency-based access policy
         self.strategy_mode = strategy_mode
-        # The name of the access policy.
+        # The access policy name.
         self.strategy_name = strategy_name
 
     def validate(self):

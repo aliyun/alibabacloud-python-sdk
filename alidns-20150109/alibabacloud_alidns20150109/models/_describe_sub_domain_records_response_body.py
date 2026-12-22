@@ -17,9 +17,9 @@ class DescribeSubDomainRecordsResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.domain_records = domain_records
-        # The page number. The value starts from **1**. Default value: **1**.
+        # The page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of records returned on the current page.
+        # The number of DNS records returned in this query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id

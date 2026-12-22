@@ -11,11 +11,11 @@ class DescribeInterAuthStatisticsZoneOverviewRequest(DaraModel):
         server_region: str = None,
         zone_name: str = None,
     ):
-        # The statistical period. Valid values: DAY, WEEK, and MONTH.
+        # The statistical period.
         self.overview_period = overview_period
-        # The region.
+        # The service region.
         self.server_region = server_region
-        # The name of the zone.
+        # The zone name.
         self.zone_name = zone_name
 
     def validate(self):

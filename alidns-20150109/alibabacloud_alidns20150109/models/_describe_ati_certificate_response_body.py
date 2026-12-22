@@ -27,44 +27,44 @@ class DescribeAtiCertificateResponseBody(DaraModel):
         tlsa_fingerprint: str = None,
         update_timestamp: int = None,
     ):
-        # The access denied details. This field is returned only when RAM authentication fails.
+        # The details of the access denied error. This field is returned only when RAM authentication fails.
         self.access_denied_detail = access_denied_detail
-        # The agent host address.
+        # The host address of the agent.
         self.agent_host = agent_host
-        # The agent ID. After CNNIC real-name authentication, CNNIC assigns a unified agent ID. The agent ID serves as the unique identifier that binds the agent to the real-name authenticated registrant.
+        # The agent ID. After real-name verification by CNNIC, the agent ID is uniformly allocated by CNNIC. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.
         self.agent_id = agent_id
         # The encryption algorithm of the certificate.
         self.algorithm = algorithm
         # The certificate file in PEM format.
         self.cert_pem = cert_pem
         # The certificate type. Valid values:
-        # - Server: server certificate.
-        # - Identity: identity certificate.
+        # - Server: server certificate
+        # - Identity: identity certificate
         self.cert_type = cert_type
         # The creation time of the health check template (timestamp).
         self.create_timestamp = create_timestamp
-        # The issuer information of the certificate, identified in Distinguished Names (DN) format.
+        # The issuer information of the certificate, which is identified by a distinguished name (DN).
         self.issuer = issuer
         # The end time of the certificate validity period.
         self.not_after = not_after
         # The start time of the certificate validity period.
         self.not_before = not_before
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # The Subject Alternative Name (SAN), which specifies additional identities for the certificate subject.
+        # The subject alternative name (SAN) of the certificate.
         self.san = san
-        # The serial number that indicates the priority of the returned address. A smaller value indicates a higher priority.
+        # The sequence number, which indicates the priority of the returned address. A smaller value indicates a higher priority.
         self.serial_number = serial_number
-        # The certificate source.
+        # The source of the certificate.
         self.source = source
         # The validity status of the certificate. Valid values:
         # 
         # - Valid
         # - Invalid
         self.status = status
-        # The certificate subject (owner), identified in DN format.
+        # The subject (owner) of the certificate, which is identified by a DN.
         self.subject = subject
-        # The DNS TLSA record value that stores the certificate public key fingerprint.
+        # The DNS TLSA record value that stores the public key fingerprint of the certificate.
         self.tlsa_fingerprint = tlsa_fingerprint
         # The update time (timestamp).
         self.update_timestamp = update_timestamp
@@ -204,19 +204,19 @@ class DescribeAtiCertificateResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The unauthorized operation that was attempted.
+        # The unauthorized action that was attempted.
         self.auth_action = auth_action
-        # The display name of the authorization principal.
+        # The display name of the authenticated principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The owner ID of the authorization principal.
+        # The ID of the owner of the authenticated principal.
         self.auth_principal_owner_id = auth_principal_owner_id
         # The identity type.
         self.auth_principal_type = auth_principal_type
-        # The encrypted complete diagnostic message.
+        # The encoded complete diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The reason for the authentication failure. Valid values:
-        # - ExplicitDeny: Explicit deny.
-        # - ImplicitDeny: Implicit deny.
+        # The cause of the authentication failure. Valid values:
+        # - ExplicitDeny: explicit deny
+        # - ImplicitDeny: implicit deny
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

@@ -16,10 +16,15 @@ class DescribePdnsThreatLogsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
+        # The list of public DNS threat logs.
         self.logs = logs
+        # The page number of the returned results.
         self.page_number = page_number
+        # The number of entries returned per page.
         self.page_size = page_size
+        # The ID of the request.
         self.request_id = request_id
+        # The total number of entries that match the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -83,10 +88,15 @@ class DescribePdnsThreatLogsResponseBodyLogs(DaraModel):
         threat_time: str = None,
         threat_type: str = None,
     ):
+        # The source IP address of the threat request.
         self.source_ip = source_ip
+        # The accessed threat subdomain.
         self.sub_domain = sub_domain
+        # The identified threat level.
         self.threat_level = threat_level
+        # The time when the threat request occurred. The time is displayed in UTC+8. Format: yyyy-MM-dd HH:mm:ss.
         self.threat_time = threat_time
+        # The identified threat type.
         self.threat_type = threat_type
 
     def validate(self):

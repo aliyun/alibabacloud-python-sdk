@@ -11,9 +11,9 @@ class DescribeInterAuthStatisticsZoneOverviewResponseBody(DaraModel):
         data: main_models.DescribeInterAuthStatisticsZoneOverviewResponseBodyData = None,
         request_id: str = None,
     ):
-        # The overview data for the zone.
+        # The list of returned data.
         self.data = data
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):

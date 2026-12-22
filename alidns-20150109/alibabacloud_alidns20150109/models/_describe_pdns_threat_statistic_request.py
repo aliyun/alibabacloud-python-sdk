@@ -12,9 +12,13 @@ class DescribePdnsThreatStatisticRequest(DaraModel):
         start_date: str = None,
         threat_source_ip: str = None,
     ):
+        # The end date of the query. Format: YYYY-MM-DD.
         self.end_date = end_date
+        # Specifies the language of the request and response messages. Valid values: zh for Chinese and en for English. Default value: zh.
         self.lang = lang
+        # The start date of the query. Format: YYYY-MM-DD.
         self.start_date = start_date
+        # Filters threat requests by source IP address.
         self.threat_source_ip = threat_source_ip
 
     def validate(self):

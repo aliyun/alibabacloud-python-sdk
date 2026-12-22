@@ -11,15 +11,15 @@ class UpdateCloudGtmAddressPoolLbStrategyResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The unique ID of the address pool.
+        # The ID of the address pool.
         self.address_pool_id = address_pool_id
-        # The unique ID of the request.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the update operation was successful. Valid values:
         # 
-        # - true: The request was successful.
+        # - true: The operation was successful.
         # 
-        # - false: The request failed.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

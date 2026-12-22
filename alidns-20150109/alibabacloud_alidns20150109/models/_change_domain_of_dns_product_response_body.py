@@ -10,9 +10,9 @@ class ChangeDomainOfDnsProductResponseBody(DaraModel):
         original_domain: str = None,
         request_id: str = None,
     ):
-        # The domain name that was originally attached. If this parameter is empty, it indicates that this is the first time a domain name is attached to the product.
+        # The originally bound domain name. If this value is empty, it indicates the first binding.
         self.original_domain = original_domain
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

@@ -11,8 +11,11 @@ class DescribePdnsAppKeyRequest(DaraModel):
         auth_code: str = None,
         lang: str = None,
     ):
+        # The identifier of the Public DNS AppKey to query or manage.
         self.app_key_id = app_key_id
+        # The verification code used to query the AppKey secret details.
         self.auth_code = auth_code
+        # Specifies the language for the request and response. Valid values: zh for Chinese, en for English. Default value: zh.
         self.lang = lang
 
     def validate(self):

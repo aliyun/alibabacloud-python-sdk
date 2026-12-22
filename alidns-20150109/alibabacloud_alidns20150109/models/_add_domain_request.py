@@ -16,17 +16,15 @@ class AddDomainRequest(DaraModel):
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # The ID of the domain name group. If you do not specify this parameter, pass an empty string, or pass defaultGroup, the domain name is added to the default group. You can call the AddDomainGroup operation to obtain the group ID.
+        # The ID of the domain name group. If this parameter is left empty, set to an empty string, or set to defaultGroup, the domain name is added to the default group. You can obtain the group ID by calling the AddDomainGroup operation.
         self.group_id = group_id
         # The language of the response. Valid values:
-        # 
         # - zh: Chinese
-        # 
         # - en: English
         # 
         # Default value: en.
         self.lang = lang
-        # The ID of the resource group in Resource Management to which the domain name belongs. If you leave this parameter empty, the domain name is added to the default resource group.
+        # The ID of the resource group to which the domain name belongs in Resource Management. If this parameter is left empty, the domain name belongs to the default resource group.
         self.resource_group_id = resource_group_id
 
     def validate(self):

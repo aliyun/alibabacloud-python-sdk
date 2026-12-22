@@ -19,7 +19,7 @@ class DescribeInterAuthStatisticsSummaryResponseBody(DaraModel):
     ):
         # The current page number.
         self.cur_page = cur_page
-        # The paginated data.
+        # The paged data.
         self.page_data = page_data
         # The number of entries per page in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
@@ -110,7 +110,7 @@ class DescribeInterAuthStatisticsSummaryResponseBodyPageData(DaraModel):
         self.aggr_timestamp = aggr_timestamp
         # The number of requests.
         self.count = count
-        # The domain name. Queries the transfer records of the specified domain name.
+        # The domain name, used to query the transfer records of a specified domain name.
         self.domain_name = domain_name
         # The fluctuation rate.
         self.fluctuation_value = fluctuation_value
@@ -118,11 +118,11 @@ class DescribeInterAuthStatisticsSummaryResponseBodyPageData(DaraModel):
         self.line = line
         # The value of the previous period.
         self.previous_count = previous_count
-        # The protocol type of the DNS resolution query request. Valid values:
+        # The protocol type of the DNS query request. Valid values:
         # 
         # - UDP
         # 
-        # - TCP.
+        # - TCP
         self.protocol = protocol
         # The request record type.
         self.qtype = qtype
@@ -134,7 +134,7 @@ class DescribeInterAuthStatisticsSummaryResponseBodyPageData(DaraModel):
         self.source_ip = source_ip
         # The ISP of the request source.
         self.source_isp = source_isp
-        # The source region for copying the image. If not specified, a random region is selected.
+        # The source region of the image to be copied. If this parameter is not specified, a region is randomly selected.
         self.source_region = source_region
         # The zone name.
         self.zone_name = zone_name

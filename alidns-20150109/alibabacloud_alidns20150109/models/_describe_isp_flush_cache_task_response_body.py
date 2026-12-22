@@ -21,15 +21,25 @@ class DescribeIspFlushCacheTaskResponseBody(DaraModel):
         task_id: str = None,
         task_status: str = None,
     ):
+        # The time when the task was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
         self.create_time = create_time
+        # The timestamp of the task creation time in milliseconds.
         self.create_timestamp = create_timestamp
+        # The domain name refreshed by the task.
         self.domain_name = domain_name
+        # The list of cache refresh results returned by region.
         self.flush_cache_results = flush_cache_results
+        # The ID of the cache refresh instance to which the task belongs.
         self.instance_id = instance_id
+        # The name of the cache refresh instance to which the task belongs.
         self.instance_name = instance_name
+        # The ISP refreshed by the task. A value of TELECOM indicates China Telecom.
         self.isp = isp
+        # The unique request ID.
         self.request_id = request_id
+        # The ID of the cache refresh task.
         self.task_id = task_id
+        # The status of the task. Valid values: EXECUTING, SUCCESSFUL, and FAILED.
         self.task_status = task_status
 
     def validate(self):
@@ -120,7 +130,9 @@ class DescribeIspFlushCacheTaskResponseBodyFlushCacheResults(DaraModel):
         dns_nodes: List[main_models.DescribeIspFlushCacheTaskResponseBodyFlushCacheResultsDnsNodes] = None,
         province: str = None,
     ):
+        # The list of DNS node refresh results in the region.
         self.dns_nodes = dns_nodes
+        # The province to which the DNS node belongs.
         self.province = province
 
     def validate(self):
@@ -165,9 +177,13 @@ class DescribeIspFlushCacheTaskResponseBodyFlushCacheResultsDnsNodes(DaraModel):
         sp_name: str = None,
         status: str = None,
     ):
+        # The list of DNS records returned by the DNS node.
         self.answers = answers
+        # The IP address of the DNS node.
         self.node_ip = node_ip
+        # The name of the ISP to which the DNS node belongs.
         self.sp_name = sp_name
+        # The cache refresh status of the DNS node.
         self.status = status
 
     def validate(self):
@@ -224,9 +240,13 @@ class DescribeIspFlushCacheTaskResponseBodyFlushCacheResultsDnsNodesAnswers(Dara
         ttl: int = None,
         type: str = None,
     ):
+        # The domain name of the DNS record.
         self.name = name
+        # The value of the DNS record.
         self.record = record
+        # The TTL of the DNS record, in seconds.
         self.ttl = ttl
+        # The type of the DNS record, such as an A record.
         self.type = type
 
     def validate(self):

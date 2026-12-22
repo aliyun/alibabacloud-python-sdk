@@ -13,11 +13,9 @@ class DescribeSupportLinesRequest(DaraModel):
     ):
         # The domain name.
         self.domain_name = domain_name
-        # The language of the request and response. Default value: **zh**. Valid values:
-        # 
-        # - **zh**: Chinese
-        # 
-        # - **en**: English
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
         # The client IP address.
         self.user_client_ip = user_client_ip

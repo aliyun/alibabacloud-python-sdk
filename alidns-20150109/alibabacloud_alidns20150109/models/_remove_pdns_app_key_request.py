@@ -10,7 +10,9 @@ class RemovePdnsAppKeyRequest(DaraModel):
         app_key_id: str = None,
         lang: str = None,
     ):
+        # The ID of the Public DNS AppKey to query or manage.
         self.app_key_id = app_key_id
+        # Specifies the language of the response.
         self.lang = lang
 
     def validate(self):

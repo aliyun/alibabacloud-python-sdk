@@ -17,35 +17,35 @@ class ListCloudGtmInstanceConfigsRequest(DaraModel):
         schedule_domain_name: str = None,
         schedule_zone_name: str = None,
     ):
-        # The language of the response. Valid values:
+        # The language of the returned values. Valid values:
         # 
-        # - zh-CN: Chinese
+        # - zh-CN: Chinese.
         # 
-        # - en-US (default): English
+        # - en-US: English. This is the default value.
         self.accept_language = accept_language
-        # The client token that is used to ensure the idempotence of the request. Generate a unique token for each request. The token can contain a maximum of 64 ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters.
         self.client_token = client_token
-        # The status of the domain name instance:
+        # The enable status of the domain name instance. Valid values:
         # 
-        # - enable: The GTM instance uses intelligent scheduling policies.
+        # - enable: Enabled. The intelligent scheduling policy of the GTM instance takes effect.
         # 
-        # - disable: The intelligent scheduling policies of the GTM instance are unavailable.
+        # - disable: Disabled. The intelligent scheduling policy of the GTM instance is unavailable.
         self.enable_status = enable_status
-        # The ID of the Global Traffic Manager (GTM) 3.0 instance.
+        # The instance ID of the Global Traffic Manager (GTM) 3.0.
         self.instance_id = instance_id
-        # The page number. The value starts from **1**. Default value: **1**.
+        # The page number. Starting value: **1**. Default value: **1**.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries to return on each page for a paged query. Maximum value: **100**. Default value: **20**.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
         # 
         # This parameter is required.
         self.page_size = page_size
         # The remarks.
         self.remark = remark
-        # The GTM access domain name. The domain name is a combination of the host record (ScheduleHostname) and the root or subdomain (ScheduleZoneName).
+        # The GTM access domain name. The format is the host record of the access domain name (the value of the ScheduleHostname parameter) followed by the root domain or subdomain (the value of the ScheduleZoneName parameter).
         self.schedule_domain_name = schedule_domain_name
-        # The root domain, such as example.com, or subdomain, such as a.example.com, of the GTM access domain name. This is typically a domain name that is hosted in an authoritative zone in the Alibaba Cloud DNS console and belongs to the same account as the GTM instance.
+        # The root domain (such as example.com) or subdomain (such as a.example.com) of the GTM access domain name. In most cases, this is a domain name hosted in the authoritative resolution feature of the Alibaba Cloud DNS console to parse and manage under the account to which the GTM instance belongs.
         self.schedule_zone_name = schedule_zone_name
 
     def validate(self):

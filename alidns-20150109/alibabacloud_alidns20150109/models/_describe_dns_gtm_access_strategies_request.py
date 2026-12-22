@@ -13,22 +13,21 @@ class DescribeDnsGtmAccessStrategiesRequest(DaraModel):
         page_size: int = None,
         strategy_mode: str = None,
     ):
-        # The instance ID.<props="china"> Call [DescribeDnsGtmInstances](https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c4g.11186623.help-menu-29697.d_0_5_1_3_8_8.2aea3618RlSR9K) to obtain the instance ID.
-        # <props="intl">Call [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0) to obtain the instance ID.
+        # The instance ID. <props="china">You can call the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances) operation to obtain the instance ID.
+        # <props="intl">You can call the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to obtain the instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The language of the response. Default value: en. Valid values: en, zh, and ja.
+        # The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.
         self.lang = lang
-        # The page number. The value starts from **1**. Default value: **1**.
+        # The page number. Default value: **1**. Pages start from **1**.
         self.page_number = page_number
-        # The number of entries per page. Maximum value: 100. Default value: 20.
+        # The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The type of the access policy.
+        # The type of the access policy. Valid values:
         # 
-        # - GEO: Geographic location-based access policy
-        # 
-        # - LATENCY: Latency-based access policy
+        # - GEO: geo-based access policy
+        # - LATENCY: latency-based access policy
         # 
         # This parameter is required.
         self.strategy_mode = strategy_mode

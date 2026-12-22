@@ -26,23 +26,25 @@ class CreateAtiAgentRegisterInfoRequest(DaraModel):
         # 
         # This parameter is required.
         self.agent_display_name = agent_display_name
-        # The endpoint domain name through which the agent provides services.
+        # The domain name of the endpoint that the agent uses to provide external services.
         # 
         # This parameter is required.
         self.agent_host = agent_host
+        # The subdomain of the agent endpoint. This is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.
         self.agent_sub_host = agent_sub_host
         # The version of the agent.
         # 
         # This parameter is required.
         self.agent_version = agent_version
-        # Provides idempotency. Within 3 minutes, the same value takes effect only once.
+        # Ensures idempotency. The same value takes effect only once within 3 minutes.
         self.client_token = client_token
+        # The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.
         self.domain_mode = domain_mode
         # The endpoint information of the agent.
         # 
         # This parameter is required.
         self.endpoints = endpoints
-        # The ID of the verified registrant. Obtain this ID by invoking the identity verification API operation or from the ATS console.
+        # The ID of the real-name verified registrant. Obtain this ID by calling the real-name verification API operation or from the ATS console.
         # 
         # This parameter is required.
         self.registrant_id = registrant_id
@@ -131,28 +133,26 @@ class CreateAtiAgentRegisterInfoRequestEndpoints(DaraModel):
         protocol: str = None,
         transports: List[str] = None,
     ):
-        # The actual service address of the agent endpoint, which is the HTTPS entry point where the agent runs online. This is a required field with a maximum of 500 characters.
+        # The actual service address of the agent endpoint, which is the HTTPS entry point for the online agent. This field is required and can be up to 500 characters in length.
+        # - Example: https://my-agent.example.com/mcp
         # 
-        # Example: https://my-agent.example.com/mcp
-        # 
-        # After a caller discovers this agent through DNS, it can use this URL to initiate a connection directly. This is the address where the agent is actually online.
+        # Purpose: After a caller discovers the agent through DNS, the caller can use this URL to initiate a connection directly. This is the actual online address of the agent.
         self.agent_url = agent_url
-        # An optional URL that points to the metadata description file of the agent (typically in JSON format). This allows other agents or clients to automatically discover the agent capabilities before connecting, including:
-        # - Functions supported by the agent
+        # An optional URL that points to the metadata description file of the agent, which is typically in JSON format. Purpose: This URL allows other agents or clients to automatically discover the capability descriptions of the agent before connecting, including:
+        # - Features supported by the agent
         # - Input/output formats
         # - Version information
         # - Other capability declarations
         self.metadata_url = metadata_url
-        # The communication protocol standard that the agent endpoint follows. This determines how the invoker interacts with the agent.
-        # 
-        # Valid values:
-        # - MCP: Model Context Protocol, an agent tool invocation protocol developed by Anthropic.
-        # - A2A: Agent-to-Agent Protocol, a cross-agent communication protocol developed by Google.
+        # Specifies the communication protocol standard that the agent endpoint follows, which determines how callers interact with the agent:
+        # Protocol | Description
+        # - MCP: Model Context Protocol, an agent tool calling protocol introduced by Anthropic.
+        # - A2A: Agent-to-Agent Protocol, a cross-agent communication protocol introduced by Google.
         # - OpenAPI: Standard RESTful API specification (Swagger/OpenAPI).
         # 
-        # When other agents or clients see this protocol identity, they know which method to use to communicate with the agent. For example, MCP uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.
+        # Purpose: Other agents or clients use this protocol identifier to determine how to communicate with the agent. For example, the MCP protocol uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.
         self.protocol = protocol
-        # The transport methods.
+        # The transport method.
         self.transports = transports
 
     def validate(self):

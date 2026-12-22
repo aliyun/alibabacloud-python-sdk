@@ -20,43 +20,45 @@ class ListRecursionRecordsRequest(DaraModel):
         weight: int = None,
         zone_id: str = None,
     ):
-        # The status of the DNS record. Valid values: enable and **disable**.
+        # The enabled status of the DNS record. Valid values:
+        # - **enable**: Enabled.
+        # - **disable**: Disabled.
         self.enable = enable
-        # The maximum number of records to return for the current request.
+        # The maximum number of entries to return for the request.
         self.max_results = max_results
-        # The token used to start the next query.
+        # The token for the next query.
         self.next_token = next_token
-        # The current page number. The value starts from 1. The default value is 1.
+        # The page number. Pages start from 1. Default value: 1.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries to return on each page. Maximum value: 100. Default value: 20.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The remarks.
+        # The remark.
         self.remark = remark
-        # The DNS line. The default value is **default**. For more information, see [DNS lines](https://help.aliyun.com/document_detail/29807.html).
+        # The DNS resolution line. Default value: **default**. For more information, see:
         # 
-        # <props="china">
+        # <props="china">[DNS resolution lines](https://help.aliyun.com/document_detail/29807.html)
         # 
-        # [DNS line enumeration](https://help.aliyun.com/document_detail/29807.html)
-        # 
-        # 
-        # 
-        # <props="intl">
-        # 
-        # [DNS line enumeration](https://www.alibabacloud.com/help/en/doc-detail/29807.htm)
+        # <props="intl">[DNS resolution lines](https://www.alibabacloud.com/help/zh/doc-detail/29807.htm)
         self.request_source = request_source
         # The host record.
         self.rr = rr
-        # The time-to-live (TTL) in seconds. The default value is 60. Valid values are 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours).
+        # The local cache time in seconds. Valid values: 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours). Default value: 60.
         self.ttl = ttl
-        # The type of the DNS record. The following types are supported: A: Maps a domain name to an IPv4 address. AAAA: Maps a domain name to an IPv6 address. CNAME: An alias record that maps a domain name to another domain name. MX: A mail exchanger record that points a domain name to a mail server address. TXT: A text record that contains arbitrary, human-readable text. SRV: A service record that identifies a server for a specific service. This record type is common in directory management for Microsoft systems.
+        # The type of the parse record. Valid values:
+        # - A: IPv4 record. Maps a domain name to an IPv4 address.
+        # - AAAA: IPv6 record. Maps a domain name to an IPv6 address.
+        # - CNAME: Canonical name record. Points a domain name to another domain name.
+        # - MX: Mail exchange record. Points a domain name to a mail server address.
+        # - TXT: Text record. An arbitrary readable text DNS record.
+        # - SRV: Server resource record. Used for the identity of a specific service used by a server, commonly used in folder management for Microsoft systems.
         self.type = type
-        # The weight of the DNS record. The value ranges from 0 to 100.
+        # The weight of the DNS record. Valid values: 0 to 100.
         self.weight = weight
-        # The ID of the zone to which the DNS record belongs.
+        # The zone ID of the DNS record.
         # 
         # This parameter is required.
         self.zone_id = zone_id

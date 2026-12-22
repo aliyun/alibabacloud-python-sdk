@@ -53,84 +53,68 @@ class DescribeDnsProductInstanceResponseBody(DaraModel):
         # 
         # - false: Auto-renewal is disabled.
         self.auto_renewal = auto_renewal
-        # The number of times the domain name can be changed for the paid DNS instance. This parameter is available for the Custom Edition.
+        # The number of times the domain name bound to the paid DNS instance can be changed. This parameter is applicable to users of the Custom Edition.
         self.bind_count = bind_count
-        # The number of domain names that can be attached to the paid DNS instance. This parameter is available for the Personal and Ultimate editions.
+        # The number of domain names that can be bound to the paid DNS instance. This parameter is applicable to users of the Personal Edition and Enterprise Ultimate Edition.
         self.bind_domain_count = bind_domain_count
-        # The number of domain names that are attached to the paid DNS instance. This parameter is available for the Personal and Ultimate editions.
+        # The number of domain names that are bound to the paid DNS instance. This parameter is applicable to users of the Personal Edition and Enterprise Ultimate Edition.
         self.bind_domain_used_count = bind_domain_used_count
-        # The number of times the domain name has been changed for the paid DNS instance. This parameter is available for the Custom Edition.
+        # The number of times the domain name bound to the paid DNS instance has been changed. This parameter is applicable to users of the Custom Edition.
         self.bind_used_count = bind_used_count
-        # The DDoS protection bandwidth. Unit: Gbit/s.
+        # The DNS protection traffic. Unit: Gbit/s.
         self.ddos_defend_flow = ddos_defend_flow
-        # The DDoS protection capacity in queries per second (QPS). The unit is 10,000 QPS. This parameter is available for the Custom Edition.
+        # The DNS protection queries per second (QPS). Unit: 10,000 QPS. This parameter is applicable to users of the Custom Edition.
         self.ddos_defend_query = ddos_defend_query
-        # The Server Load Balancer (SLB) capacity. This is the number of IP addresses that can be configured for a domain name on a single line.
+        # The load balancing capacity, which indicates the number of IP addresses supported for a single domain name and a single line.
         self.dns_slbcount = dns_slbcount
         # The DNS security level. Valid values:
-        # 
-        # - no: Not required
-        # 
-        # - basic: Basic DNS attack protection
-        # 
-        # - advanced: Advanced DNS attack protection
+        # - no: None.
+        # - basic: Basic protection against DNS attacks.
+        # - advanced: Best-effort protection against DNS attacks.
         self.dns_security = dns_security
         self.dns_servers = dns_servers
-        # The attached domain name.
+        # The bound domain name.
         # 
-        # If this parameter is empty, no domain name is attached.
+        # If this parameter is empty, no domain name is bound.
         self.domain = domain
-        # The type of the instance:
-        # 
-        # - PUBLIC: An instance for an authoritative domain name.
-        # 
-        # - CACHE: An instance for a recursive DNS proxy.
+        # The instance type. Valid values:
+        # - PUBLIC: authoritative hosted domain name instance
+        # - CACHE: authoritative proxy domain name instance
         self.domain_type = domain_type
-        # The time when the instance expires.
+        # The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.end_time = end_time
-        # The time when the instance expires. This is a UNIX timestamp.
+        # The time when the instance expires. The value is a UNIX timestamp.
         self.end_timestamp = end_timestamp
-        # Indicates whether Global Server Load Balancer (GSLB) is allowed.
+        # Indicates whether Global Server Load Balancing (GSLB) is enabled.
         # 
-        # - true: Allowed
+        # - true: GSLB is enabled.
         # 
-        # - false: Not allowed
+        # - false: GSLB is disabled.
         self.gslb = gslb
-        # The carrier line from which the DNS request was initiated. Valid values:
+        # The list of ISP lines for DNS resolution requests.
         # 
         # - China Telecom
-        # 
         # - China Mobile
-        # 
         # - China Unicom
-        # 
-        # - China Education and Research Network
-        # 
-        # - China Broadcasting Network
-        # 
-        # - Dr. Peng Group
+        # - China Education and Research Network (CERNET)
+        # - China Broadnet
+        # - Dr. Peng Telecom&Media Group
         self.isplines = isplines
-        # The carrier line and province from which the DNS request was initiated. Valid values:
-        # 
-        # - China Telecom (by province)
-        # 
-        # - China Mobile (by province)
-        # 
-        # - China Unicom (by province)
-        # 
-        # - China Education and Research Network (by province)
+        # The list of ISP regional lines for DNS resolution requests.
+        # - China Telecom (province)
+        # - China Mobile (province)
+        # - China Unicom (province)
+        # - CERNET (province)
         self.ispregion_lines = ispregion_lines
-        # Indicates whether the domain name is in a blackhole filtering status.
+        # The blackhole filtering status of the domain name.
         # 
-        # - true: The domain name is in a blackhole filtering status.
+        # - true: The domain name is under blackhole filtering.
         # 
-        # - false: The domain name is not in a blackhole filtering status.
+        # - false: The domain name is not under blackhole filtering.
         self.in_black_hole = in_black_hole
-        # Indicates whether the domain name is undergoing traffic scrubbing.
-        # 
-        # - true: Traffic scrubbing is in progress.
-        # 
-        # - false: Traffic scrubbing is not in progress.
+        # The traffic scrubbing status of the domain name.
+        # - true: The domain name is under traffic scrubbing.
+        # - false: The domain name is not under traffic scrubbing.
         self.in_clean = in_clean
         # The ID of the Alibaba Cloud DNS instance.
         self.instance_id = instance_id
@@ -138,41 +122,37 @@ class DescribeDnsProductInstanceResponseBody(DaraModel):
         self.monitor_frequency = monitor_frequency
         # The number of monitoring nodes.
         self.monitor_node_count = monitor_node_count
-        # The number of monitoring jobs.
+        # The number of monitoring tasks.
         self.monitor_task_count = monitor_task_count
-        # The DDoS protection bandwidth for regions outside China. Unit: Gbit/s.
+        # The overseas DNS protection traffic. Unit: Gbit/s.
         self.oversea_ddos_defend_flow = oversea_ddos_defend_flow
-        # The line for regions outside China.
+        # The overseas lines.
         self.oversea_line = oversea_line
         # The billing method.
         self.payment_type = payment_type
-        # Indicates whether regional lines are used.
+        # Indicates whether regional lines are supported.
         # 
-        # - true: Regional lines are used.
+        # - true: Regional lines are supported.
         # 
-        # - false: Regional lines are not used.
+        # - false: Regional lines are not supported.
         self.region_lines = region_lines
-        # The unique ID of the request.
+        # The unique request ID.
         self.request_id = request_id
-        # The search engine line. Valid values:
-        # 
+        # The list of search engine lines for DNS resolution requests.
         # - Google
-        # 
         # - Baidu
-        # 
         # - Bing
-        # 
         # - Youdao
         self.search_engine_lines = search_engine_lines
-        # The time when the instance was purchased.
+        # The purchase time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.start_time = start_time
-        # The time when the instance was purchased. This is a UNIX timestamp.
+        # The purchase time of the instance. The value is a timestamp.
         self.start_timestamp = start_timestamp
-        # The number of subdomain levels.
+        # The subdomain level.
         self.sub_domain_level = sub_domain_level
-        # The minimum Time to Live (TTL) value. Unit: seconds.
+        # The minimum time-to-live (TTL) value. Unit: seconds.
         self.ttlmin_value = ttlmin_value
-        # The number of URL forwards.
+        # The number of URL forwarding records.
         self.urlforward_count = urlforward_count
         # The code of the Alibaba Cloud DNS edition.
         self.version_code = version_code

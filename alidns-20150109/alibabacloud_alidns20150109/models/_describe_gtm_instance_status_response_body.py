@@ -15,27 +15,23 @@ class DescribeGtmInstanceStatusResponseBody(DaraModel):
         strategy_not_available_num: int = None,
         switch_to_failover_strategy_num: int = None,
     ):
-        # The number of unavailable addresses.
+        # The number of faulty addresses.
         self.addr_not_available_num = addr_not_available_num
         # The number of unavailable address pools.
         self.addr_pool_not_available_num = addr_pool_not_available_num
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The status of the instance. Valid values:
-        # 
+        # The instance status. Valid values:
         # - ALLOW: Operations are allowed.
-        # 
         # - DENY: Operations are denied.
         self.status = status
-        # A list of reasons for the instance status. Valid values:
-        # 
-        # - INSTANCE_OPERATE_BLACK_LIST: The instance is in a blacklist.
-        # 
+        # The list of reasons for the instance status. Valid values:
+        # - INSTANCE_OPERATE_BLACK_LIST: The instance is blacklisted.
         # - BETA_INSTANCE: The instance is in public preview.
         self.status_reason = status_reason
-        # The number of access policies for which the active address pool is unavailable.
+        # The number of access policies whose currently effective address pools are unavailable.
         self.strategy_not_available_num = strategy_not_available_num
-        # The number of access policies that are switched to the failover address pool.
+        # The number of access policies that are switched to the secondary address pool.
         self.switch_to_failover_strategy_num = switch_to_failover_strategy_num
 
     def validate(self):

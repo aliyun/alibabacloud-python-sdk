@@ -11,15 +11,13 @@ class DeleteCloudGtmAddressPoolResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The unique ID of the address pool.
+        # The ID of the IPAM pool.
         self.address_pool_id = address_pool_id
-        # The unique ID of the request.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the operation was successful.
-        # 
-        # - true: The operation was successful.
-        # 
-        # - false: The operation failed.
+        # Indicates whether the IPAM pool deletion operation is successful. Valid values:
+        # - true: The operation is successful.
+        # - false: The operation fails.
         self.success = success
 
     def validate(self):

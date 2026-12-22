@@ -19,85 +19,85 @@ class CreateAtiRegistrantRequest(DaraModel):
         state: str = None,
         street: str = None,
     ):
-        # The country or region of the registrant. Specify a 2-character country or region code (refer to GB/T 2659.1-2022).
+        # The country or region to which the registrant belongs. Specify a two-letter country or region code based on GB/T 2659.1-2022.
         # 
         # This parameter is required.
         self.cc = cc
-        # The city of the registrant. The value cannot exceed 255 characters in length. If the country is China, the value must comply with GB/T 2260-2007.
+        # The city where the registrant is located. The city name can be up to 255 characters in length. If the country is China, the city name must comply with GB/T 2260-2007.
         # 
         # This parameter is required.
         self.city = city
-        # Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters.
+        # Ensures the idempotence of the request. Generate a unique value from your client to ensure that the value is unique across different requests. ClientToken supports only ASCII characters and can be up to 64 characters in length.
         # 
-        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may vary.
         self.client_token = client_token
-        # The document number of the registrant. The number cannot exceed 50 characters in length.
+        # The identity document number of the registrant. The number can be up to 50 characters in length.
         # 
         # This parameter is required.
         self.document_code = document_code
-        # The document image of the registrant (base64-encoded). The original file size must be between 50 KB and 3 MB.
+        # The Base64-encoded image of the identity document of the registrant. The original file size must be 50 KB to 3 MB.
         # 
         # This parameter is required.
         self.document_image = document_image
-        # The document type of the registrant.
-        # | Field | Description             |
-        # | ---- | ---------------- |
-        # | SFZ   | ID card  |
-        # | HZ    | Passport  |
-        # | ORG   | Organization code certificate  |
-        # | YYZZ	| Business license |
-        # | BDDM | Military unit code |
-        # | CHNSHXYD	| Unified Social Credit Code certificate of the People\\"s Republic of China |
+        # The type of the identity document of the registrant.
+        # | Field | Description |
+        # | --- | --- |
+        # | SFZ | Resident Identity Card |
+        # | HZ | Passport |
+        # | ORG | Organization Code Certificate |
+        # | YYZZ | Business License |
+        # | BDDM | Military Unit Code |
+        # | CHNSHXYD | Unified Social Credit Code Certificate of the People\"s Republic of China |
         # | GAJMTX | Mainland Travel Permit for Hong Kong and Macao Residents |
-        # | GAJZZ	| Residence Permit for Hong Kong and Macao Residents |
-        # | GATLYCZD	| Registration certificate for permanent representative offices of tourism departments in Hong Kong, Macao, and Taiwan |
-        # | GAXWZNDJ	| Registration certificate for permanent mainland journalist stations of Hong Kong and Macao news agencies |
-        # | GZJGZY	| Notary office practice certificate |
-        # | JDDWFW | Military unit paid service license |
-        # | JGZ	| Military officer certificate |
-        # | JJHFR	| Foundation legal person registration certificate |
-        # | LSZY	| Law firm practice license |
-        # | MBFQY	| Private non-enterprise unit registration certificate |
-        # | MBXXBX	| Private school operating license |
-        # | NCJTJJZZ	| Rural collective economic organization registration certificate |
-        # | QTTYDM | Other - Unified Social Credit Code  |
-        # | SFJD	| Judicial appraisal license |
-        # | SHTTFR | Social organization legal person registration certificate |
-        # | SHFWJG	| Social service institution registration certificate |
-        # | SYDWFR | Public institution legal person certificate |
-        # | TYDM  | Unified Social Credit Code certificate  |
-        # | YLJGZY	| Medical institution practice license |
-        # | ZCWYHDJZ	| Arbitration commission registration certificate |
-        # | ZJCS	| Religious activity venue registration certificate |
-        # | BJWSXX	| Operating license for schools for children of foreign embassy staff in Beijing |
-        # | JWJG	| Certificate of overseas institution |
-        # | JWFZFDBJ	| Registration certificate for representative offices of overseas non-governmental organizations |
-        # | WGCZJG | Registration certificate for permanent representative offices of foreign enterprises |
-        # | WGZHWH	| Registration certificate for foreign cultural centers in China |
-        # | WGZHXWJG	| Certificate for foreign news agencies in China |
-        # | WJLSFZ| Foreigner permanent residence ID card |
-        # | WLCZJG	| Registration certificate for permanent representative offices of foreign government tourism departments |
-        # | QT     | Other |
+        # | GAJZZ | Residence Permit for Hong Kong and Macao Residents |
+        # | GATLYCZD | Approval and Registration Certificate for Resident Representative Offices of Tourism Departments in Hong Kong, Macao, and Taiwan Regions |
+        # | GAXWZNDJ | Registration Certificate for Resident Journalist Offices of Hong Kong and Macao News Agencies in the Mainland |
+        # | GZJGZY | Notary Public Practice Certificate |
+        # | JDDWFW | License for Paid External Services of Military Units |
+        # | JGZ | Military Officer Certificate |
+        # | JJHFR | Registration Certificate for Foundation Legal Persons |
+        # | LSZY | Law Firm Practice License |
+        # | MBFQY | Registration Certificate for Private Non-Enterprise Units |
+        # | MBXXBX | School Running License for Private Schools |
+        # | NCJTJJZZ | Registration Certificate for Rural Collective Economic Organizations |
+        # | QTTYDM | Other - Unified Social Credit Code |
+        # | SFJD | Judicial Appraisal License |
+        # | SHTTFR | Registration Certificate for Social Group Legal Persons |
+        # | SHFWJG | Registration Certificate for Social Service Agencies |
+        # | SYDWFR | Legal Person Certificate for Public Institutions |
+        # | TYDM | Unified Social Credit Code Certificate |
+        # | YLJGZY | Medical Institution Practice License |
+        # | ZCWYHDJZ | Registration Certificate for Arbitration Commissions |
+        # | ZJCS | Registration Certificate for Religious Activity Venues |
+        # | BJWSXX | School Running License for Children\"s Schools of Foreign Diplomatic Missions in Beijing |
+        # | JWJG | Certificate of Overseas Institution |
+        # | JWFZFDBJ | Registration Certificate for Representative Offices of Overseas Non-Governmental Organizations |
+        # | WGCZJG | Registration Certificate for Resident Representative Offices of Foreign Enterprises |
+        # | WGZHWH | Registration Certificate for Foreign Cultural Centers in China |
+        # | WGZHXWJG | Certificate for Foreign News Agencies in China |
+        # | WJLSFZ | Foreign Permanent Resident ID Card |
+        # | WLCZJG | Approval and Registration Certificate for Resident Representative Offices of Foreign Government Tourism Departments |
+        # | QT | Other |
         # 
         # This parameter is required.
         self.document_type = document_type
-        # The email address. The address cannot exceed 300 characters in length.
+        # The email address. The email address can be up to 300 characters in length.
         # 
         # This parameter is required.
         self.email = email
-        # The name of the registrant. The name cannot exceed 255 characters in length.
+        # The name of the registrant. The name can be up to 255 characters in length.
         # 
         # This parameter is required.
         self.name = name
-        # The phone number of the registrant. The value cannot exceed 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.
+        # The contact phone number of the registrant. The phone number can be up to 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.
         # 
         # This parameter is required.
         self.phone = phone
-        # The province of the registrant. The value cannot exceed 255 characters in length. If the country is China, the value must comply with GB/T 2260-2007.
+        # The province where the registrant is located. The province name can be up to 255 characters in length. If the country is China, the province name must comply with GB/T 2260-2007.
         # 
         # This parameter is required.
         self.state = state
-        # The address of the registrant. The value cannot exceed 255 characters in length.
+        # The street address of the registrant. The address can be up to 255 characters in length.
         self.street = street
 
     def validate(self):

@@ -19,17 +19,17 @@ class SearchRecursionZonesResponseBody(DaraModel):
         total_pages: int = None,
         zones: main_models.SearchRecursionZonesResponseBodyZones = None,
     ):
-        # The maximum number of items to return for this request.
+        # The number of entries to return per query.
         self.max_results = max_results
-        # A pagination token used to retrieve the next page of results.
+        # The token for the next query.
         self.next_token = next_token
-        # The page number. Pages start from **1**. The default is **1**.
+        # The page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of items returned on each page.
+        # The size of each page in the paging Settings for a paged query.
         self.page_size = page_size
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # The total number of items.
+        # The total number of entries.
         self.total_items = total_items
         # The total number of pages.
         self.total_pages = total_pages

@@ -14,16 +14,27 @@ class ValidateDnsGtmCnameRrCanUseRequest(DaraModel):
         instance_id: str = None,
         lang: str = None,
     ):
+        # The CNAME access mode. Valid values: CUSTOM (custom), SYSTEM_ASSIGN (system-assigned).
+        # 
         # This parameter is required.
         self.cname_mode = cname_mode
+        # The custom CNAME host record to be checked.
+        # 
         # This parameter is required.
         self.cname_rr = cname_rr
+        # The CNAME access type. Valid values: PUBLIC (Internet-facing).
+        # 
         # This parameter is required.
         self.cname_type = cname_type
+        # The primary domain name used for CNAME access.
+        # 
         # This parameter is required.
         self.cname_zone = cname_zone
+        # The ID of the GTM instance whose hostname is to be checked.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The language of the response. Valid values: zh for Chinese, en for English.
         self.lang = lang
 
     def validate(self):

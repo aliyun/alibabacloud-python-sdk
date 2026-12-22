@@ -11,8 +11,11 @@ class DescribePdnsAccountSummaryRequest(DaraModel):
         lang: str = None,
         start_date: str = None,
     ):
+        # The end date of the query. Format: YYYY-MM-DD.
         self.end_date = end_date
+        # The language of the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
         self.lang = lang
+        # The start date of the query. Format: YYYY-MM-DD.
         self.start_date = start_date
 
     def validate(self):

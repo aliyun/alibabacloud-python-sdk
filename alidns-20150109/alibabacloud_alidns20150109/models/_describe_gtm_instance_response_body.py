@@ -29,41 +29,38 @@ class DescribeGtmInstanceResponseBody(DaraModel):
         self.access_strategy_num = access_strategy_num
         # The number of address pools.
         self.address_pool_num = address_pool_num
-        # The alert contact group.
+        # The alert group.
         self.alert_group = alert_group
         # The CNAME access domain name.
         self.cname = cname
-        # The CNAME access mode. Valid values:
+        # The access mode. Valid values:
         # 
-        # - **SYSTEM_ASSIGN**: The system assigns a domain name.
-        # 
-        # - **CUSTOM**: You use a custom domain name.
+        # - **SYSTEM_ASSIGN**: System-assigned.
+        # - **CUSTOM**: Custom.
         self.cname_mode = cname_mode
-        # The time when the instance was created.
+        # The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.create_time = create_time
-        # The time when the instance was created. This is a UNIX timestamp.
+        # The creation time of the instance. The value is a UNIX timestamp.
         self.create_timestamp = create_timestamp
-        # The time when the instance expires.
+        # The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.expire_time = expire_time
-        # The expiration time of the instance. This is a UNIX timestamp.
+        # The time when the instance expires. The value is a UNIX timestamp.
         self.expire_timestamp = expire_timestamp
-        # The ID of the GTM instance.
+        # The GTM instance ID.
         self.instance_id = instance_id
         # The name of the instance.
         self.instance_name = instance_name
-        # The load balancing policy.
-        # 
-        # - **ALL_RR**: round-robin
-        # 
-        # - **RATIO**: weighted round-robin
+        # The load balancing policy. Valid values:
+        # - **ALL_RR**: Round-robin.
+        # - **RATIO**: Weighted round-robin.
         self.lba_strategy = lba_strategy
         # The unique ID of the request.
         self.request_id = request_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The global TTL.
+        # The global time-to-live (TTL).
         self.ttl = ttl
-        # The custom domain name.
+        # The user domain name.
         self.user_domain_name = user_domain_name
         # The version code.
         self.version_code = version_code

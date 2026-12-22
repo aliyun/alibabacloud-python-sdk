@@ -25,7 +25,7 @@ class UpdateDnsGtmInstanceGlobalConfigRequest(DaraModel):
     ):
         # The alert configurations.
         self.alert_config = alert_config
-        # The alert contact group. The value is a JSON-formatted \\`List\\<string>\\`.
+        # The alert contact group. The value is a JSON-formatted \`List\<string>\`.
         self.alert_group = alert_group
         # The type of the CNAME record. Valid value:
         # 

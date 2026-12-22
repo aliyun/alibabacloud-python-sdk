@@ -12,19 +12,19 @@ class DescribeGtmRecoveryPlansRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The keyword for the query. This parameter supports a fuzzy search by disaster recovery plan name.
+        # The search keyword. Supports fuzzy matching for disaster recovery plan names.
         self.keyword = keyword
-        # The language of the response. Valid values are `en` for English and `zh` for Chinese. The default value is `zh`.
+        # The language of the response. Valid values:
         # 
-        # en: English.
+        # - zh: Chinese
         # 
-        # en: English
+        # - en: English
         # 
         # Default value: zh.
         self.lang = lang
-        # The number of the page to return. Pages start from **1**. The default value is **1**.
+        # The current page number. The starting value is **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries to return on each page. The maximum value is **100**. The default value is **20**.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
 
     def validate(self):

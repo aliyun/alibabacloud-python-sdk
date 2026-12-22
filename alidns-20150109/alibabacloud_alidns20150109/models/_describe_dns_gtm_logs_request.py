@@ -15,21 +15,22 @@ class DescribeDnsGtmLogsRequest(DaraModel):
         page_size: int = None,
         start_timestamp: int = None,
     ):
-        # The end of the time range to query. This is a UNIX timestamp.
+        # The end time of the query. The value is a timestamp.
         self.end_timestamp = end_timestamp
-        # The instance ID. Call the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to obtain the instance ID.
+        # The instance ID. <props="china">You can call the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances) operation to obtain the instance ID.
+        # <props="intl">You can call the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to obtain the instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The keyword. The search is performed in the \\`%KeyWord%\\` pattern and is not case-sensitive.
+        # The keyword. The search is performed in the "%Keyword%" pattern and is case-insensitive.
         self.keyword = keyword
-        # The language of some returned parameters. The default value is en. Valid values: en, zh, and ja.
+        # The language of some response parameters. Default value: en. Valid values: en, zh, and ja.
         self.lang = lang
-        # The page number. The value starts from 1. The default value is 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries to return on each page. The maximum value is 100. The default value is 20.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The start of the time range to query. This is a UNIX timestamp.
+        # The start time of the query. The value is a timestamp.
         self.start_timestamp = start_timestamp
 
     def validate(self):

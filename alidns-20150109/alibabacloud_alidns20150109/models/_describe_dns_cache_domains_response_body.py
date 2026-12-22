@@ -16,11 +16,11 @@ class DescribeDnsCacheDomainsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of domain names returned.
+        # The list of domain names retrieved in this request.
         self.domains = domains
-        # The page number. The value starts from **1**. The default value is **1**.
+        # The page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page. The maximum value is 100. The default value is 20.
+        # The paging Settings for the number of entries per page during a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
         # The unique request ID.
         self.request_id = request_id
@@ -99,35 +99,37 @@ class DescribeDnsCacheDomainsResponseBodyDomains(DaraModel):
         update_timestamp: int = None,
         version_code: str = None,
     ):
-        # The maximum Time to Live (TTL) for cached data retrieved from the origin server. The value ranges from 30 to 86400.
+        # The maximum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.
         self.cache_ttl_max = cache_ttl_max
-        # The minimum TTL for cached data retrieved from the origin server. The value ranges from 30 to 86400.
+        # The minimum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.
         self.cache_ttl_min = cache_ttl_min
-        # The time when the domain name was added.
+        # The time when the domain name was added. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.create_time = create_time
-        # The timestamp that indicates when the domain name was added.
+        # The time when the domain name was added (timestamp).
         self.create_timestamp = create_timestamp
-        # The ID of the authoritative proxy domain.
+        # The ID of the authoritative proxy domain name.
         self.domain_id = domain_id
-        # The name of the authoritative proxy domain.
+        # The name of the authoritative proxy domain name.
         self.domain_name = domain_name
-        # The expiration time of the instance.
+        # The expiration time of the instance. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.expire_time = expire_time
-        # The timestamp that indicates when the instance expires.
+        # The expiration time of the instance (timestamp).
         self.expire_timestamp = expire_timestamp
-        # The ID of the authoritative proxy domain instance.
+        # The instance ID of the authoritative proxy domain name.
         self.instance_id = instance_id
-        # The remarks.
+        # The remark.
         self.remark = remark
         # The list of origin DNS servers.
         self.source_dns_servers = source_dns_servers
-        # Indicates whether the origin server supports Extension Mechanisms for DNS (EDNS). Valid values: NOT_SUPPORT and SUPPORT.
+        # Specifies whether the origin server supports EDNS. Valid values:
+        # - NOT_SUPPORT: Not supported.
+        # - SUPPORT: Supported.
         self.source_edns = source_edns
-        # The origin protocol. Valid values: TCP and UDP. The default value is UDP.
+        # The back-to-origin protocol. Valid values: TCP and UDP. Default value: UDP.
         self.source_protocol = source_protocol
-        # The time when the domain name was last updated.
+        # The last update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.update_time = update_time
-        # The timestamp that indicates when the domain name was last updated.
+        # The last update time (timestamp).
         self.update_timestamp = update_timestamp
         # The version code of Alibaba Cloud DNS.
         self.version_code = version_code
@@ -258,7 +260,7 @@ class DescribeDnsCacheDomainsResponseBodyDomainsSourceDnsServers(DaraModel):
     ):
         # The domain name or IP address of the origin server.
         self.host = host
-        # The port of the origin DNS server.
+        # The Server Port of the origin DNS server.
         self.port = port
 
     def validate(self):

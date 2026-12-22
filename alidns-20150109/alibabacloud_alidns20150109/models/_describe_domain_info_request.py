@@ -11,27 +11,23 @@ class DescribeDomainInfoRequest(DaraModel):
         lang: str = None,
         need_detail_attributes: bool = None,
     ):
-        # The domain name. Call [DescribeDomains](https://help.aliyun.com/document_detail/2357286.html) to obtain the domain name.
+        # The domain name. You can call [DescribeDomains](https://help.aliyun.com/document_detail/2357286.html) to obtain the domain name.
         # 
         # This parameter is required.
         self.domain_name = domain_name
         # The language of the response. Valid values:
-        # 
-        # - zh: Chinese
-        # 
-        # - en: English
+        # - zh: Chinese.
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
         # Specifies whether to return detailed attributes of the domain name. Valid values:
+        # - true: Returns detailed attributes.
+        # - false: Does not return detailed attributes.
         # 
-        # - true
+        # Default value: false. Detailed attributes are not returned.
         # 
-        # - false
-        # 
-        # The default value is false.
-        # 
-        # If you set this parameter to **true**, the response includes the following parameters: lineType, minTtl, recordLineTreeJson, recordLines, lineCode, lineDisplayName, lineName, regionLines, and slaveDns.
+        # If the value is set to **true**, the following data is returned: lineType, minTtl, recordLineTreeJson, recordLines, lineCode, lineDisplayName, lineName, regionLines, and slaveDns.
         self.need_detail_attributes = need_detail_attributes
 
     def validate(self):

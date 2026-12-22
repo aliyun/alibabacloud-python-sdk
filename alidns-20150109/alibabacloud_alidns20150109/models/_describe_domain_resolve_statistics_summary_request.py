@@ -18,40 +18,32 @@ class DescribeDomainResolveStatisticsSummaryRequest(DaraModel):
         threshold: int = None,
     ):
         # The sort direction. Valid values:
-        # 
-        # - DESC: descending
-        # 
-        # - ASC: ascending
+        # - DESC: descending order.
+        # - ASC: ascending order.
         self.direction = direction
-        # The end date. The format is yyyy-MM-dd. For example, 2023-03-13.
+        # The end time. Specify the time in the yyyy-MM-dd format, such as 2023-03-13.
         self.end_date = end_date
-        # The keyword. This parameter is used with SearchMode.
+        # The keyword, used in conjunction with SearchMode.
         self.keyword = keyword
         # The language. Valid values: zh, en, and ja.
         self.lang = lang
-        # The page number. The value starts from 1. The default value is 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries to return on each page for a paged query. The maximum value is 1000. The minimum value is 1.
+        # The number of entries per page in the paging Settings for a paged query. Maximum value: 1000. Minimum value: 1.
         self.page_size = page_size
         # The search mode of the keyword. Valid values:
-        # 
-        # - LIKE: fuzzy search (default)
-        # 
-        # - EXACT: exact match
+        # - LIKE: fuzzy search. This is the default value.
+        # - EXACT: exact search.
         self.search_mode = search_mode
-        # The start date. The format is yyyy-MM-dd. For example, 2023-03-01.
+        # The start time. Specify the time in the yyyy-MM-dd format, such as 2023-03-01.
         # 
         # This parameter is required.
         self.start_date = start_date
-        # The threshold for the number of DNS queries. This parameter filters domain names by query volume.
-        # 
-        # If you do not specify this parameter, the operation returns domain names with more than zero queries.
-        # 
-        # If you specify a value less than 0, the operation returns all domain names.
-        # 
-        # If you specify 0, the operation returns domain names with zero queries.
-        # 
-        # If you specify a value greater than 0, the operation returns domain names with a query volume up to this value.
+        # The query condition for the resolution volume. You can use this parameter to query domain name lists and resolution volume data for different resolution volume categories.
+        # - If you do not specify this parameter: queries data with a non-zero resolution volume.
+        # - If you specify a value less than 0: queries all data.
+        # - If you specify 0: queries data with no resolution volume.
+        # - If you specify a value greater than 0: queries domain names whose resolution volume does not exceed the specified value.
         self.threshold = threshold
 
     def validate(self):

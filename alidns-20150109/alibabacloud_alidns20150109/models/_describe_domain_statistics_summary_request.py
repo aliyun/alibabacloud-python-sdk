@@ -20,7 +20,7 @@ class DescribeDomainStatisticsSummaryRequest(DaraModel):
         # 
         # The default value is the current date.
         self.end_date = end_date
-        # The keyword. The search is performed in \\`%KeyWord%\\` mode and is case-insensitive.
+        # The keyword. The search is performed in \`%KeyWord%\` mode and is case-insensitive.
         self.keyword = keyword
         # The language of the response. Valid values:
         # 

@@ -11,8 +11,11 @@ class ValidatePdnsUdpIpSegmentRequest(DaraModel):
         ip_token: str = None,
         lang: str = None,
     ):
+        # The IP address of the Public DNS enterprise recursive gateway.
         self.ip = ip
+        # The client IP validation token. The service uses this token to look up cached client IP addresses. If no match is found, the client IP address in the request is used.
         self.ip_token = ip_token
+        # Specifies the language of the request and response messages. Valid values: zh for Chinese and en for English. Default value: zh.
         self.lang = lang
 
     def validate(self):

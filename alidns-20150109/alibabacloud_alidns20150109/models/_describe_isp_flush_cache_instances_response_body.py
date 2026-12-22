@@ -17,11 +17,17 @@ class DescribeIspFlushCacheInstancesResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
+        # The ISP cache refresh instances that match the query conditions.
         self.isp_flush_cache_instances = isp_flush_cache_instances
+        # The current page number.
         self.page_number = page_number
+        # The number of entries returned per page.
         self.page_size = page_size
+        # The ID of the request.
         self.request_id = request_id
+        # The total number of entries that match the query conditions.
         self.total_items = total_items
+        # The total number of pages that match the query conditions.
         self.total_pages = total_pages
 
     def validate(self):
@@ -94,13 +100,21 @@ class DescribeIspFlushCacheInstancesResponseBodyIspFlushCacheInstances(DaraModel
         status: str = None,
         version_code: str = None,
     ):
+        # The time when the instance expires. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.
         self.expire_time = expire_time
+        # The UNIX timestamp in milliseconds when the instance expires.
         self.expire_timestamp = expire_timestamp
+        # The ID of the cache refresh instance.
         self.instance_id = instance_id
+        # The name of the cache refresh instance.
         self.instance_name = instance_name
+        # The ISP to which the instance belongs. Valid values: TELECOM.
         self.isp = isp
+        # The cache refresh quota information for the instance.
         self.quota_info = quota_info
+        # The instance status. Valid values: NORMAL for normal, EXHAUSTED for quota exhausted, and EXPIRED for expired.
         self.status = status
+        # The version code of the plan associated with the instance.
         self.version_code = version_code
 
     def validate(self):
@@ -173,7 +187,9 @@ class DescribeIspFlushCacheInstancesResponseBodyIspFlushCacheInstancesQuotaInfo(
         instance_quota: int = None,
         instance_quota_used: int = None,
     ):
+        # The total cache refresh quota available to the instance.
         self.instance_quota = instance_quota
+        # The used cache refresh quota of the instance.
         self.instance_quota_used = instance_quota_used
 
     def validate(self):

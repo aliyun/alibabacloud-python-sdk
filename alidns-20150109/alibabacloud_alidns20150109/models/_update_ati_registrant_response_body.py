@@ -16,9 +16,9 @@ class UpdateAtiRegistrantResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
-        # - **true**: The call was successful.
-        # - **false**: The call failed.
+        # Specifies whether the operation is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):
@@ -66,19 +66,19 @@ class UpdateAtiRegistrantResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The unauthorized operation that was attempted.
+        # The unauthorized action that is attempted.
         self.auth_action = auth_action
-        # The display name of the authorization principal.
+        # The display name of the authorized principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The owner ID of the authorization principal.
+        # The ID of the owner of the authorized principal.
         self.auth_principal_owner_id = auth_principal_owner_id
         # The identity type.
         self.auth_principal_type = auth_principal_type
         # The encoded complete diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The reason for the authentication failure. Valid values:
-        # - ExplicitDeny: explicit deny.
-        # - ImplicitDeny: implicit deny.
+        # The cause of the authentication failure. Valid values:
+        # - ExplicitDeny: Explicitly denied.
+        # - ImplicitDeny: Implicitly denied.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

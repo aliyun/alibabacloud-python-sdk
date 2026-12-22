@@ -16,10 +16,15 @@ class DescribePdnsThreatStatisticsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
+        # The list of Public DNS threat statistics.
         self.data = data
+        # The page number.
         self.page_number = page_number
+        # The number of entries returned per page.
         self.page_size = page_size
+        # The request ID.
         self.request_id = request_id
+        # The total number of entries that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -89,16 +94,27 @@ class DescribePdnsThreatStatisticsResponseBodyData(DaraModel):
         total_count: int = None,
         udp_total_count: int = None,
     ):
+        # The number of DoH threat requests.
         self.doh_total_count = doh_total_count
+        # The number of domain names involved.
         self.domain_count = domain_count
+        # The domain name involved in threat requests.
         self.domain_name = domain_name
+        # The timestamp of the latest threat access in milliseconds.
         self.latest_threat_time = latest_threat_time
+        # The highest threat level in the statistics.
         self.max_threat_level = max_threat_level
+        # The source IP address of the threat request.
         self.source_ip = source_ip
+        # The subdomain name involved in threat requests.
         self.sub_domain = sub_domain
+        # The threat level.
         self.threat_level = threat_level
+        # The threat type.
         self.threat_type = threat_type
+        # The total number of threat requests.
         self.total_count = total_count
+        # The number of UDP threat requests.
         self.udp_total_count = udp_total_count
 
     def validate(self):

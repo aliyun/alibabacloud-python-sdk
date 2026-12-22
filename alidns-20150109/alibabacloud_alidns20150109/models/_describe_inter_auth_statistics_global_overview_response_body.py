@@ -11,9 +11,9 @@ class DescribeInterAuthStatisticsGlobalOverviewResponseBody(DaraModel):
         data: main_models.DescribeInterAuthStatisticsGlobalOverviewResponseBodyData = None,
         request_id: str = None,
     ):
-        # The statistical data.
+        # The list of request volume data.
         self.data = data
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -52,13 +52,13 @@ class DescribeInterAuthStatisticsGlobalOverviewResponseBodyData(DaraModel):
         total_resolve_count: int = None,
         total_resolve_count_trend: int = None,
     ):
-        # The average success ratio.
+        # The average success rate.
         self.avg_success_ratio = avg_success_ratio
-        # The change in the average success ratio compared to the previous statistical period.
+        # The trend of the average success rate.
         self.avg_success_ratio_trend = avg_success_ratio_trend
-        # The total resolve count.
+        # The total number of resolutions.
         self.total_resolve_count = total_resolve_count
-        # The change in the total resolve count compared to the previous statistical period.
+        # The trend of the total number of resolutions.
         self.total_resolve_count_trend = total_resolve_count_trend
 
     def validate(self):

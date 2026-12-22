@@ -20,27 +20,31 @@ class SearchRecursionZonesRequest(DaraModel):
         remark: str = None,
         zone_name: str = None,
     ):
-        # The sort order. Valid values: `asc`: ascending. `desc`: descending.
+        # The sort order. Valid values:
+        # - asc: ascending order.
+        # - desc: descending order.
         self.direction = direction
         # The list of effective scopes.
         self.effective_scopes = effective_scopes
-        # The maximum number of entries to return. Valid values: **1** to **100**. Default value: **20**.
+        # The number of entries to return per query. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
-        # The token to retrieve the next page of results.
+        # The token for the next query.
         self.next_token = next_token
-        # The sort field. Valid values: `UpdateTime`: the update time of the zone. `RecordCount`: the number of DNS records.
+        # The field by which to sort the results. Valid values:
+        # - UpdateTime: update time.
+        # - RecordCount: number of DNS records.
         self.order_by = order_by
-        # The page number. Pages start at **1**. Default value: **1**.
+        # The page number. Pages start from **1**. Default value: **1**.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries to return per page. Valid values: 1 to 100. Default value: 20.
+        # The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The remark for the zone. Fuzzy search is supported.
+        # The description of the address pool. Fuzzy search is supported for the description.
         self.remark = remark
-        # The name of the zone.
+        # The domain name (zone name).
         self.zone_name = zone_name
 
     def validate(self):
@@ -125,9 +129,10 @@ class SearchRecursionZonesRequestEffectiveScopes(DaraModel):
         effective_type: str = None,
         scope: List[str] = None,
     ):
-        # The type of the effective scope. Valid value: `account`.
+        # The effective scope type. Valid values:
+        # - account: account.
         self.effective_type = effective_type
-        # A list of scope values that correspond to the specified `EffectiveType`. For example, if `EffectiveType` is set to `account`, this parameter contains a list of account IDs for users that use recursive resolution.
+        # The list of effective scopes, which corresponds to the effective type. For the account type, this parameter corresponds to the list of account IDs of users who use recursive resolution.
         self.scope = scope
 
     def validate(self):

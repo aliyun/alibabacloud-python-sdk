@@ -17,19 +17,19 @@ class CreateAtiRegistrantResponseBody(DaraModel):
     ):
         # The details of the access denial. This field is returned only when RAM authentication fails.
         self.access_denied_detail = access_denied_detail
-        # The creation time (timestamp).
+        # The creation time. The value is a UNIX timestamp.
         self.create_timestamp = create_timestamp
-        # The name of the real-name registrant.
+        # The name of the real-name verified registrant.
         self.name = name
-        # The ID of the real-name registrant.
+        # The ID of the real-name verified registrant.
         self.registrant_id = registrant_id
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
         # The real-name verification status. Valid values:
         # 
-        # - Approved.
-        # - Pending review.
-        # - Rejected.
+        # - Approved
+        # - Under review
+        # - Rejected
         self.status = status
 
     def validate(self):
@@ -95,19 +95,19 @@ class CreateAtiRegistrantResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The unauthorized operation that was attempted.
+        # The unauthorized action that is attempted.
         self.auth_action = auth_action
-        # The display name of the authorization principal.
+        # The display name of the authorized principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The owner ID of the authorization principal.
+        # The ID of the owner of the authorized principal.
         self.auth_principal_owner_id = auth_principal_owner_id
         # The identity type.
         self.auth_principal_type = auth_principal_type
-        # The encrypted diagnostic message.
+        # The encoded diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The reason for the authentication failure. Valid values:
-        # - ExplicitDeny: explicit deny.
-        # - ImplicitDeny: implicit deny.
+        # The cause of the authentication failure. Valid values:
+        # - ExplicitDeny: Explicitly denied.
+        # - ImplicitDeny: Implicitly denied.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

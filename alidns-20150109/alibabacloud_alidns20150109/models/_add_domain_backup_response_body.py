@@ -15,7 +15,7 @@ class AddDomainBackupResponseBody(DaraModel):
         self.domain_name = domain_name
         # The backup cycle.
         self.period_type = period_type
-        # The unique ID of the request.
+        # The unique request ID.
         self.request_id = request_id
 
     def validate(self):

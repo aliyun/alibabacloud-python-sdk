@@ -15,7 +15,8 @@ class AddCustomLineRequest(DaraModel):
         lang: str = None,
         line_name: str = None,
     ):
-        # The domain name.<props="china">Call the [DescribeDomains](https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c4g.11186623.help-menu-search-29697.d_0) operation to obtain the domain name.<props="intl">Call the [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to obtain the domain name.
+        # The domain name. <props="china">You can call the [DescribeDomains](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains) operation to query domain names.
+        # <props="intl">You can call the [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to query domain names.
         # 
         # This parameter is required.
         self.domain_name = domain_name
@@ -23,10 +24,8 @@ class AddCustomLineRequest(DaraModel):
         # 
         # This parameter is required.
         self.ip_segment = ip_segment
-        # The language of the request and response. Default value: **zh**. Valid values:
-        # 
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # 
         # - **en**: English
         self.lang = lang
         # The name of the custom line.
@@ -88,9 +87,9 @@ class AddCustomLineRequestIpSegment(DaraModel):
         end_ip: str = None,
         start_ip: str = None,
     ):
-        # The end IP address of the segment.
+        # The end IP address of the IP address segment.
         self.end_ip = end_ip
-        # The start IP address of the segment.
+        # The start IP address of the IP address segment.
         self.start_ip = start_ip
 
     def validate(self):

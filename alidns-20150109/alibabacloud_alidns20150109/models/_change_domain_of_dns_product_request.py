@@ -13,32 +13,29 @@ class ChangeDomainOfDnsProductRequest(DaraModel):
         new_domain: str = None,
         user_client_ip: str = None,
     ):
-        # Specifies whether to forcefully attach the domain name.
-        # Valid values:
+        # Specifies whether to forcibly bind the domain name. Valid values:
         # 
-        # - **false**: No
+        # - **false**: No.
+        # - **true**: Yes.
         # 
-        # - **true**: Yes
-        # 
-        # The default value is **false**.
+        # Default value: **false**.
         self.force = force
-        # The ID of the Cloud DNS product.
-        # You can obtain the ID by calling [ListCloudGtmInstances](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0).
+        # The ID of the Alibaba Cloud DNS instance.
+        # <props="china">You can obtain the ID by calling the [ListCloudGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-listcloudgtminstances) operation.
+        # <props="intl">You can obtain the ID by calling the [ListCloudGtmInstances ](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0) operation.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The language of the request and response.
-        # Valid values:
+        # The language of the request and response. Valid values:
         # 
-        # - **zh**: Chinese
+        # - **zh**: Chinese.
+        # - **en**: English.
         # 
-        # - **en**: English
-        # 
-        # The default value is **zh**.
+        # Default value: **zh**.
         self.lang = lang
-        # The domain name that you want to attach. If you leave this parameter empty, the currently attached domain name is detached.
+        # The target domain name to bind. If this parameter is left empty, the domain name is unbound.
         self.new_domain = new_domain
-        # The client IP address.
+        # The IP address of the client.
         self.user_client_ip = user_client_ip
 
     def validate(self):

@@ -25,7 +25,7 @@ class DescribeCloudGtmInstanceConfigAlertResponseBody(DaraModel):
         # 
         # - instance_config: The instance uses a custom alert configuration.
         self.alert_mode = alert_mode
-        # The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \\`ConfigId\\` uniquely identifies an instance configuration.
+        # The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \`ConfigId\` uniquely identifies an instance configuration.
         self.config_id = config_id
         # The ID of the GTM 3.0 instance.
         self.instance_id = instance_id

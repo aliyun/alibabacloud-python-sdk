@@ -17,14 +17,23 @@ class DescribePdnsThreatLogsRequest(DaraModel):
         threat_source_ip: str = None,
         threat_type: str = None,
     ):
+        # The end date of the query. Format: YYYY-MM-DD.
         self.end_date = end_date
+        # The keyword used to query threat log content.
         self.keyword = keyword
+        # Specifies the language of the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
         self.lang = lang
+        # The page number. Pages start from 1.
         self.page_number = page_number
+        # The number of records to return per page in a paging query.
         self.page_size = page_size
+        # The start date of the query. Format: YYYY-MM-DD.
         self.start_date = start_date
+        # Filters results by threat level.
         self.threat_level = threat_level
+        # Filters results by the source IP address of the threat request.
         self.threat_source_ip = threat_source_ip
+        # Filters results by threat type.
         self.threat_type = threat_type
 
     def validate(self):

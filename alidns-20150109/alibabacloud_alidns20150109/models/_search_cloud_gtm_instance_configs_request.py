@@ -19,49 +19,49 @@ class SearchCloudGtmInstanceConfigsRequest(DaraModel):
         schedule_domain_name: str = None,
         schedule_zone_name: str = None,
     ):
-        # The language of the response. Valid values:
+        # The language of the returned results. Valid values:
         # 
-        # - `zh-CN`: Chinese
+        # - zh-CN: Chinese.
         # 
-        # - `en-US` (default): English
+        # - en-US: English. This is the default value.
         self.accept_language = accept_language
-        # The service availability status of the instance configuration. Valid values:
+        # The service availability status of the domain name instance. Valid values:
         # 
-        # - `available`: The service for the GTM access domain is available when the instance configuration is **enabled** and its health status is **Normal** or Alert.
+        # - available: Available. The domain name is **enabled** and its health status is **normal**. The service availability status of the access domain name is **available**.
         # 
-        # - `unavailable`: The service for the GTM access domain is unavailable when the instance configuration is **disabled** or its health status is **Exceptional**.
+        # - unavailable: Unavailable. The domain name is **disabled** or its health status is **exceptional**. The service availability status of the access domain name is **unavailable**.
         self.available_status = available_status
-        # A client-generated token to ensure the idempotence of the request. The token must be unique across requests and can contain up to 64 ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can customize the token value, but you must ensure that it is unique across different requests. The token can be up to 64 ASCII characters in length.
         self.client_token = client_token
-        # The status of the instance configuration. Valid values:
+        # The enablement status of the domain name instance. Valid values:
         # 
-        # - `enable`: Enabled. The intelligent scheduling policy of the GTM instance is in effect.
+        # - enable: The instance is enabled, and the intelligent scheduling policy of the GTM instance takes effect.
         # 
-        # - `disable`: Disabled. The intelligent scheduling policy of the GTM instance is unavailable.
+        # - disable: The instance is disabled, and the intelligent scheduling policy of the GTM instance is unavailable.
         self.enable_status = enable_status
-        # The health status of the instance configuration. Valid values:
+        # The health status of the domain name instance. Valid values:
         # 
-        # - `ok`: Normal. All address pools referenced by the GTM access domain are available.
+        # - ok: Normal. All address pools referenced by the access domain name are available.
         # 
-        # - `ok_alert`: Alert. Some address pools referenced by the GTM access domain are unavailable. In this state, DNS resolution continues for available address pools but stops for unavailable ones.
+        # - ok_alert: Warning. Some address pools referenced by the access domain name are unavailable. In this state, available address pools are resolved normally, and unavailable address pools stop being resolved.
         # 
-        # - `exceptional`: Exceptional. All address pools referenced by the GTM access domain are unavailable. In this case, failover resolution uses the addresses from the non-empty address pool with the smallest sequence number to ensure clients receive a resolution result.
+        # - exceptional: Exceptional. All address pools referenced by the access domain name are unavailable. In this case, addresses from the non-empty address pool with the smallest sequence number referenced by the instance are used for fallback resolution to help clients obtain resolution results as much as possible.
         self.health_status = health_status
-        # The ID of the Global Traffic Manager (GTM) 3.0 instance.
+        # The instance ID of the Global Traffic Manager (GTM) 3.0.
         self.instance_id = instance_id
-        # The page number. Pages start from 1. The default value is 1.
+        # The page number. Pages start from 1. Default value: 1.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries per page for a paged query. The maximum value is **100** and the default value is **20**.
+        # The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # A note for the instance configuration.
+        # The remark of the domain name instance.
         self.remark = remark
-        # The GTM access domain. It is formed by combining the host record (`ScheduleHostname`) with the primary or subdomain name (`ScheduleZoneName`).
+        # The GTM access domain name. The format is the host record of the access domain name (the value of the ScheduleHostname parameter) plus the root domain or subdomain (the value of the ScheduleZoneName parameter).
         self.schedule_domain_name = schedule_domain_name
-        # The primary domain name (for example, `example.com`) or subdomain name (for example, `a.example.com`) of the GTM access domain. This is typically a domain name managed by Alibaba Cloud DNS under the same account that owns the GTM instance.
+        # The root domain (such as example.com) or subdomain (such as a.example.com) of the GTM access domain name. In most cases, this is a domain name hosted in the authoritative resolution of the Alibaba Cloud DNS parse console under the account to which the GTM instance belongs.
         self.schedule_zone_name = schedule_zone_name
 
     def validate(self):

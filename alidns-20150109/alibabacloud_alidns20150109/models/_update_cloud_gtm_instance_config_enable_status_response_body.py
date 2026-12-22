@@ -10,12 +10,10 @@ class UpdateCloudGtmInstanceConfigEnableStatusResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The unique ID of the request.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the operation is successful. Valid values:
-        # 
-        # - **true**: The operation is successful.
-        # 
+        # Indicates whether the operation was successful. Valid values:
+        # - **true**: The operation was successful.
         # - **false**: The operation failed.
         self.success = success
 

@@ -18,11 +18,11 @@ class DescribeDnsGtmLogsResponseBody(DaraModel):
         total_pages: int = None,
     ):
         self.logs = logs
-        # The page number. The value starts from 1. The default value is 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries returned per page. The maximum value is 100. The default value is 20.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The unique request ID.
+        # The request ID.
         self.request_id = request_id
         # The total number of entries.
         self.total_items = total_items

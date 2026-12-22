@@ -17,13 +17,13 @@ class DescribeDomainLogsResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.domain_logs = domain_logs
-        # The page number of the returned page.
+        # The current page number.
         self.page_number = page_number
-        # The number of logs returned on the current page.
+        # The number of log entries returned in the current query.
         self.page_size = page_size
-        # The unique ID of the request.
+        # The unique request ID.
         self.request_id = request_id
-        # The total number of logs.
+        # The total number of log entries.
         self.total_count = total_count
 
     def validate(self):

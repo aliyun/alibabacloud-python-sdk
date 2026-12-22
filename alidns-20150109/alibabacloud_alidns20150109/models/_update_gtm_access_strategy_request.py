@@ -14,19 +14,19 @@ class UpdateGtmAccessStrategyRequest(DaraModel):
         strategy_id: str = None,
         strategy_name: str = None,
     ):
-        # The source of the DNS requests.
+        # The source of the resolution request.
         self.access_lines = access_lines
-        # The ID of the primary address pool collection.
+        # The ID of the primary address pool set.
         self.default_addr_pool_id = default_addr_pool_id
-        # The ID of the failover address pool collection.
+        # The ID of the failover address pool set.
         self.failover_addr_pool_id = failover_addr_pool_id
         # The language.
         self.lang = lang
-        # The ID of the access policy.
+        # The policy ID.
         # 
         # This parameter is required.
         self.strategy_id = strategy_id
-        # The name of the access policy.
+        # The policy name.
         self.strategy_name = strategy_name
 
     def validate(self):

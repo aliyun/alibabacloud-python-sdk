@@ -11,7 +11,7 @@ class AddRspDomainServerHoldStatusForGatewayRequest(DaraModel):
         domain_name: str = None,
         status_msg: str = None,
     ):
-        # An idempotency parameter.
+        # The idempotency parameter.
         # 
         # This parameter is required.
         self.client_token = client_token

@@ -17,29 +17,29 @@ class ListAtiChangeLogsRequest(DaraModel):
         start_timestamp: int = None,
         time_range: str = None,
     ):
-        # The agent ID assigned by CNNIC after real-name authentication. The AgentID serves as the unique identifier that binds the agent to the real-name authenticated registrant.
+        # The agent ID. This ID is allocated by CNNIC after real-name verification. The agent ID serves as the unique identifier that binds the agent to the real-name registrant.
         self.agent_id = agent_id
-        # Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters.
+        # Ensures the idempotence of the request. You can generate a value on your client to ensure that the value is unique across different requests. ClientToken supports only ASCII characters and can be up to 64 characters in length.
         # 
-        # - If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.
+        # - If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
         self.client_token = client_token
         # The end time of the query (timestamp).
         self.end_timestamp = end_timestamp
-        # The operation type of the Operation logs log record, such as modifying an agent.
+        # The operation type of the log record in Operation logs, such as modifying an agent.
         self.operation_type = operation_type
         # The UID of the operator.
         self.operator_account = operator_account
-        # The current page number.
+        # The page number.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries per page in a paged query. Maximum value: 100. Default value: 20.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
         # 
         # This parameter is required.
         self.page_size = page_size
         # The start time of the query (timestamp).
         self.start_timestamp = start_timestamp
-        # Ignore.
+        # This parameter is ignored.
         self.time_range = time_range
 
     def validate(self):

@@ -16,13 +16,21 @@ class DescribeIspFlushCacheTasksRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
+        # The sort order. Valid values: ASC for ascending order and DESC for descending order.
         self.direction = direction
+        # Filters tasks by the domain name to refresh.
         self.domain_name = domain_name
+        # Filters tasks by the ID of the cache refresh instance.
         self.instance_id = instance_id
+        # Filters tasks by Internet service provider (ISP). Valid values: TELECOM (China Telecom).
         self.isp = isp
+        # The language of the returned information. Valid values: zh for Chinese and en for English.
         self.lang = lang
+        # The field by which to sort the task list. Valid values: CREATE_DATE.
         self.order_by = order_by
+        # The page number. Pages start from 1.
         self.page_number = page_number
+        # The number of entries to return on each page.
         self.page_size = page_size
 
     def validate(self):

@@ -10,13 +10,11 @@ class UpdateCloudGtmInstanceConfigAlertResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the operation was successful. Valid values:
-        # 
-        # - **true**: The operation was successful.
-        # 
-        # - **false**: The operation failed.
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

@@ -20,20 +20,20 @@ class ListAtiAgentRegisterInfosResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The details about the access denial. This field is returned only when RAM authentication fails.
+        # The details of the access denial. This field is returned only when RAM authentication fails.
         self.access_denied_detail = access_denied_detail
         self.agent_register_infos = agent_register_infos
-        # The maximum number of records to return in this request.
+        # The maximum number of entries to return for the current request.
         self.max_results = max_results
-        # The token for the next query.
+        # The token that is used to start the next query.
         self.next_token = next_token
-        # The current page number. The start value is 1. Default value: 1.
+        # The number of the page to return. Pages start from page 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page in the Settings for the paging query. Maximum value: **100**. Default value: **20**.
+        # The number of entries returned per page during paging in a paged query. Settings: Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of records.
+        # The total number of entries.
         self.total_items = total_items
         # The total number of pages.
         self.total_pages = total_pages
@@ -330,15 +330,15 @@ class ListAtiAgentRegisterInfosResponseBodyAccessDeniedDetail(DaraModel):
     ):
         # The unauthorized operation that was attempted.
         self.auth_action = auth_action
-        # The display name of the authorization principal.
+        # The display name of the authorized principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The owner ID of the authorization principal.
+        # The ID of the owner of the authorized principal.
         self.auth_principal_owner_id = auth_principal_owner_id
         # The identity type.
         self.auth_principal_type = auth_principal_type
-        # The encrypted complete diagnostic message.
+        # The encoded complete diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The reason for the authentication failure. Valid values:
+        # The cause of the authentication failure. Valid values:
         # - ExplicitDeny: explicit denial.
         # - ImplicitDeny: implicit denial.
         self.no_permission_type = no_permission_type

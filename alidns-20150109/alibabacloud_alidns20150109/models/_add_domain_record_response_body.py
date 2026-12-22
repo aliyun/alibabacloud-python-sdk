@@ -10,9 +10,9 @@ class AddDomainRecordResponseBody(DaraModel):
         record_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the DNS record.
+        # The DNS record ID.
         self.record_id = record_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

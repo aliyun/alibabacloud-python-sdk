@@ -20,23 +20,22 @@ class UpdateCloudGtmInstanceConfigAlertRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # - zh-CN: Chinese
-        # 
-        # - en-US: English
+        # - zh-CN: Chinese.
+        # - en-US: English.
         self.accept_language = accept_language
-        # A list of alert configurations.
+        # The list of alert configurations.
         self.alert_config = alert_config
-        # A list of alert notification groups.
+        # The list of alert notification groups.
         self.alert_group = alert_group
-        # The alert configuration mode for the instance. Valid values:
+        # The alert configuration mode of the instance. Valid values:
         # 
-        # - global: The instance inherits the global alert configuration.
+        # - global: Inherits the instance alert configuration. The instance uses the instance alert configuration.
         # 
-        # - instance_config: The instance uses a custom alert configuration.
+        # - instance_config: Uses a custom alert configuration.
         self.alert_mode = alert_mode
-        # A client-generated token that ensures the idempotence of the request. The client must generate a unique value for this parameter. The token can contain a maximum of 64 ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token. Make sure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.
         self.client_token = client_token
-        # The ID of the domain name instance configuration. A GTM instance can have two configurations for the same access domain name if you configure both A and AAAA records. The ConfigId uniquely identifies a configuration.
+        # The ID of the domain name instance configuration. You can configure both A and AAAA records for the same access domain name and GTM instance. In this case, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.
         self.config_id = config_id
         # The ID of the Global Traffic Manager (GTM) 3.0 instance.
         self.instance_id = instance_id
@@ -113,35 +112,35 @@ class UpdateCloudGtmInstanceConfigAlertRequestAlertConfig(DaraModel):
         notice_type: str = None,
         sms_notice: bool = None,
     ):
-        # Specifies whether to enable DingTalk notifications. Valid values:
+        # Specifies whether to configure DingTalk alert notifications. Valid values:
         # 
-        # - true: Enabled. When an alert is triggered, a DingTalk message is sent.
+        # - true: Configured. A DingTalk notification is sent when an alert event occurs.
         # 
-        # - false: Disabled.
+        # - false: Not configured.
         self.dingtalk_notice = dingtalk_notice
-        # Specifies whether to enable email notifications. Valid values:
+        # Specifies whether to configure email alert notifications. Valid values:
         # 
-        # - true: Enabled. When an alert is triggered, an email is sent.
+        # - true: Configured. An email notification is sent when an alert event occurs.
         # 
-        # - false: Disabled.
+        # - false: Not configured.
         self.email_notice = email_notice
-        # The type of alert event. Valid values:
+        # The alert event type. Valid values:
         # 
         # - addr_alert: The address is unavailable.
         # 
-        # - addr_resume: The address has recovered.
+        # - addr_resume: The address recovers to active.
         # 
-        # - addr_pool_unavailable: The address pool is unavailable.
+        # - addr_pool_unavailable: The IPAM pool is unavailable.
         # 
-        # - addr_pool_available: The address pool has recovered.
+        # - addr_pool_available: The IPAM pool recovers to active.
         self.notice_type = notice_type
-        # Specifies whether to enable text message notifications. Valid values:
+        # Specifies whether to configure SMS alert notifications. Valid values:
         # 
-        # - true: Enabled. When an alert is triggered, a text message is sent.
+        # - true: Configured. An SMS notification is sent when an alert event occurs.
         # 
-        # - false: Disabled.
+        # - false: Not configured.
         # 
-        # Note: Text message notifications are supported only on the China site (aliyun.com).
+        # SMS notifications are supported only on the China site and are not supported on the International site.
         self.sms_notice = sms_notice
 
     def validate(self):

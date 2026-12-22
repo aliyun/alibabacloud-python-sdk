@@ -13,31 +13,31 @@ class UpdateCloudGtmAddressPoolLbStrategyRequest(DaraModel):
         client_token: str = None,
         sequence_lb_strategy_mode: str = None,
     ):
-        # The language of the response. Valid values:
+        # The language in which the response is returned. Valid values:
         # 
-        # - zh-CN: Chinese
+        # - zh-CN: Chinese.
         # 
-        # - en-US (default): English
+        # - en-US: English. This is the default value.
         self.accept_language = accept_language
-        # The load balancing policy for the addresses in the address pool.
+        # The load balancing policy for addresses in the address pool. Valid values:
         # 
-        # - round_robin: Round robin. For each DNS query, all addresses are returned in a rotating order.
+        # - round_robin: Round-robin. Returns all addresses for DNS resolution requests from any source and rotates the order of all addresses each time.
         # 
-        # - sequence: Sequence. The address with the highest priority is returned. Priority is determined by the ordinal number of an address. A smaller ordinal number indicates a higher priority. If an address is unavailable, the address with the next highest priority is returned.
+        # - sequence: Sequential. Returns the address with the smaller sequence number for DNS resolution requests from any source. The sequence number indicates the priority of the address. A smaller sequence number indicates a higher priority. If the address with the smaller sequence number is unavailable, the address with the next smaller sequence number is returned.
         # 
-        # - weight: Weight. DNS queries are resolved based on the weight that you set for each address.
+        # - weight: Weighted. Allows you to set different weights for each address to return addresses based on the weight ratio for DNS resolution queries.
         # 
-        # - source_nearest: Source nearest. This is an intelligent DNS resolution feature. GTM returns an address based on the source of the DNS query. This directs users to the nearest resource.
+        # - source_nearest: Nearest access. Uses the intelligent DNS resolution feature. Global Traffic Manager (GTM) returns different addresses based on the source of the DNS resolution request to achieve nearest access for users.
         self.address_lb_strategy = address_lb_strategy
-        # The unique ID of the address pool.
+        # The ID of the address pool.
         self.address_pool_id = address_pool_id
-        # A client-generated token that is used to ensure the idempotence of the request. The token must be unique for each request and can contain up to 64 ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. The client generates the token and must ensure that it is unique across different requests. The token can be up to 64 ASCII characters in length.
         self.client_token = client_token
-        # The recovery mode when the load balancing policy is \\`sequence\\`.
+        # The service mode for recovering preceding resources when the load balancing policy for addresses is set to sequence. Valid values:
         # 
-        # - preemptive: Preemptive mode. If a higher-priority address recovers, it is used preferentially.
+        # - preemptive: Preemptive mode. When a preceding resource recovers, the address with the smaller sequence number is preferentially used.
         # 
-        # - non_preemptive: Non-preemptive mode. If a higher-priority address recovers, the current address continues to be used.
+        # - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address is still used.
         self.sequence_lb_strategy_mode = sequence_lb_strategy_mode
 
     def validate(self):

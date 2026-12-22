@@ -17,38 +17,32 @@ class DescribeDnsProductInstancesRequest(DaraModel):
         version_code: str = None,
     ):
         # The sorting order. Valid values:
-        # 
-        # - DESC: Descending order. This is the default value.
-        # 
-        # - ASC: Ascending order.
+        # - DESC: descending order. If this parameter is left empty, the instances are sorted in descending order by default. 
+        # - ASC: ascending order.
         self.direction = direction
-        # The type of the domain name. This parameter is not case-sensitive. Valid values:
+        # The domain name type. This parameter is not case-sensitive. Valid values:
         # 
-        # - PUBLIC: authoritative domain name (default)
+        # - PUBLIC: authoritative hosted domain name. Default value.
         # 
-        # - CACHE: authoritative proxy domain name
+        # - CACHE: authoritative proxy domain name.
         self.domain_type = domain_type
         # The language of the response. Valid values:
+        # - zh: Chinese.
+        # - en: English.
         # 
-        # - zh: Chinese
-        # 
-        # - en: English
-        # 
-        # Default value: en
+        # Default value: en.
         self.lang = lang
-        # The field to sort the results by. Valid values:
-        # 
-        # - createDate: Sorts the results by creation time. This is the default value.
-        # 
-        # - expireDate: Sorts the results by expiration time.
+        # The sorting parameter. Valid values:
+        # - createDate: sorts by creation time. If this parameter is left empty, the instances are sorted by creation time by default.
+        # - expireDate: sorts by expiration time.
         self.order_by = order_by
         # The page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries to return on each page. Maximum value: **100**. Default value: **20**.
+        # The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
-        # The client\\"s IP address.
+        # The IP address of the client.
         self.user_client_ip = user_client_ip
-        # The edition code of the Alibaba Cloud DNS instance.
+        # The code of the Alibaba Cloud DNS product.
         self.version_code = version_code
 
     def validate(self):

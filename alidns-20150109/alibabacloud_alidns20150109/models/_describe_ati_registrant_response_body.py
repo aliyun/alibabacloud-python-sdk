@@ -31,35 +31,35 @@ class DescribeAtiRegistrantResponseBody(DaraModel):
         self.cc = cc
         # The city. Default value: Hangzhou.
         self.city = city
-        # The creation time (UNIX timestamp).
+        # The creation time (timestamp).
         self.create_timestamp = create_timestamp
-        # The document number of the registrant. The number can be up to 50 characters in length.
+        # The identity document number of the registrant. The number can be up to 50 characters in length.
         self.document_code = document_code
-        # The document type of the registrant. For more information, see the appendix on document types.
+        # The type of the identity document of the registrant. For more information, see the appendix for identity document types.
         self.document_type = document_type
-        # The email address. The address can be up to 300 characters in length.
+        # The email address. The email address can be up to 300 characters in length.
         self.email = email
         # The name of the registrant. The name can be up to 255 characters in length.
         self.name = name
-        # The phone number of the registrant. The number can be up to 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.
+        # The phone number of the registrant. The phone number can be up to 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.
         self.phone = phone
         # The ID of the real-name verified registrant.
         self.registrant_id = registrant_id
-        # The reason why the real-name verification was rejected.
+        # The reason for real-name verification rejection.
         self.reject_reason = reject_reason
         # The unique request ID.
         self.request_id = request_id
-        # The state or province.
+        # The province or state.
         self.state = state
-        # The real-name verification status. Valid values:
+        # The real-name verification review status. Valid values:
         # 
-        # - Approved.
-        # - Under review.
-        # - Rejected.
+        # - Approved
+        # - Under review
+        # - Rejected
         self.status = status
-        # The street address.
+        # The street.
         self.street = street
-        # The update time (UNIX timestamp).
+        # The update time (timestamp).
         self.update_timestamp = update_timestamp
 
     def validate(self):
@@ -185,19 +185,19 @@ class DescribeAtiRegistrantResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The unauthorized operation that was attempted.
+        # The unauthorized action that was attempted.
         self.auth_action = auth_action
-        # The display name of the authorization principal.
+        # The display name of the authorized principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The owner ID of the authorization principal.
+        # The ID of the owner of the authorized principal.
         self.auth_principal_owner_id = auth_principal_owner_id
         # The identity type.
         self.auth_principal_type = auth_principal_type
-        # The encrypted complete diagnostic message.
+        # The encoded complete diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The reason for the authentication failure. Valid values:
-        # - ExplicitDeny: explicit deny.
-        # - ImplicitDeny: implicit deny.
+        # The cause of the authentication failure. Valid values:
+        # - ExplicitDeny: Explicit denial.
+        # - ImplicitDeny: Implicit denial.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

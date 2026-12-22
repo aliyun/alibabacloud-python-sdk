@@ -12,19 +12,19 @@ class DescribeCloudGtmInstanceConfigFullInfoRequest(DaraModel):
         config_id: str = None,
         instance_id: str = None,
     ):
-        # The language of the response. Valid values:
+        # The language of the returned information. Valid values:
         # 
-        # - zh-CN: Chinese
+        # - zh-CN: Chinese.
         # 
-        # - en-US (default): English
+        # - en-US: English. This is the default value.
         self.accept_language = accept_language
-        # The client token that is used to ensure the idempotence of the request. Generate a unique token for each request. The token can contain a maximum of 64 ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. The client generates the token. Make sure that the token is unique among different requests. The token can be up to 64 ASCII characters in length.
         self.client_token = client_token
-        # The ID of the instance configuration. You can configure both A and AAAA records for the same access domain name and Global Traffic Manager (GTM) instance. In this case, the GTM instance has two configurations. The ConfigId uniquely identifies an instance configuration.
+        # The ID of the domain name instance configuration. You can configure both A and AAAA records for the same access domain name and the same GTM instance at the same time. In this case, two domain name instance configurations are generated for the same GTM instance. The ConfigId uniquely identifies a domain name instance configuration.
         # 
-        # For more information, see [ListCloudGtmInstanceConfigs](https://help.aliyun.com/document_detail/2797349.html).
+        # You can call the [ListCloudGtmInstanceConfigs](https://help.aliyun.com/document_detail/2797349.html) operation to query the ConfigId of a domain name instance.
         self.config_id = config_id
-        # The ID of the Global Traffic Manager 3.0 instance.
+        # The Global Traffic Management (GTM) 3.0 instance ID.
         self.instance_id = instance_id
 
     def validate(self):

@@ -16,15 +16,15 @@ class DescribePdnsRequestStatisticsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of request statistics.
+        # The list of request volume data.
         self.data = data
-        # The page number. The value starts from **1**. The default value is **1**.
+        # The page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries returned per page. The maximum value is **100**. The default value is **20**.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
-        # The unique request ID.
+        # The request ID.
         self.request_id = request_id
-        # The total number of entries.
+        # The total number of entries returned.
         self.total_count = total_count
 
     def validate(self):
@@ -100,19 +100,19 @@ class DescribePdnsRequestStatisticsResponseBodyData(DaraModel):
         v_6http_count: int = None,
         v_6https_count: int = None,
     ):
-        # The total number of DoH requests. This includes the total number of HTTP and HTTPS requests.
+        # The total number of DoH requests. The total number of DoH requests includes the total number of HTTP and HTTPS requests.
         self.doh_total_count = doh_total_count
         # The domain name.
         self.domain_name = domain_name
         # The number of HTTP requests.
         self.http_count = http_count
-        # The number of HTTPS requests. On the Traffic Analysis tab of the Public DNS console, this parameter includes the number of DNS over HTTPS (DoH) requests. Therefore, the number of DoH requests is not separately displayed in the console.
+        # The number of HTTPS requests. However, on the network traffic analysis tab of the Public DNS console, this parameter includes the number of DNS over HTTPS (DoH) requests. Therefore, the number of DoH requests is not displayed separately in the console.
         self.https_count = https_count
         # The number of source IP addresses.
         self.ip_count = ip_count
         # This parameter is not supported in the current version.
         self.max_threat_level = max_threat_level
-        # The subdomain.
+        # The subdomain name.
         self.sub_domain = sub_domain
         # This parameter is not supported in the current version.
         self.threat_count = threat_count

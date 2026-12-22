@@ -22,33 +22,33 @@ class DescribeRecursionRecordResponseBody(DaraModel):
         weight: int = None,
         zone_id: str = None,
     ):
-        # The time when the record was created.
+        # The creation time in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.create_time = create_time
-        # The timestamp that indicates when the record was created.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
-        # The priority of the Mail Exchange (MX) record.
+        # The priority of the MX record.
         self.priority = priority
-        # The record ID.
+        # record ID
         self.record_id = record_id
-        # The remarks.
+        # The remark.
         self.remark = remark
         # The request ID.
         self.request_id = request_id
         # The host record.
         self.rr = rr
-        # The Time to Live (TTL).
+        # ttl
         self.ttl = ttl
-        # The type of the DNS record.
+        # The DNS record type.
         self.type = type
-        # The time when the record was last updated.
+        # The update time in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.update_time = update_time
-        # The timestamp that indicates when the record was last updated.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
-        # The value of the DNS record.
+        # The DNS record value.
         self.value = value
         # The weight.
         self.weight = weight
-        # The zone ID.
+        # zone ID
         self.zone_id = zone_id
 
     def validate(self):

@@ -10,7 +10,9 @@ class CreatePdnsUdpIpSegmentResponseBody(DaraModel):
         request_id: str = None,
         valid_message: str = None,
     ):
+        # The ID of the request.
         self.request_id = request_id
+        # The validation result code returned when the IP address range is created. This parameter is empty if the validation succeeds.
         self.valid_message = valid_message
 
     def validate(self):

@@ -10,7 +10,9 @@ class CreatePdnsAppKeyRequest(DaraModel):
         lang: str = None,
         remark: str = None,
     ):
+        # Specifies the language of the response.
         self.lang = lang
+        # The remark provided when creating the AppKey.
         self.remark = remark
 
     def validate(self):

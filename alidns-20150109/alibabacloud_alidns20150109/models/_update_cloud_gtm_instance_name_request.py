@@ -12,17 +12,17 @@ class UpdateCloudGtmInstanceNameRequest(DaraModel):
         instance_id: str = None,
         instance_name: str = None,
     ):
-        # The language of the response. Valid values:
+        # The language in which the response is returned. Valid values:
         # 
         # - zh-CN: Chinese
         # 
         # - en-US: English
         self.accept_language = accept_language
-        # A client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The token can contain a maximum of 64 ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can customize the token value, but it must be unique across different requests and can be up to 64 ASCII characters in length.
         self.client_token = client_token
-        # The ID of the Global Traffic Manager (GTM) instance.
+        # The GTM instance ID.
         self.instance_id = instance_id
-        # The name of the instance. The value cannot be empty.
+        # The name of the instance. This parameter cannot be left empty.
         self.instance_name = instance_name
 
     def validate(self):

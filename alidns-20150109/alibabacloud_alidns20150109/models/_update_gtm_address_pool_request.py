@@ -27,15 +27,14 @@ class UpdateGtmAddressPoolRequest(DaraModel):
         self.addr_pool_id = addr_pool_id
         # The language.
         self.lang = lang
-        # The minimum number of active addresses in the address pool.
+        # The minimum number of available addresses.
         self.min_available_addr_num = min_available_addr_num
         # The name of the address pool.
         self.name = name
         # The type of the address pool. Valid values:
         # 
-        # - IP: IPv4 addresses
-        # 
-        # - DOMAIN: Domain names
+        # - IP: IPv4 address
+        # - DOMAIN: domain name
         # 
         # This parameter is required.
         self.type = type
@@ -108,14 +107,11 @@ class UpdateGtmAddressPoolRequestAddr(DaraModel):
         # The weight of the address.
         self.lba_weight = lba_weight
         # The mode. Valid values:
-        # 
-        # - **SMART**: Intelligent return
-        # 
-        # - **ONLINE**: Always online
-        # 
-        # - **OFFLINE**: Always offline
+        # - **SMART**: intelligent return
+        # - **ONLINE**: always online
+        # - **OFFLINE**: always offline
         self.mode = mode
-        # The address.
+        # The address in the address pool.
         self.value = value
 
     def validate(self):

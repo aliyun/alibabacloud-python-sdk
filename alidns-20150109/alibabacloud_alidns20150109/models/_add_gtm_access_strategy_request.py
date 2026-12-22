@@ -14,17 +14,15 @@ class AddGtmAccessStrategyRequest(DaraModel):
         lang: str = None,
         strategy_name: str = None,
     ):
-        # The source of the DNS requests.
+        # The source of the resolution request.
         # 
         # This parameter is required.
         self.access_lines = access_lines
-        # The ID of the primary address pool collection.
+        # The ID of the primary address pool set.
         # 
         # This parameter is required.
         self.default_addr_pool_id = default_addr_pool_id
-        # The ID of the failover address pool collection.
-        # 
-        # If a failover address pool collection is not configured, set this parameter to **EMPTY**.
+        # The ID of the failover address pool set. If no failover address pool set is configured, set this parameter to **EMPTY**.
         # 
         # This parameter is required.
         self.failover_addr_pool_id = failover_addr_pool_id

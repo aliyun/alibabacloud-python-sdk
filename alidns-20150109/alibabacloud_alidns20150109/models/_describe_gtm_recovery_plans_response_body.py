@@ -17,14 +17,14 @@ class DescribeGtmRecoveryPlansResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The page number of the returned page. Pages start from **1**. The default value is **1**.
+        # The current page number. The starting value is **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries returned on each page. The maximum value is **100**. The default value is **20**.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
         self.recovery_plans = recovery_plans
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries.
+        # The total number of items.
         self.total_items = total_items
         # The total number of pages.
         self.total_pages = total_pages

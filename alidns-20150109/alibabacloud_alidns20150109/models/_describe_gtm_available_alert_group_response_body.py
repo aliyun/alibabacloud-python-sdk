@@ -10,7 +10,7 @@ class DescribeGtmAvailableAlertGroupResponseBody(DaraModel):
         available_alert_group: str = None,
         request_id: str = None,
     ):
-        # The available alert contact groups.
+        # The available alert groups.
         self.available_alert_group = available_alert_group
         # The unique request ID.
         self.request_id = request_id

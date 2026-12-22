@@ -11,8 +11,11 @@ class UpdateAppKeyStateRequest(DaraModel):
         lang: str = None,
         state: str = None,
     ):
+        # The ID of the public DNS AppKey to query or operate.
         self.app_key_id = app_key_id
+        # Specifies the language for requests and responses. Valid values: zh for Chinese, en for English. Default value: zh.
         self.lang = lang
+        # The target status of the AppKey. Valid values: OPENED indicates that the AppKey is enabled, and CLOSED indicates that the AppKey is disabled.
         self.state = state
 
     def validate(self):

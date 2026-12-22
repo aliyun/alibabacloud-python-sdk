@@ -23,58 +23,48 @@ class AddGtmMonitorRequest(DaraModel):
         # 
         # This parameter is required.
         self.addr_pool_id = addr_pool_id
-        # The number of consecutive failed health checks.
+        # The number of consecutive failures.
         # 
         # This parameter is required.
         self.evaluation_count = evaluation_count
-        # The health check interval. Unit: seconds. The value must be 60.
+        # The health check interval. Unit: seconds. Valid value: 60.
         # 
         # This parameter is required.
         self.interval = interval
-        # The list of monitoring nodes.
+        # The list of monitoring city nodes.
         # 
         # This parameter is required.
         self.isp_city_node = isp_city_node
         # The language.
         self.lang = lang
-        # The extended information. You must pass parameters based on the value of ProtocolType:
+        # The extension information. Pass parameters based on the protocol:
         # 
-        # For HTTP and HTTPS:
+        # HTTP and HTTPS:
         # 
-        # - port: The health check port.
+        # - port: the Health Check Port.
+        # - failureRate: the failed rate.
+        # - code: the return code. A value greater than this is considered abnormal. Valid values: 400 and 500.
+        # - host: the host Settings.
+        # - path: the URL path.
         # 
-        # - failureRate: The failure rate.
+        # PING:
         # 
-        # - code: The return code. A response with a status code greater than this value is considered abnormal. Valid values: 400 and 500.
+        # - packetNum: the number of ping packets.
+        # - packetLossRate: the packet loss rate.
+        # - failureRate: the failed rate.
         # 
-        # - host: The host settings.
+        # TCP:
         # 
-        # - path: The URL path.
-        # 
-        # For PING:
-        # 
-        # - packetNum: The number of ping packets.
-        # 
-        # - packetLossRate: The packet loss rate.
-        # 
-        # - failureRate: The failure rate.
-        # 
-        # For TCP:
-        # 
-        # - port: The health check port.
-        # 
-        # - failureRate: The failure rate.
+        # - port: the Health Check Port.
+        # - failureRate: the failed rate.
         # 
         # This parameter is required.
         self.monitor_extend_info = monitor_extend_info
-        # The health check protocol. Valid values:
+        # The protocol used for the health check. Valid values:
         # 
         # - HTTP
-        # 
         # - HTTPS
-        # 
         # - PING
-        # 
         # - TCP
         # 
         # This parameter is required.
@@ -162,13 +152,12 @@ class AddGtmMonitorRequestIspCityNode(DaraModel):
     ):
         # The city code.
         # 
-        # For more information about the valid values, see the response of the DescribeGtmMonitorAvailableConfig operation.
+        # For valid values, refer to the response data of the DescribeGtmMonitorAvailableConfig operation.
         self.city_code = city_code
-        # For more information about the valid values, see the response of the DescribeGtmMonitorAvailableConfig operation.
+        # For valid values, refer to the response data of the DescribeGtmMonitorAvailableConfig operation.
         # 
-        # - If GroupType is set to Border Gateway Protocol (BGP) or Overseas, you do not need to specify IspCityNode.N.IspCode. The default value is 465.
-        # 
-        # - If GroupType is not set to BGP or Overseas, you must specify IspCityNode.N.IspCode. The value of IspCityNode.N.IspCode must be consistent with the value of IspCityNode.N.CityCode.
+        # - If GroupType is set to BGP or Overseas, IspCityNode.N.IspCode is optional and defaults to 465.
+        # - If GroupType is not set to BGP or Overseas, IspCityNode.N.IspCode is required and must be used in combination with IspCityNode.N.CityCode.
         self.isp_code = isp_code
 
     def validate(self):

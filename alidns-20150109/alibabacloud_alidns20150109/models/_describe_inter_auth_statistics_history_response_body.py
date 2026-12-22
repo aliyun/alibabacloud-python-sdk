@@ -13,9 +13,9 @@ class DescribeInterAuthStatisticsHistoryResponseBody(DaraModel):
         data: List[main_models.DescribeInterAuthStatisticsHistoryResponseBodyData] = None,
         request_id: str = None,
     ):
-        # An array of data objects.
+        # The list of returned data.
         self.data = data
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -63,21 +63,21 @@ class DescribeInterAuthStatisticsHistoryResponseBodyData(DaraModel):
         timestamp: int = None,
         zone_name: str = None,
     ):
-        # The request count.
+        # The number of requests.
         self.count = count
         # The domain name.
         self.domain_name = domain_name
-        # The DNS query protocol.
+        # The protocol type of the DNS resolution query request:
         # 
         # - UDP
         # 
         # - TCP
         self.protocol = protocol
-        # The query type.
+        # The request record type.
         self.qtype = qtype
-        # The success rate or ratio.
+        # The success rate or proportion.
         self.ratio = ratio
-        # The timestamp of the data point in milliseconds.
+        # The statistical timestamp. Unit: milliseconds.
         self.timestamp = timestamp
         # The zone name.
         self.zone_name = zone_name

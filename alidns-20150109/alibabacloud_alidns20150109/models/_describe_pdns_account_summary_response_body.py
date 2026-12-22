@@ -11,7 +11,9 @@ class DescribePdnsAccountSummaryResponseBody(DaraModel):
         data: main_models.DescribePdnsAccountSummaryResponseBodyData = None,
         request_id: str = None,
     ):
+        # The overview of Public DNS user data.
         self.data = data
+        # The unique request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -53,12 +55,19 @@ class DescribePdnsAccountSummaryResponseBodyData(DaraModel):
         total_count: int = None,
         user_id: int = None,
     ):
+        # The number of domain names.
         self.domain_count = domain_count
+        # The number of HTTP requests.
         self.http_count = http_count
+        # The number of HTTPS requests.
         self.https_count = https_count
+        # The number of subdomains.
         self.sub_domain_count = sub_domain_count
+        # The number of threats.
         self.threat_count = threat_count
+        # The total number of requests.
         self.total_count = total_count
+        # The Alibaba Cloud account ID.
         self.user_id = user_id
 
     def validate(self):

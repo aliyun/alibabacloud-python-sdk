@@ -11,10 +11,15 @@ class UpdateIspFlushCacheInstanceConfigRequest(DaraModel):
         instance_name: str = None,
         lang: str = None,
     ):
+        # The ID of the cache refresh instance to modify.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The new name of the instance.
+        # 
         # This parameter is required.
         self.instance_name = instance_name
+        # The language of the response. Valid values: zh: Chinese, en: English.
         self.lang = lang
 
     def validate(self):

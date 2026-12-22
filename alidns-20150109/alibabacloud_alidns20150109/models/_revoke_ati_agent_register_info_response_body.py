@@ -12,11 +12,13 @@ class RevokeAtiAgentRegisterInfoResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial. This field is returned only when RAM authentication fails.
+        # The details of the access denial. This field is returned only when RAM authentication fails.
         self.access_denied_detail = access_denied_detail
         # The unique request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: `true`: The request was successful. `false`: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):
@@ -64,17 +66,17 @@ class RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The unauthorized operation that was attempted.
+        # The unauthorized action that was attempted.
         self.auth_action = auth_action
-        # The display name of the authorization principal.
+        # The display name of the principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The owner ID of the authorization principal.
+        # The ID of the principal owner.
         self.auth_principal_owner_id = auth_principal_owner_id
         # The identity type.
         self.auth_principal_type = auth_principal_type
-        # The encrypted complete diagnostic message.
+        # The encoded full diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The reason for the authentication failure. Valid values:
+        # The cause of the authentication failure. Valid values:
         # - ExplicitDeny: Explicit deny.
         # - ImplicitDeny: Implicit deny.
         self.no_permission_type = no_permission_type

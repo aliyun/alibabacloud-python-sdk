@@ -23,9 +23,9 @@ class DescribeDnsGtmMonitorConfigResponseBody(DaraModel):
         update_time: str = None,
         update_timestamp: int = None,
     ):
-        # The time when the configuration was created.
+        # The creation time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.create_time = create_time
-        # The timestamp that indicates when the configuration was created.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
         # The number of consecutive failures.
         self.evaluation_count = evaluation_count
@@ -34,75 +34,53 @@ class DescribeDnsGtmMonitorConfigResponseBody(DaraModel):
         self.isp_city_nodes = isp_city_nodes
         # The ID of the health check configuration.
         self.monitor_config_id = monitor_config_id
-        # The extended information. The parameters vary by protocol.
+        # The extended information. This includes the parameters required for health checks of different protocols:
         # 
-        # - For HTTP and HTTPS:
+        # - HTTP(S):
         # 
-        #   - port: The health check port.
+        # 	- port: Health Check Port.
+        # 	- host: the host setting.
+        # 	- path: the URL path.
+        # 	- code: the return code threshold.
+        # 	- failureRate: the failure rate.
+        # 	- sni: specifies whether to enable SNI. This parameter applies only to the HTTPS protocol.
+        # 	    - true: enabled.
+        # 	    - false: disabled.
+        # 	- nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:
+        # 	    - IPV4
+        # 	    - IPV6
         # 
-        #   - host: The Host header.
+        # - PING:
         # 
-        #   - path: The URL path.
+        # 	- failureRate: the failure rate.
+        # 	- packetNum: the number of ping packets.
+        # 	- packetLossRate: the ping packet loss rate.
+        # 	- nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:
+        # 	    - IPV4
+        # 	    - IPV6
         # 
-        #   - code: The expected HTTP status code.
+        # - TCP:
         # 
-        #   - failureRate: The failure rate.
-        # 
-        #   - sni: Specifies whether to enable Server Name Indication (SNI). This parameter is valid only when the protocol is set to HTTPS.
-        # 
-        #     - true: enables SNI.
-        # 
-        #     - false: disables SNI.
-        # 
-        #   - nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.
-        # 
-        #     - IPV4
-        # 
-        #     - IPV6
-        # 
-        # - For PING:
-        # 
-        #   - failureRate: The failure rate.
-        # 
-        #   - packetNum: The number of ping packets.
-        # 
-        #   - packetLossRate: The packet loss rate.
-        # 
-        #   - nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.
-        # 
-        #     - IPV4
-        # 
-        #     - IPV6
-        # 
-        # - For TCP:
-        # 
-        #   - port: The health check port.
-        # 
-        #   - failureRate: The failure rate.
-        # 
-        #   - nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.
-        # 
-        #     - IPV4
-        # 
-        #     - IPV6
+        # 	- port: Health Check Port.
+        # 	- failureRate: the failure rate.
+        # 	- nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:
+        # 	    - IPV4
+        # 	    - IPV6
         self.monitor_extend_info = monitor_extend_info
         # The health check protocol. Valid values:
         # 
         # - HTTP
-        # 
         # - HTTPS
-        # 
         # - PING
-        # 
         # - TCP
         self.protocol_type = protocol_type
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The timeout period. Unit: milliseconds.
         self.timeout = timeout
-        # The time when the configuration was last updated.
+        # The update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.update_time = update_time
-        # The timestamp that indicates when the configuration was last updated.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
 
     def validate(self):

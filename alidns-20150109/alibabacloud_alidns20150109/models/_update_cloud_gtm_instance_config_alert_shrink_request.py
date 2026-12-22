@@ -17,23 +17,22 @@ class UpdateCloudGtmInstanceConfigAlertShrinkRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # - zh-CN: Chinese
-        # 
-        # - en-US: English
+        # - zh-CN: Chinese.
+        # - en-US: English.
         self.accept_language = accept_language
-        # A list of alert configurations.
+        # The list of alert configurations.
         self.alert_config_shrink = alert_config_shrink
-        # A list of alert notification groups.
+        # The list of alert notification groups.
         self.alert_group_shrink = alert_group_shrink
-        # The alert configuration mode for the instance. Valid values:
+        # The alert configuration mode of the instance. Valid values:
         # 
-        # - global: The instance inherits the global alert configuration.
+        # - global: Inherits the instance alert configuration. The instance uses the instance alert configuration.
         # 
-        # - instance_config: The instance uses a custom alert configuration.
+        # - instance_config: Uses a custom alert configuration.
         self.alert_mode = alert_mode
-        # A client-generated token that ensures the idempotence of the request. The client must generate a unique value for this parameter. The token can contain a maximum of 64 ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token. Make sure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.
         self.client_token = client_token
-        # The ID of the domain name instance configuration. A GTM instance can have two configurations for the same access domain name if you configure both A and AAAA records. The ConfigId uniquely identifies a configuration.
+        # The ID of the domain name instance configuration. You can configure both A and AAAA records for the same access domain name and GTM instance. In this case, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.
         self.config_id = config_id
         # The ID of the Global Traffic Manager (GTM) 3.0 instance.
         self.instance_id = instance_id

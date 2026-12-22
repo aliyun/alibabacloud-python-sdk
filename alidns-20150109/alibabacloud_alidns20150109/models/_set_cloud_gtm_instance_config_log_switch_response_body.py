@@ -12,11 +12,9 @@ class SetCloudGtmInstanceConfigLogSwitchResponseBody(DaraModel):
     ):
         # The unique request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful:
-        # 
-        # - **true**: The operation was successful.
-        # 
-        # - **false**: The operation failed.
+        # Indicates whether the operation was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

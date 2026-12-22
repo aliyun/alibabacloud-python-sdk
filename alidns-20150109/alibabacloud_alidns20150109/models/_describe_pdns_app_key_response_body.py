@@ -11,7 +11,9 @@ class DescribePdnsAppKeyResponseBody(DaraModel):
         app_key: main_models.DescribePdnsAppKeyResponseBodyAppKey = None,
         request_id: str = None,
     ):
+        # The details of the Public DNS AppKey.
         self.app_key = app_key
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -52,11 +54,17 @@ class DescribePdnsAppKeyResponseBodyAppKey(DaraModel):
         remark: str = None,
         state: str = None,
     ):
+        # The ID of the Public DNS AppKey.
         self.app_key_id = app_key_id
+        # The AppKey secret used to call Public DNS. Keep it secure.
         self.app_key_secret = app_key_secret
+        # The time when the AppKey was created. The time is in UTC+8 and formatted as yyyy-MM-dd HH:mm:ss.
         self.create_date = create_date
+        # The timestamp of when the AppKey was created, in milliseconds.
         self.create_timestamp = create_timestamp
+        # The remark specified when the AppKey was created or modified.
         self.remark = remark
+        # The status of the AppKey. Valid values: OPENED: Enabled. CLOSED: Disabled.
         self.state = state
 
     def validate(self):

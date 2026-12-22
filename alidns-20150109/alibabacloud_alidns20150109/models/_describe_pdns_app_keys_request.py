@@ -9,6 +9,7 @@ class DescribePdnsAppKeysRequest(DaraModel):
         self,
         lang: str = None,
     ):
+        # Specifies the language for the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
         self.lang = lang
 
     def validate(self):

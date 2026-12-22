@@ -28,97 +28,72 @@ class AddDnsGtmAddressPoolRequest(DaraModel):
         # 
         # This parameter is required.
         self.addr = addr
-        # The number of consecutive failed health checks.
+        # The number of consecutive health check failures.
         self.evaluation_count = evaluation_count
-        # The instance ID.
-        # <props="intl">Call [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances) to obtain the instance ID.
+        # The instance ID. <props="china">You can obtain the instance ID by calling the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances) operation.
+        # <props="intl">You can obtain the instance ID by calling the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0) operation.
         # 
         # This parameter is required.
         self.instance_id = instance_id
         # The health check interval. Unit: seconds.
         self.interval = interval
-        # The list of health check nodes. If MonitorStatus is set to OPEN, you must specify at least one valid health check node.
+        # The list of monitoring nodes in cities. When MonitorStatus is set to OPEN, at least one valid node must be configured in the node list.
         self.isp_city_node = isp_city_node
-        # The language of some returned parameters. Default value: en. Valid values: en, zh, and ja.
+        # The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.
         self.lang = lang
         # The load balancing policy. Valid values:
         # 
         # - ALL_RR: returns all addresses.
-        # 
-        # - RATIO: returns addresses by weight.
+        # - RATIO: returns addresses based on weights.
         # 
         # This parameter is required.
         self.lba_strategy = lba_strategy
-        # The extended information. This parameter is a JSON string. The required parameters vary based on the health check protocol:
+        # The extension information, which includes the parameters required for health checks of different protocols:
+        # - HTTP or HTTPS:
         # 
-        # - HTTP and HTTPS:
-        # 
-        #   - port: The health check port.
-        # 
-        #   - host: The host settings.
-        # 
-        #   - path: The URL path.
-        # 
-        #   - code: The return code. A response with a status code greater than this value is considered abnormal. Valid values: 400 and 500.
-        # 
-        #   - failureRate: The failure rate.
-        # 
-        #   - sni: Specifies whether to enable Server Name Indication (SNI). This parameter is available only for the HTTPS protocol.
-        # 
-        #     - true: Enable SNI.
-        # 
-        #     - Other values: Disable SNI.
-        # 
-        #   - nodeType: The type of the health check node when the address pool type is DOMAIN. Valid values:
-        # 
-        #     - IPV4
-        # 
-        #     - IPV6
+        # 	- port: Health Check Port.
+        # 	- host: Host Settings.
+        # 	- path: the URL path.
+        # 	- code: the return code. A value greater than this return code is considered abnormal. Valid values: 400 and 500.
+        # 	- failureRate: the failed rate.
+        # 	- sni: specifies whether to enable Server Name Indication (SNI). This parameter is only used for the HTTPS protocol. Valid values:
+        # 	    - true: enables SNI.
+        # 	    - Other values: disables SNI.
+        # 	- nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:
+        # 	    - IPV4
+        # 	    - IPV6
         # 
         # - PING:
         # 
-        #   - failureRate: The failure rate.
-        # 
-        #   - packetNum: The number of ping packets.
-        # 
-        #   - packetLossRate: The packet loss rate.
-        # 
-        #   - nodeType: The type of the health check node when the address pool type is DOMAIN. Valid values:
-        # 
-        #     - IPV4
-        # 
-        #     - IPV6
+        # 	- failureRate: the failed rate.
+        # 	- packetNum: the number of ping packets.
+        # 	- packetLossRate: the packet loss rate threshold.
+        # 	- nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:
+        # 	    - IPV4
+        # 	    - IPV6
         # 
         # - TCP:
         # 
-        #   - port: The health check port.
-        # 
-        #   - failureRate: The failure rate.
-        # 
-        #   - nodeType: The type of the health check node when the address pool type is DOMAIN. Valid values:
-        # 
-        #     - IPV4
-        # 
-        #     - IPV6
+        # 	- port: Health Check Port.
+        # 	- failureRate: the failed rate.
+        # 	- nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:
+        # 	    - IPV4
+        # 	    - IPV6
         self.monitor_extend_info = monitor_extend_info
-        # The status of the health check feature. Default value: CLOSE. If you set this parameter to OPEN, the health check configuration is verified. Otherwise, the configuration is ignored.
+        # The enabling status of health checks. Default value: CLOSE. If this parameter is set to OPEN, the health check configuration is verified. Otherwise, the configuration is discarded. Valid values:
         # 
-        # - OPEN: enabled
-        # 
-        # - CLOSE: disabled
+        # - OPEN: enabled.
+        # - CLOSE: shutdown.
         self.monitor_status = monitor_status
         # The name of the address pool.
         # 
         # This parameter is required.
         self.name = name
-        # The health check protocol. Valid values:
+        # The protocol used for health checks. Valid values:
         # 
         # - HTTP
-        # 
         # - HTTPS
-        # 
         # - PING
-        # 
         # - TCP
         self.protocol_type = protocol_type
         # The timeout period. Unit: milliseconds.
@@ -126,9 +101,7 @@ class AddDnsGtmAddressPoolRequest(DaraModel):
         # The type of the address pool. Valid values:
         # 
         # - IPV4: IPv4 address
-        # 
         # - IPV6: IPv6 address
-        # 
         # - DOMAIN: domain name
         # 
         # This parameter is required.
@@ -249,12 +222,12 @@ class AddDnsGtmAddressPoolRequestIspCityNode(DaraModel):
         city_code: str = None,
         isp_code: str = None,
     ):
-        # The city code. If MonitorStatus is set to OPEN, CityCode is required.
+        # The code of the city. When MonitorStatus is set to OPEN, CityCode cannot be empty.
         # 
-        # For information about the valid values, see the response of the DescribeDnsGtmMonitorAvailableConfig operation.
+        # For specific valid values, refer to the response data of the DescribeDnsGtmMonitorAvailableConfig operation.
         self.city_code = city_code
-        # If MonitorStatus is set to OPEN, IspCode is required.
-        # For information about the valid values, see the response of the DescribeDnsGtmMonitorAvailableConfig operation.
+        # The code of the ISP. When MonitorStatus is set to OPEN, IspCode cannot be empty.
+        # For specific valid values, refer to the response data of the DescribeDnsGtmMonitorAvailableConfig operation.
         self.isp_code = isp_code
 
     def validate(self):
@@ -296,33 +269,27 @@ class AddDnsGtmAddressPoolRequestAddr(DaraModel):
         # 
         # This parameter is required.
         self.addr = addr
-        # The source region of the address. This parameter is a JSON string.
+        # The attribution information of the address, in JSON string format.
         # 
-        # - lineCode: The line code of the source region.
-        # 
-        # - lineCodeRectifyType: The rectification type for the line code. Default value: AUTO.
-        # 
-        #   - NO_NEED: No rectification is performed.
-        # 
-        #   - RECTIFIED: The line code is rectified.
-        # 
-        #   - AUTO: The line code is automatically rectified.
+        # - lineCode: the code of the line to which the address belongs.
+        # - lineCodeRectifyType: the rectification type of the line to which the address belongs. Default value: AUTO. Valid values:
+        #     - NO_NEED: no rectification.
+        #     - RECTIFIED: rectified.
+        #     - AUTO: automatic rectification.
         # 
         # This parameter is required.
         self.attribute_info = attribute_info
-        # The weight.
+        # The weight of the address.
         self.lba_weight = lba_weight
-        # The mode. Valid values:
+        # The mode of the address. Valid values:
         # 
-        # - SMART: smart return
-        # 
-        # - ONLINE: always online
-        # 
-        # - OFFLINE: always offline
+        # - SMART: intelligent return.
+        # - ONLINE: always online.
+        # - OFFLINE: always offline.
         # 
         # This parameter is required.
         self.mode = mode
-        # The remarks.
+        # The description of the address.
         self.remark = remark
 
     def validate(self):

@@ -16,7 +16,7 @@ class UpdateRecursionRecordWeightEnableStatusRequest(DaraModel):
     ):
         # A client token that is used to ensure the idempotence of a request. The client generates the value of this parameter. The value must be unique for each request and can be up to 64 ASCII characters in length.
         self.client_token = client_token
-        # Specifies whether to enable the weight algorithm. Valid values: \\*\\*enable\\*\\* and \\*\\*disable\\*\\*.
+        # Specifies whether to enable the weight algorithm. Valid values: \*\*enable\*\* and \*\*disable\*\*.
         self.enable_status = enable_status
         # The DNS resolution line. The default value is **default**. For more information, see [DNS resolution lines](https://help.aliyun.com/document_detail/29807.html).
         # 
@@ -32,7 +32,7 @@ class UpdateRecursionRecordWeightEnableStatusRequest(DaraModel):
         self.request_source = request_source
         # The host record.
         self.rr = rr
-        # The type of the DNS record. The following types are supported: \\*\\*A\\*\\*, which maps a domain name to an IPv4 address. \\*\\*AAAA\\*\\*, which maps a domain name to an IPv6 address. \\*\\*CNAME\\*\\*, an alias record that points a domain name to another domain name. \\*\\*MX\\*\\*, a mail exchanger record that points a domain name to a mail server address. \\*\\*TXT\\*\\*, an arbitrary, human-readable text DNS record. \\*\\*SRV\\*\\*, a service record that identifies a server that provides a specific service, commonly used for directory management in Microsoft systems.
+        # The type of the DNS record. The following types are supported: \*\*A\*\*, which maps a domain name to an IPv4 address. \*\*AAAA\*\*, which maps a domain name to an IPv6 address. \*\*CNAME\*\*, an alias record that points a domain name to another domain name. \*\*MX\*\*, a mail exchanger record that points a domain name to a mail server address. \*\*TXT\*\*, an arbitrary, human-readable text DNS record. \*\*SRV\*\*, a service record that identifies a server that provides a specific service, commonly used for directory management in Microsoft systems.
         self.type = type
         # The zone ID for the domain name.
         # 

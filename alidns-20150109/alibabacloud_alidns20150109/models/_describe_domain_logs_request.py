@@ -16,33 +16,30 @@ class DescribeDomainLogsRequest(DaraModel):
         type: str = None,
         end_date: str = None,
     ):
-        # The ID of the domain name group. If you do not specify this parameter, all groups are queried.
+        # The ID of the domain name group. If this parameter is left empty, all groups are queried.
         self.group_id = group_id
-        # The keyword for the query. A case-insensitive \\`contains\\` search is performed.
+        # The keyword. The search is performed in the "%KeyWord%" format and is case-insensitive.
         self.key_word = key_word
-        # The language of the request and response.
-        # 
+        # The language of the request and response messages.
         # - **zh**: Chinese
-        # 
         # - **en**: English
         # 
-        # The default value is **zh**.
+        # Default value: **zh**.
         self.lang = lang
-        # The number of the page to return. The value starts from **1**. The default value is **1**.
+        # The page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries to return on each page. The maximum value is **100**. The default value is **20**.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
-        # The start date. The format is **YYYY-MM-DD**.
+        # The start time. Format: **YYYY-MM-DD**.
         self.start_date = start_date
-        # The type of content to query.
+        # The content type to query.
         # 
-        # - domain: domain name
+        # - domain: Domain name
+        # - slavedns: Secondary DNS
         # 
-        # - slavedns: secondary DNS
-        # 
-        # If you do not specify this parameter, all types are queried.
+        # If this parameter is left empty, all types are queried.
         self.type = type
-        # The end date. The format is **YYYY-MM-DD**.
+        # The end time. Format: **YYYY-MM-DD**.
         self.end_date = end_date
 
     def validate(self):

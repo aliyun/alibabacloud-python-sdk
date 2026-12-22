@@ -12,18 +12,16 @@ class DescribeDnsCacheDomainsRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The keyword. The search is performed in the \\`%Keyword%\\` format. The search is case-insensitive.
+        # The keyword. The search is performed in the "%Keyword%" pattern and is case-insensitive.
         self.keyword = keyword
-        # The language of the request and response. Valid values:
-        # 
-        # - **zh**: Chinese
-        # 
-        # - **en**: English
-        #   The default value is **zh**.
+        # Specifies the language type for requests and responses. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
+        # Default value: **zh**.
         self.lang = lang
-        # The page number. The value starts from 1. The default value is 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page for paged queries. The maximum value is **100**. The default value is **20**.
+        # The paging Settings for the number of entries per page during a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
 
     def validate(self):

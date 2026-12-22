@@ -18,15 +18,15 @@ class DescribeGtmInstanceAddressPoolsResponseBody(DaraModel):
         total_pages: int = None,
     ):
         self.addr_pools = addr_pools
-        # The page number of the returned page.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries returned per page.
+        # The paging Settings that specify the number of entries per page for a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_items = total_items
-        # The total number of pages returned.
+        # The total number of pages.
         self.total_pages = total_pages
 
     def validate(self):

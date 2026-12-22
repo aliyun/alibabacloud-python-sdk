@@ -23,23 +23,25 @@ class CreateAtiAgentRegisterInfoShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.agent_display_name = agent_display_name
-        # The endpoint domain name through which the agent provides services.
+        # The domain name of the endpoint that the agent uses to provide external services.
         # 
         # This parameter is required.
         self.agent_host = agent_host
+        # The subdomain of the agent endpoint. This is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.
         self.agent_sub_host = agent_sub_host
         # The version of the agent.
         # 
         # This parameter is required.
         self.agent_version = agent_version
-        # Provides idempotency. Within 3 minutes, the same value takes effect only once.
+        # Ensures idempotency. The same value takes effect only once within 3 minutes.
         self.client_token = client_token
+        # The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.
         self.domain_mode = domain_mode
         # The endpoint information of the agent.
         # 
         # This parameter is required.
         self.endpoints_shrink = endpoints_shrink
-        # The ID of the verified registrant. Obtain this ID by invoking the identity verification API operation or from the ATS console.
+        # The ID of the real-name verified registrant. Obtain this ID by calling the real-name verification API operation or from the ATS console.
         # 
         # This parameter is required.
         self.registrant_id = registrant_id

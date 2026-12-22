@@ -15,15 +15,15 @@ class UpdateRspDomainServerProhibitStatusForGatewayOteRequest(DaraModel):
         delete_status_list: List[main_models.UpdateRspDomainServerProhibitStatusForGatewayOteRequestDeleteStatusList] = None,
         domain_name: str = None,
     ):
-        # List of domain name statuses to add.
+        # The list of domain statuses to add.
         self.add_status_list = add_status_list
-        # Idempotency token.
+        # The idempotency parameter.
         # 
         # This parameter is required.
         self.client_token = client_token
-        # List of domain name statuses to remove.
+        # The list of domain statuses to delete.
         self.delete_status_list = delete_status_list
-        # Domain name.
+        # The domain name.
         # 
         # This parameter is required.
         self.domain_name = domain_name
@@ -89,9 +89,9 @@ class UpdateRspDomainServerProhibitStatusForGatewayOteRequestDeleteStatusList(Da
         status: str = None,
         status_msg: str = None,
     ):
-        # Domain name status.
+        # The domain status.
         self.status = status
-        # Description of the status.
+        # The status description.
         self.status_msg = status_msg
 
     def validate(self):
@@ -126,9 +126,9 @@ class UpdateRspDomainServerProhibitStatusForGatewayOteRequestAddStatusList(DaraM
         status: str = None,
         status_msg: str = None,
     ):
-        # Domain name status.
+        # The domain status.
         self.status = status
-        # Description of the status.
+        # The status description.
         self.status_msg = status_msg
 
     def validate(self):

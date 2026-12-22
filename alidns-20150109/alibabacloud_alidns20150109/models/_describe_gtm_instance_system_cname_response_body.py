@@ -10,7 +10,7 @@ class DescribeGtmInstanceSystemCnameResponseBody(DaraModel):
         request_id: str = None,
         system_cname: str = None,
     ):
-        # The unique ID of the request.
+        # The unique request ID.
         self.request_id = request_id
         # The system-assigned CNAME domain name.
         self.system_cname = system_cname

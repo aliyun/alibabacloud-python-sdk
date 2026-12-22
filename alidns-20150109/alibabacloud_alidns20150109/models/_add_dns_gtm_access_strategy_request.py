@@ -28,77 +28,61 @@ class AddDnsGtmAccessStrategyRequest(DaraModel):
         strategy_mode: str = None,
         strategy_name: str = None,
     ):
-        # The collection of primary address pools.
+        # The primary address pool group list.
         # 
         # This parameter is required.
         self.default_addr_pool = default_addr_pool
-        # The type of the primary address pool.
-        # 
+        # The type of the primary address pool. Valid values:
         # - IPV4
-        # 
         # - IPV6
-        # 
         # - DOMAIN
         # 
         # This parameter is required.
         self.default_addr_pool_type = default_addr_pool_type
-        # The latency-based scheduling optimization for the primary address pool collection.
-        # 
-        # - OPEN: enabled
-        # 
-        # - CLOSE: disabled
+        # The latency-based resolution scheduling optimization for the primary address pool group. Valid values:
+        # - OPEN: Enabled.
+        # - CLOSE: Disabled.
         self.default_latency_optimization = default_latency_optimization
-        # The load balancing policy for the primary address pool collection.
-        # 
-        # - ALL_RR: returns all addresses.
-        # 
-        # - RATIO: returns addresses by weight.
+        # The load balancing policy of the primary address pool group. Valid values:
+        # - ALL_RR: Returns all addresses.
+        # - RATIO: Returns addresses based on weights.
         self.default_lba_strategy = default_lba_strategy
-        # The maximum number of addresses returned from the primary address pool collection.
+        # The maximum number of addresses returned by the primary address pool group.
         self.default_max_return_addr_num = default_max_return_addr_num
-        # The minimum number of active addresses in the primary address pool collection.
+        # The minimum number of available addresses in the primary address pool group.
         # 
         # This parameter is required.
         self.default_min_available_addr_num = default_min_available_addr_num
-        # The collection of failover address pools. If a failover address pool collection is not configured, enter "EMPTY".
+        # The secondary address pool group. If no secondary address pool group is configured, enter EMPTY.
         self.failover_addr_pool = failover_addr_pool
-        # The type of the failover address pool.
-        # 
+        # The type of the secondary address pool. Valid values:
         # - IPV4
-        # 
         # - IPV6
-        # 
         # - DOMAIN
         self.failover_addr_pool_type = failover_addr_pool_type
-        # The latency-based scheduling optimization for the failover address pool collection.
-        # 
-        # - OPEN: enabled
-        # 
-        # - CLOSE: disabled
+        # The latency-based resolution scheduling optimization for the secondary address pool group. Valid values:
+        # - OPEN: Enabled.
+        # - CLOSE: Disabled.
         self.failover_latency_optimization = failover_latency_optimization
-        # The load balancing policy for the failover address pool collection.
-        # 
-        # - ALL_RR: returns all addresses.
-        # 
-        # - RATIO: returns addresses by weight.
+        # The load balancing policy of the secondary address pool group. Valid values:
+        # - ALL_RR: Returns all addresses.
+        # - RATIO: Returns addresses based on weights.
         self.failover_lba_strategy = failover_lba_strategy
-        # The maximum number of addresses returned from the failover address pool collection.
+        # The maximum number of addresses returned by the secondary address pool group.
         self.failover_max_return_addr_num = failover_max_return_addr_num
-        # The minimum number of active addresses in the failover address pool collection.
+        # The minimum number of available addresses in the secondary address pool group.
         self.failover_min_available_addr_num = failover_min_available_addr_num
         # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The language of some returned parameters. Default value: en. Valid values: en, zh, and ja.
+        # The language of some response parameters. Default value: en. Valid values: en, zh, and ja.
         self.lang = lang
-        # The source of the DNS request. For example, `["default", "drpeng"]` indicates a global policy and Dr. Peng Group.
+        # The source of the resolution request. Example: `["default", "drpeng"]`, which indicates the global policy and Dr. Peng.
         self.lines = lines
-        # The type of the access policy.
-        # 
-        # - GEO: a location-based access policy.
-        # 
-        # - LATENCY: a latency-based access policy.
+        # The type of the access policy. Valid values:
+        # - GEO: Geo-based access policy.
+        # - LATENCY: Latency-based access policy.
         # 
         # This parameter is required.
         self.strategy_mode = strategy_mode
@@ -246,9 +230,9 @@ class AddDnsGtmAccessStrategyRequestFailoverAddrPool(DaraModel):
         id: str = None,
         lba_weight: int = None,
     ):
-        # The ID of the address pool.
+        # The ID of the address pool in the secondary address pool group list.
         self.id = id
-        # The weight of the address pool.
+        # The weight in the secondary address pool group list.
         self.lba_weight = lba_weight
 
     def validate(self):
@@ -283,9 +267,9 @@ class AddDnsGtmAccessStrategyRequestDefaultAddrPool(DaraModel):
         id: str = None,
         lba_weight: int = None,
     ):
-        # The ID of the address pool.
+        # The ID of the address pool in the primary address pool group list.
         self.id = id
-        # The weight of the address pool.
+        # The weight in the primary address pool group list.
         self.lba_weight = lba_weight
 
     def validate(self):

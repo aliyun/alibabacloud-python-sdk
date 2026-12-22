@@ -18,31 +18,30 @@ class DescribePdnsRequestStatisticsRequest(DaraModel):
     ):
         # The primary domain name to query.
         self.domain_name = domain_name
-        # The end date of the query. Use the YYYY-MM-DD format.
+        # The end time of the query. Format: YYYY-MM-DD.
         # 
-        # The default value is the current date.
+        # Default value: the current day.
         self.end_date = end_date
-        # The language of the request and response. The default value is **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese
-        # 
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # The page number. The value starts from **1**. The default value is **1**.
+        # The page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries to return on each page for a paged query. The maximum value is 100. The default value is 20.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The start date of the query. Use the YYYY-MM-DD format.
+        # The start time of the query. Format: YYYY-MM-DD.
         # 
-        # You can query data from the last 90 days only.
+        # You can only query records from the last 90 days.
         self.start_date = start_date
-        # The subdomain for which to view statistics.
+        # The subdomain name for which to query statistics.
         self.sub_domain = sub_domain
-        # The type of request statistics to query. Valid values:
+        # The type of request volume statistics to query. Valid values:
         # 
-        # - DOMAIN: queries statistics by domain name.
+        # - DOMAIN: query request volume statistics by domain name.
         # 
-        # - SUB_DOMAIN: queries statistics by subdomain.
+        # - SUB_DOMAIN: query request volume statistics by subdomain name.
         self.type = type
 
     def validate(self):

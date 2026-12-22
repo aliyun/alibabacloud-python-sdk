@@ -17,13 +17,13 @@ class DescribeInstanceDomainsResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # A list of domain names attached to the instance.
+        # The list of domain names bound to the instance.
         self.instance_domains = instance_domains
-        # The page number. The value starts from **1**. Default: **1**.
+        # The page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page. Maximum value: **100**. Default value: **20**.
+        # The Settings for the number of entries per page in a paging query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
-        # The unique request ID.
+        # The request ID.
         self.request_id = request_id
         # The total number of entries.
         self.total_items = total_items
@@ -95,9 +95,9 @@ class DescribeInstanceDomainsResponseBodyInstanceDomains(DaraModel):
         create_timestamp: int = None,
         domain_name: str = None,
     ):
-        # The time when the instance was created.
+        # The time when the instance was created. The time is in UTC and follows the YYYY-MM-DDTHH:mmZ format.
         self.create_time = create_time
-        # The UNIX timestamp that indicates when the instance was created.
+        # The time when the instance was created. The value is a UNIX timestamp.
         self.create_timestamp = create_timestamp
         # The domain name.
         self.domain_name = domain_name

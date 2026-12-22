@@ -18,29 +18,29 @@ class ListAtiAgentRegisterInfosRequest(DaraModel):
         page_size: int = None,
         status: str = None,
     ):
-        # The display name of the Agent.
+        # The display name of the agent.
         self.agent_display_name = agent_display_name
-        # The host address of the Agent.
+        # The host address of the agent.
         self.agent_host = agent_host
-        # The Agent ID, which is uniformly assigned by CNNIC after real-name verification. The AgentID serves as the unique identifier that binds the Agent to the verified registrant.
+        # The agent ID. The ID is assigned by China Internet Network Information Center (CNNIC) after real-name verification. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.
         self.agent_id = agent_id
-        # The version of the Agent.
+        # The version of the agent.
         self.agent_version = agent_version
-        # Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # The maximum number of records to return in this request.
+        # The maximum number of entries to return for the current request.
         self.max_results = max_results
-        # The token for the next query.
+        # The token that is used to start the next query.
         self.next_token = next_token
-        # The current page number. The start value is 1. Default value: 1.
+        # The number of the page to return. Pages start from page 1. Default value: 1.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The page size for the paging query.
+        # The paging size of the paged query.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The status of the Agent.
+        # The status of the agent.
         self.status = status
 
     def validate(self):

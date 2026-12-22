@@ -18,13 +18,13 @@ class SearchCloudGtmInstanceConfigsResponseBody(DaraModel):
         total_pages: int = None,
     ):
         self.instance_configs = instance_configs
-        # The page number. The start value is 1. Default value: 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries to return on each page. Maximum value: **100**. Default value: **20**.
+        # The number of entries returned per page in the paging settings of a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
         # The unique request ID.
         self.request_id = request_id
-        # The total number of instance configurations.
+        # The total number of entries in the instance configuration list.
         self.total_items = total_items
         # The total number of pages.
         self.total_pages = total_pages

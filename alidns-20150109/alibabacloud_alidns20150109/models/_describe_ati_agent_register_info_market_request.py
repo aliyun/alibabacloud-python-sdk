@@ -14,16 +14,20 @@ class DescribeAtiAgentRegisterInfoMarketRequest(DaraModel):
         next_token: str = None,
         trust_level: str = None,
     ):
-        # The endpoint domain name through which the agent provides services externally.
+        # The domain name of the endpoint that the agent uses to provide external services.
         self.agent_host = agent_host
         # The agent version.
         self.agent_version = agent_version
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # Ensures the idempotence of the request. You can generate a value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
         self.client_token = client_token
-        # The maximum number of entries to return in this request.
+        # The maximum number of entries to return for this request.
         self.max_results = max_results
-        # The pagination token for the next query.
+        # The token used to start the next query.
         self.next_token = next_token
+        # The trust and authentication level of the agent. Valid values:
+        # - BASIC: Basic authentication.
+        # - ENHANCED: Enhanced authentication.
+        # - HIGHEST: Highest authentication.
         self.trust_level = trust_level
 
     def validate(self):

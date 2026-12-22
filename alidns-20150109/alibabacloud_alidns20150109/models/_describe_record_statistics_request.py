@@ -36,7 +36,7 @@ class DescribeRecordStatisticsRequest(DaraModel):
         # 
         # - en: English
         self.lang = lang
-        # The host record. For example, to resolve www\\.example.com, set this parameter to www.
+        # The host record. For example, to resolve www\.example.com, set this parameter to www.
         # 
         # This parameter is required.
         self.rr = rr

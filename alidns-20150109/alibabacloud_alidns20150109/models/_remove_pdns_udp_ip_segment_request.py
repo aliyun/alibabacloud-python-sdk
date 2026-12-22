@@ -10,7 +10,9 @@ class RemovePdnsUdpIpSegmentRequest(DaraModel):
         ip: str = None,
         lang: str = None,
     ):
+        # The IP address of the enterprise recursive gateway for public DNS.
         self.ip = ip
+        # Specifies the language of the request and response. Valid values: zh: Chinese. en: English. Default value: zh.
         self.lang = lang
 
     def validate(self):

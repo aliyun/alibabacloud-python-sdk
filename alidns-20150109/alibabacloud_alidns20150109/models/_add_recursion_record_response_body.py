@@ -13,13 +13,12 @@ class AddRecursionRecordResponseBody(DaraModel):
     ):
         # The ID of the DNS record.
         self.record_id = record_id
-        # The unique ID of the request.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the operation was successful:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: The operation was successful.
-        # 
-        # - false: The operation failed.
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

@@ -10,13 +10,11 @@ class UpdateCloudGtmGlobalAlertResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # Indicates whether the global alert configuration was successfully updated. Valid values:
-        # 
-        # - `true`: The update was successful.
-        # 
-        # - `false`: The update failed.
+        # Indicates whether the global alert configuration was updated. Valid values:
+        # - true: The operation was successful.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

@@ -17,14 +17,14 @@ class ListCloudGtmMonitorTemplatesResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The number of the returned page. Pages start from 1. Default value: 1.
+        # The current page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries returned on each page. Maximum value: 100. Default value: 20.
+        # The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
         # The unique request ID.
         self.request_id = request_id
         self.templates = templates
-        # The total number of health check templates.
+        # The total number of health probe templates returned.
         self.total_items = total_items
         # The total number of pages returned.
         self.total_pages = total_pages

@@ -15,11 +15,11 @@ class DescribeAtiAlertSettingsResponseBody(DaraModel):
         alert_group: main_models.DescribeAtiAlertSettingsResponseBodyAlertGroup = None,
         request_id: str = None,
     ):
-        # The details about the access denial. This field is returned only when the RAM authentication fails.
+        # The details of the access denial. This field is returned only when RAM authentication fails.
         self.access_denied_detail = access_denied_detail
         self.alert_config = alert_config
         self.alert_group = alert_group
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -194,17 +194,17 @@ class DescribeAtiAlertSettingsResponseBodyAccessDeniedDetail(DaraModel):
     ):
         # The unauthorized operation that was attempted.
         self.auth_action = auth_action
-        # The display name of the authorization principal.
+        # The display name of the authorized principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The ID of the authorization principal owner.
+        # The ID of the owner of the authorized principal.
         self.auth_principal_owner_id = auth_principal_owner_id
         # The identity type.
         self.auth_principal_type = auth_principal_type
-        # The encrypted diagnostic message.
+        # The encoded complete diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The reason for the authentication failure. Valid values:
-        # - ExplicitDeny: explicit deny.
-        # - ImplicitDeny: implicit deny.
+        # The cause of the authentication failure. Valid values:
+        # - ExplicitDeny: Explicitly denied.
+        # - ImplicitDeny: Implicitly denied.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

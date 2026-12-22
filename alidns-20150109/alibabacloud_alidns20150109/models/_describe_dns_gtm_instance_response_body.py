@@ -24,29 +24,29 @@ class DescribeDnsGtmInstanceResponseBody(DaraModel):
         used_quota: main_models.DescribeDnsGtmInstanceResponseBodyUsedQuota = None,
         version_code: str = None,
     ):
-        # The instance configuration.
+        # The configuration of the instance.
         self.config = config
-        # The time when the instance was created.
+        # The time when the instance was created. The time is in UTC and formatted as YYYY-MM-DDTHH:mmZ.
         self.create_time = create_time
-        # The UNIX timestamp when the instance was created.
+        # The creation timestamp of the instance.
         self.create_timestamp = create_timestamp
-        # The expiration date.
+        # The time when the instance expires. The time is in UTC and formatted as YYYY-MM-DDTHH:mmZ.
         self.expire_time = expire_time
-        # The UNIX timestamp when the instance expires.
+        # The time when the instance expires. The time is a UNIX timestamp.
         self.expire_timestamp = expire_timestamp
         # The ID of the instance.
         self.instance_id = instance_id
-        # The billing method.
+        # The billing method. Valid values:
         # 
-        # - Subscription: subscription
+        # - Subscription: Subscription.
         self.payment_type = payment_type
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The quota on the number of text message notifications.
+        # The total number of SMS notifications.
         self.sms_quota = sms_quota
-        # The quota on the number of health check tasks.
+        # The total number of health check tasks.
         self.task_quota = task_quota
         # The used quota.
         self.used_quota = used_quota
@@ -158,13 +158,13 @@ class DescribeDnsGtmInstanceResponseBodyUsedQuota(DaraModel):
         sms_used_count: int = None,
         task_used_count: int = None,
     ):
-        # The number of DingTalk notifications that were sent.
+        # The total number of DingTalk messages sent.
         self.dingtalk_used_count = dingtalk_used_count
-        # The number of email notifications that were sent.
+        # The total number of emails sent.
         self.email_used_count = email_used_count
-        # The number of text messages that were sent.
+        # The total number of SMS messages sent.
         self.sms_used_count = sms_used_count
-        # The number of health check tasks that were created.
+        # The number of health check tasks created.
         self.task_used_count = task_used_count
 
     def validate(self):
@@ -220,33 +220,31 @@ class DescribeDnsGtmInstanceResponseBodyConfig(DaraModel):
         ttl: int = None,
     ):
         self.alert_config = alert_config
-        # The alert contact group. The value is a \\`List\\<string>\\` in JSON format.
+        # The alert group, formatted as a JSON array of strings.
         self.alert_group = alert_group
-        # The type of the CNAME domain name used for access.
+        # The CNAME access domain name type. Valid values:
         # 
-        # - PUBLIC: Internet-facing
+        # - PUBLIC: Internet.
         self.cname_type = cname_type
         # The name of the instance.
         self.instance_name = instance_name
-        # The public access domain name.
+        # The Internet access domain name.
         self.pubic_zone_name = pubic_zone_name
-        # The access method for the public CNAME.
+        # The Internet CNAME access method. Valid values:
         # 
-        # - CUSTOM: custom
-        # 
-        # - SYSTEM_ASSIGN: system-assigned. This feature is disabled.
+        # - CUSTOM: Custom.
+        # - SYSTEM_ASSIGN: System-assigned. This feature is disabled.
         self.public_cname_mode = public_cname_mode
-        # The hostname for public access.
+        # The Internet access hostname.
         self.public_rr = public_rr
-        # The user\\"s public service domain name.
+        # The Internet business domain name.
         self.public_user_domain_name = public_user_domain_name
-        # The access policy mode.
+        # The access policy mode. Valid values:
         # 
-        # - LATENCY: latency-based
-        # 
-        # - GEO: geography-based
+        # - LATENCY: Latency-based.
+        # - GEO: Geolocation-based.
         self.strategy_mode = strategy_mode
-        # The global TTL.
+        # The global time-to-live (TTL).
         self.ttl = ttl
 
     def validate(self):

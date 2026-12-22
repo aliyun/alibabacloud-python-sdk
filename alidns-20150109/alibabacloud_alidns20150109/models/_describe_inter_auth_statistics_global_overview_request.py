@@ -12,17 +12,15 @@ class DescribeInterAuthStatisticsGlobalOverviewRequest(DaraModel):
         overview_period: str = None,
         server_region: str = None,
     ):
-        # The language of the returned availability zone names. Valid values:
-        # 
-        # - **zh-CN**: Chinese.
-        # 
-        # - **en-US** (default): English.
+        # Sets the language of the returned zone names. Valid values:
+        # * **zh-CN**: Chinese.
+        # * **en-US** (default): English.
         self.accept_language = accept_language
-        # A unique, client-generated token to ensure the idempotence of the request. The token must be a string of ASCII characters and cannot exceed 64 characters in length.
+        # Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
         self.client_token = client_token
         # The statistical period.
         self.overview_period = overview_period
-        # The ID of the region.
+        # The service region.
         self.server_region = server_region
 
     def validate(self):

@@ -9,6 +9,7 @@ class DescribeIspFlushCacheRemainQuotaRequest(DaraModel):
         self,
         lang: str = None,
     ):
+        # The language of the response. Valid values: zh for Chinese, en for English.
         self.lang = lang
 
     def validate(self):

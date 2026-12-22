@@ -11,7 +11,7 @@ class DescribePdnsUserInfoResponseBody(DaraModel):
         request_id: str = None,
         user_info: main_models.DescribePdnsUserInfoResponseBodyUserInfo = None,
     ):
-        # The unique ID of the request.
+        # The unique request ID.
         self.request_id = request_id
         # The user information.
         self.user_info = user_info
@@ -56,21 +56,21 @@ class DescribePdnsUserInfoResponseBodyUserInfo(DaraModel):
         statistic_switch_status: str = None,
         stopped_service: str = None,
     ):
-        # The enabled secure access type. INSECURE indicates non-encrypted access. SECURE indicates encrypted access.
+        # The enabled access security types. INSECURE indicates unencrypted access, and SECURE indicates encrypted access.
         self.available_access_security_type = available_access_security_type
-        # The public recursive DNS services that are enabled.
+        # The enabled Public DNS services.
         self.available_service = available_service
-        # The ID of the dedicated configuration for public recursive DNS.
+        # The dedicated configuration ID for Public DNS.
         self.pdns_id = pdns_id
-        # The SecretKey for configuring the UDP access IP address segment.
+        # The SecretKey for configuring the IP address range for UDP access.
         self.secret_key = secret_key
-        # The type of the public recursive DNS service.
+        # The service type of Public DNS.
         self.service_type = service_type
-        # The status of the public recursive DNS service.
+        # The service status of Public DNS.
         self.state = state
-        # The status of the switch for public recursive DNS traffic analysis.
+        # The status of the network traffic analysis switch for public recursion.
         self.statistic_switch_status = statistic_switch_status
-        # The public recursive DNS services that are shut down.
+        # The disabled Public DNS services.
         self.stopped_service = stopped_service
 
     def validate(self):

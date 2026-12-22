@@ -21,18 +21,31 @@ class DescribePdnsThreatStatisticsRequest(DaraModel):
         threat_type: str = None,
         type: str = None,
     ):
+        # The sort order. Valid values: ASC for ascending order and DESC for descending order.
         self.direction = direction
+        # The primary domain name.
         self.domain_name = domain_name
+        # The end date of the query. Format: YYYY-MM-DD.
         self.end_date = end_date
+        # Specifies the language of the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
         self.lang = lang
+        # The field used to sort results. Valid values: totalCount, domainCount, latestThreatTime, and timestamp.
         self.order_by = order_by
+        # The page number. Pages start from 1.
         self.page_number = page_number
+        # The number of entries to return per page in a paging query.
         self.page_size = page_size
+        # The start date of the query. Format: YYYY-MM-DD.
         self.start_date = start_date
+        # The subdomain name.
         self.sub_domain = sub_domain
+        # The threat level used to filter results.
         self.threat_level = threat_level
+        # The source IP address of the threat request used to filter results.
         self.threat_source_ip = threat_source_ip
+        # The threat type used to filter results.
         self.threat_type = threat_type
+        # The type of the threat statistics list. Valid values: DOMAIN, SUB_DOMAIN, THREAT_EVENT, THREAT_SOURCE, and THREAT_DETAIL.
         self.type = type
 
     def validate(self):

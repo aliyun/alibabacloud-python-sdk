@@ -10,7 +10,9 @@ class ResumePdnsServiceRequest(DaraModel):
         lang: str = None,
         service_type: str = None,
     ):
+        # Specifies the language of the request and response. Valid values: zh: Chinese. en: English. Default value: zh.
         self.lang = lang
+        # The type of the public DNS service. Valid values: UDP_TCP, HTTP, HTTPS, and DOH_DOT.
         self.service_type = service_type
 
     def validate(self):

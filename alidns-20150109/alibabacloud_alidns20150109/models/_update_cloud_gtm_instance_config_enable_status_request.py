@@ -13,25 +13,25 @@ class UpdateCloudGtmInstanceConfigEnableStatusRequest(DaraModel):
         enable_status: str = None,
         instance_id: str = None,
     ):
-        # The language of the response. Valid values:
-        # 
+        # The language of the response. Valid values: 
+        #           
         # - **zh-CN**: Chinese.
         # 
-        # - **en-US** (default): English.
+        # - **en-US**: English. This is the default value.
         self.accept_language = accept_language
-        # A client-generated token that is used to ensure the idempotence of the request. The token must be unique among different requests and can contain a maximum of 64 ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters.
         self.client_token = client_token
-        # The ID of the domain name instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This results in two domain name instance configurations for the GTM instance. The ConfigId uniquely identifies a specific configuration.
+        # The ID of the domain name instance configuration. You can configure both A and AAAA records for the same accessed domain name and the same GTM instance. In this case, two domain name instance configurations are generated for the same GTM instance. The ConfigId uniquely identifies a domain name instance configuration.
         # 
-        # Call the [ListCloudGtmInstanceConfigs](https://help.aliyun.com/document_detail/2797349.html) operation to query the ConfigId of a domain name instance.
+        # You can call the [ListCloudGtmInstanceConfigs](https://help.aliyun.com/document_detail/2797349.html) operation to query the ConfigId of the domain name instance.
         self.config_id = config_id
-        # The enablement status of the domain name instance. Valid values:
+        # The enable status of the domain name instance. Valid values:
         # 
-        # - enable: Enables the domain name instance.
+        # - enable: Enabled.
         # 
-        # - disable: Disables the domain name instance.
+        # - disable: Disabled.
         self.enable_status = enable_status
-        # The ID of the GTM 3.0 instance that you want to modify.
+        # The ID of the Global Traffic Manager (GTM) 3.0 instance that you want to modify.
         self.instance_id = instance_id
 
     def validate(self):

@@ -11,13 +11,13 @@ class UpdateRecursionRecordRemarkRequest(DaraModel):
         record_id: str = None,
         remark: str = None,
     ):
-        # A client token used to ensure the idempotence of the request. Generate a unique value for this parameter from your client. The value can contain only ASCII characters and must be no more than 64 characters long.
+        # Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
         self.client_token = client_token
-        # The ID of the record.
+        # record id
         # 
         # This parameter is required.
         self.record_id = record_id
-        # The remarks.
+        # The remark.
         self.remark = remark
 
     def validate(self):

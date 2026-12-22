@@ -12,11 +12,11 @@ class AddGtmRecoveryPlanRequest(DaraModel):
         name: str = None,
         remark: str = None,
     ):
-        # The IDs of the faulty address pools.
+        # The list of fault address pool IDs.
         # 
         # This parameter is required.
         self.fault_addr_pool = fault_addr_pool
-        # The language of the user.
+        # The user language.
         self.lang = lang
         # The name of the disaster recovery plan.
         # 

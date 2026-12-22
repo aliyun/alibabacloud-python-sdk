@@ -17,16 +17,16 @@ class DescribeDnsGtmAccessStrategiesResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The page number of the returned page. The value starts from **1**. Default value: **1**.
+        # The page number. Default value: **1**. Pages start from **1**.
         self.page_number = page_number
-        # The number of entries returned per page. Maximum value: 100. Default value: 20.
+        # The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
         self.strategies = strategies
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_items = total_items
-        # The total number of pages returned.
+        # The total number of pages.
         self.total_pages = total_pages
 
     def validate(self):

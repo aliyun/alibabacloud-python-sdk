@@ -21,6 +21,7 @@ class DescribeDomainInfoResponseBody(DaraModel):
         group_name: str = None,
         in_black_hole: bool = None,
         in_clean: bool = None,
+        instance_end_time: str = None,
         instance_id: str = None,
         line_type: str = None,
         min_ttl: int = None,
@@ -36,15 +37,15 @@ class DescribeDomainInfoResponseBody(DaraModel):
         version_code: str = None,
         version_name: str = None,
     ):
-        # Indicates whether the domain name was registered with Alibaba Cloud.
+        # Indicates whether the domain name is an Alibaba Cloud domain name.
         self.ali_domain = ali_domain
         self.available_ttls = available_ttls
-        # The time when the domain name was created.
+        # The creation time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mmZ.
         self.create_time = create_time
         self.dns_servers = dns_servers
         # The ID of the domain name.
         self.domain_id = domain_id
-        # The status of the logging feature.
+        # The status of the log switch.
         self.domain_logging_switch_status = domain_logging_switch_status
         # The domain name.
         self.domain_name = domain_name
@@ -52,46 +53,43 @@ class DescribeDomainInfoResponseBody(DaraModel):
         self.group_id = group_id
         # The name of the domain name group.
         self.group_name = group_name
-        # Indicates whether blackhole filtering is activated for the domain name.
+        # Indicates whether the domain name is under blackhole filtering.
         self.in_black_hole = in_black_hole
-        # Indicates whether the domain name is being scrubbed.
+        # Indicates whether the domain name is under traffic scrubbing.
         self.in_clean = in_clean
+        # The time when the subscription instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
+        self.instance_end_time = instance_end_time
         # The ID of the Alibaba Cloud DNS instance.
         self.instance_id = instance_id
-        # The type of the DNS request source line.
+        # The type of the source line for DNS resolution requests.
         self.line_type = line_type
         # The minimum TTL.
         self.min_ttl = min_ttl
-        # The Punycode for the Chinese domain name.
+        # The Punycode of the domain name. This parameter is returned only for Chinese domain names.
         self.puny_code = puny_code
-        # The list of DNS request source lines in a tree structure.
+        # The tree-structured list of source lines for DNS resolution requests.
         self.record_line_tree_json = record_line_tree_json
         self.record_lines = record_lines
         # Indicates whether the line is a regional line.
         self.region_lines = region_lines
-        # The remarks.
+        # The remark.
         self.remark = remark
         # The unique request ID.
         self.request_id = request_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # Indicates whether secondary DNS is supported.
+        # Indicates whether secondary DNS is allowed.
         self.slave_dns = slave_dns
-        # Indicates whether the queried domain is a hosted subdomain. Valid values:
-        # 
+        # Indicates whether the queried domain name is a hosted subdomain. Valid values:
         # - true
-        # 
         # - false
         self.sub_domain = sub_domain
         # The edition ID of Alibaba Cloud DNS. Valid values:
-        # 
-        # - version_enterprise_advanced: Ultimate Edition
-        # 
-        # - version_personal: Personal Edition
-        # 
-        # - mianfei: Free Edition
+        # - version_enterprise_advanced: Enterprise Ultimate Edition.
+        # - version_personal: Personal Edition.
+        # - mianfei: Free Edition.
         self.version_code = version_code
-        # The name of the Alibaba Cloud DNS edition.
+        # The edition name of Alibaba Cloud DNS.
         self.version_name = version_name
 
     def validate(self):
@@ -139,6 +137,9 @@ class DescribeDomainInfoResponseBody(DaraModel):
 
         if self.in_clean is not None:
             result['InClean'] = self.in_clean
+
+        if self.instance_end_time is not None:
+            result['InstanceEndTime'] = self.instance_end_time
 
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
@@ -220,6 +221,9 @@ class DescribeDomainInfoResponseBody(DaraModel):
 
         if m.get('InClean') is not None:
             self.in_clean = m.get('InClean')
+
+        if m.get('InstanceEndTime') is not None:
+            self.instance_end_time = m.get('InstanceEndTime')
 
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')

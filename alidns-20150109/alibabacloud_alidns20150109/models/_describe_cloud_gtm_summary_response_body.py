@@ -12,13 +12,13 @@ class DescribeCloudGtmSummaryResponseBody(DaraModel):
         monitor_task_total_quota: int = None,
         request_id: str = None,
     ):
-        # The total number of instances in your account.
+        # The total number of instances under the current account.
         self.instance_total_count = instance_total_count
-        # The total number of configured health check tasks.
+        # The total number of monitoring tasks configured by the user.
         self.monitor_task_total_count = monitor_task_total_count
-        # The quota on the number of health check tasks.
+        # The quota for the number of monitoring tasks.
         self.monitor_task_total_quota = monitor_task_total_quota
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

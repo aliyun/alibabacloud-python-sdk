@@ -11,13 +11,13 @@ class DescribeDohUserInfoRequest(DaraModel):
         lang: str = None,
         start_date: str = None,
     ):
-        # The end date of the query. Use the \\`YYYY-MM-DD\\` format.
+        # The end date of the query. Use the \`YYYY-MM-DD\` format.
         # 
         # If you do not specify this parameter, the current date is used.
         self.end_date = end_date
         # The language.
         self.lang = lang
-        # The start date of the query. Use the \\`YYYY-MM-DD\\` format.
+        # The start date of the query. Use the \`YYYY-MM-DD\` format.
         # 
         # You can query data from the last 90 days. The date must be within the last 90 days.
         self.start_date = start_date

@@ -12,10 +12,11 @@ class ListCloudGtmMonitorNodesRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # - **zh-CN**: Chinese
+        # - **zh-CN**: Chinese.
         # 
-        # - **en-US** (default): English
+        # - **en-US** (default): English.
         self.accept_language = accept_language
+        # Specifies whether the result list includes disabled nodes.
         self.show_disabled_nodes = show_disabled_nodes
 
     def validate(self):

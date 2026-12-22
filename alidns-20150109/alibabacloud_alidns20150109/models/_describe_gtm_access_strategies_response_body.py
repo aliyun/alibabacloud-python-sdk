@@ -17,11 +17,11 @@ class DescribeGtmAccessStrategiesResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The page number of the returned page.
+        # The current page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries returned on each page.
+        # The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The unique ID of the request.
+        # The request ID.
         self.request_id = request_id
         self.strategies = strategies
         # The total number of entries.

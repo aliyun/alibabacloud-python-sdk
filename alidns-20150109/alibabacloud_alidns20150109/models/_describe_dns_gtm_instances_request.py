@@ -13,13 +13,13 @@ class DescribeDnsGtmInstancesRequest(DaraModel):
         page_size: int = None,
         resource_group_id: str = None,
     ):
-        # The keyword for the query. Fuzzy search by instance ID and instance name is supported.
+        # The search keyword. Fuzzy match is supported for instance IDs and instance names.
         self.keyword = keyword
-        # The language of the response. Default value: en. Valid values: en, zh, and ja.
+        # The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.
         self.lang = lang
-        # The number of the page to return. The value starts from **1**. Default value: **1**.
+        # The number of the current page. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page. Maximum value: **100**. Default value: **20**.
+        # The number of entries per page in a paging query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
         # The ID of the resource group.
         self.resource_group_id = resource_group_id

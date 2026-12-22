@@ -18,14 +18,14 @@ class DescribeInternetDnsLogsResponseBody(DaraModel):
         total_page: int = None,
         total_size: int = None,
     ):
-        # Indicates whether the DNS resolution log query is precise.
+        # Indicates whether the DNS resolution log query is accurate.
         self.complete = complete
         # The current page number.
         self.cur_page = cur_page
         self.logs = logs
-        # The number of entries returned per page.
+        # The page size for paging in a paged query.
         self.page_size = page_size
-        # The unique ID of the request.
+        # The unique request ID.
         self.request_id = request_id
         # The total number of pages.
         self.total_page = total_page

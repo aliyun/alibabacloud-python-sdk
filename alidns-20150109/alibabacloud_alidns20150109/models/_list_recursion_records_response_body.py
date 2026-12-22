@@ -19,18 +19,18 @@ class ListRecursionRecordsResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The maximum number of records returned for the current request.
+        # The maximum number of entries to return for the request.
         self.max_results = max_results
-        # The token used to start the next query.
+        # The token for the next query.
         self.next_token = next_token
-        # The current page number. The value starts from 1. The default value is 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries returned on each page. Maximum value: 100. Default value: 20.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
         self.records = records
         # The request ID.
         self.request_id = request_id
-        # The total number of records.
+        # The total number of entries.
         self.total_items = total_items
         # The total number of pages.
         self.total_pages = total_pages

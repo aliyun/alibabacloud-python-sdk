@@ -10,7 +10,9 @@ class PausePdnsServiceRequest(DaraModel):
         lang: str = None,
         service_type: str = None,
     ):
+        # Sets the language for requests and responses. Valid values: zh for Chinese and en for English. Default value: zh.
         self.lang = lang
+        # The type of the public DNS service. Valid values: UDP_TCP, HTTP, HTTPS, and DOH_DOT.
         self.service_type = service_type
 
     def validate(self):

@@ -16,10 +16,15 @@ class DescribePdnsOperateLogsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
+        # The list of operation logs for Public DNS.
         self.logs = logs
+        # The page number of the returned result.
         self.page_number = page_number
+        # The number of entries returned on each page.
         self.page_size = page_size
+        # The ID of the request.
         self.request_id = request_id
+        # The total number of entries that match the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -82,9 +87,13 @@ class DescribePdnsOperateLogsResponseBodyLogs(DaraModel):
         type: str = None,
         content: str = None,
     ):
+        # The operation action. For example, ADD indicates creation.
         self.action = action
+        # The time when the operation occurred. The time is in UTC+8. Format: yyyy-MM-dd HH:mm:ss.
         self.operate_time = operate_time
+        # The type of the business resource involved in the operation.
         self.type = type
+        # The content of the operation log.
         self.content = content
 
     def validate(self):

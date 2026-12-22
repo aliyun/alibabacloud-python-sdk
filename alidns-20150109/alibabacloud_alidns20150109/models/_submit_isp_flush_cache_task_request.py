@@ -14,12 +14,19 @@ class SubmitIspFlushCacheTaskRequest(DaraModel):
         isp: List[str] = None,
         lang: str = None,
     ):
+        # The idempotency token used to prevent duplicate submissions.
+        # 
         # This parameter is required.
         self.client_token = client_token
+        # The domain name for Refresh Cache.
+        # 
         # This parameter is required.
         self.domain_name = domain_name
+        # The list of Internet service providers (ISPs) for which to refresh the cache. Currently, only TELECOM (China Telecom) is supported.
+        # 
         # This parameter is required.
         self.isp = isp
+        # The language of the response. Valid values: zh for Chinese and en for English.
         self.lang = lang
 
     def validate(self):

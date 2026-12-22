@@ -26,9 +26,9 @@ class DescribeRecursionZoneResponseBody(DaraModel):
         zone_id: str = None,
         zone_name: str = None,
     ):
-        # The time when the zone was created.
+        # The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
         self.create_time = create_time
-        # The UNIX timestamp that indicates when the zone was created.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
         # The ID of the creator.
         self.creator = creator
@@ -37,26 +37,26 @@ class DescribeRecursionZoneResponseBody(DaraModel):
         # The type of the creator.
         self.creator_type = creator_type
         self.effective_scopes = effective_scopes
-        # Indicates whether recursive proxy for subdomains is enabled. Valid values:
+        # Specifies whether recursive proxy for subdomains is enabled. Valid values:
         # 
-        # zone: Disabled. If a non-existent subdomain is requested, an NXDOMAIN response is returned to indicate that the subdomain does not exist.
-        # record: Enabled. If a non-existent subdomain is requested, the system queries the forwarding and recursion modules in sequence. The final query result is used to respond to the DNS request.
+        # zone: Disabled. When a query is made for a non-existent subdomain under this domain name, NXDOMAIN is returned directly to indicate that the subdomain does not exist.
+        # record: Enabled. When a query is made for a non-existent subdomain under this domain name, the system sequentially queries the forwarding and recursion modules, and responds to the DNS query with the final resolution result.
         self.proxy_pattern = proxy_pattern
         # The number of DNS records in the zone.
         self.record_count = record_count
-        # The remarks.
+        # The remark.
         self.remark = remark
-        # The unique ID of the request.
+        # The unique identifier of the request.
         self.request_id = request_id
-        # The time when the zone was last updated.
+        # The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
         self.update_time = update_time
-        # The UNIX timestamp that indicates when the zone was last updated.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
         # The user ID.
         self.user_id = user_id
-        # The zone ID. This is the unique identifier of the zone.
+        # The zone ID, which uniquely identifies the zone.
         self.zone_id = zone_id
-        # The name of the zone.
+        # The zone name.
         self.zone_name = zone_name
 
     def validate(self):

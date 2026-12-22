@@ -18,19 +18,19 @@ class DescribeDnsProductInstancesResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.dns_products = dns_products
-        # The type of the domain name. Valid values:
+        # The domain name type. Valid values:
         # 
-        # - PUBLIC: authoritative domain name (default)
+        # - PUBLIC: authoritative hosted domain name. Default value.
         # 
-        # - CACHE: authoritative proxy domain name
+        # - CACHE: authoritative proxy domain name.
         self.domain_type = domain_type
-        # The page number.
+        # The page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries on the current page.
+        # The number of domain names returned by this query.
         self.page_size = page_size
-        # The request ID.
+        # The unique ID of the request.
         self.request_id = request_id
-        # The total number of instances that match the query.
+        # The number of paid DNS product instances returned by the query.
         self.total_count = total_count
 
     def validate(self):

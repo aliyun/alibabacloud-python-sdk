@@ -10,7 +10,9 @@ class DescribeIspFlushCacheRemainQuotaResponseBody(DaraModel):
         request_id: str = None,
         telecom_remain_quota: int = None,
     ):
+        # The unique request ID.
         self.request_id = request_id
+        # The remaining cache refresh quota for the telecommunications service provider.
         self.telecom_remain_quota = telecom_remain_quota
 
     def validate(self):

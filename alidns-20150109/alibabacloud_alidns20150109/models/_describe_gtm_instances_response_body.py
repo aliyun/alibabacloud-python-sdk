@@ -18,13 +18,13 @@ class DescribeGtmInstancesResponseBody(DaraModel):
         total_pages: int = None,
     ):
         self.gtm_instances = gtm_instances
-        # The page number of the returned page.
+        # The current page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries returned on each page.
+        # The paging settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
-        # The unique ID of the request.
+        # The unique request ID.
         self.request_id = request_id
-        # The total number of items.
+        # The total number of entries.
         self.total_items = total_items
         # The total number of pages.
         self.total_pages = total_pages

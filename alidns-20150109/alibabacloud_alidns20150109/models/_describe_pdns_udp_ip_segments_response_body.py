@@ -17,11 +17,17 @@ class DescribePdnsUdpIpSegmentsResponseBody(DaraModel):
         total_count: int = None,
         total_pages: str = None,
     ):
+        # The list of IP address segments.
         self.ip_segments = ip_segments
+        # The current page number.
         self.page_number = page_number
+        # The number of entries per page.
         self.page_size = page_size
+        # The request ID.
         self.request_id = request_id
+        # The total number of records.
         self.total_count = total_count
+        # The total number of pages.
         self.total_pages = total_pages
 
     def validate(self):
@@ -95,14 +101,25 @@ class DescribePdnsUdpIpSegmentsResponseBodyIpSegments(DaraModel):
         state: str = None,
         update_date: str = None,
     ):
+        # The creation time.
         self.create_date = create_date
+        # The creation UNIX timestamp.
         self.create_timestamp = create_timestamp
+        # The record ID.
         self.id = id
+        # The IP address.
         self.ip = ip
+        # The subnet mask.
         self.mask = mask
+        # The name of the IP address segment.
         self.name = name
+        # The SecretKey for the UDP access IP address segment configuration.
         self.secret_key = secret_key
+        # The status of the IP address segment. Valid values:
+        # - **active**: active.
+        # - **inuse**: in use.
         self.state = state
+        # The update time.
         self.update_date = update_date
 
     def validate(self):

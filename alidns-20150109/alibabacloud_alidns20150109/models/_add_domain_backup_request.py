@@ -16,18 +16,15 @@ class AddDomainBackupRequest(DaraModel):
         # This parameter is required.
         self.domain_name = domain_name
         # The language of the response. Valid values:
+        # - zh: Chinese.
+        # - en: English.
         # 
-        # - zh: Chinese
-        # 
-        # - en: English
-        # 
-        # Default value: en
+        # Default value: en.
         self.lang = lang
         # The backup cycle. Valid values:
         # 
-        # - DAY: Backs up the domain once a day.
-        # 
-        # - HOUR: Backs up the domain once an hour.
+        # - DAY: Once a day.
+        # - HOUR: Once an hour.
         # 
         # This parameter is required.
         self.period_type = period_type

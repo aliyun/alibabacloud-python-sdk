@@ -19,7 +19,8 @@ class AddDnsGtmMonitorRequest(DaraModel):
         protocol_type: str = None,
         timeout: int = None,
     ):
-        # The ID of the address pool. You can call the [DescribeDnsGtmInstanceAddressPools](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools) operation to obtain the ID.
+        # The ID of the address pool. <props="china">You can obtain the ID by calling the [DescribeDnsGtmInstanceAddressPools](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools) operation.
+        # <props="intl">You can obtain the ID by calling the [DescribeDnsGtmInstanceAddressPools](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools?spm=a2c63.p38356.help-menu-search-29697.d_0) operation.
         # 
         # This parameter is required.
         self.addr_pool_id = addr_pool_id
@@ -31,76 +32,53 @@ class AddDnsGtmMonitorRequest(DaraModel):
         # 
         # This parameter is required.
         self.interval = interval
-        # The list of monitoring nodes.
+        # The list of monitoring city nodes.
         # 
         # This parameter is required.
         self.isp_city_node = isp_city_node
-        # The language of the response. Default value: en. Valid values: en, zh, and ja.
+        # The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.
         self.lang = lang
-        # The extended information. The parameters vary based on the protocol type.
+        # The extension information, including the parameters required for health checks of different protocols:
         # 
-        # - HTTP or HTTPS
+        # - HTTP(S):
         # 
-        #   - port: The health check port.
+        # 	- port: the Health Check Port.
+        # 	- host: the host Settings.
+        # 	- path: the URL path.
+        # 	- code: If the return code is greater than a certain value, the health check is considered failed.
+        # 	- failureRate: the failure rate.
+        # 	- sni: specifies whether to enable Server Name Indication (SNI). This parameter is valid only when the protocol is HTTPS. Valid values:
+        # 	    - true: enabled.
+        # 	    - false: disabled.
+        # 	- nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:
+        # 	    - IPV4
+        # 	    - IPV6
         # 
-        #   - host: The Host header.
+        # - PING:
         # 
-        #   - path: The URL path.
+        # 	- failureRate: the failure rate.
+        # 	- packetNum: the number of ping packets.
+        # 	- packetLossRate: the ping packet loss rate.
+        # 	- nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:
+        # 	    - IPV4
+        # 	    - IPV6
         # 
-        #   - code: The health check is considered abnormal if the returned HTTP status code is greater than this value.
+        # - TCP:
         # 
-        #   - failureRate: The failure rate.
-        # 
-        #   - sni: Specifies whether to enable Server Name Indication (SNI). This parameter is used only when the health check protocol is HTTPS. Valid values:
-        # 
-        #     - true
-        # 
-        #     - false
-        # 
-        #   - nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:
-        # 
-        #     - IPV4
-        # 
-        #     - IPV6
-        # 
-        # - PING
-        # 
-        #   - failureRate: The failure rate.
-        # 
-        #   - packetNum: The number of ping packets.
-        # 
-        #   - packetLossRate: The packet loss rate.
-        # 
-        #   - nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:
-        # 
-        #     - IPV4
-        # 
-        #     - IPV6
-        # 
-        # - TCP
-        # 
-        #   - port: The health check port.
-        # 
-        #   - failureRate: The failure rate.
-        # 
-        #   - nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:
-        # 
-        #     - IPV4
-        # 
-        #     - IPV6
-        # 
-        # > This parameter must be a JSON string.
+        # 	- port: the Health Check Port.
+        # 	- failureRate: the failure rate.
+        # 	- nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:
+        # 	    - IPV4
+        # 	    - IPV6
+        # > This field must be specified as a JSON character string.
         # 
         # This parameter is required.
         self.monitor_extend_info = monitor_extend_info
-        # The health check protocol. Valid values:
+        # The protocol used for the health check. Valid values:
         # 
         # - HTTP
-        # 
         # - HTTPS
-        # 
         # - PING
-        # 
         # - TCP
         # 
         # This parameter is required.
@@ -188,7 +166,7 @@ class AddDnsGtmMonitorRequestIspCityNode(DaraModel):
     ):
         # The city code of the monitoring node.
         self.city_code = city_code
-        # The carrier code of the monitoring node.
+        # The ISP code of the monitoring node.
         self.isp_code = isp_code
 
     def validate(self):

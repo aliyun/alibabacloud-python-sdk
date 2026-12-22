@@ -24,30 +24,30 @@ class DescribeInterAuthStatisticsSummaryRequest(DaraModel):
     ):
         # The sort direction. Valid values:
         # 
-        # - DESC (default): descending order
+        # - DESC: descending order. This is the default value.
         # 
         # - ASC: ascending order.
         self.direction = direction
         # The domain name.
         self.domain_name = domain_name
-        # The end time of the query. The value is a UNIX timestamp in milliseconds.
-        # >Warning: If the query time range is large and the domain name has an excessive volume of resolution logs, the query may time out or return inaccurate results..
+        # The end time of the query (timestamp, in milliseconds).
+        # >Warning: If the query time span is too large and the volume of resolution logs for the queried domain name is too high, the query may time out or return inaccurate results.
         self.end_timestamp = end_timestamp
-        # Used for the report of subdomain names with sudden increases or decreases in request volume.
+        # The growth type used in the report for subdomains with sudden spikes or drops in request volume.
         self.grow_type = grow_type
         # The sort parameter. Valid values:
-        # - createDate: sorts by creation time (default if left empty)
+        # - createDate: sorts by creation time. If this parameter is empty, the results are sorted by creation time by default.
         # - expireDate: sorts by expiration time.
         self.order_by = order_by
-        # The page number. The value starts from 1. Default value: 1.
+        # The current page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
         # The sampling period. Valid values:
         # 
-        # - DAY: day
+        # - DAY: day.
         # 
-        # - WEEK: week
+        # - WEEK: week.
         # 
         # - MONTH: month.
         self.period = period
@@ -55,11 +55,13 @@ class DescribeInterAuthStatisticsSummaryRequest(DaraModel):
         self.rcode = rcode
         # The region of the resolution cluster.
         self.server_region = server_region
-        # The route type. Valid values: cloud: cloud route. local: on-premises route.
+        # The route type. Valid values:
+        # - cloud: cloud routes.
+        # - local: on-premises routes.
         self.source_type = source_type
-        # The start time of the query. The value is a UNIX timestamp in milliseconds.
+        # The start time of the query (timestamp, in milliseconds).
         self.start_timestamp = start_timestamp
-        # The type of statistical metric.
+        # The type of the statistical metric.
         self.statistical_type = statistical_type
         # The zone name.
         self.zone_name = zone_name

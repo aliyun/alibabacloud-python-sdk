@@ -20,7 +20,7 @@ class DescribeCloudGtmInstanceConfigAlertRequest(DaraModel):
         self.accept_language = accept_language
         # A client token that is used to ensure the idempotence of the request. The client generates this value. The value must be unique among different requests. It can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.
         self.client_token = client_token
-        # The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \\`ConfigId\\` uniquely identifies an instance configuration.
+        # The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \`ConfigId\` uniquely identifies an instance configuration.
         self.config_id = config_id
         # The ID of the Global Traffic Manager (GTM) 3.0 instance.
         self.instance_id = instance_id

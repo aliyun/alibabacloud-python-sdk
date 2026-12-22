@@ -17,13 +17,13 @@ class DescribeTransferDomainsResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.domain_transfers = domain_transfers
-        # The page number. The value starts from **1**. The default value is **1**.
+        # The number of the current page. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page. The maximum value is 100. The default value is 20.
+        # The Settings for the number of entries per page during paging in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The unique request ID.
+        # The unique ID of the request.
         self.request_id = request_id
-        # The total number of entries.
+        # The total number of entries returned.
         self.total_count = total_count
 
     def validate(self):

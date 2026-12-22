@@ -26,40 +26,40 @@ class DescribeGtmRecoveryPlanResponseBody(DaraModel):
         update_time: str = None,
         update_timestamp: int = None,
     ):
-        # The time when the disaster recovery plan was created.
+        # The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
         self.create_time = create_time
-        # The time when the disaster recovery plan was created. This value is a UNIX timestamp.
+        # The timestamp of the creation.
         self.create_timestamp = create_timestamp
-        # The number of abnormal address pools.
+        # The number of faulty address pools.
         self.fault_addr_pool_num = fault_addr_pool_num
         self.fault_addr_pools = fault_addr_pools
-        # The time when the disaster recovery plan was last executed.
+        # The last execution time in UTC. The format is YYYY-MM-DDTHH:mmZ.
         self.last_execute_time = last_execute_time
-        # The time when the disaster recovery plan was last executed. This value is a UNIX timestamp.
+        # The timestamp of the last execution.
         self.last_execute_timestamp = last_execute_timestamp
-        # The time when the disaster recovery plan was last rolled back. The value is a string that represents a UNIX timestamp.
+        # The timestamp of the last rollback.
         self.last_rollback_time = last_rollback_time
-        # The time when the disaster recovery plan was last rolled back. This value is a UNIX timestamp.
+        # The timestamp of the last rollback.
         self.last_rollback_timestamp = last_rollback_timestamp
         # The name of the disaster recovery plan.
         self.name = name
         # The ID of the disaster recovery plan.
         self.recovery_plan_id = recovery_plan_id
-        # The remarks.
+        # The remark.
         self.remark = remark
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The status of the disaster recovery plan:
+        # The status of the disaster recovery plan. Valid values:
         # 
-        # - UNEXECUTED: The disaster recovery plan is not executed.
+        # - UNEXECUTED: The disaster recovery domain name is not executed.
         # 
-        # - EXECUTED: The disaster recovery plan is being executed.
+        # - EXECUTED: The disaster recovery domain name is executed.
         # 
-        # - ROLLED_BACK: The disaster recovery plan is being rolled back.
+        # - ROLLED_BACK: The disaster recovery plan is rolled back.
         self.status = status
-        # The time when the disaster recovery plan was last updated.
+        # The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
         self.update_time = update_time
-        # The time when the disaster recovery plan was last updated. This value is a UNIX timestamp.
+        # The timestamp of the update.
         self.update_timestamp = update_timestamp
 
     def validate(self):

@@ -82,7 +82,7 @@ class RemoveRspDomainServerHoldStatusForGatewayResponseBodyData(DaraModel):
     ):
         # The domain name.
         self.domain_name = domain_name
-        # The domain\\"s serverHold status.
+        # The domain\"s serverHold status.
         self.server_hold_status = server_hold_status
 
     def validate(self):

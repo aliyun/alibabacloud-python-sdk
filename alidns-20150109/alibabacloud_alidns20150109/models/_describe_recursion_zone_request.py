@@ -9,7 +9,7 @@ class DescribeRecursionZoneRequest(DaraModel):
         self,
         zone_id: str = None,
     ):
-        # The zone ID. This is the unique identifier of the zone.
+        # The zone ID, which uniquely identifies the zone.
         # 
         # This parameter is required.
         self.zone_id = zone_id

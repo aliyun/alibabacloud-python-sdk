@@ -10,7 +10,7 @@ class OperateBatchDomainResponseBody(DaraModel):
         request_id: str = None,
         task_id: int = None,
     ):
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
         # The task ID.
         self.task_id = task_id

@@ -27,66 +27,59 @@ class DescribeGtmAccessStrategyResponseBody(DaraModel):
         strategy_mode: str = None,
         strategy_name: str = None,
     ):
-        # The switchover policy for the address pool groups:
+        # The switchover policy for address pool groups. Valid values:
         # 
-        # - **AUTO**: Automatic switchover
-        # 
-        # - **DEFAULT**: Primary address pool group
-        # 
-        # - **FAILOVER**: Secondary address pool group
+        # - **AUTO**: automatic switchover
+        # - **DEFAULT**: primary address pool group
+        # - **FAILOVER**: secondary address pool group
         self.access_mode = access_mode
         # The access status. Valid values:
         # 
-        # - **DEFAULT**: Normal. Access requests are routed to the primary address pool group.
-        # 
-        # - **FAILOVER**: Abnormal. Access requests are routed to the secondary address pool group.
+        # - **DEFAULT**: Accesses the primary address pool group, which indicates a normal status.
+        # - **FAILOVER**: Accesses the secondary address pool group, which indicates an abnormal status.
         self.access_status = access_status
         # The health check status of the primary address pool group. Valid values:
         # 
-        # - **OPEN**: Enabled
-        # 
-        # - **CLOSE**: Disabled
-        # 
-        # - **UNCONFIGURED**: Not configured
+        # - **OPEN**: enabled
+        # - **CLOSE**: disabled
+        # - **UNCONFIGURED**: not configured
         self.default_addr_pool_monitor_status = default_addr_pool_monitor_status
         # The name of the primary address pool group.
         self.default_addr_pool_name = default_addr_pool_name
         # The availability status of the primary address pool group. Valid values:
         # 
-        # - **AVAILABLE**: The address pool group is available.
-        # 
-        # - **NOT_AVAILABLE**: The address pool group is unavailable.
+        # - **AVAILABLE**: available
+        # - **NOT_AVAILABLE**: unavailable
         self.default_addr_pool_status = default_addr_pool_status
-        # The ID of the primary address pool group.
+        # The ID of the secondary address pool group.
         self.defult_addr_pool_id = defult_addr_pool_id
-        # The ID of the secondary address pool group. If no secondary address pool group is configured, **EMPTY** is returned.
+        # The ID of the secondary address pool group. If no secondary address pool group is configured, the value **EMPTY** is returned.
         self.failover_addr_pool_id = failover_addr_pool_id
         # The health check status of the secondary address pool group. Valid values:
         # 
-        # - **OPEN**: Enabled
-        # 
-        # - **CLOSE**: Disabled
-        # 
-        # - **UNCONFIGURED**: Not configured
+        # - **OPEN**: enabled
+        # - **CLOSE**: disabled
+        # - **UNCONFIGURED**: not configured
         self.failover_addr_pool_monitor_status = failover_addr_pool_monitor_status
         # The name of the secondary address pool group.
         self.failover_addr_pool_name = failover_addr_pool_name
         # The availability status of the secondary address pool group. Valid values:
         # 
-        # - **AVAILABLE**: The address pool group is available.
-        # 
-        # - **NOT_AVAILABLE**: The address pool group is unavailable.
+        # - **AVAILABLE**: available
+        # - **NOT_AVAILABLE**: unavailable
         self.failover_addr_pool_status = failover_addr_pool_status
-        # The ID of the associated Global Traffic Manager (GTM) instance.
+        # The associated GTM instance ID.
         self.instance_id = instance_id
         self.lines = lines
-        # The unique request ID.
+        # The request ID.
         self.request_id = request_id
         # The policy ID.
         self.strategy_id = strategy_id
-        # The policy mode. SELF_DEFINED indicates a custom policy.
+        # The policy mode. Valid values:
+        # 
+        # - **SELF_DEFINED**: custom
         self.strategy_mode = strategy_mode
-        # The name of the access policy.
+        # The access policy name.
         self.strategy_name = strategy_name
 
     def validate(self):

@@ -18,15 +18,15 @@ class ListCloudGtmInstancesResponseBody(DaraModel):
         total_pages: int = None,
     ):
         self.instances = instances
-        # The page number. The value starts from **1**. The default value is **1**.
+        # The page number. Starting value: **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries returned on each page. The maximum value is 100. The default value is 20.
+        # The paging Settings for a paged query specify the number of entries per page. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The unique ID of the request.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of instances.
         self.total_items = total_items
-        # The total number of pages.
+        # The total number of pages returned.
         self.total_pages = total_pages
 
     def validate(self):

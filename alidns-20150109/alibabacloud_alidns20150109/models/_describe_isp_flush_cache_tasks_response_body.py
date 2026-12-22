@@ -17,11 +17,17 @@ class DescribeIspFlushCacheTasksResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
+        # The list of cache refresh tasks that match the query conditions.
         self.isp_flush_cache_tasks = isp_flush_cache_tasks
+        # The current page number.
         self.page_number = page_number
+        # The number of entries returned per page.
         self.page_size = page_size
+        # The unique ID of the request.
         self.request_id = request_id
+        # The total number of entries that match the query conditions.
         self.total_items = total_items
+        # The total number of pages that match the query conditions.
         self.total_pages = total_pages
 
     def validate(self):
@@ -94,13 +100,21 @@ class DescribeIspFlushCacheTasksResponseBodyIspFlushCacheTasks(DaraModel):
         task_id: str = None,
         task_status: str = None,
     ):
+        # The time when the task was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
         self.create_time = create_time
+        # The timestamp when the task was created, in milliseconds.
         self.create_timestamp = create_timestamp
+        # The domain name that is refreshed by the task.
         self.domain_name = domain_name
+        # The ID of the cache refresh instance to which the task belongs.
         self.instance_id = instance_id
+        # The name of the cache refresh instance to which the task belongs.
         self.instance_name = instance_name
+        # The ISP refreshed by the task. A value of TELECOM indicates China Telecom.
         self.isp = isp
+        # The ID of the cache refresh task.
         self.task_id = task_id
+        # The status of the task. Valid values: EXECUTING, SUCCESSFUL, and FAILED.
         self.task_status = task_status
 
     def validate(self):

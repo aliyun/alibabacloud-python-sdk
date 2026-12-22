@@ -17,13 +17,13 @@ class DescribeDnsGtmInstancesResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The list of Global Traffic Manager (GTM) instances.
+        # The list of GTM instances.
         self.gtm_instances = gtm_instances
-        # The number of the page returned. The value starts from **1**. Default value: **1**.
+        # The number of the current page. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page. Maximum value: 100. Default value: 20.
+        # The number of entries per page in a paging query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The unique request ID.
+        # The unique ID of the request.
         self.request_id = request_id
         # The total number of entries.
         self.total_items = total_items
@@ -104,27 +104,27 @@ class DescribeDnsGtmInstancesResponseBodyGtmInstances(DaraModel):
         used_quota: main_models.DescribeDnsGtmInstancesResponseBodyGtmInstancesUsedQuota = None,
         version_code: str = None,
     ):
-        # The configuration of the instance.
+        # The configuration information of the instance.
         self.config = config
-        # The time when the instance was created.
+        # The creation time of the instance. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.create_time = create_time
-        # The timestamp that indicates when the instance was created.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
-        # The time when the instance expires.
+        # The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
         self.expire_time = expire_time
-        # The timestamp that indicates when the instance expires.
+        # The UNIX timestamp of the time when the instance expires.
         self.expire_timestamp = expire_timestamp
         # The ID of the instance.
         self.instance_id = instance_id
-        # The billing method. Valid value:
+        # The billing method. Valid values:
         # 
-        # - Subscription
+        # - Subscription: subscription.
         self.payment_type = payment_type
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The total quota of text message notifications.
+        # The total number of SMS notifications.
         self.sms_quota = sms_quota
-        # The total number of health check tasks.
+        # The total number of probe tasks.
         self.task_quota = task_quota
         # The used quota.
         self.used_quota = used_quota
@@ -230,13 +230,13 @@ class DescribeDnsGtmInstancesResponseBodyGtmInstancesUsedQuota(DaraModel):
         sms_used_count: int = None,
         task_used_count: int = None,
     ):
-        # The total number of DingTalk messages that were sent.
+        # The total number of sent DingTalk messages.
         self.dingtalk_used_count = dingtalk_used_count
-        # The total number of emails that were sent.
+        # The total number of sent emails.
         self.email_used_count = email_used_count
-        # The total number of text messages that were sent.
+        # The total number of sent SMS messages.
         self.sms_used_count = sms_used_count
-        # The number of health check tasks that were created.
+        # The number of created probe tasks.
         self.task_used_count = task_used_count
 
     def validate(self):
@@ -293,33 +293,31 @@ class DescribeDnsGtmInstancesResponseBodyGtmInstancesConfig(DaraModel):
     ):
         # The alert notification methods.
         self.alert_config = alert_config
-        # The alert contact group. The value is a JSON-formatted list of strings.
+        # The alert group. The value is a JSON array of strings.
         self.alert_group = alert_group
-        # The type of the CNAME domain name used for access. Valid value:
+        # The CNAME access domain name type. Valid values:
         # 
-        # - PUBLIC: for Internet access
+        # - PUBLIC: public network.
         self.cname_type = cname_type
         # The name of the instance.
         self.instance_name = instance_name
-        # The method to access the instance over the Internet using a CNAME record. Valid values:
+        # The public CNAME access mode. Valid values:
         # 
-        # - CUSTOM: custom
-        # 
-        # - SYSTEM_ASSIGN: system-assigned (This feature is disabled.)
+        # - CUSTOM: custom.
+        # - SYSTEM_ASSIGN: system-assigned. This feature is disabled.
         self.public_cname_mode = public_cname_mode
-        # The hostname for Internet access.
+        # The hostname for public network access.
         self.public_rr = public_rr
-        # The user\\"s service domain name that is accessible over the Internet.
+        # The public business domain name of the user.
         self.public_user_domain_name = public_user_domain_name
-        # The domain name used for Internet access.
+        # The domain name for public network access.
         self.public_zone_name = public_zone_name
-        # The mode of the access policy. Valid values:
+        # The access policy mode. Valid values:
         # 
-        # - LATENCY: latency-based
-        # 
-        # - GEO: geography-based
+        # - LATENCY: latency-based.
+        # - GEO: geolocation-based.
         self.strategy_mode = strategy_mode
-        # The global TTL.
+        # The global time-to-live (TTL).
         self.ttl = ttl
 
     def validate(self):
@@ -412,35 +410,28 @@ class DescribeDnsGtmInstancesResponseBodyGtmInstancesConfigAlertConfig(DaraModel
         notice_type: str = None,
         sms_notice: str = None,
     ):
-        # Indicates whether DingTalk notifications are configured. Valid values:
+        # Specifies whether DingTalk alert notifications are configured. Valid values:
         # 
-        # - true: configured
-        # 
-        # - false or null: not configured
+        # - true: configured.
+        # - false or null: not configured.
         self.dingtalk_notice = dingtalk_notice
-        # Indicates whether email notifications are configured. Valid values:
+        # Specifies whether email notifications are configured. Valid values:
         # 
-        # - true: configured
-        # 
-        # - false or null: not configured
+        # - true: configured.
+        # - false or null: not configured.
         self.email_notice = email_notice
-        # The type of the alert event. Valid values:
+        # The alert event type. Valid values:
         # 
-        # - ADDR_ALERT: The address is unavailable.
-        # 
-        # - ADDR_RESUME: The address is restored.
-        # 
-        # - ADDR_POOL_GROUP_UNAVAILABLE: The address pool collection is unavailable.
-        # 
-        # - ADDR_POOL_GROUP_AVAILABLE: The address pool collection is restored.
-        # 
-        # - ACCESS_STRATEGY_POOL_GROUP_SWITCH: A switchover occurs between the primary and secondary address pools.
+        # - ADDR_ALERT: address unavailable
+        # - ADDR_RESUME: address recovered
+        # - ADDR_POOL_GROUP_UNAVAILABLE: address pool group unavailable
+        # - ADDR_POOL_GROUP_AVAILABLE: address pool group recovered
+        # - ACCESS_STRATEGY_POOL_GROUP_SWITCH: primary and secondary address pool switchover
         self.notice_type = notice_type
-        # Indicates whether text message notifications are configured. Valid values:
+        # Specifies whether SMS notifications are configured. Valid values:
         # 
-        # - true: configured
-        # 
-        # - false or null: not configured
+        # - true: configured.
+        # - false or null: not configured.
         self.sms_notice = sms_notice
 
     def validate(self):

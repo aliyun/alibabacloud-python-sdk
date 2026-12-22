@@ -16,27 +16,26 @@ class DescribeRecordLogsRequest(DaraModel):
         user_client_ip: str = None,
         end_date: str = None,
     ):
-        # The domain name.<props="china">You can call the [DescribeDomains](https://help.aliyun.com/document_detail/29751.html) operation to obtain the domain name.<props="intl">You can call the [DescribeDomains](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains) operation to obtain the domain name.
+        # The domain name. <props="china">You can call the [DescribeDomains](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains) operation to query domain names.
+        # <props="intl">You can call the [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to query domain names.
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # The keyword. The system searches for the keyword in the "%KeyWord%" pattern. The search is not case-sensitive.
+        # The keyword. The search is performed in the `%KeyWord%` format and is case-insensitive.
         self.key_word = key_word
-        # The language of the request and response. Default value: **zh**. Valid values:
-        # 
+        # Specifies the language for the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # 
         # - **en**: English
         self.lang = lang
-        # The page number. The value starts from **1**. Default value: **1**.
+        # The number of the current page. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries to return on each page. The maximum value is **100**. Default value: **20**.
+        # The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
-        # The start of the time range to query. The format is **YYYY-MM-DD**.
+        # The start time of the query. Format: **YYYY-MM-DD**.
         self.start_date = start_date
-        # The client IP address.
+        # The IP address of the client.
         self.user_client_ip = user_client_ip
-        # The end of the time range to query. The format is **YYYY-MM-DD**.
+        # The end time of the query. Format: **YYYY-MM-DD**.
         self.end_date = end_date
 
     def validate(self):

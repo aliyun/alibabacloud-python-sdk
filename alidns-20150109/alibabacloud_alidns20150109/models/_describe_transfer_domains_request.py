@@ -15,31 +15,24 @@ class DescribeTransferDomainsRequest(DaraModel):
         target_user_id: int = None,
         transfer_type: str = None,
     ):
-        # The domain name. Use this parameter to query the transfer records of a specific domain name.
+        # The domain name. Specify a domain name to query its transfer records.
         self.domain_name = domain_name
-        # The ID of the source account. Use this parameter to query the list of domain names transferred from this account to the current account.
+        # The ID of the source account. Specify this parameter to view the list of domain names transferred from the specified account to the current account.
         self.from_user_id = from_user_id
-        # The language of the response.
-        # 
-        # Valid values:
-        # 
-        # zh: Chinese
-        # 
-        # en: English
-        # 
-        # The default value is zh.
+        # The language of the request and response. Valid values:
+        # - zh: Chinese.
+        # - en: English.
+        # Default value: zh.
         self.lang = lang
-        # The page number. The value starts from 1. The default value is 1.
+        # The number of the current page. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. The maximum value is 100. The default value is 20.
+        # The Settings for the number of entries per page during paging in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The ID of the destination account. Use this parameter to query the list of domain names transferred from the current account to this account.
+        # The ID of the destination account. Specify this parameter to view the list of domain names transferred from the current account to the specified account.
         self.target_user_id = target_user_id
-        # The type of transfer. Valid values:
-        # 
-        # - IN: The list of domain names transferred to the current account.
-        # 
-        # - OUT: The list of domain names transferred from the current account.
+        # The transfer type. Valid values:
+        # - IN: domain names transferred to the current account.
+        # - OUT: domain names transferred from the current account.
         # 
         # This parameter is required.
         self.transfer_type = transfer_type

@@ -16,13 +16,21 @@ class DescribePdnsOperateLogsRequest(DaraModel):
         resource_type: str = None,
         start_date: str = None,
     ):
+        # The operation type. Valid values: ADD, UPDATE, and DELETE.
         self.action_type = action_type
+        # The end date for the query. Format: YYYY-MM-DD.
         self.end_date = end_date
+        # The keyword used to filter operations by content.
         self.keyword = keyword
+        # Specifies the language for the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
         self.lang = lang
+        # The page number. Pages start from 1.
         self.page_number = page_number
+        # The number of entries to return on each page in a paging query.
         self.page_size = page_size
+        # The resource type. Valid values: HTTPDNS and UDP.
         self.resource_type = resource_type
+        # The start date for the query. Format: YYYY-MM-DD.
         self.start_date = start_date
 
     def validate(self):

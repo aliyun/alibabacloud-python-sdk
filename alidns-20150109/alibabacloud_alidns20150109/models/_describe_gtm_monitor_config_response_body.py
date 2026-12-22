@@ -23,54 +23,47 @@ class DescribeGtmMonitorConfigResponseBody(DaraModel):
         update_time: str = None,
         update_timestamp: int = None,
     ):
-        # The time when the health check configuration was created.
+        # The creation time in UTC. Format: YYYY-MM-DDTHH:mmZ.
         self.create_time = create_time
-        # The UNIX timestamp that indicates when the health check configuration was created.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
-        # The number of consecutive health checks.
+        # The number of consecutive checks.
         self.evaluation_count = evaluation_count
-        # The health check interval. Unit: seconds. The value is 60.
+        # The health check interval in seconds. Valid value: 60.
         self.interval = interval
         self.isp_city_nodes = isp_city_nodes
         # The ID of the health check configuration.
         self.monitor_config_id = monitor_config_id
-        # The extended information. The parameters vary based on the protocol.
+        # The extended information. Parameters vary based on the protocol:
         # 
-        # For HTTP and HTTPS:
+        # HTTP and HTTPS:
         # 
         # - port: The health check port.
-        # 
         # - failureRate: The failure rate.
+        # - code: The return code. A return code greater than this value is considered abnormal. Valid values: 400 and 500.
+        # - host: The host setting.
+        # - path: The URL path.
         # 
-        # - code: The return code. A response is considered abnormal if its status code is greater than the specified value. Valid values: 400 and 500.
-        # 
-        # - host: The Host header of the request.
-        # 
-        # - path: The path of the URL.
-        # 
-        # For PING:
+        # PING:
         # 
         # - packetNum: The number of ping packets.
-        # 
-        # - packetLossRate: The packet loss rate.
-        # 
+        # - packetLossRate: The ping packet loss rate.
         # - failureRate: The failure rate.
         # 
-        # For TCP:
+        # TCP:
         # 
         # - port: The health check port.
-        # 
         # - failureRate: The failure rate.
         self.monitor_extend_info = monitor_extend_info
-        # The protocol used for the health check.
+        # The health check protocol.
         self.protocol_type = protocol_type
         # The unique request ID.
         self.request_id = request_id
-        # The timeout period. Unit: milliseconds. Valid values: 2000, 3000, 5000, and 10000.
+        # The timeout period in milliseconds. Valid values: 2000, 3000, 5000, and 10000.
         self.timeout = timeout
-        # The time when the health check configuration was last updated.
+        # The update time in UTC. Format: YYYY-MM-DDTHH:mmZ.
         self.update_time = update_time
-        # The UNIX timestamp that indicates when the health check configuration was last updated.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
 
     def validate(self):

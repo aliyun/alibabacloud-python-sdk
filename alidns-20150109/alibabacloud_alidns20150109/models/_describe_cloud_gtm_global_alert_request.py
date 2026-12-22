@@ -10,13 +10,11 @@ class DescribeCloudGtmGlobalAlertRequest(DaraModel):
         accept_language: str = None,
         client_token: str = None,
     ):
-        # The language of the response. Valid values:
-        # 
-        # - `zh-CN`: Chinese
-        # 
-        # - `en-US`: English
+        # The language of the returned information. Valid values:
+        # - zh-CN: Chinese.
+        # - en-US: English.
         self.accept_language = accept_language
-        # A client token that is used to ensure the idempotence of the request. You can use the client to generate a token, but you must make sure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.
         self.client_token = client_token
 
     def validate(self):

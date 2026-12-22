@@ -1,3 +1,7 @@
+2026-12-22 Version: 4.6.2
+- Update API DescribeDomainInfo: add response parameters Body.InstanceEndTime.
+
+
 2026-08-28 Version: 4.6.1
 - Update API CreateAtiAgentRegisterInfo: add request parameters AgentSubHost.
 - Update API CreateAtiAgentRegisterInfo: add request parameters DomainMode.

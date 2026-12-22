@@ -37,7 +37,7 @@ class UpdateRecursionRecordRequest(DaraModel):
         # 
         # [Lines](https://www.alibabacloud.com/help/en/doc-detail/29807.htm)
         self.request_source = request_source
-        # The host record. This is the prefix of a domain name. Common prefixes are www, @, \\* for wildcard DNS, and mail for mailboxes.
+        # The host record. This is the prefix of a domain name. Common prefixes are www, @, \* for wildcard DNS, and mail for mailboxes.
         # 
         # For example, to resolve @.example.com, set the host record to "@". Do not leave it empty.
         self.rr = rr

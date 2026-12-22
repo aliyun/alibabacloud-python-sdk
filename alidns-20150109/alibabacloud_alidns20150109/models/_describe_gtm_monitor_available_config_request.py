@@ -9,7 +9,7 @@ class DescribeGtmMonitorAvailableConfigRequest(DaraModel):
         self,
         lang: str = None,
     ):
-        # The language of the response.
+        # The language.
         self.lang = lang
 
     def validate(self):

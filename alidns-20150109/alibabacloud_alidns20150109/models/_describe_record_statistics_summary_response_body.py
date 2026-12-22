@@ -17,11 +17,11 @@ class DescribeRecordStatisticsSummaryResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The page number. The value starts from **1**. The default value is **1**.
+        # The current page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries returned per page. The maximum value is **100**. The default value is **20**.
+        # The number of entries per page in the paging Settings for a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
-        # The unique ID of the request.
+        # The unique request ID.
         self.request_id = request_id
         self.statistics = statistics
         # The total number of entries returned.

@@ -11,13 +11,13 @@ class DescribeGtmInstanceRequest(DaraModel):
         lang: str = None,
         need_detail_attributes: bool = None,
     ):
-        # The ID of the GTM instance.
+        # The GTM instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
         # The language.
         self.lang = lang
-        # Specifies whether to return additional information. The default value is **false**. If you set this parameter to **true**, the response includes AccessStrategyNum (the number of access policies) and AddressPoolNum (the number of address pools).
+        # Specifies whether to return additional information. Default value: **false**. If this parameter is set to **true**, the number of access policies (AccessStrategyNum) and the number of address pools (AddressPoolNum) are returned.
         self.need_detail_attributes = need_detail_attributes
 
     def validate(self):

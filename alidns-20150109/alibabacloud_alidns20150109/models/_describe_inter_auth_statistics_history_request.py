@@ -15,19 +15,19 @@ class DescribeInterAuthStatisticsHistoryRequest(DaraModel):
         statistical_type: str = None,
         zone_name: str = None,
     ):
-        # The domain name.<props="china">You can get this value by calling the [DescribeDomains](https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c4g.11186623.help-menu-search-29697.d_0) operation.
-        # <props="intl">You can get this value by calling the [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation.
+        # The domain name. Subdomain resolution statistics are supported. <props="china">You can call the [DescribeDomains](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains) operation to obtain the domain name.
+        # <props="intl">You can call the [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to obtain the domain name.
         self.domain_name = domain_name
-        # The end of the time range to query. This value is a Unix timestamp in milliseconds.
-        # >Warning: A large time range for a domain with a high volume of resolution logs may cause query timeouts or inaccurate results.
+        # The end time of the query. The value is a timestamp in milliseconds.
+        # >Warning: If the query time span is large and the volume of DNS resolution logs for the queried domain name is excessive, the query may time out or return inaccurate results.
         self.end_timestamp = end_timestamp
         # The DNS response code.
         self.rcode = rcode
-        # The server region.
+        # The region of the DNS resolution cluster.
         self.server_region = server_region
-        # The start of the time range to query. This value is a Unix timestamp in milliseconds.
+        # The start time of the query. The value is a timestamp in milliseconds.
         self.start_timestamp = start_timestamp
-        # The statistical metric type.
+        # The type of the statistical metric.
         self.statistical_type = statistical_type
         # The zone name.
         self.zone_name = zone_name

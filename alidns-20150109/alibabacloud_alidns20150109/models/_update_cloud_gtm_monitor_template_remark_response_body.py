@@ -10,11 +10,11 @@ class UpdateCloudGtmMonitorTemplateRemarkResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The unique ID of the request.
+        # The unique request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation to modify the remark of the health check template was successful. Valid values:
         # 
-        # - true: The operation was successful.
+        # - true: The operation succeeded.
         # 
         # - false: The operation failed.
         self.success = success

@@ -26,7 +26,7 @@ class DeleteSubDomainRecordsRequest(DaraModel):
         self.lang = lang
         # The host record.
         # 
-        # To resolve @.example.com, set the host record to \\"@\\" instead of leaving it empty.
+        # To resolve @.example.com, set the host record to \"@\" instead of leaving it empty.
         # 
         # This parameter is required.
         self.rr = rr

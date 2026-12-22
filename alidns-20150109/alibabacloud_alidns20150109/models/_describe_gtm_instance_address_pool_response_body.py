@@ -25,46 +25,41 @@ class DescribeGtmInstanceAddressPoolResponseBody(DaraModel):
         update_time: str = None,
         update_timestamp: int = None,
     ):
-        # The number of addresses in the address pool.
+        # The number of addresses.
         self.addr_count = addr_count
         # The ID of the address pool.
         self.addr_pool_id = addr_pool_id
         self.addrs = addrs
-        # The time when the address pool was created.
+        # The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
         self.create_time = create_time
-        # The time when the address pool was created. This is a UNIX timestamp.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
         # The minimum number of available addresses.
         self.min_available_addr_num = min_available_addr_num
         # The ID of the monitoring configuration.
         self.monitor_config_id = monitor_config_id
         # The monitoring status. Valid values:
-        # 
-        # - **OPEN**: Enabled
-        # 
-        # - **CLOSE**: Disabled
-        # 
-        # - **UNCONFIGURED**: Not configured
+        # - **OPEN**: Enabled.
+        # - **CLOSE**: Disabled.
+        # - **UNCONFIGURED**: Unconfigured.
         self.monitor_status = monitor_status
         # The name of the address pool.
         self.name = name
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The availability status of the address pool. Valid values:
         # 
-        # - **AVAILABLE**: The address pool is available.
-        # 
-        # - **NOT_AVAILABLE**: The address pool is unavailable.
+        # - **AVAILABLE**: Available.
+        # - **NOT_AVAILABLE**: Unavailable.
         self.status = status
         # The type of the address pool. Valid values:
         # 
-        # - **IP**: IP address
-        # 
-        # - **DOMAIN**: Domain name
+        # - **IP**: IP address.
+        # - **DOMAIN**: Domain name.
         self.type = type
-        # The time when the address pool was last updated.
+        # The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
         self.update_time = update_time
-        # The time when the address pool was last updated. This is a UNIX timestamp.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
 
     def validate(self):

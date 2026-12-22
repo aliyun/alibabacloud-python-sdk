@@ -16,13 +16,21 @@ class DescribeIspFlushCacheInstancesRequest(DaraModel):
         page_size: int = None,
         type: str = None,
     ):
+        # The sort order. Valid values: ASC for ascending order and DESC for descending order.
         self.direction = direction
+        # The Internet service provider (ISP) to filter by. Valid values: TELECOM.
         self.isp = isp
+        # The keyword used to query by instance ID or name.
         self.keyword = keyword
+        # The language of the returned information. Valid values: zh for Chinese and en for English.
         self.lang = lang
+        # The field used to sort the instance list. Valid values: EXPIRE_DATE.
         self.order_by = order_by
+        # The number of the page to return. Pages start from 1.
         self.page_number = page_number
+        # The number of entries to return on each page.
         self.page_size = page_size
+        # The keyword type. Valid values: INSTANCE_ID for instance ID and INSTANCE_NAME for instance name.
         self.type = type
 
     def validate(self):
