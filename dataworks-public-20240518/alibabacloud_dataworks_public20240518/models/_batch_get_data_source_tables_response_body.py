@@ -13,7 +13,9 @@ class BatchGetDataSourceTablesResponseBody(DaraModel):
         data_source_tables: List[main_models.BatchGetDataSourceTablesResponseBodyDataSourceTables] = None,
         request_id: str = None,
     ):
+        # The list of tables in the data source.
         self.data_source_tables = data_source_tables
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -61,12 +63,21 @@ class BatchGetDataSourceTablesResponseBodyDataSourceTables(DaraModel):
         schema: str = None,
         table: str = None,
     ):
+        # The column information.
         self.columns = columns
+        # The comment of the table.
         self.comment = comment
+        # The name of the database.
         self.database = database
+        # Indicates whether the table exists. Valid values:
+        # - true: The table exists.
+        # - false: The table does not exist.
         self.exist = exist
+        # The properties of the table.
         self.properties = properties
+        # The name of the schema.
         self.schema = schema
+        # The name of the table.
         self.table = table
 
     def validate(self):
@@ -148,7 +159,9 @@ class BatchGetDataSourceTablesResponseBodyDataSourceTablesProperties(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The name of the property.
         self.key = key
+        # The value of the property.
         self.value = value
 
     def validate(self):
@@ -187,11 +200,21 @@ class BatchGetDataSourceTablesResponseBodyDataSourceTablesColumns(DaraModel):
         partition_key: bool = None,
         primary_key: bool = None,
     ):
+        # The comment of the column.
         self.comment = comment
+        # The data type of the column.
         self.data_type = data_type
+        # The name of the column.
         self.name = name
+        # Indicates whether the column is nullable.
         self.nullable = nullable
+        # Indicates whether the column is a partition key column. Valid values:
+        # - true: Yes.
+        # - false: No.
         self.partition_key = partition_key
+        # Indicates whether the column is a primary key column. Valid values:
+        # - true: Yes.
+        # - false: No.
         self.primary_key = primary_key
 
     def validate(self):

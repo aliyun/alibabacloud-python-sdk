@@ -15,7 +15,7 @@ class ResumeTaskInstancesResponseBody(DaraModel):
     ):
         # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The batch operation results keyed by task instance ID. The `Success` field in each item indicates whether the instance was resumed successfully. If the operation fails, check the `Message` field for details.
+        # The batch operation results with the task instance ID as the key. The `Success` field in each item indicates whether the instance was resumed successfully. If the operation fails, you can view the `Message` field for details.
         self.success_info = success_info
 
     def validate(self):

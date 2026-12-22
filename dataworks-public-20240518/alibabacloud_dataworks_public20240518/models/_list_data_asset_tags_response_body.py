@@ -15,7 +15,7 @@ class ListDataAssetTagsResponseBody(DaraModel):
     ):
         # The paginated query results for the tag list.
         self.paging_info = paging_info
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

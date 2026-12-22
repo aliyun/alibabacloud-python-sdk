@@ -66,7 +66,7 @@ class GetAlertRuleResponseBodyAlertRule(DaraModel):
         self.notification = notification
         # The Alibaba Cloud UID of the owner of the custom rule.
         self.owner = owner
-        # The conditions that trigger the alert.
+        # The condition that triggers the alert.
         self.trigger_condition = trigger_condition
 
     def validate(self):
@@ -131,24 +131,24 @@ class GetAlertRuleResponseBodyAlertRuleTriggerCondition(DaraModel):
         target: main_models.GetAlertRuleResponseBodyAlertRuleTriggerConditionTarget = None,
         type: str = None,
     ):
-        # The extension information. This parameter is required for some trigger conditions.
+        # The extension information. This parameter is required for specific trigger conditions.
         self.extension = extension
         # The monitored object.
         self.target = target
         # The type of the trigger condition. Valid values:
-        # - Finished: the instance is completed
-        # - UnFinished: the instance is not completed
-        # - Error: an error occurs on the instance
-        # - CycleUnfinished: the instance cycle is not completed
-        # - Timeout: the instance times out
-        # - InstanceTransferComplete: the task-to-instance transfer is completed
-        # - InstanceTransferFluctuate: the number of instances fluctuates
-        # - ExhaustedError: an error still occurs after automatic reruns
-        # - InstanceKeyword: the error instance contains a keyword
-        # - InstanceErrorCount: the number of error instances
-        # - InstanceErrorPercentage: the proportion of error instances 
-        # - ResourceGroupPercentage: the resource group utilization rate
-        # - ResourceGroupWaitCount: the number of instances waiting for resources in the resource group
+        # - Finished: instance completed
+        # - UnFinished: instance not completed
+        # - Error: instance failed
+        # - CycleUnfinished: instance cycle not completed
+        # - Timeout: instance timeout
+        # - InstanceTransferComplete: task-to-instance transfer completed
+        # - InstanceTransferFluctuate: instance count fluctuation
+        # - ExhaustedError: error persists after automatic reruns
+        # - InstanceKeyword: failed instance contains a keyword
+        # - InstanceErrorCount: number of failed instances
+        # - InstanceErrorPercentage: percentage of failed instances
+        # - ResourceGroupPercentage: resource group utilization rate
+        # - ResourceGroupWaitCount: number of instances waiting for resources in the resource group
         self.type = type
 
     def validate(self):
@@ -249,7 +249,7 @@ class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension(DaraModel):
         timeout: main_models.GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionTimeout = None,
         un_finished: main_models.GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionUnFinished = None,
     ):
-        # The settings for alerts when a cycle has not finished.
+        # The alert configuration for unfinished cycles.
         self.cycle_unfinished = cycle_unfinished
         # The error alert configuration.
         self.error = error
@@ -257,11 +257,11 @@ class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension(DaraModel):
         self.instance_error_count = instance_error_count
         # The instance error percentage alert configuration.
         self.instance_error_percentage = instance_error_percentage
-        # The task-to-instance transfer fluctuation alert configuration.
+        # The task-to-instance transfer count fluctuation alert configuration.
         self.instance_transfer_fluctuate = instance_transfer_fluctuate
         # The timeout alert configuration.
         self.timeout = timeout
-        # The settings for alerts when an instance has not finished.
+        # The alert configuration for unfinished instances.
         self.un_finished = un_finished
 
     def validate(self):
@@ -345,7 +345,7 @@ class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionUnFinished(DaraM
         self,
         un_finished_time: str = None,
     ):
-        # The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
+        # The time for triggering an unfinished-instance alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
         self.un_finished_time = un_finished_time
 
     def validate(self):
@@ -402,9 +402,9 @@ class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceTransfer
         percentage: int = None,
         trend: str = None,
     ):
-        # The fluctuation percentage of the task-to-instance transfer. Valid values: 1 to 100.
+        # The percentage of the task-to-instance transfer count fluctuation. Valid values: 1 to 100.
         self.percentage = percentage
-        # The fluctuation type of the task-to-instance transfer. Valid values:
+        # The type of the task-to-instance transfer count fluctuation. Valid values:
         # - abs: absolute value
         # - increase: increase
         # - decrease: decrease
@@ -441,7 +441,7 @@ class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorPer
         self,
         percentage: int = None,
     ):
-        # The percentage of error instances. Valid values: 1 to 100.
+        # The percentage of failed instances. Valid values: 1 to 100.
         self.percentage = percentage
 
     def validate(self):
@@ -469,7 +469,7 @@ class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorCou
         self,
         count: int = None,
     ):
-        # The number of error instances. Valid values: 1 to 10000.
+        # The number of failed instances. Valid values: 1 to 10000.
         self.count = count
 
     def validate(self):
@@ -498,7 +498,7 @@ class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionError(DaraModel)
         auto_rerun_alert_enabled: bool = None,
         stream_task_ids: List[int] = None,
     ):
-        # Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.
+        # Specifies whether to trigger an alert when an offline task is automatically rerun due to a failure.
         self.auto_rerun_alert_enabled = auto_rerun_alert_enabled
         # The IDs of the real-time computing tasks to monitor.
         self.stream_task_ids = stream_task_ids
@@ -573,7 +573,7 @@ class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionCycleUnfinishedC
     ):
         # The cycle ID. Valid values: 1 to 288.
         self.cycle_id = cycle_id
-        # The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
+        # The timeout period. The time is specified in the hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
         self.time = time
 
     def validate(self):
@@ -616,13 +616,13 @@ class GetAlertRuleResponseBodyAlertRuleNotification(DaraModel):
         self.channels = channels
         # The alert interval, in minutes. Valid values: 5 to 10000.
         self.interval_in_minutes = interval_in_minutes
-        # The maximum number of alerts per calendar day. Valid values: 1 to 10000.
+        # The maximum number of alerts that can be triggered within a calendar day. Valid values: 1 to 10000.
         self.maximum = maximum
         # The alert recipients.
         self.receivers = receivers
-        # The end time of the alert silence period, in the 24-hour format `HH:mm`.
+        # The end time of the alert silence period, in 24-hour `HH:mm` format.
         self.silence_end_time = silence_end_time
-        # The start time of the alert silence period, in the 24-hour format `HH:mm`.
+        # The start time of the alert silence period, in 24-hour `HH:mm` format.
         self.silence_start_time = silence_start_time
 
     def validate(self):
@@ -690,13 +690,13 @@ class GetAlertRuleResponseBodyAlertRuleNotificationReceivers(DaraModel):
         receiver_type: str = None,
         receiver_values: List[str] = None,
     ):
-        # The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {"atAll":true} to mention all members.
+        # The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {"atAll":true} to notify all members.
         self.extension = extension
         # The alert recipient type. Valid values:
         # - AliUid: Alibaba Cloud UID
         # - ShiftSchedule: shift schedule
-        # - TaskOwner: node owner, applicable to custom alerting and event alerting
-        # - Owner: owner, applicable to baseline alerting
+        # - TaskOwner: task owner, applicable to custom alerts and event alerts
+        # - Owner: owner, applicable to baseline alerts
         # - WebhookUrl: custom webhook URL
         # - DingdingUrl: DingTalk webhook URL
         # - FeishuUrl: Lark webhook URL

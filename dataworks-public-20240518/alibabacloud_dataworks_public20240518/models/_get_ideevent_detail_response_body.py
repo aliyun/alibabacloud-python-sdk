@@ -56,13 +56,15 @@ class GetIDEEventDetailResponseBodyEventDetail(DaraModel):
         file_execution_command: main_models.GetIDEEventDetailResponseBodyEventDetailFileExecutionCommand = None,
         table_model: main_models.GetIDEEventDetailResponseBodyEventDetailTableModel = None,
     ):
-        # The snapshot captured when a file is committed or deployed. This field applies only to `IDE_FILE_SUBMIT_BEFORE` and `IDE_FILE_DEPLOY_BEFORE` messages.
+        # The snapshot when a file is committed and deployed.
+        # 
+        # This field is valid only when the Message type is IDE_FILE_SUBMIT_BEFORE or IDE_FILE_DEPLOY_BEFORE.
         self.committed_file = committed_file
         # The snapshot information when a file is deleted. This field is valid when the Message type is IDE_FILE_DELETE_BEFORE.
         self.deleted_file = deleted_file
         # The snapshot when the file code is executed. This field is valid when the Message type is IDE_FILE_EXECUTE_BEFORE.
         self.file_execution_command = file_execution_command
-        # The snapshot captured when a table is committed or deployed. This field applies to `IDE_TABLE_SUBMIT_BEFORE` and `IDE_TABLE_DEPLOY_BEFORE` messages.
+        # The snapshot when a table is committed and deployed. This field is valid when the Message type is IDE_TABLE_SUBMIT_BEFORE or IDE_TABLE_DEPLOY_BEFORE.
         self.table_model = table_model
 
     def validate(self):
@@ -606,7 +608,9 @@ class GetIDEEventDetailResponseBodyEventDetailCommittedFileNodeConfiguration(Dar
         # 
         # This parameter corresponds to the "Scheduling configuration > Time attributes > Scheduling cycle" setting for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.cycle_type = cycle_type
-        # The IDs of the nodes on which the current file depends when `DependentType` is set to `USER_DEFINE`. Separate multiple IDs with commas (,). In the scheduling dependencies of a data development task, this corresponds to selecting Other Nodes for Cross-cycle Dependencies (previously Previous Cycle).
+        # The IDs of the nodes on which the current file depends. This parameter is used for the Settings of the specific node IDs on which the current file depends when the DependentType parameter settings are set to USER_DEFINE. Separate multiple node IDs with commas (,).
+        # 
+        # This parameter corresponds to the Settings in "Scheduling Settings > Scheduling dependencies > Cross-epoch dependencies (formerly Previous epoch)" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console) when "Other nodes" is selected for the dependent item.
         self.dependent_node_id_list = dependent_node_id_list
         # The method used to depend on the previous cycle. Valid values:
         # - SELF: The dependent item is the current node.

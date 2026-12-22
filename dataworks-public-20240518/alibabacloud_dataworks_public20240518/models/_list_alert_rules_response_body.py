@@ -54,7 +54,7 @@ class ListAlertRulesResponseBodyPagingInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The list of alert rules that meet the query conditions. You can pass the Id of a list item to [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) to query details such as the notification configuration.
+        # The list of alert rules that meet the query conditions. You can pass the `Id` of a list item to the [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) operation to query details such as the notification configuration.
         self.alert_rules = alert_rules
         # The page number of the requested data.
         self.page_number = page_number
@@ -187,17 +187,17 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition(DaraModel):
         # The monitored object.
         self.target = target
         # The alert trigger type. Valid values:
-        # - Finished: instance completion
-        # - UnFinished: instance incompletion
-        # - Error: instance error
-        # - CycleUnfinished: uncompleted instance cycle
+        # - Finished: instance completed
+        # - UnFinished: instance not completed
+        # - Error: instance failed
+        # - CycleUnfinished: instance cycle not completed
         # - Timeout: instance timeout
-        # - InstanceTransferComplete: completed task-to-instance transfer
-        # - InstanceTransferFluctuate: instance quantity fluctuation
-        # - ExhaustedError: error after automatic reruns
-        # - InstanceKeyword: keyword in errored instance
-        # - InstanceErrorCount: number of errored instances
-        # - InstanceErrorPercentage: percentage of errored instances 
+        # - InstanceTransferComplete: task-to-instance transfer completed
+        # - InstanceTransferFluctuate: instance count fluctuation
+        # - ExhaustedError: error persists after automatic reruns
+        # - InstanceKeyword: failed instance contains a keyword
+        # - InstanceErrorCount: number of failed instances
+        # - InstanceErrorPercentage: percentage of failed instances
         # - ResourceGroupPercentage: resource group utilization rate
         # - ResourceGroupWaitCount: number of instances waiting for resources in the resource group
         self.type = type
@@ -300,19 +300,19 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension(Da
         timeout: main_models.ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionTimeout = None,
         un_finished: main_models.ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished = None,
     ):
-        # The alert configuration for uncompleted cycles.
+        # The alert configuration for unfinished cycles.
         self.cycle_unfinished = cycle_unfinished
         # The error alert configuration.
         self.error = error
-        # The alert configuration for the number of errored task instances.
+        # The alert configuration for the number of failed task instances.
         self.instance_error_count = instance_error_count
-        # The alert configuration for the percentage of errored task instances.
+        # The alert configuration for the percentage of failed task instances.
         self.instance_error_percentage = instance_error_percentage
-        # The alert configuration for the fluctuation in the number of transferred instances.
+        # The task-to-instance transfer count fluctuation alert configuration.
         self.instance_transfer_fluctuate = instance_transfer_fluctuate
         # The timeout alert configuration.
         self.timeout = timeout
-        # The uncompleted alert configuration.
+        # The alert configuration for unfinished instances.
         self.un_finished = un_finished
 
     def validate(self):
@@ -396,7 +396,7 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnF
         self,
         un_finished_time: str = None,
     ):
-        # The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.
+        # The time for triggering an unfinished-instance alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
         self.un_finished_time = un_finished_time
 
     def validate(self):
@@ -453,9 +453,9 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionIns
         percentage: int = None,
         trend: str = None,
     ):
-        # The fluctuation percentage of transferred instances. Valid values: 1 to 100.
+        # The percentage of the task-to-instance transfer count fluctuation. Valid values: 1 to 100.
         self.percentage = percentage
-        # The fluctuation type of transferred instances. Valid values:
+        # The type of the task-to-instance transfer count fluctuation. Valid values:
         # - abs: absolute value
         # - increase: increase
         # - decrease: decrease
@@ -492,7 +492,7 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionIns
         self,
         percentage: int = None,
     ):
-        # The percentage of errored instances. Valid values: 1 to 100.
+        # The percentage of failed instances. Valid values: 1 to 100.
         self.percentage = percentage
 
     def validate(self):
@@ -520,7 +520,7 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionIns
         self,
         count: int = None,
     ):
-        # The number of errored task instances. Valid values: 1 to 10000.
+        # The number of failed task instances. Valid values: 1 to 10000.
         self.count = count
 
     def validate(self):
@@ -624,7 +624,7 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCyc
     ):
         # The cycle ID. Valid values: 1 to 288.
         self.cycle_id = cycle_id
-        # The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.
+        # The time for triggering an unfinished-cycle alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
         self.time = time
 
     def validate(self):

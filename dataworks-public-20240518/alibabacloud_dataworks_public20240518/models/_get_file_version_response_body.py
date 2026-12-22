@@ -107,11 +107,11 @@ class GetFileVersionResponseBodyData(DaraModel):
         self.commit_time = commit_time
         # The ID of the Alibaba Cloud user that generated this file version.
         self.commit_user = commit_user
-        # The file code in this version.
+        # The file code that generated this file version.
         self.file_content = file_content
-        # The file name in this version.
+        # The name of the file that generated this file version.
         self.file_name = file_name
-        # The basic properties of the file in this version.
+        # The basic information of the file that generated this file version.
         self.file_property_content = file_property_content
         # The version of the file.
         self.file_version = file_version

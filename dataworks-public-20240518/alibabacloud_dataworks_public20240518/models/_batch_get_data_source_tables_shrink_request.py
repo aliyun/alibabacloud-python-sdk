@@ -12,12 +12,19 @@ class BatchGetDataSourceTablesShrinkRequest(DaraModel):
         resource_group_id: str = None,
         tables_shrink: str = None,
     ):
+        # The ID of the data source.
+        # 
         # This parameter is required.
         self.data_source_id = data_source_id
+        # The ID of the DataWorks workspace. You can click the wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.
+        # 
         # This parameter is required.
         self.project_id = project_id
+        # The unique identifier of the resource group.
+        # 
         # This parameter is required.
         self.resource_group_id = resource_group_id
+        # The table query conditions. Some data source types such as MySQL, Hologres, and MaxCompute support batch queries, with a maximum of 100 tables per batch. Some data source types support only single-table queries.
         self.tables_shrink = tables_shrink
 
     def validate(self):

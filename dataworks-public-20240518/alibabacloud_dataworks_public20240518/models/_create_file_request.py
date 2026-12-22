@@ -73,10 +73,10 @@ class CreateFileRequest(DaraModel):
         # The code content of the file. The code format varies based on the code type (fileType) of the file.
         # You can find a task of the corresponding type in Operation Center, right-click the task, and select View Code to view the specific code format.
         self.content = content
-        # Specifies whether to create the directory specified by `FileFolderPath` if it does not exist. Valid values:
+        # Specifies whether to enable automatic creation of the directory specified by the FileFolderPath parameter if it does not exist in the system. Valid values:
         # 
-        # - `true`: Create the directory if it does not exist.
-        # - `false`: The request fails if the directory does not exist.
+        # - true: Enables automatic creation of the directory if it does not exist.
+        # - false: The invoke failed if the directory does not exist.
         self.create_folder_if_not_exists = create_folder_if_not_exists
         # The cron expression for periodic scheduling. This parameter corresponds to the Cron Expression setting in Schedule Configuration > Time Property > Cron Expression for a DataStudio node in the [DataWorks console](https://workbench.data.aliyun.com/console). After you configure the scheduling epoch and timed scheduling time, DataWorks automatically generates the corresponding cron expression.
         # 
@@ -105,7 +105,9 @@ class CreateFileRequest(DaraModel):
         # 
         # This parameter corresponds to the Schedule Cycle setting in Schedule Configuration > Time Attributes > Schedule Cycle for a DataStudio task in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.cycle_type = cycle_type
-        # The IDs of the nodes on which the current file depends when `DependentType` is set to `USER_DEFINE`. Separate multiple IDs with commas (,). In the scheduling dependencies of a data development task, this corresponds to selecting Other Nodes for Cross-cycle Dependencies (previously Previous Cycle).
+        # The IDs of the nodes on which the current file depends. This parameter takes effect when the parameter settings of DependentType is USER_DEFINE. Separate multiple node IDs with commas (,).
+        # 
+        # This parameter corresponds to the Settings when you set Scheduling Dependency to Cross-epoch Dependency (formerly Previous Epoch) and select Other Nodes for a DataStudio node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.dependent_node_id_list = dependent_node_id_list
         # The dependency on the previous cycle. Valid values:
         # 

@@ -1,3 +1,11 @@
+2026-12-22 Version: 10.4.1
+- Update API CreateAgent: add request parameters EnvVars.
+- Update API GetAgent: add response parameters Body.Agent.EnvVars.
+- Update API GetKnowledgePoint: add response parameters Body.Data.Graph.Nodes.$.SemanticContext.
+- Update API RetrieveKnowledgePoints: add response parameters Body.Data.Results.$.SemanticContext.
+- Update API UpdateAgent: add request parameters EnvVars.
+
+
 2026-12-21 Version: 10.4.0
 - Support API BatchGetDataSourceTables.
 - Support API CreateDataSourceTable.

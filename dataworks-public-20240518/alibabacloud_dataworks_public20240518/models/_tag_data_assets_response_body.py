@@ -10,7 +10,7 @@ class TagDataAssetsResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the call was successful. Valid values:
         # - true: The call was successful.

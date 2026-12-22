@@ -16,7 +16,11 @@ class CreateBusinessResponseBody(DaraModel):
     ):
         # The ID of the workflow.
         self.business_id = business_id
-        # The error code. The `ErrorCode` field is returned only when the request fails. For details, see the error code list for this operation.
+        # The error code. Valid values:
+        # - If the request is successful, the ErrorCode parameter is not returned.
+        # - If the request fails, the ErrorCode parameter is returned.
+        # 
+        # For more information, see the error code list in this topic.
         self.error_code = error_code
         # The error message.
         self.error_message = error_message

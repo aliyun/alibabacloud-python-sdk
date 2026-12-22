@@ -54,6 +54,7 @@ class GetAgentResponseBodyAgent(DaraModel):
         creator_id: str = None,
         description: str = None,
         display_name: str = None,
+        env_vars: Dict[str, str] = None,
         expert_suites: List[main_models.GetAgentResponseBodyAgentExpertSuites] = None,
         gmt_create_time: int = None,
         gmt_modified_time: int = None,
@@ -79,6 +80,8 @@ class GetAgentResponseBodyAgent(DaraModel):
         self.description = description
         # **The display name.**
         self.display_name = display_name
+        # The workspace environment variables configured for this version. This field may not be returned if no variables are configured. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+        self.env_vars = env_vars
         # The expert suites associated with the agent definition, including fixed integer revision numbers or version selection policies. Official resources continue to use PackageVersion to indicate the artifact version.
         self.expert_suites = expert_suites
         # The creation time (millisecond timestamp).
@@ -154,6 +157,9 @@ class GetAgentResponseBodyAgent(DaraModel):
         if self.display_name is not None:
             result['DisplayName'] = self.display_name
 
+        if self.env_vars is not None:
+            result['EnvVars'] = self.env_vars
+
         result['ExpertSuites'] = []
         if self.expert_suites is not None:
             for k1 in self.expert_suites:
@@ -223,6 +229,9 @@ class GetAgentResponseBodyAgent(DaraModel):
 
         if m.get('DisplayName') is not None:
             self.display_name = m.get('DisplayName')
+
+        if m.get('EnvVars') is not None:
+            self.env_vars = m.get('EnvVars')
 
         self.expert_suites = []
         if m.get('ExpertSuites') is not None:
@@ -585,7 +594,7 @@ class GetAgentResponseBodyAgentExpertSuites(DaraModel):
         self.name = name
         # Returns the fixed official artifact version when explicitly querying a published version of the agent. Not returned when querying a draft or a custom suite.
         self.package_version = package_version
-        # An optional suite summary field. Not returned by current new Data Agent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.
+        # An optional suite summary field. Not returned by current new DataAgent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.
         self.semantic_version = semantic_version
         # OFFICIAL indicates an official catalog resource. Omitted or DB indicates a personal or enterprise resource.
         self.source = source

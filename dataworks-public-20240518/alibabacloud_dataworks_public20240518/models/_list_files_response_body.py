@@ -194,7 +194,7 @@ class ListFilesResponseBodyDataFiles(DaraModel):
         self.commit_status = commit_status
         # The name of the data source used to run the task corresponding to the file.
         self.connection_name = connection_name
-        # Deprecated. Call `GetFile` to retrieve the file content.
+        # **[Deprecated]** This parameter is deprecated. You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query the file content.
         self.content = content
         # The timestamp in milliseconds when the file was created.
         self.create_time = create_time

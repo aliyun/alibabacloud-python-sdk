@@ -13,7 +13,9 @@ class ListDataSourceTablesResponseBody(DaraModel):
         paging_info: main_models.ListDataSourceTablesResponseBodyPagingInfo = None,
         request_id: str = None,
     ):
+        # The pagination information.
         self.paging_info = paging_info
+        # The request ID. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -52,9 +54,13 @@ class ListDataSourceTablesResponseBodyPagingInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
+        # The list of tables in the data source.
         self.data_source_tables = data_source_tables
+        # The page number.
         self.page_number = page_number
+        # The number of entries returned per page.
         self.page_size = page_size
+        # The total number of entries. Some data source types do not return the total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -110,8 +116,11 @@ class ListDataSourceTablesResponseBodyPagingInfoDataSourceTables(DaraModel):
         schema: str = None,
         table: str = None,
     ):
+        # The database name.
         self.database = database
+        # The schema name.
         self.schema = schema
+        # The table name.
         self.table = table
 
     def validate(self):

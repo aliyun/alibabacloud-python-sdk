@@ -16,16 +16,27 @@ class ListDataSourceTablesRequest(DaraModel):
         schema: str = None,
         table: str = None,
     ):
+        # The ID of the data source.
+        # 
         # This parameter is required.
         self.data_source_id = data_source_id
+        # The database name. Fuzzy match is supported for some data source types.
         self.database = database
+        # The page number. Minimum value: 1. Default value: 1.
         self.page_number = page_number
+        # The number of entries to return per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
+        # The ID of the DataWorks workspace. You can click the wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.
+        # 
         # This parameter is required.
         self.project_id = project_id
+        # The unique identifier of the resource group.
+        # 
         # This parameter is required.
         self.resource_group_id = resource_group_id
+        # The schema name. Fuzzy match is supported for some data source types.
         self.schema = schema
+        # The table name. Fuzzy match is supported.
         self.table = table
 
     def validate(self):

@@ -1724,6 +1724,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.callable_agents):
             request.callable_agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.callable_agents, 'CallableAgents', 'json')
+        if not DaraCore.is_null(tmp_req.env_vars):
+            request.env_vars_shrink = Utils.array_to_string_with_specified_style(tmp_req.env_vars, 'EnvVars', 'json')
         if not DaraCore.is_null(tmp_req.expert_suites):
             request.expert_suites_shrink = Utils.array_to_string_with_specified_style(tmp_req.expert_suites, 'ExpertSuites', 'json')
         if not DaraCore.is_null(tmp_req.initial_config_options):
@@ -1745,6 +1747,8 @@ class Client(OpenApiClient):
             body['Description'] = request.description
         if not DaraCore.is_null(request.display_name):
             body['DisplayName'] = request.display_name
+        if not DaraCore.is_null(request.env_vars_shrink):
+            body['EnvVars'] = request.env_vars_shrink
         if not DaraCore.is_null(request.expert_suites_shrink):
             body['ExpertSuites'] = request.expert_suites_shrink
         if not DaraCore.is_null(request.initial_config_options_shrink):
@@ -1796,6 +1800,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.callable_agents):
             request.callable_agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.callable_agents, 'CallableAgents', 'json')
+        if not DaraCore.is_null(tmp_req.env_vars):
+            request.env_vars_shrink = Utils.array_to_string_with_specified_style(tmp_req.env_vars, 'EnvVars', 'json')
         if not DaraCore.is_null(tmp_req.expert_suites):
             request.expert_suites_shrink = Utils.array_to_string_with_specified_style(tmp_req.expert_suites, 'ExpertSuites', 'json')
         if not DaraCore.is_null(tmp_req.initial_config_options):
@@ -1817,6 +1823,8 @@ class Client(OpenApiClient):
             body['Description'] = request.description
         if not DaraCore.is_null(request.display_name):
             body['DisplayName'] = request.display_name
+        if not DaraCore.is_null(request.env_vars_shrink):
+            body['EnvVars'] = request.env_vars_shrink
         if not DaraCore.is_null(request.expert_suites_shrink):
             body['ExpertSuites'] = request.expert_suites_shrink
         if not DaraCore.is_null(request.initial_config_options_shrink):
@@ -36298,6 +36306,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.callable_agents):
             request.callable_agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.callable_agents, 'CallableAgents', 'json')
+        if not DaraCore.is_null(tmp_req.env_vars):
+            request.env_vars_shrink = Utils.array_to_string_with_specified_style(tmp_req.env_vars, 'EnvVars', 'json')
         if not DaraCore.is_null(tmp_req.expert_suites):
             request.expert_suites_shrink = Utils.array_to_string_with_specified_style(tmp_req.expert_suites, 'ExpertSuites', 'json')
         if not DaraCore.is_null(tmp_req.initial_config_options):
@@ -36319,6 +36329,8 @@ class Client(OpenApiClient):
             body['Description'] = request.description
         if not DaraCore.is_null(request.display_name):
             body['DisplayName'] = request.display_name
+        if not DaraCore.is_null(request.env_vars_shrink):
+            body['EnvVars'] = request.env_vars_shrink
         if not DaraCore.is_null(request.expected_version):
             body['ExpectedVersion'] = request.expected_version
         if not DaraCore.is_null(request.expert_suites_shrink):
@@ -36372,6 +36384,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.callable_agents):
             request.callable_agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.callable_agents, 'CallableAgents', 'json')
+        if not DaraCore.is_null(tmp_req.env_vars):
+            request.env_vars_shrink = Utils.array_to_string_with_specified_style(tmp_req.env_vars, 'EnvVars', 'json')
         if not DaraCore.is_null(tmp_req.expert_suites):
             request.expert_suites_shrink = Utils.array_to_string_with_specified_style(tmp_req.expert_suites, 'ExpertSuites', 'json')
         if not DaraCore.is_null(tmp_req.initial_config_options):
@@ -36393,6 +36407,8 @@ class Client(OpenApiClient):
             body['Description'] = request.description
         if not DaraCore.is_null(request.display_name):
             body['DisplayName'] = request.display_name
+        if not DaraCore.is_null(request.env_vars_shrink):
+            body['EnvVars'] = request.env_vars_shrink
         if not DaraCore.is_null(request.expected_version):
             body['ExpectedVersion'] = request.expected_version
         if not DaraCore.is_null(request.expert_suites_shrink):

@@ -10,6 +10,7 @@ class UpdateAgentShrinkRequest(DaraModel):
         callable_agents_shrink: str = None,
         description: str = None,
         display_name: str = None,
+        env_vars_shrink: str = None,
         expected_version: int = None,
         expert_suites_shrink: str = None,
         initial_config_options_shrink: str = None,
@@ -29,6 +30,8 @@ class UpdateAgentShrinkRequest(DaraModel):
         self.description = description
         # The display name of the agent.
         self.display_name = display_name
+        # The optional workspace environment variables. If omitted, the original values are retained. Passing an empty object clears the values, and passing a non-empty object replaces them entirely. The changes take effect for new managed sessions after publication. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+        self.env_vars_shrink = env_vars_shrink
         # The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
         self.expected_version = expected_version
         # The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
@@ -75,6 +78,9 @@ class UpdateAgentShrinkRequest(DaraModel):
 
         if self.display_name is not None:
             result['DisplayName'] = self.display_name
+
+        if self.env_vars_shrink is not None:
+            result['EnvVars'] = self.env_vars_shrink
 
         if self.expected_version is not None:
             result['ExpectedVersion'] = self.expected_version
@@ -124,6 +130,9 @@ class UpdateAgentShrinkRequest(DaraModel):
 
         if m.get('DisplayName') is not None:
             self.display_name = m.get('DisplayName')
+
+        if m.get('EnvVars') is not None:
+            self.env_vars_shrink = m.get('EnvVars')
 
         if m.get('ExpectedVersion') is not None:
             self.expected_version = m.get('ExpectedVersion')

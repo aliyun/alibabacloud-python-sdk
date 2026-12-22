@@ -103,7 +103,7 @@ class GetBusinessResponseBodyData(DaraModel):
         self.owner = owner
         # The ID of the DataWorks workspace to which the workflow belongs.
         self.project_id = project_id
-        # The functional module to which the workflow belongs. Valid values: `NORMAL` (Data Studio) and `MANUAL_BIZ` (manual workflow).
+        # The functional module to which the workflow belongs. Valid values: NORMAL (data development) and MANUAL_BIZ (manual workflow).
         self.use_type = use_type
 
     def validate(self):

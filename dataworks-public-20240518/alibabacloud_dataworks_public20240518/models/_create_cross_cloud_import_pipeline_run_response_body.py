@@ -12,7 +12,7 @@ class CreateCrossCloudImportPipelineRunResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business response.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id

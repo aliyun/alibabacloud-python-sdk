@@ -14,7 +14,7 @@ class CreateCrossCloudImportPipelineRunAdvanceRequest(DaraModel):
         package_source_object: BinaryIO = None,
         project_id: int = None,
     ):
-        # The release note.
+        # The release notes.
         self.description = description
         # The name of the release package.
         # 

@@ -13,6 +13,7 @@ class CreateAgentRequest(DaraModel):
         callable_agents: List[main_models.CreateAgentRequestCallableAgents] = None,
         description: str = None,
         display_name: str = None,
+        env_vars: Dict[str, str] = None,
         expert_suites: List[main_models.CreateAgentRequestExpertSuites] = None,
         initial_config_options: main_models.CreateAgentRequestInitialConfigOptions = None,
         metadata: Dict[str, Any] = None,
@@ -25,12 +26,14 @@ class CreateAgentRequest(DaraModel):
         visibility: str = None,
         visibility_scope: main_models.CreateAgentRequestVisibilityScope = None,
     ):
-        # The list of sub-agents that this agent can call.
+        # The list of child agents that can be called by this agent.
         self.callable_agents = callable_agents
         # The description of the agent.
         self.description = description
         # The display name of the agent.
         self.display_name = display_name
+        # The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+        self.env_vars = env_vars
         # The list of expert suite references.
         self.expert_suites = expert_suites
         # Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.
@@ -100,6 +103,9 @@ class CreateAgentRequest(DaraModel):
         if self.display_name is not None:
             result['DisplayName'] = self.display_name
 
+        if self.env_vars is not None:
+            result['EnvVars'] = self.env_vars
+
         result['ExpertSuites'] = []
         if self.expert_suites is not None:
             for k1 in self.expert_suites:
@@ -154,6 +160,9 @@ class CreateAgentRequest(DaraModel):
 
         if m.get('DisplayName') is not None:
             self.display_name = m.get('DisplayName')
+
+        if m.get('EnvVars') is not None:
+            self.env_vars = m.get('EnvVars')
 
         self.expert_suites = []
         if m.get('ExpertSuites') is not None:
@@ -253,7 +262,7 @@ class CreateAgentRequestTools(DaraModel):
         self.kind = kind
         # The list of selected MCP tool names. If omitted or an empty array, no filtering by tool name is applied. Each item must be a tool name that actually exists in the target service.
         self.mcp_items = mcp_items
-        # The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to reference and that has an available published version.
+        # The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to invoke and that has an active published version.
         self.mcp_server_name = mcp_server_name
         # A reserved field for the legacy model. Specifying Name alone does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
         self.name = name

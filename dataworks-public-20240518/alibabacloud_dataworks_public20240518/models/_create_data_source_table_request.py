@@ -12,12 +12,20 @@ class CreateDataSourceTableRequest(DaraModel):
         project_id: int = None,
         resource_group_id: str = None,
     ):
+        # The ID of the data source.
+        # 
         # This parameter is required.
         self.data_source_id = data_source_id
+        # The DDL statement for creating the table.
+        # 
         # This parameter is required.
         self.ddl = ddl
+        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace configuration page to obtain the workspace ID.
+        # 
         # This parameter is required.
         self.project_id = project_id
+        # The unique identifier of the resource group.
+        # 
         # This parameter is required.
         self.resource_group_id = resource_group_id
 

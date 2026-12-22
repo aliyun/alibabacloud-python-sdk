@@ -10,6 +10,7 @@ class CreateAgentShrinkRequest(DaraModel):
         callable_agents_shrink: str = None,
         description: str = None,
         display_name: str = None,
+        env_vars_shrink: str = None,
         expert_suites_shrink: str = None,
         initial_config_options_shrink: str = None,
         metadata_shrink: str = None,
@@ -22,12 +23,14 @@ class CreateAgentShrinkRequest(DaraModel):
         visibility: str = None,
         visibility_scope_shrink: str = None,
     ):
-        # The list of sub-agents that this agent can call.
+        # The list of child agents that can be called by this agent.
         self.callable_agents_shrink = callable_agents_shrink
         # The description of the agent.
         self.description = description
         # The display name of the agent.
         self.display_name = display_name
+        # The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+        self.env_vars_shrink = env_vars_shrink
         # The list of expert suite references.
         self.expert_suites_shrink = expert_suites_shrink
         # Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.
@@ -76,6 +79,9 @@ class CreateAgentShrinkRequest(DaraModel):
         if self.display_name is not None:
             result['DisplayName'] = self.display_name
 
+        if self.env_vars_shrink is not None:
+            result['EnvVars'] = self.env_vars_shrink
+
         if self.expert_suites_shrink is not None:
             result['ExpertSuites'] = self.expert_suites_shrink
 
@@ -121,6 +127,9 @@ class CreateAgentShrinkRequest(DaraModel):
 
         if m.get('DisplayName') is not None:
             self.display_name = m.get('DisplayName')
+
+        if m.get('EnvVars') is not None:
+            self.env_vars_shrink = m.get('EnvVars')
 
         if m.get('ExpertSuites') is not None:
             self.expert_suites_shrink = m.get('ExpertSuites')
