@@ -80,7 +80,7 @@ class CreateBizMetricRequestCreateBizMetricCommand(DaraModel):
     ):
         # The list of full names of associated technical metrics. Enter the technical metric in the format of "Full table name.Metric name", where "Full table name" is equal to "Asset source.Table name". A technical metric can be associated with only one business metric and cannot be associated repeatedly.
         self.associated_tech_metric_full_names = associated_tech_metric_full_names
-        # The name of the business owner. Enter the username of the owner\\"s account.
+        # The name of the business owner. Enter the username of the owner\"s account.
         self.biz_owner_name = biz_owner_name
         # The IDs of the parent folders.
         self.catalog_ids = catalog_ids
@@ -101,7 +101,7 @@ class CreateBizMetricRequestCreateBizMetricCommand(DaraModel):
         # - false: Disabled.
         # This switch can be enabled only when at least one related business metric exists. Otherwise, it is automatically disabled.
         self.metric_relation_diagram_switch_open = metric_relation_diagram_switch_open
-        # The name of the business metric. The name must be unique within the tenant. Only English letters, digits, and specific special characters (-_/\\·#$^&*()%+=) are supported. Maximum length: 256 characters.
+        # The name of the business metric. The name must be unique within the tenant. Only English letters, digits, and specific special characters (-_/\·#$^&*()%+=) are supported. Maximum length: 256 characters.
         # 
         # This parameter is required.
         self.name = name

@@ -19,7 +19,7 @@ class ListUsersResponseBody(DaraModel):
     ):
         # The request error code. OK indicates that the request is successful.
         self.code = code
-        # The HTTP status code of the backend response.
+        # The HTTP status code returned by the backend.
         self.http_status_code = http_status_code
         # The request error message.
         self.message = message
@@ -178,7 +178,7 @@ class ListUsersResponseBodyPageResultUserList(DaraModel):
         self.mail = mail
         # The mobile phone number.
         self.mobile_phone = mobile_phone
-        # The user name.
+        # The username.
         self.name = name
         # The nickname of the original account.
         self.nick_name = nick_name

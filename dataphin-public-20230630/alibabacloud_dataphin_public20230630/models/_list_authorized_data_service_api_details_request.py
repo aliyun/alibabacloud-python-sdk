@@ -20,7 +20,7 @@ class ListAuthorizedDataServiceApiDetailsRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The operator ID.
+        # The operator user ID.
         self.op_user_id = op_user_id
 
     def validate(self):
@@ -66,7 +66,7 @@ class ListAuthorizedDataServiceApiDetailsRequestListQuery(DaraModel):
         page_size: int = None,
     ):
         # The application key.
-        # >Notice: Deprecated. Use AppKeyStr.</notice>
+        # >Notice: Deprecated. Use AppKeyStr instead.
         self.app_key = app_key
         # The application key.
         self.app_key_str = app_key_str

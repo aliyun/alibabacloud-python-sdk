@@ -142,7 +142,7 @@ class CreatePipelineNodeRequestCreatePipelineNodeCommandFileInfo(DaraModel):
     ):
         # The file description.
         self.description = description
-        # The full path of the parent directory of the file. If this parameter is left empty, the root directory \\"/\\" is used.
+        # The full path of the parent directory of the file. If this parameter is left empty, the root directory \"/\" is used.
         self.directory = directory
         # The file name.
         # 

@@ -20,14 +20,14 @@ class CreateNodeSupplementRequest(DaraModel):
         # This parameter is required.
         self.create_command = create_command
         # The environment identifier. Valid values:
-        # - DEV: development environment 
-        # - PROD: production environment (default)
+        # - DEV: development environment. 
+        # - PROD: production environment. This is the default value.
         self.env = env
         # The tenant ID.
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The ID of the operator.
+        # The operator user ID.
         self.op_user_id = op_user_id
 
     def validate(self):
@@ -99,25 +99,25 @@ class CreateNodeSupplementRequestCreateCommand(DaraModel):
         # 
         # This parameter is required.
         self.end_biz_date = end_biz_date
-        # The execution status of idle nodes. Valid values: NORMAL, PAUSED, and IDLE.
+        # The execution status of idle nodes, such as NORMAL, PAUSED, and IDLE.
         self.execute_status_of_idle_node = execute_status_of_idle_node
-        # The execution status of paused nodes. Valid values: NORMAL, PAUSED, and IDLE.
+        # The execution status of paused nodes, such as NORMAL, PAUSED, and IDLE.
         self.execute_status_of_pause_node = execute_status_of_pause_node
         # The filter list. This parameter is used together with ContainAllDownStream to include or exclude items such as projects and nodes. Default value: empty.
         self.filter_list = filter_list
-        # The global parameters at runtime.
+        # The runtime global parameters.
         self.global_param_list = global_param_list
-        # The latest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.
+        # The latest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.
         self.max_due_time = max_due_time
-        # The earliest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.
+        # The earliest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.
         self.min_due_time = min_due_time
         # The name of the data backfill task. If you do not specify this parameter, the system generates a name.
         self.name = name
-        # The IDs of the root nodes for data backfill. Multiple root nodes are supported.
+        # The root nodes for the data backfill task. Multiple root nodes are supported.
         # 
         # This parameter is required.
         self.node_id_list = node_id_list
-        # The custom parameters at runtime, configured by node.
+        # The custom parameters for runtime, configured by node.
         self.node_params_list = node_params_list
         # The concurrency. Default value: 1.
         self.parallelism = parallelism
@@ -125,9 +125,9 @@ class CreateNodeSupplementRequestCreateCommand(DaraModel):
         # 
         # This parameter is required.
         self.project_id = project_id
-        # Corresponds to the Task Run Time option in the data backfill dialog box on the page. Valid values:
-        # - true: ignores the scheduled run time of instances and runs all instances immediately.
-        # - false: waits for the scheduled run time of instances and runs each instance only when its scheduled time is reached.
+        # Specifies whether to run the instances immediately. This parameter corresponds to the Task Run Time option in the data backfill dialog box. Valid values:
+        # - true: ignores the scheduled run time of the instances and runs all instances immediately.
+        # - false: waits for the scheduled run time of the instances and runs each instance only when its scheduled time arrives.
         # Default value: true.
         self.run_immediately = run_immediately
         # The ID of the schedule resource group.
@@ -385,7 +385,7 @@ class CreateNodeSupplementRequestCreateCommandNodeIdList(DaraModel):
         field_id_list: List[str] = None,
         id: str = None,
     ):
-        # The list of field IDs. This parameter can be specified when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.
+        # The list of field IDs. This parameter is applicable when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.
         self.field_id_list = field_id_list
         # The node ID.
         # 
@@ -465,12 +465,12 @@ class CreateNodeSupplementRequestCreateCommandFilterList(DaraModel):
         # Specifies whether to exclude the matched items. Default value: false.
         self.exclude = exclude
         # The filter key. Valid values:
-        # - PROJECT: project
-        # - NODE_OUTPUT_NAME: node output name
-        # - NODE_NAME: node name
-        # - NODE_ID: node ID
-        # - TARGETS: specified destination
-        # - SOURCES: specified source
+        # - PROJECT: Project.
+        # - NODE_OUTPUT_NAME: Node output name.
+        # - NODE_NAME: Node name.
+        # - NODE_ID: Node ID.
+        # - TARGETS: Specified destination.
+        # - SOURCES: Specified source.
         self.key = key
         # The list of filter values.
         self.value_list = value_list

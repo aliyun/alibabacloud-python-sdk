@@ -102,7 +102,7 @@ class GetDataAssetsGovernObjectResponseBodyGovernObjectInfo(DaraModel):
         submit_type: str = None,
         tenant_id: int = None,
     ):
-        # The submission time.
+        # The report time in the YYYY-MM-DD HH:mm:ss format.
         self.commit_time = commit_time
         # The governance object ID.
         self.govern_item_id = govern_item_id

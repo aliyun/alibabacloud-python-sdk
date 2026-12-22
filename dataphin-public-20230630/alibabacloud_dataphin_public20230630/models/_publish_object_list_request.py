@@ -18,7 +18,7 @@ class PublishObjectListRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The operator ID.
+        # The ID of the operator.
         self.op_user_id = op_user_id
         # The publish command.
         # 
@@ -63,18 +63,21 @@ class PublishObjectListRequestPublishCommand(DaraModel):
     def __init__(
         self,
         comment: str = None,
+        open_publish_approve: bool = None,
         project_id: int = None,
         submit_id_list: List[int] = None,
     ):
-        # The publish comment. The maximum length is 1,024 characters.
+        # The publish information. The maximum length of the string is 1,024 characters.
         # 
         # This parameter is required.
         self.comment = comment
+        # Specifies whether to enable publish approval. Default value: false.
+        self.open_publish_approve = open_publish_approve
         # The project ID.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The list of submit record IDs for the items to be published. A maximum of 50 submit IDs are supported.
+        # The list of pending publish record IDs to be published. The maximum number of submit IDs is 50.
         # 
         # This parameter is required.
         self.submit_id_list = submit_id_list
@@ -90,6 +93,9 @@ class PublishObjectListRequestPublishCommand(DaraModel):
         if self.comment is not None:
             result['Comment'] = self.comment
 
+        if self.open_publish_approve is not None:
+            result['OpenPublishApprove'] = self.open_publish_approve
+
         if self.project_id is not None:
             result['ProjectId'] = self.project_id
 
@@ -102,6 +108,9 @@ class PublishObjectListRequestPublishCommand(DaraModel):
         m = m or dict()
         if m.get('Comment') is not None:
             self.comment = m.get('Comment')
+
+        if m.get('OpenPublishApprove') is not None:
+            self.open_publish_approve = m.get('OpenPublishApprove')
 
         if m.get('ProjectId') is not None:
             self.project_id = m.get('ProjectId')

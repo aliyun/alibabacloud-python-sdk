@@ -88,9 +88,9 @@ class CreateDatasetRequestCreateCommand(DaraModel):
         version: str = None,
         version_config: main_models.CreateDatasetRequestCreateCommandVersionConfig = None,
     ):
-        # The API information for the online dataset.
+        # The API information for online datasets.
         self.api_info = api_info
-        # The content type of the dataset. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.
+        # The dataset content type. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.
         # 
         # This parameter is required.
         self.content_type = content_type
@@ -98,7 +98,7 @@ class CreateDatasetRequestCreateCommand(DaraModel):
         self.data_cell_id = data_cell_id
         # **The description.**
         self.description = description
-        # **The directory (obtained from the file service by using the file ID).**
+        # **The directory, which is obtained from the file service by using the file ID.**
         # 
         # This parameter is required.
         self.dir_name = dir_name
@@ -106,19 +106,19 @@ class CreateDatasetRequestCreateCommand(DaraModel):
         self.file_id = file_id
         # The metastore type.
         self.metadata_storage_type = metadata_storage_type
-        # The name of the dataset.
+        # The dataset name.
         # 
         # This parameter is required.
         self.name = name
         # The list of owner IDs. Separate multiple IDs with commas.
         self.owner = owner
-        # The Scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
+        # The dataset Scenarios. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
         # 
         # This parameter is required.
         self.scenario = scenario
         # The storage type.
         self.storage_type = storage_type
-        # The type of the dataset. Valid values: FILE, TABLE, and HYBRID.
+        # The dataset type. Valid values: FILE, TABLE, and HYBRID.
         # 
         # This parameter is required.
         self.type = type
@@ -242,7 +242,7 @@ class CreateDatasetRequestCreateCommandVersionConfig(DaraModel):
         self.file_storage_config = file_storage_config
         # The metastore configuration.
         self.metadata_storage_config = metadata_storage_config
-        # The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
+        # The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
         self.realtime_meta_table_config = realtime_meta_table_config
         # **The version description.**
         self.version_description = version_description
@@ -301,15 +301,15 @@ class CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfig(Dara
         project_id: int = None,
         table_schema: main_models.CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfigTableSchema = None,
     ):
-        # The data source type of the meta table. Only KAFKA is supported in the current phase.
+        # The data source type of the metadata table. Only KAFKA is supported in the current phase.
         # 
         # This parameter is required.
         self.datasource_type = datasource_type
-        # The name of the meta table.
+        # The name of the metadata table.
         # 
         # This parameter is required.
         self.meta_table_name = meta_table_name
-        # The ID of the project to which the meta table belongs. Cross-project access is supported.
+        # The ID of the project to which the metadata table belongs. Cross-project access is supported.
         # 
         # This parameter is required.
         self.project_id = project_id
@@ -508,11 +508,11 @@ class CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfigTable
         self.embedding_model = embedding_model
         # The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.
         self.index_params = index_params
-        # The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.
+        # The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
         # 
         # This parameter is required.
         self.index_type = index_type
-        # The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.
+        # The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.
         # 
         # This parameter is required.
         self.similarity_type = similarity_type
@@ -573,7 +573,7 @@ class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig(DaraMo
         table_name: str = None,
         table_schema: main_models.CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfigTableSchema = None,
     ):
-        # The data source ID. The data source must match the metadata storage type.
+        # The data source ID.
         # 
         # This parameter is required.
         self.data_source_id = data_source_id
@@ -591,7 +591,7 @@ class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig(DaraMo
         # 
         # This parameter is required.
         self.prod_schema = prod_schema
-        # The table name. Only lowercase letters, digits, and underscores (_) are allowed. The name must start with a lowercase letter and can be up to 64 characters in length.
+        # The table name.
         # 
         # This parameter is required.
         self.table_name = table_name
@@ -728,7 +728,7 @@ class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfigTableSc
         self.type = type
         # Specifies whether the column is a URL.
         self.url = url
-        # The vector index configuration. This configuration is applied when the column type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.
+        # The vector index configuration.
         self.vector_index_config = vector_index_config
 
     def validate(self):
@@ -814,11 +814,11 @@ class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfigTableSc
         self.embedding_model = embedding_model
         # The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.
         self.index_params = index_params
-        # The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.
+        # The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
         # 
         # This parameter is required.
         self.index_type = index_type
-        # The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.
+        # The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.
         # 
         # This parameter is required.
         self.similarity_type = similarity_type
@@ -950,7 +950,7 @@ class CreateDatasetRequestCreateCommandApiInfo(DaraModel):
         response_param_list: List[main_models.CreateDatasetRequestCreateCommandApiInfoResponseParamList] = None,
         timeout: int = None,
     ):
-        # The execution timeout period in seconds.
+        # The execution timeout in seconds.
         self.exec_timeout = exec_timeout
         # The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.
         self.execute_mode = execute_mode
@@ -962,11 +962,11 @@ class CreateDatasetRequestCreateCommandApiInfo(DaraModel):
         self.protocol = protocol
         # The request method. Valid values: 1: GET. 2: LIST.
         self.request_method = request_method
-        # The list of request parameters.
+        # The request parameter list.
         self.request_param_list = request_param_list
-        # The list of response parameters.
+        # The response parameter list.
         self.response_param_list = response_param_list
-        # The timeout period in seconds.
+        # The timeout in seconds.
         self.timeout = timeout
 
     def validate(self):
@@ -1067,9 +1067,9 @@ class CreateDatasetRequestCreateCommandApiInfoResponseParamList(DaraModel):
         self.descr = descr
         # Specifies whether the parameter is a URL parameter.
         self.is_url = is_url
-        # The name of the parameter.
+        # The parameter name.
         self.param_name = param_name
-        # The type of the parameter.
+        # The parameter type.
         self.param_type = param_type
         # The sample value.
         self.sample = sample
@@ -1137,9 +1137,9 @@ class CreateDatasetRequestCreateCommandApiInfoRequestParamList(DaraModel):
         self.is_url = is_url
         # Specifies whether the parameter is required.
         self.must = must
-        # The name of the parameter.
+        # The parameter name.
         self.param_name = param_name
-        # The type of the parameter.
+        # The parameter type.
         self.param_type = param_type
         # The sample value.
         self.sample = sample

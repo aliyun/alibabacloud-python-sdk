@@ -11,7 +11,7 @@ class AddRegisterLineageShrinkRequest(DaraModel):
         op_tenant_id: int = None,
         op_user_id: str = None,
     ):
-        # The command to register data lineage.
+        # The command for registering lineage.
         # 
         # This parameter is required.
         self.add_register_lineage_command_shrink = add_register_lineage_command_shrink
@@ -19,7 +19,7 @@ class AddRegisterLineageShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The operator ID.
+        # The operator user ID.
         self.op_user_id = op_user_id
 
     def validate(self):

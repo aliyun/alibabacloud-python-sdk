@@ -20,7 +20,7 @@ class ListDatasetsRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The operator user ID.
+        # The operator ID.
         self.op_user_id = op_user_id
 
     def validate(self):
@@ -85,7 +85,7 @@ class ListDatasetsRequestDatasetQuery(DaraModel):
         self.owner = owner
         # The page number.
         self.page = page
-        # The number of items per page.
+        # The number of entries per page.
         self.page_size = page_size
         # The project ID.
         # 
@@ -97,7 +97,7 @@ class ListDatasetsRequestDatasetQuery(DaraModel):
         self.storage_type = storage_type
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The dataset type. If this parameter is left empty, all types are queried.
+        # The dataset types. If this parameter is left empty, all types are queried.
         self.type_list = type_list
 
     def validate(self):

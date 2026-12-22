@@ -97,7 +97,7 @@ class AddTenantMembersBySourceUserRequestAddCommandSourceUserList(DaraModel):
     ):
         # The account name.
         self.account_name = account_name
-        # The DingTalk number.
+        # The DingTalk ID.
         self.ding_number = ding_number
         # The display name.
         self.display_name = display_name
@@ -107,6 +107,7 @@ class AddTenantMembersBySourceUserRequestAddCommandSourceUserList(DaraModel):
         self.mobile_phone = mobile_phone
         # The source user ID.
         self.source_id = source_id
+        # The source type.
         self.source_type = source_type
 
     def validate(self):

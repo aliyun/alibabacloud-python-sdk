@@ -1046,6 +1046,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.assign_quality_rule_of_all_rule_scope_schedules_with_options_async(request, runtime)
 
+    def batch_create_derived_indexes_with_options(
+        self,
+        tmp_req: main_models.BatchCreateDerivedIndexesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchCreateDerivedIndexesResponse:
+        tmp_req.validate()
+        request = main_models.BatchCreateDerivedIndexesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchCreateDerivedIndexes',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchCreateDerivedIndexesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def batch_create_derived_indexes_with_options_async(
+        self,
+        tmp_req: main_models.BatchCreateDerivedIndexesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchCreateDerivedIndexesResponse:
+        tmp_req.validate()
+        request = main_models.BatchCreateDerivedIndexesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchCreateDerivedIndexes',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchCreateDerivedIndexesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def batch_create_derived_indexes(
+        self,
+        request: main_models.BatchCreateDerivedIndexesRequest,
+    ) -> main_models.BatchCreateDerivedIndexesResponse:
+        runtime = RuntimeOptions()
+        return self.batch_create_derived_indexes_with_options(request, runtime)
+
+    async def batch_create_derived_indexes_async(
+        self,
+        request: main_models.BatchCreateDerivedIndexesRequest,
+    ) -> main_models.BatchCreateDerivedIndexesResponse:
+        runtime = RuntimeOptions()
+        return await self.batch_create_derived_indexes_with_options_async(request, runtime)
+
     def batch_create_kg_entity_with_options(
         self,
         tmp_req: main_models.BatchCreateKgEntityRequest,
@@ -2086,6 +2180,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_ad_hoc_file_with_options_async(request, runtime)
 
+    def create_atomic_index_with_options(
+        self,
+        tmp_req: main_models.CreateAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAtomicIndexResponse:
+        tmp_req.validate()
+        request = main_models.CreateAtomicIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAtomicIndexResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_atomic_index_with_options_async(
+        self,
+        tmp_req: main_models.CreateAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAtomicIndexResponse:
+        tmp_req.validate()
+        request = main_models.CreateAtomicIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAtomicIndexResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_atomic_index(
+        self,
+        request: main_models.CreateAtomicIndexRequest,
+    ) -> main_models.CreateAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return self.create_atomic_index_with_options(request, runtime)
+
+    async def create_atomic_index_async(
+        self,
+        request: main_models.CreateAtomicIndexRequest,
+    ) -> main_models.CreateAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return await self.create_atomic_index_with_options_async(request, runtime)
+
     def create_basic_project_with_options(
         self,
         tmp_req: main_models.CreateBasicProjectRequest,
@@ -2360,6 +2548,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_batch_template_with_options_async(request, runtime)
 
+    def create_biz_condition_with_options(
+        self,
+        tmp_req: main_models.CreateBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateBizConditionResponse:
+        tmp_req.validate()
+        request = main_models.CreateBizConditionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateBizConditionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_biz_condition_with_options_async(
+        self,
+        tmp_req: main_models.CreateBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateBizConditionResponse:
+        tmp_req.validate()
+        request = main_models.CreateBizConditionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateBizConditionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_biz_condition(
+        self,
+        request: main_models.CreateBizConditionRequest,
+    ) -> main_models.CreateBizConditionResponse:
+        runtime = RuntimeOptions()
+        return self.create_biz_condition_with_options(request, runtime)
+
+    async def create_biz_condition_async(
+        self,
+        request: main_models.CreateBizConditionRequest,
+    ) -> main_models.CreateBizConditionResponse:
+        runtime = RuntimeOptions()
+        return await self.create_biz_condition_with_options_async(request, runtime)
+
     def create_biz_entity_with_options(
         self,
         tmp_req: main_models.CreateBizEntityRequest,
@@ -2629,6 +2911,100 @@ class Client(OpenApiClient):
     ) -> main_models.CreateBizUnitResponse:
         runtime = RuntimeOptions()
         return await self.create_biz_unit_with_options_async(request, runtime)
+
+    def create_composite_biz_condition_with_options(
+        self,
+        tmp_req: main_models.CreateCompositeBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCompositeBizConditionResponse:
+        tmp_req.validate()
+        request = main_models.CreateCompositeBizConditionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCompositeBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCompositeBizConditionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_composite_biz_condition_with_options_async(
+        self,
+        tmp_req: main_models.CreateCompositeBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCompositeBizConditionResponse:
+        tmp_req.validate()
+        request = main_models.CreateCompositeBizConditionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCompositeBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCompositeBizConditionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_composite_biz_condition(
+        self,
+        request: main_models.CreateCompositeBizConditionRequest,
+    ) -> main_models.CreateCompositeBizConditionResponse:
+        runtime = RuntimeOptions()
+        return self.create_composite_biz_condition_with_options(request, runtime)
+
+    async def create_composite_biz_condition_async(
+        self,
+        request: main_models.CreateCompositeBizConditionRequest,
+    ) -> main_models.CreateCompositeBizConditionResponse:
+        runtime = RuntimeOptions()
+        return await self.create_composite_biz_condition_with_options_async(request, runtime)
 
     def create_compute_cluster_with_options(
         self,
@@ -3342,6 +3718,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_dataset_with_options_async(request, runtime)
 
+    def create_derived_atomic_index_with_options(
+        self,
+        tmp_req: main_models.CreateDerivedAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDerivedAtomicIndexResponse:
+        tmp_req.validate()
+        request = main_models.CreateDerivedAtomicIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDerivedAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDerivedAtomicIndexResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_derived_atomic_index_with_options_async(
+        self,
+        tmp_req: main_models.CreateDerivedAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDerivedAtomicIndexResponse:
+        tmp_req.validate()
+        request = main_models.CreateDerivedAtomicIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDerivedAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDerivedAtomicIndexResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_derived_atomic_index(
+        self,
+        request: main_models.CreateDerivedAtomicIndexRequest,
+    ) -> main_models.CreateDerivedAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return self.create_derived_atomic_index_with_options(request, runtime)
+
+    async def create_derived_atomic_index_async(
+        self,
+        request: main_models.CreateDerivedAtomicIndexRequest,
+    ) -> main_models.CreateDerivedAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return await self.create_derived_atomic_index_with_options_async(request, runtime)
+
     def create_dev_prod_project_with_options(
         self,
         tmp_req: main_models.CreateDevProdProjectRequest,
@@ -3432,6 +3902,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_dev_prod_project_with_options_async(request, runtime)
 
+    def create_dim_table_with_options(
+        self,
+        tmp_req: main_models.CreateDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDimTableResponse:
+        tmp_req.validate()
+        request = main_models.CreateDimTableShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDimTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_dim_table_with_options_async(
+        self,
+        tmp_req: main_models.CreateDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDimTableResponse:
+        tmp_req.validate()
+        request = main_models.CreateDimTableShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDimTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_dim_table(
+        self,
+        request: main_models.CreateDimTableRequest,
+    ) -> main_models.CreateDimTableResponse:
+        runtime = RuntimeOptions()
+        return self.create_dim_table_with_options(request, runtime)
+
+    async def create_dim_table_async(
+        self,
+        request: main_models.CreateDimTableRequest,
+    ) -> main_models.CreateDimTableResponse:
+        runtime = RuntimeOptions()
+        return await self.create_dim_table_with_options_async(request, runtime)
+
     def create_directory_with_options(
         self,
         tmp_req: main_models.CreateDirectoryRequest,
@@ -3521,6 +4085,100 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDirectoryResponse:
         runtime = RuntimeOptions()
         return await self.create_directory_with_options_async(request, runtime)
+
+    def create_fact_table_with_options(
+        self,
+        tmp_req: main_models.CreateFactTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateFactTableResponse:
+        tmp_req.validate()
+        request = main_models.CreateFactTableShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateFactTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateFactTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_fact_table_with_options_async(
+        self,
+        tmp_req: main_models.CreateFactTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateFactTableResponse:
+        tmp_req.validate()
+        request = main_models.CreateFactTableShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateFactTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateFactTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_fact_table(
+        self,
+        request: main_models.CreateFactTableRequest,
+    ) -> main_models.CreateFactTableResponse:
+        runtime = RuntimeOptions()
+        return self.create_fact_table_with_options(request, runtime)
+
+    async def create_fact_table_async(
+        self,
+        request: main_models.CreateFactTableRequest,
+    ) -> main_models.CreateFactTableResponse:
+        runtime = RuntimeOptions()
+        return await self.create_fact_table_with_options_async(request, runtime)
 
     def create_kg_entity_with_options(
         self,
@@ -5890,6 +6548,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_ad_hoc_file_with_options_async(request, runtime)
 
+    def delete_atomic_index_with_options(
+        self,
+        request: main_models.DeleteAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAtomicIndexResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.delete_comment):
+            query['DeleteComment'] = request.delete_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAtomicIndexResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_atomic_index_with_options_async(
+        self,
+        request: main_models.DeleteAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAtomicIndexResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.delete_comment):
+            query['DeleteComment'] = request.delete_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAtomicIndexResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_atomic_index(
+        self,
+        request: main_models.DeleteAtomicIndexRequest,
+    ) -> main_models.DeleteAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return self.delete_atomic_index_with_options(request, runtime)
+
+    async def delete_atomic_index_async(
+        self,
+        request: main_models.DeleteAtomicIndexRequest,
+    ) -> main_models.DeleteAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_atomic_index_with_options_async(request, runtime)
+
     def delete_batch_task_with_options(
         self,
         tmp_req: main_models.DeleteBatchTaskRequest,
@@ -5979,6 +6723,92 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteBatchTaskResponse:
         runtime = RuntimeOptions()
         return await self.delete_batch_task_with_options_async(request, runtime)
+
+    def delete_biz_condition_with_options(
+        self,
+        request: main_models.DeleteBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteBizConditionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_condition_id):
+            query['BizConditionId'] = request.biz_condition_id
+        if not DaraCore.is_null(request.delete_comment):
+            query['DeleteComment'] = request.delete_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteBizConditionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_biz_condition_with_options_async(
+        self,
+        request: main_models.DeleteBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteBizConditionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_condition_id):
+            query['BizConditionId'] = request.biz_condition_id
+        if not DaraCore.is_null(request.delete_comment):
+            query['DeleteComment'] = request.delete_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteBizConditionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_biz_condition(
+        self,
+        request: main_models.DeleteBizConditionRequest,
+    ) -> main_models.DeleteBizConditionResponse:
+        runtime = RuntimeOptions()
+        return self.delete_biz_condition_with_options(request, runtime)
+
+    async def delete_biz_condition_async(
+        self,
+        request: main_models.DeleteBizConditionRequest,
+    ) -> main_models.DeleteBizConditionResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_biz_condition_with_options_async(request, runtime)
 
     def delete_biz_entity_with_options(
         self,
@@ -6800,6 +7630,186 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_dataset_with_options_async(request, runtime)
 
+    def delete_derived_index_with_options(
+        self,
+        tmp_req: main_models.DeleteDerivedIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDerivedIndexResponse:
+        tmp_req.validate()
+        request = main_models.DeleteDerivedIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDerivedIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDerivedIndexResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_derived_index_with_options_async(
+        self,
+        tmp_req: main_models.DeleteDerivedIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDerivedIndexResponse:
+        tmp_req.validate()
+        request = main_models.DeleteDerivedIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDerivedIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDerivedIndexResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_derived_index(
+        self,
+        request: main_models.DeleteDerivedIndexRequest,
+    ) -> main_models.DeleteDerivedIndexResponse:
+        runtime = RuntimeOptions()
+        return self.delete_derived_index_with_options(request, runtime)
+
+    async def delete_derived_index_async(
+        self,
+        request: main_models.DeleteDerivedIndexRequest,
+    ) -> main_models.DeleteDerivedIndexResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_derived_index_with_options_async(request, runtime)
+
+    def delete_dim_table_with_options(
+        self,
+        request: main_models.DeleteDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDimTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.delete_comment):
+            query['DeleteComment'] = request.delete_comment
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDimTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_dim_table_with_options_async(
+        self,
+        request: main_models.DeleteDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDimTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.delete_comment):
+            query['DeleteComment'] = request.delete_comment
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDimTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_dim_table(
+        self,
+        request: main_models.DeleteDimTableRequest,
+    ) -> main_models.DeleteDimTableResponse:
+        runtime = RuntimeOptions()
+        return self.delete_dim_table_with_options(request, runtime)
+
+    async def delete_dim_table_async(
+        self,
+        request: main_models.DeleteDimTableRequest,
+    ) -> main_models.DeleteDimTableResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_dim_table_with_options_async(request, runtime)
+
     def delete_directory_with_options(
         self,
         request: main_models.DeleteDirectoryRequest,
@@ -6881,6 +7891,92 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteDirectoryResponse:
         runtime = RuntimeOptions()
         return await self.delete_directory_with_options_async(request, runtime)
+
+    def delete_fact_table_with_options(
+        self,
+        request: main_models.DeleteFactTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteFactTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.delete_comment):
+            query['DeleteComment'] = request.delete_comment
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteFactTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteFactTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_fact_table_with_options_async(
+        self,
+        request: main_models.DeleteFactTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteFactTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.delete_comment):
+            query['DeleteComment'] = request.delete_comment
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteFactTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteFactTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_fact_table(
+        self,
+        request: main_models.DeleteFactTableRequest,
+    ) -> main_models.DeleteFactTableResponse:
+        runtime = RuntimeOptions()
+        return self.delete_fact_table_with_options(request, runtime)
+
+    async def delete_fact_table_async(
+        self,
+        request: main_models.DeleteFactTableRequest,
+    ) -> main_models.DeleteFactTableResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_fact_table_with_options_async(request, runtime)
 
     def delete_kg_entity_with_options(
         self,
@@ -8711,6 +9807,92 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteStandardWordRootResponse:
         runtime = RuntimeOptions()
         return await self.delete_standard_word_root_with_options_async(request, runtime)
+
+    def delete_summary_table_with_options(
+        self,
+        request: main_models.DeleteSummaryTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSummaryTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.delete_comment):
+            query['DeleteComment'] = request.delete_comment
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSummaryTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSummaryTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_summary_table_with_options_async(
+        self,
+        request: main_models.DeleteSummaryTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSummaryTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.delete_comment):
+            query['DeleteComment'] = request.delete_comment
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSummaryTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSummaryTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_summary_table(
+        self,
+        request: main_models.DeleteSummaryTableRequest,
+    ) -> main_models.DeleteSummaryTableResponse:
+        runtime = RuntimeOptions()
+        return self.delete_summary_table_with_options(request, runtime)
+
+    async def delete_summary_table_async(
+        self,
+        request: main_models.DeleteSummaryTableRequest,
+    ) -> main_models.DeleteSummaryTableResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_summary_table_with_options_async(request, runtime)
 
     def delete_udf_with_options(
         self,
@@ -13170,6 +14352,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_dataset_with_options_async(request, runtime)
 
+    def get_derived_index_options_with_options(
+        self,
+        request: main_models.GetDerivedIndexOptionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDerivedIndexOptionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.stat_period_id):
+            query['StatPeriodId'] = request.stat_period_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDerivedIndexOptions',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDerivedIndexOptionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_derived_index_options_with_options_async(
+        self,
+        request: main_models.GetDerivedIndexOptionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDerivedIndexOptionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.stat_period_id):
+            query['StatPeriodId'] = request.stat_period_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDerivedIndexOptions',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDerivedIndexOptionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_derived_index_options(
+        self,
+        request: main_models.GetDerivedIndexOptionsRequest,
+    ) -> main_models.GetDerivedIndexOptionsResponse:
+        runtime = RuntimeOptions()
+        return self.get_derived_index_options_with_options(request, runtime)
+
+    async def get_derived_index_options_async(
+        self,
+        request: main_models.GetDerivedIndexOptionsRequest,
+    ) -> main_models.GetDerivedIndexOptionsResponse:
+        runtime = RuntimeOptions()
+        return await self.get_derived_index_options_with_options_async(request, runtime)
+
     def get_dev_object_dependency_with_options(
         self,
         request: main_models.GetDevObjectDependencyRequest,
@@ -14397,6 +15665,88 @@ class Client(OpenApiClient):
     ) -> main_models.GetLlmModelProvidersResponse:
         runtime = RuntimeOptions()
         return await self.get_llm_model_providers_with_options_async(request, runtime)
+
+    def get_model_async_result_with_options(
+        self,
+        request: main_models.GetModelAsyncResultRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetModelAsyncResultResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.submission_id):
+            query['SubmissionId'] = request.submission_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetModelAsyncResult',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetModelAsyncResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_model_async_result_with_options_async(
+        self,
+        request: main_models.GetModelAsyncResultRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetModelAsyncResultResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.submission_id):
+            query['SubmissionId'] = request.submission_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetModelAsyncResult',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetModelAsyncResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_model_async_result(
+        self,
+        request: main_models.GetModelAsyncResultRequest,
+    ) -> main_models.GetModelAsyncResultResponse:
+        runtime = RuntimeOptions()
+        return self.get_model_async_result_with_options(request, runtime)
+
+    async def get_model_async_result_async(
+        self,
+        request: main_models.GetModelAsyncResultRequest,
+    ) -> main_models.GetModelAsyncResultResponse:
+        runtime = RuntimeOptions()
+        return await self.get_model_async_result_with_options_async(request, runtime)
 
     def get_my_roles_with_options(
         self,
@@ -18843,6 +20193,92 @@ class Client(OpenApiClient):
     ) -> main_models.GetStreamTaskResponse:
         runtime = RuntimeOptions()
         return await self.get_stream_task_with_options_async(request, runtime)
+
+    def get_summary_table_with_options(
+        self,
+        request: main_models.GetSummaryTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSummaryTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_unit_id):
+            query['BizUnitId'] = request.biz_unit_id
+        if not DaraCore.is_null(request.env):
+            query['Env'] = request.env
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSummaryTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSummaryTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_summary_table_with_options_async(
+        self,
+        request: main_models.GetSummaryTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSummaryTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_unit_id):
+            query['BizUnitId'] = request.biz_unit_id
+        if not DaraCore.is_null(request.env):
+            query['Env'] = request.env
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSummaryTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSummaryTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_summary_table(
+        self,
+        request: main_models.GetSummaryTableRequest,
+    ) -> main_models.GetSummaryTableResponse:
+        runtime = RuntimeOptions()
+        return self.get_summary_table_with_options(request, runtime)
+
+    async def get_summary_table_async(
+        self,
+        request: main_models.GetSummaryTableRequest,
+    ) -> main_models.GetSummaryTableResponse:
+        runtime = RuntimeOptions()
+        return await self.get_summary_table_with_options_async(request, runtime)
 
     def get_supplement_dagrun_with_options(
         self,
@@ -23374,6 +24810,104 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_kg_relation_with_options_async(request, runtime)
 
+    def list_logical_tables_with_options(
+        self,
+        tmp_req: main_models.ListLogicalTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListLogicalTablesResponse:
+        tmp_req.validate()
+        request = main_models.ListLogicalTablesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.query):
+            request.query_shrink = Utils.array_to_string_with_specified_style(tmp_req.query, 'Query', 'json')
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['Env'] = request.env
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.query_shrink):
+            body['Query'] = request.query_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListLogicalTables',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListLogicalTablesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_logical_tables_with_options_async(
+        self,
+        tmp_req: main_models.ListLogicalTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListLogicalTablesResponse:
+        tmp_req.validate()
+        request = main_models.ListLogicalTablesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.query):
+            request.query_shrink = Utils.array_to_string_with_specified_style(tmp_req.query, 'Query', 'json')
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['Env'] = request.env
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.query_shrink):
+            body['Query'] = request.query_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListLogicalTables',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListLogicalTablesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_logical_tables(
+        self,
+        request: main_models.ListLogicalTablesRequest,
+    ) -> main_models.ListLogicalTablesResponse:
+        runtime = RuntimeOptions()
+        return self.list_logical_tables_with_options(request, runtime)
+
+    async def list_logical_tables_async(
+        self,
+        request: main_models.ListLogicalTablesRequest,
+    ) -> main_models.ListLogicalTablesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_logical_tables_with_options_async(request, runtime)
+
     def list_node_down_stream_with_options(
         self,
         tmp_req: main_models.ListNodeDownStreamRequest,
@@ -25710,6 +27244,96 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_standards_with_options_async(request, runtime)
 
+    def list_stat_periods_with_options(
+        self,
+        tmp_req: main_models.ListStatPeriodsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListStatPeriodsResponse:
+        tmp_req.validate()
+        request = main_models.ListStatPeriodsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.query):
+            request.query_shrink = Utils.array_to_string_with_specified_style(tmp_req.query, 'Query', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        body = {}
+        if not DaraCore.is_null(request.query_shrink):
+            body['Query'] = request.query_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListStatPeriods',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListStatPeriodsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_stat_periods_with_options_async(
+        self,
+        tmp_req: main_models.ListStatPeriodsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListStatPeriodsResponse:
+        tmp_req.validate()
+        request = main_models.ListStatPeriodsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.query):
+            request.query_shrink = Utils.array_to_string_with_specified_style(tmp_req.query, 'Query', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        body = {}
+        if not DaraCore.is_null(request.query_shrink):
+            body['Query'] = request.query_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListStatPeriods',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListStatPeriodsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_stat_periods(
+        self,
+        request: main_models.ListStatPeriodsRequest,
+    ) -> main_models.ListStatPeriodsResponse:
+        runtime = RuntimeOptions()
+        return self.list_stat_periods_with_options(request, runtime)
+
+    async def list_stat_periods_async(
+        self,
+        request: main_models.ListStatPeriodsRequest,
+    ) -> main_models.ListStatPeriodsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_stat_periods_with_options_async(request, runtime)
+
     def list_stream_instance_records_with_options(
         self,
         request: main_models.ListStreamInstanceRecordsRequest,
@@ -26213,6 +27837,104 @@ class Client(OpenApiClient):
     ) -> main_models.ListSubmitRecordsResponse:
         runtime = RuntimeOptions()
         return await self.list_submit_records_with_options_async(request, runtime)
+
+    def list_summary_tables_with_options(
+        self,
+        tmp_req: main_models.ListSummaryTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSummaryTablesResponse:
+        tmp_req.validate()
+        request = main_models.ListSummaryTablesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.query):
+            request.query_shrink = Utils.array_to_string_with_specified_style(tmp_req.query, 'Query', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_unit_id):
+            query['BizUnitId'] = request.biz_unit_id
+        if not DaraCore.is_null(request.env):
+            query['Env'] = request.env
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        body = {}
+        if not DaraCore.is_null(request.query_shrink):
+            body['Query'] = request.query_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSummaryTables',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSummaryTablesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_summary_tables_with_options_async(
+        self,
+        tmp_req: main_models.ListSummaryTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSummaryTablesResponse:
+        tmp_req.validate()
+        request = main_models.ListSummaryTablesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.query):
+            request.query_shrink = Utils.array_to_string_with_specified_style(tmp_req.query, 'Query', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_unit_id):
+            query['BizUnitId'] = request.biz_unit_id
+        if not DaraCore.is_null(request.env):
+            query['Env'] = request.env
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        body = {}
+        if not DaraCore.is_null(request.query_shrink):
+            body['Query'] = request.query_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSummaryTables',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSummaryTablesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_summary_tables(
+        self,
+        request: main_models.ListSummaryTablesRequest,
+    ) -> main_models.ListSummaryTablesResponse:
+        runtime = RuntimeOptions()
+        return self.list_summary_tables_with_options(request, runtime)
+
+    async def list_summary_tables_async(
+        self,
+        request: main_models.ListSummaryTablesRequest,
+    ) -> main_models.ListSummaryTablesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_summary_tables_with_options_async(request, runtime)
 
     def list_tables_with_options(
         self,
@@ -26828,6 +28550,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_users_with_options_async(request, runtime)
 
+    def offline_atomic_index_with_options(
+        self,
+        request: main_models.OfflineAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineAtomicIndexResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.offline_comment):
+            query['OfflineComment'] = request.offline_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineAtomicIndexResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def offline_atomic_index_with_options_async(
+        self,
+        request: main_models.OfflineAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineAtomicIndexResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.offline_comment):
+            query['OfflineComment'] = request.offline_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineAtomicIndexResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def offline_atomic_index(
+        self,
+        request: main_models.OfflineAtomicIndexRequest,
+    ) -> main_models.OfflineAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return self.offline_atomic_index_with_options(request, runtime)
+
+    async def offline_atomic_index_async(
+        self,
+        request: main_models.OfflineAtomicIndexRequest,
+    ) -> main_models.OfflineAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return await self.offline_atomic_index_with_options_async(request, runtime)
+
     def offline_batch_task_with_options(
         self,
         request: main_models.OfflineBatchTaskRequest,
@@ -26913,6 +28721,92 @@ class Client(OpenApiClient):
     ) -> main_models.OfflineBatchTaskResponse:
         runtime = RuntimeOptions()
         return await self.offline_batch_task_with_options_async(request, runtime)
+
+    def offline_biz_condition_with_options(
+        self,
+        request: main_models.OfflineBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineBizConditionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_condition_id):
+            query['BizConditionId'] = request.biz_condition_id
+        if not DaraCore.is_null(request.offline_comment):
+            query['OfflineComment'] = request.offline_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineBizConditionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def offline_biz_condition_with_options_async(
+        self,
+        request: main_models.OfflineBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineBizConditionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_condition_id):
+            query['BizConditionId'] = request.biz_condition_id
+        if not DaraCore.is_null(request.offline_comment):
+            query['OfflineComment'] = request.offline_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineBizConditionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def offline_biz_condition(
+        self,
+        request: main_models.OfflineBizConditionRequest,
+    ) -> main_models.OfflineBizConditionResponse:
+        runtime = RuntimeOptions()
+        return self.offline_biz_condition_with_options(request, runtime)
+
+    async def offline_biz_condition_async(
+        self,
+        request: main_models.OfflineBizConditionRequest,
+    ) -> main_models.OfflineBizConditionResponse:
+        runtime = RuntimeOptions()
+        return await self.offline_biz_condition_with_options_async(request, runtime)
 
     def offline_biz_entity_with_options(
         self,
@@ -27003,6 +28897,272 @@ class Client(OpenApiClient):
     ) -> main_models.OfflineBizEntityResponse:
         runtime = RuntimeOptions()
         return await self.offline_biz_entity_with_options_async(request, runtime)
+
+    def offline_derived_index_with_options(
+        self,
+        tmp_req: main_models.OfflineDerivedIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineDerivedIndexResponse:
+        tmp_req.validate()
+        request = main_models.OfflineDerivedIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineDerivedIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineDerivedIndexResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def offline_derived_index_with_options_async(
+        self,
+        tmp_req: main_models.OfflineDerivedIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineDerivedIndexResponse:
+        tmp_req.validate()
+        request = main_models.OfflineDerivedIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineDerivedIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineDerivedIndexResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def offline_derived_index(
+        self,
+        request: main_models.OfflineDerivedIndexRequest,
+    ) -> main_models.OfflineDerivedIndexResponse:
+        runtime = RuntimeOptions()
+        return self.offline_derived_index_with_options(request, runtime)
+
+    async def offline_derived_index_async(
+        self,
+        request: main_models.OfflineDerivedIndexRequest,
+    ) -> main_models.OfflineDerivedIndexResponse:
+        runtime = RuntimeOptions()
+        return await self.offline_derived_index_with_options_async(request, runtime)
+
+    def offline_dim_table_with_options(
+        self,
+        request: main_models.OfflineDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineDimTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.offline_comment):
+            query['OfflineComment'] = request.offline_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineDimTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def offline_dim_table_with_options_async(
+        self,
+        request: main_models.OfflineDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineDimTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.offline_comment):
+            query['OfflineComment'] = request.offline_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineDimTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def offline_dim_table(
+        self,
+        request: main_models.OfflineDimTableRequest,
+    ) -> main_models.OfflineDimTableResponse:
+        runtime = RuntimeOptions()
+        return self.offline_dim_table_with_options(request, runtime)
+
+    async def offline_dim_table_async(
+        self,
+        request: main_models.OfflineDimTableRequest,
+    ) -> main_models.OfflineDimTableResponse:
+        runtime = RuntimeOptions()
+        return await self.offline_dim_table_with_options_async(request, runtime)
+
+    def offline_fact_table_with_options(
+        self,
+        request: main_models.OfflineFactTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineFactTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.offline_comment):
+            query['OfflineComment'] = request.offline_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineFactTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineFactTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def offline_fact_table_with_options_async(
+        self,
+        request: main_models.OfflineFactTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineFactTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.offline_comment):
+            query['OfflineComment'] = request.offline_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineFactTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineFactTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def offline_fact_table(
+        self,
+        request: main_models.OfflineFactTableRequest,
+    ) -> main_models.OfflineFactTableResponse:
+        runtime = RuntimeOptions()
+        return self.offline_fact_table_with_options(request, runtime)
+
+    async def offline_fact_table_async(
+        self,
+        request: main_models.OfflineFactTableRequest,
+    ) -> main_models.OfflineFactTableResponse:
+        runtime = RuntimeOptions()
+        return await self.offline_fact_table_with_options_async(request, runtime)
 
     def offline_pipeline_with_options(
         self,
@@ -27290,6 +29450,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.offline_standard_with_options_async(request, runtime)
 
+    def offline_summary_table_with_options(
+        self,
+        request: main_models.OfflineSummaryTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineSummaryTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.offline_comment):
+            query['OfflineComment'] = request.offline_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineSummaryTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineSummaryTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def offline_summary_table_with_options_async(
+        self,
+        request: main_models.OfflineSummaryTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineSummaryTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.offline_comment):
+            query['OfflineComment'] = request.offline_comment
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineSummaryTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineSummaryTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def offline_summary_table(
+        self,
+        request: main_models.OfflineSummaryTableRequest,
+    ) -> main_models.OfflineSummaryTableResponse:
+        runtime = RuntimeOptions()
+        return self.offline_summary_table_with_options(request, runtime)
+
+    async def offline_summary_table_async(
+        self,
+        request: main_models.OfflineSummaryTableRequest,
+    ) -> main_models.OfflineSummaryTableResponse:
+        runtime = RuntimeOptions()
+        return await self.offline_summary_table_with_options_async(request, runtime)
+
     def online_biz_entity_with_options(
         self,
         tmp_req: main_models.OnlineBizEntityRequest,
@@ -27563,6 +29809,88 @@ class Client(OpenApiClient):
     ) -> main_models.ParseBatchTaskDependencyResponse:
         runtime = RuntimeOptions()
         return await self.parse_batch_task_dependency_with_options_async(request, runtime)
+
+    def parse_logical_table_dependency_with_options(
+        self,
+        request: main_models.ParseLogicalTableDependencyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ParseLogicalTableDependencyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ParseLogicalTableDependency',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ParseLogicalTableDependencyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def parse_logical_table_dependency_with_options_async(
+        self,
+        request: main_models.ParseLogicalTableDependencyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ParseLogicalTableDependencyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ParseLogicalTableDependency',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ParseLogicalTableDependencyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def parse_logical_table_dependency(
+        self,
+        request: main_models.ParseLogicalTableDependencyRequest,
+    ) -> main_models.ParseLogicalTableDependencyResponse:
+        runtime = RuntimeOptions()
+        return self.parse_logical_table_dependency_with_options(request, runtime)
+
+    async def parse_logical_table_dependency_async(
+        self,
+        request: main_models.ParseLogicalTableDependencyRequest,
+    ) -> main_models.ParseLogicalTableDependencyResponse:
+        runtime = RuntimeOptions()
+        return await self.parse_logical_table_dependency_with_options_async(request, runtime)
 
     def pause_physical_node_with_options(
         self,
@@ -29846,6 +32174,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.submit_assets_on_shelve_with_options_async(request, runtime)
 
+    def submit_atomic_index_with_options(
+        self,
+        request: main_models.SubmitAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitAtomicIndexResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.submit_comment):
+            query['SubmitComment'] = request.submit_comment
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitAtomicIndexResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_atomic_index_with_options_async(
+        self,
+        request: main_models.SubmitAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitAtomicIndexResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.submit_comment):
+            query['SubmitComment'] = request.submit_comment
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitAtomicIndexResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_atomic_index(
+        self,
+        request: main_models.SubmitAtomicIndexRequest,
+    ) -> main_models.SubmitAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return self.submit_atomic_index_with_options(request, runtime)
+
+    async def submit_atomic_index_async(
+        self,
+        request: main_models.SubmitAtomicIndexRequest,
+    ) -> main_models.SubmitAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_atomic_index_with_options_async(request, runtime)
+
     def submit_batch_task_with_options(
         self,
         tmp_req: main_models.SubmitBatchTaskRequest,
@@ -30029,6 +32443,358 @@ class Client(OpenApiClient):
     ) -> main_models.SubmitBatchTemplateResponse:
         runtime = RuntimeOptions()
         return await self.submit_batch_template_with_options_async(request, runtime)
+
+    def submit_biz_condition_with_options(
+        self,
+        request: main_models.SubmitBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitBizConditionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_condition_id):
+            query['BizConditionId'] = request.biz_condition_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.submit_comment):
+            query['SubmitComment'] = request.submit_comment
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitBizConditionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_biz_condition_with_options_async(
+        self,
+        request: main_models.SubmitBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitBizConditionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_condition_id):
+            query['BizConditionId'] = request.biz_condition_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.submit_comment):
+            query['SubmitComment'] = request.submit_comment
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitBizConditionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_biz_condition(
+        self,
+        request: main_models.SubmitBizConditionRequest,
+    ) -> main_models.SubmitBizConditionResponse:
+        runtime = RuntimeOptions()
+        return self.submit_biz_condition_with_options(request, runtime)
+
+    async def submit_biz_condition_async(
+        self,
+        request: main_models.SubmitBizConditionRequest,
+    ) -> main_models.SubmitBizConditionResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_biz_condition_with_options_async(request, runtime)
+
+    def submit_derived_index_with_options(
+        self,
+        tmp_req: main_models.SubmitDerivedIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitDerivedIndexResponse:
+        tmp_req.validate()
+        request = main_models.SubmitDerivedIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitDerivedIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitDerivedIndexResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_derived_index_with_options_async(
+        self,
+        tmp_req: main_models.SubmitDerivedIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitDerivedIndexResponse:
+        tmp_req.validate()
+        request = main_models.SubmitDerivedIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitDerivedIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitDerivedIndexResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_derived_index(
+        self,
+        request: main_models.SubmitDerivedIndexRequest,
+    ) -> main_models.SubmitDerivedIndexResponse:
+        runtime = RuntimeOptions()
+        return self.submit_derived_index_with_options(request, runtime)
+
+    async def submit_derived_index_async(
+        self,
+        request: main_models.SubmitDerivedIndexRequest,
+    ) -> main_models.SubmitDerivedIndexResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_derived_index_with_options_async(request, runtime)
+
+    def submit_dim_table_with_options(
+        self,
+        request: main_models.SubmitDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitDimTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.submit_comment):
+            query['SubmitComment'] = request.submit_comment
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitDimTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_dim_table_with_options_async(
+        self,
+        request: main_models.SubmitDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitDimTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.submit_comment):
+            query['SubmitComment'] = request.submit_comment
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitDimTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_dim_table(
+        self,
+        request: main_models.SubmitDimTableRequest,
+    ) -> main_models.SubmitDimTableResponse:
+        runtime = RuntimeOptions()
+        return self.submit_dim_table_with_options(request, runtime)
+
+    async def submit_dim_table_async(
+        self,
+        request: main_models.SubmitDimTableRequest,
+    ) -> main_models.SubmitDimTableResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_dim_table_with_options_async(request, runtime)
+
+    def submit_fact_table_with_options(
+        self,
+        request: main_models.SubmitFactTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitFactTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.submit_comment):
+            query['SubmitComment'] = request.submit_comment
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitFactTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitFactTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_fact_table_with_options_async(
+        self,
+        request: main_models.SubmitFactTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitFactTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.submit_comment):
+            query['SubmitComment'] = request.submit_comment
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitFactTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitFactTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_fact_table(
+        self,
+        request: main_models.SubmitFactTableRequest,
+    ) -> main_models.SubmitFactTableResponse:
+        runtime = RuntimeOptions()
+        return self.submit_fact_table_with_options(request, runtime)
+
+    async def submit_fact_table_async(
+        self,
+        request: main_models.SubmitFactTableRequest,
+    ) -> main_models.SubmitFactTableResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_fact_table_with_options_async(request, runtime)
 
     def submit_pipeline_async_with_options(
         self,
@@ -30942,6 +33708,104 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_asset_attributes_with_options_async(request, runtime)
 
+    def update_atomic_index_with_options(
+        self,
+        tmp_req: main_models.UpdateAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAtomicIndexResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAtomicIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAtomicIndexResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_atomic_index_with_options_async(
+        self,
+        tmp_req: main_models.UpdateAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAtomicIndexResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAtomicIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAtomicIndexResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_atomic_index(
+        self,
+        request: main_models.UpdateAtomicIndexRequest,
+    ) -> main_models.UpdateAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return self.update_atomic_index_with_options(request, runtime)
+
+    async def update_atomic_index_async(
+        self,
+        request: main_models.UpdateAtomicIndexRequest,
+    ) -> main_models.UpdateAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return await self.update_atomic_index_with_options_async(request, runtime)
+
     def update_basic_project_with_options(
         self,
         tmp_req: main_models.UpdateBasicProjectRequest,
@@ -31306,6 +34170,104 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_batch_template_with_options_async(request, runtime)
 
+    def update_biz_condition_with_options(
+        self,
+        tmp_req: main_models.UpdateBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateBizConditionResponse:
+        tmp_req.validate()
+        request = main_models.UpdateBizConditionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_condition_id):
+            query['BizConditionId'] = request.biz_condition_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateBizConditionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_biz_condition_with_options_async(
+        self,
+        tmp_req: main_models.UpdateBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateBizConditionResponse:
+        tmp_req.validate()
+        request = main_models.UpdateBizConditionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_condition_id):
+            query['BizConditionId'] = request.biz_condition_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateBizConditionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_biz_condition(
+        self,
+        request: main_models.UpdateBizConditionRequest,
+    ) -> main_models.UpdateBizConditionResponse:
+        runtime = RuntimeOptions()
+        return self.update_biz_condition_with_options(request, runtime)
+
+    async def update_biz_condition_async(
+        self,
+        request: main_models.UpdateBizConditionRequest,
+    ) -> main_models.UpdateBizConditionResponse:
+        runtime = RuntimeOptions()
+        return await self.update_biz_condition_with_options_async(request, runtime)
+
     def update_biz_entity_with_options(
         self,
         tmp_req: main_models.UpdateBizEntityRequest,
@@ -31575,6 +34537,104 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateBizUnitResponse:
         runtime = RuntimeOptions()
         return await self.update_biz_unit_with_options_async(request, runtime)
+
+    def update_composite_biz_condition_with_options(
+        self,
+        tmp_req: main_models.UpdateCompositeBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateCompositeBizConditionResponse:
+        tmp_req.validate()
+        request = main_models.UpdateCompositeBizConditionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_condition_id):
+            query['BizConditionId'] = request.biz_condition_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateCompositeBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateCompositeBizConditionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_composite_biz_condition_with_options_async(
+        self,
+        tmp_req: main_models.UpdateCompositeBizConditionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateCompositeBizConditionResponse:
+        tmp_req.validate()
+        request = main_models.UpdateCompositeBizConditionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_condition_id):
+            query['BizConditionId'] = request.biz_condition_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateCompositeBizCondition',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateCompositeBizConditionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_composite_biz_condition(
+        self,
+        request: main_models.UpdateCompositeBizConditionRequest,
+    ) -> main_models.UpdateCompositeBizConditionResponse:
+        runtime = RuntimeOptions()
+        return self.update_composite_biz_condition_with_options(request, runtime)
+
+    async def update_composite_biz_condition_async(
+        self,
+        request: main_models.UpdateCompositeBizConditionRequest,
+    ) -> main_models.UpdateCompositeBizConditionResponse:
+        runtime = RuntimeOptions()
+        return await self.update_composite_biz_condition_with_options_async(request, runtime)
 
     def update_compute_cluster_with_options(
         self,
@@ -32484,6 +35544,202 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_dataset_with_options_async(request, runtime)
 
+    def update_derived_atomic_index_with_options(
+        self,
+        tmp_req: main_models.UpdateDerivedAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDerivedAtomicIndexResponse:
+        tmp_req.validate()
+        request = main_models.UpdateDerivedAtomicIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDerivedAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDerivedAtomicIndexResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_derived_atomic_index_with_options_async(
+        self,
+        tmp_req: main_models.UpdateDerivedAtomicIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDerivedAtomicIndexResponse:
+        tmp_req.validate()
+        request = main_models.UpdateDerivedAtomicIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.atomic_index_id):
+            query['AtomicIndexId'] = request.atomic_index_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDerivedAtomicIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDerivedAtomicIndexResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_derived_atomic_index(
+        self,
+        request: main_models.UpdateDerivedAtomicIndexRequest,
+    ) -> main_models.UpdateDerivedAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return self.update_derived_atomic_index_with_options(request, runtime)
+
+    async def update_derived_atomic_index_async(
+        self,
+        request: main_models.UpdateDerivedAtomicIndexRequest,
+    ) -> main_models.UpdateDerivedAtomicIndexResponse:
+        runtime = RuntimeOptions()
+        return await self.update_derived_atomic_index_with_options_async(request, runtime)
+
+    def update_derived_index_with_options(
+        self,
+        tmp_req: main_models.UpdateDerivedIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDerivedIndexResponse:
+        tmp_req.validate()
+        request = main_models.UpdateDerivedIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.derived_index_id):
+            query['DerivedIndexId'] = request.derived_index_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDerivedIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDerivedIndexResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_derived_index_with_options_async(
+        self,
+        tmp_req: main_models.UpdateDerivedIndexRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDerivedIndexResponse:
+        tmp_req.validate()
+        request = main_models.UpdateDerivedIndexShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.derived_index_id):
+            query['DerivedIndexId'] = request.derived_index_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDerivedIndex',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDerivedIndexResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_derived_index(
+        self,
+        request: main_models.UpdateDerivedIndexRequest,
+    ) -> main_models.UpdateDerivedIndexResponse:
+        runtime = RuntimeOptions()
+        return self.update_derived_index_with_options(request, runtime)
+
+    async def update_derived_index_async(
+        self,
+        request: main_models.UpdateDerivedIndexRequest,
+    ) -> main_models.UpdateDerivedIndexResponse:
+        runtime = RuntimeOptions()
+        return await self.update_derived_index_with_options_async(request, runtime)
+
     def update_dev_prod_project_with_options(
         self,
         tmp_req: main_models.UpdateDevProdProjectRequest,
@@ -32573,6 +35829,300 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateDevProdProjectResponse:
         runtime = RuntimeOptions()
         return await self.update_dev_prod_project_with_options_async(request, runtime)
+
+    def update_dim_table_with_options(
+        self,
+        tmp_req: main_models.UpdateDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDimTableResponse:
+        tmp_req.validate()
+        request = main_models.UpdateDimTableShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDimTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_dim_table_with_options_async(
+        self,
+        tmp_req: main_models.UpdateDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDimTableResponse:
+        tmp_req.validate()
+        request = main_models.UpdateDimTableShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDimTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_dim_table(
+        self,
+        request: main_models.UpdateDimTableRequest,
+    ) -> main_models.UpdateDimTableResponse:
+        runtime = RuntimeOptions()
+        return self.update_dim_table_with_options(request, runtime)
+
+    async def update_dim_table_async(
+        self,
+        request: main_models.UpdateDimTableRequest,
+    ) -> main_models.UpdateDimTableResponse:
+        runtime = RuntimeOptions()
+        return await self.update_dim_table_with_options_async(request, runtime)
+
+    def update_enum_dim_table_with_options(
+        self,
+        tmp_req: main_models.UpdateEnumDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateEnumDimTableResponse:
+        tmp_req.validate()
+        request = main_models.UpdateEnumDimTableShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateEnumDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateEnumDimTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_enum_dim_table_with_options_async(
+        self,
+        tmp_req: main_models.UpdateEnumDimTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateEnumDimTableResponse:
+        tmp_req.validate()
+        request = main_models.UpdateEnumDimTableShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateEnumDimTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateEnumDimTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_enum_dim_table(
+        self,
+        request: main_models.UpdateEnumDimTableRequest,
+    ) -> main_models.UpdateEnumDimTableResponse:
+        runtime = RuntimeOptions()
+        return self.update_enum_dim_table_with_options(request, runtime)
+
+    async def update_enum_dim_table_async(
+        self,
+        request: main_models.UpdateEnumDimTableRequest,
+    ) -> main_models.UpdateEnumDimTableResponse:
+        runtime = RuntimeOptions()
+        return await self.update_enum_dim_table_with_options_async(request, runtime)
+
+    def update_fact_table_with_options(
+        self,
+        tmp_req: main_models.UpdateFactTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateFactTableResponse:
+        tmp_req.validate()
+        request = main_models.UpdateFactTableShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateFactTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateFactTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_fact_table_with_options_async(
+        self,
+        tmp_req: main_models.UpdateFactTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateFactTableResponse:
+        tmp_req.validate()
+        request = main_models.UpdateFactTableShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.command):
+            request.command_shrink = Utils.array_to_string_with_specified_style(tmp_req.command, 'Command', 'json')
+        query = {}
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.command_shrink):
+            body['Command'] = request.command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateFactTable',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateFactTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_fact_table(
+        self,
+        request: main_models.UpdateFactTableRequest,
+    ) -> main_models.UpdateFactTableResponse:
+        runtime = RuntimeOptions()
+        return self.update_fact_table_with_options(request, runtime)
+
+    async def update_fact_table_async(
+        self,
+        request: main_models.UpdateFactTableRequest,
+    ) -> main_models.UpdateFactTableResponse:
+        runtime = RuntimeOptions()
+        return await self.update_fact_table_with_options_async(request, runtime)
 
     def update_file_directory_with_options(
         self,

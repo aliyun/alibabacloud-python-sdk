@@ -18,7 +18,7 @@ class UpdateRowPermissionRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The operator user ID.
+        # The ID of the operator.
         self.op_user_id = op_user_id
         # The request command.
         # 
@@ -69,7 +69,7 @@ class UpdateRowPermissionRequestUpdateRowPermissionCommand(DaraModel):
         rules: List[main_models.UpdateRowPermissionRequestUpdateRowPermissionCommandRules] = None,
         tables: List[main_models.UpdateRowPermissionRequestUpdateRowPermissionCommandTables] = None,
     ):
-        # The mapping columns.
+        # The mapped columns.
         # 
         # This parameter is required.
         self.mapping_columns = mapping_columns
@@ -171,15 +171,15 @@ class UpdateRowPermissionRequestUpdateRowPermissionCommandTables(DaraModel):
         mapping_column_name: str = None,
         resource_id: str = None,
     ):
-        # The table column.
+        # The column of the table.
         # 
         # This parameter is required.
         self.column_name = column_name
-        # The mapping column name.
+        # The name of the mapped column.
         # 
         # This parameter is required.
         self.mapping_column_name = mapping_column_name
-        # The table GUID.
+        # The GUID of the table.
         # 
         # This parameter is required.
         self.resource_id = resource_id
@@ -226,21 +226,21 @@ class UpdateRowPermissionRequestUpdateRowPermissionCommandRules(DaraModel):
         status: int = None,
         user_mapping_list: List[main_models.UpdateRowPermissionRequestUpdateRowPermissionCommandRulesUserMappingList] = None,
     ):
-        # The rule expression.
+        # The rule expressions.
         # 
         # This parameter is required.
         self.expressions = expressions
         # Specifies whether to delete the rule.
         self.is_delete = is_delete
-        # The rule name.
+        # The name of the rule.
         # 
         # This parameter is required.
         self.rule_name = rule_name
-        # The rule scope type.
+        # The scope type of the rule.
         # 
         # This parameter is required.
         self.scope_type = scope_type
-        # The rule status.
+        # The status of the rule.
         self.status = status
         # The accounts bound to the rule.
         self.user_mapping_list = user_mapping_list
@@ -400,11 +400,11 @@ class UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions(DaraM
         type: str = None,
         values: List[str] = None,
     ):
-        # The mapping column name.
+        # The name of the mapped column.
         # 
         # This parameter is required.
         self.mapping_column_name = mapping_column_name
-        # The expression operator.
+        # The operator of the expression.
         # 
         # This parameter is required.
         self.operator = operator
@@ -412,11 +412,11 @@ class UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions(DaraM
         # 
         # This parameter is required.
         self.sub_conditions = sub_conditions
-        # The expression type.
+        # The type of the expression.
         # 
         # This parameter is required.
         self.type = type
-        # The expression operand value.
+        # The values of the expression operands.
         self.values = values
 
     def validate(self):
@@ -470,13 +470,13 @@ class UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns(DaraMod
         column_name: str = None,
         column_type: str = None,
     ):
-        # The mapping column description.
+        # The description of the mapped column.
         self.column_desc = column_desc
-        # The mapping column name.
+        # The name of the mapped column.
         # 
         # This parameter is required.
         self.column_name = column_name
-        # The mapping column type.
+        # The type of the mapped column.
         # 
         # This parameter is required.
         self.column_type = column_type

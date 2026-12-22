@@ -115,11 +115,11 @@ class GetDatasetResponseBodyDatasetDTO(DaraModel):
         self.creator = creator
         # The name of the creator.
         self.creator_name = creator_name
-        # The subject area ID.
+        # The data domain ID.
         self.data_cell_id = data_cell_id
-        # The subject area name.
+        # The data domain name.
         self.data_cell_name = data_cell_name
-        # The description.
+        # The description of the dataset.
         self.description = description
         # The directory, which is obtained from the file service by using the file ID.
         self.directory = directory
@@ -145,7 +145,7 @@ class GetDatasetResponseBodyDatasetDTO(DaraModel):
         self.project_id = project_id
         # The name of the project to which the dataset belongs.
         self.project_name = project_name
-        # The scenarios of the dataset. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
+        # The scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
         self.scenario = scenario
         # The storage type.
         self.storage_type = storage_type
@@ -337,7 +337,7 @@ class GetDatasetResponseBodyDatasetDTOVersionList(DaraModel):
         id: int = None,
         version: str = None,
     ):
-        # The API information of the online dataset.
+        # The API information for the online dataset.
         self.api_info = api_info
         # The ID of the creator.
         self.creator = creator
@@ -433,7 +433,7 @@ class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfig(DaraModel):
         self.file_storage_config = file_storage_config
         # The metastore configuration.
         self.metadata_storage_config = metadata_storage_config
-        # The real-time metadata table configuration. Valid only when metadataStorageType is REALTIME_META_TABLE.
+        # The real-time meta table configuration. This configuration takes effect only when the metadataStorageType is REALTIME_META_TABLE.
         self.realtime_meta_table_config = realtime_meta_table_config
         # The version description.
         self.version_description = version_description
@@ -492,19 +492,19 @@ class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTa
         project_id: int = None,
         table_schema: main_models.GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfigTableSchema = None,
     ):
-        # The data source type of the metadata table. Only KAFKA is available in the current phase.
+        # The data source type of the meta table. Only KAFKA is supported in the current phase.
         # 
         # This parameter is required.
         self.datasource_type = datasource_type
-        # The metadata table name.
+        # The meta table name.
         # 
         # This parameter is required.
         self.meta_table_name = meta_table_name
-        # The ID of the project to which the metadata table belongs. Cross-project access is supported.
+        # The ID of the project to which the meta table belongs. Cross-project access is supported.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The table schema configuration. Reuses MetadataStorageConfigDTO.TableSchemaDTO.
+        # The table schema configuration. This configuration reuses MetadataStorageConfigDTO.TableSchemaDTO.
         self.table_schema = table_schema
 
     def validate(self):
@@ -691,7 +691,7 @@ class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTa
         index_type: str = None,
         similarity_type: str = None,
     ):
-        # The vector dimension.
+        # The embedding dimension.
         # 
         # This parameter is required.
         self.dimension = dimension
@@ -699,7 +699,7 @@ class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTa
         # 
         # This parameter is required.
         self.embedding_model = embedding_model
-        # The index construction parameters.
+        # The index building parameters.
         self.index_params = index_params
         # The index type.
         # 
@@ -774,7 +774,7 @@ class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorag
         self.data_source_name = data_source_name
         # The development database or schema.
         self.dev_schema = dev_schema
-        # The storage destination (new table or existing table).
+        # The storage destination, which can be a new table or an existing table.
         # 
         # This parameter is required.
         self.metadata_storage_mode = metadata_storage_mode
@@ -905,9 +905,9 @@ class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorag
     ):
         # The column description.
         self.comment = comment
-        # The subtype of the array element. Valid only when the type is ARRAY.
+        # The subtype of the array element. This parameter is valid only when the type is ARRAY.
         self.element_type = element_type
-        # The maximum capacity of the array. Valid only when the type is ARRAY. Default value: 4096.
+        # The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.
         self.max_capacity = max_capacity
         # The column name.
         # 
@@ -999,7 +999,7 @@ class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorag
         index_type: str = None,
         similarity_type: str = None,
     ):
-        # The vector dimension.
+        # The embedding dimension.
         # 
         # This parameter is required.
         self.dimension = dimension
@@ -1007,9 +1007,9 @@ class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorag
         # 
         # This parameter is required.
         self.embedding_model = embedding_model
-        # The index build parameters. Specify different parameters based on the index type. For example, HNSW requires {M:30, efConstruction:360}, and IVF_FLAT requires {nlist:128}.
+        # The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.
         self.index_params = index_params
-        # The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all types.
+        # The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
         # 
         # This parameter is required.
         self.index_type = index_type
@@ -1154,7 +1154,7 @@ class GetDatasetResponseBodyDatasetDTOVersionListApiInfo(DaraModel):
         # 
         # This parameter is required.
         self.exec_timeout = exec_timeout
-        # The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.
+        # The execution mode. Valid values: 1: Synchronous, 2: Asynchronous.
         # 
         # This parameter is required.
         self.execute_mode = execute_mode
@@ -1170,19 +1170,19 @@ class GetDatasetResponseBodyDatasetDTOVersionListApiInfo(DaraModel):
         self.os_project = os_project
         # The name of the data service project.
         self.os_project_name = os_project_name
-        # The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.
+        # The protocol type. Valid values: 1: HTTPS, 2: HTTP, 3: HTTP and HTTPS.
         # 
         # This parameter is required.
         self.protocol = protocol
-        # The request method. Valid values: 1: GET. 2: LIST.
+        # The request method. Valid values: 1: GET, 2: LIST.
         # 
         # This parameter is required.
         self.request_method = request_method
-        # The list of request parameters.
+        # The request parameter list.
         # 
         # This parameter is required.
         self.request_param_list = request_param_list
-        # The list of response parameters.
+        # The response parameter list.
         self.response_param_list = response_param_list
         # The timeout period in seconds.
         # 
@@ -1307,7 +1307,7 @@ class GetDatasetResponseBodyDatasetDTOVersionListApiInfoResponseParamList(DaraMo
     ):
         # The date format.
         self.date_format = date_format
-        # The description.
+        # The description of the dataset.
         self.descr = descr
         # Specifies whether the parameter is a URL parameter.
         self.is_url = is_url
@@ -1413,7 +1413,7 @@ class GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList(DaraMod
         self.date_format = date_format
         # The default value.
         self.default_value = default_value
-        # The description.
+        # The description of the dataset.
         self.descr = descr
         # Specifies whether the parameter is a URL parameter.
         self.is_url = is_url

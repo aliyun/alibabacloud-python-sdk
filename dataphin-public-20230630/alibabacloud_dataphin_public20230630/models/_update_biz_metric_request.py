@@ -81,7 +81,7 @@ class UpdateBizMetricRequestUpdateBizMetricCommand(DaraModel):
     ):
         # The associated technical metrics. Enter the technical metric in the "Full table name.Metric name" format, where the "Full table name" is equal to "Asset source.Table name". A technical metric can be associated with only one business metric and cannot be repeatedly associated.
         self.associated_tech_metric_full_names = associated_tech_metric_full_names
-        # The business owner. Enter the username of the owner\\"s account.
+        # The business owner. Enter the username of the owner\"s account.
         self.biz_owner_name = biz_owner_name
         # The IDs of the parent folders.
         self.catalog_ids = catalog_ids

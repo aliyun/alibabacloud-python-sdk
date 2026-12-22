@@ -90,7 +90,7 @@ class ListDatasetsResponseBodyPageResult(DaraModel):
     ):
         # The actual total count.
         self.count = count
-        # The objects.
+        # The object.
         self.result_data = result_data
 
     def validate(self):
@@ -160,9 +160,9 @@ class ListDatasetsResponseBodyPageResultResultData(DaraModel):
         self.creator = creator
         # The name of the creator.
         self.creator_name = creator_name
-        # The subject area ID.
+        # The data domain ID.
         self.data_cell_id = data_cell_id
-        # **The subject area name.**
+        # **The data domain name.**
         self.data_cell_name = data_cell_name
         # The description.
         self.description = description
@@ -178,7 +178,7 @@ class ListDatasetsResponseBodyPageResultResultData(DaraModel):
         self.id = id
         # The ID of the development owner.
         self.lock_owner = lock_owner
-        # The name of the development owner (Displayed Fields on the interface).
+        # The name of the development owner (Displayed Fields in the interface).
         self.lock_owner_name = lock_owner_name
         # **The metastore type.**
         self.metadata_storage_type = metadata_storage_type
@@ -190,7 +190,7 @@ class ListDatasetsResponseBodyPageResultResultData(DaraModel):
         self.project_id = project_id
         # The name of the project to which the dataset belongs.
         self.project_name = project_name
-        # The Scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
+        # The dataset scenarios. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
         self.scenario = scenario
         # **The storage type.**
         self.storage_type = storage_type
@@ -382,7 +382,7 @@ class ListDatasetsResponseBodyPageResultResultDataVersionList(DaraModel):
         id: int = None,
         version: str = None,
     ):
-        # The API information for the online dataset.
+        # The API information of the online dataset.
         self.api_info = api_info
         # The ID of the creator.
         self.creator = creator
@@ -478,7 +478,7 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfig(D
         self.file_storage_config = file_storage_config
         # The metastore configuration.
         self.metadata_storage_config = metadata_storage_config
-        # The real-time metatable configuration. Effective only when `metadataStorageType=REALTIME_META_TABLE`.
+        # The real-time metatable configuration. This configuration takes effect only when `metadataStorageType` is set to `REALTIME_META_TABLE`.
         self.realtime_meta_table_config = realtime_meta_table_config
         # The version description.
         self.version_description = version_description
@@ -537,7 +537,7 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRe
         project_id: int = None,
         table_schema: main_models.ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchema = None,
     ):
-        # The data source type of the metatable. Only KAFKA is currently supported.
+        # The data source type of the metatable. Only KAFKA is supported in the current phase.
         # 
         # This parameter is required.
         self.datasource_type = datasource_type
@@ -545,11 +545,11 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRe
         # 
         # This parameter is required.
         self.meta_table_name = meta_table_name
-        # The project ID of the metatable. Cross-project access is supported.
+        # The ID of the project to which the metatable belongs. Cross-project access is supported.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The table schema configuration. Reuses `MetadataStorageConfigDTO.TableSchemaDTO`.
+        # The table schema configuration. This configuration reuses `MetadataStorageConfigDTO.TableSchemaDTO`.
         self.table_schema = table_schema
 
     def validate(self):
@@ -597,7 +597,7 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRe
         self,
         columns: List[main_models.ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchemaColumns] = None,
     ):
-        # The column list.
+        # The list of columns.
         self.columns = columns
 
     def validate(self):
@@ -640,17 +640,17 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRe
         url: bool = None,
         vector_index_config: main_models.ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchemaColumnsVectorIndexConfig = None,
     ):
-        # **Field description**
+        # **The field description.**
         self.comment = comment
-        # **The subtype of array elements. Valid only when type=ARRAY.**
+        # **The subtype of the array element. This parameter is valid only when the type is ARRAY.**
         self.element_type = element_type
-        # **The maximum capacity of the array. Valid only when type=ARRAY. Default value: 4096.**
+        # **The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.**
         self.max_capacity = max_capacity
         # **The column name.**
         # 
         # This parameter is required.
         self.name = name
-        # Indicates whether the column is a primary key.
+        # Specifies whether the column is a primary key.
         # 
         # This parameter is required.
         self.pk = pk
@@ -658,7 +658,7 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRe
         # 
         # This parameter is required.
         self.type = type
-        # Indicates whether the column is a URL.
+        # Specifies whether the column is a URL.
         self.url = url
         # The vector index configuration.
         self.vector_index_config = vector_index_config
@@ -817,15 +817,15 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMe
         self.data_source_id = data_source_id
         # The data source name.
         self.data_source_name = data_source_name
-        # The development database/schema.
+        # The development database or schema.
         self.dev_schema = dev_schema
-        # The storage destination (new table or existing table).
+        # The storage destination, such as a new table or an existing table.
         # 
         # This parameter is required.
         self.metadata_storage_mode = metadata_storage_mode
         # The metastore type.
         self.metadata_storage_type = metadata_storage_type
-        # The production database/schema.
+        # The production database or schema.
         # 
         # This parameter is required.
         self.prod_schema = prod_schema
@@ -905,7 +905,7 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMe
         self,
         columns: List[main_models.ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMetadataStorageConfigTableSchemaColumns] = None,
     ):
-        # The column list.
+        # The list of columns.
         self.columns = columns
 
     def validate(self):
@@ -950,15 +950,15 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMe
     ):
         # The column description.
         self.comment = comment
-        # The subtype of array elements. Valid only when type=ARRAY.
+        # The subtype of the array element. This parameter is valid only when the type is ARRAY.
         self.element_type = element_type
-        # The maximum capacity of the array. Valid only when type=ARRAY. Default value: 4096.
+        # The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.
         self.max_capacity = max_capacity
         # The column name.
         # 
         # This parameter is required.
         self.name = name
-        # Indicates whether the column is a primary key.
+        # Specifies whether the column is a primary key.
         # 
         # This parameter is required.
         self.pk = pk
@@ -966,7 +966,7 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMe
         # 
         # This parameter is required.
         self.type = type
-        # Indicates whether the column is a URL.
+        # Specifies whether the column is a URL.
         self.url = url
         # The vector index configuration.
         self.vector_index_config = vector_index_config
@@ -1199,7 +1199,7 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListApiInfo(DaraModel):
         # 
         # This parameter is required.
         self.exec_timeout = exec_timeout
-        # The execution mode: 1-synchronous, 2-asynchronous.
+        # The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.
         # 
         # This parameter is required.
         self.execute_mode = execute_mode
@@ -1215,11 +1215,11 @@ class ListDatasetsResponseBodyPageResultResultDataVersionListApiInfo(DaraModel):
         self.os_project = os_project
         # The name of the data service project.
         self.os_project_name = os_project_name
-        # The protocol type: 1. HTTPS, 2. HTTP, 3. HTTP and HTTPS.
+        # The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.
         # 
         # This parameter is required.
         self.protocol = protocol
-        # The request method: 1-GET, 2-LIST.
+        # The request method. Valid values: 1: GET. 2: LIST.
         # 
         # This parameter is required.
         self.request_method = request_method

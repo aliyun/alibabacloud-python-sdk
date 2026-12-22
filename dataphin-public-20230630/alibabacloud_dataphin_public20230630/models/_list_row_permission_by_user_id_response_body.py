@@ -233,9 +233,9 @@ class ListRowPermissionByUserIdResponseBodyPageResultDataTables(DaraModel):
         mapping_column_name: str = None,
         resource_id: str = None,
     ):
-        # The field of the table.
+        # The table column.
         self.column_name = column_name
-        # The name of the mapped field.
+        # The name of the mapped column.
         self.mapping_column_name = mapping_column_name
         # The GUID of the table.
         self.resource_id = resource_id
@@ -377,7 +377,7 @@ class ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingList(Da
         account_type: str = None,
         accounts: List[main_models.ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingListAccounts] = None,
     ):
-        # The type of the account bound to the rule.
+        # The type of the bound account.
         self.account_type = account_type
         # The accounts bound to the rule.
         self.accounts = accounts
@@ -421,7 +421,7 @@ class ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingListAcc
         self,
         account_id: str = None,
     ):
-        # The ID of the account bound to the rule.
+        # The ID of the bound account.
         self.account_id = account_id
 
     def validate(self):
@@ -453,7 +453,7 @@ class ListRowPermissionByUserIdResponseBodyPageResultDataRulesExpressions(DaraMo
         type: str = None,
         values: List[str] = None,
     ):
-        # The name of the mapped field.
+        # The name of the mapped column.
         self.mapping_column_name = mapping_column_name
         # The operator of the expression.
         self.operator = operator

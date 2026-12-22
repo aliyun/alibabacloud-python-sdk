@@ -17,7 +17,7 @@ class PublishObjectListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code. A value of OK indicates that the request is normal.
+        # The error code. A value of OK indicates that the request is successful.
         self.code = code
         # The HTTP status code returned by the backend.
         self.http_status_code = http_status_code
@@ -87,7 +87,7 @@ class PublishObjectListResponseBodyPublishResult(DaraModel):
         self,
         submit_id_list: List[int] = None,
     ):
-        # The list of submit record IDs.
+        # The list of pending publish record IDs.
         self.submit_id_list = submit_id_list
 
     def validate(self):

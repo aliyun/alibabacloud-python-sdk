@@ -13,14 +13,14 @@ class PausePhysicalNodeShrinkRequest(DaraModel):
         pause_command_shrink: str = None,
     ):
         # The environment identifier. Valid values:
-        # - DEV: Development environment. 
-        # - PROD: Production environment. This is the default value.
+        # - DEV: development environment. 
+        # - PROD: production environment. This is the default value.
         self.env = env
         # The tenant ID.
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The operator user ID.
+        # The ID of the operator.
         self.op_user_id = op_user_id
         # The pause scheduling request.
         # 

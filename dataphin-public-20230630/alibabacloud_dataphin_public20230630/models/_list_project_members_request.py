@@ -75,13 +75,13 @@ class ListProjectMembersRequestListQuery(DaraModel):
         page_no: int = None,
         page_size: int = None,
     ):
-        # The project environment.
+        # The environment identifier. Valid values: DEV and PROD. Set this parameter to DEV for DEV projects, and to PROD for PROD and BASIC projects.
         # 
         # This parameter is required.
         self.env = env
         # The page number.
         self.page_no = page_no
-        # The number of records per page.
+        # The number of entries per page.
         self.page_size = page_size
 
     def validate(self):

@@ -17,13 +17,13 @@ class PausePhysicalNodeResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code of the request. A value of OK indicates that the request is normal.
+        # The error code. A value of OK indicates that the request is normal.
         self.code = code
-        # The HTTP status code of the backend response.
+        # The HTTP status code returned by the backend.
         self.http_status_code = http_status_code
-        # The error message of the request.
+        # The error message.
         self.message = message
-        # The results of pausing node scheduling.
+        # The results of the node scheduling pause operations.
         self.node_operate_result_list = node_operate_result_list
         # The request ID.
         self.request_id = request_id

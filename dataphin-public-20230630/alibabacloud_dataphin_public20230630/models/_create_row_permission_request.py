@@ -219,7 +219,7 @@ class CreateRowPermissionRequestCreateRowPermissionCommandRules(DaraModel):
         # 
         # This parameter is required.
         self.expressions = expressions
-        # Specifies whether to delete the rule.
+        # Indicates whether the rule is deleted.
         self.is_delete = is_delete
         # The name of the rule.
         # 

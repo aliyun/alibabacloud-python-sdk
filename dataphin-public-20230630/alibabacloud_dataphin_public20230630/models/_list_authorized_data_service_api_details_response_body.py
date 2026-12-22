@@ -90,7 +90,7 @@ class ListAuthorizedDataServiceApiDetailsResponseBodyResult(DaraModel):
     ):
         # The list of authorized API details.
         self.data = data
-        # The total number of returned entries.
+        # The total count.
         self.total_count = total_count
 
     def validate(self):
@@ -147,7 +147,7 @@ class ListAuthorizedDataServiceApiDetailsResponseBodyResultData(DaraModel):
         self.api_name = api_name
         # The ID of the application.
         self.app_id = app_id
-        # The type of the permission.
+        # The permission type.
         self.auth_type = auth_type
         # The list of authorized fields for the API in the development environment.
         self.authorized_dev_return_parameters = authorized_dev_return_parameters
@@ -266,9 +266,23 @@ class ListAuthorizedDataServiceApiDetailsResponseBodyResultDataAuthorizedProdRet
         self.example_value = example_value
         # The authorization status of the field.
         self.is_authorized = is_authorized
-        # The data type of the parameter.
+        # The data type of the parameter. Valid values:
+        # - 3: Long integer.
+        # - 0: String.
+        # - 4: Single-precision floating-point number.
+        # - 11: Array.
+        # - 8: Binary data.
+        # - 2: Short integer.
+        # - 10: Date and time in the yyyy-MM-dd HH:mm:ss format.
+        # - 1: Integer.
+        # - 12: Integer array.
+        # - 9: High-precision decimal number.
+        # - 6: Byte.
+        # - 5: Double-precision floating-point number.
+        # - 13: String array.
+        # - 7: Boolean.
         self.parameter_data_type = parameter_data_type
-        # The description of the parameter.
+        # The description.
         self.parameter_description = parameter_description
         # The name of the parameter.
         self.parameter_name = parameter_name
@@ -330,9 +344,23 @@ class ListAuthorizedDataServiceApiDetailsResponseBodyResultDataAuthorizedDevRetu
         self.example_value = example_value
         # The authorization status of the field.
         self.is_authorized = is_authorized
-        # The data type of the parameter.
+        # The data type of the parameter. Valid values:
+        # - 3: Long integer.
+        # - 0: String.
+        # - 4: Single-precision floating-point number.
+        # - 11: Array.
+        # - 8: Binary data.
+        # - 2: Short integer.
+        # - 10: Date and time in the yyyy-MM-dd HH:mm:ss format.
+        # - 1: Integer.
+        # - 12: Integer array.
+        # - 9: High-precision decimal number.
+        # - 6: Byte.
+        # - 5: Double-precision floating-point number.
+        # - 13: String array.
+        # - 7: Boolean.
         self.parameter_data_type = parameter_data_type
-        # The description of the parameter.
+        # The description.
         self.parameter_description = parameter_description
         # The name of the parameter.
         self.parameter_name = parameter_name

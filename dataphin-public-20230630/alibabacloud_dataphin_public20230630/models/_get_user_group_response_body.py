@@ -17,7 +17,7 @@ class GetUserGroupResponseBody(DaraModel):
         success: bool = None,
         user_group_info: main_models.GetUserGroupResponseBodyUserGroupInfo = None,
     ):
-        # The error code. OK indicates that the request is normal.
+        # The error code. OK indicates that the request is successful.
         self.code = code
         # The HTTP status code returned by the backend.
         self.http_status_code = http_status_code
@@ -96,13 +96,13 @@ class GetUserGroupResponseBodyUserGroupInfo(DaraModel):
         self.active = active
         # The administrators of the user group.
         self.admin_list = admin_list
-        # The user group description.
+        # The description of the user group.
         self.description = description
         # The user group ID.
         self.id = id
         # The role of the current user in the user group.
         self.my_role = my_role
-        # The user group name.
+        # The name of the user group.
         self.name = name
 
     def validate(self):

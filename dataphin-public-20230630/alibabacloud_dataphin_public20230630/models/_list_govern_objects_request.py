@@ -81,7 +81,7 @@ class ListGovernObjectsRequestListQuery(DaraModel):
         self.owner = owner
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of records per page. Default value: 20.
+        # The number of entries per page. Default value: 20.
         self.page_size = page_size
         # The list of project names used for filtering.
         self.project_names = project_names

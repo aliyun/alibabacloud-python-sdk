@@ -17,7 +17,7 @@ class AddRegisterLineageResponseBody(DaraModel):
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The backend response exception details.
+        # The backend response error details.
         self.message = message
         # Id of the request
         self.request_id = request_id

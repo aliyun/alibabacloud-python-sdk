@@ -92,33 +92,48 @@ class ListPipelinesRequestListCommand(DaraModel):
         tag_list: List[str] = None,
         total_count: int = None,
     ):
-        # The user IDs of the creators used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.
+        # The list of creator user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.
         self.creator_list = creator_list
-        # The user IDs of the development owners used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.
+        # The list of development owner user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.
         self.develop_owner_list = develop_owner_list
-        # The full paths of the directories to query. If this parameter is left empty, the root directory is queried.
+        # The list of full paths of the directories to query. If this parameter is left empty, the root directory is queried.
         self.directories = directories
-        # Specifies whether an exact match is performed on the node name. Default value: false.
+        # Specifies whether it is an exact match for the node name. Default value: false.
         self.exact_match = exact_match
-        # The keywords used to filter task names. This parameter is optional. If this parameter is left empty, tasks are not filtered by name. If exact match is enabled, this parameter specifies a list of full names. If fuzzy match is used, this parameter specifies a list of keywords. If multiple keywords are specified, they are evaluated by using the OR operator.
+        # The list of keywords for the task name. This parameter is optional. If it is left empty, no filtering by name is applied. For exact match, this is a list of full names. For fuzzy match, this is a list of keywords. If multiple keywords are specified, they are evaluated with an OR logical operator.
         self.keywords = keywords
         # The cursor for the next page. Leave this parameter empty for the first page. For subsequent pages, pass the NextCursor value returned from the previous page.
         self.next_cursor = next_cursor
-        # The user IDs of the O&M owners used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.
+        # The list of O&M owner user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.
         self.ops_owner_list = ops_owner_list
         # The page number. Default value: 1. The value starts from 1.
         self.page_num = page_num
         # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # The task types. Default value: [0]. Valid values: 0: offline integration. 1: real-time integration. 13: data ingestion. 14: offline unstructured workflow. 15: real-time unstructured workflow. 16: online unstructured workflow. If you pass null or an empty list, the default value [0] is used.
+        # The list of task types. Default value: [0]. Valid values:
+        # - 0: Offline integration.
+        # - 1: Real-time integration.
+        # - 13: Data ingestion.
+        # - 14: Offline unstructured workflow.
+        # - 15: Real-time unstructured workflow.
+        # - 16: Online unstructured workflow.
+        # If null or an empty list is passed, the default value [0] is used.
         self.pipeline_type_list = pipeline_type_list
         # Specifies whether to recursively query subdirectories. Default value: false.
         self.recursive = recursive
-        # The schedule types used for filtering. If this parameter is left empty, no filtering is performed. Valid values: 1: periodic scheduling. 3: manual scheduling. 5: real-time scheduling. 7: online workflow.
+        # The list of schedule types used for filtering. If this parameter is left empty, no filtering is applied. Valid values:
+        # - 1: Periodic scheduling.
+        # - 3: Manual scheduling.
+        # - 5: Real-time scheduling.
+        # - 7: Online workflow.
         self.schedule_type_list = schedule_type_list
-        # The submit statuses used for filtering. If this parameter is left empty, no filtering is performed. Valid values: DRAFT: draft. SUBMITTING: submitting. SUBMITTED: submitted. PUBLISHED: published.
+        # The list of submit statuses used for filtering. If this parameter is left empty, no filtering is applied. Valid values:
+        # - DRAFT: Draft.
+        # - SUBMITTING: Submitting.
+        # - SUBMITTED: Submitted.
+        # - PUBLISHED: Published.
         self.submit_status_list = submit_status_list
-        # The tag names used for filtering. If this parameter is left empty, no filtering is performed. If multiple names are specified, they are evaluated by using the OR operator.
+        # The list of tag names used for filtering. If this parameter is left empty, no filtering is applied. If multiple tag names are specified, they are evaluated with an OR logical operator.
         self.tag_list = tag_list
         # The total number of records.
         self.total_count = total_count
@@ -233,7 +248,9 @@ class ListPipelinesRequestContext(DaraModel):
         env: str = None,
         project_id: int = None,
     ):
-        # The environment identifier. Valid values: DEV: development environment. PROD: production environment. Default value: PROD.
+        # The environment identifier. Valid values:
+        # - DEV: Development environment.
+        # - PROD: Production environment. This is the default value.
         self.env = env
         # The project ID.
         # 

@@ -17,13 +17,13 @@ class ListPipelinesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code. OK indicates that the request is successful.
+        # The request error code. OK indicates that the request is successful.
         self.code = code
         # The paging query result.
         self.data = data
         # The HTTP status code returned by the backend.
         self.http_status_code = http_status_code
-        # The error message.
+        # The error message of the request.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -91,7 +91,7 @@ class ListPipelinesResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
-        # The list of task information on the current page.
+        # The list of tasks on the current page.
         self.list = list
         # The cursor for the next page in cursor-based pagination. This is an opaque cursor and does not need to be parsed. A value of null indicates that there are no more pages. Otherwise, pass this value as the nextCursor parameter in the next request to retrieve the next page.
         self.next_cursor = next_cursor
@@ -99,7 +99,7 @@ class ListPipelinesResponseBodyData(DaraModel):
         self.page_num = page_num
         # The number of entries per page.
         self.page_size = page_size
-        # The total number of records that meet the query conditions.
+        # The total number of records that meet the conditions.
         self.total = total
 
     def validate(self):
@@ -169,7 +169,7 @@ class ListPipelinesResponseBodyDataList(DaraModel):
         task_status: str = None,
         task_type: int = None,
     ):
-        # The list of user IDs of the development owners.
+        # The list of user IDs of the developers.
         self.develop_owners = develop_owners
         # The directory.
         self.directory = directory

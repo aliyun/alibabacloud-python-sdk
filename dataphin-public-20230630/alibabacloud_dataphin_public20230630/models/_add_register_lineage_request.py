@@ -14,7 +14,7 @@ class AddRegisterLineageRequest(DaraModel):
         op_tenant_id: int = None,
         op_user_id: str = None,
     ):
-        # The command to register data lineage.
+        # The command for registering lineage.
         # 
         # This parameter is required.
         self.add_register_lineage_command = add_register_lineage_command
@@ -22,7 +22,7 @@ class AddRegisterLineageRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The operator ID.
+        # The operator user ID.
         self.op_user_id = op_user_id
 
     def validate(self):
@@ -70,9 +70,9 @@ class AddRegisterLineageRequestAddRegisterLineageCommand(DaraModel):
         tenant_id: int = None,
         user_id: str = None,
     ):
-        # Specifies whether to check the existence of the asset itself. Default value: false.
+        # Specifies whether to verify the existence of the asset. By default, the existence is not verified.
         self.check_asset_exist = check_asset_exist
-        # The detailed lineages. For tables, the detailed lineages refer to field lineages. Leave this parameter empty if you do not want to add field lineages.
+        # The detailed lineage. For tables, detailed lineage refers to column lineage. Leave this parameter empty if you do not want to add column lineage.
         self.detailed_lineages = detailed_lineages
         # The lineage relationship properties.
         self.relation_properties = relation_properties
@@ -172,7 +172,7 @@ class AddRegisterLineageRequestAddRegisterLineageCommandTarget(DaraModel):
         reference_type: str = None,
         schema: str = None,
     ):
-        # The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        # The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.catalog = catalog
         # The environment to which the asset belongs. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.env = env
@@ -182,7 +182,7 @@ class AddRegisterLineageRequestAddRegisterLineageCommandTarget(DaraModel):
         self.guid = guid
         # The subtype of the asset. Specify this parameter only when MetadataType is set to TABLE and ReferenceType is not set to BY_GUID.
         self.metadata_sub_type = metadata_sub_type
-        # The Asset Type. Specify this parameter as needed.
+        # The Asset Type. Specify this parameter based on actual conditions.
         # 
         # This parameter is required.
         self.metadata_type = metadata_type
@@ -192,7 +192,7 @@ class AddRegisterLineageRequestAddRegisterLineageCommandTarget(DaraModel):
         # 
         # This parameter is required.
         self.reference_type = reference_type
-        # The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        # The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.schema = schema
 
     def validate(self):
@@ -276,7 +276,7 @@ class AddRegisterLineageRequestAddRegisterLineageCommandSource(DaraModel):
         reference_type: str = None,
         schema: str = None,
     ):
-        # The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        # The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.catalog = catalog
         # The environment to which the asset belongs. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.env = env
@@ -286,7 +286,7 @@ class AddRegisterLineageRequestAddRegisterLineageCommandSource(DaraModel):
         self.guid = guid
         # The subtype of the asset. Specify this parameter only when MetadataType is set to TABLE and ReferenceType is not set to BY_GUID.
         self.metadata_sub_type = metadata_sub_type
-        # The Asset Type. Specify this parameter as needed.
+        # The Asset Type. Specify this parameter based on actual conditions.
         # 
         # This parameter is required.
         self.metadata_type = metadata_type
@@ -296,7 +296,7 @@ class AddRegisterLineageRequestAddRegisterLineageCommandSource(DaraModel):
         # 
         # This parameter is required.
         self.reference_type = reference_type
-        # The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        # The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.schema = schema
 
     def validate(self):
@@ -435,7 +435,7 @@ class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesTarget(D
         reference_type: str = None,
         schema: str = None,
     ):
-        # The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        # The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.catalog = catalog
         # The environment to which the asset belongs. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.env = env
@@ -443,15 +443,15 @@ class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesTarget(D
         self.ext_properties = ext_properties
         # The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
         self.guid = guid
-        # The asset type. Specify this parameter based on the actual scenario.
+        # The asset type. Specify this parameter based on the actual situation.
         self.metadata_type = metadata_type
         # The name of the asset. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.name = name
-        # The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.
+        # The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.
         self.parent_guid = parent_guid
-        # The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
+        # The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.
         self.reference_type = reference_type
-        # The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        # The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.schema = schema
 
     def validate(self):
@@ -535,7 +535,7 @@ class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesSource(D
         reference_type: str = None,
         schema: str = None,
     ):
-        # The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        # The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.catalog = catalog
         # The environment to which the asset belongs. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.env = env
@@ -543,15 +543,15 @@ class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesSource(D
         self.ext_properties = ext_properties
         # The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
         self.guid = guid
-        # The asset type. Specify this parameter based on the actual scenario.
+        # The asset type. Specify this parameter based on the actual situation.
         self.metadata_type = metadata_type
         # The name of the asset. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.name = name
-        # The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.
+        # The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.
         self.parent_guid = parent_guid
-        # The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
+        # The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.
         self.reference_type = reference_type
-        # The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        # The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.schema = schema
 
     def validate(self):

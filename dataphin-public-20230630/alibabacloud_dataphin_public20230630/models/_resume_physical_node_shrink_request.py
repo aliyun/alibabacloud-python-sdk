@@ -13,8 +13,8 @@ class ResumePhysicalNodeShrinkRequest(DaraModel):
         resume_command_shrink: str = None,
     ):
         # The environment identifier. Valid values:
-        # - DEV: development environment 
-        # - PROD: production environment. This is the default value.
+        # - DEV: Development environment. 
+        # - PROD: Production environment. This is the default value.
         self.env = env
         # The tenant ID.
         # 
@@ -22,7 +22,7 @@ class ResumePhysicalNodeShrinkRequest(DaraModel):
         self.op_tenant_id = op_tenant_id
         # The ID of the operator.
         self.op_user_id = op_user_id
-        # The request to resume scheduling.
+        # The resume scheduling request.
         # 
         # This parameter is required.
         self.resume_command_shrink = resume_command_shrink

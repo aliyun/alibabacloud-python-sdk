@@ -1,3 +1,45 @@
+2026-12-22 Version: 2.16.0
+- Support API BatchCreateDerivedIndexes.
+- Support API CreateAtomicIndex.
+- Support API CreateBizCondition.
+- Support API CreateCompositeBizCondition.
+- Support API CreateDerivedAtomicIndex.
+- Support API CreateDimTable.
+- Support API CreateFactTable.
+- Support API DeleteAtomicIndex.
+- Support API DeleteBizCondition.
+- Support API DeleteDerivedIndex.
+- Support API DeleteDimTable.
+- Support API DeleteFactTable.
+- Support API DeleteSummaryTable.
+- Support API GetDerivedIndexOptions.
+- Support API GetModelAsyncResult.
+- Support API GetSummaryTable.
+- Support API ListLogicalTables.
+- Support API ListStatPeriods.
+- Support API ListSummaryTables.
+- Support API OfflineAtomicIndex.
+- Support API OfflineBizCondition.
+- Support API OfflineDerivedIndex.
+- Support API OfflineDimTable.
+- Support API OfflineFactTable.
+- Support API OfflineSummaryTable.
+- Support API ParseLogicalTableDependency.
+- Support API SubmitAtomicIndex.
+- Support API SubmitBizCondition.
+- Support API SubmitDerivedIndex.
+- Support API SubmitDimTable.
+- Support API SubmitFactTable.
+- Support API UpdateAtomicIndex.
+- Support API UpdateBizCondition.
+- Support API UpdateCompositeBizCondition.
+- Support API UpdateDerivedAtomicIndex.
+- Support API UpdateDerivedIndex.
+- Support API UpdateDimTable.
+- Support API UpdateEnumDimTable.
+- Support API UpdateFactTable.
+
+
 2026-11-19 Version: 2.15.1
 - Update API BatchCreateKgEntity: add request parameters CreateCommand.EntityList.$.BizId.
 - Update API BatchCreateKgEntity: add response parameters Body.CreateResult.SuccessEntityList.$.BizId.

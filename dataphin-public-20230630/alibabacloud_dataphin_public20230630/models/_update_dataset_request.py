@@ -90,13 +90,13 @@ class UpdateDatasetRequestUpdateCommand(DaraModel):
     ):
         # The API information for online datasets.
         self.api_info = api_info
-        # The **content type**.
+        # The content type.
         self.content_type = content_type
         # The subject domain ID.
         self.data_cell_id = data_cell_id
-        # The **description**.
+        # The description.
         self.description = description
-        # The file ID, which is the file ID used during creation.
+        # The file ID used during creation.
         # 
         # This parameter is required.
         self.file_id = file_id
@@ -104,15 +104,15 @@ class UpdateDatasetRequestUpdateCommand(DaraModel):
         # 
         # This parameter is required.
         self.id = id
-        # The **metastore type**.
+        # The metastore type.
         self.metadata_storage_type = metadata_storage_type
         # The dataset name.
         self.name = name
         # The list of owner IDs. Separate multiple IDs with commas.
         self.owner = owner
-        # **Dataset Scenarios:** `OFFLINE` (offline, default) / `REALTIME` (real-time).
+        # The dataset scenarios. Valid values: `OFFLINE` (offline, default) and `REALTIME` (real-time).
         self.scenario = scenario
-        # The **storage type**.
+        # The storage type.
         self.storage_type = storage_type
         # The dataset type.
         self.type = type
@@ -236,7 +236,7 @@ class UpdateDatasetRequestUpdateCommandVersionConfig(DaraModel):
         self.file_storage_config = file_storage_config
         # The metastore configuration.
         self.metadata_storage_config = metadata_storage_config
-        # The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
+        # The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
         self.realtime_meta_table_config = realtime_meta_table_config
         # **The version description.**
         self.version_description = version_description
@@ -295,15 +295,15 @@ class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfig(Dara
         project_id: int = None,
         table_schema: main_models.UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableSchema = None,
     ):
-        # The data source type of the metadata table. Only KAFKA is supported in the current version.
+        # The data source type of the meta table. Only KAFKA is supported in the current phase.
         # 
         # This parameter is required.
         self.datasource_type = datasource_type
-        # The name of the metadata table.
+        # The meta table name.
         # 
         # This parameter is required.
         self.meta_table_name = meta_table_name
-        # The ID of the project to which the metadata table belongs. Cross-project access is supported.
+        # The ID of the project to which the meta table belongs. Cross-project access is supported.
         # 
         # This parameter is required.
         self.project_id = project_id
@@ -355,7 +355,7 @@ class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTable
         self,
         columns: List[main_models.UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableSchemaColumns] = None,
     ):
-        # **The list of columns.**
+        # **The column list.**
         self.columns = columns
 
     def validate(self):
@@ -400,7 +400,7 @@ class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTable
     ):
         # The column description.
         self.comment = comment
-        # **The subtype of the array element. This parameter is valid only when the column type is ARRAY.**
+        # **The array element subtype. This parameter is valid only when the type is ARRAY.**
         self.element_type = element_type
         # **The maximum capacity of the array. This parameter takes effect only when type is set to ARRAY. Default value: 4096.**
         self.max_capacity = max_capacity
@@ -416,7 +416,7 @@ class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTable
         self.type = type
         # Specifies whether the column is a URL.
         self.url = url
-        # The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to specify the dimensions, index type, and similarity metric.
+        # The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.
         self.vector_index_config = vector_index_config
 
     def validate(self):
@@ -575,7 +575,7 @@ class UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig(DaraMo
         self.data_source_name = data_source_name
         # **The development database or schema.**
         self.dev_schema = dev_schema
-        # Specifies whether to store the metadata in a new table or an existing table.
+        # The metadata storage mode.
         # 
         # This parameter is required.
         self.metadata_storage_mode = metadata_storage_mode
@@ -661,7 +661,7 @@ class UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSc
         self,
         columns: List[main_models.UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSchemaColumns] = None,
     ):
-        # The list of columns.
+        # The column list.
         self.columns = columns
 
     def validate(self):
@@ -706,9 +706,9 @@ class UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSc
     ):
         # The column description.
         self.comment = comment
-        # **The subtype of the array element. This parameter is valid only when the column type is ARRAY.**
+        # **The array element subtype. This parameter is valid only when the type is ARRAY.**
         self.element_type = element_type
-        # The maximum capacity of the array. This parameter is valid only when the column type is ARRAY. Default value: 4096.
+        # The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.
         self.max_capacity = max_capacity
         # **The column name.**
         # 
@@ -946,7 +946,7 @@ class UpdateDatasetRequestUpdateCommandApiInfo(DaraModel):
     ):
         # The execution timeout period in seconds.
         self.exec_timeout = exec_timeout
-        # The execution mode. Valid values: 1: synchronous, 2: asynchronous.
+        # The execution mode. Valid values: 1: Synchronous, 2: Asynchronous.
         self.execute_mode = execute_mode
         # The data service API group.
         self.os_api_group = os_api_group
@@ -1065,7 +1065,7 @@ class UpdateDatasetRequestUpdateCommandApiInfoResponseParamList(DaraModel):
         self.param_name = param_name
         # The type of the parameter.
         self.param_type = param_type
-        # The example value.
+        # The sample value.
         self.sample = sample
 
     def validate(self):
@@ -1135,7 +1135,7 @@ class UpdateDatasetRequestUpdateCommandApiInfoRequestParamList(DaraModel):
         self.param_name = param_name
         # The type of the parameter.
         self.param_type = param_type
-        # The example value.
+        # The sample value.
         self.sample = sample
 
     def validate(self):

@@ -156,7 +156,7 @@ class ListAddableUsersResponseBodyPageResultUserList(DaraModel):
         self.ding_number = ding_number
         # The display name of the user.
         self.display_name = display_name
-        # The display name of the user without the status.
+        # The display name of the user, excluding the status.
         self.display_name_without_status = display_name_without_status
         # Indicates whether the IP whitelist is enabled.
         self.enable_white_ip = enable_white_ip
@@ -164,7 +164,7 @@ class ListAddableUsersResponseBodyPageResultUserList(DaraModel):
         self.fei_shu_robot = fei_shu_robot
         # The time when the user was created.
         self.gmt_create = gmt_create
-        # The time when the user was modified.
+        # The modification time.
         self.gmt_modified = gmt_modified
         # The user ID.
         self.id = id
@@ -176,17 +176,17 @@ class ListAddableUsersResponseBodyPageResultUserList(DaraModel):
         self.name = name
         # The nickname of the user.
         self.nick_name = nick_name
-        # The ID of the parent Alibaba Cloud account to which the user belongs.
+        # The ID of the primary account to which the user belongs.
         self.parent_id = parent_id
         # The real name of the user.
         self.real_name = real_name
-        # The ID of the user source.
+        # The source ID of the user.
         self.source_id = source_id
         # The source of the user.
         self.source_type = source_type
         # The WeCom bot.
         self.we_chat_robot = we_chat_robot
-        # The IP address whitelist.
+        # The IP whitelist.
         self.white_ip = white_ip
 
     def validate(self):

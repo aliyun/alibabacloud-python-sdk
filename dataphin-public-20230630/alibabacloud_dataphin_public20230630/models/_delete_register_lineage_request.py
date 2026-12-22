@@ -22,7 +22,7 @@ class DeleteRegisterLineageRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The ID of the operator.
+        # The operator ID.
         self.op_user_id = op_user_id
 
     def validate(self):
@@ -71,7 +71,7 @@ class DeleteRegisterLineageRequestDeleteRegisterLineageCommand(DaraModel):
     ):
         # Specifies whether to automatically delete the object lineage after all detailed lineages are deleted. Default value: true.
         self.cascade_delete_lineage = cascade_delete_lineage
-        # The detailed lineage. For tables, the detailed lineage refers to field lineage.
+        # The detailed lineages. For tables, detailed lineages refer to column lineages.
         self.detailed_lineages = detailed_lineages
         # The source of the lineage.
         # 
@@ -83,7 +83,7 @@ class DeleteRegisterLineageRequestDeleteRegisterLineageCommand(DaraModel):
         self.target = target
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The ID of the current user.
+        # The current user ID.
         self.user_id = user_id
 
     def validate(self):
@@ -434,11 +434,11 @@ class DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLineagesTa
         self.ext_properties = ext_properties
         # The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
         self.guid = guid
-        # The asset type. Specify this parameter as needed.
+        # The asset type. Specify this parameter based on the actual scenario.
         self.metadata_type = metadata_type
         # The name of the asset. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.name = name
-        # The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.
+        # The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.
         self.parent_guid = parent_guid
         # The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
         self.reference_type = reference_type
@@ -534,11 +534,11 @@ class DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLineagesSo
         self.ext_properties = ext_properties
         # The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
         self.guid = guid
-        # The asset type. Specify this parameter as needed.
+        # The asset type. Specify this parameter based on the actual scenario.
         self.metadata_type = metadata_type
         # The name of the asset. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         self.name = name
-        # The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.
+        # The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.
         self.parent_guid = parent_guid
         # The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
         self.reference_type = reference_type

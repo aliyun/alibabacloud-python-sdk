@@ -23,8 +23,8 @@ class CreateNodeSupplementResponseBody(DaraModel):
         # The request ID.
         self.request_id = request_id
         # The submit ID.
-        # - Normal mode: The flow ID is returned.
-        # - Massive mode: The submitted job ID is returned. You can call GetOperationSubmitStatus to query the submission status. After the submission succeeds, the flow ID is returned.
+        # - Normal mode: the flow ID.
+        # - Massive mode: the submitted job ID. You can call GetOperationSubmitStatus to query the submission status. The flow ID is returned after the submission succeeds.
         self.submit_id = submit_id
         # Indicates whether the request is successful.
         self.success = success
