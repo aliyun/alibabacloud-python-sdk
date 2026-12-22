@@ -1,3 +1,7 @@
+2026-12-22 Version: 1.0.2
+- Update API GetGenerationTask: add response parameters Body.data.usage.
+
+
 2026-12-17 Version: 1.0.1
 - Update API CreateVideoTask: add request parameters body.parameters.audio.
 - Update API CreateVideoTask: add request parameters body.parameters.outputFormat.

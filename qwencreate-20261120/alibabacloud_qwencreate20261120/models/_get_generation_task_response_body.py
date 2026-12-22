@@ -75,6 +75,7 @@ class GetGenerationTaskResponseBodyData(DaraModel):
         task_id: str = None,
         task_status: str = None,
         task_type: str = None,
+        usage: main_models.GetGenerationTaskResponseBodyDataUsage = None,
     ):
         # The error code returned when the task execution fails. This code is used to locate the cause of the task failure. The top-level code field indicates the result of the API call. For the task status, see data.taskStatus.
         self.code = code
@@ -92,12 +93,16 @@ class GetGenerationTaskResponseBodyData(DaraModel):
         self.task_status = task_status
         # The type of the task. A value of VIDEO_GENERATION indicates video generation, and a value of VIRAL_REPLICA indicates viral video replication.
         self.task_type = task_type
+        # The usage information returned after a video is generated or a viral video is successfully replicated. Durations are rounded to two decimal places, and fields that cannot be retrieved are omitted.
+        self.usage = usage
 
     def validate(self):
         if self.results:
             for v1 in self.results:
                  if v1:
                     v1.validate()
+        if self.usage:
+            self.usage.validate()
 
     def to_map(self):
         result = dict()
@@ -130,6 +135,9 @@ class GetGenerationTaskResponseBodyData(DaraModel):
         if self.task_type is not None:
             result['taskType'] = self.task_type
 
+        if self.usage is not None:
+            result['usage'] = self.usage.to_map()
+
         return result
 
     def from_map(self, m: dict = None):
@@ -160,6 +168,83 @@ class GetGenerationTaskResponseBodyData(DaraModel):
 
         if m.get('taskType') is not None:
             self.task_type = m.get('taskType')
+
+        if m.get('usage') is not None:
+            temp_model = main_models.GetGenerationTaskResponseBodyDataUsage()
+            self.usage = temp_model.from_map(m.get('usage'))
+
+        return self
+
+class GetGenerationTaskResponseBodyDataUsage(DaraModel):
+    def __init__(
+        self,
+        duration: float = None,
+        input_video_duration: float = None,
+        output_video_duration: float = None,
+        ratio: str = None,
+        sr: int = None,
+        video_count: int = None,
+    ):
+        # The sum of the input video duration and the output video duration, in seconds.
+        self.duration = duration
+        # The total duration of the input videos, in seconds. For viral video replication, only the main video is counted.
+        self.input_video_duration = input_video_duration
+        # The total duration of the actually generated videos, in seconds.
+        self.output_video_duration = output_video_duration
+        # The aspect ratio of the output video.
+        self.ratio = ratio
+        # The output resolution tier. For example, 720 indicates 720p.
+        self.sr = sr
+        # The number of generated videos.
+        self.video_count = video_count
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.duration is not None:
+            result['duration'] = self.duration
+
+        if self.input_video_duration is not None:
+            result['inputVideoDuration'] = self.input_video_duration
+
+        if self.output_video_duration is not None:
+            result['outputVideoDuration'] = self.output_video_duration
+
+        if self.ratio is not None:
+            result['ratio'] = self.ratio
+
+        if self.sr is not None:
+            result['sr'] = self.sr
+
+        if self.video_count is not None:
+            result['videoCount'] = self.video_count
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('duration') is not None:
+            self.duration = m.get('duration')
+
+        if m.get('inputVideoDuration') is not None:
+            self.input_video_duration = m.get('inputVideoDuration')
+
+        if m.get('outputVideoDuration') is not None:
+            self.output_video_duration = m.get('outputVideoDuration')
+
+        if m.get('ratio') is not None:
+            self.ratio = m.get('ratio')
+
+        if m.get('sr') is not None:
+            self.sr = m.get('sr')
+
+        if m.get('videoCount') is not None:
+            self.video_count = m.get('videoCount')
 
         return self
 

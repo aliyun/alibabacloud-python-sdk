@@ -27,6 +27,7 @@ from ._create_viral_replica_task_request import CreateViralReplicaTaskRequestInp
 from ._create_viral_replica_task_request import CreateViralReplicaTaskRequestParameters
 from ._create_viral_replica_task_response_body import CreateViralReplicaTaskResponseBodyData
 from ._get_generation_task_response_body import GetGenerationTaskResponseBodyDataResults
+from ._get_generation_task_response_body import GetGenerationTaskResponseBodyDataUsage
 from ._get_generation_task_response_body import GetGenerationTaskResponseBodyData
 
 __all__ = [
@@ -55,5 +56,6 @@ __all__ = [
     CreateViralReplicaTaskRequestParameters,
     CreateViralReplicaTaskResponseBodyData,
     GetGenerationTaskResponseBodyDataResults,
+    GetGenerationTaskResponseBodyDataUsage,
     GetGenerationTaskResponseBodyData
 ]

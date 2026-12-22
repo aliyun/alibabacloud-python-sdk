@@ -14,11 +14,11 @@ class CreateVideoTaskRequest(DaraModel):
         model: str = None,
         parameters: main_models.CreateVideoTaskRequestParameters = None,
     ):
-        # The input for video generation. You must provide at least one of the text prompt and the reference material, or provide both.
+        # The video generation input. You must provide at least one of the text prompt (prompt) or the reference media (media). You can also provide both.
         # 
         # This parameter is required.
         self.input = input
-        # The identifier of the video generation model. Valid values: c_qwen_video, c_qwen_video_lite, and c_qwen_video_turbo. You must also specify parameters.resolution.
+        # The required model name. Valid values: c_qwen_video, c_qwen_video_lite, c_qwen_video_turbo, c_qwen_video_1.0, and c_qwen_video_turbo_1.0.
         # 
         # This parameter is required.
         self.model = model
@@ -76,13 +76,13 @@ class CreateVideoTaskRequestParameters(DaraModel):
         return_last_frame: bool = None,
         seed: int = None,
     ):
-        # Specifies whether to add an AI watermark to the output video. Set this parameter to true to enable the feature, or set it to false or leave it empty to disable the feature. This feature can be enabled together with brandWatermark.
+        # Specifies whether to add an AI watermark to the output video. Set this parameter to true to enable the feature, or set it to false or leave it empty to disable the feature. This feature can be enabled simultaneously with brandWatermark.
         self.ai_watermark = ai_watermark
-        # Specifies whether to generate audio. Default value: true. A value of true indicates that audio is generated. A value of false indicates that audio is not generated.
+        # Specifies whether to generate audio. Default value: true. A value of true indicates that audio is generated, and a value of false indicates that audio is not generated.
         self.audio = audio
-        # Specifies whether to add a brand watermark to the output video. Set this parameter to true to enable the feature, or set it to false or leave it empty to disable the feature. This feature can be enabled together with aiWatermark.
+        # Specifies whether to add a brand watermark to the output video. Set this parameter to true to enable the feature, or set it to false or leave it empty to disable the feature. This feature can be enabled simultaneously with aiWatermark.
         self.brand_watermark = brand_watermark
-        # The target video duration in seconds. Default value: 5. You can specify an integer from 2 to 30, or specify -1 to let the model determine the duration.
+        # The video duration in seconds. For c_qwen_video, c_qwen_video_lite, and c_qwen_video_turbo, valid values are integers from 2 to 30, and the default value is 5. For c_qwen_video_1.0 and c_qwen_video_turbo_1.0, valid values are integers from 2 to 45, and the default value is -1. For all models, you can set this parameter to -1 to enable smart duration.
         self.duration = duration
         # The video output format. Valid values: mp4 and mov. This parameter is supported only by c_qwen_video_1.0 and c_qwen_video_turbo_1.0.
         self.output_format = output_format
@@ -90,11 +90,11 @@ class CreateVideoTaskRequestParameters(DaraModel):
         self.ratio = ratio
         # The reference task type. Valid values: auto (default), reference (reference generation), edit (editing), and extend (extension). This parameter is supported only by c_qwen_video_1.0 and c_qwen_video_turbo_1.0.
         self.reference_task_type = reference_task_type
-        # The target video resolution. This parameter is required by the server. c_qwen_video and c_qwen_video_turbo support 480P, 720P, and 1080P. c_qwen_video_lite supports 720P and 1080P.
+        # The output resolution. Default value: 1080P. c_qwen_video_lite supports 720P and 1080P. Other models support 480P, 720P, and 1080P.
         self.resolution = resolution
         # Specifies whether to return the last frame image. Default value: false. This parameter is supported only by c_qwen_video_1.0 and c_qwen_video_turbo_1.0.
         self.return_last_frame = return_last_frame
-        # The random seed. Valid values: integers from 0 to 2147483647.
+        # The random seed. Valid values are integers from 0 to 2147483647.
         self.seed = seed
 
     def validate(self):
@@ -177,9 +177,9 @@ class CreateVideoTaskRequestInput(DaraModel):
         media: List[main_models.CreateVideoTaskRequestInputMedia] = None,
         prompt: str = None,
     ):
-        # The list of reference materials. For each item, use type to specify the material purpose and url to specify the file address. This parameter can be omitted when only text generation is used.
+        # The list of reference media. For each item, use type to specify the media purpose and url to specify the file address. This parameter can be omitted when using text-only generation.
         self.media = media
-        # The description of the desired scenes, actions, or shots to generate. The maximum length is 5,000 characters. This parameter is required when no reference material is provided.
+        # The description of the desired scene, action, or camera shot to generate. This parameter is required when no reference media is provided.
         self.prompt = prompt
 
     def validate(self):
@@ -222,9 +222,9 @@ class CreateVideoTaskRequestInputMedia(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # The purpose of the material. Valid values: first_frame for the first frame image, last_frame for the last frame image, reference_image for the reference image, reference_video for the reference video, and reference_audio for the reference audio.
+        # The purpose of the media. Valid values: first_frame (first frame image), last_frame (last frame image), reference_image (reference image), reference_video (reference video), and reference_audio (reference audio).
         self.type = type
-        # The public HTTP or HTTPS URL of the reference material. The file content must match the material purpose specified by type.
+        # The public HTTP or HTTPS URL of the reference media. The file content must match the media purpose specified by type.
         self.url = url
 
     def validate(self):
