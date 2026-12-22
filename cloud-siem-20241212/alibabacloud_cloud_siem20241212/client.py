@@ -8187,6 +8187,132 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_query_views_with_options_async(request, runtime)
 
+    def list_response_rule_execution_logs_with_options(
+        self,
+        request: main_models.ListResponseRuleExecutionLogsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListResponseRuleExecutionLogsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        body = {}
+        if not DaraCore.is_null(request.end_time):
+            body['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.execution_mode):
+            body['ExecutionMode'] = request.execution_mode
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.match_result):
+            body['MatchResult'] = request.match_result
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.response_rule_id):
+            body['ResponseRuleId'] = request.response_rule_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        if not DaraCore.is_null(request.role_type):
+            body['RoleType'] = request.role_type
+        if not DaraCore.is_null(request.source_id):
+            body['SourceId'] = request.source_id
+        if not DaraCore.is_null(request.start_time):
+            body['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListResponseRuleExecutionLogs',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListResponseRuleExecutionLogsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_response_rule_execution_logs_with_options_async(
+        self,
+        request: main_models.ListResponseRuleExecutionLogsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListResponseRuleExecutionLogsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        body = {}
+        if not DaraCore.is_null(request.end_time):
+            body['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.execution_mode):
+            body['ExecutionMode'] = request.execution_mode
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.match_result):
+            body['MatchResult'] = request.match_result
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.response_rule_id):
+            body['ResponseRuleId'] = request.response_rule_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        if not DaraCore.is_null(request.role_type):
+            body['RoleType'] = request.role_type
+        if not DaraCore.is_null(request.source_id):
+            body['SourceId'] = request.source_id
+        if not DaraCore.is_null(request.start_time):
+            body['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListResponseRuleExecutionLogs',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListResponseRuleExecutionLogsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_response_rule_execution_logs(
+        self,
+        request: main_models.ListResponseRuleExecutionLogsRequest,
+    ) -> main_models.ListResponseRuleExecutionLogsResponse:
+        runtime = RuntimeOptions()
+        return self.list_response_rule_execution_logs_with_options(request, runtime)
+
+    async def list_response_rule_execution_logs_async(
+        self,
+        request: main_models.ListResponseRuleExecutionLogsRequest,
+    ) -> main_models.ListResponseRuleExecutionLogsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_response_rule_execution_logs_with_options_async(request, runtime)
+
     def list_response_rule_fields_with_options(
         self,
         request: main_models.ListResponseRuleFieldsRequest,
@@ -11632,3 +11758,129 @@ class Client(OpenApiClient):
     ) -> main_models.ValidateNormalizationRuleResponse:
         runtime = RuntimeOptions()
         return await self.validate_normalization_rule_with_options_async(request, runtime)
+
+    def validate_response_rule_with_options(
+        self,
+        request: main_models.ValidateResponseRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ValidateResponseRuleResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.input_mode):
+            body['InputMode'] = request.input_mode
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.response_action_config):
+            body['ResponseActionConfig'] = request.response_action_config
+        if not DaraCore.is_null(request.response_action_type):
+            body['ResponseActionType'] = request.response_action_type
+        if not DaraCore.is_null(request.response_execution_condition):
+            body['ResponseExecutionCondition'] = request.response_execution_condition
+        if not DaraCore.is_null(request.response_execution_mode):
+            body['ResponseExecutionMode'] = request.response_execution_mode
+        if not DaraCore.is_null(request.response_rule_id):
+            body['ResponseRuleId'] = request.response_rule_id
+        if not DaraCore.is_null(request.response_trigger_type):
+            body['ResponseTriggerType'] = request.response_trigger_type
+        if not DaraCore.is_null(request.return_samples):
+            body['ReturnSamples'] = request.return_samples
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        if not DaraCore.is_null(request.role_type):
+            body['RoleType'] = request.role_type
+        if not DaraCore.is_null(request.samples_json):
+            body['SamplesJson'] = request.samples_json
+        if not DaraCore.is_null(request.source_ids_json):
+            body['SourceIdsJson'] = request.source_ids_json
+        if not DaraCore.is_null(request.source_type):
+            body['SourceType'] = request.source_type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ValidateResponseRule',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ValidateResponseRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def validate_response_rule_with_options_async(
+        self,
+        request: main_models.ValidateResponseRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ValidateResponseRuleResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.input_mode):
+            body['InputMode'] = request.input_mode
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.response_action_config):
+            body['ResponseActionConfig'] = request.response_action_config
+        if not DaraCore.is_null(request.response_action_type):
+            body['ResponseActionType'] = request.response_action_type
+        if not DaraCore.is_null(request.response_execution_condition):
+            body['ResponseExecutionCondition'] = request.response_execution_condition
+        if not DaraCore.is_null(request.response_execution_mode):
+            body['ResponseExecutionMode'] = request.response_execution_mode
+        if not DaraCore.is_null(request.response_rule_id):
+            body['ResponseRuleId'] = request.response_rule_id
+        if not DaraCore.is_null(request.response_trigger_type):
+            body['ResponseTriggerType'] = request.response_trigger_type
+        if not DaraCore.is_null(request.return_samples):
+            body['ReturnSamples'] = request.return_samples
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        if not DaraCore.is_null(request.role_type):
+            body['RoleType'] = request.role_type
+        if not DaraCore.is_null(request.samples_json):
+            body['SamplesJson'] = request.samples_json
+        if not DaraCore.is_null(request.source_ids_json):
+            body['SourceIdsJson'] = request.source_ids_json
+        if not DaraCore.is_null(request.source_type):
+            body['SourceType'] = request.source_type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ValidateResponseRule',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ValidateResponseRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def validate_response_rule(
+        self,
+        request: main_models.ValidateResponseRuleRequest,
+    ) -> main_models.ValidateResponseRuleResponse:
+        runtime = RuntimeOptions()
+        return self.validate_response_rule_with_options(request, runtime)
+
+    async def validate_response_rule_async(
+        self,
+        request: main_models.ValidateResponseRuleRequest,
+    ) -> main_models.ValidateResponseRuleResponse:
+        runtime = RuntimeOptions()
+        return await self.validate_response_rule_with_options_async(request, runtime)

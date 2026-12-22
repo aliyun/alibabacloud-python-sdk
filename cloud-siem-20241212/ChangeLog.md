@@ -1,3 +1,8 @@
+2026-12-22 Version: 2.11.0
+- Support API ListResponseRuleExecutionLogs.
+- Support API ValidateResponseRule.
+
+
 2026-12-21 Version: 2.10.1
 - Update API CreateResponseRule: add request parameters ResponseExecutionMode.
 - Update API ListResponseRules: add request parameters ReadOnly.

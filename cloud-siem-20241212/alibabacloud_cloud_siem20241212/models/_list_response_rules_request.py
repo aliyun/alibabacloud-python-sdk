@@ -42,7 +42,7 @@ class ListResponseRulesRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # Specifies whether to query only saved response rules. A value of true indicates a read-only query that does not trigger the initialization of preset rules. A value of false indicates a regular query. Default value: false. If you specify ResponseRuleId, you must set this parameter to true.
+        # Specifies whether to query only saved response rules. When set to true, only existing rules are read without triggering the initialization of preset rules. When set to false, which is the default value, a regular query is performed. If ResponseRuleId is specified, this parameter must be set to true.
         self.read_only = read_only
         # The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
@@ -58,7 +58,7 @@ class ListResponseRulesRequest(DaraModel):
         self.response_action_type = response_action_type
         # Filters response rules by execution mode. EXECUTE indicates formal execution and includes legacy rules that do not have an execution mode configured. WATCH indicates observation only. If this parameter is not specified, response rules are not filtered by execution mode.
         self.response_execution_mode = response_execution_mode
-        # The ID of the auto-response rule to query. The value must be a positive integer. If you specify this parameter, you must also set the ReadOnly Settings to true. If you do not specify this parameter, a paged query is performed based on other filter conditions by using paging.
+        # The ID of the automatic response rule to query. The value must be a positive integer. If you specify this parameter, you must also set ReadOnly to true. If this parameter is not specified, a paging query is performed based on other filter conditions.
         self.response_rule_id = response_rule_id
         # The name of the automatic response rule.
         self.response_rule_name = response_rule_name
