@@ -13,6 +13,7 @@ class CreateDefenseResourceRequest(DaraModel):
         custom_headers: List[str] = None,
         description: str = None,
         detail: str = None,
+        dry_run: bool = None,
         instance_id: str = None,
         owner_user_id: str = None,
         pattern: str = None,
@@ -28,7 +29,7 @@ class CreateDefenseResourceRequest(DaraModel):
         # The list of specified header fields.
         # > When XffStatus is set to 1, the first IP address in the specified header field is used as the originating IP address of the client to prevent XFF spoofing. If multiple headers are specified, the system attempts to obtain the originating IP address from the headers in sequence. If the first header does not contain an IP address, the system checks the second header, and so on. If no IP address is found in any of the specified headers, the first IP address in the X-Forwarded-For header is used. When XffStatus is set to 1, the first IP address is obtained.
         self.custom_headers = custom_headers
-        # The description of the protected object.
+        # The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).
         self.description = description
         # The detailed parameters of the protected object, formatted as a JSON string constructed from a series of parameters.
         # 
@@ -38,6 +39,10 @@ class CreateDefenseResourceRequest(DaraModel):
         # 
         # This parameter is required.
         self.detail = detail
+        # Specifies whether to enable dry run mode. If this parameter is not specified, a normal request is sent. Valid values:
+        # - **true**: Performs a dry run. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
+        # - **false**: Sends a normal request. The specified operation is performed after the check succeeds.
+        self.dry_run = dry_run
         # The ID of the WAF instance.
         # 
         # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -121,6 +126,9 @@ class CreateDefenseResourceRequest(DaraModel):
         if self.detail is not None:
             result['Detail'] = self.detail
 
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
+
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
@@ -168,6 +176,9 @@ class CreateDefenseResourceRequest(DaraModel):
 
         if m.get('Detail') is not None:
             self.detail = m.get('Detail')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')

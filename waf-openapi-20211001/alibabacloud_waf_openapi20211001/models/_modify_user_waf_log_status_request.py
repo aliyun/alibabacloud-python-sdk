@@ -18,20 +18,22 @@ class ModifyUserWafLogStatusRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The ID of the region where logs are stored. If you do not specify this parameter, Simple Log Service for WAF is enabled in the region where the WAF instance resides.
-        # - **cn-hangzhou**: the default log storage region for WAF instances in the Chinese mainland.
-        # - **ap-southeast-1**: the default log storage region for WAF instances outside the Chinese mainland.
+        # The ID of storage region where logs are stored. If you do not specify this parameter, Simple Log Service for WAF is enabled in storage region where the WAF instance resides.
+        # - **cn-hangzhou**: log storage region where Simple Log Service for WAF is enabled for WAF instances in the Chinese mainland.
+        # - **ap-southeast-1**: log storage region where Simple Log Service for WAF is enabled for WAF instances outside the Chinese mainland.
         # 
-        # > You can call the [DescribeUserSlsLogRegions](https://help.aliyun.com/document_detail/2712598.html) operation to query the regions available for log storage.
+        # > You can call the [DescribeUserSlsLogRegions](https://help.aliyun.com/document_detail/2712598.html) operation to query storage regions available for log storage.
         self.log_region_id = log_region_id
         # The enabling status of Simple Log Service for WAF. Valid values:
-        # - **0**: shutdown.
-        # - **1**: enabled.
+        # - **0**: Indicates the shutdown of Simple Log Service for WAF.
+        # - **1**: Enables Simple Log Service for WAF.
         # 
         # This parameter is required.
         self.log_status = log_status
         # The region where the WAF instance resides. Valid values:
+        # 
         # - **cn-hangzhou**: the Chinese mainland.
+        # 
         # - **ap-southeast-1**: outside the Chinese mainland.
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.

@@ -18,9 +18,9 @@ class CreateSM2CertRequest(DaraModel):
     ):
         # The name of the certificate.
         self.cert_name = cert_name
-        # The content of the SM encryption certificate.
+        # The content of the SM certificate. The content must be in PEM format.
         self.encrypt_certificate = encrypt_certificate
-        # The private key content of the SM encryption certificate.
+        # The private key content of the SM certificate. The content must be in PEM format.
         self.encrypt_private_key = encrypt_private_key
         # Instance ID of the WAF instance.
         # 
@@ -36,9 +36,9 @@ class CreateSM2CertRequest(DaraModel):
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The content of the SM signing certificate.
+        # The content of the signing certificate for the SM certificate. The content must be in PEM format.
         self.sign_certificate = sign_certificate
-        # The private key content of the SM signing certificate.
+        # The private key content of the signing certificate for the SM certificate. The content must be in PEM format.
         self.sign_private_key = sign_private_key
 
     def validate(self):

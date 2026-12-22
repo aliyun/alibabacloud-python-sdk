@@ -7,11 +7,16 @@ from darabonba.model import DaraModel
 class DeleteDefenseResourceRequest(DaraModel):
     def __init__(
         self,
+        dry_run: bool = None,
         instance_id: str = None,
         region_id: str = None,
         resource: str = None,
         resource_manager_resource_group_id: str = None,
     ):
+        # Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+        # - **true**: Initiates a dry run request to only check whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
+        # - **false**: Initiates a normal request. The specified operation is performed if the check succeeds.
+        self.dry_run = dry_run
         # The ID of the WAF instance.
         # 
         # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
@@ -39,6 +44,9 @@ class DeleteDefenseResourceRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
+
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
@@ -55,6 +63,9 @@ class DeleteDefenseResourceRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
+
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')
 

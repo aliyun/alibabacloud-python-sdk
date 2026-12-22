@@ -10,6 +10,7 @@ class DeleteDomainRequest(DaraModel):
         access_type: str = None,
         domain: str = None,
         domain_id: str = None,
+        dry_run: bool = None,
         instance_id: str = None,
         region_id: str = None,
     ):
@@ -26,6 +27,10 @@ class DeleteDomainRequest(DaraModel):
         # 
         # > You must specify at least one of **Domain** and **DomainId**.
         self.domain_id = domain_id
+        # Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+        # - **true**: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+        # - **false**: Initiates a normal request. The specified operation is performed after the check succeeds.
+        self.dry_run = dry_run
         # The ID of the WAF instance.
         # > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the current WAF instance.
         # 
@@ -57,6 +62,9 @@ class DeleteDomainRequest(DaraModel):
         if self.domain_id is not None:
             result['DomainId'] = self.domain_id
 
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
+
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
@@ -75,6 +83,9 @@ class DeleteDomainRequest(DaraModel):
 
         if m.get('DomainId') is not None:
             self.domain_id = m.get('DomainId')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')

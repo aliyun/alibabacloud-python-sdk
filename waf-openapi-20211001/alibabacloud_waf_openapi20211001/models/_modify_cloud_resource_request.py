@@ -11,6 +11,7 @@ class ModifyCloudResourceRequest(DaraModel):
     def __init__(
         self,
         cloud_resource_id: str = None,
+        dry_run: bool = None,
         instance_id: str = None,
         listen: main_models.ModifyCloudResourceRequestListen = None,
         redirect: main_models.ModifyCloudResourceRequestRedirect = None,
@@ -21,6 +22,10 @@ class ModifyCloudResourceRequest(DaraModel):
         # 
         # > You can call the [CreateCloudResource](https://help.aliyun.com/document_detail/2839876.html) operation to add a resource and view the resource ID in the response.
         self.cloud_resource_id = cloud_resource_id
+        # Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+        # - **true**: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+        # - **false**: Initiates a normal request. The specified operation is performed after the check succeeds.
+        self.dry_run = dry_run
         # The ID of the WAF instance.
         # 
         # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -58,6 +63,9 @@ class ModifyCloudResourceRequest(DaraModel):
         if self.cloud_resource_id is not None:
             result['CloudResourceId'] = self.cloud_resource_id
 
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
+
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
@@ -79,6 +87,9 @@ class ModifyCloudResourceRequest(DaraModel):
         m = m or dict()
         if m.get('CloudResourceId') is not None:
             self.cloud_resource_id = m.get('CloudResourceId')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')
@@ -135,13 +146,15 @@ class ModifyCloudResourceRequestRedirect(DaraModel):
         self.request_headers = request_headers
         # The write timeout period. Unit: seconds. Valid values: 1 to 3600.
         self.write_timeout = write_timeout
-        # The method that WAF uses to obtain the actual IP address of the client. Valid values:
+        # Specifies how WAF obtains the real IP address of the client. Valid values:
         # 
-        # - **0**: The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.
+        # - **0**: Client traffic is not forwarded by any other Layer 7 proxy before it reaches WAF.
         # 
-        # - **1**: WAF reads the first value of the X-Forwarded-For (XFF) header field in the request as the client IP address.
+        # - **1**: WAF reads the first value of the X-Forwarded-For (XFF) field in the request header as the client IP address.
         # 
-        # - **2**: WAF reads the value of a custom header field that you specify in the request as the client IP address.
+        # - **2**: WAF reads the value of a custom field that you configured in the request header as the client IP address.
+        # 
+        # - **3**: WAF reads the client IP address from the Proxy Protocol header.
         self.xff_header_mode = xff_header_mode
         # The list of custom header fields used to obtain the client IP address. The value is in the **["header1","header2",...]** format.
         # 

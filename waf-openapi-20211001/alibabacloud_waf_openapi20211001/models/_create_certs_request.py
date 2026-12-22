@@ -14,9 +14,9 @@ class CreateCertsRequest(DaraModel):
         region_id: str = None,
         resource_manager_resource_group_id: str = None,
     ):
-        # The content of the certificate file.
+        # The content of the certificate file. The content must be in PEM format.
         self.cert_content = cert_content
-        # The content of the private key file for the certificate.
+        # The content of the private key file corresponding to the certificate. The content must be in PEM format.
         self.cert_key = cert_key
         # The name of the certificate.
         self.cert_name = cert_name

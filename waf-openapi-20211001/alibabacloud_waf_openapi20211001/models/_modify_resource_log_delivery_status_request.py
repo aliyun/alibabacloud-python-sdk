@@ -14,13 +14,12 @@ class ModifyResourceLogDeliveryStatusRequest(DaraModel):
         resource_manager_resource_group_id: str = None,
         status: bool = None,
     ):
-        # The name of the log delivery configuration.
+        # The name of the external log delivery configuration.
         # 
-        # > This parameter is required when you enable log delivery by setting **Status** to **true**.
+        # > If you enable external log delivery by setting **Status** to **true**, you must specify this parameter.
         self.delivery_name = delivery_name
         # The ID of the WAF instance.
-        # 
-        # > Call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
+        # > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the WAF instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -30,17 +29,17 @@ class ModifyResourceLogDeliveryStatusRequest(DaraModel):
         # 
         # - **ap-southeast-1**: outside the Chinese mainland.
         self.region_id = region_id
-        # The protected object for which you want to modify the log delivery status.
+        # The protected object to be modified.
         # 
         # This parameter is required.
         self.resource = resource
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # Indicates whether to enable log delivery for the protected object. Valid values:
+        # The external log delivery status of the protected object. Valid values:
         # 
-        # - **true**: enables log delivery.
+        # - **true**: enabled
         # 
-        # - **false**: disables log delivery.
+        # - **false**: shutdown
         # 
         # This parameter is required.
         self.status = status

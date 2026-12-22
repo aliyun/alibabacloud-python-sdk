@@ -689,6 +689,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.redirect):
             request.redirect_shrink = Utils.array_to_string_with_specified_style(tmp_req.redirect, 'Redirect', 'json')
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.listen_shrink):
@@ -735,6 +737,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.redirect):
             request.redirect_shrink = Utils.array_to_string_with_specified_style(tmp_req.redirect, 'Redirect', 'json')
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.listen_shrink):
@@ -885,6 +889,8 @@ class Client(OpenApiClient):
             query['Description'] = request.description
         if not DaraCore.is_null(request.detail):
             query['Detail'] = request.detail
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.owner_user_id):
@@ -943,6 +949,8 @@ class Client(OpenApiClient):
             query['Description'] = request.description
         if not DaraCore.is_null(request.detail):
             query['Detail'] = request.detail
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.owner_user_id):
@@ -1337,6 +1345,8 @@ class Client(OpenApiClient):
             query['AccessType'] = request.access_type
         if not DaraCore.is_null(request.domain):
             query['Domain'] = request.domain
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.listen_shrink):
@@ -1385,6 +1395,8 @@ class Client(OpenApiClient):
             query['AccessType'] = request.access_type
         if not DaraCore.is_null(request.domain):
             query['Domain'] = request.domain
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.listen_shrink):
@@ -2567,6 +2579,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cloud_resource_id):
             query['CloudResourceId'] = request.cloud_resource_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.port):
@@ -2607,6 +2621,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cloud_resource_id):
             query['CloudResourceId'] = request.cloud_resource_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.port):
@@ -2745,6 +2761,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteDefenseResourceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.region_id):
@@ -2779,6 +2797,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteDefenseResourceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.region_id):
@@ -3189,6 +3209,8 @@ class Client(OpenApiClient):
             query['Domain'] = request.domain
         if not DaraCore.is_null(request.domain_id):
             query['DomainId'] = request.domain_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.region_id):
@@ -3225,6 +3247,8 @@ class Client(OpenApiClient):
             query['Domain'] = request.domain
         if not DaraCore.is_null(request.domain_id):
             query['DomainId'] = request.domain_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.region_id):
@@ -19667,6 +19691,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cloud_resource_id):
             query['CloudResourceId'] = request.cloud_resource_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.listen_shrink):
@@ -19711,6 +19737,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cloud_resource_id):
             query['CloudResourceId'] = request.cloud_resource_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.listen_shrink):
@@ -20147,6 +20175,8 @@ class Client(OpenApiClient):
             query['CookieConfig'] = request.cookie_config_shrink
         if not DaraCore.is_null(request.custom_headers):
             query['CustomHeaders'] = request.custom_headers
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.region_id):
@@ -20199,6 +20229,8 @@ class Client(OpenApiClient):
             query['CookieConfig'] = request.cookie_config_shrink
         if not DaraCore.is_null(request.custom_headers):
             query['CustomHeaders'] = request.custom_headers
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.region_id):
@@ -20843,6 +20875,8 @@ class Client(OpenApiClient):
             query['Domain'] = request.domain
         if not DaraCore.is_null(request.domain_id):
             query['DomainId'] = request.domain_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.listen_shrink):
@@ -20889,6 +20923,8 @@ class Client(OpenApiClient):
             query['Domain'] = request.domain
         if not DaraCore.is_null(request.domain_id):
             query['DomainId'] = request.domain_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.listen_shrink):

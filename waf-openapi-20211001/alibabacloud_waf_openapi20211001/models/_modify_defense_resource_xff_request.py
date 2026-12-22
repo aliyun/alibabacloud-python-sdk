@@ -15,6 +15,7 @@ class ModifyDefenseResourceXffRequest(DaraModel):
         acw_v3secure_status: int = None,
         cookie_config: main_models.ModifyDefenseResourceXffRequestCookieConfig = None,
         custom_headers: List[str] = None,
+        description: str = None,
         instance_id: str = None,
         region_id: str = None,
         resource: str = None,
@@ -46,6 +47,8 @@ class ModifyDefenseResourceXffRequest(DaraModel):
         # 
         # > The first IP address in the specified header field is used as the source IP address of the client to prevent X-Forwarded-For (XFF) spoofing. If multiple headers are specified, the system attempts to obtain the source IP address in sequence. If the first header does not contain an IP address, the system checks the second header, and so on. If no IP address is found in any of the specified headers, the first IP address in the X-Forwarded-For header is used.
         self.custom_headers = custom_headers
+        # The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).
+        self.description = description
         # Instance ID of the WAF instance.
         # 
         # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the WAF instance.
@@ -105,6 +108,9 @@ class ModifyDefenseResourceXffRequest(DaraModel):
         if self.custom_headers is not None:
             result['CustomHeaders'] = self.custom_headers
 
+        if self.description is not None:
+            result['Description'] = self.description
+
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
@@ -144,6 +150,9 @@ class ModifyDefenseResourceXffRequest(DaraModel):
 
         if m.get('CustomHeaders') is not None:
             self.custom_headers = m.get('CustomHeaders')
+
+        if m.get('Description') is not None:
+            self.description = m.get('Description')
 
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')

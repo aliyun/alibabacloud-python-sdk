@@ -10,6 +10,7 @@ class ModifyDomainShrinkRequest(DaraModel):
         access_type: str = None,
         domain: str = None,
         domain_id: str = None,
+        dry_run: bool = None,
         instance_id: str = None,
         listen_shrink: str = None,
         redirect_shrink: str = None,
@@ -25,6 +26,10 @@ class ModifyDomainShrinkRequest(DaraModel):
         self.domain = domain
         # The ID of the domain name.
         self.domain_id = domain_id
+        # Specifies whether to enable dry run mode. If this parameter is not specified, a regular request is sent. Valid values:
+        # - **true**: A dry run request is sent. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+        # - **false**: A regular request is sent. The specified operation is performed if the check succeeds.
+        self.dry_run = dry_run
         # The ID of the WAF instance.
         # 
         # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -65,6 +70,9 @@ class ModifyDomainShrinkRequest(DaraModel):
         if self.domain_id is not None:
             result['DomainId'] = self.domain_id
 
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
+
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
@@ -89,6 +97,9 @@ class ModifyDomainShrinkRequest(DaraModel):
 
         if m.get('DomainId') is not None:
             self.domain_id = m.get('DomainId')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')

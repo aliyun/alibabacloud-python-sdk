@@ -8,6 +8,7 @@ class DeleteCloudResourceRequest(DaraModel):
     def __init__(
         self,
         cloud_resource_id: str = None,
+        dry_run: bool = None,
         instance_id: str = None,
         port: int = None,
         region_id: str = None,
@@ -19,6 +20,10 @@ class DeleteCloudResourceRequest(DaraModel):
         # 
         # > You can call [CreateCloudResource](https://help.aliyun.com/document_detail/2839876.html) to add a resource and view the resource ID in the response.
         self.cloud_resource_id = cloud_resource_id
+        # Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is sent. Valid values:
+        # - **true**: Initiates a dry run request to check whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+        # - **false**: Initiates a normal request. The specified operation is performed after the check succeeds.
+        self.dry_run = dry_run
         # The ID of the WAF instance.
         # > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the WAF instance.
         # 
@@ -59,6 +64,9 @@ class DeleteCloudResourceRequest(DaraModel):
         if self.cloud_resource_id is not None:
             result['CloudResourceId'] = self.cloud_resource_id
 
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
+
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
@@ -83,6 +91,9 @@ class DeleteCloudResourceRequest(DaraModel):
         m = m or dict()
         if m.get('CloudResourceId') is not None:
             self.cloud_resource_id = m.get('CloudResourceId')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')

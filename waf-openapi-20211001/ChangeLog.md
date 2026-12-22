@@ -1,3 +1,15 @@
+2026-12-22 Version: 7.10.5
+- Update API CreateCloudResource: add request parameters DryRun.
+- Update API CreateDefenseResource: add request parameters DryRun.
+- Update API CreateDomain: add request parameters DryRun.
+- Update API DeleteCloudResource: add request parameters DryRun.
+- Update API DeleteDefenseResource: add request parameters DryRun.
+- Update API DeleteDomain: add request parameters DryRun.
+- Update API ModifyCloudResource: add request parameters DryRun.
+- Update API ModifyDefenseResourceXff: add request parameters Description.
+- Update API ModifyDomain: add request parameters DryRun.
+
+
 2026-12-16 Version: 7.10.4
 - Update API ModifyUserWafLogStatus: add response parameters Body.Project.
 

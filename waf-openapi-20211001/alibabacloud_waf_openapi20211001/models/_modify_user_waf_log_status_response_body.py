@@ -14,10 +14,11 @@ class ModifyUserWafLogStatusResponseBody(DaraModel):
     ):
         # The name of the Logstore in Simple Log Service.
         self.log_store_name = log_store_name
+        # The name of the Simple Log Service project.
         self.project = project
         # **[Deprecated]** This field is deprecated.
         self.project_name = project_name
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
