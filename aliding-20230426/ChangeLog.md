@@ -1,3 +1,10 @@
+2026-12-22 Version: 2.61.0
+- Support API GetDwsEventSubscription.
+- Support API ListDwsEventSubscriptions.
+- Support API SubscribeDwsEvent.
+- Support API UnsubscribeDwsEvent.
+
+
 2026-12-03 Version: 2.60.0
 - Support API InvokeDesktopService.
 - Update API InvokeSkill: add request parameters Agent-Identity-Token.

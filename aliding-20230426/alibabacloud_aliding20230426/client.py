@@ -13145,6 +13145,82 @@ class Client(OpenApiClient):
         headers = main_models.GetDocContentTakIdHeaders()
         return await self.get_doc_content_tak_id_with_options_async(request, headers, runtime)
 
+    def get_dws_event_subscription_with_options(
+        self,
+        request: main_models.GetDwsEventSubscriptionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDwsEventSubscriptionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.subscription_id):
+            body['subscriptionId'] = request.subscription_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDwsEventSubscription',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/ai/v1/dws/event/subscription/get',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDwsEventSubscriptionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_dws_event_subscription_with_options_async(
+        self,
+        request: main_models.GetDwsEventSubscriptionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDwsEventSubscriptionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.subscription_id):
+            body['subscriptionId'] = request.subscription_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDwsEventSubscription',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/ai/v1/dws/event/subscription/get',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDwsEventSubscriptionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_dws_event_subscription(
+        self,
+        request: main_models.GetDwsEventSubscriptionRequest,
+    ) -> main_models.GetDwsEventSubscriptionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_dws_event_subscription_with_options(request, headers, runtime)
+
+    async def get_dws_event_subscription_async(
+        self,
+        request: main_models.GetDwsEventSubscriptionRequest,
+    ) -> main_models.GetDwsEventSubscriptionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_dws_event_subscription_with_options_async(request, headers, runtime)
+
     def get_event_with_options(
         self,
         request: main_models.GetEventRequest,
@@ -21974,6 +22050,102 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.ListDriveSpacesHeaders()
         return await self.list_drive_spaces_with_options_async(request, headers, runtime)
+
+    def list_dws_event_subscriptions_with_options(
+        self,
+        request: main_models.ListDwsEventSubscriptionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDwsEventSubscriptionsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.cursor_id):
+            body['cursorId'] = request.cursor_id
+        if not DaraCore.is_null(request.event_key):
+            body['eventKey'] = request.event_key
+        if not DaraCore.is_null(request.include_items):
+            body['includeItems'] = request.include_items
+        if not DaraCore.is_null(request.limit):
+            body['limit'] = request.limit
+        if not DaraCore.is_null(request.state):
+            body['state'] = request.state
+        if not DaraCore.is_null(request.user_id):
+            body['userId'] = request.user_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDwsEventSubscriptions',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/ai/v1/dws/event/subscription/list',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDwsEventSubscriptionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_dws_event_subscriptions_with_options_async(
+        self,
+        request: main_models.ListDwsEventSubscriptionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDwsEventSubscriptionsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.cursor_id):
+            body['cursorId'] = request.cursor_id
+        if not DaraCore.is_null(request.event_key):
+            body['eventKey'] = request.event_key
+        if not DaraCore.is_null(request.include_items):
+            body['includeItems'] = request.include_items
+        if not DaraCore.is_null(request.limit):
+            body['limit'] = request.limit
+        if not DaraCore.is_null(request.state):
+            body['state'] = request.state
+        if not DaraCore.is_null(request.user_id):
+            body['userId'] = request.user_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDwsEventSubscriptions',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/ai/v1/dws/event/subscription/list',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDwsEventSubscriptionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_dws_event_subscriptions(
+        self,
+        request: main_models.ListDwsEventSubscriptionsRequest,
+    ) -> main_models.ListDwsEventSubscriptionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_dws_event_subscriptions_with_options(request, headers, runtime)
+
+    async def list_dws_event_subscriptions_async(
+        self,
+        request: main_models.ListDwsEventSubscriptionsRequest,
+    ) -> main_models.ListDwsEventSubscriptionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_dws_event_subscriptions_with_options_async(request, headers, runtime)
 
     def list_events_with_options(
         self,
@@ -31213,6 +31385,94 @@ class Client(OpenApiClient):
         headers = main_models.SubscribeCalendarHeaders()
         return await self.subscribe_calendar_with_options_async(request, headers, runtime)
 
+    def subscribe_dws_event_with_options(
+        self,
+        request: main_models.SubscribeDwsEventRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SubscribeDwsEventResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['clientToken'] = request.client_token
+        if not DaraCore.is_null(request.event_key):
+            body['eventKey'] = request.event_key
+        if not DaraCore.is_null(request.filter_conditions):
+            body['filterConditions'] = request.filter_conditions
+        if not DaraCore.is_null(request.user_id):
+            body['userId'] = request.user_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubscribeDwsEvent',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/ai/v1/dws/event/subscribe',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubscribeDwsEventResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def subscribe_dws_event_with_options_async(
+        self,
+        request: main_models.SubscribeDwsEventRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SubscribeDwsEventResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['clientToken'] = request.client_token
+        if not DaraCore.is_null(request.event_key):
+            body['eventKey'] = request.event_key
+        if not DaraCore.is_null(request.filter_conditions):
+            body['filterConditions'] = request.filter_conditions
+        if not DaraCore.is_null(request.user_id):
+            body['userId'] = request.user_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubscribeDwsEvent',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/ai/v1/dws/event/subscribe',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubscribeDwsEventResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def subscribe_dws_event(
+        self,
+        request: main_models.SubscribeDwsEventRequest,
+    ) -> main_models.SubscribeDwsEventResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.subscribe_dws_event_with_options(request, headers, runtime)
+
+    async def subscribe_dws_event_async(
+        self,
+        request: main_models.SubscribeDwsEventRequest,
+    ) -> main_models.SubscribeDwsEventResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.subscribe_dws_event_with_options_async(request, headers, runtime)
+
     def subscribe_event_with_options(
         self,
         tmp_req: main_models.SubscribeEventRequest,
@@ -31880,6 +32140,86 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.UnsubscribeCalendarHeaders()
         return await self.unsubscribe_calendar_with_options_async(request, headers, runtime)
+
+    def unsubscribe_dws_event_with_options(
+        self,
+        request: main_models.UnsubscribeDwsEventRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UnsubscribeDwsEventResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.filter_conditions):
+            body['filterConditions'] = request.filter_conditions
+        if not DaraCore.is_null(request.subscription_id):
+            body['subscriptionId'] = request.subscription_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UnsubscribeDwsEvent',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/ai/v1/dws/event/unsubscribe',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UnsubscribeDwsEventResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def unsubscribe_dws_event_with_options_async(
+        self,
+        request: main_models.UnsubscribeDwsEventRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UnsubscribeDwsEventResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.filter_conditions):
+            body['filterConditions'] = request.filter_conditions
+        if not DaraCore.is_null(request.subscription_id):
+            body['subscriptionId'] = request.subscription_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UnsubscribeDwsEvent',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/ai/v1/dws/event/unsubscribe',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UnsubscribeDwsEventResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def unsubscribe_dws_event(
+        self,
+        request: main_models.UnsubscribeDwsEventRequest,
+    ) -> main_models.UnsubscribeDwsEventResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.unsubscribe_dws_event_with_options(request, headers, runtime)
+
+    async def unsubscribe_dws_event_async(
+        self,
+        request: main_models.UnsubscribeDwsEventRequest,
+    ) -> main_models.UnsubscribeDwsEventResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.unsubscribe_dws_event_with_options_async(request, headers, runtime)
 
     def unsubscribe_event_with_options(
         self,

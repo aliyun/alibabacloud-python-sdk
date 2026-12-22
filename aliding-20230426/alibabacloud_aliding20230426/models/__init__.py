@@ -634,6 +634,9 @@ from ._get_doc_content_tak_id_request import GetDocContentTakIdRequest
 from ._get_doc_content_tak_id_shrink_request import GetDocContentTakIdShrinkRequest
 from ._get_doc_content_tak_id_response_body import GetDocContentTakIdResponseBody
 from ._get_doc_content_tak_id_response import GetDocContentTakIdResponse
+from ._get_dws_event_subscription_request import GetDwsEventSubscriptionRequest
+from ._get_dws_event_subscription_response_body import GetDwsEventSubscriptionResponseBody
+from ._get_dws_event_subscription_response import GetDwsEventSubscriptionResponse
 from ._get_event_headers import GetEventHeaders
 from ._get_event_shrink_headers import GetEventShrinkHeaders
 from ._get_event_request import GetEventRequest
@@ -1057,6 +1060,9 @@ from ._list_drive_spaces_request import ListDriveSpacesRequest
 from ._list_drive_spaces_shrink_request import ListDriveSpacesShrinkRequest
 from ._list_drive_spaces_response_body import ListDriveSpacesResponseBody
 from ._list_drive_spaces_response import ListDriveSpacesResponse
+from ._list_dws_event_subscriptions_request import ListDwsEventSubscriptionsRequest
+from ._list_dws_event_subscriptions_response_body import ListDwsEventSubscriptionsResponseBody
+from ._list_dws_event_subscriptions_response import ListDwsEventSubscriptionsResponse
 from ._list_events_headers import ListEventsHeaders
 from ._list_events_shrink_headers import ListEventsShrinkHeaders
 from ._list_events_request import ListEventsRequest
@@ -1512,6 +1518,9 @@ from ._subscribe_calendar_shrink_headers import SubscribeCalendarShrinkHeaders
 from ._subscribe_calendar_request import SubscribeCalendarRequest
 from ._subscribe_calendar_response_body import SubscribeCalendarResponseBody
 from ._subscribe_calendar_response import SubscribeCalendarResponse
+from ._subscribe_dws_event_request import SubscribeDwsEventRequest
+from ._subscribe_dws_event_response_body import SubscribeDwsEventResponseBody
+from ._subscribe_dws_event_response import SubscribeDwsEventResponse
 from ._subscribe_event_headers import SubscribeEventHeaders
 from ._subscribe_event_shrink_headers import SubscribeEventShrinkHeaders
 from ._subscribe_event_request import SubscribeEventRequest
@@ -1546,6 +1555,9 @@ from ._unsubscribe_calendar_shrink_headers import UnsubscribeCalendarShrinkHeade
 from ._unsubscribe_calendar_request import UnsubscribeCalendarRequest
 from ._unsubscribe_calendar_response_body import UnsubscribeCalendarResponseBody
 from ._unsubscribe_calendar_response import UnsubscribeCalendarResponse
+from ._unsubscribe_dws_event_request import UnsubscribeDwsEventRequest
+from ._unsubscribe_dws_event_response_body import UnsubscribeDwsEventResponseBody
+from ._unsubscribe_dws_event_response import UnsubscribeDwsEventResponse
 from ._unsubscribe_event_headers import UnsubscribeEventHeaders
 from ._unsubscribe_event_shrink_headers import UnsubscribeEventShrinkHeaders
 from ._unsubscribe_event_request import UnsubscribeEventRequest
@@ -2088,6 +2100,7 @@ from ._get_doc_content_headers import GetDocContentHeadersAccountContext
 from ._get_doc_content_request import GetDocContentRequestTenantContext
 from ._get_doc_content_tak_id_headers import GetDocContentTakIdHeadersAccountContext
 from ._get_doc_content_tak_id_request import GetDocContentTakIdRequestTenantContext
+from ._get_dws_event_subscription_response_body import GetDwsEventSubscriptionResponseBodyItems
 from ._get_event_headers import GetEventHeadersAccountContext
 from ._get_event_response_body import GetEventResponseBodyAttendees
 from ._get_event_response_body import GetEventResponseBodyCategories
@@ -2408,6 +2421,8 @@ from ._list_dentries_response_body import ListDentriesResponseBodyDentries
 from ._list_drive_spaces_headers import ListDriveSpacesHeadersAccountContext
 from ._list_drive_spaces_request import ListDriveSpacesRequestTenantContext
 from ._list_drive_spaces_response_body import ListDriveSpacesResponseBodySpaces
+from ._list_dws_event_subscriptions_response_body import ListDwsEventSubscriptionsResponseBodyItemsItems
+from ._list_dws_event_subscriptions_response_body import ListDwsEventSubscriptionsResponseBodyItems
 from ._list_events_headers import ListEventsHeadersAccountContext
 from ._list_events_response_body import ListEventsResponseBodyEventsAttendees
 from ._list_events_response_body import ListEventsResponseBodyEventsCategories
@@ -2735,6 +2750,9 @@ from ._stop_cloud_record_request import StopCloudRecordRequestTenantContext
 from ._stop_minutes_headers import StopMinutesHeadersAccountContext
 from ._stop_minutes_request import StopMinutesRequestTenantContext
 from ._subscribe_calendar_headers import SubscribeCalendarHeadersAccountContext
+from ._subscribe_dws_event_request import SubscribeDwsEventRequestFilterConditions
+from ._subscribe_dws_event_response_body import SubscribeDwsEventResponseBodyItemsCondition
+from ._subscribe_dws_event_response_body import SubscribeDwsEventResponseBodyItems
 from ._subscribe_event_headers import SubscribeEventHeadersAccountContext
 from ._subscribe_event_request import SubscribeEventRequestTenantContext
 from ._switch_main_org_headers import SwitchMainOrgHeadersAccountContext
@@ -2749,6 +2767,9 @@ from ._transfer_ticket_request import TransferTicketRequestTenantContext
 from ._transfer_ticket_request import TransferTicketRequestTicketMemoAttachments
 from ._transfer_ticket_request import TransferTicketRequestTicketMemo
 from ._unsubscribe_calendar_headers import UnsubscribeCalendarHeadersAccountContext
+from ._unsubscribe_dws_event_request import UnsubscribeDwsEventRequestFilterConditions
+from ._unsubscribe_dws_event_response_body import UnsubscribeDwsEventResponseBodyItemsCondition
+from ._unsubscribe_dws_event_response_body import UnsubscribeDwsEventResponseBodyItems
 from ._unsubscribe_event_headers import UnsubscribeEventHeadersAccountContext
 from ._unsubscribe_event_request import UnsubscribeEventRequestTenantContext
 from ._update_aliding_assistant_headers import UpdateAlidingAssistantHeadersAccountContext
@@ -3445,6 +3466,9 @@ __all__ = [
     GetDocContentTakIdShrinkRequest,
     GetDocContentTakIdResponseBody,
     GetDocContentTakIdResponse,
+    GetDwsEventSubscriptionRequest,
+    GetDwsEventSubscriptionResponseBody,
+    GetDwsEventSubscriptionResponse,
     GetEventHeaders,
     GetEventShrinkHeaders,
     GetEventRequest,
@@ -3868,6 +3892,9 @@ __all__ = [
     ListDriveSpacesShrinkRequest,
     ListDriveSpacesResponseBody,
     ListDriveSpacesResponse,
+    ListDwsEventSubscriptionsRequest,
+    ListDwsEventSubscriptionsResponseBody,
+    ListDwsEventSubscriptionsResponse,
     ListEventsHeaders,
     ListEventsShrinkHeaders,
     ListEventsRequest,
@@ -4323,6 +4350,9 @@ __all__ = [
     SubscribeCalendarRequest,
     SubscribeCalendarResponseBody,
     SubscribeCalendarResponse,
+    SubscribeDwsEventRequest,
+    SubscribeDwsEventResponseBody,
+    SubscribeDwsEventResponse,
     SubscribeEventHeaders,
     SubscribeEventShrinkHeaders,
     SubscribeEventRequest,
@@ -4357,6 +4387,9 @@ __all__ = [
     UnsubscribeCalendarRequest,
     UnsubscribeCalendarResponseBody,
     UnsubscribeCalendarResponse,
+    UnsubscribeDwsEventRequest,
+    UnsubscribeDwsEventResponseBody,
+    UnsubscribeDwsEventResponse,
     UnsubscribeEventHeaders,
     UnsubscribeEventShrinkHeaders,
     UnsubscribeEventRequest,
@@ -4899,6 +4932,7 @@ __all__ = [
     GetDocContentRequestTenantContext,
     GetDocContentTakIdHeadersAccountContext,
     GetDocContentTakIdRequestTenantContext,
+    GetDwsEventSubscriptionResponseBodyItems,
     GetEventHeadersAccountContext,
     GetEventResponseBodyAttendees,
     GetEventResponseBodyCategories,
@@ -5219,6 +5253,8 @@ __all__ = [
     ListDriveSpacesHeadersAccountContext,
     ListDriveSpacesRequestTenantContext,
     ListDriveSpacesResponseBodySpaces,
+    ListDwsEventSubscriptionsResponseBodyItemsItems,
+    ListDwsEventSubscriptionsResponseBodyItems,
     ListEventsHeadersAccountContext,
     ListEventsResponseBodyEventsAttendees,
     ListEventsResponseBodyEventsCategories,
@@ -5546,6 +5582,9 @@ __all__ = [
     StopMinutesHeadersAccountContext,
     StopMinutesRequestTenantContext,
     SubscribeCalendarHeadersAccountContext,
+    SubscribeDwsEventRequestFilterConditions,
+    SubscribeDwsEventResponseBodyItemsCondition,
+    SubscribeDwsEventResponseBodyItems,
     SubscribeEventHeadersAccountContext,
     SubscribeEventRequestTenantContext,
     SwitchMainOrgHeadersAccountContext,
@@ -5560,6 +5599,9 @@ __all__ = [
     TransferTicketRequestTicketMemoAttachments,
     TransferTicketRequestTicketMemo,
     UnsubscribeCalendarHeadersAccountContext,
+    UnsubscribeDwsEventRequestFilterConditions,
+    UnsubscribeDwsEventResponseBodyItemsCondition,
+    UnsubscribeDwsEventResponseBodyItems,
     UnsubscribeEventHeadersAccountContext,
     UnsubscribeEventRequestTenantContext,
     UpdateAlidingAssistantHeadersAccountContext,
