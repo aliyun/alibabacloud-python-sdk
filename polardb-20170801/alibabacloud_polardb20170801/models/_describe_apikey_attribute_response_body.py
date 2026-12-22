@@ -60,7 +60,7 @@ class DescribeApikeyAttributeResponseBodyItems(DaraModel):
     ):
         # The consumer information.
         self.consumer = consumer
-        # The usage statistics records for the consumer.
+        # The usage statistics records of the consumer.
         self.usage_statistics = usage_statistics
 
     def validate(self):
@@ -119,19 +119,19 @@ class DescribeApikeyAttributeResponseBodyItemsUsageStatistics(DaraModel):
     ):
         # The dimension reference ID, which is the consumer ID.
         self.dimension_ref_id = dimension_ref_id
-        # The statistical dimension. Typically, the value is Consumer.
+        # The statistical dimension, which is typically Consumer.
         self.dimension_type = dimension_type
         # The gateway instance ID.
         self.gw_cluster_id = gw_cluster_id
-        # The number of cached tokens for the current month.
+        # The number of cached tokens in the current month.
         self.monthly_cache_token = monthly_cache_token
-        # The number of consumed points for the current month.
+        # The number of consumed points in the current month.
         self.monthly_cost_points = monthly_cost_points
-        # The number of input tokens for the current month.
+        # The number of input tokens in the current month.
         self.monthly_input_token = monthly_input_token
-        # The number of output tokens for the current month.
+        # The number of output tokens in the current month.
         self.monthly_output_token = monthly_output_token
-        # The number of tokens for the current month.
+        # The number of tokens in the current month.
         self.monthly_token = monthly_token
         # The total number of cached tokens.
         self.total_cache_token = total_cache_token
@@ -240,10 +240,14 @@ class DescribeApikeyAttributeResponseBodyItemsConsumer(DaraModel):
     def __init__(
         self,
         api_key: str = None,
+        budget_limit: int = None,
+        budget_remaining: int = None,
+        budget_used: int = None,
         consumer_group_id: str = None,
         consumer_id: str = None,
         consumer_tag: str = None,
         create_time: str = None,
+        expire_time: str = None,
         gw_cluster_id: str = None,
         modify_time: str = None,
         name: str = None,
@@ -251,21 +255,29 @@ class DescribeApikeyAttributeResponseBodyItemsConsumer(DaraModel):
     ):
         # The API key.
         self.api_key = api_key
-        # The user group ID.
+        # The total quota of the current API key, in points. This parameter is not returned if the API key does not have an independent quota or the quota cannot be queried.
+        self.budget_limit = budget_limit
+        # The remaining quota of the current API key, in points. The remaining quota is calculated by subtracting the used quota from the total quota, with a minimum value of 0. This parameter is not returned if any quota is unknown.
+        self.budget_remaining = budget_remaining
+        # The used quota of the current API key, in points. Quota control takes effect asynchronously, so the used quota may exceed the total quota. This parameter is not returned if the quota cannot be queried.
+        self.budget_used = budget_used
+        # The ID of the consumer group.
         self.consumer_group_id = consumer_group_id
         # The consumer ID.
         self.consumer_id = consumer_id
-        # The consumer tag.
+        # The tag of the consumer.
         self.consumer_tag = consumer_tag
-        # The creation time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).
+        # The time when the consumer was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
         self.create_time = create_time
+        # The expiration time of the prepaid API key. The time follows the ISO 8601 standard and includes the time zone. This parameter is not returned if the expiration time is not set or cannot be queried.
+        self.expire_time = expire_time
         # The gateway instance ID.
         self.gw_cluster_id = gw_cluster_id
-        # The last modification time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).
+        # The time when the consumer was last updated. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
         self.modify_time = modify_time
-        # The consumer name.
+        # The name of the consumer.
         self.name = name
-        # The consumer status.
+        # The status of the consumer.
         self.status = status
 
     def validate(self):
@@ -279,6 +291,15 @@ class DescribeApikeyAttributeResponseBodyItemsConsumer(DaraModel):
         if self.api_key is not None:
             result['ApiKey'] = self.api_key
 
+        if self.budget_limit is not None:
+            result['BudgetLimit'] = self.budget_limit
+
+        if self.budget_remaining is not None:
+            result['BudgetRemaining'] = self.budget_remaining
+
+        if self.budget_used is not None:
+            result['BudgetUsed'] = self.budget_used
+
         if self.consumer_group_id is not None:
             result['ConsumerGroupId'] = self.consumer_group_id
 
@@ -290,6 +311,9 @@ class DescribeApikeyAttributeResponseBodyItemsConsumer(DaraModel):
 
         if self.create_time is not None:
             result['CreateTime'] = self.create_time
+
+        if self.expire_time is not None:
+            result['ExpireTime'] = self.expire_time
 
         if self.gw_cluster_id is not None:
             result['GwClusterId'] = self.gw_cluster_id
@@ -310,6 +334,15 @@ class DescribeApikeyAttributeResponseBodyItemsConsumer(DaraModel):
         if m.get('ApiKey') is not None:
             self.api_key = m.get('ApiKey')
 
+        if m.get('BudgetLimit') is not None:
+            self.budget_limit = m.get('BudgetLimit')
+
+        if m.get('BudgetRemaining') is not None:
+            self.budget_remaining = m.get('BudgetRemaining')
+
+        if m.get('BudgetUsed') is not None:
+            self.budget_used = m.get('BudgetUsed')
+
         if m.get('ConsumerGroupId') is not None:
             self.consumer_group_id = m.get('ConsumerGroupId')
 
@@ -321,6 +354,9 @@ class DescribeApikeyAttributeResponseBodyItemsConsumer(DaraModel):
 
         if m.get('CreateTime') is not None:
             self.create_time = m.get('CreateTime')
+
+        if m.get('ExpireTime') is not None:
+            self.expire_time = m.get('ExpireTime')
 
         if m.get('GwClusterId') is not None:
             self.gw_cluster_id = m.get('GwClusterId')

@@ -1,3 +1,10 @@
+2026-12-22 Version: 9.8.3
+- Update API DescribeApikeyAttribute: add response parameters Body.Items.$.Consumer.BudgetLimit.
+- Update API DescribeApikeyAttribute: add response parameters Body.Items.$.Consumer.BudgetRemaining.
+- Update API DescribeApikeyAttribute: add response parameters Body.Items.$.Consumer.BudgetUsed.
+- Update API DescribeApikeyAttribute: add response parameters Body.Items.$.Consumer.ExpireTime.
+
+
 2026-12-18 Version: 9.8.2
 - Update API CreateNetworkChannel: add request parameters EndpointId.
 - Update API CreateNetworkChannel: add request parameters RebuildIfExists.
