@@ -3718,6 +3718,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_data_agent_theme_with_options_async(request, runtime)
 
+    def describe_data_agent_user_permissions_with_options(
+        self,
+        tmp_req: main_models.DescribeDataAgentUserPermissionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeDataAgentUserPermissionsResponse:
+        tmp_req.validate()
+        request = main_models.DescribeDataAgentUserPermissionsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.database_scopes):
+            request.database_scopes_shrink = Utils.array_to_string_with_specified_style(tmp_req.database_scopes, 'DatabaseScopes', 'json')
+        query = {}
+        if not DaraCore.is_null(request.database_scopes_shrink):
+            query['DatabaseScopes'] = request.database_scopes_shrink
+        if not DaraCore.is_null(request.user_key):
+            query['UserKey'] = request.user_key
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeDataAgentUserPermissions',
+            version = '2025-04-14',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeDataAgentUserPermissionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_data_agent_user_permissions_with_options_async(
+        self,
+        tmp_req: main_models.DescribeDataAgentUserPermissionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeDataAgentUserPermissionsResponse:
+        tmp_req.validate()
+        request = main_models.DescribeDataAgentUserPermissionsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.database_scopes):
+            request.database_scopes_shrink = Utils.array_to_string_with_specified_style(tmp_req.database_scopes, 'DatabaseScopes', 'json')
+        query = {}
+        if not DaraCore.is_null(request.database_scopes_shrink):
+            query['DatabaseScopes'] = request.database_scopes_shrink
+        if not DaraCore.is_null(request.user_key):
+            query['UserKey'] = request.user_key
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeDataAgentUserPermissions',
+            version = '2025-04-14',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeDataAgentUserPermissionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_data_agent_user_permissions(
+        self,
+        request: main_models.DescribeDataAgentUserPermissionsRequest,
+    ) -> main_models.DescribeDataAgentUserPermissionsResponse:
+        runtime = RuntimeOptions()
+        return self.describe_data_agent_user_permissions_with_options(request, runtime)
+
+    async def describe_data_agent_user_permissions_async(
+        self,
+        request: main_models.DescribeDataAgentUserPermissionsRequest,
+    ) -> main_models.DescribeDataAgentUserPermissionsResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_data_agent_user_permissions_with_options_async(request, runtime)
+
     def describe_document_with_options(
         self,
         request: main_models.DescribeDocumentRequest,

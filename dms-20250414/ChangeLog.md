@@ -1,3 +1,7 @@
+2026-12-22 Version: 5.1.0
+- Support API DescribeDataAgentUserPermissions.
+
+
 2026-12-09 Version: 5.0.3
 - Update API CreateCustomAgent: add request parameters OntologyConfigList.
 - Update API CreateCustomAgent: add response parameters Body.Data.OntologyConfigList.

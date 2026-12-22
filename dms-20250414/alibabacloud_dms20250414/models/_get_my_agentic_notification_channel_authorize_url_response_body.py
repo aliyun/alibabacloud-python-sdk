@@ -22,9 +22,7 @@ class GetMyAgenticNotificationChannelAuthorizeUrlResponseBody(DaraModel):
         self.error_message = error_message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # - true: The request is successful.
-        # - false: The request fails.
+        # Indicates whether the request is successful. Valid values: true: The request is successful. false: The request fails.
         self.success = success
 
     def validate(self):
@@ -79,9 +77,9 @@ class GetMyAgenticNotificationChannelAuthorizeUrlResponseBodyData(DaraModel):
         authorize_url: str = None,
         redirect_uri: str = None,
     ):
-        # The URL of the Lark OAuth authorization page. After the user opens the URL in a browser and completes the authorization, the system binds the Lark account as the notification identity for the current user, and the channel switch remains unchanged. The state parameter in the URL is valid for 180 seconds and can be used only once.
+        # The URL of the Lark OAuth authorization page. After the user opens the URL in a browser and completes the authorization, the system binds the Lark account as the notification identity of the current user. The channel switch remains unchanged. The state parameter in the URL is valid for 180 seconds and can be used only once.
         self.authorize_url = authorize_url
-        # The callback URL after the authorization is completed. You must add this URL to the redirect URL whitelist of the tenant\"s Lark application. Otherwise, the authorization fails.
+        # The callback URL after the authorization is completed. Add this URL to the redirect URL whitelist of the Lark application for the tenant. Otherwise, the authorization fails.
         self.redirect_uri = redirect_uri
 
     def validate(self):

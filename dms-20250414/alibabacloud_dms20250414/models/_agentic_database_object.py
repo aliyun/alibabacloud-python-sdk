@@ -9,14 +9,12 @@ class AgenticDatabaseObject(DaraModel):
         self,
         database_qualified_name: str = None,
         database_uuid: str = None,
-        ddl_sql: str = None,
         object_name: str = None,
         object_qualified_name: str = None,
         object_type: str = None,
     ):
         self.database_qualified_name = database_qualified_name
         self.database_uuid = database_uuid
-        self.ddl_sql = ddl_sql
         self.object_name = object_name
         self.object_qualified_name = object_qualified_name
         self.object_type = object_type
@@ -34,9 +32,6 @@ class AgenticDatabaseObject(DaraModel):
 
         if self.database_uuid is not None:
             result['DatabaseUuid'] = self.database_uuid
-
-        if self.ddl_sql is not None:
-            result['DdlSql'] = self.ddl_sql
 
         if self.object_name is not None:
             result['ObjectName'] = self.object_name
@@ -56,9 +51,6 @@ class AgenticDatabaseObject(DaraModel):
 
         if m.get('DatabaseUuid') is not None:
             self.database_uuid = m.get('DatabaseUuid')
-
-        if m.get('DdlSql') is not None:
-            self.ddl_sql = m.get('DdlSql')
 
         if m.get('ObjectName') is not None:
             self.object_name = m.get('ObjectName')

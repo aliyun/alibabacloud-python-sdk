@@ -192,6 +192,10 @@ from ._describe_data_agent_skill_download_response import DescribeDataAgentSkill
 from ._describe_data_agent_theme_request import DescribeDataAgentThemeRequest
 from ._describe_data_agent_theme_response_body import DescribeDataAgentThemeResponseBody
 from ._describe_data_agent_theme_response import DescribeDataAgentThemeResponse
+from ._describe_data_agent_user_permissions_request import DescribeDataAgentUserPermissionsRequest
+from ._describe_data_agent_user_permissions_shrink_request import DescribeDataAgentUserPermissionsShrinkRequest
+from ._describe_data_agent_user_permissions_response_body import DescribeDataAgentUserPermissionsResponseBody
+from ._describe_data_agent_user_permissions_response import DescribeDataAgentUserPermissionsResponse
 from ._describe_document_request import DescribeDocumentRequest
 from ._describe_document_response_body import DescribeDocumentResponseBody
 from ._describe_document_response import DescribeDocumentResponse
@@ -564,6 +568,10 @@ from ._describe_data_agent_session_response_body import DescribeDataAgentSession
 from ._describe_data_agent_session_response_body import DescribeDataAgentSessionResponseBodyData
 from ._describe_data_agent_skill_download_response_body import DescribeDataAgentSkillDownloadResponseBodyData
 from ._describe_data_agent_theme_response_body import DescribeDataAgentThemeResponseBodyData
+from ._describe_data_agent_user_permissions_request import DescribeDataAgentUserPermissionsRequestDatabaseScopes
+from ._describe_data_agent_user_permissions_response_body import DescribeDataAgentUserPermissionsResponseBodyDataRowColumnPermissions
+from ._describe_data_agent_user_permissions_response_body import DescribeDataAgentUserPermissionsResponseBodyDataTablePermissions
+from ._describe_data_agent_user_permissions_response_body import DescribeDataAgentUserPermissionsResponseBodyData
 from ._describe_document_response_body import DescribeDocumentResponseBodyData
 from ._describe_file_upload_signature_response_body import DescribeFileUploadSignatureResponseBodyData
 from ._describe_knowledge_base_stats_response_body import DescribeKnowledgeBaseStatsResponseBodyData
@@ -859,6 +867,10 @@ __all__ = [
     DescribeDataAgentThemeRequest,
     DescribeDataAgentThemeResponseBody,
     DescribeDataAgentThemeResponse,
+    DescribeDataAgentUserPermissionsRequest,
+    DescribeDataAgentUserPermissionsShrinkRequest,
+    DescribeDataAgentUserPermissionsResponseBody,
+    DescribeDataAgentUserPermissionsResponse,
     DescribeDocumentRequest,
     DescribeDocumentResponseBody,
     DescribeDocumentResponse,
@@ -1231,6 +1243,10 @@ __all__ = [
     DescribeDataAgentSessionResponseBodyData,
     DescribeDataAgentSkillDownloadResponseBodyData,
     DescribeDataAgentThemeResponseBodyData,
+    DescribeDataAgentUserPermissionsRequestDatabaseScopes,
+    DescribeDataAgentUserPermissionsResponseBodyDataRowColumnPermissions,
+    DescribeDataAgentUserPermissionsResponseBodyDataTablePermissions,
+    DescribeDataAgentUserPermissionsResponseBodyData,
     DescribeDocumentResponseBodyData,
     DescribeFileUploadSignatureResponseBodyData,
     DescribeKnowledgeBaseStatsResponseBodyData,

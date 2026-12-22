@@ -9,7 +9,7 @@ class GetMyAgenticNotificationChannelAuthorizeUrlRequest(DaraModel):
         self,
         channel: str = None,
     ):
-        # The notification channel type. Currently, only FEISHU (the Chinese version of Lark) is supported. Specifying other values results in a parameter error.
+        # The type of the notification channel. Currently, only FEISHU is supported. Specifying other values returns a parameter error.
         # 
         # This parameter is required.
         self.channel = channel

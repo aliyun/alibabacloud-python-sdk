@@ -23,9 +23,12 @@ class DataAgentApplication(DaraModel):
         gmt_modified: str = None,
         last_request: main_models.DataAgentApplicationLastRequest = None,
         main_uid: str = None,
+        network_mode: str = None,
         observation_stale: bool = None,
+        public_access_enabled: bool = None,
         ready: bool = None,
         region: str = None,
+        security_group_id: str = None,
         session_id: str = None,
         status: str = None,
         v_switch_id: str = None,
@@ -34,15 +37,15 @@ class DataAgentApplication(DaraModel):
     ):
         # The ID of the currently associated Data Agent.
         self.agent_id = agent_id
-        # The stable identifier of the application.
+        # The stable ID of the application.
         self.app_id = app_id
         # The name of the application.
         self.app_name = app_name
-        # The access URL of the application. This URL is generated and returned as-is by RM when the deployment snapshot ready=true, and is not filtered again based on Status or ObservationStale. If not provided, this parameter is empty or omitted.
+        # The access URL of the application. The URL is generated and returned as-is by the RM when the deployment snapshot ready=true, and is not filtered again by Status or ObservationStale. If not provided, it is empty or omitted.
         self.app_url = app_url
         # The extended information of the application.
         self.application_extra_info = application_extra_info
-        # The control revision number of the application. The initial value is 0. This number increments after a control request is accepted and can be passed as ExpectedRevision.
+        # The control revision number of the application. The initial value is 0. The value increments after a control request is accepted and can be passed as ExpectedRevision.
         self.application_revision = application_revision
         # The error code for the current service unavailability, which is expressed separately from the error code of the most recent control request. If no error occurs, this parameter is empty.
         self.availability_error_code = availability_error_code
@@ -56,37 +59,27 @@ class DataAgentApplication(DaraModel):
         self.description = description
         # The time when the application was created.
         self.gmt_created = gmt_created
-        # The time when the application was last modified.
+        # The time when the application was modified.
         self.gmt_modified = gmt_modified
         # The most recent user control request. If no control request has been made, this parameter is empty.
         self.last_request = last_request
         # The UID of the Alibaba Cloud account.
         self.main_uid = main_uid
-        # Specifies whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.
+        # The network interface mode of the currently running instance.
+        self.network_mode = network_mode
+        # Indicates whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.
         self.observation_stale = observation_stale
-        # Specifies whether the current platform service is available. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.
+        # Specifies whether public network access is enabled for the application. A value of true indicates that public network access is expected to be enabled, and a value of false indicates that it is disabled. This does not indicate that public network access is available.
+        self.public_access_enabled = public_access_enabled
+        # The availability of the current platform service. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.
         self.ready = ready
         # The region.
         self.region = region
+        # The ID of the tenant security group actually bound to the currently running dual-ENI instance, including the tenant security group managed by the RM. If the instance has a single ENI, no running instance exists, or the snapshot does not record this ID, this parameter is empty.
+        self.security_group_id = security_group_id
         # The ID of the current or most recently associated session.
         self.session_id = session_id
-        # The status of the application. Valid values:
-        # - REGISTERED
-        # - PREPARING
-        # - WAITING_AGREEMENT: Indicates that the system is waiting for the owner of the target workspace to sign a valid agreement. The original deployment or restart request is still being executed. After the agreement is signed, RM automatically resumes the original request.
-        # - SEALING
-        # - REVIEWING
-        # - DEPLOYING
-        # - DEPLOYED
-        # - DEPLOY_FAILED
-        # - STOPPING
-        # - STOPPED
-        # - STOP_FAILED
-        # - RECOVERING
-        # - UNAVAILABLE
-        # - DELETING
-        # - DELETE_FAILED
-        # - DELETED: The logical deletion terminal state. The application no longer appears in List or Describe operations.
+        # The status of the application. Valid values: REGISTERED, PREPARING, WAITING_AGREEMENT, SEALING, REVIEWING, DEPLOYING, DEPLOYED, DEPLOY_FAILED, STOPPING, STOPPED, STOP_FAILED, RECOVERING, UNAVAILABLE, DELETING, DELETE_FAILED, and DELETED. WAITING_AGREEMENT indicates that the system is waiting for the owner of the target workspace to sign a valid agreement, the original deployment or restart request is still being executed, and the resource manager (RM) automatically resumes the original request after the agreement is signed. DELETED is the final state of logical deletion and no longer appears in List or Describe operations.
         self.status = status
         # The ID of the vSwitch used for the actual deployment of the currently running application. If no resources are currently running, this parameter is empty.
         self.v_switch_id = v_switch_id
@@ -149,14 +142,23 @@ class DataAgentApplication(DaraModel):
         if self.main_uid is not None:
             result['MainUid'] = self.main_uid
 
+        if self.network_mode is not None:
+            result['NetworkMode'] = self.network_mode
+
         if self.observation_stale is not None:
             result['ObservationStale'] = self.observation_stale
+
+        if self.public_access_enabled is not None:
+            result['PublicAccessEnabled'] = self.public_access_enabled
 
         if self.ready is not None:
             result['Ready'] = self.ready
 
         if self.region is not None:
             result['Region'] = self.region
+
+        if self.security_group_id is not None:
+            result['SecurityGroupId'] = self.security_group_id
 
         if self.session_id is not None:
             result['SessionId'] = self.session_id
@@ -223,14 +225,23 @@ class DataAgentApplication(DaraModel):
         if m.get('MainUid') is not None:
             self.main_uid = m.get('MainUid')
 
+        if m.get('NetworkMode') is not None:
+            self.network_mode = m.get('NetworkMode')
+
         if m.get('ObservationStale') is not None:
             self.observation_stale = m.get('ObservationStale')
+
+        if m.get('PublicAccessEnabled') is not None:
+            self.public_access_enabled = m.get('PublicAccessEnabled')
 
         if m.get('Ready') is not None:
             self.ready = m.get('Ready')
 
         if m.get('Region') is not None:
             self.region = m.get('Region')
+
+        if m.get('SecurityGroupId') is not None:
+            self.security_group_id = m.get('SecurityGroupId')
 
         if m.get('SessionId') is not None:
             self.session_id = m.get('SessionId')
@@ -256,11 +267,7 @@ class DataAgentApplicationLastRequest(DaraModel):
         error_code: str = None,
         error_message: str = None,
     ):
-        # The control action. Valid values:
-        # - DEPLOY
-        # - STOP
-        # - RESTART
-        # - DELETE
+        # The control action. Valid values: DEPLOY, STOP, RESTART, and DELETE.
         self.action = action
         # The error code for the failure of the most recent user control request. If no error occurs, this parameter is empty.
         self.error_code = error_code
