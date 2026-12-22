@@ -1,3 +1,49 @@
+2026-12-22 Version: 5.0.2
+- Update API Chat: add response parameters Body.Id.
+- Update API GetYaoChiAgent: add request parameters LastEventId.
+- Update API GetYaoChiAgent: add request parameters Messages.
+- Update API GetYaoChiAgent: add request parameters Protocol.
+- Update API GetYaoChiAgent: add request parameters Resume.
+- Update API GetYaoChiAgent: add response parameters Body.ActivityContent.
+- Update API GetYaoChiAgent: add response parameters Body.ActivityType.
+- Update API GetYaoChiAgent: add response parameters Body.Code.
+- Update API GetYaoChiAgent: add response parameters Body.Delta.
+- Update API GetYaoChiAgent: add response parameters Body.Description.
+- Update API GetYaoChiAgent: add response parameters Body.EncryptedValue.
+- Update API GetYaoChiAgent: add response parameters Body.EntityId.
+- Update API GetYaoChiAgent: add response parameters Body.Event.
+- Update API GetYaoChiAgent: add response parameters Body.Input.
+- Update API GetYaoChiAgent: add response parameters Body.Message.
+- Update API GetYaoChiAgent: add response parameters Body.MessageId.
+- Update API GetYaoChiAgent: add response parameters Body.Messages.
+- Update API GetYaoChiAgent: add response parameters Body.Name.
+- Update API GetYaoChiAgent: add response parameters Body.Outcome.
+- Update API GetYaoChiAgent: add response parameters Body.ParentMessageId.
+- Update API GetYaoChiAgent: add response parameters Body.ParentRunId.
+- Update API GetYaoChiAgent: add response parameters Body.ParentSubagentRunId.
+- Update API GetYaoChiAgent: add response parameters Body.ParentToolCallId.
+- Update API GetYaoChiAgent: add response parameters Body.Patch.
+- Update API GetYaoChiAgent: add response parameters Body.RawEvent.
+- Update API GetYaoChiAgent: add response parameters Body.Replace.
+- Update API GetYaoChiAgent: add response parameters Body.Result.
+- Update API GetYaoChiAgent: add response parameters Body.Role.
+- Update API GetYaoChiAgent: add response parameters Body.RunId.
+- Update API GetYaoChiAgent: add response parameters Body.Sequence.
+- Update API GetYaoChiAgent: add response parameters Body.Snapshot.
+- Update API GetYaoChiAgent: add response parameters Body.Source.
+- Update API GetYaoChiAgent: add response parameters Body.StepName.
+- Update API GetYaoChiAgent: add response parameters Body.SubagentRunId.
+- Update API GetYaoChiAgent: add response parameters Body.Subtype.
+- Update API GetYaoChiAgent: add response parameters Body.ThreadId.
+- Update API GetYaoChiAgent: add response parameters Body.Timestamp.
+- Update API GetYaoChiAgent: add response parameters Body.Title.
+- Update API GetYaoChiAgent: add response parameters Body.ToolCallId.
+- Update API GetYaoChiAgent: add response parameters Body.ToolCallName.
+- Update API GetYaoChiAgent: add response parameters Body.Type.
+- Update API GetYaoChiAgent: add response parameters Body.Usage.
+- Update API GetYaoChiAgent: add response parameters Body.Value.
+
+
 2026-12-10 Version: 5.0.1
 - Update API GetDasSQLLogHotData: add request parameters Filters.
 

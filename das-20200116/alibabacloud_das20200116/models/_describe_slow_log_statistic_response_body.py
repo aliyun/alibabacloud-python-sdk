@@ -20,16 +20,16 @@ class DescribeSlowLogStatisticResponseBody(DaraModel):
         self.code = code
         # The returned slow query log statistics.
         self.data = data
-        # The response message.
+        # The message returned for the request.
         # 
-        # > If the request is successful, the value **Successful** is returned. If the request fails, an error message such as an error code is returned.
+        # > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # 
-        # - **true**: The request was successful.
-        # - **false**: The request failed.
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):
@@ -106,9 +106,9 @@ class DescribeSlowLogStatisticResponseBodyData(DaraModel):
         # 
         # - **RUNNING**: The task is running.
         # 
-        # - **SUCCESS**: The task was successful.
+        # - **SUCCESS**: The task is successful.
         # 
-        # - **FAIL**: The task failed.
+        # - **FAIL**: The task fails.
         self.state = state
         # The request time. The value is a UNIX timestamp in milliseconds.
         self.timestamp = timestamp
@@ -195,27 +195,27 @@ class DescribeSlowLogStatisticResponseBodyDataData(DaraModel):
         self.db_instance_id = db_instance_id
         # The instance ID.
         self.db_instance_name = db_instance_name
-        # The end time of the query task. The time is in the UNIX timestamp format. Unit: milliseconds.
-        # > The end time of the query task must be later than the start time of the query task.
+        # The end time of the query task. The time is a UNIX timestamp in milliseconds.
+        # > The end time of the query task must be later than the start time.
         self.end_time = end_time
         # The number of items in the log list on the current page.
         self.items_numbers = items_numbers
         # The name of the operation object.
         self.logs = logs
-        # The maximum number of records per page for the paged query. Valid values: 5 to 100.
+        # The maximum number of records per page for the paging query. Valid values: 5 to 100.
         self.max_records_per_page = max_records_per_page
         # The node ID.
         # 
-        # For ApsaraDB for MongoDB instances, you can specify a node for storage analysis by using this parameter. You can call the [DescribeRoleZoneInfo](https://help.aliyun.com/document_detail/123802.html) operation to query the details of each node in an ApsaraDB for MongoDB instance.
+        # For an ApsaraDB for MongoDB instance, you can specify a node for storage analysis by using this parameter. You can call the [DescribeRoleZoneInfo](https://help.aliyun.com/document_detail/123802.html) operation to query the details of each node in the ApsaraDB for MongoDB instance.
         # 
         # - If you specify the **InsName** (node ID) of the destination node, such as `d-bp1872fa24d5****`, the operation analyzes the corresponding hidden node.
         # - If you specify the `InsName#RoleId` of the destination node, such as `d-bp1872fa24d5****#299****5`, the operation analyzes the specified node.
         # 
         # >Notice: For an ApsaraDB for MongoDB replica set instance, if you do not specify this parameter, the operation analyzes the only hidden node by default. For an ApsaraDB for MongoDB sharded cluster instance, specify this parameter to analyze the destination node.</notice>
         self.node_id = node_id
-        # The page number for the paged query. Pages start from 1. Default value: 1.
+        # The page number for the paging query. Pages start from 1. Default value: 1.
         self.page_numbers = page_numbers
-        # The start time. The time is in the UNIX timestamp format. Unit: milliseconds.
+        # The start time. The time is a UNIX timestamp in milliseconds.
         self.start_time = start_time
         # The total number of records.
         self.total_records = total_records
@@ -417,7 +417,7 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         # The average number of documents scanned.
         # > Supported only by ApsaraDB for MongoDB instances.
         self.avg_doc_examined = avg_doc_examined
-        # The average number of pulled rows.
+        # The average number of fetched rows.
         self.avg_frows = avg_frows
         # The average number of I/O writes.
         # > Supported only by ApsaraDB RDS for SQL Server instances.
@@ -429,9 +429,9 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         # > Supported only by ApsaraDB RDS for SQL Server instances.
         self.avg_last_rows_count_affected = avg_last_rows_count_affected
         # The average lock wait time, in milliseconds.
-        # > Supported only by MySQL and PostgreSQL editions.
+        # > Supported only by MySQL and PostgreSQL instances.
         self.avg_lock_time = avg_lock_time
-        # The average lock wait time. Unit: seconds.
+        # The average lock wait time in seconds.
         self.avg_lock_time_seconds = avg_lock_time_seconds
         # The average number of logical reads.
         # > Supported only by ApsaraDB RDS for SQL Server instances.
@@ -439,7 +439,7 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         # The average number of physical reads.
         # > Supported only by ApsaraDB RDS for SQL Server instances.
         self.avg_physical_ioreads = avg_physical_ioreads
-        # The average query time. Unit: milliseconds.
+        # The average query time in milliseconds.
         self.avg_query_time = avg_query_time
         # The average query duration, in seconds.
         self.avg_query_time_seconds = avg_query_time_seconds
@@ -494,11 +494,11 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         self.doc_examined = doc_examined
         # The number of documents scanned when the MongoDB operation was executed.
         self.docs_examined = docs_examined
-        # The number of rows pulled by the compute node (CN) of the PolarDB-X 2.0 database.
+        # The number of rows fetched by the compute node (CN) of a PolarDB-X 2.0 instance.
         # 
-        # > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
+        # > Supported only by ApsaraDB for PolarDB-X 2.0 database instances.
         self.frows = frows
-        # The trend chart data. This parameter is assigned a value only when `doFillTrend=true` is explicitly passed in the filters. This parameter is not recommended.
+        # The trend chart data. This parameter is assigned a value only when `doFillTrend=true` is explicitly passed in the filters. We recommend that you do not use this parameter.
         self.histogram = histogram
         # The IP address of the client.
         self.host_address = host_address
@@ -510,7 +510,7 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         self.iowrites = iowrites
         # The name of the shard.
         self.ins_name = ins_name
-        # The instance role.
+        # The role of the instance.
         # > Supported only by ApsaraDB for MongoDB instances.
         self.ins_role = ins_role
         # The number of index entries scanned in MongoDB.
@@ -519,7 +519,7 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         # > Supported only by ApsaraDB RDS for SQL Server instances.
         self.last_rows_count_affected = last_rows_count_affected
         # The lock wait time, in milliseconds.
-        # > Supported only by MySQL and PostgreSQL editions.
+        # > Supported only by MySQL and PostgreSQL instances.
         self.lock_time = lock_time
         # The lock wait time, in seconds.
         self.lock_time_seconds = lock_time_seconds
@@ -534,7 +534,7 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         # The maximum number of documents scanned.
         # > Supported only by ApsaraDB for MongoDB instances.
         self.max_doc_examined = max_doc_examined
-        # The maximum number of pulled rows.
+        # The maximum number of fetched rows.
         self.max_frows = max_frows
         # The maximum number of I/O writes.
         # > Supported only by ApsaraDB RDS for SQL Server instances.
@@ -545,9 +545,9 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         # The maximum number of rows affected by the last statement.
         # > Supported only by ApsaraDB RDS for SQL Server instances.
         self.max_last_rows_count_affected = max_last_rows_count_affected
-        # The maximum lock wait time. Unit: milliseconds.
+        # The maximum lock wait time in milliseconds.
         self.max_lock_time = max_lock_time
-        # The maximum lock wait time. Unit: seconds.
+        # The maximum lock wait time in seconds.
         self.max_lock_time_seconds = max_lock_time_seconds
         # The maximum number of logical reads.
         # > Supported only by ApsaraDB RDS for SQL Server instances.
@@ -555,7 +555,7 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         # The maximum number of physical reads.
         # > Supported only by ApsaraDB RDS for SQL Server instances.
         self.max_physical_ioreads = max_physical_ioreads
-        # The maximum query time. Unit: milliseconds.
+        # The maximum query time in milliseconds.
         self.max_query_time = max_query_time
         # The maximum query duration, in seconds.
         self.max_query_time_seconds = max_query_time_seconds
@@ -583,7 +583,7 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         # > Supported only by ApsaraDB for MongoDB instances.
         self.namespace = namespace
         # The node type.
-        # > Databases that support this field: ApsaraDB for MongoDB and Tair (Redis OSS-compatible).
+        # > This field is currently supported by ApsaraDB for MongoDB and Tair (Redis OSS-compatible) instances.
         self.node_type = node_type
         # The operation type.
         # > Supported only by ApsaraDB for MongoDB instances.
@@ -611,15 +611,15 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         # The number of returned rows.
         # > Supported only by ApsaraDB for MongoDB instances.
         self.return_num = return_num
-        # The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.
+        # The total number of rows updated or returned by the compute node of a PolarDB-X 2.0 database instance.
         # 
-        # > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
+        # > Supported only by ApsaraDB for PolarDB-X 2.0 database instances.
         self.rows = rows
         # The number of affected rows.
         # > Supported only by ApsaraDB RDS for SQL Server instances.
         self.rows_count_affected = rows_count_affected
         # The total number of scanned rows.
-        # > Databases that support this field: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+        # > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
         self.rows_examined = rows_examined
         # The number of returned rows.
         self.rows_sent = rows_sent
@@ -627,11 +627,11 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         self.rule_id = rule_id
         # The details of the SQL statement.
         self.sqltext = sqltext
-        # The scheme, such as HTTP or HTTPS.
+        # The protocol, such as HTTP or HTTPS.
         self.scheme = scheme
-        # The number of data node (DN) requests from the compute node (CN) of the PolarDB-X 2.0 database.
+        # The number of requests sent from the compute node (CN) to the data node (DN) in a PolarDB-X 2.0 instance.
         # 
-        # > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
+        # > Supported only by ApsaraDB for PolarDB-X 2.0 database instances.
         self.scnt = scnt
         # The SQL statement ID.
         self.sql_id = sql_id
@@ -643,9 +643,9 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         self.sub_instance_id = sub_instance_id
         # The name of the table.
         self.table_name = table_name
-        # The thread ID. This field is available only for PolarDB for MySQL.
+        # The thread ID. This parameter is available only for PolarDB for MySQL.
         self.thread_id = thread_id
-        # The execution time. The time is in the UNIX timestamp format. Unit: milliseconds.
+        # The execution time. The time is a UNIX timestamp in milliseconds.
         self.timestamp = timestamp
         # The total number of records. This parameter is valid only for the Redis engine.
         self.total_count = total_count
@@ -1294,7 +1294,7 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogsTrend(DaraModel):
         timestamp: int = None,
         value: Any = None,
     ):
-        # The execution time. The time is in the UNIX timestamp format. Unit: milliseconds.
+        # The execution time. The time is a UNIX timestamp in milliseconds.
         self.timestamp = timestamp
         # The value of the filter parameter.
         self.value = value
@@ -1332,9 +1332,9 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogsSqlTag(DaraModel):
         sql_id: str = None,
         tags: str = None,
     ):
-        # The remarks.
+        # The comment.
         # 
-        # The value must be 1 to 300 characters in length.
+        # The comment must be 1 to 300 characters in length.
         self.comments = comments
         # The SQL statement ID.
         self.sql_id = sql_id
@@ -1394,7 +1394,7 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram(DaraModel):
         ts: List[int] = None,
         ts_end: List[int] = None,
     ):
-        # The average lock wait time. Unit: seconds.
+        # The average lock wait time in seconds.
         self.avg_lock_time = avg_lock_time
         # The average number of scanned rows.
         self.avg_rows_examined = avg_rows_examined
@@ -1406,22 +1406,22 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram(DaraModel):
         self.count = count
         # The task state.
         self.item = item
-        # The lock wait time. Unit: milliseconds.
+        # The lock wait time in milliseconds.
         self.lock_time = lock_time
-        # The maximum lock wait time. Unit: seconds.
+        # The maximum lock wait time in seconds.
         self.max_lock_time = max_lock_time
         # The maximum number of scanned rows.
         self.max_rows_examined = max_rows_examined
         # The maximum number of returned rows.
         self.max_rows_sent = max_rows_sent
-        # The maximum response time. Unit: milliseconds.
+        # The maximum response time in milliseconds.
         self.max_rt = max_rt
         # The total number of scanned rows.
-        # > Databases that support this field: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+        # > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
         self.rows_examined = rows_examined
         # The number of returned rows.
         self.rows_sent = rows_sent
-        # The execution duration. Unit: seconds.
+        # The execution duration in seconds.
         self.rt = rt
         # The total number of queried records.
         self.total = total

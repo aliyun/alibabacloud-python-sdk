@@ -22,9 +22,9 @@ class DescribeSlowLogStatisticRequest(DaraModel):
         template_id: str = None,
         type: str = None,
     ):
-        # Specifies whether to sort the results in ascending order. Default value: false.
+        # Specifies whether to sort results in ascending order. Default value: false.
         self.asc = asc
-        # The end time of the query. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.
+        # The end time of the query. The time is a UNIX timestamp in UTC. Unit: milliseconds.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -51,19 +51,19 @@ class DescribeSlowLogStatisticRequest(DaraModel):
         # 
         # **RowsSent**
         self.order_by = order_by
-        # The page number. Pages start from 1. Default value: 1.
+        # The page number of the query list. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Default value: 10.
+        # The maximum number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The start time of the query task. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.
+        # The start time of the query task. The time is a UNIX timestamp in UTC. Unit: milliseconds.
         # 
         # This parameter is required.
         self.start_time = start_time
         # The template ID.
         self.template_id = template_id
-        # The task type.
+        # The task type. Valid values:
         # 
-        # Specific to SQL engines:
+        # Specific to the SQL engine:
         # 
         # **SlowLogRequestOrigin**: aggregates logs by source IP address.
         # 
@@ -71,7 +71,9 @@ class DescribeSlowLogStatisticRequest(DaraModel):
         # 
         # **SQL**: aggregates logs by SQL ID.
         # 
-        # Specific to MongoDB engines:
+        # **SlowLogRequestApp**: aggregates logs by application identifier. This value is supported only for MySQL and PolarDB for MySQL.
+        # 
+        # Specific to the MongoDB engine:
         # 
         # **SlowLogRequestOrigin**: aggregates logs by source IP address.
         # 
@@ -83,7 +85,7 @@ class DescribeSlowLogStatisticRequest(DaraModel):
         # 
         # **SlowLogRequestNamespace**: aggregates logs by namespace.
         # 
-        # Specific to Redis engines:
+        # Specific to the Redis engine:
         # 
         # **SlowLogRequestNodeId**: aggregates logs by node ID.
         # 

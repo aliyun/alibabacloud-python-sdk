@@ -9,21 +9,31 @@ class GetYaoChiAgentRequest(DaraModel):
         self,
         extra_info: str = None,
         image_keys: str = None,
+        last_event_id: int = None,
+        messages: str = None,
+        protocol: str = None,
         query: str = None,
+        resume: str = None,
         session_id: str = None,
         source: str = None,
     ):
-        # The additional information, which is a JSON string. This parameter is optional.
+        # Optional. The additional information in JSON string format.
         self.extra_info = extra_info
-        # The paths of multimodal resources, such as OSS paths. This parameter is optional and required for multimodal interaction. Separate multiple paths with commas.
+        # Optional. Required for multimodal interaction. The OSS paths of multimodal resources. Separate multiple paths with commas.
         self.image_keys = image_keys
+        # The sequence number of the last event received by the client during a reconnection. The value must be a non-negative integer. You must include the original SessionId and QueryId, and keep the original request content unchanged.
+        self.last_event_id = last_event_id
+        # The JSON string of the AG-UI message array. Each message contains an id and a role, and the array must contain at least one valid user message. This parameter is used only when Protocol is set to agui and is mutually exclusive with Query and Resume.
+        self.messages = messages
+        # The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui in every request.
+        self.protocol = protocol
         # The natural language description of the query.
-        # 
-        # This parameter is required.
         self.query = query
-        # The session ID, which is a UUID string. This parameter is optional. If this parameter is not specified, a new session is created. To maintain context in a conversation, keep the same session ID.
+        # The JSON string of the AG-UI array for resuming an interaction. Pass the original SessionId, use the interruptId returned by the interrupt event, and specify the payload based on the interaction type. This parameter is mutually exclusive with Query and Messages.
+        self.resume = resume
+        # Optional. The session ID in UUID format. If not specified, a new session is created. To maintain context in a conversation, use the same session ID.
         self.session_id = session_id
-        # The source cloud service. This parameter is optional. It specifies the cloud service to which the Q&A belongs. If this parameter is not specified, the default value is yaochi.
+        # Optional. The source cloud service. Specifies the cloud service to which the Q&A belongs. Default value: yaochi.
         self.source = source
 
     def validate(self):
@@ -40,8 +50,20 @@ class GetYaoChiAgentRequest(DaraModel):
         if self.image_keys is not None:
             result['ImageKeys'] = self.image_keys
 
+        if self.last_event_id is not None:
+            result['LastEventId'] = self.last_event_id
+
+        if self.messages is not None:
+            result['Messages'] = self.messages
+
+        if self.protocol is not None:
+            result['Protocol'] = self.protocol
+
         if self.query is not None:
             result['Query'] = self.query
+
+        if self.resume is not None:
+            result['Resume'] = self.resume
 
         if self.session_id is not None:
             result['SessionId'] = self.session_id
@@ -59,8 +81,20 @@ class GetYaoChiAgentRequest(DaraModel):
         if m.get('ImageKeys') is not None:
             self.image_keys = m.get('ImageKeys')
 
+        if m.get('LastEventId') is not None:
+            self.last_event_id = m.get('LastEventId')
+
+        if m.get('Messages') is not None:
+            self.messages = m.get('Messages')
+
+        if m.get('Protocol') is not None:
+            self.protocol = m.get('Protocol')
+
         if m.get('Query') is not None:
             self.query = m.get('Query')
+
+        if m.get('Resume') is not None:
+            self.resume = m.get('Resume')
 
         if m.get('SessionId') is not None:
             self.session_id = m.get('SessionId')

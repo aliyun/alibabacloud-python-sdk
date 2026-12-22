@@ -14,6 +14,7 @@ class ChatResponseBody(DaraModel):
         code: str = None,
         content: str = None,
         delta: str = None,
+        id: int = None,
         kind: str = None,
         label: str = None,
         message: str = None,
@@ -45,6 +46,7 @@ class ChatResponseBody(DaraModel):
         self.content = content
         # Indicates whether the content is incremental.
         self.delta = delta
+        self.id = id
         # The step type for STEP_STARTED, such as task.
         self.kind = kind
         # The display name of the child agent for STEP_STARTED.
@@ -108,6 +110,9 @@ class ChatResponseBody(DaraModel):
 
         if self.delta is not None:
             result['Delta'] = self.delta
+
+        if self.id is not None:
+            result['Id'] = self.id
 
         if self.kind is not None:
             result['Kind'] = self.kind
@@ -187,6 +192,9 @@ class ChatResponseBody(DaraModel):
 
         if m.get('Delta') is not None:
             self.delta = m.get('Delta')
+
+        if m.get('Id') is not None:
+            self.id = m.get('Id')
 
         if m.get('Kind') is not None:
             self.kind = m.get('Kind')

@@ -9419,8 +9419,16 @@ class Client(OpenApiClient):
             query['ExtraInfo'] = request.extra_info
         if not DaraCore.is_null(request.image_keys):
             query['ImageKeys'] = request.image_keys
+        if not DaraCore.is_null(request.last_event_id):
+            query['LastEventId'] = request.last_event_id
+        if not DaraCore.is_null(request.messages):
+            query['Messages'] = request.messages
+        if not DaraCore.is_null(request.protocol):
+            query['Protocol'] = request.protocol
         if not DaraCore.is_null(request.query):
             query['Query'] = request.query
+        if not DaraCore.is_null(request.resume):
+            query['Resume'] = request.resume
         if not DaraCore.is_null(request.session_id):
             query['SessionId'] = request.session_id
         if not DaraCore.is_null(request.source):
@@ -9464,8 +9472,16 @@ class Client(OpenApiClient):
             query['ExtraInfo'] = request.extra_info
         if not DaraCore.is_null(request.image_keys):
             query['ImageKeys'] = request.image_keys
+        if not DaraCore.is_null(request.last_event_id):
+            query['LastEventId'] = request.last_event_id
+        if not DaraCore.is_null(request.messages):
+            query['Messages'] = request.messages
+        if not DaraCore.is_null(request.protocol):
+            query['Protocol'] = request.protocol
         if not DaraCore.is_null(request.query):
             query['Query'] = request.query
+        if not DaraCore.is_null(request.resume):
+            query['Resume'] = request.resume
         if not DaraCore.is_null(request.session_id):
             query['SessionId'] = request.session_id
         if not DaraCore.is_null(request.source):
@@ -9509,8 +9525,16 @@ class Client(OpenApiClient):
             query['ExtraInfo'] = request.extra_info
         if not DaraCore.is_null(request.image_keys):
             query['ImageKeys'] = request.image_keys
+        if not DaraCore.is_null(request.last_event_id):
+            query['LastEventId'] = request.last_event_id
+        if not DaraCore.is_null(request.messages):
+            query['Messages'] = request.messages
+        if not DaraCore.is_null(request.protocol):
+            query['Protocol'] = request.protocol
         if not DaraCore.is_null(request.query):
             query['Query'] = request.query
+        if not DaraCore.is_null(request.resume):
+            query['Resume'] = request.resume
         if not DaraCore.is_null(request.session_id):
             query['SessionId'] = request.session_id
         if not DaraCore.is_null(request.source):
@@ -9545,8 +9569,16 @@ class Client(OpenApiClient):
             query['ExtraInfo'] = request.extra_info
         if not DaraCore.is_null(request.image_keys):
             query['ImageKeys'] = request.image_keys
+        if not DaraCore.is_null(request.last_event_id):
+            query['LastEventId'] = request.last_event_id
+        if not DaraCore.is_null(request.messages):
+            query['Messages'] = request.messages
+        if not DaraCore.is_null(request.protocol):
+            query['Protocol'] = request.protocol
         if not DaraCore.is_null(request.query):
             query['Query'] = request.query
+        if not DaraCore.is_null(request.resume):
+            query['Resume'] = request.resume
         if not DaraCore.is_null(request.session_id):
             query['SessionId'] = request.session_id
         if not DaraCore.is_null(request.source):
