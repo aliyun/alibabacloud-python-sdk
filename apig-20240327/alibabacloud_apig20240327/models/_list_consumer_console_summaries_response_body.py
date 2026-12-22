@@ -67,6 +67,7 @@ class ListConsumerConsoleSummariesResponseBody(DaraModel):
 class ListConsumerConsoleSummariesResponseBodyData(DaraModel):
     def __init__(
         self,
+        agent_identity_import_enabled: bool = None,
         complete: bool = None,
         counts: main_models.ListConsumerConsoleSummariesResponseBodyDataCounts = None,
         items: List[main_models.ListConsumerConsoleSummariesResponseBodyDataItems] = None,
@@ -74,6 +75,8 @@ class ListConsumerConsoleSummariesResponseBodyData(DaraModel):
         next_token: str = None,
         total_count: int = None,
     ):
+        # Indicates whether Agent Identity console import is enabled in the current region. Returns false if it is not enabled.
+        self.agent_identity_import_enabled = agent_identity_import_enabled
         # Specifies whether the query result is complete. A successful response returns a complete projection.
         self.complete = complete
         # The statistics of the complete consumer set in the local region, which are not affected by the current pagination.
@@ -100,6 +103,9 @@ class ListConsumerConsoleSummariesResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_identity_import_enabled is not None:
+            result['agentIdentityImportEnabled'] = self.agent_identity_import_enabled
+
         if self.complete is not None:
             result['complete'] = self.complete
 
@@ -124,6 +130,9 @@ class ListConsumerConsoleSummariesResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('agentIdentityImportEnabled') is not None:
+            self.agent_identity_import_enabled = m.get('agentIdentityImportEnabled')
+
         if m.get('complete') is not None:
             self.complete = m.get('complete')
 

@@ -40,7 +40,7 @@ class AiSecurityGuardConfig(DaraModel):
         self.check_response = check_response
         # Specifies whether to check the response images.
         self.check_response_image = check_response_image
-        # The bindings between consumers and security guardrail configurations. An empty array explicitly clears the pending configurations.
+        # Matches consumers or consumer groups in order. The first match determines the guardrail configuration. An empty array clears the pending configuration.
         self.consumer_config_bindings = consumer_config_bindings
         # The consumer-level request check service configuration.
         self.consumer_request_check_service = consumer_request_check_service
@@ -517,12 +517,15 @@ class AiSecurityGuardConfigConsumerConfigBindings(DaraModel):
         self,
         match_type: str = None,
         name: str = None,
+        subject_type: str = None,
         template_id: str = None,
     ):
-        # The match type for consumer names. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression match), and all (matches any consumer). Rules of the all type must be placed at the end of the binding list.
+        # The match type. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression), and all (global fallback). A maximum of one all rule is allowed, and it must be placed at the end.
         self.match_type = match_type
-        # The match condition for the consumer name. If matchType is exact, enter the full consumer name. If matchType is prefix, enter the name prefix. If matchType is regexp, enter a regular expression. The value cannot be empty for these three types. If matchType is all, the value must be an empty string.
+        # The name. If the match type is exact, enter the full consumer name or group name. If the match type is prefix, enter the name prefix. If the match type is regexp, enter a regular expression. Group rules compare group names one by one. If the match type is all, enter an empty string.
         self.name = name
+        # The matching subject. A value of consumer indicates a consumer, and consumer_group indicates a consumer group. If omitted, the match is based on the consumer. The all rule does not distinguish between matching subjects.
+        self.subject_type = subject_type
         # The ID of the bound security guardrail configuration. This parameter cannot be empty. You can query the ID by calling the ListAiSecurityGuardConfigs operation and use the returned templateId.
         self.template_id = template_id
 
@@ -540,6 +543,9 @@ class AiSecurityGuardConfigConsumerConfigBindings(DaraModel):
         if self.name is not None:
             result['name'] = self.name
 
+        if self.subject_type is not None:
+            result['subjectType'] = self.subject_type
+
         if self.template_id is not None:
             result['templateId'] = self.template_id
 
@@ -552,6 +558,9 @@ class AiSecurityGuardConfigConsumerConfigBindings(DaraModel):
 
         if m.get('name') is not None:
             self.name = m.get('name')
+
+        if m.get('subjectType') is not None:
+            self.subject_type = m.get('subjectType')
 
         if m.get('templateId') is not None:
             self.template_id = m.get('templateId')

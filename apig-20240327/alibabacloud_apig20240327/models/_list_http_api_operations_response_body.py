@@ -17,7 +17,7 @@ class ListHttpApiOperationsResponseBody(DaraModel):
     ):
         # The response status code. Ok is returned if the request is successful.
         self.code = code
-        # The list of API operations, including pagination information and API operation entries.
+        # The API operation list data, which includes pagination information and API operation entries.
         self.data = data
         # The response message, which describes the request processing result.
         self.message = message
