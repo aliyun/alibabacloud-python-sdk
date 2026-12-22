@@ -13,9 +13,9 @@ class CreateFirewallPolicyShrinkRequest(DaraModel):
     ):
         # The description of the firewall policy.
         self.description = description
-        # The array of firewall rules.
+        # The firewall rules.
         self.firewall_rules_shrink = firewall_rules_shrink
-        # The firewall Policy Name.
+        # The firewall policy name.
         self.name = name
 
     def validate(self):

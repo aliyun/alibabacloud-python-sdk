@@ -253,11 +253,14 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasks(DaraModel):
 class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpec(DaraModel):
     def __init__(
         self,
+        dataset_ids: List[str] = None,
         resource: main_models.GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResource = None,
         retry_policy: main_models.GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecRetryPolicy = None,
         task_executor: List[main_models.GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutor] = None,
         volume_mount: List[main_models.GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecVolumeMount] = None,
     ):
+        # The list of dataset IDs.
+        self.dataset_ids = dataset_ids
         # The resource information of the runtime environment.
         self.resource = resource
         # The retry policy for the task.
@@ -286,6 +289,9 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpec(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.dataset_ids is not None:
+            result['DatasetIds'] = self.dataset_ids
+
         if self.resource is not None:
             result['Resource'] = self.resource.to_map()
 
@@ -306,6 +312,9 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpec(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('DatasetIds') is not None:
+            self.dataset_ids = m.get('DatasetIds')
+
         if m.get('Resource') is not None:
             temp_model = main_models.GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResource()
             self.resource = temp_model.from_map(m.get('Resource'))

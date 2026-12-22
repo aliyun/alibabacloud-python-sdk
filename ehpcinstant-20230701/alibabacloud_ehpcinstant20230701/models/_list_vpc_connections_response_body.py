@@ -18,11 +18,11 @@ class ListVpcConnectionsResponseBody(DaraModel):
     ):
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
         # Id of the request
         self.request_id = request_id
-        # The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
+        # The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.
         self.total_count = total_count
         # The array of network connections.
         self.vpc_connections = vpc_connections
@@ -91,21 +91,21 @@ class ListVpcConnectionsResponseBodyVpcConnections(DaraModel):
         user_vpc: main_models.ListVpcConnectionsResponseBodyVpcConnectionsUserVpc = None,
         vpc_connection_id: str = None,
     ):
-        # The time when the network connection was created.
+        # The creation time of the network connection.
         self.create_time = create_time
-        # The network connection description.
+        # The description of the network connection.
         self.description = description
         # The VPC information on the managed side.
         self.managed_vpc = managed_vpc
-        # The network connection name.
+        # The name of the network connection.
         self.name = name
-        # The network connection status.
+        # The status of the network connection.
         self.status = status
-        # The time when the network connection was updated.
+        # The update time of the network connection.
         self.update_time = update_time
         # The VPC information on the user side.
         self.user_vpc = user_vpc
-        # The network connection ID.
+        # The ID of the network connection.
         self.vpc_connection_id = vpc_connection_id
 
     def validate(self):

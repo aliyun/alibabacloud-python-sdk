@@ -18,7 +18,7 @@ class DescribeSchedulingPolicyResponseBody(DaraModel):
         self.allocation_policy = allocation_policy
         # The creation time.
         self.create_time = create_time
-        # The scheduling policy name.
+        # The name of the scheduling policy.
         self.name = name
         # Id of the request
         self.request_id = request_id

@@ -16,9 +16,9 @@ class CreateFirewallPolicyRequest(DaraModel):
     ):
         # The description of the firewall policy.
         self.description = description
-        # The array of firewall rules.
+        # The firewall rules.
         self.firewall_rules = firewall_rules
-        # The firewall Policy Name.
+        # The firewall policy name.
         self.name = name
 
     def validate(self):
@@ -71,7 +71,7 @@ class CreateFirewallPolicyRequestFirewallRules(DaraModel):
     ):
         # The description of the rule.
         self.description = description
-        # The network layer or transport layer protocol.
+        # The network or transport layer protocol.
         self.ip_protocol = ip_protocol
         # The port range.
         self.port_range = port_range

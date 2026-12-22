@@ -20,11 +20,11 @@ class ListFirewallPoliciesResponseBody(DaraModel):
         self.firewall_policies = firewall_policies
         # The page number.
         self.page_number = page_number
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # Id of the request
         self.request_id = request_id
-        # The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.
+        # The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
         self.total_count = total_count
 
     def validate(self):

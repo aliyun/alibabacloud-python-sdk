@@ -185,11 +185,14 @@ class CreateJobRequestTasks(DaraModel):
 class CreateJobRequestTasksTaskSpec(DaraModel):
     def __init__(
         self,
+        dataset_ids: List[str] = None,
         resource: main_models.CreateJobRequestTasksTaskSpecResource = None,
         retry_policy: main_models.CreateJobRequestTasksTaskSpecRetryPolicy = None,
         task_executor: List[main_models.CreateJobRequestTasksTaskSpecTaskExecutor] = None,
         volume_mount: List[main_models.CreateJobRequestTasksTaskSpecVolumeMount] = None,
     ):
+        # The list of dataset IDs.
+        self.dataset_ids = dataset_ids
         # The resource information of the runtime environment.
         self.resource = resource
         # The retry policy of the task.
@@ -220,6 +223,9 @@ class CreateJobRequestTasksTaskSpec(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.dataset_ids is not None:
+            result['DatasetIds'] = self.dataset_ids
+
         if self.resource is not None:
             result['Resource'] = self.resource.to_map()
 
@@ -240,6 +246,9 @@ class CreateJobRequestTasksTaskSpec(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('DatasetIds') is not None:
+            self.dataset_ids = m.get('DatasetIds')
+
         if m.get('Resource') is not None:
             temp_model = main_models.CreateJobRequestTasksTaskSpecResource()
             self.resource = temp_model.from_map(m.get('Resource'))

@@ -1,3 +1,10 @@
+2026-12-22 Version: 4.2.2
+- Update API CreateJob: add request parameters Tasks.$.TaskSpec.DatasetIds.
+- Update API CreateJobTemplate: add request parameters JobTemplateConfig.Tasks.$.TaskSpec.DatasetIds.
+- Update API GetJob: add response parameters Body.JobInfo.Tasks.$.TaskSpec.DatasetIds.
+- Update API GetJobTemplate: add response parameters Body.JobTemplateConfig.Tasks.$.TaskSpec.DatasetIds.
+
+
 2026-12-10 Version: 4.2.1
 - Generated python 2023-07-01 for EhpcInstant.
 

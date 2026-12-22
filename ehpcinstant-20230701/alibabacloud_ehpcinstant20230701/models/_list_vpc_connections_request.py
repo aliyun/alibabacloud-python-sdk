@@ -14,9 +14,9 @@ class ListVpcConnectionsRequest(DaraModel):
     ):
         # The filter conditions for the query.
         self.filter = filter
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.page_number = page_number
-        # The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
+        # The number of entries per page for a paging query. Valid values: 1 to 100. Default value: 20.
         self.page_size = page_size
 
     def validate(self):

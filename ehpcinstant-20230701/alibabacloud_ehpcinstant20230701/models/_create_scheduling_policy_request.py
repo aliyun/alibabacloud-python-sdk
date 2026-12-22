@@ -15,7 +15,7 @@ class CreateSchedulingPolicyRequest(DaraModel):
         self.allocation_policy = allocation_policy
         # The scheduling policy name.
         self.name = name
-        # The timeout period for job queuing, in minutes.
+        # The job queue timeout period, in minutes.
         self.time_out = time_out
 
     def validate(self):

@@ -10,9 +10,9 @@ class ListSchedulingPoliciesRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The page number.
+        # The page number for a paging query.
         self.page_number = page_number
-        # The number of entries to return on each page. Maximum value: 100. Default value: 10.
+        # The number of entries to return on each page in a paging query. Maximum value: 100. Default value: 10.
         self.page_size = page_size
 
     def validate(self):
