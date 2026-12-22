@@ -1,3 +1,8 @@
+2026-12-22 Version: 2.12.0
+- Support API GetStackTriggerResult.
+- Support API TriggerStack.
+
+
 2026-12-03 Version: 2.11.3
 - Generated python 2021-08-06 for IaCService.
 

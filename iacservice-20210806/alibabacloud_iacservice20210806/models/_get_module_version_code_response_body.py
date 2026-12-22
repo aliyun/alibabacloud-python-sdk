@@ -10,7 +10,7 @@ class GetModuleVersionCodeResponseBody(DaraModel):
         download_url: str = None,
         request_id: str = None,
     ):
-        # The temporary download URL for the specified template version archive.
+        # The temporary download URL for the archive of the specified template version.
         self.download_url = download_url
         # The request ID.
         self.request_id = request_id

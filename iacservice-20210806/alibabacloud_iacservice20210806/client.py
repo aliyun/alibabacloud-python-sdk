@@ -5115,6 +5115,82 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_stack_execution_result_with_options_async(trigger_id, request, headers, runtime)
 
+    def get_stack_trigger_result_with_options(
+        self,
+        stack_id: str,
+        trigger_id: str,
+        request: main_models.GetStackTriggerResultRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStackTriggerResultResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStackTriggerResult',
+            version = '2021-08-06',
+            protocol = 'HTTPS',
+            pathname = f'/stacks/{DaraURL.percent_encode(stack_id)}/trigger/{DaraURL.percent_encode(trigger_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStackTriggerResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_stack_trigger_result_with_options_async(
+        self,
+        stack_id: str,
+        trigger_id: str,
+        request: main_models.GetStackTriggerResultRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStackTriggerResultResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStackTriggerResult',
+            version = '2021-08-06',
+            protocol = 'HTTPS',
+            pathname = f'/stacks/{DaraURL.percent_encode(stack_id)}/trigger/{DaraURL.percent_encode(trigger_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStackTriggerResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_stack_trigger_result(
+        self,
+        stack_id: str,
+        trigger_id: str,
+        request: main_models.GetStackTriggerResultRequest,
+    ) -> main_models.GetStackTriggerResultResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_stack_trigger_result_with_options(stack_id, trigger_id, request, headers, runtime)
+
+    async def get_stack_trigger_result_async(
+        self,
+        stack_id: str,
+        trigger_id: str,
+        request: main_models.GetStackTriggerResultRequest,
+    ) -> main_models.GetStackTriggerResultResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_stack_trigger_result_with_options_async(stack_id, trigger_id, request, headers, runtime)
+
     def get_task_with_options(
         self,
         task_id: str,
@@ -7994,6 +8070,98 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.set_encryption_config_with_options_async(request, headers, runtime)
+
+    def trigger_stack_with_options(
+        self,
+        stack_id: str,
+        request: main_models.TriggerStackRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TriggerStackResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['clientToken'] = request.client_token
+        if not DaraCore.is_null(request.code_version_id):
+            body['codeVersionId'] = request.code_version_id
+        if not DaraCore.is_null(request.command):
+            body['command'] = request.command
+        if not DaraCore.is_null(request.source_trigger_id):
+            body['sourceTriggerId'] = request.source_trigger_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'TriggerStack',
+            version = '2021-08-06',
+            protocol = 'HTTPS',
+            pathname = f'/stacks/{DaraURL.percent_encode(stack_id)}/trigger',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TriggerStackResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def trigger_stack_with_options_async(
+        self,
+        stack_id: str,
+        request: main_models.TriggerStackRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TriggerStackResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['clientToken'] = request.client_token
+        if not DaraCore.is_null(request.code_version_id):
+            body['codeVersionId'] = request.code_version_id
+        if not DaraCore.is_null(request.command):
+            body['command'] = request.command
+        if not DaraCore.is_null(request.source_trigger_id):
+            body['sourceTriggerId'] = request.source_trigger_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'TriggerStack',
+            version = '2021-08-06',
+            protocol = 'HTTPS',
+            pathname = f'/stacks/{DaraURL.percent_encode(stack_id)}/trigger',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TriggerStackResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def trigger_stack(
+        self,
+        stack_id: str,
+        request: main_models.TriggerStackRequest,
+    ) -> main_models.TriggerStackResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.trigger_stack_with_options(stack_id, request, headers, runtime)
+
+    async def trigger_stack_async(
+        self,
+        stack_id: str,
+        request: main_models.TriggerStackRequest,
+    ) -> main_models.TriggerStackResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.trigger_stack_with_options_async(stack_id, request, headers, runtime)
 
     def trigger_stack_execution_with_options(
         self,

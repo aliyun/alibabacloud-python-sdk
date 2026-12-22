@@ -178,6 +178,9 @@ from ._get_stack_deployments_response import GetStackDeploymentsResponse
 from ._get_stack_execution_result_request import GetStackExecutionResultRequest
 from ._get_stack_execution_result_response_body import GetStackExecutionResultResponseBody
 from ._get_stack_execution_result_response import GetStackExecutionResultResponse
+from ._get_stack_trigger_result_request import GetStackTriggerResultRequest
+from ._get_stack_trigger_result_response_body import GetStackTriggerResultResponseBody
+from ._get_stack_trigger_result_response import GetStackTriggerResultResponse
 from ._get_task_request import GetTaskRequest
 from ._get_task_response_body import GetTaskResponseBody
 from ._get_task_response import GetTaskResponse
@@ -277,6 +280,9 @@ from ._remove_shared_accounts_response import RemoveSharedAccountsResponse
 from ._set_encryption_config_request import SetEncryptionConfigRequest
 from ._set_encryption_config_response_body import SetEncryptionConfigResponseBody
 from ._set_encryption_config_response import SetEncryptionConfigResponse
+from ._trigger_stack_request import TriggerStackRequest
+from ._trigger_stack_response_body import TriggerStackResponseBody
+from ._trigger_stack_response import TriggerStackResponse
 from ._trigger_stack_execution_request import TriggerStackExecutionRequest
 from ._trigger_stack_execution_response_body import TriggerStackExecutionResponseBody
 from ._trigger_stack_execution_response import TriggerStackExecutionResponse
@@ -371,6 +377,8 @@ from ._get_stack_deployments_response_body import GetStackDeploymentsResponseBod
 from ._get_stack_deployments_response_body import GetStackDeploymentsResponseBodyDeployments
 from ._get_stack_execution_result_response_body import GetStackExecutionResultResponseBodyStackResultsDeployments
 from ._get_stack_execution_result_response_body import GetStackExecutionResultResponseBodyStackResults
+from ._get_stack_trigger_result_response_body import GetStackTriggerResultResponseBodyStackResultDeployments
+from ._get_stack_trigger_result_response_body import GetStackTriggerResultResponseBodyStackResult
 from ._get_task_response_body import GetTaskResponseBodyTaskGroupInfo
 from ._get_task_response_body import GetTaskResponseBodyTaskTags
 from ._get_task_response_body import GetTaskResponseBodyTaskTaskBackend
@@ -624,6 +632,9 @@ __all__ = [
     GetStackExecutionResultRequest,
     GetStackExecutionResultResponseBody,
     GetStackExecutionResultResponse,
+    GetStackTriggerResultRequest,
+    GetStackTriggerResultResponseBody,
+    GetStackTriggerResultResponse,
     GetTaskRequest,
     GetTaskResponseBody,
     GetTaskResponse,
@@ -723,6 +734,9 @@ __all__ = [
     SetEncryptionConfigRequest,
     SetEncryptionConfigResponseBody,
     SetEncryptionConfigResponse,
+    TriggerStackRequest,
+    TriggerStackResponseBody,
+    TriggerStackResponse,
     TriggerStackExecutionRequest,
     TriggerStackExecutionResponseBody,
     TriggerStackExecutionResponse,
@@ -817,6 +831,8 @@ __all__ = [
     GetStackDeploymentsResponseBodyDeployments,
     GetStackExecutionResultResponseBodyStackResultsDeployments,
     GetStackExecutionResultResponseBodyStackResults,
+    GetStackTriggerResultResponseBodyStackResultDeployments,
+    GetStackTriggerResultResponseBodyStackResult,
     GetTaskResponseBodyTaskGroupInfo,
     GetTaskResponseBodyTaskTags,
     GetTaskResponseBodyTaskTaskBackend,
