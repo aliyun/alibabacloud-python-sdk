@@ -23,63 +23,50 @@ class Node(DaraModel):
         public_ip: str = None,
         zone_id: str = None,
     ):
-        # Whether auto-renewal is enabled for the node. Valid values:
-        # 
+        # Specifies whether auto-renewal is enabled for the node. Valid values:
         # - true: Auto-renewal is enabled.
-        # 
         # - false: Auto-renewal is disabled.
         self.auto_renew = auto_renew
         # The auto-renewal duration for the node.
         self.auto_renew_duration = auto_renew_duration
-        # The unit of the auto-renewal duration.
+        # The unit of the auto-renewal duration for the node.
         self.auto_renew_duration_unit = auto_renew_duration_unit
-        # The creation time of the node.
+        # The time when the node was created.
         self.create_time = create_time
-        # The expiration time of the node.
+        # The time when the node expires.
         self.expire_time = expire_time
-        # The instance type of the node. This corresponds to an ECS instance type. You can call the ECS [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the available instance types.
+        # The instance type, which corresponds to the ECS instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation of ECS to retrieve available instance types.
         self.instance_type = instance_type
-        # The maintenance status of the node. Valid values:
+        # The O&M mode status. Valid values:
+        # - ON: The node is in O&M mode.
+        # - OFF: The node is not in O&M mode.
         # 
-        # - ON: The node is in maintenance mode.
-        # 
-        # - OFF: The node is not in maintenance mode.
-        # 
-        # If this parameter is empty, the node is not in maintenance mode.
+        # An empty value indicates that the node is not in O&M mode.
         self.maintenance_status = maintenance_status
         # The ID of the node group.
         self.node_group_id = node_group_id
         # The type of the node group. Valid values:
-        # 
-        # - MASTER: A master node group.
-        # 
-        # - CORE: A core node group.
-        # 
-        # - TASK: A task node group.
+        # - MASTER: master node group
+        # - CORE: core node group
+        # - TASK: task node group
         self.node_group_type = node_group_type
         # The ID of the node.
         self.node_id = node_id
         # The name of the node.
         self.node_name = node_name
-        # The state of the node. Valid values:
-        # 
+        # The status of the node. Valid values:
         # - Pending: The node is being created.
-        # 
-        # - Starting: The node is starting up.
-        # 
-        # - Running: The node is operational and running services.
-        # 
-        # - Stopping: The node is shutting down.
-        # 
-        # - Stopped: The node is powered off.
-        # 
-        # - Terminated: The node has been permanently deleted.
+        # - Starting: The node is starting.
+        # - Running: The node is running.
+        # - Stopping: The node is stopping.
+        # - Stopped: The node is stopped.
+        # - Terminated: The node is terminated.
         self.node_state = node_state
-        # The private IP address of the node.
+        # The private IP address.
         self.private_ip = private_ip
-        # The public IP address of the node.
+        # The public IP address.
         self.public_ip = public_ip
-        # The ID of the zone.
+        # The zone ID.
         self.zone_id = zone_id
 
     def validate(self):

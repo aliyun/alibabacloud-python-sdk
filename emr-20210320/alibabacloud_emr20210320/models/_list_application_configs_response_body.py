@@ -16,15 +16,15 @@ class ListApplicationConfigsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The application configurations.
+        # The list of application configurations.
         self.application_configs = application_configs
-        # The number of entries per page.
+        # The page size.
         self.max_results = max_results
-        # The page number of the next page returned.
+        # The pagination token.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of pages returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -98,7 +98,7 @@ class ListApplicationConfigsResponseBodyApplicationConfigs(DaraModel):
     ):
         # The name of the application.
         self.application_name = application_name
-        # The status of the configuration value.
+        # The effective status of the configuration value.
         self.config_effect_state = config_effect_state
         # The name of the configuration file.
         self.config_file_name = config_file_name
@@ -106,21 +106,21 @@ class ListApplicationConfigsResponseBodyApplicationConfigs(DaraModel):
         self.config_item_key = config_item_key
         # The value of the configuration item.
         self.config_item_value = config_item_value
-        # The creation time.
+        # The time when the configuration item was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # Indicates whether the configurations are custom.
+        # Indicates whether the configuration is custom.
         self.custom = custom
         # The description.
         self.description = description
         # The initial value.
         self.init_value = init_value
-        # The person who modified the configurations.
+        # The user who modified the configuration item.
         self.modifier = modifier
-        # The node group ID.
+        # The ID of the node group.
         self.node_group_id = node_group_id
-        # The node ID.
+        # The ID of the node.
         self.node_id = node_id
-        # The update time.
+        # The time when the configuration item was updated. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):

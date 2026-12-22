@@ -13,9 +13,11 @@ class InstanceCategory(DaraModel):
         keys: List[str] = None,
         values: List[str] = None,
     ):
-        # 默认值。
+        # The default value.
         self.default_value = default_value
+        # The list of applicable instance families.
         self.keys = keys
+        # The list of deployment set strategies available for these instance families.
         self.values = values
 
     def validate(self):

@@ -18,38 +18,33 @@ class NodeAttributes(DaraModel):
         vpc_id: str = None,
         zone_id: str = None,
     ):
-        # Specifies whether to enable encryption for the data disk. For more information, see <props="china">[Encrypt a data disk](https://help.aliyun.com/zh/ecs/user-guide/encrypt-a-data-disk)<props="intl">[Encrypt a data disk](https://www.alibabacloud.com/help/en/ecs/user-guide/encryption-overview). Valid values:
-        # 
+        # Specifies whether to enable encryption for the data cloud disk. For more information, see <props="china">[Encrypt encrypted data cloud disk](https://www.alibabacloud.com/help/en/ecs/user-guide/encrypt-a-data-disk)<props="intl">[Encrypt encrypted data cloud disk](https://www.alibabacloud.com/help/en/ecs/user-guide/encryption-overview). Valid values:
         # - true: Enables encryption.
-        # 
-        # - false (default): Disables encryption.
+        # - false: Disables encryption. This is the default value.
         self.data_disk_encrypted = data_disk_encrypted
-        # The ID of the KMS key for the data disk.
+        # The KMS key ID for the data cloud disk.
         self.data_disk_kmskey_id = data_disk_kmskey_id
-        # The SSH key pair for logging on to the ECS instances.
+        # The ECS SSH logon key.
         self.key_pair_name = key_pair_name
-        # The password of the root user for the master node. This parameter is left empty in the response of an API call.
+        # The root password of the master node. This parameter is returned as empty in API responses.
         self.master_root_password = master_root_password
-        # The RAM role that is attached to the ECS instances to access other cloud resources.
-        # Default value: AliyunECSInstanceForEMRRole.
+        # The RAM role bound for ECS resource access. Default value: AliyunECSInstanceForEMRRole.
         self.ram_role = ram_role
-        # The ID of the security group. EMR supports only basic security groups and does not support enterprise security groups.
+        # The security group ID. EMR supports only common security groups and does not support advanced security groups.
         # 
         # This parameter is required.
         self.security_group_id = security_group_id
-        # Specifies whether to enable disk encryption for the system disk. Valid values:
-        # 
+        # Specifies whether to enable encryption for the system cloud disk. Valid values:
         # - true: Enables encryption.
-        # 
-        # - false (default): Disables encryption.
+        # - false: Disables encryption. This is the default value.
         self.system_disk_encrypted = system_disk_encrypted
-        # The ID of the KMS key.
+        # The KMS key ID.
         self.system_disk_kmskey_id = system_disk_kmskey_id
-        # The ID of the VPC.
+        # The VPC ID.
         # 
         # This parameter is required.
         self.vpc_id = vpc_id
-        # The ID of the zone.
+        # The zone ID.
         # 
         # This parameter is required.
         self.zone_id = zone_id

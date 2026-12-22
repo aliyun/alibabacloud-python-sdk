@@ -11,11 +11,11 @@ class FailedReason(DaraModel):
         error_message: str = None,
         request_id: str = None,
     ):
-        # 错误码。
+        # The error code.
         self.error_code = error_code
-        # 错误信息。
+        # The error message.
         self.error_message = error_message
-        # 请求ID。
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

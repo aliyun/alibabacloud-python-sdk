@@ -16,15 +16,15 @@ class ListApplicationsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The applications.
+        # The list of applications.
         self.applications = applications
-        # The number of entries per page.
+        # The maximum number of entries returned per page.
         self.max_results = max_results
-        # The page number of the next page returned.
+        # The next token.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of pages.
+        # The maximum number of results to return.
         self.total_count = total_count
 
     def validate(self):
@@ -87,18 +87,17 @@ class ListApplicationsResponseBodyApplications(DaraModel):
         application_version: str = None,
         community_version: str = None,
     ):
-        # The application name.
+        # The name of the application.
         self.application_name = application_name
-        # The status of the applications. Valid values:
+        # The aggregation operation status of component instances. Valid values:
+        # - STOPPED: At least one component instance is in the STOPPED state. 
+        # - RUNNING: All component instances are in the RUNNING state.
         # 
-        # *   STOPPED: At least one application is in the Stopped state.
-        # *   RUNNING: All applications are in the Running state.
-        # 
-        # This parameter is returned only for DataLake, OLAP, Dataflow, DataServing, and custom clusters. For other types of clusters, no value is returned for this parameter.
+        # This parameter is valid only for DATALAKE, OLAP, DATAFLOW, DATASERVING, and CUSTOM clusters. For other cluster types, an empty value is returned.
         self.application_state = application_state
         # The version of the application.
         self.application_version = application_version
-        # The community edition.
+        # The community version.
         self.community_version = community_version
 
     def validate(self):

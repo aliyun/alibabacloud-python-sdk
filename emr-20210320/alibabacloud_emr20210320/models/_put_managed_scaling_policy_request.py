@@ -16,7 +16,7 @@ class PutManagedScalingPolicyRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The maximum and minimum value constraints for the cluster.
+        # The maximum and minimum value constraints of the cluster.
         self.constraints = constraints
         # The region ID.
         # 

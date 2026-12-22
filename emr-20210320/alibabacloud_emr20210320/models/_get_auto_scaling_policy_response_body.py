@@ -15,7 +15,7 @@ class GetAutoScalingPolicyResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The Auto Scaling policy.
+        # The elastic scaling policy.
         self.scaling_policy = scaling_policy
 
     def validate(self):
@@ -57,11 +57,11 @@ class GetAutoScalingPolicyResponseBodyScalingPolicy(DaraModel):
     ):
         # The cluster ID.
         self.cluster_id = cluster_id
-        # The constraints on the minimum and maximum number of nodes in the node group.
+        # The maximum and minimum limits on the number of nodes in the node group.
         self.constraints = constraints
         # The node group ID.
         self.node_group_id = node_group_id
-        # The scaling policy ID.
+        # The ID of the scaling policy.
         self.scaling_policy_id = scaling_policy_id
         # The list of scaling rules.
         self.scaling_rules = scaling_rules
@@ -134,27 +134,24 @@ class GetAutoScalingPolicyResponseBodyScalingPolicyScalingRules(DaraModel):
         trigger_type: str = None,
     ):
         # The type of the scaling activity. Valid values:
-        # 
-        # - SCALE_OUT: scale-out.
-        # 
-        # - SCALE_IN: scale-in.
+        # - SCALE_OUT: scale-out
+        # - SCALE_IN: scale-in
         self.activity_type = activity_type
         # The adjustment type.
         self.adjustment_type = adjustment_type
-        # The adjustment value. The value must be a positive integer. It specifies the number of instances to add or remove.
+        # The adjustment value. The value must be a positive number and represents the number of instances to be added or removed.
         self.adjustment_value = adjustment_value
+        # The time zone information.
         self.collation_time_zone = collation_time_zone
-        # The description of the metric-based scaling rule.
+        # The description of load-based scaling.
         self.metrics_trigger = metrics_trigger
-        # The name of the scaling rule.
+        # The name of the elastic scaling rule.
         self.rule_name = rule_name
-        # The description of the time-based scaling rule.
+        # The description of time-based scaling.
         self.time_trigger = time_trigger
         # The type of the scaling rule. Valid values:
-        # 
-        # - TIME_TRIGGER: a time-based scaling rule.
-        # 
-        # - METRICS_TRIGGER: a metric-based scaling rule.
+        # - TIME_TRIGGER: time-based scaling
+        # - METRICS_TRIGGER: load-based scaling
         self.trigger_type = trigger_type
 
     def validate(self):
@@ -233,11 +230,9 @@ class GetAutoScalingPolicyResponseBodyScalingPolicyConstraints(DaraModel):
         max_capacity: int = None,
         min_capacity: int = None,
     ):
-        # The maximum number of nodes in the node group.
-        # Default value: 2000.
+        # The maximum number of nodes in the node group. Default value: 2000.
         self.max_capacity = max_capacity
-        # The minimum number of nodes in the node group.
-        # Default value: 0.
+        # The minimum number of nodes in the node group. Default value: 0.
         self.min_capacity = min_capacity
 
     def validate(self):

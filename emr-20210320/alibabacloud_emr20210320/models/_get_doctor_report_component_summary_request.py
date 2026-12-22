@@ -12,31 +12,25 @@ class GetDoctorReportComponentSummaryRequest(DaraModel):
         date_time: str = None,
         region_id: str = None,
     ):
-        # Cluster ID.
+        # The cluster ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # Select component filter type. Values:
-        # 
-        # - compute
-        # 
+        # The component filter type. Valid values:
+        # - compute 
         # - hive
-        # 
         # - hdfs
-        # 
         # - yarn
-        # 
         # - oss
-        # 
         # - hbase
         # 
         # This parameter is required.
         self.component_type = component_type
-        # Report date.
+        # The date in the YYYY-MM-DD format.
         # 
         # This parameter is required.
         self.date_time = date_time
-        # Region ID.
+        # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id

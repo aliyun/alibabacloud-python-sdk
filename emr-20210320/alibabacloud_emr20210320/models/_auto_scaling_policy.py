@@ -13,7 +13,9 @@ class AutoScalingPolicy(DaraModel):
         constraints: main_models.AutoScalingPolicyConstraints = None,
         scaling_rules: List[main_models.ScalingRule] = None,
     ):
+        # The maximum and minimum value constraints.
         self.constraints = constraints
+        # The list of elastic scaling rules.
         self.scaling_rules = scaling_rules
 
     def validate(self):
@@ -59,7 +61,9 @@ class AutoScalingPolicyConstraints(DaraModel):
         max_capacity: int = None,
         min_capacity: int = None,
     ):
+        # The maximum value.
         self.max_capacity = max_capacity
+        # The minimum value.
         self.min_capacity = min_capacity
 
     def validate(self):

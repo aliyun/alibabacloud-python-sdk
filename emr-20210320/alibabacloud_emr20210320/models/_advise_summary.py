@@ -11,7 +11,9 @@ class AdviseSummary(DaraModel):
         memory_utilization_rate: main_models.DoubleMetric = None,
         vcore_utilization_rate: main_models.DoubleMetric = None,
     ):
+        # The memory utilization metric.
         self.memory_utilization_rate = memory_utilization_rate
+        # The vCore utilization metric.
         self.vcore_utilization_rate = vcore_utilization_rate
 
     def validate(self):

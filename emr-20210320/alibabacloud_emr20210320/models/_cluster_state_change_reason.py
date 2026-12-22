@@ -10,31 +10,20 @@ class ClusterStateChangeReason(DaraModel):
         code: str = None,
         message: str = None,
     ):
-        # The status code for the state change. Valid values:
-        # 
-        # - UserRequest: A user request triggered the state change.
-        # 
+        # The status code. Valid values:
+        # - UserRequest: User request.
         # - OutOfStock: The requested ECS instance type is out of stock.
-        # 
-        # - NotAuthorized: The operation was denied due to insufficient permission.
-        # 
-        # - QuotaExceeded: The request exceeded a service quota.
-        # 
-        # - OperationDenied: The operation was denied.
-        # 
-        # - AccountException: An account-related exception occurred.
-        # 
-        # - NodeFailure: An ECS node failed.
-        # 
-        # - BootstrapFailure: A bootstrap action failed.
-        # 
-        # - ValidationFail: The request failed business logic validation.
-        # 
-        # - ServiceFailure: A dependent service failed.
-        # 
-        # - InternalError: An internal error occurred.
+        # - NotAuthorized: Unauthorized.
+        # - QuotaExceeded: Quota exceeded.
+        # - OperationDenied: Operation denied.
+        # - AccountException: Account exception.
+        # - NodeFailure: ECS node failure.
+        # - BootstrapFailure: Bootstrap failure.
+        # - ValidationFail: Business logic validation failure.
+        # - ServiceFailure: Dependent service failure.
+        # - InternalError: Internal error.
         self.code = code
-        # A human-readable message detailing the cluster state change.
+        # The status change message.
         self.message = message
 
     def validate(self):

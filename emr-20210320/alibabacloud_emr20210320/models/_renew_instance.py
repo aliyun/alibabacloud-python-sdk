@@ -13,17 +13,17 @@ class RenewInstance(DaraModel):
         renew_duration: int = None,
         renew_duration_unit: str = None,
     ):
-        # emr实例续费时长。
+        # The EMR instance renewal duration.
         self.emr_renew_duration = emr_renew_duration
-        # emr实例续费时长单位。
+        # The EMR instance renewal duration unit.
         self.emr_renew_duration_unit = emr_renew_duration_unit
-        # 节点ID。
+        # The node ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # 续费时长。
+        # The renewal duration.
         self.renew_duration = renew_duration
-        # 付费时长单位。
+        # The billing duration unit.
         self.renew_duration_unit = renew_duration_unit
 
     def validate(self):

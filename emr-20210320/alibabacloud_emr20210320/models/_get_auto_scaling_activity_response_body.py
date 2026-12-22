@@ -13,9 +13,9 @@ class GetAutoScalingActivityResponseBody(DaraModel):
         request_id: str = None,
         scaling_activity: main_models.GetAutoScalingActivityResponseBodyScalingActivity = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The details of the scaling activity.
+        # The scaling activity information.
         self.scaling_activity = scaling_activity
 
     def validate(self):
@@ -65,47 +65,41 @@ class GetAutoScalingActivityResponseBodyScalingActivity(DaraModel):
         rule_name: str = None,
         start_time: int = None,
     ):
-        # The ID of the scaling activity.
+        # The scaling activity ID.
         self.activity_id = activity_id
         # The list of instances involved in the scaling activity.
         self.activity_results = activity_results
         # The state of the scaling activity. Valid values:
-        # 
-        # - REJECTED: rejected.
-        # 
-        # - SUCCESSFUL: successful.
-        # 
-        # - FAILED: failed.
-        # 
-        # - IN_PROGRESS: in progress.
+        # - REJECTED: Rejected.
+        # - SUCCESSFUL: Successful.
+        # - FAILED: Failed.
+        # - IN_PROGRESS: In progress.
         self.activity_state = activity_state
         # The type of the scaling activity. Valid values:
-        # 
-        # - SCALE_OUT: scale-out.
-        # 
-        # - SCALE_IN: scale-in.
+        # - SCALE_OUT: Scale-out.
+        # - SCALE_IN: Scale-in.
         self.activity_type = activity_type
         # The cluster ID.
         self.cluster_id = cluster_id
         # The description of the scaling activity.
         self.description = description
-        # The end time of the scaling activity.
+        # The end time of the scaling activity. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The number of instances that are added or removed.
+        # The expected number of instances to scale.
         self.expect_num = expect_num
-        # The node group ID.
+        # The ID of the node group.
         self.node_group_id = node_group_id
         # The name of the node group.
         self.node_group_name = node_group_name
-        # The operation ID.
+        # The ID of the operation.
         self.operation_id = operation_id
-        # The policy type.
+        # The type of the policy.
         self.policy_type = policy_type
         # The details of the scaling rule.
         self.rule_detail = rule_detail
         # The name of the scaling rule.
         self.rule_name = rule_name
-        # The start time of the scaling activity.
+        # The start time of the scaling activity. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
 
     def validate(self):

@@ -22,46 +22,41 @@ class IncreaseNodesRequest(DaraModel):
         promotions: List[main_models.Promotion] = None,
         region_id: str = None,
     ):
-        # The application configurations. The number of array elements can range from 1 to 1,000.
+        # The application configurations. The value of N (the number of array elements) ranges from 1 to 1000.
         self.application_configs = application_configs
-        # Specifies whether to automatically pay for the order. This parameter is effective only when the PaymentType of the node group is Subscription. Valid values:
-        # 
-        # - true: Automatically pays for the order.
-        # 
-        # - false: Does not automatically pay for the order.
+        # Specifies whether to enable automatic payment for the order involved in this scale-out operation. This parameter takes effect only when the PaymentType parameter of the node group is set to Subscription. Valid values:
+        # - true: Enables automatic payment for the order involved in this operation.
+        # - false: Disables automatic payment for the order involved in this operation.
         # 
         # Default value: false.
         self.auto_pay_order = auto_pay_order
-        # Specifies whether to enable auto-renewal for the added nodes. The default value is false. Valid values:
-        # 
+        # Specifies whether to enable auto-renewal for the nodes added in this scale-out operation. Default value: false. Valid values:
         # - true: Enables auto-renewal.
-        # 
         # - false: Disables auto-renewal.
         self.auto_renew = auto_renew
         # The cluster ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The number of nodes to add. Valid values: 1 to 500.
+        # The number of nodes. The number of incremental nodes for this scale-out operation. Valid values: 1 to 500.
         # 
         # This parameter is required.
         self.increase_node_count = increase_node_count
-        # The minimum number of nodes to add in this scale-out operation. The value must be between 1 and 500.
+        # The minimum number of nodes accepted for this scale-out operation. Valid values: 1 to 500.
         # 
-        # - If you set this parameter and the available ECS inventory is less than IncreaseNodeCount, the system attempts to create at least the number of nodes specified by MinIncreaseNodeCount. The scale-out flow is then marked as `PARTIAL_COMPLETED`.
-        # 
-        # - If you do not set this parameter and the available ECS inventory is less than IncreaseNodeCount, the scale-out flow fails and is marked as `FAILED`.
+        # - If this parameter is specified and the ECS inventory is less than the value of IncreaseNodeCount, the scale-out process attempts to create the number of nodes specified by MinIncreaseNodeCount, and the process status is displayed as partially successful PARTIAL_COMPLETED.
+        # - If this parameter is not specified and the ECS inventory is less than the value of IncreaseNodeCount, the scale-out process fails and the status is displayed as failed FAILED.
         self.min_increase_node_count = min_increase_node_count
-        # The ID of the node group to scale out.
+        # The node group ID. The target node group to scale out.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id
-        # The subscription duration. If PaymentDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+        # The payment duration. When the PaymentDurationUnit parameter is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
         self.payment_duration = payment_duration
-        # The unit of the subscription duration. Valid values:
-        # 
-        # - Month: The unit is month.
+        # The unit of the payment duration. Valid values:
+        # - Month: Month.
         self.payment_duration_unit = payment_duration_unit
+        # The list of coupons.
         self.promotions = promotions
         # The region ID.
         # 

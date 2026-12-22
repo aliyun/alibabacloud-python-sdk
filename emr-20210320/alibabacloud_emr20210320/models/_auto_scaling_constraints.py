@@ -19,21 +19,21 @@ class AutoScalingConstraints(DaraModel):
         support_metrics: List[str] = None,
         support_rule_types: List[str] = None,
     ):
-        # 按负载伸缩指标单位描述。
+        # The load-based scaling metric unit descriptions.
         self.auto_scaling_metric_units = auto_scaling_metric_units
-        # 默认按负载弹性伸缩规则列表
+        # The list of default load-based elastic scaling rules.
         self.default_metric_triggered_rules = default_metric_triggered_rules
-        # 单次伸缩活动最大扩缩容节点数量。
+        # The maximum number of nodes adjusted per scaling activity.
         self.max_adjustment_value = max_adjustment_value
-        # 按负载规则数量最大值。
+        # The maximum number of load-based rules.
         self.max_by_load_rule_count = max_by_load_rule_count
-        # 按时间规则数量最大值。
+        # The maximum number of time-based rules.
         self.max_by_time_rule_count = max_by_time_rule_count
-        # 支持的按负载弹性伸缩指标Tag列表。
+        # The list of supported load-based elastic scaling metric tags.
         self.support_metric_tags = support_metric_tags
-        # 支持的按负载弹性伸缩指标列表。
+        # The list of supported load-based elastic scaling metrics.
         self.support_metrics = support_metrics
-        # 支持的弹性伸缩规则类型。
+        # The supported elastic scaling rule types.
         self.support_rule_types = support_rule_types
 
     def validate(self):
@@ -130,9 +130,9 @@ class AutoScalingConstraintsSupportMetricTags(DaraModel):
         metric_name: str = None,
         tags: List[main_models.Tag] = None,
     ):
-        # 指标名称。
+        # The metric name.
         self.metric_name = metric_name
-        # 指标Tag。
+        # The metric tag.
         self.tags = tags
 
     def validate(self):

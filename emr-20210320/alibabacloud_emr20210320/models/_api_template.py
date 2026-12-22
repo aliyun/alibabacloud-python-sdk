@@ -15,19 +15,19 @@ class ApiTemplate(DaraModel):
         template_id: str = None,
         template_name: str = None,
     ):
-        # The name of the API operation.
+        # The API operation name.
         self.api_name = api_name
-        # The parameters in the API operation template.
+        # The template API operation parameters.
         self.content = content
         # The region ID.
         self.region_id = region_id
         # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The status of the template.
+        # The template status.
         self.status = status
         # The template ID.
         self.template_id = template_id
-        # The name of the template.
+        # The template name.
         self.template_name = template_name
 
     def validate(self):

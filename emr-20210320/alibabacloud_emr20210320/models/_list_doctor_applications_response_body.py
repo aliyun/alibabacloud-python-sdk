@@ -16,15 +16,15 @@ class ListDoctorApplicationsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The details of jobs.
+        # The details of the task list.
         self.data = data
-        # The maximum number of entries returned.
+        # The maximum number of records returned in the current request.
         self.max_results = max_results
-        # A pagination token.
+        # The token that indicates the position up to which data has been read.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of records that meet the conditions of the current request.
         self.total_count = total_count
 
     def validate(self):
@@ -94,27 +94,27 @@ class ListDoctorApplicationsResponseBodyData(DaraModel):
         type: str = None,
         user: str = None,
     ):
-        # The analysis results of the jobs.
+        # The task analysis.
         self.analysis = analysis
-        # The job ID in YARN. The value of QueryID or SessionID is returned for a Hive job.
+        # The YARN task ID. For Hive tasks, this is the query ID or session ID.
         self.app_id = app_id
-        # The name of the job.
+        # The task name.
         self.app_name = app_name
-        # The time when the job ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+        # The task end time. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The job IDs. Multiple job IDs are separated with commas (,).
+        # The task IDs. Multiple IDs are separated by commas (,).
         self.ids = ids
-        # The data about metrics.
+        # The metric data.
         self.metrics = metrics
-        # The query statement. This parameter is left empty for non-SQL jobs.
+        # The query statement. This field is empty for non-SQL tasks.
         self.query_sql = query_sql
-        # The YARN queue to which the job was submitted.
+        # The YARN queue to which the task was submitted.
         self.queue = queue
-        # The time when the job was submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+        # The task submission time. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The type of the compute engine.
+        # The compute engine type.
         self.type = type
-        # The username that was used to submit the job.
+        # The username of the user who submitted the task.
         self.user = user
 
     def validate(self):
@@ -210,13 +210,13 @@ class ListDoctorApplicationsResponseBodyDataMetrics(DaraModel):
         vcore_seconds: main_models.ListDoctorApplicationsResponseBodyDataMetricsVcoreSeconds = None,
         vcore_utilization: main_models.ListDoctorApplicationsResponseBodyDataMetricsVcoreUtilization = None,
     ):
-        # The amount of memory consumed.
+        # The memory usage.
         self.mem_seconds = mem_seconds
-        # The memory usage
+        # The memory utilization.
         self.mem_utilization = mem_utilization
         # The CPU usage.
         self.vcore_seconds = vcore_seconds
-        # The CPU utilization. This parameter has the same meaning as %CPU in the Linux top command.
+        # The CPU utilization. This metric has the same meaning as %CPU in the Linux top command.
         self.vcore_utilization = vcore_utilization
 
     def validate(self):
@@ -276,13 +276,13 @@ class ListDoctorApplicationsResponseBodyDataMetricsVcoreUtilization(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -331,13 +331,13 @@ class ListDoctorApplicationsResponseBodyDataMetricsVcoreSeconds(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -386,13 +386,13 @@ class ListDoctorApplicationsResponseBodyDataMetricsMemUtilization(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -441,13 +441,13 @@ class ListDoctorApplicationsResponseBodyDataMetricsMemSeconds(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -494,9 +494,9 @@ class ListDoctorApplicationsResponseBodyDataAnalysis(DaraModel):
         score: int = None,
         suggestion: str = None,
     ):
-        # The score of the job.
+        # The task score.
         self.score = score
-        # The suggestion on executing the job.
+        # The task execution suggestions.
         self.suggestion = suggestion
 
     def validate(self):

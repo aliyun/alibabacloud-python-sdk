@@ -12,13 +12,13 @@ class ConvertNodeGroup(DaraModel):
         payment_duration_unit: str = None,
         payment_type: str = None,
     ):
-        # 节点组ID。
+        # The node group ID.
         self.node_group_id = node_group_id
-        # 付费时长。
+        # The billing duration.
         self.payment_duration = payment_duration
-        # 付费时长单位。
+        # The billing duration unit.
         self.payment_duration_unit = payment_duration_unit
-        # 付费类型。
+        # The billing method.
         self.payment_type = payment_type
 
     def validate(self):

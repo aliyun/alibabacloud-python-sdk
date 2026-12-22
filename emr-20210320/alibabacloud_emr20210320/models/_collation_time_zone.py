@@ -10,7 +10,9 @@ class CollationTimeZone(DaraModel):
         current_time_offset: str = None,
         time_zone: str = None,
     ):
+        # The current UTC offset.
         self.current_time_offset = current_time_offset
+        # The IANA time zone identifier.
         self.time_zone = time_zone
 
     def validate(self):

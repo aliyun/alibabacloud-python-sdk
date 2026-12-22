@@ -20,29 +20,25 @@ class Operation(DaraModel):
     ):
         # The cluster ID.
         self.cluster_id = cluster_id
-        # The time when the operation was created. This value is a UNIX timestamp, measured in milliseconds.
+        # The creation time.
         self.create_time = create_time
-        # The description of the operation.
+        # The description.
         self.description = description
-        # The time when the operation ended. This value is a UNIX timestamp, measured in milliseconds.
+        # The end time.
         self.end_time = end_time
         # The operation ID.
         self.operation_id = operation_id
         # The operation state. Valid values:
-        # 
-        # - `IN_PROGRESS`: The operation is in progress.
-        # 
-        # - `COMPLETED`: The operation completed.
-        # 
-        # - `HUMAN_PROCESSING`: The operation requires manual intervention.
-        # 
-        # - `FAILED`: The operation failed.
+        # - IN_PROGRESS: in progress
+        # - COMPLETED: completed
+        # - HUMAN_PROCESSING: manual intervention
+        # - FAILED: failed
         self.operation_state = operation_state
         # The operation type.
         self.operation_type = operation_type
-        # The time when the operation started. This value is a UNIX timestamp, measured in milliseconds.
+        # The start time.
         self.start_time = start_time
-        # The reason for the state change.
+        # The reason for the operation state change.
         self.state_change_reason = state_change_reason
 
     def validate(self):

@@ -16,32 +16,30 @@ class ScalingRule(DaraModel):
         time_trigger: main_models.TimeTrigger = None,
         trigger_type: str = None,
     ):
-        # The type of the scaling activity. This parameter is required. Valid values:
-        # 
+        # The scaling activity type. This parameter is required. Valid values:
         # - SCALE_OUT: scale-out.
-        # 
         # - SCALE_IN: scale-in.
         # 
         # This parameter is required.
         self.activity_type = activity_type
-        # The adjustment value. This parameter is required and must be a positive integer. It specifies the number of instances to add for a scale-out activity or remove for a scale-in activity.
+        # The adjustment value. This parameter is required and must be a positive number that represents the number of instances to scale out or scale in.
         # 
         # This parameter is required.
         self.adjustment_value = adjustment_value
-        # The configurations for load-based scaling.
+        # The load-based scaling description.
+        # <p>
         self.metrics_trigger = metrics_trigger
-        # The minimum number of instances to add during a scale-out activity.
+        # The minimum delivery quantity for scale-out.
         self.min_adjustment_value = min_adjustment_value
-        # The name of the rule. This parameter is required and cannot be an empty string.
+        # The rule name. This parameter is required and cannot be an empty string.
         # 
         # This parameter is required.
         self.rule_name = rule_name
-        # The configurations for time-based scaling.
+        # The time-based scaling description.
+        # <p>
         self.time_trigger = time_trigger
-        # The type of the scaling rule. This parameter is required. Valid values:
-        # 
+        # The scaling rule type. This parameter is required. Valid values:
         # - TIME_TRIGGER: time-based scaling.
-        # 
         # - METRICS_TRIGGER: load-based scaling.
         # 
         # This parameter is required.

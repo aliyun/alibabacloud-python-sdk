@@ -10,11 +10,11 @@ class DiskSize(DaraModel):
         category: str = None,
         size: int = None,
     ):
-        # 磁盘类型。
+        # The cloud disk type.
         # 
         # This parameter is required.
         self.category = category
-        # 单位GB。
+        # The cloud disk size in GB.
         self.size = size
 
     def validate(self):

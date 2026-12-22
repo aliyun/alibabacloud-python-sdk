@@ -12,19 +12,19 @@ class GetDoctorHBaseRegionRequest(DaraModel):
         hbase_region_id: str = None,
         region_id: str = None,
     ):
-        # Cluster ID.
+        # The cluster ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # Date.
+        # The date in YYYY-MM-DD format.
         # 
         # This parameter is required.
         self.date_time = date_time
-        # Region ID.
+        # The region ID.
         # 
         # This parameter is required.
         self.hbase_region_id = hbase_region_id
-        # Region ID.
+        # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id

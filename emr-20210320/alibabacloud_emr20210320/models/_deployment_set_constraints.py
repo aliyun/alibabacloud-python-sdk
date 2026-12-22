@@ -15,12 +15,13 @@ class DeploymentSetConstraints(DaraModel):
         replacement_strategy: main_models.ReplacementStrategy = None,
         values: List[str] = None,
     ):
-        # 默认值。
+        # The default value.
         self.default_value = default_value
+        # Specifies whether the deployment set constraint policy is enabled. Valid values: ENABLED and DISABLED.
         self.enable_state = enable_state
-        # 替换策略。
+        # The replacement strategy.
         self.replacement_strategy = replacement_strategy
-        # 枚举值。
+        # The enumeration values.
         self.values = values
 
     def validate(self):

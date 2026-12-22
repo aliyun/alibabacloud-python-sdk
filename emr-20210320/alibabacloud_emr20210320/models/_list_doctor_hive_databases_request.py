@@ -22,24 +22,25 @@ class ListDoctorHiveDatabasesRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The database names.
+        # The list of database names.
         self.database_names = database_names
-        # The query date.
+        # The date. Format: YYYY-MM-DD.
         # 
         # This parameter is required.
         self.date_time = date_time
-        # The maximum number of entries to return on each page.
+        # The maximum number of records to retrieve at a time.
         self.max_results = max_results
-        # The pagination token that is used in the request to retrieve a new page of results.
+        # The token that indicates the starting position for reading.
         self.next_token = next_token
-        # The basis on which you want to sort the query results. Valid values:
+        # The sort criterion. Valid values:
         # 
-        # *   tableCount: the number of tables
+        # - tableCount: The number of tables.
         self.order_by = order_by
-        # The order in which you want to sort the query results. Valid values:
+        # The sort order. Valid values:
         # 
-        # *   ASC: in ascending order
-        # *   DESC: in descending order
+        # - ASC: Ascending order.
+        # 
+        # - DESC: Descending order.
         self.order_type = order_type
         # The region ID.
         # 

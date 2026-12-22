@@ -12,9 +12,9 @@ class ConfigEffectActions(DaraModel):
         config_effect_action: str = None,
         config_files: List[str] = None,
     ):
-        # 配置生效动作。
+        # The configuration effective action.
         self.config_effect_action = config_effect_action
-        # 配置生效配置文件。
+        # The effective configuration files.
         self.config_files = config_files
 
     def validate(self):

@@ -10,31 +10,20 @@ class NodeGroupStateChangeReason(DaraModel):
         code: str = None,
         message: str = None,
     ):
-        # The status code for the state change. Valid values include:
-        # 
-        # - `UserRequest`: A user request triggered the change.
-        # 
-        # - `OutOfStock`: The requested ECS instance type is out of stock.
-        # 
-        # - `NotAuthorized`: The request lacks the required permissions.
-        # 
-        # - `QuotaExceeded`: The request exceeds the resource quota.
-        # 
-        # - `OperationDenied`: The system denied the operation.
-        # 
-        # - `AccountException`: An account exception occurred.
-        # 
-        # - `NodeFailure`: An ECS node failed.
-        # 
-        # - `BootstrapFailure`: The bootstrap process failed.
-        # 
-        # - `ValidationFail`: The request parameters failed validation.
-        # 
-        # - `ServiceFailure`: A dependent service failed.
-        # 
-        # - `InternalError`: An unexpected internal error occurred.
+        # The status code. Valid values:
+        # - UserRequest: The change is triggered by a user request.
+        # - OutOfStock: The requested ECS instance type is out of stock.
+        # - NotAuthorized: You are not authorized.
+        # - QuotaExceeded: The quota is exceeded.
+        # - OperationDenied: The operation is denied.
+        # - AccountException: An account exception occurred.
+        # - NodeFailure: An ECS node failure occurred.
+        # - BootstrapFailure: The bootstrap failed.
+        # - ValidationFail: Business logic validation failed.
+        # - ServiceFailure: A dependent service failed.
+        # - InternalError: An internal error occurred.
         self.code = code
-        # A human-readable message that provides details about the state change.
+        # The detailed description of the status change.
         self.message = message
 
     def validate(self):

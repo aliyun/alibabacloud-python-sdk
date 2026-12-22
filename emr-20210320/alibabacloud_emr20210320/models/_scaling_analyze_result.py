@@ -12,13 +12,13 @@ class ScalingAnalyzeResult(DaraModel):
         release_cores: int = None,
         reserved_cores: int = None,
     ):
-        # 实际资源利用率。
+        # The actual resource utilization.
         self.actual_usage = actual_usage
-        # 理想资源用量。
+        # The ideal resource usage.
         self.ideal_usage = ideal_usage
-        # 固定资源释放核数（非master）core。
+        # The number of released cores for fixed resources (non-master).
         self.release_cores = release_cores
-        # 固定资源保留核数（非master）core。
+        # The number of reserved cores for fixed resources (non-master).
         self.reserved_cores = reserved_cores
 
     def validate(self):

@@ -22,70 +22,71 @@ class ListDoctorHiveTablesRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.
+        # The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.
         # 
         # This parameter is required.
         self.date_time = date_time
-        # The maximum number of entries to return on each page.
+        # The maximum number of records to return in a single request.
         self.max_results = max_results
-        # The pagination token that is used in the request to retrieve a new page of results.
+        # The pagination token that specifies the starting position for the next query.
         self.next_token = next_token
-        # The basis on which you want to sort the query results. Valid values:
+        # The sort criterion. Valid values:
         # 
-        # *   partitionNum: the number of partitions.
-        # *   totalFileCount: the total number of files.
-        # *   largeFileCount: the number of large files. Large files are those with a size greater than 1 GB.
-        # *   mediumFileCount: the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
-        # *   smallFileCount: the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
-        # *   tinyFileCount: the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
-        # *   emptyFileCount: the number of empty files. Empty files are those with a size of 0 MB.
-        # *   largeFileRatio: the proportion of large files. Large files are those with a size greater than 1 GB.
-        # *   mediumFileRatio: the proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
-        # *   smallFileRatio: the proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
-        # *   tinyFileRatio: the proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
-        # *   emptyFileRatio: the proportion of empty files. Empty files are those with a size of 0 MB.
-        # *   hotDataSize: the amount of hot data. Hot data refers to data that is accessed in previous seven days.
-        # *   WarmDataSize: the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
-        # *   coldDataSize: the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
-        # *   freezeDataSize: the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
-        # *   totalDataSize: the total amount of data.
-        # *   hotDataRatio: the proportion of hot data. Hot data refers to data that is accessed in previous seven days.
-        # *   WarmDataRatio: the proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
-        # *   coldDataRatio: the proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
-        # *   freezeDataRatio: the proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
-        # *   totalFileDayGrowthCount: the daily increment of the total number of files.
-        # *   largeFileDayGrowthCount: the daily increment of the number of large files. Large files are those with a size greater than 1 GB.
-        # *   mediumFileDayGrowthCount: the daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
-        # *   smallFileDayGrowthCount: the daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
-        # *   tinyFileDayGrowthCount: the daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
-        # *   emptyFileDayGrowthCount: the daily increment of the number of empty files. Empty files are those with a size of 0 MB.
-        # *   hotDataDayGrowthSize: the daily increment of the amount of hot data. Hot data refers to data that is accessed in previous seven days.
-        # *   warmDataDayGrowthSize: the daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
-        # *   coldDataDayGrowthSize: the daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
-        # *   freezeDataDayGrowthSize: the daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
-        # *   totalDataDayGrowthSize: the daily increment of the amount of total data.
-        # *   totalFileCountDayGrowthRatio: the day-to-day growth rate of the total number of files.
-        # *   largeFileCountDayGrowthRatio: the day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.
-        # *   mediumFileCountDayGrowthRatio: the day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
-        # *   smallFileCountDayGrowthRatio: the day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
-        # *   tinyFileCountDayGrowthRatio: the day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
-        # *   emptyFileCountDayGrowthRatio: the day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.
-        # *   hotDataSizeDayGrowthRatio: the day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in previous seven days.
-        # *   warmDataSizeDayGrowthRatio: the day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
-        # *   coldDataSizeDayGrowthRatio: the day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
-        # *   freezeDataSizeDayGrowthRatio: the day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
-        # *   totalDataSizeDayGrowthRatio: the day-to-day growth rate of the total amount of data.
+        # - partitionNum: the number of partitions.
+        # - totalFileCount: the total number of files.
+        # - largeFileCount: the number of large files. A large file is larger than 1 GB in size.
+        # - mediumFileCount: the number of medium files. A medium file is 128 MB to 1 GB in size.
+        # - smallFileCount: the number of small files. A small file is 10 MB to 128 MB in size.
+        # - tinyFileCount: the number of tiny files. A tiny file is larger than 0 MB and smaller than 10 MB in size.
+        # - emptyFileCount: the number of empty files. An empty file is 0 MB in size.
+        # - largeFileRatio: the proportion of large files. A large file is larger than 1 GB in size.
+        # - mediumFileRatio: the proportion of medium files. A medium file is 128 MB to 1 GB in size.
+        # - smallFileRatio: the proportion of small files. A small file is 10 MB to 128 MB in size.
+        # - tinyFileRatio: the proportion of tiny files. A tiny file is larger than 0 MB and smaller than 10 MB in size.
+        # - emptyFileRatio: the proportion of empty files. An empty file is 0 MB in size.
+        # - hotDataSize: the size of hot data. Hot data refers to data accessed within the last 7 days.
+        # - warmDataSize: the size of warm data. Warm data refers to data not accessed within the last 7 days but accessed within the last 30 days.
+        # - coldDataSize: the size of cold data. Cold data refers to data not accessed within the last 30 days but accessed within the last 90 days.
+        # - freezeDataSize: the size of frozen data. Frozen data refers to data not accessed within the last 90 days.
+        # - totalDataSize: the total data size.
+        # - hotDataRatio: the proportion of hot data. Hot data refers to data accessed within the last 7 days.
+        # - warmDataRatio: the proportion of warm data. Warm data refers to data not accessed within the last 7 days but accessed within the last 30 days.
+        # - coldDataRatio: the proportion of cold data. Cold data refers to data not accessed within the last 30 days but accessed within the last 90 days.
+        # - freezeDataRatio: the proportion of frozen data. Frozen data refers to data not accessed within the last 90 days.
+        # - totalFileDayGrowthCount: the daily increment of the total number of files.
+        # - largeFileDayGrowthCount: the daily increment of the number of large files. A large file is larger than 1 GB in size.
+        # - mediumFileDayGrowthCount: the daily increment of the number of medium files. A medium file is 128 MB to 1 GB in size.
+        # - smallFileDayGrowthCount: the daily increment of the number of small files. A small file is 10 MB to 128 MB in size.
+        # - tinyFileDayGrowthCount: the daily increment of the number of tiny files. A tiny file is larger than 0 MB and smaller than 10 MB in size.
+        # - emptyFileDayGrowthCount: the daily increment of the number of empty files. An empty file is 0 MB in size.
+        # - hotDataDayGrowthSize: the daily increment of the hot data size. Hot data refers to data accessed within the last 7 days.
+        # - warmDataDayGrowthSize: the daily increment of the warm data size. Warm data refers to data not accessed within the last 7 days but accessed within the last 30 days.
+        # - coldDataDayGrowthSize: the daily increment of the cold data size. Cold data refers to data not accessed within the last 30 days but accessed within the last 90 days.
+        # - freezeDataDayGrowthSize: the daily increment of the frozen data size. Frozen data refers to data not accessed within the last 90 days.
+        # - totalDataDayGrowthSize: the daily increment of the total data size.
+        # - totalFileCountDayGrowthRatio: the day-over-day growth rate of the total number of files.
+        # - largeFileCountDayGrowthRatio: the day-over-day growth rate of the number of large files. A large file is larger than 1 GB in size.
+        # - mediumFileCountDayGrowthRatio: the day-over-day growth rate of the number of medium files. A medium file is 128 MB to 1 GB in size.
+        # - smallFileCountDayGrowthRatio: the day-over-day growth rate of the number of small files. A small file is 10 MB to 128 MB in size.
+        # - tinyFileCountDayGrowthRatio: the day-over-day growth rate of the number of tiny files. A tiny file is larger than 0 MB and smaller than 10 MB in size.
+        # - emptyFileCountDayGrowthRatio: the day-over-day growth rate of the number of empty files. An empty file is 0 MB in size.
+        # - hotDataSizeDayGrowthRatio: the day-over-day growth rate of the hot data size. Hot data refers to data accessed within the last 7 days.
+        # - warmDataSizeDayGrowthRatio: the day-over-day growth rate of the warm data size. Warm data refers to data not accessed within the last 7 days but accessed within the last 30 days.
+        # - coldDataSizeDayGrowthRatio: the day-over-day growth rate of the cold data size. Cold data refers to data not accessed within the last 30 days but accessed within the last 90 days.
+        # - freezeDataSizeDayGrowthRatio: the day-over-day growth rate of the frozen data size. Frozen data refers to data not accessed within the last 90 days.
+        # - totalDataSizeDayGrowthRatio: the day-over-day growth rate of the total data size.
         self.order_by = order_by
-        # The order in which you want to sort the query results. Valid value:
+        # The sort order. Valid values:
         # 
-        # *   ASC: in ascending order
-        # *   DESC: in descending order
+        # - ASC: ascending order.
+        # 
+        # - DESC: descending order.
         self.order_type = order_type
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The table names, which are used to filter the query results.
+        # The list of table names used to filter the results.
         self.table_names = table_names
 
     def validate(self):

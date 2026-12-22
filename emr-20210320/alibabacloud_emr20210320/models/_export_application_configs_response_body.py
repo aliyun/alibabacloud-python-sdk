@@ -63,7 +63,7 @@ class ExportApplicationConfigsResponseBodyApplicationConfigs(DaraModel):
         self.application_name = application_name
         # The file name.
         self.config_file_name = config_file_name
-        # The file content. The content is Base64-encoded.
+        # The file content, encoded in Base64.
         self.content = content
 
     def validate(self):

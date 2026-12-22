@@ -18,11 +18,11 @@ class ListClustersResponseBody(DaraModel):
     ):
         # The list of clusters.
         self.clusters = clusters
-        # The number of entries returned on each page.
+        # The page size.
         self.max_results = max_results
-        # The token for the next page of results.
+        # The token for the next page.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of entries.
         self.total_count = total_count

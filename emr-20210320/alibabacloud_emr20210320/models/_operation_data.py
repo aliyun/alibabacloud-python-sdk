@@ -13,11 +13,11 @@ class OperationData(DaraModel):
         failed_refund_instance_ids: List[str] = None,
         to_be_delivered_amounts: int = None,
     ):
-        # The number of units actually delivered.
+        # actualDeliveredAmounts
         self.actual_delivered_amounts = actual_delivered_amounts
-        # The IDs of instances that could not be refunded.
+        # The list of instance IDs for which refunds failed.
         self.failed_refund_instance_ids = failed_refund_instance_ids
-        # The number of units requested.
+        # toBeDeliveredAmounts
         self.to_be_delivered_amounts = to_be_delivered_amounts
 
     def validate(self):

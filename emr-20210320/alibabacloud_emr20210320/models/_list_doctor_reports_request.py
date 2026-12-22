@@ -16,9 +16,9 @@ class ListDoctorReportsRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The number of entries to return on each page.
+        # The maximum number of records to return in a single request.
         self.max_results = max_results
-        # The pagination token that is used in the request to retrieve a new page of results.
+        # The token that indicates the position from which to start reading.
         self.next_token = next_token
         # The region ID.
         # 

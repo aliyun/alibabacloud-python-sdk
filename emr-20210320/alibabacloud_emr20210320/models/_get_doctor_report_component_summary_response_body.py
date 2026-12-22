@@ -11,9 +11,9 @@ class GetDoctorReportComponentSummaryResponseBody(DaraModel):
         data: main_models.GetDoctorReportComponentSummaryResponseBodyData = None,
         request_id: str = None,
     ):
-        # The content of the report.
+        # The report content.
         self.data = data
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -51,11 +51,11 @@ class GetDoctorReportComponentSummaryResponseBodyData(DaraModel):
         suggestion: str = None,
         summary: str = None,
     ):
-        # Score.
+        # The score.
         self.score = score
-        # Optimization suggestions.
+        # The optimization suggestions.
         self.suggestion = suggestion
-        # The summary of the report.
+        # The report summary.
         self.summary = summary
 
     def validate(self):

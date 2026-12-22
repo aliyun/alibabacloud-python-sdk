@@ -16,15 +16,15 @@ class ListDoctorHiveDatabasesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The analysis results of Hive databases.
+        # The Hive batch database analysis data.
         self.data = data
-        # The maximum number of entries that are returned.
+        # The maximum number of records returned for this request.
         self.max_results = max_results
-        # A pagination token.
+        # The position of the read data.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of records that match the request conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -91,7 +91,7 @@ class ListDoctorHiveDatabasesResponseBodyData(DaraModel):
         self.analysis = analysis
         # The database name.
         self.database_name = database_name
-        # The information from the perspective of storage formats.
+        # The storage format information.
         self.formats = formats
         # The metric information.
         self.metrics = metrics
@@ -196,93 +196,93 @@ class ListDoctorHiveDatabasesResponseBodyDataMetrics(DaraModel):
         warm_data_size: main_models.ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSize = None,
         warm_data_size_day_growth_ratio: main_models.ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSizeDayGrowthRatio = None,
     ):
-        # The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+        # The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         self.cold_data_day_growth_size = cold_data_day_growth_size
-        # The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+        # The proportion of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         self.cold_data_ratio = cold_data_ratio
-        # The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+        # The size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         self.cold_data_size = cold_data_size
-        # The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+        # The day-over-day growth ratio of the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         self.cold_data_size_day_growth_ratio = cold_data_size_day_growth_ratio
-        # The number of empty files. Empty files are those with a size of 0 MB.
+        # The number of empty files. Empty files are files with a size of 0 MB.
         self.empty_file_count = empty_file_count
-        # The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.
+        # The day-over-day growth ratio of the number of empty files. Empty files refer to files that are 0 MB in size.
         self.empty_file_count_day_growth_ratio = empty_file_count_day_growth_ratio
-        # The daily increment of the number of empty files. Empty files are those with a size of 0 MB.
+        # The daily increase in the number of empty files. Empty files refer to files that are 0 MB in size.
         self.empty_file_day_growth_count = empty_file_day_growth_count
-        # The proportion of empty files. Empty files are those with a size of 0 MB.
+        # The proportion of empty files. Empty files are files with a size of 0 MB.
         self.empty_file_ratio = empty_file_ratio
-        # The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        # The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         self.freeze_data_day_growth_size = freeze_data_day_growth_size
-        # The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        # The proportion of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         self.freeze_data_ratio = freeze_data_ratio
-        # The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        # The size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         self.freeze_data_size = freeze_data_size
-        # The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        # The day-over-day growth ratio of the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         self.freeze_data_size_day_growth_ratio = freeze_data_size_day_growth_ratio
-        # The daily increment of the amount of hot data. Hot data refers to data that is accessed in recent seven days.
+        # The daily increase in the hot data size. Hot data refers to data that has been accessed within the last 7 days.
         self.hot_data_day_growth_size = hot_data_day_growth_size
-        # The proportion of hot data. Hot data refers to data that is accessed in recent seven days.
+        # The proportion of hot data. Hot data refers to data that has been accessed within the last 7 days.
         self.hot_data_ratio = hot_data_ratio
-        # The amount of hot data. Hot data refers to data that is accessed in recent seven days.
+        # The size of hot data. Hot data is data that has been accessed within the last 7 days.
         self.hot_data_size = hot_data_size
-        # The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in recent seven days.
+        # The day-over-day growth ratio of the size of hot data. Hot data refers to data that has been accessed within the last 7 days.
         self.hot_data_size_day_growth_ratio = hot_data_size_day_growth_ratio
-        # The number of large files. Large files are those with a size greater than 1 GB.
+        # The number of large files. Large files are files larger than 1 GB.
         self.large_file_count = large_file_count
-        # The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.
+        # The day-over-day growth ratio of the number of large files. Large files refer to files larger than 1 GB.
         self.large_file_count_day_growth_ratio = large_file_count_day_growth_ratio
-        # The daily increment of the number of large files. Large files are those with a size greater than 1 GB.
+        # The daily increase in the number of large files. Large files refer to files larger than 1 GB.
         self.large_file_day_growth_count = large_file_day_growth_count
-        # The proportion of large files. Large files are those with a size greater than 1 GB.
+        # The proportion of large files. Large files are files larger than 1 GB.
         self.large_file_ratio = large_file_ratio
-        # The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        # The number of medium files. Medium files are files between 128 MB and 1 GB in size.
         self.medium_file_count = medium_file_count
-        # The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        # The day-over-day growth ratio of the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.
         self.medium_file_count_day_growth_ratio = medium_file_count_day_growth_ratio
-        # The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        # The daily increase in the number of medium files. Medium files refer to files larger than 128 MB and smaller than 1 GB.
         self.medium_file_day_growth_count = medium_file_day_growth_count
-        # The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        # The proportion of medium files. Medium files are files between 128 MB and 1 GB in size.
         self.medium_file_ratio = medium_file_ratio
         # The number of partitions.
         self.partition_num = partition_num
-        # The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        # The number of small files. Small files are files between 10 MB and 128 MB in size.
         self.small_file_count = small_file_count
-        # The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        # The day-over-day growth ratio of the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.
         self.small_file_count_day_growth_ratio = small_file_count_day_growth_ratio
-        # The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        # The daily increase in the number of small files. Small files refer to files larger than 10 MB and smaller than 128 MB.
         self.small_file_day_growth_count = small_file_day_growth_count
-        # The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        # The proportion of small files. Small files are files between 10 MB and 128 MB in size.
         self.small_file_ratio = small_file_ratio
         # The number of tables.
         self.table_count = table_count
-        # The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        # The number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.
         self.tiny_file_count = tiny_file_count
-        # The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        # The day-over-day growth ratio of the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.
         self.tiny_file_count_day_growth_ratio = tiny_file_count_day_growth_ratio
-        # The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        # The daily increase in the number of tiny files. Tiny files refer to files larger than 0 MB and smaller than 10 MB.
         self.tiny_file_day_growth_count = tiny_file_day_growth_count
-        # The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        # The proportion of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.
         self.tiny_file_ratio = tiny_file_ratio
-        # The daily increment of the total data volume.
+        # The daily increment in the size of total data.
         self.total_data_day_growth_size = total_data_day_growth_size
-        # The total amount of data.
+        # The total data size.
         self.total_data_size = total_data_size
-        # The day-to-day growth rate of the total data volume.
+        # The day-over-day growth ratio of the total data size.
         self.total_data_size_day_growth_ratio = total_data_size_day_growth_ratio
         # The total number of files.
         self.total_file_count = total_file_count
-        # The day-to-day growth rate of the total number of files.
+        # The day-over-day growth ratio of the total number of files.
         self.total_file_count_day_growth_ratio = total_file_count_day_growth_ratio
-        # The daily increment of the total number of files.
+        # The daily increase in the total number of files.
         self.total_file_day_growth_count = total_file_day_growth_count
-        # The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+        # The daily increase in the warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         self.warm_data_day_growth_size = warm_data_day_growth_size
-        # The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+        # The proportion of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         self.warm_data_ratio = warm_data_ratio
-        # The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+        # The size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         self.warm_data_size = warm_data_size
-        # The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+        # The day-over-day growth ratio of the size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         self.warm_data_size_day_growth_ratio = warm_data_size_day_growth_ratio
 
     def validate(self):
@@ -702,13 +702,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSizeDayGrowthRatio(D
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -757,13 +757,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -812,13 +812,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataRatio(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -867,13 +867,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataDayGrowthSize(DaraMo
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -922,13 +922,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileDayGrowthCount(Dara
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -977,13 +977,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCountDayGrowthRatio
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1032,13 +1032,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1087,13 +1087,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSizeDayGrowthRatio(
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1142,13 +1142,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1197,13 +1197,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataDayGrowthSize(DaraM
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1252,13 +1252,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileRatio(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1307,13 +1307,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileDayGrowthCount(DaraM
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1362,13 +1362,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCountDayGrowthRatio(
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1417,13 +1417,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1472,13 +1472,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsTableCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1527,13 +1527,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileRatio(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1582,13 +1582,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileDayGrowthCount(Dara
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1637,13 +1637,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCountDayGrowthRatio
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1692,13 +1692,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1747,13 +1747,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsPartitionNum(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1802,13 +1802,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileRatio(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1857,13 +1857,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileDayGrowthCount(Dar
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1912,13 +1912,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCountDayGrowthRati
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1967,13 +1967,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2022,13 +2022,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileRatio(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2077,13 +2077,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileDayGrowthCount(Dara
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2132,13 +2132,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCountDayGrowthRatio
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2187,13 +2187,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2242,13 +2242,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSizeDayGrowthRatio(Da
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2297,13 +2297,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2352,13 +2352,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataRatio(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2407,13 +2407,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataDayGrowthSize(DaraMod
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2462,13 +2462,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSizeDayGrowthRatio
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2517,13 +2517,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2572,13 +2572,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataRatio(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2627,13 +2627,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataDayGrowthSize(Dara
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2682,13 +2682,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileRatio(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2737,13 +2737,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileDayGrowthCount(Dara
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2792,13 +2792,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCountDayGrowthRatio
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2847,13 +2847,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2902,13 +2902,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSizeDayGrowthRatio(D
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -2957,13 +2957,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -3012,13 +3012,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataRatio(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -3067,13 +3067,13 @@ class ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataDayGrowthSize(DaraMo
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -3124,17 +3124,17 @@ class ListDoctorHiveDatabasesResponseBodyDataFormats(DaraModel):
         format_size_day_growth_ratio: float = None,
         format_size_unit: str = None,
     ):
-        # The daily increment of storage format-specific data.
+        # The daily increment of the data volume for the format.
         self.format_day_growth_size = format_day_growth_size
-        # The name of the storage format.
+        # The storage format name.
         self.format_name = format_name
-        # The proportion of data in a specific storage format.
+        # The proportion of the format.
         self.format_ratio = format_ratio
-        # The amount of storage format-specific data.
+        # The data volume of the format.
         self.format_size = format_size
-        # The day-to-day growth rate of storage format-specific data.
+        # The day-over-day growth rate of the data volume for the format.
         self.format_size_day_growth_ratio = format_size_day_growth_ratio
-        # The unit of the amount of storage format-specific data.
+        # The unit of the data volume for the format.
         self.format_size_unit = format_size_unit
 
     def validate(self):
@@ -3195,11 +3195,11 @@ class ListDoctorHiveDatabasesResponseBodyDataAnalysis(DaraModel):
         hive_frequency_score: int = None,
         hive_score: int = None,
     ):
-        # The score for the distribution of files of different sizes stored in the Hive database.
+        # The file size score of the Hive database.
         self.hive_distribution_score = hive_distribution_score
-        # The score for the distribution of files stored in different formats in the Hive database.
+        # The format score of the Hive database.
         self.hive_format_score = hive_format_score
-        # The score for the access frequency of the Hive database.
+        # The access frequency score of the Hive database.
         self.hive_frequency_score = hive_frequency_score
         # The overall score of the Hive database.
         self.hive_score = hive_score

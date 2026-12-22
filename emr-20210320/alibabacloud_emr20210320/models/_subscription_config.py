@@ -13,25 +13,22 @@ class SubscriptionConfig(DaraModel):
         payment_duration: int = None,
         payment_duration_unit: str = None,
     ):
-        # Specifies whether auto-renewal is enabled. Valid values:
-        # 
-        # - true: Auto-renewal is enabled.
-        # 
-        # - false: Auto-renewal is disabled (default).
+        # The auto-renewal setting. Valid values:
+        # - true: Enables auto-renewal.
+        # - false: Disables auto-renewal.
+        # Default value: false.
         self.auto_renew = auto_renew
-        # The auto-renewal duration. This parameter takes effect only when AutoRenew is set to true. When AutoRenewDurationUnit is Month, valid values are: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+        # The auto-renewal duration. This parameter takes effect when AutoRenew is set to true. When AutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
         self.auto_renew_duration = auto_renew_duration
-        # The auto-renewal duration unit. Valid value:
-        # 
-        # - Month
+        # The auto-renewal duration unit. Valid values:
+        # - Month: month
         self.auto_renew_duration_unit = auto_renew_duration_unit
-        # The payment duration. When PaymentDurationUnit is Month, valid values are: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+        # The payment duration. When PaymentDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
         # 
         # This parameter is required.
         self.payment_duration = payment_duration
-        # The payment duration unit. Valid value:
-        # 
-        # - Month
+        # The payment duration unit. Valid values:
+        # - Month: month
         # 
         # This parameter is required.
         self.payment_duration_unit = payment_duration_unit

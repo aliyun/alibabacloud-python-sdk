@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_emr20210320 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -21,6 +22,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'Emr'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'cn-beijing': 'emr.aliyuncs.com',
@@ -64,22 +68,7 @@ class Client(OpenApiClient):
             'cn-zhangjiakou-na62-a01': 'emr.aliyuncs.com',
             'cn-zhengzhou-nebula-1': 'emr.aliyuncs.com',
             'eu-west-1-oxs': 'emr.aliyuncs.com',
-            'rus-west-1-pop': 'emr.aliyuncs.com',
-            'us-east-1': 'emr.us-east-1.aliyuncs.com',
-            'me-east-1': 'emr.me-east-1.aliyuncs.com',
-            'me-central-1': 'emr.me-central-1.aliyuncs.com',
-            'eu-west-1': 'emr.eu-west-1.aliyuncs.com',
-            'eu-central-1': 'emr.eu-central-1.aliyuncs.com',
-            'cn-zhangjiakou': 'emr.cn-zhangjiakou.aliyuncs.com',
-            'cn-wulanchabu': 'emr.cn-wulanchabu.aliyuncs.com',
-            'cn-qingdao': 'emr.cn-qingdao.aliyuncs.com',
-            'cn-huhehaote': 'emr.cn-huhehaote.aliyuncs.com',
-            'cn-hongkong': 'emr.cn-hongkong.aliyuncs.com',
-            'cn-heyuan-acdr-1': 'emr.cn-heyuan-acdr-1.aliyuncs.com',
-            'cn-chengdu': 'emr.cn-chengdu.aliyuncs.com',
-            'ap-southeast-5': 'emr.ap-southeast-5.aliyuncs.com',
-            'ap-southeast-3': 'emr.ap-southeast-3.aliyuncs.com',
-            'ap-northeast-1': 'emr.ap-northeast-1.aliyuncs.com'
+            'rus-west-1-pop': 'emr.aliyuncs.com'
         }
         self.check_config(config)
         self._endpoint = self.get_endpoint('emr', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -5221,6 +5210,132 @@ class Client(OpenApiClient):
     ) -> main_models.ListNodesResponse:
         runtime = RuntimeOptions()
         return await self.list_nodes_with_options_async(request, runtime)
+
+    def list_operations_with_options(
+        self,
+        request: main_models.ListOperationsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListOperationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cluster_id):
+            query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.operate_user_id):
+            query['OperateUserId'] = request.operate_user_id
+        if not DaraCore.is_null(request.operation_ids):
+            query['OperationIds'] = request.operation_ids
+        if not DaraCore.is_null(request.operation_state):
+            query['OperationState'] = request.operation_state
+        if not DaraCore.is_null(request.operation_states):
+            query['OperationStates'] = request.operation_states
+        if not DaraCore.is_null(request.operation_type):
+            query['OperationType'] = request.operation_type
+        if not DaraCore.is_null(request.parent_activity_id):
+            query['ParentActivityId'] = request.parent_activity_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.status_summary):
+            query['StatusSummary'] = request.status_summary
+        if not DaraCore.is_null(request.tags):
+            query['Tags'] = request.tags
+        if not DaraCore.is_null(request.target_resource_type):
+            query['TargetResourceType'] = request.target_resource_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListOperations',
+            version = '2021-03-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListOperationsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_operations_with_options_async(
+        self,
+        request: main_models.ListOperationsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListOperationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cluster_id):
+            query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.operate_user_id):
+            query['OperateUserId'] = request.operate_user_id
+        if not DaraCore.is_null(request.operation_ids):
+            query['OperationIds'] = request.operation_ids
+        if not DaraCore.is_null(request.operation_state):
+            query['OperationState'] = request.operation_state
+        if not DaraCore.is_null(request.operation_states):
+            query['OperationStates'] = request.operation_states
+        if not DaraCore.is_null(request.operation_type):
+            query['OperationType'] = request.operation_type
+        if not DaraCore.is_null(request.parent_activity_id):
+            query['ParentActivityId'] = request.parent_activity_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.status_summary):
+            query['StatusSummary'] = request.status_summary
+        if not DaraCore.is_null(request.tags):
+            query['Tags'] = request.tags
+        if not DaraCore.is_null(request.target_resource_type):
+            query['TargetResourceType'] = request.target_resource_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListOperations',
+            version = '2021-03-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListOperationsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_operations(
+        self,
+        request: main_models.ListOperationsRequest,
+    ) -> main_models.ListOperationsResponse:
+        runtime = RuntimeOptions()
+        return self.list_operations_with_options(request, runtime)
+
+    async def list_operations_async(
+        self,
+        request: main_models.ListOperationsRequest,
+    ) -> main_models.ListOperationsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_operations_with_options_async(request, runtime)
 
     def list_release_versions_with_options(
         self,

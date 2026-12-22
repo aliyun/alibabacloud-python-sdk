@@ -11,15 +11,15 @@ class CostOptimizedConfig(DaraModel):
         on_demand_percentage_above_base_capacity: int = None,
         spot_instance_pools: int = None,
     ):
-        # The minimum number of pay-as-you-go instances that are required for the node group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, pay-as-you-go instances are preferentially created.
+        # The minimum number of pay-as-you-go instances required by the node group. Valid values: 0 to 1000. When the number of pay-as-you-go instances is less than this value, pay-as-you-go instances are prioritized.
         # 
         # This parameter is required.
         self.on_demand_base_capacity = on_demand_base_capacity
-        # The percentage of pay-as-you-go instances among the instances that exceed the number specified by the OnDemandBaseCapacity parameter for the node group. Valid values: 0 to 100.
+        # The percentage of pay-as-you-go instances among the excess instances after the node group meets the minimum pay-as-you-go instance requirement specified by OnDemandBaseCapacity. Valid values: 0 to 100.
         # 
         # This parameter is required.
         self.on_demand_percentage_above_base_capacity = on_demand_percentage_above_base_capacity
-        # The number of instance types that are specified. Preemptible instances of multiple instance types that are provided at the lowest price are evenly created in the scaling group. Valid values: 0 to 10.
+        # The number of available instance types. The scaling group evenly creates spot instances across multiple instance types with the lowest cost. Valid values: 0 to 10.
         # 
         # This parameter is required.
         self.spot_instance_pools = spot_instance_pools

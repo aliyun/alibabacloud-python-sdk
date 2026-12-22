@@ -16,15 +16,15 @@ class ListDoctorComputeSummaryResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The details of resource usage.
+        # The details of the resources.
         self.data = data
-        # The maximum number of entries that are returned.
+        # The maximum number of records returned in the current request.
         self.max_results = max_results
-        # A pagination token.
+        # The token that indicates the position of the returned data.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of records that meet the conditions of the current request.
         self.total_count = total_count
 
     def validate(self):
@@ -86,11 +86,11 @@ class ListDoctorComputeSummaryResponseBodyData(DaraModel):
         component_name: str = None,
         metrics: main_models.ListDoctorComputeSummaryResponseBodyDataMetrics = None,
     ):
-        # The resource analysis results.
+        # The resource analysis.
         self.analysis = analysis
-        # The name of the resource whose details are obtained based on the value of ComponentTypes. For example, if the value of ComponentTypes is Queue, the value of this parameter is a queue, such as DW.
+        # The resource details obtained based on ComponentTypes. For example, if ComponentTypes is set to Queue, this parameter corresponds to the name of a specific queue, such as the DW queue.
         self.component_name = component_name
-        # The metric information.
+        # The metric data.
         self.metrics = metrics
 
     def validate(self):
@@ -142,21 +142,21 @@ class ListDoctorComputeSummaryResponseBodyDataMetrics(DaraModel):
         vcore_utilization: main_models.ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization = None,
         write_size: main_models.ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize = None,
     ):
-        # The total memory consumption over time in seconds.
+        # The total memory usage of the resource.
         self.mem_seconds = mem_seconds
-        # The day-to-day growth rate of the total memory consumption over time in seconds.
+        # The day-over-day growth ratio of the total memory usage of the resource.
         self.mem_seconds_day_growth_ratio = mem_seconds_day_growth_ratio
-        # The average memory usage.
+        # The average memory utilization of the resource.
         self.mem_utilization = mem_utilization
-        # The total amount of data read from the file system.
+        # The total amount of data read from the file system by the resource.
         self.read_size = read_size
-        # The total CPU consumption over time in seconds.
+        # The total CPU usage of the resource.
         self.vcore_seconds = vcore_seconds
-        # The day-to-day growth rate of the total CPU consumption over time in seconds.
+        # The day-over-day growth ratio of the total CPU usage of the resource.
         self.vcore_seconds_day_growth_ratio = vcore_seconds_day_growth_ratio
-        # The average CPU utilization. The meaning is the same as the %CPU parameter in the output of the top command in Linux.
+        # The average CPU utilization of the resource. This is equivalent to %CPU in Linux Top.
         self.vcore_utilization = vcore_utilization
-        # The total amount of data written to the file system.
+        # The total amount of data written to the file system by the resource.
         self.write_size = write_size
 
     def validate(self):
@@ -252,13 +252,13 @@ class ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -307,13 +307,13 @@ class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization(DaraModel)
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -362,13 +362,13 @@ class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowthRatio(
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -417,13 +417,13 @@ class ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -472,13 +472,13 @@ class ListDoctorComputeSummaryResponseBodyDataMetricsReadSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -527,13 +527,13 @@ class ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -582,13 +582,13 @@ class ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthRatio(Da
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -637,13 +637,13 @@ class ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -698,9 +698,9 @@ class ListDoctorComputeSummaryResponseBodyDataAnalysis(DaraModel):
         self.healthy_job_count = healthy_job_count
         # The total number of jobs that require attention.
         self.need_attention_job_count = need_attention_job_count
-        # The score for jobs.
+        # The resource job score.
         self.score = score
-        # The day-to-day growth rate of the score for jobs.
+        # The day-over-day growth ratio of the resource job score.
         self.score_day_growth_ratio = score_day_growth_ratio
         # The total number of sub-healthy jobs.
         self.sub_healthy_job_count = sub_healthy_job_count

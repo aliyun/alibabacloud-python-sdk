@@ -19,58 +19,42 @@ class InstanceType(DaraModel):
     ):
         # The CPU architecture. Valid values:
         # 
-        # - `X86`: X86 architecture.
-        # 
-        # - `ARM`: ARM architecture.
+        # - X86: x86 architecture.
+        # - ARM: ARM architecture.
         self.cpu_architecture = cpu_architecture
-        # The number of vCPUs.
+        # The number of vCPU cores.
         self.cpu_core = cpu_core
-        # The instance category. Valid values:
-        # 
-        # - `General-purpose`: A general-purpose instance type.
-        # 
-        # - `Compute-optimized`: A compute-optimized instance type.
-        # 
-        # - `Memory-optimized`: A memory-optimized instance type.
-        # 
-        # - `Big data`: A big data instance type.
-        # 
-        # - `Local SSDs`: A local SSD instance type.
-        # 
-        # - `High Clock Speed`: A high clock speed instance type.
-        # 
-        # - `Enhanced`: An enhanced instance type.
-        # 
-        # - `Shared`: A shared instance type.
-        # 
-        # - `Compute-optimized with GPU`: A compute-optimized instance type with GPUs.
-        # 
-        # - `Visual Compute-optimized`: A visual compute-optimized instance type.
-        # 
-        # - `Heterogeneous Service`: A heterogeneous service instance type.
-        # 
-        # - `Compute-optimized with FPGA`: A compute-optimized instance type with FPGAs.
-        # 
-        # - `Compute-optimized with NPU`: A compute-optimized instance type with NPUs.
-        # 
-        # - `ECS Bare Metal`: An ECS Bare Metal instance.
-        # 
-        # - `Super Computing Cluster`: A supercomputing cluster instance type.
+        # The instance type category. Valid values:
+        # - General-purpose: General-purpose.
+        # - Compute-optimized: Compute-optimized.
+        # - Memory-optimized: Memory-optimized.
+        # - Big data: Big data.
+        # - Local SSDs: Local SSD.
+        # - High Clock Speed: High frequency.
+        # - Enhanced: Enhanced.
+        # - Shared: Shared.
+        # - Compute-optimized with GPU: GPU computing.
+        # - Visual Compute-optimized: Visual compute-optimized.
+        # - Heterogeneous Service: Heterogeneous service.
+        # - Compute-optimized with FPGA: FPGA-accelerated compute-optimized.
+        # - Compute-optimized with NPU: NPU-accelerated compute-optimized.
+        # - ECS Bare Metal: Elastic Compute Service Bare Metal Server.
+        # - Super Computing Cluster: Super Computing Cluster.
         self.instance_category = instance_category
-        # The ECS instance type. For more information, see [Instance type families](https://help.aliyun.com/document_detail/25378.html).
+        # The ECS instance type. For more information, see ECS [instance families](https://help.aliyun.com/document_detail/25378.html).
         self.instance_type = instance_type
-        # The instance type family. For valid values, see the ECS documentation for [DescribeInstanceTypeFamilies](https://help.aliyun.com/document_detail/25621.html).
+        # The instance type family to which the instance type belongs. For valid values, see the ECS documentation [DescribeInstanceTypeFamilies](https://help.aliyun.com/document_detail/25621.html).
         self.instance_type_family = instance_type_family
         # The number of local disks attached to the instance.
         self.local_storage_amount = local_storage_amount
-        # The capacity of each local disk attached to the instance, in GiB.
+        # The capacity of a single local disk attached to the instance. Unit: GiB.
         self.local_storage_capacity = local_storage_capacity
+        # The modification type of the instance type compared to the original instance type. A value of UPGRADE indicates an upgrade, and a value of DOWNGRADE indicates a downgrade.
         self.modify_type = modify_type
         # Specifies whether the instance type is I/O optimized. Valid values:
         # 
-        # - `true`: The instance type is I/O optimized.
-        # 
-        # - `false`: The instance type is not I/O optimized.
+        # - true: I/O optimized.
+        # - false: Not I/O optimized.
         self.optimized = optimized
 
     def validate(self):

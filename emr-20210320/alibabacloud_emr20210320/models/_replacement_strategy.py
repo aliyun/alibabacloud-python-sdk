@@ -12,6 +12,7 @@ class ReplacementStrategy(DaraModel):
         self,
         instance_categories: List[main_models.InstanceCategory] = None,
     ):
+        # The list of instance categories available for the replacement policy.
         self.instance_categories = instance_categories
 
     def validate(self):

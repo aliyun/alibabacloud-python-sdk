@@ -16,15 +16,15 @@ class ListDoctorHiveTablesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The analysis results of Hive tables.
+        # The Hive batch table analysis data.
         self.data = data
-        # The maximum number of entries that are returned.
+        # The maximum number of records returned for this request.
         self.max_results = max_results
-        # A pagination token.
+        # The position of the data read.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of records that meet the request conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -90,13 +90,13 @@ class ListDoctorHiveTablesResponseBodyData(DaraModel):
     ):
         # The analysis results.
         self.analysis = analysis
-        # The table format information.
+        # The table format data.
         self.formats = formats
         # The metric information.
         self.metrics = metrics
         # The owner.
         self.owner = owner
-        # The table name. The table name must follow the naming rule in Hive. A name in the {Database name.Table name} format uniquely identifies a table.
+        # The table name. The table name follows the standard Hive syntax and is uniquely identified in the {database_name.table_name} format.
         self.table_name = table_name
 
     def validate(self):
@@ -204,91 +204,91 @@ class ListDoctorHiveTablesResponseBodyDataMetrics(DaraModel):
         warm_data_size: main_models.ListDoctorHiveTablesResponseBodyDataMetricsWarmDataSize = None,
         warm_data_size_day_growth_ratio: main_models.ListDoctorHiveTablesResponseBodyDataMetricsWarmDataSizeDayGrowthRatio = None,
     ):
-        # The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+        # The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         self.cold_data_day_growth_size = cold_data_day_growth_size
-        # The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+        # The size proportion of cold data. Cold data is data that has not been accessed in the past 30 days but was accessed within the past 90 days.
         self.cold_data_ratio = cold_data_ratio
-        # The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+        # The size of cold data. Cold data is data that has not been accessed in the past 30 days but was accessed within the past 90 days.
         self.cold_data_size = cold_data_size
-        # The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+        # The day-over-day growth ratio of the cold data size. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         self.cold_data_size_day_growth_ratio = cold_data_size_day_growth_ratio
-        # The number of empty files. Empty files are those with a size of 0 MB.
+        # The number of empty files. An empty file is 0 MB in size.
         self.empty_file_count = empty_file_count
-        # The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.
+        # The day-over-day growth ratio of the number of empty files. Empty files refer to files with a size of 0 MB.
         self.empty_file_count_day_growth_ratio = empty_file_count_day_growth_ratio
-        # The daily increment of the number of empty files. Empty files are those with a size of 0 MB.
+        # The daily increase in the number of empty files. Empty files are files with a size of 0 MB.
         self.empty_file_day_growth_count = empty_file_day_growth_count
-        # The proportion of empty files. Empty files are those with a size of 0 MB.
+        # The proportion of empty files. An empty file is 0 MB in size.
         self.empty_file_ratio = empty_file_ratio
-        # The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        # The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         self.freeze_data_day_growth_size = freeze_data_day_growth_size
-        # The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        # The size proportion of frozen data. Frozen data is data that has not been accessed in the past 90 days.
         self.freeze_data_ratio = freeze_data_ratio
-        # The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        # The size of frozen data. Frozen data is data that has not been accessed in the past 90 days.
         self.freeze_data_size = freeze_data_size
-        # The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        # The day-over-day growth ratio of the frozen data size. Frozen data refers to data that has not been accessed within the last 90 days.
         self.freeze_data_size_day_growth_ratio = freeze_data_size_day_growth_ratio
-        # The daily increment of the amount of hot data. Hot data refers to data that is accessed in previous seven days.
+        # The daily increase in the size of hot data. Hot data is data that has been accessed within the past 7 days.
         self.hot_data_day_growth_size = hot_data_day_growth_size
-        # The proportion of hot data. Hot data refers to data that is accessed in previous seven days.
+        # The size proportion of hot data. Hot data is data that has been accessed within the past 7 days.
         self.hot_data_ratio = hot_data_ratio
-        # The amount of hot data. Hot data refers to data that is accessed in previous seven days.
+        # The volume of hot data. Hot data is data that has been accessed within the last 7 days.
         self.hot_data_size = hot_data_size
-        # The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in previous seven days.
+        # The day-over-day growth ratio of the hot data size. Hot data refers to data that has been accessed within the last 7 days.
         self.hot_data_size_day_growth_ratio = hot_data_size_day_growth_ratio
-        # The number of large files. Large files are those with a size greater than 1 GB.
+        # The number of large files. A large file is larger than 1 GB in size.
         self.large_file_count = large_file_count
-        # The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.
+        # The day-over-day growth ratio of the number of large files. Large files refer to files larger than 1 GB.
         self.large_file_count_day_growth_ratio = large_file_count_day_growth_ratio
-        # The daily increment of the number of large files. Large files are those with a size greater than 1 GB.
+        # The daily increase in the number of large files. Large files are files larger than 1 GB.
         self.large_file_day_growth_count = large_file_day_growth_count
-        # The proportion of large files. Large files are those with a size greater than 1 GB.
+        # The proportion of large files. A large file is larger than 1 GB in size.
         self.large_file_ratio = large_file_ratio
-        # The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        # The number of medium files. A medium file is between 128 MB and 1 GB in size.
         self.medium_file_count = medium_file_count
-        # The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        # The day-over-day growth ratio of the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.
         self.medium_file_count_day_growth_ratio = medium_file_count_day_growth_ratio
-        # The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        # The daily increase in the number of medium files. Medium files are files larger than 128 MB and smaller than 1 GB.
         self.medium_file_day_growth_count = medium_file_day_growth_count
-        # The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        # The proportion of medium files. A medium file is between 128 MB and 1 GB in size.
         self.medium_file_ratio = medium_file_ratio
         # The number of partitions.
         self.partition_num = partition_num
-        # The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        # The number of small files. A small file is between 10 MB and 128 MB in size.
         self.small_file_count = small_file_count
-        # The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        # The day-over-day growth ratio of the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.
         self.small_file_count_day_growth_ratio = small_file_count_day_growth_ratio
-        # The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        # The daily increase in the number of small files. Small files are files larger than 10 MB and smaller than 128 MB.
         self.small_file_day_growth_count = small_file_day_growth_count
-        # The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        # The proportion of small files. A small file is between 10 MB and 128 MB in size.
         self.small_file_ratio = small_file_ratio
-        # The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        # The number of tiny files. A tiny file is between 0 MB and 10 MB in size.
         self.tiny_file_count = tiny_file_count
-        # The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        # The day-over-day growth ratio of the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.
         self.tiny_file_count_day_growth_ratio = tiny_file_count_day_growth_ratio
-        # The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        # The daily increase in the number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.
         self.tiny_file_day_growth_count = tiny_file_day_growth_count
-        # The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        # The proportion of tiny files. A tiny file is between 0 MB and 10 MB in size.
         self.tiny_file_ratio = tiny_file_ratio
-        # The daily increment of the total amount of data.
+        # The daily increment in the total data size.
         self.total_data_day_growth_size = total_data_day_growth_size
-        # The total amount of data.
+        # The total data size.
         self.total_data_size = total_data_size
-        # The day-to-day growth rate of the total amount of data.
+        # The day-over-day growth ratio of the total data size.
         self.total_data_size_day_growth_ratio = total_data_size_day_growth_ratio
         # The total number of files.
         self.total_file_count = total_file_count
-        # The day-to-day growth rate of the total number of files.
+        # The day-over-day growth ratio of the total file count.
         self.total_file_count_day_growth_ratio = total_file_count_day_growth_ratio
-        # The daily increment of the total number of files.
+        # The daily increase in the total number of files.
         self.total_file_day_growth_count = total_file_day_growth_count
-        # The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+        # The daily increase in the size of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.
         self.warm_data_day_growth_size = warm_data_day_growth_size
-        # The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+        # The size proportion of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.
         self.warm_data_ratio = warm_data_ratio
-        # The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+        # The size of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.
         self.warm_data_size = warm_data_size
-        # The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+        # The day-over-day growth ratio of the warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         self.warm_data_size_day_growth_ratio = warm_data_size_day_growth_ratio
 
     def validate(self):
@@ -3066,17 +3066,17 @@ class ListDoctorHiveTablesResponseBodyDataFormats(DaraModel):
         format_size_day_growth_ratio: float = None,
         format_size_unit: str = None,
     ):
-        # The daily increment of data in the format.
+        # The daily increase in the data volume of the format.
         self.format_day_growth_size = format_day_growth_size
         # The name of the storage format.
         self.format_name = format_name
-        # The proportion of the data in the format.
+        # The proportion of the format.
         self.format_ratio = format_ratio
-        # The amount of data in the format.
+        # The data volume of the format.
         self.format_size = format_size
-        # The day-to-day growth rate of data in the format.
+        # The day-over-day growth rate of the data volume of the format.
         self.format_size_day_growth_ratio = format_size_day_growth_ratio
-        # The unit of the amount of data in the format.
+        # The unit of the data volume of the format.
         self.format_size_unit = format_size_unit
 
     def validate(self):
@@ -3137,13 +3137,13 @@ class ListDoctorHiveTablesResponseBodyDataAnalysis(DaraModel):
         hive_frequency_score: int = None,
         hive_score: int = None,
     ):
-        # The score for the file sizes of the Hive table.
+        # The score for the file size distribution of Hive tables.
         self.hive_distribution_score = hive_distribution_score
-        # The score for the data formats of the Hive table.
+        # The score for the format of Hive tables.
         self.hive_format_score = hive_format_score
-        # The score for the access frequency of the Hive table.
+        # The score for the access frequency of Hive tables.
         self.hive_frequency_score = hive_frequency_score
-        # The overall score of the Hive table.
+        # The overall score for Hive tables.
         self.hive_score = hive_score
 
     def validate(self):

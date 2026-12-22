@@ -16,15 +16,15 @@ class ListDoctorJobsStatsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The summary of job information.
+        # The list of task summary information.
         self.data = data
-        # The maximum number of entries returned.
+        # The maximum number of records returned in the current request.
         self.max_results = max_results
-        # A pagination token.
+        # The pagination token that indicates the position from which to start the next read.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of records that meet the request conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -89,17 +89,17 @@ class ListDoctorJobsStatsResponseBodyData(DaraModel):
         user: str = None,
         vcore_seconds: main_models.ListDoctorJobsStatsResponseBodyDataVcoreSeconds = None,
     ):
-        # The total number of jobs.
+        # The total number of tasks.
         self.apps_count = apps_count
-        # The aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running.
+        # The total memory usage.
         self.mem_seconds = mem_seconds
-        # The YARN queue to which the job was submitted.
+        # The YARN queue to which the task is submitted.
         self.queue = queue
-        # The type of the compute engine.
+        # The computing engine type.
         self.type = type
-        # The username that is used to submit the job.
+        # The username of the user who submitted the task.
         self.user = user
-        # The aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running.
+        # The total CPU usage.
         self.vcore_seconds = vcore_seconds
 
     def validate(self):
@@ -168,13 +168,13 @@ class ListDoctorJobsStatsResponseBodyDataVcoreSeconds(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -223,13 +223,13 @@ class ListDoctorJobsStatsResponseBodyDataMemSeconds(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -278,13 +278,13 @@ class ListDoctorJobsStatsResponseBodyDataAppsCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):

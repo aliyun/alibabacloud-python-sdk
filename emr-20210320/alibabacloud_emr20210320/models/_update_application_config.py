@@ -12,9 +12,9 @@ class UpdateApplicationConfig(DaraModel):
         config_item_key: str = None,
         config_item_value: str = None,
     ):
-        # A description of the modification.
+        # The update description.
         self.config_description = config_description
-        # The name of the application configuration file.
+        # The application configuration file name.
         self.config_file_name = config_file_name
         # The configuration item key.
         self.config_item_key = config_item_key

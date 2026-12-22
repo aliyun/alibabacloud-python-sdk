@@ -16,15 +16,15 @@ class ListApiTemplatesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The array of API templates.
+        # The list of API templates.
         self.api_templates = api_templates
-        # The maximum number of entries returned for the current request.
+        # The maximum number of records returned in the current request.
         self.max_results = max_results
-        # The token to use to retrieve the next page of results. This value is empty when there are no more results to return.
+        # The token that indicates the position of the returned data.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries that meet the filter criteria.
+        # The total number of records that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):

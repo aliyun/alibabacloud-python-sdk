@@ -25,10 +25,8 @@ class CreateScriptRequest(DaraModel):
         # This parameter is required.
         self.region_id = region_id
         # The script type. Valid values:
-        # 
-        # - BOOTSTRAP: an ECS instance bootstrap script.
-        # 
-        # - NORMAL: a normal script.
+        # - BOOTSTRAP: bootstrap script for ECS instances
+        # - NORMAL: normal script
         # 
         # This parameter is required.
         self.script_type = script_type
@@ -36,7 +34,7 @@ class CreateScriptRequest(DaraModel):
         # 
         # This parameter is required.
         self.scripts = scripts
-        # The timeout period for manually executing the script. This parameter is not supported for bootstrap scripts.
+        # The timeout period for manually executing a script, in seconds. Valid values: 1 to 300. Default value: 180. This parameter is not supported for bootstrap scripts.
         self.timeout_secs = timeout_secs
 
     def validate(self):

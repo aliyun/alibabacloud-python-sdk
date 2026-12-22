@@ -11,15 +11,15 @@ class GetNodeGroupRequest(DaraModel):
         node_group_id: str = None,
         region_id: str = None,
     ):
-        # The ID of the cluster.
+        # The cluster ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The ID of the node group.
+        # The node group ID.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id
-        # The ID of the region in which the cluster resides.
+        # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id

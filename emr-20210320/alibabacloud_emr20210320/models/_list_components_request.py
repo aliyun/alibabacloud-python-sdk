@@ -17,7 +17,7 @@ class ListComponentsRequest(DaraModel):
         next_token: str = None,
         region_id: str = None,
     ):
-        # The application name.
+        # The list of application names.
         self.application_names = application_names
         # The cluster ID.
         # 
@@ -25,13 +25,13 @@ class ListComponentsRequest(DaraModel):
         self.cluster_id = cluster_id
         # The list of component names.
         self.component_names = component_names
-        # The list of component status.
+        # The list of component states.
         self.component_states = component_states
-        # The number of entries to return on each page.
+        # The maximum number of data records to return.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. If you leave this parameter empty, the query starts from the beginning.
+        # The pagination token that specifies the starting position of the query. An empty value indicates that the query starts from the beginning.
         self.next_token = next_token
-        # The region ID. You can call the [ListRegions](url) view.
+        # The region ID. You can call ListRegions to query available regions.
         # 
         # This parameter is required.
         self.region_id = region_id

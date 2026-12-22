@@ -10,7 +10,9 @@ class DoubleMetric(DaraModel):
         unit: str = None,
         value: float = None,
     ):
+        # The unit of the metric.
         self.unit = unit
+        # The value of the metric.
         self.value = value
 
     def validate(self):

@@ -16,15 +16,15 @@ class ListDoctorHBaseTablesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
-        # The maximum number of entries returned.
+        # The maximum number of records returned for the current request.
         self.max_results = max_results
-        # The page number of the next page returned.
+        # The position of the returned data.
         self.next_token = next_token
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of records that meet the request conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -86,7 +86,7 @@ class ListDoctorHBaseTablesResponseBodyData(DaraModel):
         metrics: main_models.ListDoctorHBaseTablesResponseBodyDataMetrics = None,
         table_name: str = None,
     ):
-        # The diagnosis result.
+        # The diagnostic result.
         self.analysis = analysis
         # The metric information.
         self.metrics = metrics
@@ -158,53 +158,53 @@ class ListDoctorHBaseTablesResponseBodyDataMetrics(DaraModel):
         warm_data_size: main_models.ListDoctorHBaseTablesResponseBodyDataMetricsWarmDataSize = None,
         write_request_balance: main_models.ListDoctorHBaseTablesResponseBodyDataMetricsWriteRequestBalance = None,
     ):
-        # The number of days during which the table was not accessed.
+        # The number of days the table has not been accessed.
         self.cold_access_day = cold_access_day
-        # The number of consecutive days without access to data before the data is considered as very cold data.
+        # The configured number of access days for cold data.
         self.cold_config_day = cold_config_day
         # The size of cold data.
         self.cold_data_size = cold_data_size
-        # The total number of read requests for the table in a day.
+        # The total number of daily read requests for the table.
         self.daily_read_request = daily_read_request
-        # The daily increment ratio of the number of read requests in a day.
+        # The daily growth ratio of the daily read request count.
         self.daily_read_request_day_growth_ratio = daily_read_request_day_growth_ratio
-        # The total number of write requests for the table in a day.
+        # The total number of daily write requests for the table.
         self.daily_write_request = daily_write_request
-        # The daily increment ratio of the number of write requests in a day.
+        # The daily growth ratio of the daily write request count.
         self.daily_write_request_day_growth_ratio = daily_write_request_day_growth_ratio
-        # The number of consecutive days without access to data before the data was considered as very cold data.
+        # The configured number of access days for frozen data.
         self.freeze_config_day = freeze_config_day
-        # The size of very cold data.
+        # The size of frozen data.
         self.freeze_data_size = freeze_data_size
         # The size of hot data.
         self.hot_data_size = hot_data_size
-        # The localization rate.
+        # The locality rate.
         self.locality = locality
-        # The read balancing degree.
+        # The read request balance.
         self.read_request_balance = read_request_balance
-        # The balancing degree.
+        # The region balance.
         self.region_balance = region_balance
         # The number of regions that host the table.
         self.region_count = region_count
-        # The daily increment ratio of the number of regions.
+        # The daily growth ratio of the region count.
         self.region_count_day_growth_ratio = region_count_day_growth_ratio
         # The number of region servers that host the table.
         self.region_server_count = region_server_count
-        # The request balancing degree.
+        # The request balance.
         self.request_balance = request_balance
-        # The number of StoreFiles.
+        # The number of store files.
         self.store_file_count = store_file_count
-        # The daily increment ratio of the number of StoreFiles.
+        # The daily growth ratio of the store file count.
         self.store_file_count_day_growth_ratio = store_file_count_day_growth_ratio
         # The size of the table.
         self.table_size = table_size
-        # The daily increment ratio of the table size.
+        # The daily growth ratio of the table size.
         self.table_size_day_growth_ratio = table_size_day_growth_ratio
-        # The number of consecutive days without access to data before the data is considered as cold data.
+        # The configured number of access days for warm data.
         self.warm_config_day = warm_config_day
         # The size of warm data.
         self.warm_data_size = warm_data_size
-        # The write balancing degree.
+        # The write request balance.
         self.write_request_balance = write_request_balance
 
     def validate(self):
@@ -444,7 +444,7 @@ class ListDoctorHBaseTablesResponseBodyDataMetricsWriteRequestBalance(DaraModel)
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
         # The name of the metric.
         self.name = name
@@ -1767,19 +1767,19 @@ class ListDoctorHBaseTablesResponseBodyDataAnalysis(DaraModel):
         write_request_hotspot_region_list: List[str] = None,
         write_request_unbalance_suggestion: str = None,
     ):
-        # The regions that have read hotspot issues.
+        # The list of read hotspot regions.
         self.read_request_hotspot_region_list = read_request_hotspot_region_list
-        # The description of read imbalance.
+        # The description of the read request imbalance.
         self.read_request_unbalance_suggestion = read_request_unbalance_suggestion
-        # The regions that have read/write hotspot issues.
+        # The list of read and write hotspot regions.
         self.request_hotspot_region_list = request_hotspot_region_list
-        # The description of read/write imbalance.
+        # The description of the read and write request imbalance.
         self.request_unbalance_suggestion = request_unbalance_suggestion
-        # The score of the table.
+        # The table score.
         self.table_score = table_score
-        # The regions that have write hotspot issues.
+        # The list of write hotspot regions.
         self.write_request_hotspot_region_list = write_request_hotspot_region_list
-        # The description of write imbalance.
+        # The description of the write request imbalance.
         self.write_request_unbalance_suggestion = write_request_unbalance_suggestion
 
     def validate(self):

@@ -26,17 +26,17 @@ class ListAutoScalingActivitiesRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The end timestamp for querying the creation time of scaling activities. The unit is milliseconds.
+        # The end timestamp for querying the creation time of scaling activities. Unit: milliseconds.
         self.end_time = end_time
-        # The billing method of the instance. Valid values:
-        # 
+        # The billing types of the instances. Valid values:
         # - ONDEMAND: Pay-as-you-go instance.
-        # 
-        # - SPOT: Spot instance.The default value is null, which means all billing methods are selected.Example: ["ONDEMAND", "SPOT"]
+        # - SPOT: Spot instance.
+        # Default value: null, which indicates all types.
+        # Example: ["ONDEMAND", "SPOT"]
         self.instance_charge_types = instance_charge_types
         # The maximum number of records to return in a single request.
         self.max_results = max_results
-        # The token that marks the position from which the query starts.
+        # The token that specifies the starting position for the query.
         self.next_token = next_token
         # The node group ID.
         self.node_group_id = node_group_id
@@ -44,18 +44,17 @@ class ListAutoScalingActivitiesRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The status of the scaling activity. The number of elements in the array can range from 1 to 20.
+        # The states of the scaling activities. The number of array elements N ranges from 1 to 20.
         self.scaling_activity_states = scaling_activity_states
         # The type of the scaling activity. Valid values:
-        # 
         # - SCALE_OUT: Scale-out.
-        # 
         # - SCALE_IN: Scale-in.
         self.scaling_activity_type = scaling_activity_type
+        # The elastic policy type.
         self.scaling_policy_type = scaling_policy_type
         # The name of the scaling rule.
         self.scaling_rule_name = scaling_rule_name
-        # The start timestamp for querying the creation time of scaling activities. The unit is milliseconds.
+        # The start timestamp for querying the creation time of scaling activities. Unit: milliseconds.
         self.start_time = start_time
 
     def validate(self):

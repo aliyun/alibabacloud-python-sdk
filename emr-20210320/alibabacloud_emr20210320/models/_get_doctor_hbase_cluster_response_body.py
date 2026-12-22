@@ -11,7 +11,7 @@ class GetDoctorHBaseClusterResponseBody(DaraModel):
         data: main_models.GetDoctorHBaseClusterResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -50,7 +50,7 @@ class GetDoctorHBaseClusterResponseBodyData(DaraModel):
         analysis: main_models.GetDoctorHBaseClusterResponseBodyDataAnalysis = None,
         metrics: main_models.GetDoctorHBaseClusterResponseBodyDataMetrics = None,
     ):
-        # The analysis result.
+        # The analysis results.
         self.analysis = analysis
         # The metric information.
         self.metrics = metrics
@@ -106,29 +106,29 @@ class GetDoctorHBaseClusterResponseBodyDataMetrics(DaraModel):
     ):
         # The average load.
         self.avg_load = avg_load
-        # The number of read requests in a day.
+        # The number of daily read requests.
         self.daily_read_request = daily_read_request
-        # The number of write requests in a day.
+        # The number of daily write requests.
         self.daily_write_request = daily_write_request
-        # The memory size.
+        # The heap memory size.
         self.mem_heap = mem_heap
         # The normal average load.
         self.normal_avg_load = normal_avg_load
-        # The region balance degree.
+        # The region balance.
         self.region_balance = region_balance
         # The number of regions.
         self.region_count = region_count
-        # The number of region servers.
+        # The number of RegionServers.
         self.region_server_count = region_server_count
-        # The number of StoreFiles.
+        # The number of store files.
         self.store_file_count = store_file_count
         # The number of tables.
         self.table_count = table_count
-        # The size of the cluster.
+        # The cluster size.
         self.total_data_size = total_data_size
         # The total number of read requests.
         self.total_read_request = total_read_request
-        # The total number of requests in the cluster.
+        # The total number of cluster requests.
         self.total_request = total_request
         # The total number of write requests.
         self.total_write_request = total_write_request
@@ -280,13 +280,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsTotalWriteRequest(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -335,13 +335,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsTotalRequest(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -390,13 +390,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsTotalReadRequest(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -445,13 +445,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsTotalDataSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -500,13 +500,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsTableCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -555,13 +555,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsStoreFileCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -610,13 +610,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsRegionServerCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -665,13 +665,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsRegionCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -720,13 +720,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsRegionBalance(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -775,13 +775,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsNormalAvgLoad(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -830,13 +830,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsMemHeap(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -885,13 +885,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsDailyWriteRequest(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -940,13 +940,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsDailyReadRequest(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -995,13 +995,13 @@ class GetDoctorHBaseClusterResponseBodyDataMetricsAvgLoad(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):

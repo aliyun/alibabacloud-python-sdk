@@ -11,9 +11,9 @@ class GetDoctorHBaseRegionResponseBody(DaraModel):
         data: main_models.GetDoctorHBaseRegionResponseBodyData = None,
         request_id: str = None,
     ):
-        # Returned data.
+        # The response data.
         self.data = data
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -51,11 +51,11 @@ class GetDoctorHBaseRegionResponseBodyData(DaraModel):
         region_server_host: str = None,
         table_name: str = None,
     ):
-        # Metrics information.
+        # The metric information.
         self.metrics = metrics
-        # Host of the RegionServer.
+        # The RegionServer host.
         self.region_server_host = region_server_host
-        # Table name.
+        # The table name.
         self.table_name = table_name
 
     def validate(self):
@@ -101,15 +101,15 @@ class GetDoctorHBaseRegionResponseBodyDataMetrics(DaraModel):
         total_read_request: main_models.GetDoctorHBaseRegionResponseBodyDataMetricsTotalReadRequest = None,
         total_write_request: main_models.GetDoctorHBaseRegionResponseBodyDataMetricsTotalWriteRequest = None,
     ):
-        # Number of read requests in a single day.
+        # The number of daily read requests.
         self.daily_read_request = daily_read_request
-        # Number of write requests in a single day.
+        # The number of daily write requests.
         self.daily_write_request = daily_write_request
-        # Store file count.
+        # The number of store files.
         self.store_file_count = store_file_count
-        # Total read request count
+        # The total number of read requests.
         self.total_read_request = total_read_request
-        # Total write request count
+        # The total number of write requests.
         self.total_write_request = total_write_request
 
     def validate(self):
@@ -178,13 +178,13 @@ class GetDoctorHBaseRegionResponseBodyDataMetricsTotalWriteRequest(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Metric description.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Metric unit.
+        # The metric unit.
         self.unit = unit
-        # Metric value.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -233,13 +233,13 @@ class GetDoctorHBaseRegionResponseBodyDataMetricsTotalReadRequest(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Metric description.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Metric unit.
+        # The metric unit.
         self.unit = unit
-        # Metric value.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -288,13 +288,13 @@ class GetDoctorHBaseRegionResponseBodyDataMetricsStoreFileCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -343,13 +343,13 @@ class GetDoctorHBaseRegionResponseBodyDataMetricsDailyWriteRequest(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -398,13 +398,13 @@ class GetDoctorHBaseRegionResponseBodyDataMetricsDailyReadRequest(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):

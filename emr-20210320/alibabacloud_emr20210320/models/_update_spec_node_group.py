@@ -11,12 +11,13 @@ class UpdateSpecNodeGroup(DaraModel):
         new_instance_type: str = None,
         node_group_id: str = None,
     ):
+        # The specification change type for node group instances. Valid values: UPGRADE (upgrade) and DOWNGRADE (downgrade).
         self.modify_type = modify_type
-        # 新实例类型。
+        # The new instance type.
         # 
         # This parameter is required.
         self.new_instance_type = new_instance_type
-        # 节点组ID。
+        # The node group ID.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id

@@ -19,19 +19,19 @@ class DecreaseNodesRequest(DaraModel):
     ):
         # The cooldown time between batches.
         self.batch_interval = batch_interval
-        # The number of nodes to concurrently take offline in a single batch.
+        # The number of nodes to take offline concurrently per batch.
         self.batch_size = batch_size
         # The cluster ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The number of nodes to remove. The value must be less than the number of active nodes in the node group.
+        # The number of nodes to scale in. The value must be less than the number of active nodes in the current node group.
         self.decrease_node_count = decrease_node_count
         # The node group ID.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id
-        # An array of node IDs. The array can contain from 1 to 500 elements.
+        # The array of node IDs. Valid values for N: 1 to 500.
         self.node_ids = node_ids
         # The region ID.
         # 

@@ -13,7 +13,7 @@ class GetClusterCloneMetaResponseBody(DaraModel):
         cluster_clone_meta: main_models.GetClusterCloneMetaResponseBodyClusterCloneMeta = None,
         request_id: str = None,
     ):
-        # The clone metadata of the cluster.
+        # The cluster clone metadata.
         self.cluster_clone_meta = cluster_clone_meta
         # The request ID.
         self.request_id = request_id
@@ -76,90 +76,67 @@ class GetClusterCloneMetaResponseBodyClusterCloneMeta(DaraModel):
         self.application_configs = application_configs
         # The cluster applications.
         self.applications = applications
-        # An array of bootstrap scripts. The number of array elements N can be from 1 to 10.
+        # The array of bootstrap scripts. The number of array elements N ranges from 1 to 10.
         self.bootstrap_scripts = bootstrap_scripts
         # The cluster ID.
         self.cluster_id = cluster_id
-        # The cluster name.
+        # The name of the cluster.
         self.cluster_name = cluster_name
         # The state of the cluster. Valid values:
-        # 
         # - STARTING: The cluster is starting.
-        # 
         # - START_FAILED: The cluster failed to start.
-        # 
-        # - BOOTSTRAPPING: The cluster is performing bootstrap actions.
-        # 
+        # - BOOTSTRAPPING: Bootstrap actions are being initialized.
         # - RUNNING: The cluster is running.
-        # 
-        # - TERMINATING: The cluster is being terminated.
-        # 
+        # - TERMINATING: The cluster is terminating.
         # - TERMINATED: The cluster is terminated.
-        # 
         # - TERMINATED_WITH_ERRORS: The cluster is terminated due to an exception.
-        # 
-        # - TERMINATE_FAILED: The cluster failed to be terminated.
+        # - TERMINATE_FAILED: The cluster failed to terminate.
         self.cluster_state = cluster_state
         # The type of the cluster. Valid values:
-        # 
-        # - DATALAKE: data lake.
-        # 
-        # - OLAP: data analytics.
-        # 
-        # - DATAFLOW: real-time data stream.
-        # 
-        # - DATASERVING: data service.
-        # 
-        # - CUSTOM: custom cluster.
-        # 
-        # - HADOOP: Hadoop.
+        # - DATALAKE: new data lake
+        # - OLAP: data analytics
+        # - DATAFLOW: real-time data stream
+        # - DATASERVING: data service
+        # - CUSTOM: custom mixed-deployment cluster
+        # - HADOOP: legacy data lake
         self.cluster_type = cluster_type
+        # The time zone for elastic scaling.
         self.collation_time_zone = collation_time_zone
-        # Indicates whether deletion protection is enabled for the cluster. Valid values:
-        # 
+        # Specifies whether deletion protection is enabled for the cluster. Valid values:
         # - true: Deletion protection is enabled.
-        # 
         # - false: Deletion protection is disabled.
         # 
         # Default value: false.
         self.deletion_protection = deletion_protection
         # The deployment mode of applications in the cluster. Valid values:
-        # 
-        # - NORMAL: standard deployment.
-        # 
-        # - HA: high-availability deployment.
+        # - NORMAL: non-high-availability deployment
+        # - HA: high-availability deployment
         self.deploy_mode = deploy_mode
-        # The EMR server role.
+        # The EMR service role.
         self.emr_default_role = emr_default_role
-        # Indicates whether the application configurations can be passed in when you clone a HADOOP cluster. Valid values:
-        # 
-        # - False: Not supported.
-        # 
-        # - True: Supported.
+        # Specifies whether a HADOOP cluster supports passing application configurations when creating a cluster by cloning. Valid values:
+        # - False: not supported
+        # - True: supported
         self.exist_clone_config = exist_clone_config
         # The node attributes.
         self.node_attributes = node_attributes
-        # An array of node group configurations. The number of array elements N can be from 1 to 100.
+        # The array of node group configurations. The number of array elements N ranges from 1 to 100.
         self.node_groups = node_groups
         # The billing method. Valid values:
-        # 
-        # - PayAsYouGo: pay-as-you-go.
-        # 
-        # - Subscription: subscription.
+        # - PayAsYouGo: pay-as-you-go
+        # - Subscription: subscription
         self.payment_type = payment_type
         # The region ID.
         self.region_id = region_id
-        # The EMR release.
+        # The EMR release version.
         self.release_version = release_version
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The Auto Scaling policies for each node group in the cluster.
+        # The elastic scaling policies for each node group in the cluster.
         self.scaling_policies = scaling_policies
-        # The Kerberos security mode of the cluster. Valid values:
-        # 
-        # - NORMAL: The Kerberos mode is disabled.
-        # 
-        # - KERBEROS: The Kerberos mode is enabled.
+        # The Kerberos safe mode of the cluster. Valid values:
+        # - NORMAL: normal pattern, Kerberos is not enabled.
+        # - KERBEROS: Kerberos pattern is enabled.
         self.security_mode = security_mode
         # The subscription configuration.
         self.subscription_config = subscription_config
@@ -387,17 +364,17 @@ class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPolicies(DaraModel):
     ):
         # The cluster ID.
         self.cluster_id = cluster_id
-        # The constraints on the maximum and minimum number of nodes in the node group.
+        # The maximum and minimum constraints on the number of nodes in the node group.
         self.constraints = constraints
-        # The node group ID.
+        # The ID of the node group.
         self.node_group_id = node_group_id
-        # The node group name.
+        # The name of the node group.
         self.node_group_name = node_group_name
-        # The scaling policy ID.
+        # The ID of the scaling policy.
         self.scaling_policy_id = scaling_policy_id
         # The type of the elastic policy.
         self.scaling_policy_type = scaling_policy_type
-        # The list of scaling rules.
+        # The list of elastic scaling rules.
         self.scaling_rules = scaling_rules
 
     def validate(self):
@@ -478,24 +455,20 @@ class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesScalingRules
         trigger_type: str = None,
     ):
         # The type of the scaling activity. This parameter is required. Valid values:
-        # 
-        # - SCALE_OUT: scale-out.
-        # 
-        # - SCALE_IN: scale-in.
+        # - SCALE_OUT: scale-out
+        # - SCALE_IN: scale-in
         self.activity_type = activity_type
-        # The adjustment value. This parameter is required. It must be a positive integer. It specifies the number of instances to add or remove.
+        # The adjustment value. This parameter is required and must be a positive integer that represents the number of instances to be added or removed.
         self.adjustment_value = adjustment_value
-        # The description of the metric-based scaling rule.
+        # The description of metric-based scaling.
         self.metrics_trigger = metrics_trigger
-        # The name of the scaling rule.
+        # The name of the elastic scaling rule.
         self.rule_name = rule_name
-        # The description of the time-based scaling rule.
+        # The description of time-based scaling.
         self.time_trigger = time_trigger
         # The type of the scaling rule. This parameter is required. Valid values:
-        # 
-        # - TIME_TRIGGER: time-based scaling.
-        # 
-        # - METRICS_TRIGGER: metric-based scaling.
+        # - TIME_TRIGGER: time-based scaling
+        # - METRICS_TRIGGER: metric-based scaling
         self.trigger_type = trigger_type
 
     def validate(self):
@@ -562,7 +535,7 @@ class GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesConstraints(
     ):
         # The maximum number of nodes in the node group. Default value: 2000.
         self.max_capacity = max_capacity
-        # The maximum number of pay-as-you-go instances.
+        # The maximum on-demand capacity.
         self.max_on_demand_capacity = max_on_demand_capacity
         # The minimum number of nodes in the node group. Default value: 0.
         self.min_capacity = min_capacity

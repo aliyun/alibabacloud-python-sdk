@@ -13,9 +13,13 @@ class ResourceSummary(DaraModel):
         original_total_vcore: main_models.IntegerMetric = None,
         vcore_utilization_rate: main_models.DoubleMetric = None,
     ):
+        # The inefficient task proportion metric.
         self.inefficient_task_rate = inefficient_task_rate
+        # The memory utilization metric.
         self.memory_utilization_rate = memory_utilization_rate
+        # The original total vCore metric.
         self.original_total_vcore = original_total_vcore
+        # The vCore utilization metric.
         self.vcore_utilization_rate = vcore_utilization_rate
 
     def validate(self):

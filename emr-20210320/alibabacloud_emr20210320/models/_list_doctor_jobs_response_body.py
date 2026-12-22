@@ -16,15 +16,15 @@ class ListDoctorJobsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The information about the jobs.
+        # The task list information.
         self.data = data
-        # The maximum number of entries returned.
+        # The maximum number of entries returned in the current request.
         self.max_results = max_results
-        # A pagination token.
+        # The pagination token that indicates the position of the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -95,39 +95,39 @@ class ListDoctorJobsResponseBodyData(DaraModel):
         type: str = None,
         user: str = None,
     ):
-        # The ID of the job that was submitted to YARN.
+        # The ID of the task submitted to YARN.
         self.app_id = app_id
-        # The name of the job.
+        # The name of the task.
         self.app_name = app_name
-        # The total running time of the job. Unit: milliseconds.
+        # The total running time of the task, in milliseconds.
         self.elapsed_time = elapsed_time
-        # The final state of the job. Valid values:
+        # The final execution status of the application. Valid values:
         # 
-        # *   SUCCEEDED
-        # *   FAILED
-        # *   KILLED
-        # *   ENDED
-        # *   UNDEFINED
+        # * SUCCEEDED: The application succeeded.
+        # * FAILED: The application failed.
+        # * KILLED: The application was killed.
+        # * ENDED: The application ended.
+        # * UNDEFINED: The status is undefined.
         self.final_status = final_status
-        # The end time of the job. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+        # The time when the task was finished. The value is a UNIX timestamp in milliseconds.
         self.finish_time = finish_time
-        # The time when the job was started. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+        # The time when the task was started. The value is a UNIX timestamp in milliseconds.
         self.launch_time = launch_time
-        # The data about the metrics.
+        # The metric data.
         self.metrics = metrics
-        # The YARN queue to which the job was submitted.
+        # The YARN queue to which the task was submitted.
         self.queue = queue
-        # The time when the job was submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+        # The time when the task was submitted. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The running state of the job. Valid values:
+        # The execution state of the application. Valid values:
         # 
-        # *   FINISHED
-        # *   FAILED
-        # *   KILLED
+        # * FINISHED: The application is finished.
+        # * FAILED: The application failed.
+        # * KILLED: The application was killed.
         self.state = state
         # The type of the compute engine.
         self.type = type
-        # The username that was used to submit the job.
+        # The username of the user who submitted the task.
         self.user = user
 
     def validate(self):
@@ -224,7 +224,7 @@ class ListDoctorJobsResponseBodyDataMetrics(DaraModel):
         mem_seconds: main_models.ListDoctorJobsResponseBodyDataMetricsMemSeconds = None,
         vcore_seconds: main_models.ListDoctorJobsResponseBodyDataMetricsVcoreSeconds = None,
     ):
-        # The amount of memory consumed.
+        # The memory usage.
         self.mem_seconds = mem_seconds
         # The CPU usage.
         self.vcore_seconds = vcore_seconds

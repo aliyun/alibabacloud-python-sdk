@@ -16,15 +16,15 @@ class ListNodesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of entries returned.
+        # The maximum number of entries returned per request.
         self.max_results = max_results
-        # The position at which the next read starts. If null is returned, the data has been read.
+        # The position from which to start the next query. An empty value indicates that all data has been returned.
         self.next_token = next_token
-        # The node list.
+        # The list of nodes.
         self.nodes = nodes
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The total number of records in this request.
+        # The total number of entries that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):

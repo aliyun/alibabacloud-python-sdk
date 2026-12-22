@@ -16,15 +16,15 @@ class ListInstanceTypesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The instance types.
+        # The list of instance types.
         self.instance_types = instance_types
-        # The maximum number of entries per page.
+        # The maximum number of entries returned for the current request.
         self.max_results = max_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results.
+        # The token that indicates the position of the data read.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries that meet the conditions of the current request.
         self.total_count = total_count
 
     def validate(self):

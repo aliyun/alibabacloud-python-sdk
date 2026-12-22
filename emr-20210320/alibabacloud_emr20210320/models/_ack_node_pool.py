@@ -11,9 +11,9 @@ class AckNodePool(DaraModel):
         node_pool_id: str = None,
         node_selector: main_models.AckNodeSelector = None,
     ):
-        # 节点池ID。
+        # The node pool ID.
         self.node_pool_id = node_pool_id
-        # ACK节点选择器。
+        # The ACK node selector.
         self.node_selector = node_selector
 
     def validate(self):

@@ -20,9 +20,9 @@ class ListUsersRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The maximum number of entries to return.
+        # The maximum number of records to return per request.
         self.max_results = max_results
-        # The pagination token that is used in the request to retrieve a new page of results.
+        # The token that indicates the starting position for reading.
         self.next_token = next_token
         # The region ID.
         # 
@@ -30,7 +30,7 @@ class ListUsersRequest(DaraModel):
         self.region_id = region_id
         # The username. Fuzzy match is supported.
         self.user_name = user_name
-        # The usernames. Number of elements in the array: 0 to 20.
+        # The list of usernames. Valid values for N: 0 to 20.
         self.user_names = user_names
 
     def validate(self):

@@ -18,21 +18,22 @@ class CostNodeGroupConfig(DaraModel):
         node_group_type: str = None,
         payment_type: str = None,
     ):
-        # 实例类型列表。
+        # The list of instance types.
         self.instance_types = instance_types
-        # 最大节点数限制。
+        # The maximum number of nodes allowed.
         self.maximal_node_count = maximal_node_count
-        # 最小节点数限制。
+        # The minimum number of nodes allowed.
         self.minimal_node_count = minimal_node_count
-        # 节点数。
+        # The number of nodes.
         self.node_count = node_count
+        # The name of the node group.
         self.node_group_name = node_group_name
-        # 节点组类型。取值范围：
-        # - MASTER：管理类型节点组。
-        # - CORE：存储类型节点组。
-        # - TASK：计算类型节点组。
+        # The node group type. Valid values:
+        # - MASTER: management node group.
+        # - CORE: storage node group.
+        # - TASK: compute node group.
         self.node_group_type = node_group_type
-        # 付费类型。
+        # The billing method.
         self.payment_type = payment_type
 
     def validate(self):

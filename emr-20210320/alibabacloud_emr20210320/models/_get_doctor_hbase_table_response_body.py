@@ -13,9 +13,9 @@ class GetDoctorHBaseTableResponseBody(DaraModel):
         data: main_models.GetDoctorHBaseTableResponseBodyData = None,
         request_id: str = None,
     ):
-        # Returned data.
+        # The response data.
         self.data = data
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -52,9 +52,9 @@ class GetDoctorHBaseTableResponseBodyData(DaraModel):
         analysis: main_models.GetDoctorHBaseTableResponseBodyDataAnalysis = None,
         metrics: main_models.GetDoctorHBaseTableResponseBodyDataMetrics = None,
     ):
-        # Diagnostic results.
+        # The diagnostic result.
         self.analysis = analysis
-        # Metrics information.
+        # The metric information.
         self.metrics = metrics
 
     def validate(self):
@@ -116,53 +116,53 @@ class GetDoctorHBaseTableResponseBodyDataMetrics(DaraModel):
         warm_data_size: main_models.GetDoctorHBaseTableResponseBodyDataMetricsWarmDataSize = None,
         write_request_balance: main_models.GetDoctorHBaseTableResponseBodyDataMetricsWriteRequestBalance = None,
     ):
-        # Number of days the table has not been accessed.
+        # The number of days the table has not been accessed.
         self.cold_access_day = cold_access_day
-        # Cold data access days configuration.
+        # The configured access days for cold data.
         self.cold_config_day = cold_config_day
-        # Cold data size.
+        # The cold data size.
         self.cold_data_size = cold_data_size
-        # Number of read requests per day.
+        # The number of daily read requests.
         self.daily_read_request = daily_read_request
-        # Daily growth ratio of daily read requests.
+        # The daily growth ratio of the daily read request count.
         self.daily_read_request_day_growth_ratio = daily_read_request_day_growth_ratio
-        # Number of write requests per day.
+        # The number of daily write requests.
         self.daily_write_request = daily_write_request
-        # Daily write request growth ratio.
+        # The daily growth ratio of the daily write request count.
         self.daily_write_request_day_growth_ratio = daily_write_request_day_growth_ratio
-        # Configuration for the number of days cold data is accessed.
+        # The configured access days for cold data.
         self.freeze_config_day = freeze_config_day
-        # Frozen data size.
+        # The frozen data size.
         self.freeze_data_size = freeze_data_size
-        # Hot data size.
+        # The hot data size.
         self.hot_data_size = hot_data_size
-        # Locality rate.
+        # The localization rate.
         self.locality = locality
-        # Read request balance.
+        # The read request balance.
         self.read_request_balance = read_request_balance
-        # Region balance.
+        # The region balance.
         self.region_balance = region_balance
-        # Number of regions.
+        # The number of regions.
         self.region_count = region_count
-        # Daily incremental ratio of regions
+        # The daily growth ratio of the number of regions.
         self.region_count_day_growth_ratio = region_count_day_growth_ratio
-        # Number of RegionServers.
+        # The number of RegionServers.
         self.region_server_count = region_server_count
-        # Request balance.
+        # The request balance.
         self.request_balance = request_balance
-        # Number of store files.
+        # The number of store files.
         self.store_file_count = store_file_count
-        # Daily growth ratio of store file count.
+        # The daily growth ratio of the number of store files.
         self.store_file_count_day_growth_ratio = store_file_count_day_growth_ratio
-        # Table size.
+        # The table size.
         self.table_size = table_size
-        # Daily growth ratio of table size.
+        # The daily growth ratio of the table size.
         self.table_size_day_growth_ratio = table_size_day_growth_ratio
-        # Warm data access days configuration.
+        # The configured access days for hot data.
         self.warm_config_day = warm_config_day
-        # Warm data size.
+        # The warm data size.
         self.warm_data_size = warm_data_size
-        # Write request balance.
+        # The write request balance.
         self.write_request_balance = write_request_balance
 
     def validate(self):
@@ -402,13 +402,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsWriteRequestBalance(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # Unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -457,13 +457,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsWarmDataSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # Usage rate.
+        # The utilization rate.
         self.value = value
 
     def validate(self):
@@ -512,13 +512,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsWarmConfigDay(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Metric description.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Metric unit.
+        # The metric unit.
         self.unit = unit
-        # Metric value.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -567,13 +567,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsTableSizeDayGrowthRatio(DaraMode
         unit: str = None,
         value: float = None,
     ):
-        # Metric description.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Metric unit.
+        # The metric unit.
         self.unit = unit
-        # Metric value.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -622,13 +622,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsTableSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Unit of the metric
+        # The metric unit.
         self.unit = unit
-        # Metric value.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -677,13 +677,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCountDayGrowthRatio(Dar
         unit: str = None,
         value: float = None,
     ):
-        # Metric description.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Metric unit.
+        # The metric unit.
         self.unit = unit
-        # Metric value.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -732,13 +732,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # Unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # Value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -787,11 +787,11 @@ class GetDoctorHBaseTableResponseBodyDataMetricsRequestBalance(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
         # The metric value.
         self.value = value
@@ -842,13 +842,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsRegionServerCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Metric description.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Metric unit.
+        # The metric unit.
         self.unit = unit
-        # Usage.
+        # The usage.
         self.value = value
 
     def validate(self):
@@ -897,13 +897,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsRegionCountDayGrowthRatio(DaraMo
         unit: str = None,
         value: float = None,
     ):
-        # Metric description.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Metric unit.
+        # The metric unit.
         self.unit = unit
-        # Metric value.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -952,13 +952,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsRegionCount(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Metric description.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Metric unit.
+        # The metric unit.
         self.unit = unit
-        # Metric value.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1007,11 +1007,11 @@ class GetDoctorHBaseTableResponseBodyDataMetricsRegionBalance(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
         # The metric value.
         self.value = value
@@ -1062,13 +1062,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsReadRequestBalance(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1117,13 +1117,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsLocality(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # Unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # Value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1172,11 +1172,11 @@ class GetDoctorHBaseTableResponseBodyDataMetricsHotDataSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
         # The metric value.
         self.value = value
@@ -1227,13 +1227,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsFreezeDataSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Metric description.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Metric unit.
+        # The metric unit.
         self.unit = unit
-        # Metric value.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1282,13 +1282,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsFreezeConfigDay(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # Unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # Value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1337,13 +1337,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequestDayGrowthRatio(
         unit: str = None,
         value: float = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1392,13 +1392,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequest(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # Unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # Value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1447,13 +1447,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequestDayGrowthRatio(D
         unit: str = None,
         value: float = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1502,13 +1502,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequest(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the item.
+        # The project name.
         self.name = name
-        # Unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # Value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1557,13 +1557,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsColdDataSize(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Metric description.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Metric unit.
+        # The metric unit.
         self.unit = unit
-        # Metric value.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1612,13 +1612,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsColdConfigDay(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Metric name.
+        # The metric name.
         self.name = name
-        # Unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # Metric value.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1667,13 +1667,13 @@ class GetDoctorHBaseTableResponseBodyDataMetricsColdAccessDay(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # Description of the metric.
+        # The metric description.
         self.description = description
-        # Name of the metric.
+        # The metric name.
         self.name = name
-        # Unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # Value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -1725,19 +1725,19 @@ class GetDoctorHBaseTableResponseBodyDataAnalysis(DaraModel):
         write_request_hotspot_region_list: List[str] = None,
         write_request_unbalance_suggestion: str = None,
     ):
-        # List of read hotspot regions.
+        # The list of regions with read hotspots.
         self.read_request_hotspot_region_list = read_request_hotspot_region_list
-        # Description of read imbalance.
+        # The description of read request imbalance.
         self.read_request_unbalance_suggestion = read_request_unbalance_suggestion
-        # List of read/write hotspot regions.
+        # The list of regions with read and write hotspots.
         self.request_hotspot_region_list = request_hotspot_region_list
-        # Description of read/write imbalance.
+        # The description of read and write request imbalance.
         self.request_unbalance_suggestion = request_unbalance_suggestion
-        # Table score.
+        # The table score.
         self.table_score = table_score
-        # List of write hotspot regions.
+        # The list of regions with write hotspots.
         self.write_request_hotspot_region_list = write_request_hotspot_region_list
-        # Description of write imbalance.
+        # The description of write request imbalance.
         self.write_request_unbalance_suggestion = write_request_unbalance_suggestion
 
     def validate(self):

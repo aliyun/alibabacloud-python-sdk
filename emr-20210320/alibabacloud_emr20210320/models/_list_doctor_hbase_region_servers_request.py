@@ -22,28 +22,29 @@ class ListDoctorHBaseRegionServersRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The query date.
+        # The date in YYYY-MM-DD format.
         # 
         # This parameter is required.
         self.date_time = date_time
-        # The maximum number of entries to return on each page.
+        # The maximum number of records to return per request.
         self.max_results = max_results
-        # The pagination token that is used in the request to retrieve a new page of results.
+        # The token that indicates the starting position for reading.
         self.next_token = next_token
-        # The field that you use to sort the query results. Valid value:
+        # The field by which to sort. Valid values:
         # 
-        # *   regionCount: the number of regions.
+        # - regionCount: The number of regions.
         self.order_by = order_by
-        # The order in which you want to sort the query results. Valid value:
+        # The sort order. Valid values:
         # 
-        # *   ASC: in ascending order
-        # *   DESC: in descending order
+        # - ASC: Ascending order.
+        # 
+        # - DESC: Descending order.
         self.order_type = order_type
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The RegionServer hosts.
+        # The list of RegionServer hosts.
         self.region_server_hosts = region_server_hosts
 
     def validate(self):

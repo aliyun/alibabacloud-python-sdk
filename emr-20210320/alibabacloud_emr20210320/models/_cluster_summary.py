@@ -31,59 +31,45 @@ class ClusterSummary(DaraModel):
         self.cluster_id = cluster_id
         # The cluster name.
         self.cluster_name = cluster_name
-        # The state of the cluster. Valid values:
-        # 
-        # - `STARTING`: The cluster is starting.
-        # 
-        # - `START_FAILED`: The cluster fails to be started.
-        # 
-        # - `BOOTSTRAPPING`: The cluster is being initialized.
-        # 
-        # - `RUNNING`: The cluster is running.
-        # 
-        # - `TERMINATING`: The cluster is being terminated.
-        # 
-        # - `TERMINATED`: The cluster is terminated.
-        # 
-        # - `TERMINATED_WITH_ERRORS`: The cluster is terminated with errors.
-        # 
-        # - `TERMINATE_FAILED`: The cluster fails to be terminated.
+        # The cluster state. Valid values:
+        # - STARTING: Starting.
+        # - START_FAILED: Start failed.
+        # - BOOTSTRAPPING: Initializing bootstrap actions.
+        # - RUNNING: Running.
+        # - TERMINATING: Terminating.
+        # - TERMINATED: Terminated.
+        # - TERMINATED_WITH_ERRORS: Terminated due to an exception.
+        # - TERMINATE_FAILED: Termination failed.
         self.cluster_state = cluster_state
         # The cluster type. Valid values:
-        # 
-        # - `DATALAKE`: data lake.
-        # 
-        # - `OLAP`: data analytics.
-        # 
-        # - `DATAFLOW`: real-time dataflow.
-        # 
-        # - `DATASERVING`: data serving.
+        # - DATALAKE: New data lake.
+        # - OLAP: Data analytics.
+        # - DATAFLOW: Real-time data streaming.
+        # - DATASERVING: Data serving.
         self.cluster_type = cluster_type
-        # The time when the cluster was created.
+        # The creation time.
         self.create_time = create_time
-        # The release protection feature.
+        # The deletion protection.
         self.deletion_protection = deletion_protection
-        # The description of the cluster.
+        # The cluster description.
         self.description = description
         # The EMR service role.
         self.emr_default_role = emr_default_role
-        # The time when the cluster was deleted.
+        # The deletion time.
         self.end_time = end_time
         # The expiration time.
         self.expire_time = expire_time
         # The billing method. Valid values:
-        # 
-        # - `PayAsYouGo`: pay-as-you-go.
-        # 
-        # - `Subscription`: subscription.
+        # - PayAsYouGo: Pay-as-you-go.
+        # - Subscription: Subscription.
         self.payment_type = payment_type
-        # The time when the cluster is available.
+        # The active time.
         self.ready_time = ready_time
-        # The E-MapReduce (EMR) release version.
+        # The EMR release.
         self.release_version = release_version
         # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The reason for the failure.
+        # The failure cause.
         self.state_change_reason = state_change_reason
         # The list of tags.
         self.tags = tags

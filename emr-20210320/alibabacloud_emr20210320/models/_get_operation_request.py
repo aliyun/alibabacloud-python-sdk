@@ -11,20 +11,20 @@ class GetOperationRequest(DaraModel):
         operation_id: str = None,
         region_id: str = None,
     ):
-        # The ID of the cluster that you want to query.
+        # The cluster ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
         # The operation ID.
         # 
-        # References:
+        # Reference values:
         # 
-        # *   [CreateCluster](https://help.aliyun.com/document_detail/454393.html)
-        # *   [IncreaseNodes](https://help.aliyun.com/document_detail/454397.html)
+        # - [CreateCluster](https://help.aliyun.com/document_detail/454393.html)
+        # - [IncreaseNodes](https://help.aliyun.com/document_detail/454397.html)
         # 
         # This parameter is required.
         self.operation_id = operation_id
-        # The district ID.
+        # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id

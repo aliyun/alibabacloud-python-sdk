@@ -30,33 +30,61 @@ class DRPlanConfiguration(DaraModel):
         subscription_config: main_models.SubscriptionConfig = None,
         tags: List[main_models.DRPlanConfigurationTags] = None,
     ):
+        # The application configuration items.
         self.application_configs = application_configs
+        # The list of cluster applications.
+        # 
         # This parameter is required.
         self.applications = applications
+        # The list of bootstrap scripts.
         self.bootstrap_scripts = bootstrap_scripts
+        # The name of the disaster recovery cluster.
+        # 
         # This parameter is required.
         self.cluster_name = cluster_name
+        # The cluster type.
+        # 
         # This parameter is required.
         self.cluster_type = cluster_type
+        # Specifies whether to enable deletion protection for the cluster.
         self.deletion_protection = deletion_protection
+        # The deployment mode.
         self.deploy_mode = deploy_mode
+        # The cluster description.
         self.description = description
+        # The log collection switch policy.
         self.log_collect_strategy = log_collect_strategy
+        # The managed elastic scaling policy configuration.
         self.managed_scaling_policy = managed_scaling_policy
+        # The node attributes.
+        # 
         # This parameter is required.
         self.node_attributes = node_attributes
+        # The node group configurations.
+        # 
         # This parameter is required.
         self.node_groups = node_groups
+        # The billing method.
+        # 
         # This parameter is required.
         self.payment_type = payment_type
+        # The region ID.
+        # 
         # This parameter is required.
         self.region_id = region_id
+        # The EMR release version.
+        # 
         # This parameter is required.
         self.release_version = release_version
+        # The ID of the enterprise resource group to which the cluster belongs.
         self.resource_group_id = resource_group_id
+        # The Kerberos security pattern.
+        # 
         # This parameter is required.
         self.security_mode = security_mode
+        # The subscription configuration, which takes effect when PaymentType is set to Subscription.
         self.subscription_config = subscription_config
+        # The list of tags.
         self.tags = tags
 
     def validate(self):
@@ -246,11 +274,11 @@ class DRPlanConfigurationTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. This parameter is required. The key can be up to 128 characters in length and cannot be an empty string. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+        # The tag key. This parameter is required and cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:, or contain http:// or https://.
         # 
         # This parameter is required.
         self.key = key
-        # The tag value. This parameter is optional. The value can be up to 128 characters in length and can be an empty string. It cannot start with `acs:` and cannot contain `http://` or `https://`.
+        # The tag value. This parameter is optional and can be an empty string. It can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.
         self.value = value
 
     def validate(self):
@@ -284,6 +312,7 @@ class DRPlanConfigurationManagedScalingPolicy(DaraModel):
         self,
         constraints: main_models.ManagedScalingConstraints = None,
     ):
+        # The minimum and maximum node count constraints for the managed scaling policy.
         self.constraints = constraints
 
     def validate(self):

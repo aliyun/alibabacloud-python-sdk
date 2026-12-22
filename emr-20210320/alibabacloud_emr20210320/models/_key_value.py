@@ -10,9 +10,9 @@ class KeyValue(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # 键。
+        # The key.
         self.key = key
-        # 值。
+        # The value.
         self.value = value
 
     def validate(self):

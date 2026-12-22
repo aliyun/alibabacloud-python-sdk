@@ -16,7 +16,7 @@ class GetDoctorHBaseRegionServerRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The date.
+        # The date. Format: YYYY-MM-DD.
         # 
         # This parameter is required.
         self.date_time = date_time
@@ -24,7 +24,7 @@ class GetDoctorHBaseRegionServerRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The host of the region server.
+        # The host of the RegionServer.
         # 
         # This parameter is required.
         self.region_server_host = region_server_host

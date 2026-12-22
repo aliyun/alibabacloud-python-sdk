@@ -14,27 +14,25 @@ class TimeTrigger(DaraModel):
         recurrence_value: str = None,
         start_time: int = None,
     ):
-        # The timestamp that specifies the end time. Unit: milliseconds.
+        # The end timestamp. Unit: milliseconds.
         self.end_time = end_time
-        # The time period during which a scheduled task can be retried after it fails. Unit: seconds. Valid values: 0 to 3600.
+        # The period of time during which the system retries after a scheduled task fails to be triggered. Unit: seconds. Valid values: 0 to 3600.
         self.launch_expiration_time = launch_expiration_time
-        # The execution time of the scaling rule. This parameter is required. The value is a string in the HH:MM format.
+        # The time when the scaling rule is executed. This parameter is required. The value is a string in the HH:MM format.
         # 
         # This parameter is required.
         self.launch_time = launch_time
-        # The frequency of executing the specified rule whose trigger mode is scaling by time. Valid values:
-        # 
-        # *   DAILY
-        # *   WEEKLY
-        # *   MONTHLY
+        # The execution type of the time-based rule. Valid values:
+        # - DAILY: repeats daily.
+        # - WEEKLY: repeats weekly.
+        # - MONTHLY: repeats monthly.
         self.recurrence_type = recurrence_type
-        # The number of recurrences of the scheduled task. The value of this parameter depends on the value of RecurrenceType.
-        # 
-        # *   If the RecurrenceType parameter is set to DAILY, you can specify only one value for this parameter. Valid values: 1 to 31.
-        # *   If the RecurrenceType parameter is set to WEEKLY, you can specify multiple values for this parameter and separate them with commas (,). The values MON, TUE, WED, THU, FRI, SAT, and SUN indicate the days from Monday to Sunday. For example, the value MON,FRI,SUN stands for Monday, Friday, and Sunday.
-        # *   If the RecurrenceType parameter is set to MONTHLY, the value of this parameter is in the A-B or A,B format. The values of A and B are both in the range of 1 to 31. If you use the A-B format, the value of B must be greater than the value of A.
+        # The recurrence value of the scheduled task. The specific value depends on the RecurrenceType setting.
+        # - If RecurrenceType is set to DAILY, you can specify only one value. Valid values: 1 to 31.
+        # - If RecurrenceType is set to WEEKLY, you can specify multiple values separated by commas (,). MON, TUE, WED, THU, FRI, SAT, and SUN represent Monday through Sunday. For example, MON,FRI,SUN represents Monday, Friday, and Sunday.
+        # - If RecurrenceType is set to MONTHLY, the format is A-B or A,B. Valid values of A and B: 1 to 31. If you use the A-B format, B must be greater than A.
         self.recurrence_value = recurrence_value
-        # The timestamp that specifies the start time. This parameter is required. Unit: milliseconds.
+        # The start timestamp. This parameter is required. Unit: milliseconds.
         self.start_time = start_time
 
     def validate(self):

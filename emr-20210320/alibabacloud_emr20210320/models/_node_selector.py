@@ -17,25 +17,22 @@ class NodeSelector(DaraModel):
         node_names: List[str] = None,
         node_select_type: str = None,
     ):
-        # > This parameter is deprecated. Use `NodeGroupIds` instead.
+        # **[Deprecated]** This parameter is deprecated and replaced by the NodeGroupIds parameter.
         self.node_group_id = node_group_id
-        # The IDs of the node groups to select.
+        # The array of node group IDs.
         self.node_group_ids = node_group_ids
-        # > This parameter is deprecated. Use `NodeGroupNames` instead.
+        # **[Deprecated]** This parameter is deprecated and replaced by NodeGroupNames.
         self.node_group_name = node_group_name
-        # The names of the node groups to select.
+        # The array of node group names.
         self.node_group_names = node_group_names
-        # The types of node groups to select. This parameter applies only when `NodeSelectType` is set to `NODE_GROUP` and `NodeGroupIds` is not specified. The array can contain up to 10 elements.
+        # The node group types. This parameter takes effect when NodeSelectType is set to NODE_GROUP and the NodeGroupId parameter is empty. Valid values of N: 0 to 10.
         self.node_group_types = node_group_types
-        # The names of the nodes to select. This parameter applies only when `NodeSelectType` is set to `NODE`.
+        # The list of node names. This parameter takes effect when NodeSelectType is set to NODE.
         self.node_names = node_names
         # The node selection type. Valid values:
-        # 
-        # - `CLUSTER`: Selects all nodes in the cluster.
-        # 
-        # - `NODE_GROUP`: Selects nodes by their node group.
-        # 
-        # - `NODE`: Selects specific nodes by name.
+        # - CLUSTER: cluster
+        # - NODE_GROUP: node group
+        # - NODE: node
         # 
         # This parameter is required.
         self.node_select_type = node_select_type

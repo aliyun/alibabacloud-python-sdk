@@ -11,9 +11,9 @@ class GetClusterResponseBody(DaraModel):
         cluster: main_models.Cluster = None,
         request_id: str = None,
     ):
-        # The details of the cluster.
+        # The cluster details.
         self.cluster = cluster
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

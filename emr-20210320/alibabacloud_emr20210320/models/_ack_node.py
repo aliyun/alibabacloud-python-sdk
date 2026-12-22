@@ -11,9 +11,9 @@ class AckNode(DaraModel):
         node_id: str = None,
         node_selector: main_models.AckNodeSelector = None,
     ):
-        # 节点ID。
+        # The node ID.
         self.node_id = node_id
-        # ACK节点选择器。
+        # The ACK node selector.
         self.node_selector = node_selector
 
     def validate(self):

@@ -10,11 +10,11 @@ class ApplicationConfigFile(DaraModel):
         application_name: str = None,
         config_file_name: str = None,
     ):
-        # 应用名称。
+        # The application name.
         # 
         # This parameter is required.
         self.application_name = application_name
-        # 配置文件名称。
+        # The configuration file name.
         self.config_file_name = config_file_name
 
     def validate(self):

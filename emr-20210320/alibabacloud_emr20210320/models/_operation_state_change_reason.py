@@ -11,30 +11,19 @@ class OperationStateChangeReason(DaraModel):
         message: str = None,
     ):
         # The operation status code. Valid values:
-        # 
-        # - `UserRequest`: The operation was initiated by a user.
-        # 
-        # - `OutOfStock`: The requested ECS instance type is out of stock.
-        # 
-        # - `NotAuthorized`: You are not authorized to perform the operation.
-        # 
-        # - `QuotaExceeded`: A resource quota was exceeded.
-        # 
-        # - `OperationDenied`: The operation was denied.
-        # 
-        # - `AccountException`: An account exception occurred.
-        # 
-        # - `NodeFailure`: An ECS node failed.
-        # 
-        # - `BootstrapFailure`: A bootstrap action failed.
-        # 
-        # - `ValidationFail`: The business logic validation failed.
-        # 
-        # - `ServiceFailure`: A dependent service failed.
-        # 
-        # - `InternalError`: An internal error occurred.
+        # - UserRequest: user request
+        # - OutOfStock: out of stock for the requested ECS instance type
+        # - NotAuthorized: not authorized
+        # - QuotaExceeded: quota exceeded
+        # - OperationDenied: operation denied
+        # - AccountException: account exception
+        # - NodeFailure: ECS node failure
+        # - BootstrapFailure: bootstrap failure
+        # - ValidationFail: business logic validation failure
+        # - ServiceFailure: dependent service failure
+        # - InternalError: internal error
         self.code = code
-        # A human-readable message that provides details about the state change.
+        # The operation status change message.
         self.message = message
 
     def validate(self):

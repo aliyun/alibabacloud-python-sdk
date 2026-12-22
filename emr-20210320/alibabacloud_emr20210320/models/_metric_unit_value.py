@@ -10,9 +10,9 @@ class MetricUnitValue(DaraModel):
         metric_name: str = None,
         metric_unit: str = None,
     ):
-        # 指标名称。
+        # The metric name.
         self.metric_name = metric_name
-        # 指标单位。
+        # The metric unit.
         self.metric_unit = metric_unit
 
     def validate(self):

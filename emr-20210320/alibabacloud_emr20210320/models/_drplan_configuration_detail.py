@@ -33,36 +33,67 @@ class DRPlanConfigurationDetail(DaraModel):
         subscription_config: main_models.SubscriptionConfig = None,
         tags: List[main_models.Tag] = None,
     ):
+        # The application configurations.
         self.application_configs = application_configs
+        # The list of cluster applications.
         self.applications = applications
+        # The list of bootstrap scripts.
         self.bootstrap_scripts = bootstrap_scripts
+        # The disaster recovery cluster name.
         self.cluster_name = cluster_name
+        # The cluster type.
+        # 
         # This parameter is required.
         self.cluster_type = cluster_type
+        # Specifies whether to enable deletion protection for the cluster.
         self.deletion_protection = deletion_protection
+        # The deployment mode.
+        # 
         # This parameter is required.
         self.deploy_mode = deploy_mode
+        # The cluster description.
         self.description = description
+        # The log collection switch policy.
+        # 
         # This parameter is required.
         self.log_collect_strategy = log_collect_strategy
+        # The managed auto scaling policy configuration.
         self.managed_scaling_policy = managed_scaling_policy
+        # The metastore type.
+        # 
         # This parameter is required.
         self.meta_store_type = meta_store_type
+        # The node attributes.
+        # 
         # This parameter is required.
         self.node_attributes = node_attributes
+        # The node group configurations.
         self.node_groups = node_groups
+        # The billing method.
+        # 
         # This parameter is required.
         self.payment_type = payment_type
+        # The region ID.
+        # 
         # This parameter is required.
         self.region_id = region_id
+        # The EMR release version.
+        # 
         # This parameter is required.
         self.release_version = release_version
+        # The ID of the enterprise resource group to which the cluster belongs.
         self.resource_group_id = resource_group_id
+        # The list of auto scaling policies.
         self.scaling_policies = scaling_policies
+        # The cluster time zone, which uses an IANA time zone identifier. This setting affects time-related features such as auto scaling. If not specified, the default value is Asia/Shanghai.
         self.scaling_time_zone = scaling_time_zone
+        # The Kerberos safe pattern.
+        # 
         # This parameter is required.
         self.security_mode = security_mode
+        # The subscription configuration, which takes effect when PaymentType is set to Subscription.
         self.subscription_config = subscription_config
+        # The list of tags.
         self.tags = tags
 
     def validate(self):
@@ -278,6 +309,7 @@ class DRPlanConfigurationDetailManagedScalingPolicy(DaraModel):
         self,
         constraints: main_models.ManagedScalingConstraints = None,
     ):
+        # The minimum and maximum node count constraints for the managed auto scaling policy.
         self.constraints = constraints
 
     def validate(self):

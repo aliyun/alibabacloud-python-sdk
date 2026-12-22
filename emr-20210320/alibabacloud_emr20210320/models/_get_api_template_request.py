@@ -10,11 +10,11 @@ class GetApiTemplateRequest(DaraModel):
         region_id: str = None,
         template_id: str = None,
     ):
-        # Region ID.
+        # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # Cluster template ID.
+        # The cluster template ID.
         # 
         # This parameter is required.
         self.template_id = template_id

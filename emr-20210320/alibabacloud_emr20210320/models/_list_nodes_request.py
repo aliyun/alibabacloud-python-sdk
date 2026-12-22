@@ -22,31 +22,31 @@ class ListNodesRequest(DaraModel):
         region_id: str = None,
         tags: List[main_models.Tag] = None,
     ):
-        # The ID of the cluster.
+        # The cluster ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The number of maximum number of records to obtain at a time. Valid values: 1 to 100.
+        # The maximum number of entries to return per request. Valid values: 1 to 100.
         self.max_results = max_results
-        # Marks the current position where reading starts. If you set this value to null, you can start from the beginning.
+        # The token that specifies the starting position for the query. Leave this parameter empty to start the query from the beginning.
         self.next_token = next_token
-        # The IDs of node groups.
+        # The IDs of the node groups.
         self.node_group_ids = node_group_ids
-        # An array that consists of information about the ID of the node.
+        # The IDs of the nodes.
         self.node_ids = node_ids
         # The names of the nodes.
         self.node_names = node_names
-        # The status of the node.
+        # The states of the nodes.
         self.node_states = node_states
-        # The private IP address.
+        # The private IP addresses.
         self.private_ips = private_ips
-        # The public IP address.
+        # The public IP addresses.
         self.public_ips = public_ips
-        # The ID of the region in which you want to create the instance.
+        # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The tags.
+        # The tags bound to the nodes.
         self.tags = tags
 
     def validate(self):

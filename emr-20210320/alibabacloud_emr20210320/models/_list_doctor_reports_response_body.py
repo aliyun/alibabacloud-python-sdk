@@ -16,15 +16,15 @@ class ListDoctorReportsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The reports.
+        # The list of reports.
         self.data = data
-        # The maximum number of entries returned.
+        # The maximum number of records returned in the current request.
         self.max_results = max_results
-        # A pagination token.
+        # The token that indicates the position of the returned data.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of records that meet the request conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -86,59 +86,9 @@ class ListDoctorReportsResponseBodyData(DaraModel):
         date_time: str = None,
         summary_report: main_models.ListDoctorReportsResponseBodyDataSummaryReport = None,
     ):
-        # The component types.
-        # 
-        # Valid values:
-        # 
-        # - compute
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        # - hive
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        # - hdfs
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        # - yarn
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        # - oss
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        # - hbase
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
+        # The list of component types.
         self.component_types = component_types
-        # The date on which the report was generated.
+        # The date of the report. The format is YYYY-MM-DD.
         self.date_time = date_time
         # The summary of the report.
         self.summary_report = summary_report
@@ -186,7 +136,7 @@ class ListDoctorReportsResponseBodyDataSummaryReport(DaraModel):
     ):
         # The score.
         self.score = score
-        # The optimization suggestion.
+        # The optimization suggestions.
         self.suggestion = suggestion
         # The summary of the report.
         self.summary = summary

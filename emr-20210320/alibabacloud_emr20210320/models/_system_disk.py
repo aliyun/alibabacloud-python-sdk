@@ -12,31 +12,25 @@ class SystemDisk(DaraModel):
         performance_level: str = None,
         size: int = None,
     ):
-        # The type of the system disk. Valid values:
-        # 
-        # - `cloud_efficiency`: Ultra Disk.
-        # 
-        # - `cloud_ssd`: SSD Cloud Disk.
-        # 
-        # - `cloud_essd`: ESSD.
-        # 
-        # - `cloud`: Basic Disk.
+        # The disk category. Valid values:
+        # - cloud_efficiency: Ultra disk.
+        # - cloud_ssd: Standard SSD.
+        # - cloud_essd: ESSD.
+        # - cloud: Basic disk.
         # 
         # This parameter is required.
         self.category = category
-        # Specifies the number of system disks on each node. Default value: 1.
+        # The number of system cloud disks per node. Default value: 1.
         self.count = count
-        # The performance level of the ESSD. This parameter is valid only when `Category` is set to `cloud_essd`. Valid values:
+        # The settings for the performance level (PL) when an ESSD is used as the system cloud disk. Valid values:
+        # - PL0: A single disk delivers up to 10,000 random read/write IOPS.
+        # - PL1 (default): A single disk delivers up to 50,000 random read/write IOPS.
+        # - PL2: A single disk delivers up to 100,000 random read/write IOPS.
+        # - PL3: A single disk delivers up to 1,000,000 random read/write IOPS.
         # 
-        # - `PL0`: Up to 10,000 random read/write IOPS per disk.
-        # 
-        # - `PL1` (default): Up to 50,000 random read/write IOPS per disk.
-        # 
-        # - `PL2`: Up to 100,000 random read/write IOPS per disk.
-        # 
-        # - `PL3`: Up to 1,000,000 random read/write IOPS per disk.
+        # Default value: PL1.
         self.performance_level = performance_level
-        # The size of the system disk, in GB.
+        # The size of the disk. Unit: GB.
         # 
         # This parameter is required.
         self.size = size

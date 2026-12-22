@@ -18,13 +18,13 @@ class ListApiTemplatesRequest(DaraModel):
         template_ids: List[str] = None,
         template_name: str = None,
     ):
-        # The API operation name.
+        # The name of the API operation.
         # 
         # This parameter is required.
         self.api_name = api_name
-        # The maximum number of records to return in a single request.
+        # The maximum number of records to return per request.
         self.max_results = max_results
-        # The starting position for the read operation.
+        # The token that specifies the position from which to start reading.
         self.next_token = next_token
         # The region ID.
         # 
@@ -32,9 +32,9 @@ class ListApiTemplatesRequest(DaraModel):
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The cluster template ID.
+        # The ID of the cluster template.
         self.template_id = template_id
-        # A list of API template IDs.
+        # The list of API template IDs.
         self.template_ids = template_ids
         # The name of the cluster template.
         self.template_name = template_name

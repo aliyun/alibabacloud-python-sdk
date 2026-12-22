@@ -12,7 +12,8 @@ class ScalingConstraints(DaraModel):
     ):
         # The maximum number of nodes in the node group. Default value: 2000.
         self.max_capacity = max_capacity
-        # The minimum number of nodes in the node group. Default value: 0
+        # The minimum number of nodes in the node group.
+        # Default value: 0.
         self.min_capacity = min_capacity
 
     def validate(self):

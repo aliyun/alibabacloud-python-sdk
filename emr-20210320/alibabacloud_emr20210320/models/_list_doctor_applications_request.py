@@ -21,51 +21,44 @@ class ListDoctorApplicationsRequest(DaraModel):
         types: List[str] = None,
         users: List[str] = None,
     ):
-        # The IDs of jobs that are submitted to YARN.
+        # The IDs of the tasks submitted to YARN. This parameter is used to filter the task list.
         self.app_ids = app_ids
         # The cluster ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.
+        # The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.
         # 
         # This parameter is required.
         self.date_time = date_time
-        # The maximum number of entries to return on each page.
+        # The maximum number of records to return per request.
         self.max_results = max_results
-        # The pagination token that is used in the request to retrieve a new page of results.
+        # The token that marks the starting position for reading.
         self.next_token = next_token
-        # The field that you use to sort the query results. Valid values:
-        # 
-        # 1. startTime: the time when the job starts
-        # 
-        # 2. endTime: the time when the job ends
-        # 
-        # 3. vcoreUtilization: the vCPU utilization of the job
-        # 
-        # 4. memUtilization: the memory usage of the job
-        # 
-        # 5. vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running
-        # 
-        # 6. memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running
-        # 
-        # 7. score: the score of the job
+        # The sort field. Valid values:
+        # 1. startTime: the task start time
+        # 2. endTime: the task end time
+        # 3. vcoreUtilization: the task CPU utilization
+        # 4. memUtilization: the task memory utilization
+        # 5. vcoreSeconds: the task CPU usage
+        # 6. memSeconds: the task memory usage
+        # 7. score: the task score
         self.order_by = order_by
-        # The order in which you want to sort the query results. Valid values:
+        # The sort direction. Valid values:
         # 
-        # - ASC: the ascending order
+        # - ASC: ascending order
         # 
-        # - DESC: the descending order
+        # - DESC: descending order
         self.order_type = order_type
-        # The YARN queues to which the jobs are submitted.
+        # The list of YARN queues to which the tasks were submitted. This parameter is used to filter the task list.
         self.queues = queues
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The YARN engines to which the jobs are submitted.
+        # The list of engines used for the tasks submitted to YARN. This parameter is used to filter the task list.
         self.types = types
-        # The users who submit the jobs.
+        # The list of users who submitted the tasks. This parameter is used to filter the task list.
         self.users = users
 
     def validate(self):

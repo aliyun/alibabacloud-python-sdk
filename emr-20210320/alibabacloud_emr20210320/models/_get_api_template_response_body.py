@@ -11,9 +11,9 @@ class GetApiTemplateResponseBody(DaraModel):
         data: main_models.ApiTemplate = None,
         request_id: str = None,
     ):
-        # The content of the API operation template.
+        # The API template content.
         self.data = data
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

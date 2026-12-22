@@ -17,22 +17,21 @@ class MetricsTrigger(DaraModel):
         time_constraints: List[main_models.TimeConstraint] = None,
         time_window: int = None,
     ):
-        # The logical relationship between multiple metrics. Valid values:
-        # 
-        # *   And
-        # *   Or (default)
+        # The multi-metric logical relationship. Valid values:
+        # - And: AND.
+        # - Or: OR. Default value.
         self.condition_logic_operator = condition_logic_operator
-        # The trigger conditions for the metric.
+        # The list of metric trigger conditions.
         self.conditions = conditions
-        # The cooldown interval. Unit: seconds. Valid values: 0 to 10800.
+        # The cooldown period. Unit: seconds. Valid values: 0 to 10800.
         self.cool_down_interval = cool_down_interval
-        # The number of times that the statistics are collected. This parameter is required. Valid values: 1 to 5.
+        # The evaluation count. This parameter is required. Valid values: 1 to 5.
         # 
         # This parameter is required.
         self.evaluation_count = evaluation_count
-        # The limits on time.
+        # The time constraints.
         self.time_constraints = time_constraints
-        # The time window for statistics. This parameter is required. Unit: seconds. Valid values: 30 to 1800.
+        # The time window. This parameter is required. Unit: seconds. Valid values: 30 to 1800.
         # 
         # This parameter is required.
         self.time_window = time_window

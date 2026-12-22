@@ -16,15 +16,15 @@ class ListComponentsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of component information.
+        # The list of components.
         self.components = components
-        # The maximum number of entries returned.
+        # The maximum number of records returned for the current request.
         self.max_results = max_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results.
+        # The pagination token that indicates the position of the returned data.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -96,7 +96,7 @@ class ListComponentsResponseBodyComponents(DaraModel):
         self.component_name = component_name
         # The reserved field.
         self.namespace = namespace
-        # The total number of instances on which the component is installed.
+        # The total number of ECS instances on which the component is installed.
         self.replica = replica
 
     def validate(self):

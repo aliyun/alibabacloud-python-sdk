@@ -15,30 +15,29 @@ class ApplicationConfig(DaraModel):
         node_group_id: str = None,
         node_group_name: str = None,
     ):
-        # The name of the application. You can view the application names of each EMR version on the cluster creation page in the EMR console.
+        # The application name. You can view the list of application names for each EMR release on the cluster creation page in the EMR console.
         # 
         # This parameter is required.
         self.application_name = application_name
-        # The name of the configuration file.
+        # The configuration file name.
         # 
         # This parameter is required.
         self.config_file_name = config_file_name
-        # The key of the configuration item.
+        # The configuration item key.
         # 
         # This parameter is required.
         self.config_item_key = config_item_key
-        # The value of the configuration item.
+        # The configuration item value.
         self.config_item_value = config_item_value
-        # The level at which you want to apply the configurations. Valid values:
-        # 
-        # *   CLUSTER
-        # *   NODE_GROUP
+        # The configuration scope. Valid values:
+        # - CLUSTER: Cluster level.
+        # - NODE_GROUP: Node group level.
         # 
         # Default value: CLUSTER.
         self.config_scope = config_scope
-        # The node group ID. This parameter takes effect only when the ConfigScope parameter is set to NODE_GROUP. The NodeGroupId parameter has a higher priority than the NodeGroupName parameter.
+        # The node group ID. This parameter takes effect when ConfigScope is set to NODE_GROUP. The NodeGroupId parameter takes precedence over NodeGroupName.
         self.node_group_id = node_group_id
-        # The name of the node group. This parameter takes effect only when the ConfigScope parameter is set to NODE_GROUP and the NodeGroupId parameter is not configured.
+        # The node group name. This parameter takes effect when ConfigScope is set to NODE_GROUP and NodeGroupId is empty.
         self.node_group_name = node_group_name
 
     def validate(self):

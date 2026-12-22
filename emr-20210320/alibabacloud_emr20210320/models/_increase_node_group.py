@@ -14,21 +14,21 @@ class IncreaseNodeGroup(DaraModel):
         payment_duration_unit: str = None,
         v_switch_id: str = None,
     ):
-        # 描述。
+        # The description.
         self.description = description
-        # 节点数量。
+        # The number of nodes.
         # 
         # This parameter is required.
         self.node_count = node_count
-        # 节点组ID。
+        # The node group ID.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id
-        # 付费时长。
+        # The billing duration.
         self.payment_duration = payment_duration
-        # 付费时长单位。
+        # The billing duration unit.
         self.payment_duration_unit = payment_duration_unit
-        # 虚拟机交换机ID。
+        # The vSwitch ID.
         self.v_switch_id = v_switch_id
 
     def validate(self):

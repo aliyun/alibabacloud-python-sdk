@@ -15,12 +15,19 @@ class HealthSummary(DaraModel):
         unknown_count: int = None,
         warning_count: int = None,
     ):
+        # The bad count.
         self.bad_count = bad_count
+        # The good count.
         self.good_count = good_count
+        # The none count.
         self.none_count = none_count
+        # The stopped count.
         self.stopped_count = stopped_count
+        # The total count of component instances.
         self.total_count = total_count
+        # The unknown count.
         self.unknown_count = unknown_count
+        # The warning count.
         self.warning_count = warning_count
 
     def validate(self):

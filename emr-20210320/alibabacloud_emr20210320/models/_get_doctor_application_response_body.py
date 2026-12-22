@@ -13,7 +13,7 @@ class GetDoctorApplicationResponseBody(DaraModel):
         data: main_models.GetDoctorApplicationResponseBodyData = None,
         request_id: str = None,
     ):
-        # The details of the job.
+        # The task details.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -60,25 +60,25 @@ class GetDoctorApplicationResponseBodyData(DaraModel):
         type: str = None,
         user: str = None,
     ):
-        # The job analysis result.
+        # The task analysis.
         self.analysis = analysis
-        # The name of the job.
+        # The task name.
         self.app_name = app_name
-        # The end time of the job. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+        # The task end time as a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The job IDs. Multiple job IDs are separated with commas (,).
+        # The task IDs. Multiple IDs are separated by commas (,).
         self.ids = ids
-        # The metric information.
+        # The metric data.
         self.metrics = metrics
-        # The SQL statement of the job. This parameter is left empty for non-SQL jobs.
+        # The SQL statement submitted for the task. This field is empty for non-SQL tasks.
         self.query_sql = query_sql
-        # The YARN queue to which the job was submitted.
+        # The YARN queue to which the task is submitted.
         self.queue = queue
-        # The time when the job was submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+        # The task submission time as a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The type of the compute engine.
+        # The compute engine type.
         self.type = type
-        # The username that is used to submit the job.
+        # The username of the user who submitted the task.
         self.user = user
 
     def validate(self):
@@ -168,13 +168,13 @@ class GetDoctorApplicationResponseBodyDataMetrics(DaraModel):
         vcore_seconds: main_models.GetDoctorApplicationResponseBodyDataMetricsVcoreSeconds = None,
         vcore_utilization: main_models.GetDoctorApplicationResponseBodyDataMetricsVcoreUtilization = None,
     ):
-        # The aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running.
-        self.mem_seconds = mem_seconds
         # The memory usage.
+        self.mem_seconds = mem_seconds
+        # The memory utilization.
         self.mem_utilization = mem_utilization
-        # The aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running.
+        # The CPU usage.
         self.vcore_seconds = vcore_seconds
-        # The CPU utilization. The meaning is the same as that of the %CPU command in the output of the Linux top command.
+        # The CPU utilization. This metric has the same meaning as %CPU in the Linux top command.
         self.vcore_utilization = vcore_utilization
 
     def validate(self):
@@ -234,13 +234,13 @@ class GetDoctorApplicationResponseBodyDataMetricsVcoreUtilization(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -289,13 +289,13 @@ class GetDoctorApplicationResponseBodyDataMetricsVcoreSeconds(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -344,13 +344,13 @@ class GetDoctorApplicationResponseBodyDataMetricsMemUtilization(DaraModel):
         unit: str = None,
         value: float = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -399,13 +399,13 @@ class GetDoctorApplicationResponseBodyDataMetricsMemSeconds(DaraModel):
         unit: str = None,
         value: int = None,
     ):
-        # The description of the metric.
+        # The metric description.
         self.description = description
-        # The name of the metric.
+        # The metric name.
         self.name = name
-        # The unit of the metric.
+        # The metric unit.
         self.unit = unit
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):
@@ -452,9 +452,9 @@ class GetDoctorApplicationResponseBodyDataAnalysis(DaraModel):
         score: int = None,
         suggestion: str = None,
     ):
-        # The score of the job.
+        # The task score.
         self.score = score
-        # The suggestion for running the job.
+        # The task execution suggestions.
         self.suggestion = suggestion
 
     def validate(self):

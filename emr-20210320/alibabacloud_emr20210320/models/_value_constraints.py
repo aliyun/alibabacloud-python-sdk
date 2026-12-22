@@ -16,17 +16,17 @@ class ValueConstraints(DaraModel):
         type: str = None,
         values: List[int] = None,
     ):
-        # 默认值。
+        # The default value.
         self.default_value = default_value
-        # 结束值。
+        # The end value.
         self.end = end
-        # 起始值。
+        # The start value.
         self.start = start
-        # 步长。
+        # The step size.
         self.step = step
-        # 值限制类型。
+        # The value constraint type.
         self.type = type
-        # 枚举值。
+        # The enumeration values.
         self.values = values
 
     def validate(self):

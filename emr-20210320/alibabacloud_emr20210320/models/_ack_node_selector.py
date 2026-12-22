@@ -13,9 +13,9 @@ class AckNodeSelector(DaraModel):
         labels: List[main_models.AckNodeSelectorLabels] = None,
         taints: List[main_models.AckNodeSelectorTaints] = None,
     ):
-        # 污点列表。
+        # The list of node labels.
         self.labels = labels
-        # 污点列表。
+        # The list of node taints.
         self.taints = taints
 
     def validate(self):
@@ -68,11 +68,11 @@ class AckNodeSelectorTaints(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # 污点效果。
+        # The taint effect.
         self.effect = effect
-        # 污点键。
+        # The taint key.
         self.key = key
-        # 污点值。
+        # The taint value.
         self.value = value
 
     def validate(self):
@@ -113,9 +113,9 @@ class AckNodeSelectorLabels(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # 标签键。
+        # The label key.
         self.key = key
-        # 标签值。
+        # The label value.
         self.value = value
 
     def validate(self):

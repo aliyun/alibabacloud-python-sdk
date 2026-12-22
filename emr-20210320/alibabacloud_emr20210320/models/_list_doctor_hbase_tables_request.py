@@ -18,35 +18,33 @@ class ListDoctorHBaseTablesRequest(DaraModel):
         region_id: str = None,
         table_names: List[str] = None,
     ):
-        # The ID of the cluster.
+        # The cluster ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The query date.
+        # The date in the YYYY-MM-DD format.
         # 
         # This parameter is required.
         self.date_time = date_time
-        # The maximum number of entries that are returned.
+        # The maximum number of records to return per request.
         self.max_results = max_results
-        # Marks the current position to start reading. If this field is empty, the data is read from the beginning.
+        # The pagination token that specifies the starting position.
         self.next_token = next_token
-        # The field that you use to sort the query results.
+        # The sort field. Valid values:
         # 
-        # Valid values:
-        # 
-        # - tableSize
+        # - tableSize: Sorts by table size.
         self.order_by = order_by
-        # The order in which you want to sort the query results. Valid value:
+        # The sort order. Valid values:
         # 
-        # - ASC: in ascending order
+        # - ASC: Sorts in ascending order.
         # 
-        # - DESC: in descending order
+        # - DESC: Sorts in descending order.
         self.order_type = order_type
-        # The ID of the region.
+        # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The table names, which are used to filter the query results.
+        # The list of table names.
         self.table_names = table_names
 
     def validate(self):

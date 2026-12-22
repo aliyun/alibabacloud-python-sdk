@@ -25,20 +25,21 @@ class ListNodeGroupsRequest(DaraModel):
         self.cluster_id = cluster_id
         # The maximum number of records to return in a single request. Valid values: 1 to 100.
         self.max_results = max_results
-        # The token that marks the start of the query. Leave this parameter empty to start from the beginning.
+        # The token that specifies the starting position for the query. If this parameter is left empty, the query starts from the beginning.
         self.next_token = next_token
-        # A list of node group IDs. The number of array elements N can range from 1 to 100.
+        # The IDs of the node groups. The number of array elements N ranges from 1 to 100.
         self.node_group_ids = node_group_ids
-        # A list of node group names. The number of array elements N can range from 1 to 100.
+        # The names of the node groups. The number of array elements N ranges from 1 to 100.
         self.node_group_names = node_group_names
-        # The state of the node group. The number of array elements N can range from 1 to 100.
+        # The states of the node groups. The number of array elements N ranges from 1 to 100.
         self.node_group_states = node_group_states
-        # A list of node group types. The number of array elements N can range from 1 to 100.
+        # The types of the node groups. The number of array elements N ranges from 1 to 100.
         self.node_group_types = node_group_types
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
+        # The zone ID used to filter node groups.
         self.zone_id = zone_id
 
     def validate(self):

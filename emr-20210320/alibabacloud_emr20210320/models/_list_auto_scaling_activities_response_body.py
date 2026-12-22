@@ -16,15 +16,15 @@ class ListAutoScalingActivitiesResponseBody(DaraModel):
         scaling_activities: List[main_models.ListAutoScalingActivitiesResponseBodyScalingActivities] = None,
         total_count: int = None,
     ):
-        # The maximum number of entries returned for this request.
+        # The maximum number of records returned for this request.
         self.max_results = max_results
-        # The token that is used to start the next query.
+        # The position of the returned data.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The list of scaling activities.
+        # The scaling activity list.
         self.scaling_activities = scaling_activities
-        # The total number of entries that meet the query conditions.
+        # The total number of entries that meet the request conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -100,42 +100,39 @@ class ListAutoScalingActivitiesResponseBodyScalingActivities(DaraModel):
     ):
         # The ID of the scaling activity.
         self.activity_id = activity_id
-        # The status of the scaling activity. Valid values:
-        # 
-        # - REJECTED: The scaling activity is rejected.
-        # 
-        # - SUCCESSFUL: The scaling activity is successful.
-        # 
-        # - FAILED: The scaling activity failed.
-        # 
-        # - IN_PROGRESS: The scaling activity is in progress.
+        # The state of the scaling activity. Valid values:
+        # - REJECTED: Rejected.
+        # - SUCCESSFUL: Successful.
+        # - FAILED: Failed.
+        # - IN_PROGRESS: In progress.
         self.activity_state = activity_state
         # The type of the scaling activity. Valid values:
-        # 
         # - SCALE_OUT: Scale-out.
-        # 
         # - SCALE_IN: Scale-in.
         self.activity_type = activity_type
         # The cluster ID.
         self.cluster_id = cluster_id
         # The description of the scaling activity.
         self.description = description
-        # The end time of the scaling activity. The unit is milliseconds.
+        # The end time of the scaling activity. Unit: milliseconds.
         self.end_time = end_time
-        # The number of instances to be added or removed in this scaling activity.
+        # The expected number of instances to be scaled.
         self.expect_num = expect_num
+        # The details of the instance types.
         self.instance_type_details = instance_type_details
+        # The number of instances for each instance type.
         self.instance_type_to_num = instance_type_to_num
         # The node group ID.
         self.node_group_id = node_group_id
         # The name of the node group.
         self.node_group_name = node_group_name
-        # The operation ID.
+        # The ID of the operation.
         self.operation_id = operation_id
+        # The type of the policy.
         self.policy_type = policy_type
         # The name of the scaling rule.
         self.rule_name = rule_name
-        # The start time of the scaling activity. The unit is milliseconds.
+        # The start time of the scaling activity. Unit: milliseconds.
         self.start_time = start_time
 
     def validate(self):
@@ -257,8 +254,11 @@ class ListAutoScalingActivitiesResponseBodyScalingActivitiesInstanceTypeDetails(
         on_demand_instance_ids: List[str] = None,
         spot_instance_ids: List[str] = None,
     ):
+        # The name of the instance type.
         self.instance_type = instance_type
+        # The list of pay-as-you-go instance IDs.
         self.on_demand_instance_ids = on_demand_instance_ids
+        # The list of spot instance IDs.
         self.spot_instance_ids = spot_instance_ids
 
     def validate(self):

@@ -10,7 +10,9 @@ class IntegerMetric(DaraModel):
         unit: str = None,
         value: int = None,
     ):
+        # The unit.
         self.unit = unit
+        # The value.
         self.value = value
 
     def validate(self):

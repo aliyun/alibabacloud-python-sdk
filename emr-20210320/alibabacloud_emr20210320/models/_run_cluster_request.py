@@ -30,88 +30,75 @@ class RunClusterRequest(DaraModel):
         subscription_config: main_models.SubscriptionConfig = None,
         tags: List[main_models.Tag] = None,
     ):
-        # The application configurations. The number of array elements N can range from 1 to 1000.
+        # The application configurations. The array element count N ranges from 1 to 1000.
         self.application_configs = application_configs
-        # The list of applications. The number of array elements N can range from 1 to 100.
+        # The list of applications. The array element count N ranges from 1 to 100.
         # 
         # This parameter is required.
         self.applications = applications
-        # The array of bootstrap scripts. The number of array elements N can range from 1 to 10.
+        # The bootstrap script array. The array element count N ranges from 1 to 10.
         self.bootstrap_scripts = bootstrap_scripts
-        # A client token to ensure the idempotence of the request. Multiple calls with the same client token return the same result and create only one cluster.
+        # The client token for idempotence. Calls with the same client token return the same result, and a maximum of one cluster is created for the same client token.
         self.client_token = client_token
-        # The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character. It cannot start with http\\:// or https\\://. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), or hyphens (-).
+        # The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, English letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
         # 
         # This parameter is required.
         self.cluster_name = cluster_name
         # The cluster type. Valid values:
+        # - DATALAKE: new data lake
+        # - OLAP: data analytics
+        # - DATAFLOW: real-time data streaming
+        # - DATASERVING: data serving
+        # - CUSTOM: custom colocation cluster
+        # - HADOOP: legacy data lake (deprecated, use the new data lake)
         # 
-        # - DATALAKE: new data lake.
-        # 
-        # - OLAP: data analytics.
-        # 
-        # - DATAFLOW: real-time data stream.
-        # 
-        # - DATASERVING: DataService Studio.
-        # 
-        # - CUSTOM: custom cluster.
-        # 
-        # - HADOOP: legacy data lake. This value is not recommended. Use the new data lake cluster type instead.
-        # 
-        # If you create an EMR cluster for the first time after 17:00 (UTC+8) on December 19, 2022, you cannot select HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER as the cluster type.
+        # If you create an EMR cluster for the first time after 17:00 on December 19, 2022 (UTC+8), you cannot select the HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER cluster type.
         # 
         # This parameter is required.
         self.cluster_type = cluster_type
         # Specifies whether to enable deletion protection for the cluster. Valid values:
-        # 
-        # - true: Enables deletion protection.
-        # 
-        # - false: Disables deletion protection.
+        # - true: Enabled.
+        # - false: Disabled.
         # 
         # Default value: false.
         self.deletion_protection = deletion_protection
-        # The deployment mode of applications in the cluster. Valid values:
-        # 
-        # - NORMAL (default): non-high availability deployment. The cluster has one master node.
-        # 
-        # - HA: high availability (HA) deployment. This deployment mode requires at least three master nodes.
+        # The application deployment mode in the cluster. Valid values:
+        # - NORMAL (default): Non-high-availability deployment. The cluster has one master node.
+        # - HA: High-availability deployment. High-availability deployment requires at least three master nodes.
         self.deploy_mode = deploy_mode
-        # The description of the cluster.
+        # The cluster description.
         self.description = description
-        # The node attributes. These are the basic attributes of all ECS nodes in the cluster.
+        # The node attributes. This parameter specifies the basic attributes of all ECS nodes in the cluster.
         self.node_attributes = node_attributes
-        # The array of node group configurations. The number of array elements N can range from 1 to 100.
+        # The node group configuration array. The array element count N ranges from 1 to 100.
         # 
         # This parameter is required.
         self.node_groups = node_groups
         # The billing method. Valid values:
-        # 
-        # - PayAsYouGo: pay-as-you-go.
-        # 
-        # - Subscription: subscription.
+        # - PayAsYouGo: pay-as-you-go
+        # - Subscription: subscription
         # 
         # Default value: PayAsYouGo.
         self.payment_type = payment_type
+        # The list of coupons. The array element count N ranges from 1 to 100.
         self.promotions = promotions
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The EMR release version. You can find the EMR release version on the EMR cluster purchase page.
+        # The EMR release version. You can view the EMR release versions on the EMR cluster buy page.
         # 
         # This parameter is required.
         self.release_version = release_version
         # The resource group ID.
         self.resource_group_id = resource_group_id
         # The Kerberos security mode of the cluster. Valid values:
-        # 
-        # - NORMAL (default): normal mode. Kerberos is disabled.
-        # 
-        # - KERBEROS: Kerberos mode. Kerberos is enabled.
+        # - NORMAL (default): Normal mode. Safe mode is not enabled.
+        # - KERBEROS: Safe mode. Safe mode is enabled.
         self.security_mode = security_mode
-        # The subscription configurations. This parameter is required if you set PaymentType to Subscription.
+        # The subscription configuration. This parameter is required when PaymentType is set to Subscription.
         self.subscription_config = subscription_config
-        # The tags. The number of array elements N can range from 0 to 20.
+        # The tags. Valid values of N: 0 to 20.
         self.tags = tags
 
     def validate(self):

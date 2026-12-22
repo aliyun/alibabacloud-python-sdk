@@ -12,33 +12,25 @@ class DataDisk(DaraModel):
         performance_level: str = None,
         size: int = None,
     ):
-        # The disk type. Valid values:
-        # 
-        # - `cloud_efficiency`: Ultra Disk.
-        # 
-        # - `cloud_ssd`: Standard SSD.
-        # 
-        # - `cloud_essd`: ESSD.
-        # 
-        # - `cloud`: Basic Disk.
+        # The disk category. Valid values:
+        # - cloud_efficiency: ultra disk.
+        # - cloud_ssd: standard SSD.
+        # - cloud_essd: ESSD.
+        # - cloud: basic disk.
         # 
         # This parameter is required.
         self.category = category
-        # The number of data disks.
+        # The number of disks.
         self.count = count
-        # The performance level of an ESSD. This parameter applies only when the `Category` parameter is set to `cloud_essd`. Valid values:
-        # 
-        # - PL0: A maximum of 10,000 random read/write IOPS per disk.
-        # 
-        # - PL1: A maximum of 50,000 random read/write IOPS per disk.
-        # 
-        # - PL2: A maximum of 100,000 random read/write IOPS per disk.
-        # 
-        # - PL3: A maximum of 1,000,000 random read/write IOPS per disk.
+        # The Settings for the performance level (PL) of the ESSD when it is used as a data cloud disk. Unlike a standard SSD, an ESSD allows you to specify different performance levels. Valid values:
+        # - PL0: Up to 10,000 random read/write IOPS per disk.
+        # - PL1: Up to 50,000 random read/write IOPS per disk.
+        # - PL2: Up to 100,000 random read/write IOPS per disk.
+        # - PL3: Up to 1,000,000 random read/write IOPS per disk.
         # 
         # Default value: PL1.
         self.performance_level = performance_level
-        # The size of each data disk, in GB.
+        # The disk size, in GB.
         # 
         # This parameter is required.
         self.size = size

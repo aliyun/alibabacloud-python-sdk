@@ -14,17 +14,30 @@ class AutoRenewInstance(DaraModel):
         emr_auto_renew_duration_unit: str = None,
         instance_id: str = None,
     ):
-        # 自动续费。
+        # Specifies whether to enable auto-renewal. Valid values:
+        # 
+        # - true: Enabled.
+        # 
+        # - false: Disabled.
+        # 
+        # Default value: false.
         self.auto_renew = auto_renew
-        # 自动续费时长。
+        # The auto-renewal duration. If AutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.
         self.auto_renew_duration = auto_renew_duration
-        # 自动付费时长单位。
+        # The unit of the auto-renewal duration. Valid values:
+        # 
+        # - Month: months.
+        # 
+        # - Year: years.
         self.auto_renew_duration_unit = auto_renew_duration_unit
-        # emr实例自动续费时长。
+        # The auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. If EmrAutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.
         self.emr_auto_renew_duration = emr_auto_renew_duration
-        # emr实例自动续费时长单位。
+        # The unit of the auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. Valid values:
+        # - Month: months.
+        # 
+        # - Year: years.
         self.emr_auto_renew_duration_unit = emr_auto_renew_duration_unit
-        # 节点ID。
+        # The node ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id

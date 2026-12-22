@@ -15,15 +15,15 @@ class ListApplicationsRequest(DaraModel):
         next_token: str = None,
         region_id: str = None,
     ):
-        # The application names.
+        # The list of application names.
         self.application_names = application_names
         # The cluster ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The total number of pages.
+        # The maximum number of results to return.
         self.max_results = max_results
-        # The page number of the next page returned.
+        # The next token.
         self.next_token = next_token
         # The region ID.
         # 

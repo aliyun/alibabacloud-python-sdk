@@ -27,7 +27,7 @@ class ListTagResourcesRequest(DaraModel):
         self.region_id = region_id
         # The list of resource IDs. The number of elements in the array N must be 1.
         self.resource_ids = resource_ids
-        # The resource type. Set the value to \\`cluster\\`.
+        # The resource type. Set the value to \`cluster\`.
         # 
         # This parameter is required.
         self.resource_type = resource_type

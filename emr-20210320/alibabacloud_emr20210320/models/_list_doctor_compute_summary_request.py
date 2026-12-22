@@ -22,43 +22,42 @@ class ListDoctorComputeSummaryRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The resource types, which are used to filter query results. Valid values:
+        # The type of resource to filter. Valid values:
+        # - engine: Filters results by engine type.
+        # - queue: Filters results by queue.
+        # - cluster: Displays results for the entire cluster.   
         # 
-        # *   engine: filters results by engine.
-        # *   queue: filters results by queue.
-        # *   cluster: displays the results at the cluster level.
-        # 
-        # If you do not specify this parameter, the information at the cluster level is displayed by default. Currently, only one resource type is supported. If you specify multiple resource types, the first resource type is used by default.
+        # If you do not specify this parameter, the information about the entire cluster is displayed by default. Only a single resource type is supported. If you specify multiple resource types, only the first one takes effect.
         self.component_types = component_types
-        # Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.
+        # The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.
         # 
         # This parameter is required.
         self.date_time = date_time
-        # The maximum number of entries to return on each page.
+        # The maximum number of records to return in a single request.
         self.max_results = max_results
-        # The pagination token that is used in the request to retrieve a new page of results.
+        # The token that indicates the position from which to start reading.
         self.next_token = next_token
-        # The basis on which you want to sort the query results. Valid values:
-        # 
-        # 1.  vcoreSeconds: the total CPU consumption over time in seconds.
-        # 2.  memSeconds: the total memory consumption over time in seconds.
-        # 3.  vcoreUtilization: the average CPU utilization. The meaning is the same as the %CPU parameter in the output of the top command in Linux.
-        # 4.  memUtilization: the average memory usage.
-        # 5.  vcoreSecondsDayGrowthRatio: the day-to-day growth rate of the total CPU consumption over time in seconds.
-        # 6.  memSecondsDayGrowthRatio: the day-to-day growth rate of the total memory consumption over time in seconds.
-        # 7.  readSize: the total amount of data read from the file system.
-        # 8.  writeSize: the total amount of data written to the file system.
-        # 9.  healthyJobCount: the total number of healthy jobs.
-        # 10. subHealthyJobCount: the total number of sub-healthy jobs.
-        # 11. unhealthyJobCount: the total number of unhealthy jobs.
-        # 12. needAttentionJobCount: the total number of jobs that require attention.
-        # 13. score: the score for jobs.
-        # 14. scoreDayGrowthRatio: the day-to-day growth rate of the score for jobs.
+        # The sort field. Valid values:
+        # 1. vcoreSeconds: The total CPU usage of the resource.
+        # 2. memSeconds: The total memory usage of the resource.
+        # 3. vcoreUtilization: The average CPU utilization of the resource. This is equivalent to %CPU in Linux Top.
+        # 4. memUtilization: The average memory utilization of the resource.
+        # 5. vcoreSecondsDayGrowthRatio: The day-over-day growth ratio of the total CPU usage of the resource.
+        # 6. memSecondsDayGrowthRatio: The day-over-day growth ratio of the total memory usage of the resource.
+        # 7. readSize: The total amount of data read from the file system by the resource.
+        # 8. writeSize: The total amount of data written to the file system by the resource.
+        # 9. healthyJobCount: The total number of healthy jobs.
+        # 10. subHealthyJobCount: The total number of sub-healthy jobs.
+        # 11. unhealthyJobCount: The total number of unhealthy jobs.
+        # 12. needAttentionJobCount: The total number of jobs that require attention.
+        # 13. score: The resource job score.
+        # 14. scoreDayGrowthRatio: The day-over-day growth ratio of the resource job score.
         self.order_by = order_by
-        # The order in which you want to sort the query results. Valid values:
+        # The sort order. Valid values:
         # 
-        # *   ASC: in ascending order.
-        # *   DESC: in descending order.
+        # - ASC: ascending order
+        # 
+        # - DESC: descending order
         self.order_type = order_type
         # The region ID.
         # 

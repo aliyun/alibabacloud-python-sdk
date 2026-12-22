@@ -25,20 +25,19 @@ class ExportApplicationConfigsRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
+        # The configuration scope. Valid values: CLUSTER, NODE_GROUP, NODE, and ALL.
         self.config_scope = config_scope
-        # The mode for exporting service configurations. Valid values:
-        # 
+        # The export mode for service configurations. Valid values:
         # - MODIFICATION
-        # 
         # - ALL
         self.export_mode = export_mode
-        # The file format of the exported application configurations. Valid values:
-        # 
+        # The file format for exporting application configurations. Valid values:
         # - JSON
-        # 
         # - XML
         self.file_format = file_format
+        # The list of node group IDs.
         self.node_group_ids = node_group_ids
+        # The list of node IDs.
         self.node_ids = node_ids
         # The region ID.
         # 

@@ -36,79 +36,59 @@ class Cluster(DaraModel):
         self.cluster_id = cluster_id
         # The cluster name.
         self.cluster_name = cluster_name
-        # The cluster state. Valid values:
-        # 
-        # - `STARTING`: The cluster is starting.
-        # 
-        # - `START_FAILED`: The cluster failed to start.
-        # 
-        # - `BOOTSTRAPPING`: The cluster is running bootstrap actions.
-        # 
-        # - `RUNNING`: The cluster is running.
-        # 
-        # - `TERMINATING`: The cluster is terminating.
-        # 
-        # - `TERMINATED`: The cluster is terminated.
-        # 
-        # - `TERMINATED_WITH_ERRORS`: The cluster terminated due to errors.
-        # 
-        # - `TERMINATE_FAILED`: The cluster failed to terminate.
+        # The cluster status. Valid values:
+        # - STARTING: Starting.
+        # - START_FAILED: Start failed.
+        # - BOOTSTRAPPING: Bootstrap action initialization.
+        # - RUNNING: Running.
+        # - TERMINATING: Terminating.
+        # - TERMINATED: Terminated.
+        # - TERMINATED_WITH_ERRORS: Terminated due to exceptions.
+        # - TERMINATE_FAILED: Termination failed.
         self.cluster_state = cluster_state
         # The cluster type. Valid values:
-        # 
-        # - `DATALAKE`: New data lake.
-        # 
-        # - `OLAP`: Data analysis.
-        # 
-        # - `DATAFLOW`: Real-time data flow.
-        # 
-        # - `DATASERVING`: Data serving.
-        # 
-        # - `CUSTOM`: Custom cluster.
-        # 
-        # - `HADOOP`: Legacy data lake.
+        # - DATALAKE: New-version data lake.
+        # - OLAP: Data analytics.
+        # - DATAFLOW: Real-time data stream.
+        # - DATASERVING: Data serving.
+        # - CUSTOM: Custom hybrid cluster.
+        # - HADOOP: Legacy data lake.
         self.cluster_type = cluster_type
-        # The time when the cluster was created. The time is a Unix timestamp in milliseconds.
+        # The timestamp when the cluster was created. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was created.
         self.create_time = create_time
-        # Indicates whether deletion protection is enabled for the cluster.
+        # The deletion protection.
         self.deletion_protection = deletion_protection
-        # The application deployment mode. Valid values:
-        # 
-        # - `NORMAL`: Standard deployment.
-        # 
-        # - `HA`: High-availability deployment.
+        # The application deployment mode of the cluster. Valid values:
+        # - NORMAL: Non-high-availability deployment.
+        # - HA: High-availability deployment.
         self.deploy_mode = deploy_mode
         # The cluster description.
         self.description = description
-        # The default role for E-MapReduce.
+        # The EMR default role.
         self.emr_default_role = emr_default_role
-        # The time when the cluster was deleted. The time is a Unix timestamp in milliseconds.
+        # The timestamp when the cluster was deleted. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was deleted.
         self.end_time = end_time
-        # The time when the cluster is scheduled to expire. The time is a Unix timestamp in milliseconds.
+        # The timestamp when the cluster expires. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster expires.
         self.expire_time = expire_time
         # The node attributes.
         self.node_attributes = node_attributes
-        # The billing method. Valid values:
-        # 
-        # - `PayAsYouGo`: Pay-as-you-go.
-        # 
-        # - `Subscription`: Subscription.
+        # The payment type. Valid values:
+        # - PayAsYouGo: Pay-as-you-go.
+        # - Subscription: Subscription.
         self.payment_type = payment_type
-        # The time when the cluster became ready. The time is a Unix timestamp in milliseconds.
+        # The UNIX timestamp when the cluster became active. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the available time of the cluster.
         self.ready_time = ready_time
-        # The ID of the region.
+        # The region ID.
         self.region_id = region_id
-        # The release version of E-MapReduce.
+        # The EMR release version.
         self.release_version = release_version
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The security mode of the cluster. Valid values:
-        # 
-        # - `NORMAL`: Kerberos is disabled.
-        # 
-        # - `KERBEROS`: Kerberos is enabled.
+        # The Kerberos safe mode pattern of the cluster. Valid values:
+        # - NORMAL: Normal pattern. Kerberos is not enabled.
+        # - KERBEROS: Kerberos pattern is enabled.
         self.security_mode = security_mode
-        # The reason for the cluster state change.
+        # The reason for the cluster status change.
         self.state_change_reason = state_change_reason
         # The subscription configuration.
         self.subscription_config = subscription_config

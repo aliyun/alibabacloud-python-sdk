@@ -13,15 +13,15 @@ class Promotion(DaraModel):
         promotion_option_code: str = None,
         promotion_option_no: str = None,
     ):
-        # 产品码。
+        # The product code.
         self.product_code = product_code
-        # 优惠券描述。
+        # The coupon description.
         self.promotion_desc = promotion_desc
-        # 优惠券名称。
+        # The coupon name.
         self.promotion_name = promotion_name
-        # 优惠券码。
+        # The coupon code.
         self.promotion_option_code = promotion_option_code
-        # 优惠券号。
+        # The coupon number.
         # 
         # This parameter is required.
         self.promotion_option_no = promotion_option_no

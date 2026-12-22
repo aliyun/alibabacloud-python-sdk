@@ -16,19 +16,19 @@ class ScalingRuleV1(DaraModel):
         rule_type: str = None,
         scaling_config_biz_id: str = None,
     ):
-        # 调整类型。
+        # The adjustment type.
         self.adjustment_type = adjustment_type
-        # 调整值,正数为扩容,负数为缩容。
+        # The adjustment value. A positive value indicates scale-out, and a negative value indicates scale-in.
         self.adjustment_value = adjustment_value
-        # 冷却时间,单位秒。
+        # The cooldown time in seconds.
         self.cool_down_time = cool_down_time
-        # 规则名称。
+        # The rule name.
         self.rule_name = rule_name
-        # 规则参数。
+        # The rule parameters.
         self.rule_param = rule_param
-        # 规则类型。
+        # The rule type.
         self.rule_type = rule_type
-        # 弹性规则配置ID。
+        # The ID of the elastic scaling rule configuration.
         self.scaling_config_biz_id = scaling_config_biz_id
 
     def validate(self):
@@ -104,27 +104,27 @@ class ScalingRuleV1RuleParam(DaraModel):
         statistics: str = None,
         threshold: int = None,
     ):
-        # [负载触发参数] 比较符。
+        # [Load trigger parameter] The comparison operator.
         self.comparison_operator = comparison_operator
-        # [负载触发参数] 统计次数。
+        # [Load trigger parameter] The evaluation count.
         self.evaluation_count = evaluation_count
-        # [时间调度参数] 周期类型周期过期时间。
+        # [Time scheduling parameter] The recurrence expiration time.
         self.launch_expiration_time = launch_expiration_time
-        # [时间调度参数] 周期类型周期开始时间。
+        # [Time scheduling parameter] The start time of the period.
         self.launch_time = launch_time
-        # [负载触发参数] 度量名称。
+        # [Load trigger parameter] The metric name.
         self.metric_name = metric_name
-        # [负载触发参数] 统计时长,单位分钟。
+        # [Load trigger parameter] The statistical period in minutes.
         self.period = period
-        # [时间调度参数] 周期类型周期结束时间。
+        # [Time scheduling parameter] The end time of the recurrence.
         self.recurrence_end_time = recurrence_end_time
-        # [时间调度参数] 周期类型。
+        # [Time scheduling parameter] The recurrence type.
         self.recurrence_type = recurrence_type
-        # [时间调度参数] 周期类型周期值。
+        # [Time scheduling parameter] The recurrence value.
         self.recurrence_value = recurrence_value
-        # [负载触发参数] 统计方式。
+        # [Load trigger parameter] The statistical method.
         self.statistics = statistics
-        # [负载触发参数] 阈值。
+        # [Load trigger parameter] The threshold.
         self.threshold = threshold
 
     def validate(self):

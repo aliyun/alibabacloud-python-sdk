@@ -13,7 +13,7 @@ class GetNodeGroupResponseBody(DaraModel):
     ):
         # The node group.
         self.node_group = node_group
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

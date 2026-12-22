@@ -19,13 +19,21 @@ class ScalingPolicy(DaraModel):
         scaling_policy_type: str = None,
         scaling_rules: List[main_models.ScalingRule] = None,
     ):
+        # The cluster ID.
         self.cluster_id = cluster_id
+        # The constraints on the minimum and maximum number of nodes in the node group.
         self.constraints = constraints
+        # Specifies whether it is enabled.
         self.disabled = disabled
+        # The node group ID.
         self.node_group_id = node_group_id
+        # The node group name.
         self.node_group_name = node_group_name
+        # The elastic scaling policy ID.
         self.scaling_policy_id = scaling_policy_id
+        # The elastic scaling type.
         self.scaling_policy_type = scaling_policy_type
+        # The elastic scaling rules.
         self.scaling_rules = scaling_rules
 
     def validate(self):

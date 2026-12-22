@@ -31,33 +31,45 @@ class AckConfig(DaraModel):
         volume_mounts: List[main_models.AckConfigVolumeMounts] = None,
         volumes: List[main_models.AckConfigVolumes] = None,
     ):
-        # ack集群id
+        # The ACK cluster ID.
         self.ack_instance_id = ack_instance_id
+        # annotations
         self.custom_annotations = custom_annotations
+        # label
         self.custom_labels = custom_labels
+        # The cloud disk size.
         self.data_disk_size = data_disk_size
+        # The storage class.
         self.data_disk_storage_class = data_disk_storage_class
-        # Pod的CPU限制值。
+        # The CPU limit for the pod.
         self.limit_cpu = limit_cpu
-        # Pod的内存限制值。
+        # The memory limit for the pod.
         self.limit_memory = limit_memory
+        # Specifies whether to mount the host cgroup.
         self.mount_host_cgroup = mount_host_cgroup
-        # ack 命名空间
+        # The ACK namespace.
         self.namespace = namespace
+        # The node affinity.
         self.node_affinity = node_affinity
-        # ack的节点标签限制
+        # The node selectors for ACK.
         self.node_selectors = node_selectors
+        # The pod affinity.
         self.pod_affinity = pod_affinity
+        # The pod anti-affinity.
         self.pod_anti_affinity = pod_anti_affinity
+        # The pre-start command.
         self.pre_start_command = pre_start_command
+        # The cloud storage claims.
         self.pvcs = pvcs
-        # Pod的CPU请求值
+        # The CPU request for the pod.
         self.request_cpu = request_cpu
-        # Pod的内存请求值。
+        # The memory request for the pod.
         self.request_memory = request_memory
-        # ack的节点污点容忍
+        # The taint tolerations for ACK nodes.
         self.tolerations = tolerations
+        # The volume mounts.
         self.volume_mounts = volume_mounts
+        # The volume definitions.
         self.volumes = volumes
 
     def validate(self):
@@ -263,8 +275,11 @@ class AckConfigVolumes(DaraModel):
         path: str = None,
         type: str = None,
     ):
+        # The volume name.
         self.name = name
+        # The source path.
         self.path = path
+        # type
         self.type = type
 
     def validate(self):
@@ -305,7 +320,9 @@ class AckConfigVolumeMounts(DaraModel):
         name: str = None,
         path: str = None,
     ):
+        # The volume name.
         self.name = name
+        # The mount path in the container.
         self.path = path
 
     def validate(self):
@@ -344,9 +361,13 @@ class AckConfigPvcs(DaraModel):
         name: str = None,
         path: str = None,
     ):
+        # The cloud disk size.
         self.data_disk_size = data_disk_size
+        # The storage class.
         self.data_disk_storage_class = data_disk_storage_class
+        # The PVC name.
         self.name = name
+        # The mount path.
         self.path = path
 
     def validate(self):

@@ -16,15 +16,15 @@ class ListNodeGroupsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of entries returned for the request.
+        # The maximum number of records returned for the current request.
         self.max_results = max_results
-        # The token to retrieve the next page of results. An empty value indicates that all results have been returned.
+        # The token that indicates the position of the data read. An empty value indicates that all data has been read.
         self.next_token = next_token
-        # An array of node groups.
+        # The array of node groups.
         self.node_groups = node_groups
         # The request ID.
         self.request_id = request_id
-        # The total number of entries that match the query conditions.
+        # The total number of records that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):

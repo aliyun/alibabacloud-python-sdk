@@ -30,13 +30,13 @@ class ListApplicationConfigsRequest(DaraModel):
         self.config_item_key = config_item_key
         # The value of the configuration item.
         self.config_item_value = config_item_value
-        # The number of entries per page.
+        # The page size.
         self.max_results = max_results
-        # The page number of the next page returned.
+        # The pagination token.
         self.next_token = next_token
         # The ID of the node group.
         self.node_group_id = node_group_id
-        # The node ID.
+        # The ID of the node.
         self.node_id = node_id
         # The region ID.
         # 

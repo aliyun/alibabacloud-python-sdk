@@ -11,9 +11,9 @@ class GetOperationResponseBody(DaraModel):
         operation: main_models.Operation = None,
         request_id: str = None,
     ):
-        # The operation that was performed.
+        # The operation.
         self.operation = operation
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

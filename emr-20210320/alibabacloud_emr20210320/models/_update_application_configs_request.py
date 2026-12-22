@@ -33,19 +33,14 @@ class UpdateApplicationConfigsRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The operation on the configuration items. Valid values:
-        # 
-        # - ADD: Adds configuration items.
-        # 
-        # - UPDATE: Updates configuration items.
-        # 
-        # - DELETE: Deletes configuration items.
+        # The configuration item action. Valid values:
+        # - ADD: Add.
+        # - UPDATE: Update.
+        # - DELETE: Delete.
         self.config_action = config_action
-        # The scope of the configuration operation. Valid values:
-        # 
-        # - CLUSTER: The cluster level.
-        # 
-        # - NODE_GROUP: The node group level.
+        # The configuration scope. Valid values:
+        # - CLUSTER: Cluster level.
+        # - NODE_GROUP: Node group level.
         self.config_scope = config_scope
         # The description.
         self.description = description
@@ -53,8 +48,7 @@ class UpdateApplicationConfigsRequest(DaraModel):
         self.node_group_id = node_group_id
         # The node ID.
         self.node_id = node_id
-        # Specifies whether to refresh the configurations.
-        # The default value is true.
+        # Specifies whether to refresh the configuration. Default value: true.
         self.refresh_config = refresh_config
         # The region ID.
         # 

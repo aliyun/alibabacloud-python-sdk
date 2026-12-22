@@ -17,21 +17,19 @@ class ListUsersResponseBody(DaraModel):
         total_count: int = None,
         users: List[main_models.ListUsersResponseBodyUsers] = None,
     ):
-        # Indicates whether the user is an admin user. Valid values:
-        # 
+        # Indicates whether the user is an administrator. Valid values:
         # - true
-        # 
         # - false
         self.is_admin = is_admin
-        # The maximum number of entries returned.
+        # The maximum number of records returned in the current request.
         self.max_results = max_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results.
+        # The token that indicates the position of the read data.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of records that meet the request conditions.
         self.total_count = total_count
-        # The users.
+        # The list of users.
         self.users = users
 
     def validate(self):
@@ -102,13 +100,13 @@ class ListUsersResponseBodyUsers(DaraModel):
         user_id: str = None,
         user_name: str = None,
     ):
-        # The creation time.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The remarks.
+        # The description.
         self.description = description
-        # The Base64-encoded content of the keytab file.
+        # The Base64-encoded keytab content.
         self.keytab_hex = keytab_hex
-        # The Lightweight Directory Access Protocol (LDAP) link.
+        # The LDAP URL.
         self.ldap_url = ldap_url
         # The user ID.
         self.user_id = user_id

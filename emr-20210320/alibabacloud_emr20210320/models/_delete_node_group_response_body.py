@@ -14,7 +14,7 @@ class DeleteNodeGroupResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the operation to release the node group was successful. Valid values:
         # 
-        # - true: The operation was successful.
+        # - true: The operation succeeded.
         # - false: The operation failed.
         self.success = success
 

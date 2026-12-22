@@ -1,3 +1,7 @@
+2026-12-22 Version: 3.5.0
+- Support API ListOperations.
+
+
 2026-06-22 Version: 3.4.0
 - Support API DeleteNodeGroup.
 - Support API UpdateNodeGroupAttributes.

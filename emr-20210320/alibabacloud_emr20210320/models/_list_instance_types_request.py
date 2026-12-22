@@ -25,11 +25,11 @@ class ListInstanceTypesRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_type = cluster_type
-        # Specifies the deployment mode.
+        # The deployment mode.
         self.deploy_mode = deploy_mode
         # The instance type.
         self.instance_type = instance_type
-        # Specifies whether the instance type is for an instance type change. A value of true indicates an instance type change.
+        # Specifies whether to change the specifications.
         self.is_modification = is_modification
         # The node group ID.
         self.node_group_id = node_group_id

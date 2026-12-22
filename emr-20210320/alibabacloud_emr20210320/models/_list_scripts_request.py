@@ -22,7 +22,7 @@ class ListScriptsRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The maximum number of entries to return on each page.
+        # The maximum number of records to return in a single request.
         self.max_results = max_results
         # The token that marks the position from which to start reading.
         self.next_token = next_token
@@ -30,15 +30,14 @@ class ListScriptsRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the cluster script. This parameter is valid only for NORMAL scripts.
+        # The ID of the cluster script. This parameter is only applicable to NORMAL scripts.
         self.script_id = script_id
-        # The name of the cluster script. This parameter is valid only for NORMAL scripts and supports fuzzy search.
+        # The name of the cluster script. This parameter is only applicable to NORMAL scripts and supports fuzzy search.
         self.script_name = script_name
         # The type of the cluster script. Valid values:
         # 
-        # - BOOTSTRAP: a bootstrap script.
-        # 
-        # - NORMAL: a normal cluster script.
+        # - BOOTSTRAP: Bootstrap script.
+        # - NORMAL: Script for common clusters.
         # 
         # This parameter is required.
         self.script_type = script_type

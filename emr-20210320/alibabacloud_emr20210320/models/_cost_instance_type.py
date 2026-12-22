@@ -16,15 +16,15 @@ class CostInstanceType(DaraModel):
         memory: int = None,
         system_disk: main_models.SystemDisk = None,
     ):
-        # CPU核数。
+        # The number of CPU cores.
         self.cpu = cpu
-        # 数据盘列表。
+        # The list of data cloud disks.
         self.data_disks = data_disks
-        # 实例类型列表。
+        # The list of instance types.
         self.instance_type = instance_type
-        # 内存大小。
+        # The memory size.
         self.memory = memory
-        # 系统盘信息。
+        # The system cloud disk information.
         self.system_disk = system_disk
 
     def validate(self):

@@ -293,6 +293,9 @@ from ._list_node_groups_response import ListNodeGroupsResponse
 from ._list_nodes_request import ListNodesRequest
 from ._list_nodes_response_body import ListNodesResponseBody
 from ._list_nodes_response import ListNodesResponse
+from ._list_operations_request import ListOperationsRequest
+from ._list_operations_response_body import ListOperationsResponseBody
+from ._list_operations_response import ListOperationsResponse
 from ._list_release_versions_request import ListReleaseVersionsRequest
 from ._list_release_versions_response_body import ListReleaseVersionsResponseBody
 from ._list_release_versions_response import ListReleaseVersionsResponse
@@ -913,6 +916,7 @@ from ._list_doctor_jobs_stats_response_body import ListDoctorJobsStatsResponseBo
 from ._list_doctor_jobs_stats_response_body import ListDoctorJobsStatsResponseBodyData
 from ._list_doctor_reports_response_body import ListDoctorReportsResponseBodyDataSummaryReport
 from ._list_doctor_reports_response_body import ListDoctorReportsResponseBodyData
+from ._list_operations_response_body import ListOperationsResponseBodyOperations
 from ._list_release_versions_response_body import ListReleaseVersionsResponseBodyReleaseVersions
 from ._list_scripts_response_body import ListScriptsResponseBodyScripts
 from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResources
@@ -1211,6 +1215,9 @@ __all__ = [
     ListNodesRequest,
     ListNodesResponseBody,
     ListNodesResponse,
+    ListOperationsRequest,
+    ListOperationsResponseBody,
+    ListOperationsResponse,
     ListReleaseVersionsRequest,
     ListReleaseVersionsResponseBody,
     ListReleaseVersionsResponse,
@@ -1831,6 +1838,7 @@ __all__ = [
     ListDoctorJobsStatsResponseBodyData,
     ListDoctorReportsResponseBodyDataSummaryReport,
     ListDoctorReportsResponseBodyData,
+    ListOperationsResponseBodyOperations,
     ListReleaseVersionsResponseBodyReleaseVersions,
     ListScriptsResponseBodyScripts,
     ListTagResourcesResponseBodyTagResources,

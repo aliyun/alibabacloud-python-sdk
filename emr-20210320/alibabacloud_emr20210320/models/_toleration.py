@@ -12,9 +12,13 @@ class Toleration(DaraModel):
         operator: str = None,
         value: str = None,
     ):
+        # The node taint effect to tolerate. For example, NoSchedule indicates that new pods that do not tolerate this taint are not scheduled to the node.
         self.effect = effect
+        # The key that matches the node taint.
         self.key = key
+        # The matching method for the key and value. For example, Equal indicates matching by key and value.
         self.operator = operator
+        # The value that matches the node taint.
         self.value = value
 
     def validate(self):

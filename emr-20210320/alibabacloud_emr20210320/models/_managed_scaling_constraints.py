@@ -11,11 +11,11 @@ class ManagedScalingConstraints(DaraModel):
         max_on_demand_capacity: int = None,
         min_capacity: int = None,
     ):
-        # The maximum number of nodes in a node group.
+        # The maximum value.
         self.max_capacity = max_capacity
         # The maximum number of pay-as-you-go task nodes.
         self.max_on_demand_capacity = max_on_demand_capacity
-        # The minimum number of nodes in a node group.
+        # The minimum value.
         self.min_capacity = min_capacity
 
     def validate(self):

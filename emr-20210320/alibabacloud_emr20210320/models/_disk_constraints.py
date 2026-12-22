@@ -14,11 +14,11 @@ class DiskConstraints(DaraModel):
         count_constraint: main_models.ValueConstraints = None,
         size_constraint: main_models.ValueConstraints = None,
     ):
-        # 支持的磁盘类型。
+        # The supported disk types.
         self.categories = categories
-        # 磁盘数量最小值。
+        # The minimum disk count.
         self.count_constraint = count_constraint
-        # 磁盘容量限制。
+        # The disk capacity limit.
         self.size_constraint = size_constraint
 
     def validate(self):

@@ -15,7 +15,7 @@ class GetDoctorHBaseClusterRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The date.
+        # The date in the YYYY-MM-DD format.
         # 
         # This parameter is required.
         self.date_time = date_time

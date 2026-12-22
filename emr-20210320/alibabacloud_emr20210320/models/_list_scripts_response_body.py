@@ -16,15 +16,15 @@ class ListScriptsResponseBody(DaraModel):
         scripts: List[main_models.ListScriptsResponseBodyScripts] = None,
         total_count: int = None,
     ):
-        # The maximum number of entries returned in the request.
+        # The maximum number of records returned in the current request.
         self.max_results = max_results
-        # The token that is used to start the next query.
+        # The token that marks the position of the returned data.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The list of scripts.
         self.scripts = scripts
-        # The total number of entries that meet the request conditions.
+        # The total number of records that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -98,43 +98,39 @@ class ListScriptsResponseBodyScripts(DaraModel):
     ):
         # The name of the API.
         self.action = action
-        # The time when the execution ended. This parameter is returned only when ScriptType is set to NORMAL.
+        # The time when the execution ended. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The policy used to handle an execution failure. Valid values:
+        # The strategy to use when execution fails. Valid values:
         # 
-        # - FAILED_CONTINUE: Continue the execution.
-        # 
-        # - FAILED_BLOCK: Block the execution.
+        # - FAILED_CONTINUE: Continue execution after a failure.
+        # - FAILED_BLOCK: Block execution after a failure.
         self.execution_fail_strategy = execution_fail_strategy
-        # The time to execute the script. Valid values:
+        # The timing of execution. Valid values:
         # 
-        # - BEFORE_INSTALL: before application installation.
-        # 
-        # - AFTER_STARTED: after application startup.
+        # - BEFORE_INSTALL: Before application installation.
+        # - AFTER_STARTED: After application startup.
         self.execution_moment = execution_moment
-        # The execution status of the script. This parameter is returned only when `ScriptType` is set to `NORMAL`. Valid values:
+        # The execution state of the script. This parameter is returned only when ScriptType is set to NORMAL. Valid values:
         # 
-        # - SCRIPT_COMPLETED: The script is successfully executed.
-        # 
-        # - SCRIPT_SUBMISSION_FAILED: The script fails to be executed.
-        # 
+        # - SCRIPT_COMPLETED: The script is executed successfully.
+        # - SCRIPT_SUBMISSION_FAILED: The script execution failed.
         # - SCRIPT_RUNNING: The script is being executed.
         self.execution_state = execution_state
-        # The time when the script was last updated.
+        # The time when the script was last modified. The value is a UNIX timestamp in milliseconds.
         self.last_update_time = last_update_time
         # The node selector.
         self.node_selector = node_selector
         # The region ID.
         self.region_id = region_id
-        # The runtime parameters of the script.
+        # The execution parameters of the script.
         self.script_args = script_args
-        # The script ID.
+        # The ID of the script.
         self.script_id = script_id
-        # The script name.
+        # The name of the script.
         self.script_name = script_name
-        # The script path.
+        # The path of the script.
         self.script_path = script_path
-        # The time when the execution started. This parameter is returned only when ScriptType is set to NORMAL.
+        # The time when the execution started. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
 
     def validate(self):
