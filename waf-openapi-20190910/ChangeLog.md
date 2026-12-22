@@ -1,3 +1,6 @@
+2026-12-22 Version: 1.2.3
+- Generated python 2019-09-10 for waf-openapi.
+
 2024-05-27 Version: 1.2.1
 - Update API DescribeRules: update param RuleGroupId.
 
