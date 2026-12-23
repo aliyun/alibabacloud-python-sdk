@@ -17,7 +17,7 @@ class TextModerationResponseBody(DaraModel):
         self.code = code
         # The moderation result data.
         self.data = data
-        # The response message returned for the request.
+        # The response message of the request.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -74,20 +74,20 @@ class TextModerationResponseBodyData(DaraModel):
         manual_task_id: str = None,
         reason: str = None,
     ):
-        # The account ID passed in the request parameters.
+        # The account ID passed in the request parameters by the customer.
         self.account_id = account_id
         # The data ID of the moderated object.
-        # > If dataId is specified in the moderation request parameters, the corresponding dataId is returned.
+        # > If the dataId parameter is passed in the request parameters, the corresponding data ID is returned here.
         self.data_id = data_id
         # The label description.
         self.descriptions = descriptions
-        # The device ID passed in the request parameters.
+        # The device ID passed in the request parameters by the customer.
         self.device_id = device_id
         # The auxiliary reference information for the text.
         self.ext = ext
         # The labels. Multiple labels are separated by commas (,). Valid values:
-        # - ad: advertisement
-        # - profanity: profanity
+        # - ad: advertising
+        # - profanity: abuse
         # - contraband: contraband
         # - sexual_content: pornography
         # - violence: violence and terrorism
@@ -97,14 +97,14 @@ class TextModerationResponseBodyData(DaraModel):
         # - cyberbullying: cyberbullying
         # - C_customized: custom library hit
         self.labels = labels
-        # The manual moderation task ID.
+        # The ID of the manual moderation task.
         self.manual_task_id = manual_task_id
-        # The JSON string for cause identification, which contains the following fields:
-        # 1. riskTips: the fine-grained labels.
-        # 2. riskWords: the hit risk words.
-        # 3. adNums: the hit advertisement accounts.
-        # 4. customizedWords: the hit custom words.
-        # 5. customizedLibs: the names of the hit custom word libraries.
+        # The JSON string for cause location. The string contains the following fields:
+        # 1. riskTips: the fine-grained labels
+        # 2. riskWords: the hit risk words
+        # 3. adNums: the hit advertising accounts
+        # 4. customizedWords: the hit custom words
+        # 5. customizedLibs: the names of the hit custom word libraries
         # 6. riskLevel: the risk level, which is returned based on the risk level recommended by the system. Valid values:
         # - high: high risk
         # - medium: medium risk

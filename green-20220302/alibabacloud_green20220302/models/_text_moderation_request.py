@@ -10,13 +10,13 @@ class TextModerationRequest(DaraModel):
         service: str = None,
         service_parameters: str = None,
     ):
-        # The type of the moderation service. Valid values:
-        # - nickname_detection: user nickname
-        # - chat_detection: chat interaction
-        # - comment_detection: feed comment
-        # - pgc_detection: PGC educational material
+        # The service is offline and unavailable. The type of the moderation service. Valid values:
+        # - nickname_detection: user nicknames
+        # - chat_detection: chat interactions
+        # - comment_detection: feed comments
+        # - pgc_detection: professionally generated content (PGC) for teaching materials
         self.service = service
-        # The parameter set required for the moderation service. The value is a JSON string.
+        # The set of parameters required by the moderation service. The value is a JSON string.
         self.service_parameters = service_parameters
 
     def validate(self):

@@ -10,15 +10,12 @@ class ImageAsyncModerationRequest(DaraModel):
         service: str = None,
         service_parameters: str = None,
     ):
-        # The moderation services supported by Image Moderation Enhancement Edition. Valid values:
-        # - baselineCheck: General baseline check.
-        # - baselineCheck_pro: General baseline check - Professional Edition.
-        # - baselineCheck_cb: General baseline check - Overseas Edition.
-        # - tonalityImprove: Content governance moderation.
-        # - aigcCheck: AIGC image moderation.
-        # - profilePhotoCheck: Profile photo moderation.
-        # - advertisingCheck: Marketing material moderation.
-        # - liveStreamCheck: Video or live stream snapshot moderation.
+        # The detection services supported by enhanced image detection. Valid values:
+        # - postImageCheckByVL: image moderation service that integrates large and small models
+        # - postImageCheckByVL_cb: image moderation service that integrates large and small models (international edition)
+        # - adCheckByVL: ad traffic diversion detection service based on large models
+        # - baselineCheckByVL: general-purpose image moderation service based on large models
+        # - aigcDetector_explain: AI-generated image detection service (explainable edition)
         self.service = service
         # The parameter set for the content moderation object in JSON character string format. When you specify imageUrl, the URL must be accessible from the Content Moderation backend via Direct Internet Access. Internal network URLs that require authentication, private links with access restrictions, or temporarily invalid URLs are not supported. Otherwise, a download error(imageUrl) fault is returned.
         self.service_parameters = service_parameters

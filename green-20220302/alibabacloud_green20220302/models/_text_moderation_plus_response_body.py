@@ -15,7 +15,7 @@ class TextModerationPlusResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The return code. A value of 200 indicates success.
+        # The status code. A value of 200 indicates success.
         self.code = code
         # The moderation result data.
         self.data = data
@@ -82,7 +82,7 @@ class TextModerationPlusResponseBodyData(DaraModel):
         sensitive_result: List[main_models.TextModerationPlusResponseBodyDataSensitiveResult] = None,
         translated_content: str = None,
     ):
-        # The AccountId parameter specified in the request.
+        # The AccountId parameter provided in the request.
         self.account_id = account_id
         # The suggestion.
         self.advice = advice
@@ -91,13 +91,13 @@ class TextModerationPlusResponseBodyData(DaraModel):
         # The prompt attack detection result.
         self.attack_result = attack_result
         # The data ID of the moderated object.
-        # > If dataId is specified in the request parameters, the corresponding data ID is returned here.
+        # > If you specify the dataId request parameter, the corresponding data ID is returned.
         self.data_id = data_id
         # The detected language.
         self.detected_language = detected_language
         # The auxiliary reference information for the text.
         self.ext = ext
-        # The ID of the manual moderation task.
+        # The ID of the manual review task.
         self.manual_task_id = manual_task_id
         # The result.
         self.result = result
@@ -315,13 +315,13 @@ class TextModerationPlusResponseBodyDataResult(DaraModel):
     ):
         # The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
         self.confidence = confidence
-        # The custom keyword matches.
+        # The matched custom keywords.
         self.customized_hit = customized_hit
         # The label description.
         self.description = description
         # The label.
         self.label = label
-        # The position information of risk words.
+        # The position information of the risk words.
         self.risk_positions = risk_positions
         # The matched risk keywords.
         self.risk_words = risk_words
@@ -402,7 +402,7 @@ class TextModerationPlusResponseBodyDataResultRiskPositions(DaraModel):
     ):
         # The end position of the sensitive word.
         self.end_pos = end_pos
-        # The violating keyword.
+        # The non-compliant keyword.
         self.risk_word = risk_word
         # The start position of the sensitive word.
         self.start_pos = start_pos
@@ -596,7 +596,7 @@ class TextModerationPlusResponseBodyDataAdvice(DaraModel):
         hit_label: str = None,
         hit_lib_name: str = None,
     ):
-        # The answer.
+        # The reply.
         self.answer = answer
         # The matched label.
         self.hit_label = hit_label

@@ -1,3 +1,8 @@
+2026-12-23 Version: 3.7.2
+- Update API VideoModerationResult: add response parameters Body.Data.CoverResult.
+- Update API VideoModerationResult: add response parameters Body.Data.TitleResult.
+
+
 2026-12-09 Version: 3.7.1
 - Update API VoiceModerationResult: add response parameters Body.Data.AudioSummarys.
 
