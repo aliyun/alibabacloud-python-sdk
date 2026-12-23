@@ -1,3 +1,11 @@
+2026-12-23 Version: 1.0.2
+- Update API CreateApp: add request parameters ComplianceConfirmed.
+- Update API CreateApp: add request parameters DataRegion.
+- Update API CreateApp: add response parameters Body.AppInfo.DataRegion.
+- Update API ListApps: add response parameters Body.AppInfos.$.DataRegion.
+- Update API QueryAppInfo: add response parameters Body.AppInfo.DataRegion.
+
+
 2025-10-10 Version: 1.0.1
 - Update API ListApps: add response parameters Body.AppInfos.$.AppName.
 - Update API ListProducts: add request parameters PageNum.
