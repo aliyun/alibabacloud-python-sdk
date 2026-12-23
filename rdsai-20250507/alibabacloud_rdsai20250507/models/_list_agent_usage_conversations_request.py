@@ -12,19 +12,22 @@ class ListAgentUsageConversationsRequest(DaraModel):
         limit: int = None,
         model_ids: str = None,
         month: str = None,
+        page_number: int = None,
         sources: str = None,
     ):
-        # The UUIDs of the IM channels. Separate multiple values with commas. This parameter takes effect only when the IM source is selected.
+        # The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.
         self.channel_ids = channel_ids
-        # The cursor returned by the previous query.
+        # The NextCursor returned by the previous query.
         self.cursor = cursor
         # The number of entries per page. Valid values: 1 to 100. Default value: 50.
         self.limit = limit
-        # The model IDs. Separate multiple values with commas. If a match is found, the total consumption of the session or message is displayed.
+        # The model IDs. Separate multiple IDs with commas (,). If a match is found, the total consumption of the session or message is displayed.
         self.model_ids = model_ids
         # The calendar month in the YYYY-MM format. If omitted, the current month is queried.
         self.month = month
-        # The sources. Separate multiple values with commas. Valid values: chat, im, scheduled_task, and ai_post.
+        # The page number. Pages start from 1. Maximum value: 2147483647. If you specify this parameter, the corresponding page is directly queried. This parameter cannot be used together with a non-empty Cursor. If this parameter is omitted, cursor-based pagination is used.
+        self.page_number = page_number
+        # The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).
         self.sources = sources
 
     def validate(self):
@@ -50,6 +53,9 @@ class ListAgentUsageConversationsRequest(DaraModel):
         if self.month is not None:
             result['Month'] = self.month
 
+        if self.page_number is not None:
+            result['PageNumber'] = self.page_number
+
         if self.sources is not None:
             result['Sources'] = self.sources
 
@@ -71,6 +77,9 @@ class ListAgentUsageConversationsRequest(DaraModel):
 
         if m.get('Month') is not None:
             self.month = m.get('Month')
+
+        if m.get('PageNumber') is not None:
+            self.page_number = m.get('PageNumber')
 
         if m.get('Sources') is not None:
             self.sources = m.get('Sources')

@@ -13,7 +13,7 @@ class ListAgentUsageConversationsResponseBody(DaraModel):
         data: main_models.ListAgentUsageConversationsResponseBodyData = None,
         request_id: str = None,
     ):
-        # The settled usage. Intelligent O&M records are aggregated by TaskId, while records from other sources are aggregated by session. The usage type can be free, postpay, included, or mixed.
+        # The settled usage. Intelligent O&M usage is aggregated by TaskId, and usage from other sources is aggregated by session. Valid values for the usage type: free, postpay, included, and mixed.
         self.data = data
         # The unique identifier of the API request.
         self.request_id = request_id
@@ -55,9 +55,9 @@ class ListAgentUsageConversationsResponseBodyData(DaraModel):
     ):
         # The session, inspection, or alert analysis usage records on the current page.
         self.items = items
-        # The cursor for the next page. This field is empty when the end of the list is reached.
+        # The cursor for the next page. This field is empty when the list ends.
         self.next_cursor = next_cursor
-        # The total number of sessions and tasks that meet the filter conditions. Intelligent O&M records are aggregated by executed tasks, while records from other sources are aggregated by session. The total count is not affected by the page size or cursor.
+        # The total number of sessions and tasks that meet the filter conditions. Intelligent O&M usage is aggregated by executed tasks, and usage from other sources is aggregated by sessions. The total count is not affected by the page size or cursor.
         self.total_count = total_count
 
     def validate(self):
@@ -122,19 +122,19 @@ class ListAgentUsageConversationsResponseBodyDataItems(DaraModel):
         total_credits: str = None,
         usage_type: str = None,
     ):
-        # The time when the alert occurred, in UTC ISO 8601 format. You can use this time to set the filter range for alert records.
+        # The time when the alert occurred. The time is in UTC and ISO 8601 format. You can use this time to set the filter range for alert records.
         self.alert_time = alert_time
-        # The UUID of the associated IM channel. This field can be empty if there is no associated IM channel or if the channel is invisible to the caller.
+        # The UUID of the associated IM channel. This field can be empty if there is no association with an IM channel or if the channel is invisible to the caller.
         self.channel_id = channel_id
-        # The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty when the type is unknown.
+        # The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty if the type is unknown.
         self.channel_type = channel_type
         # The UUID of the session. Inspection or alert analysis records are identified by TaskId.
         self.conversation_id = conversation_id
-        # The ID of the associated connection flow. This field can be empty when there is no visible association.
+        # The ID of the associated connection flow. This field can be empty if there is no visible association.
         self.flow_id = flow_id
         # Indicates whether the associated scheduled task or IM channel is deleted. If deleted, you can still view the usage details, but the related redirect fields are empty. This field is not returned for other sources or when the association is missing.
         self.is_deleted = is_deleted
-        # The execution completion time corresponding to the most recent usage settlement for this record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
+        # The execution completion time corresponding to the most recent usage settlement of the record. The time is recorded in UTC. The date and time are separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
         self.last_used_at = last_used_at
         # The list of model IDs that generated the usage.
         self.models = models
@@ -146,17 +146,17 @@ class ListAgentUsageConversationsResponseBodyDataItems(DaraModel):
         self.schedule_id = schedule_id
         # The name of the scheduled task. This field is returned only for scheduled task sessions and when the task is associated with the same Alibaba Cloud account and application.
         self.schedule_name = schedule_name
-        # The ID of the scheduled inspection plan. You can use this ID to access the inspection report list of the plan. This field is empty for manual inspections.
+        # The ID of the scheduled inspection plan. You can use this ID to go to the inspection report list of the plan. This field is empty for manual inspections.
         self.scheduled_id = scheduled_id
-        # The usage source. A value of chat indicates a normal conversation, im indicates an IM channel, scheduled_task indicates a scheduled task, and ai_post indicates inspection or alert analysis.
+        # The usage source. Valid values: chat (normal conversation), im (IM), scheduled_task (scheduled task), and ai_post (inspection or alert analysis).
         self.source = source
-        # The time when the inspection record was generated, in UTC ISO 8601 format. You can use this time to locate the inspection report.
+        # The time when the inspection record was generated. The time is in UTC and ISO 8601 format. You can use this time to locate the inspection report.
         self.started_at = started_at
         # The ID of the task executed by intelligent O&M.
         self.task_id = task_id
-        # The settled usage for this record, in credits, rounded to one decimal place.
+        # The settled usage of the record, in credits. The value is rounded to one decimal place.
         self.total_credits = total_credits
-        # The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.
+        # The usage type. Valid values: free (free quota), postpay (pay-as-you-go), included (usage within a plan), and mixed (multiple usage types).
         self.usage_type = usage_type
 
     def validate(self):

@@ -6395,6 +6395,8 @@ class Client(OpenApiClient):
             query['ModelIds'] = request.model_ids
         if not DaraCore.is_null(request.month):
             query['Month'] = request.month
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.sources):
             query['Sources'] = request.sources
         req = open_api_util_models.OpenApiRequest(
@@ -6433,6 +6435,8 @@ class Client(OpenApiClient):
             query['ModelIds'] = request.model_ids
         if not DaraCore.is_null(request.month):
             query['Month'] = request.month
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.sources):
             query['Sources'] = request.sources
         req = open_api_util_models.OpenApiRequest(

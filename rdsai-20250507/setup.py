@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for alibabacloud_rdsai20250507.
 
-Created on 15/12/2026
+Created on 23/12/2026
 
 @author: Alibaba Cloud SDK
 """
