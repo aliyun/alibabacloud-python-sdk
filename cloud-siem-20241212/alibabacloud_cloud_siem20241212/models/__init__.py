@@ -145,6 +145,9 @@ from ._get_detection_statistic_response import GetDetectionStatisticResponse
 from ._get_export_task_request import GetExportTaskRequest
 from ._get_export_task_response_body import GetExportTaskResponseBody
 from ._get_export_task_response import GetExportTaskResponse
+from ._get_global_config_request import GetGlobalConfigRequest
+from ._get_global_config_response_body import GetGlobalConfigResponseBody
+from ._get_global_config_response import GetGlobalConfigResponse
 from ._get_incident_request import GetIncidentRequest
 from ._get_incident_response_body import GetIncidentResponseBody
 from ._get_incident_response import GetIncidentResponse
@@ -163,6 +166,9 @@ from ._get_normalization_rule_version_response import GetNormalizationRuleVersio
 from ._get_normalization_schema_request import GetNormalizationSchemaRequest
 from ._get_normalization_schema_response_body import GetNormalizationSchemaResponseBody
 from ._get_normalization_schema_response import GetNormalizationSchemaResponse
+from ._get_remote_config_request import GetRemoteConfigRequest
+from ._get_remote_config_response_body import GetRemoteConfigResponseBody
+from ._get_remote_config_response import GetRemoteConfigResponse
 from ._get_response_rule_statistic_request import GetResponseRuleStatisticRequest
 from ._get_response_rule_statistic_response_body import GetResponseRuleStatisticResponseBody
 from ._get_response_rule_statistic_response import GetResponseRuleStatisticResponse
@@ -212,6 +218,9 @@ from ._list_detection_rules_request import ListDetectionRulesRequest
 from ._list_detection_rules_shrink_request import ListDetectionRulesShrinkRequest
 from ._list_detection_rules_response_body import ListDetectionRulesResponseBody
 from ._list_detection_rules_response import ListDetectionRulesResponse
+from ._list_incident_investigations_request import ListIncidentInvestigationsRequest
+from ._list_incident_investigations_response_body import ListIncidentInvestigationsResponseBody
+from ._list_incident_investigations_response import ListIncidentInvestigationsResponse
 from ._list_incidents_request import ListIncidentsRequest
 from ._list_incidents_shrink_request import ListIncidentsShrinkRequest
 from ._list_incidents_response_body import ListIncidentsResponseBody
@@ -338,6 +347,9 @@ from ._update_data_storage_ttl_response import UpdateDataStorageTtlResponse
 from ._update_detection_rule_request import UpdateDetectionRuleRequest
 from ._update_detection_rule_response_body import UpdateDetectionRuleResponseBody
 from ._update_detection_rule_response import UpdateDetectionRuleResponse
+from ._update_global_config_request import UpdateGlobalConfigRequest
+from ._update_global_config_response_body import UpdateGlobalConfigResponseBody
+from ._update_global_config_response import UpdateGlobalConfigResponse
 from ._update_normalization_rule_request import UpdateNormalizationRuleRequest
 from ._update_normalization_rule_shrink_request import UpdateNormalizationRuleShrinkRequest
 from ._update_normalization_rule_response_body import UpdateNormalizationRuleResponseBody
@@ -351,6 +363,10 @@ from ._update_product_response import UpdateProductResponse
 from ._update_response_rule_request import UpdateResponseRuleRequest
 from ._update_response_rule_response_body import UpdateResponseRuleResponseBody
 from ._update_response_rule_response import UpdateResponseRuleResponse
+from ._update_tags_request import UpdateTagsRequest
+from ._update_tags_shrink_request import UpdateTagsShrinkRequest
+from ._update_tags_response_body import UpdateTagsResponseBody
+from ._update_tags_response import UpdateTagsResponse
 from ._update_vendor_request import UpdateVendorRequest
 from ._update_vendor_response_body import UpdateVendorResponseBody
 from ._update_vendor_response import UpdateVendorResponse
@@ -397,6 +413,7 @@ from ._get_data_storage_response_body import GetDataStorageResponseBodyDataSasLo
 from ._get_data_storage_response_body import GetDataStorageResponseBodyDataUnusedLogStores
 from ._get_data_storage_response_body import GetDataStorageResponseBodyData
 from ._get_detection_statistic_response_body import GetDetectionStatisticResponseBodyDetectionStatistic
+from ._get_global_config_response_body import GetGlobalConfigResponseBodyGlobalConfig
 from ._get_incident_response_body import GetIncidentResponseBodyIncident
 from ._get_incident_investigation_response_body import GetIncidentInvestigationResponseBodyIncidentInvestigation
 from ._get_normalization_rule_response_body import GetNormalizationRuleResponseBodyNormalizationRule
@@ -405,6 +422,7 @@ from ._get_normalization_schema_response_body import GetNormalizationSchemaRespo
 from ._get_normalization_schema_response_body import GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationFields
 from ._get_normalization_schema_response_body import GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationSchemaReferences
 from ._get_normalization_schema_response_body import GetNormalizationSchemaResponseBodyNormalizationSchema
+from ._get_remote_config_response_body import GetRemoteConfigResponseBodyRemoteConfig
 from ._get_response_rule_statistic_response_body import GetResponseRuleStatisticResponseBodyResponseStatistic
 from ._get_user_config_response_body import GetUserConfigResponseBodyUser
 from ._list_alert_aggregations_response_body import ListAlertAggregationsResponseBodyAlertAggregationsDefenseActionCounts
@@ -428,6 +446,7 @@ from ._list_detection_rules_response_body import ListDetectionRulesResponseBodyD
 from ._list_detection_rules_response_body import ListDetectionRulesResponseBodyDetectionRulesEntityMappings
 from ._list_detection_rules_response_body import ListDetectionRulesResponseBodyDetectionRulesPlaybook
 from ._list_detection_rules_response_body import ListDetectionRulesResponseBodyDetectionRules
+from ._list_incident_investigations_response_body import ListIncidentInvestigationsResponseBodyIncidentInvestigations
 from ._list_incidents_response_body import ListIncidentsResponseBodyIncidents
 from ._list_normalization_categories_response_body import ListNormalizationCategoriesResponseBodyNormalizationCategories
 from ._list_normalization_fields_response_body import ListNormalizationFieldsResponseBodyNormalizationFieldsNormalizationFieldJsonKeys
@@ -458,6 +477,7 @@ from ._update_data_set_record_response_body import UpdateDataSetRecordResponseBo
 from ._update_data_source_request import UpdateDataSourceRequestDataSourceStores
 from ._update_normalization_schema_request import UpdateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonKeys
 from ._update_normalization_schema_request import UpdateNormalizationSchemaRequestNormalizationFields
+from ._update_tags_response_body import UpdateTagsResponseBodyTag
 from ._validate_normalization_rule_response_body import ValidateNormalizationRuleResponseBodyValidateResult
 from ._validate_response_rule_response_body import ValidateResponseRuleResponseBodyDataResultsConditionResults
 from ._validate_response_rule_response_body import ValidateResponseRuleResponseBodyDataResults
@@ -608,6 +628,9 @@ __all__ = [
     GetExportTaskRequest,
     GetExportTaskResponseBody,
     GetExportTaskResponse,
+    GetGlobalConfigRequest,
+    GetGlobalConfigResponseBody,
+    GetGlobalConfigResponse,
     GetIncidentRequest,
     GetIncidentResponseBody,
     GetIncidentResponse,
@@ -626,6 +649,9 @@ __all__ = [
     GetNormalizationSchemaRequest,
     GetNormalizationSchemaResponseBody,
     GetNormalizationSchemaResponse,
+    GetRemoteConfigRequest,
+    GetRemoteConfigResponseBody,
+    GetRemoteConfigResponse,
     GetResponseRuleStatisticRequest,
     GetResponseRuleStatisticResponseBody,
     GetResponseRuleStatisticResponse,
@@ -675,6 +701,9 @@ __all__ = [
     ListDetectionRulesShrinkRequest,
     ListDetectionRulesResponseBody,
     ListDetectionRulesResponse,
+    ListIncidentInvestigationsRequest,
+    ListIncidentInvestigationsResponseBody,
+    ListIncidentInvestigationsResponse,
     ListIncidentsRequest,
     ListIncidentsShrinkRequest,
     ListIncidentsResponseBody,
@@ -801,6 +830,9 @@ __all__ = [
     UpdateDetectionRuleRequest,
     UpdateDetectionRuleResponseBody,
     UpdateDetectionRuleResponse,
+    UpdateGlobalConfigRequest,
+    UpdateGlobalConfigResponseBody,
+    UpdateGlobalConfigResponse,
     UpdateNormalizationRuleRequest,
     UpdateNormalizationRuleShrinkRequest,
     UpdateNormalizationRuleResponseBody,
@@ -814,6 +846,10 @@ __all__ = [
     UpdateResponseRuleRequest,
     UpdateResponseRuleResponseBody,
     UpdateResponseRuleResponse,
+    UpdateTagsRequest,
+    UpdateTagsShrinkRequest,
+    UpdateTagsResponseBody,
+    UpdateTagsResponse,
     UpdateVendorRequest,
     UpdateVendorResponseBody,
     UpdateVendorResponse,
@@ -860,6 +896,7 @@ __all__ = [
     GetDataStorageResponseBodyDataUnusedLogStores,
     GetDataStorageResponseBodyData,
     GetDetectionStatisticResponseBodyDetectionStatistic,
+    GetGlobalConfigResponseBodyGlobalConfig,
     GetIncidentResponseBodyIncident,
     GetIncidentInvestigationResponseBodyIncidentInvestigation,
     GetNormalizationRuleResponseBodyNormalizationRule,
@@ -868,6 +905,7 @@ __all__ = [
     GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationFields,
     GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationSchemaReferences,
     GetNormalizationSchemaResponseBodyNormalizationSchema,
+    GetRemoteConfigResponseBodyRemoteConfig,
     GetResponseRuleStatisticResponseBodyResponseStatistic,
     GetUserConfigResponseBodyUser,
     ListAlertAggregationsResponseBodyAlertAggregationsDefenseActionCounts,
@@ -891,6 +929,7 @@ __all__ = [
     ListDetectionRulesResponseBodyDetectionRulesEntityMappings,
     ListDetectionRulesResponseBodyDetectionRulesPlaybook,
     ListDetectionRulesResponseBodyDetectionRules,
+    ListIncidentInvestigationsResponseBodyIncidentInvestigations,
     ListIncidentsResponseBodyIncidents,
     ListNormalizationCategoriesResponseBodyNormalizationCategories,
     ListNormalizationFieldsResponseBodyNormalizationFieldsNormalizationFieldJsonKeys,
@@ -921,6 +960,7 @@ __all__ = [
     UpdateDataSourceRequestDataSourceStores,
     UpdateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonKeys,
     UpdateNormalizationSchemaRequestNormalizationFields,
+    UpdateTagsResponseBodyTag,
     ValidateNormalizationRuleResponseBodyValidateResult,
     ValidateResponseRuleResponseBodyDataResultsConditionResults,
     ValidateResponseRuleResponseBodyDataResults,

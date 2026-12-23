@@ -4677,6 +4677,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_export_task_with_options_async(request, runtime)
 
+    def get_global_config_with_options(
+        self,
+        request: main_models.GetGlobalConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGlobalConfigResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.global_config_name):
+            body['GlobalConfigName'] = request.global_config_name
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGlobalConfig',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGlobalConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_global_config_with_options_async(
+        self,
+        request: main_models.GetGlobalConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGlobalConfigResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.global_config_name):
+            body['GlobalConfigName'] = request.global_config_name
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGlobalConfig',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGlobalConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_global_config(
+        self,
+        request: main_models.GetGlobalConfigRequest,
+    ) -> main_models.GetGlobalConfigResponse:
+        runtime = RuntimeOptions()
+        return self.get_global_config_with_options(request, runtime)
+
+    async def get_global_config_async(
+        self,
+        request: main_models.GetGlobalConfigRequest,
+    ) -> main_models.GetGlobalConfigResponse:
+        runtime = RuntimeOptions()
+        return await self.get_global_config_with_options_async(request, runtime)
+
     def get_incident_with_options(
         self,
         request: main_models.GetIncidentRequest,
@@ -5188,6 +5270,92 @@ class Client(OpenApiClient):
     ) -> main_models.GetNormalizationSchemaResponse:
         runtime = RuntimeOptions()
         return await self.get_normalization_schema_with_options_async(request, runtime)
+
+    def get_remote_config_with_options(
+        self,
+        request: main_models.GetRemoteConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRemoteConfigResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.remote_config_parameter):
+            body['RemoteConfigParameter'] = request.remote_config_parameter
+        if not DaraCore.is_null(request.remote_config_type):
+            body['RemoteConfigType'] = request.remote_config_type
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRemoteConfig',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRemoteConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_remote_config_with_options_async(
+        self,
+        request: main_models.GetRemoteConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRemoteConfigResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.remote_config_parameter):
+            body['RemoteConfigParameter'] = request.remote_config_parameter
+        if not DaraCore.is_null(request.remote_config_type):
+            body['RemoteConfigType'] = request.remote_config_type
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRemoteConfig',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRemoteConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_remote_config(
+        self,
+        request: main_models.GetRemoteConfigRequest,
+    ) -> main_models.GetRemoteConfigResponse:
+        runtime = RuntimeOptions()
+        return self.get_remote_config_with_options(request, runtime)
+
+    async def get_remote_config_async(
+        self,
+        request: main_models.GetRemoteConfigRequest,
+    ) -> main_models.GetRemoteConfigResponse:
+        runtime = RuntimeOptions()
+        return await self.get_remote_config_with_options_async(request, runtime)
 
     def get_response_rule_statistic_with_options(
         self,
@@ -6820,6 +6988,104 @@ class Client(OpenApiClient):
     ) -> main_models.ListDetectionRulesResponse:
         runtime = RuntimeOptions()
         return await self.list_detection_rules_with_options_async(request, runtime)
+
+    def list_incident_investigations_with_options(
+        self,
+        request: main_models.ListIncidentInvestigationsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListIncidentInvestigationsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.incident_uuid):
+            body['IncidentUuid'] = request.incident_uuid
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.max_results):
+            body['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            body['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListIncidentInvestigations',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListIncidentInvestigationsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_incident_investigations_with_options_async(
+        self,
+        request: main_models.ListIncidentInvestigationsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListIncidentInvestigationsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.incident_uuid):
+            body['IncidentUuid'] = request.incident_uuid
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.max_results):
+            body['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            body['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListIncidentInvestigations',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListIncidentInvestigationsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_incident_investigations(
+        self,
+        request: main_models.ListIncidentInvestigationsRequest,
+    ) -> main_models.ListIncidentInvestigationsResponse:
+        runtime = RuntimeOptions()
+        return self.list_incident_investigations_with_options(request, runtime)
+
+    async def list_incident_investigations_async(
+        self,
+        request: main_models.ListIncidentInvestigationsRequest,
+    ) -> main_models.ListIncidentInvestigationsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_incident_investigations_with_options_async(request, runtime)
 
     def list_incidents_with_options(
         self,
@@ -11005,6 +11271,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_detection_rule_with_options_async(request, runtime)
 
+    def update_global_config_with_options(
+        self,
+        request: main_models.UpdateGlobalConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateGlobalConfigResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.global_config_name):
+            body['GlobalConfigName'] = request.global_config_name
+        if not DaraCore.is_null(request.global_config_value):
+            body['GlobalConfigValue'] = request.global_config_value
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateGlobalConfig',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateGlobalConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_global_config_with_options_async(
+        self,
+        request: main_models.UpdateGlobalConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateGlobalConfigResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.global_config_name):
+            body['GlobalConfigName'] = request.global_config_name
+        if not DaraCore.is_null(request.global_config_value):
+            body['GlobalConfigValue'] = request.global_config_value
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateGlobalConfig',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateGlobalConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_global_config(
+        self,
+        request: main_models.UpdateGlobalConfigRequest,
+    ) -> main_models.UpdateGlobalConfigResponse:
+        runtime = RuntimeOptions()
+        return self.update_global_config_with_options(request, runtime)
+
+    async def update_global_config_async(
+        self,
+        request: main_models.UpdateGlobalConfigRequest,
+    ) -> main_models.UpdateGlobalConfigResponse:
+        runtime = RuntimeOptions()
+        return await self.update_global_config_with_options_async(request, runtime)
+
     def update_normalization_rule_with_options(
         self,
         tmp_req: main_models.UpdateNormalizationRuleRequest,
@@ -11464,6 +11816,116 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateResponseRuleResponse:
         runtime = RuntimeOptions()
         return await self.update_response_rule_with_options_async(request, runtime)
+
+    def update_tags_with_options(
+        self,
+        tmp_req: main_models.UpdateTagsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTagsResponse:
+        tmp_req.validate()
+        request = main_models.UpdateTagsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.tags):
+            request.tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.tags, 'Tags', 'simple')
+        body = {}
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.remark):
+            body['Remark'] = request.remark
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        if not DaraCore.is_null(request.role_type):
+            body['RoleType'] = request.role_type
+        if not DaraCore.is_null(request.tags_shrink):
+            body['Tags'] = request.tags_shrink
+        if not DaraCore.is_null(request.target_relation):
+            body['TargetRelation'] = request.target_relation
+        if not DaraCore.is_null(request.target_type):
+            body['TargetType'] = request.target_type
+        if not DaraCore.is_null(request.target_uuid):
+            body['TargetUuid'] = request.target_uuid
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTags',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTagsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_tags_with_options_async(
+        self,
+        tmp_req: main_models.UpdateTagsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTagsResponse:
+        tmp_req.validate()
+        request = main_models.UpdateTagsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.tags):
+            request.tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.tags, 'Tags', 'simple')
+        body = {}
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.remark):
+            body['Remark'] = request.remark
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        if not DaraCore.is_null(request.role_type):
+            body['RoleType'] = request.role_type
+        if not DaraCore.is_null(request.tags_shrink):
+            body['Tags'] = request.tags_shrink
+        if not DaraCore.is_null(request.target_relation):
+            body['TargetRelation'] = request.target_relation
+        if not DaraCore.is_null(request.target_type):
+            body['TargetType'] = request.target_type
+        if not DaraCore.is_null(request.target_uuid):
+            body['TargetUuid'] = request.target_uuid
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTags',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTagsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_tags(
+        self,
+        request: main_models.UpdateTagsRequest,
+    ) -> main_models.UpdateTagsResponse:
+        runtime = RuntimeOptions()
+        return self.update_tags_with_options(request, runtime)
+
+    async def update_tags_async(
+        self,
+        request: main_models.UpdateTagsRequest,
+    ) -> main_models.UpdateTagsResponse:
+        runtime = RuntimeOptions()
+        return await self.update_tags_with_options_async(request, runtime)
 
     def update_vendor_with_options(
         self,

@@ -1,3 +1,11 @@
+2026-12-23 Version: 2.12.0
+- Support API GetGlobalConfig.
+- Support API GetRemoteConfig.
+- Support API ListIncidentInvestigations.
+- Support API UpdateGlobalConfig.
+- Support API UpdateTags.
+
+
 2026-12-22 Version: 2.11.0
 - Support API ListResponseRuleExecutionLogs.
 - Support API ValidateResponseRule.
