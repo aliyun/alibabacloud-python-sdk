@@ -24,12 +24,10 @@ class CreateCouponTemplateRequest(DaraModel):
         valid_until: str = None,
         value: str = None,
     ):
-        # The accepted language.
-        # Default value: None.
-        # Valid values:
-        # - zh-CN: Chinese.
-        # - en-US: English.
-        # - ja: Japanese.
+        # The default value is None.
+        #     Chinese: zh-CN.
+        #     English: en-US.
+        #     Japanese: ja.
         # 
         # This parameter is required.
         self.accept_language = accept_language
@@ -39,23 +37,23 @@ class CreateCouponTemplateRequest(DaraModel):
         # 
         # This parameter is required.
         self.applicable_products = applicable_products
-        # The party that bears the coupon cost.
+        # The cost bearer of the coupon.
         # - Partner: Borne by the partner.
         # - Alibaba Cloud: Borne by Alibaba Cloud.
         # 
         # This parameter is required.
         self.cost_bearer = cost_bearer
-        # The remark for the coupon.
+        # The remark of the coupon.
         # The field length is limited to 100 characters.
         self.coupon_description = coupon_description
         # The end time of the effective period.
         # Format: yyyy-MM-dd.
         # Example: 2024-08-26.  
-        # This parameter is required when the validity period is set to Custom Timeframe.
+        # Required when the validity period is set to Custom Timeframe.
         self.expireddate = expireddate
         # The maximum number of coupons that each person can claim.
-        # - Limited to 1: Limited to one coupon.
-        # - Unlimited: Unlimited.
+        # - Limited to 1: Limited to one coupon per person.
+        # - Unlimited: No limit.
         # 
         # This parameter is required.
         self.limit_per_person = limit_per_person
@@ -63,7 +61,7 @@ class CreateCouponTemplateRequest(DaraModel):
         self.product_type = product_type
         # The order type.
         self.purchase_type = purchase_type
-        # The reason for the template application.
+        # The reason for application.
         # The field length is limited to 100 characters.
         # 
         # This parameter is required.
@@ -76,11 +74,11 @@ class CreateCouponTemplateRequest(DaraModel):
         # The start time of the effective period.
         # Format: yyyy-MM-dd.
         # Example: 2024-08-26.  
-        # This parameter is required when the validity period is set to Custom Timeframe.
+        # Required when the validity period is set to Custom Timeframe.
         self.vailddate = vailddate
         # The duration of the relative time in days.
-        # The value must be a positive integer.
-        # This parameter is required when the validity period is set to Validity Duration.
+        # Must be a positive integer.
+        # Required when the validity period is set to Validity Duration.
         self.vaildperioddays = vaildperioddays
         # The validity period of the coupon.
         # - Validity Duration: From the date of issuance.
@@ -89,7 +87,7 @@ class CreateCouponTemplateRequest(DaraModel):
         # This parameter is required.
         self.valid_until = valid_until
         # The denomination of the coupon.
-        # The value must be an integer.
+        # Must be an integer.
         # 
         # This parameter is required.
         self.value = value

@@ -14,41 +14,42 @@ class SubscriptionBillRequest(DaraModel):
         subscribe_segment_size: int = None,
         subscribe_type: str = None,
     ):
-        # The billing month from which to start pushing bills. Format: yyyy-MM.
+        # The starting month for pushing bills.
+        # Format: yyyy-MM.
         # 
-        # After a successful subscription, the system automatically pushes data from the start billing cycle to the current time. Data for up to the last six months (including the current month) can be pushed. If the specified month exceeds this range, the subscription is invalid.
+        # After the subscription succeeds, the system automatically pushes the data from the starting billing cycle to the current time. A maximum of six months of recent data (including the current month) can be pushed. If the period exceeds six months, the subscription is invalid.
         # 
         # This parameter is required.
         self.begin_billing_cycle = begin_billing_cycle
-        # The bill file format. Valid values:
+        # The format of the bill file. Valid values:
         # - csv
         # - parquet
         # 
-        # If you subscribe to multiple file types, use separate buckets to avoid file overwriting.
+        # If you subscribe to multiple file types, use different buckets for the subscriptions to prevent files from being overwritten.
         # 
         # This parameter is required.
         self.bill_format = bill_format
-        # The UID of the account that owns the OSS bucket for storing files.
+        # The UID of the account to which the OSS bucket for storing the files belongs.
         # 
-        # If a partner subscribes and needs to push files to the OSS bucket of a subordinate partner account, this account must be a subordinate partner account of the partner account. Grant the [AliyunConsumeDump2OSSRole](https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D) permission to the subordinate partner account. 
+        # If the subscription is made by a partner and the files need to be pushed to the OSS bucket of a subordinate partner account, this account must be the subordinate partner account of the partner account, and the [AliyunConsumeDump2OSSRole](https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D) permission must be granted to the subordinate partner account. 
         # 
-        # If a partner subscribes and pushes files to the partner account\\"s own OSS bucket, grant the [AliyunConsumeDump2OSSRole](https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D) permission to the partner account.
+        # If the subscription is made by a partner and the files are pushed to the OSS bucket of the partner account, the [AliyunConsumeDump2OSSRole](https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D) permission must be granted to the partner account.
         # 
         # This parameter is required.
         self.bucket_owner_id = bucket_owner_id
-        # The name of the OSS bucket for storing bill files.
+        # The name of the OSS bucket that stores the bills.
         # 
         # This parameter is required.
         self.subscribe_bucket = subscribe_bucket
-        # The row count threshold for a single bill file. If the number of rows exceeds this threshold, the file is automatically split into multiple files. The naming convention for split files is `uid_billType_billCycle_SquenceNo_fileNo`.
+        # The threshold for the number of bill data rows in a single file. If the number of rows exceeds this threshold, the data is automatically split into multiple files. The naming convention for the split files is `uid_billType_billCycle_SquenceNo_fileNo`.
         # 
-        # All information in the file names is identical except for fileNo. These files belong to the same billing cycle and the same file type but are split into multiple files.
+        # If the file names are identical except for the fileNo parameter, the files are considered to be of the same billing cycle and the same type, and are multiple files generated due to splitting.
         self.subscribe_segment_size = subscribe_segment_size
         # The subscription type. Valid values: 
-        # - PartnerBillingItemDetailForBillingPeriod: billing item detail.
-        # - PartnerBillingItemDetailMonthly: billing item monthly bill.
-        # - PartnerInstanceDetailForBillingPeriod: instance bill detail.
-        # - PartnerInstanceDetailMonthly: instance monthly bill.
+        # - EndUserInstanceDaily: customer instance daily bill.
+        # - EndUserlnstanceMonthly: customer instance monthly bill.
+        # - PartnerInstanceDaily: partner instance daily bill.
+        # - PartnerInstanceMonthly: partner instance monthly bill.
         # 
         # This parameter is required.
         self.subscribe_type = subscribe_type

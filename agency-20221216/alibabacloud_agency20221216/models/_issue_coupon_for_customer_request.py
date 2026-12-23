@@ -13,21 +13,22 @@ class IssueCouponForCustomerRequest(DaraModel):
         is_use_benefit: bool = None,
         uidlist: str = None,
     ):
-        # The language parameter. Default value: none. Valid values:
+        # The language parameter. Valid values:
         # - zh-CN: Chinese.
         # - en-US: English.
+        # Default value: none.
         self.accept_language = accept_language
-        # The reason for applying for the coupon. The reason can be up to 500 characters in length. Example: Apply for a coupon for Customer XXX.
+        # The reason for applying for the coupon. Maximum length: 500 characters. Example: Apply for a coupon for customer XXX.
         self.application_reason = application_reason
-        # The ID of the coupon template.
+        # The coupon template ID.
         # 
         # This parameter is required.
         self.coupon_template_id = coupon_template_id
         # Specifies whether to use the POC privilege quota. Valid values:
         # - true: Uses the POC privilege quota. If all submitted accounts are marked as approval-exempt, the current coupon application skips the approval process, and the POC privilege quota in your partner benefit package is deducted.
-        # - false: Does not use the POC privilege quota. Regardless of the approval-exempt status of the submitted accounts, your POC coupon benefit quota remains unchanged. In this case, the application follows the standard coupon application approval process.
+        # - false: Does not use the POC privilege quota. The POC coupon benefit quota remains unchanged regardless of the approval-exempt status of the submitted accounts. In this case, the application follows the standard coupon application approval process.
         self.is_use_benefit = is_use_benefit
-        # The list of UIDs. Separate multiple UIDs with commas (,). Example: 111,2222.
+        # The list of UIDs, separated by commas (,). Example: 111,2222.
         # 
         # This parameter is required.
         self.uidlist = uidlist

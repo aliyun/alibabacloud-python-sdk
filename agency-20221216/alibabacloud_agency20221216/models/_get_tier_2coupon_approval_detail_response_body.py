@@ -15,13 +15,13 @@ class GetTier2CouponApprovalDetailResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The return code. A value of 200 indicates success. Other values indicate error codes. For more information, see Error codes.
+        # The response code. A value of 200 indicates success. Other values indicate error codes. For more information, see Error codes.
         self.code = code
-        # The response data.
+        # The returned data object.
         self.data = data
-        # The message.
+        # The response message.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -75,15 +75,15 @@ class GetTier2CouponApprovalDetailResponseBodyData(DaraModel):
         remaining_quota: str = None,
         total_amount: str = None,
     ):
-        # The basic information of the application.
+        # The basic application information.
         self.applicant_info = applicant_info
         # The reason for the application.
         self.application_reason = application_reason
-        # The ID of the application form.
+        # The ID of the application sheet.
         self.application_sheet_id = application_sheet_id
         # The approval status. Valid values:
         # - 1: Revoked.
-        # - 2: Under review.
+        # - 2: Pending approval.
         # - 3: Rejected.
         # - 4: Approved.
         # - 5: Approved but issuance failed.
@@ -91,7 +91,7 @@ class GetTier2CouponApprovalDetailResponseBodyData(DaraModel):
         self.approval_status = approval_status
         # The list of customer UIDs that receive the coupons.
         self.coupon_receipt_uid_list = coupon_receipt_uid_list
-        # The estimated remaining quota of PoC coupon benefits for new partner customers after the coupons are issued.
+        # The estimated remaining quota of partner new customer PoC coupon benefits after the coupons are issued.
         self.remaining_quota = remaining_quota
         # The requested amount.
         self.total_amount = total_amount
@@ -169,7 +169,7 @@ class GetTier2CouponApprovalDetailResponseBodyDataCouponReceiptUidList(DaraModel
         nominal_value: str = None,
         uid: int = None,
     ):
-        # The denomination.
+        # The face value.
         self.nominal_value = nominal_value
         # The UID of the customer.
         self.uid = uid
@@ -214,7 +214,7 @@ class GetTier2CouponApprovalDetailResponseBodyDataApplicantInfo(DaraModel):
         # - UNIVERSAL: All products.
         # - A specific commodity code.
         self.applicable_products = applicable_products
-        # The timestamp when the application was submitted.
+        # The application time, represented as a timestamp.
         self.application_time = application_time
         # The order type for which the coupon is used. Valid values:
         # - ALL: Alibaba Cloud subscription.
@@ -225,7 +225,7 @@ class GetTier2CouponApprovalDetailResponseBodyDataApplicantInfo(DaraModel):
         self.t_2partner_name = t_2partner_name
         # The UID of the tier-2 distributor.
         self.t_2partner_uid = t_2partner_uid
-        # The validity period, which can be a number of valid days or a valid time range.
+        # The validity period, specified as a number of days or a time range.
         self.valid_until = valid_until
 
     def validate(self):

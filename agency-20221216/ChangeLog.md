@@ -1,3 +1,7 @@
+2026-12-23 Version: 1.12.0
+- Support API GetIntlCommissionDetailFileList.
+
+
 2026-10-28 Version: 1.11.1
 - Update API GetCommissionableProducts: add response parameters Body.Data.$.EligibleForPerformance.
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_agency20221216 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'Agency'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'ap-northeast-1': 'agency.aliyuncs.com',
@@ -1731,6 +1735,100 @@ class Client(OpenApiClient):
     ) -> main_models.GetDailyBillResponse:
         runtime = RuntimeOptions()
         return await self.get_daily_bill_with_options_async(request, runtime)
+
+    def get_intl_commission_detail_file_list_with_options(
+        self,
+        request: main_models.GetIntlCommissionDetailFileListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetIntlCommissionDetailFileListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bill_month):
+            query['BillMonth'] = request.bill_month
+        if not DaraCore.is_null(request.oss_access_key_id):
+            query['OssAccessKeyId'] = request.oss_access_key_id
+        if not DaraCore.is_null(request.oss_access_key_secret):
+            query['OssAccessKeySecret'] = request.oss_access_key_secret
+        if not DaraCore.is_null(request.oss_bucket_name):
+            query['OssBucketName'] = request.oss_bucket_name
+        if not DaraCore.is_null(request.oss_endpoint):
+            query['OssEndpoint'] = request.oss_endpoint
+        if not DaraCore.is_null(request.oss_region):
+            query['OssRegion'] = request.oss_region
+        if not DaraCore.is_null(request.oss_security_token):
+            query['OssSecurityToken'] = request.oss_security_token
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetIntlCommissionDetailFileList',
+            version = '2022-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetIntlCommissionDetailFileListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_intl_commission_detail_file_list_with_options_async(
+        self,
+        request: main_models.GetIntlCommissionDetailFileListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetIntlCommissionDetailFileListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bill_month):
+            query['BillMonth'] = request.bill_month
+        if not DaraCore.is_null(request.oss_access_key_id):
+            query['OssAccessKeyId'] = request.oss_access_key_id
+        if not DaraCore.is_null(request.oss_access_key_secret):
+            query['OssAccessKeySecret'] = request.oss_access_key_secret
+        if not DaraCore.is_null(request.oss_bucket_name):
+            query['OssBucketName'] = request.oss_bucket_name
+        if not DaraCore.is_null(request.oss_endpoint):
+            query['OssEndpoint'] = request.oss_endpoint
+        if not DaraCore.is_null(request.oss_region):
+            query['OssRegion'] = request.oss_region
+        if not DaraCore.is_null(request.oss_security_token):
+            query['OssSecurityToken'] = request.oss_security_token
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetIntlCommissionDetailFileList',
+            version = '2022-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetIntlCommissionDetailFileListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_intl_commission_detail_file_list(
+        self,
+        request: main_models.GetIntlCommissionDetailFileListRequest,
+    ) -> main_models.GetIntlCommissionDetailFileListResponse:
+        runtime = RuntimeOptions()
+        return self.get_intl_commission_detail_file_list_with_options(request, runtime)
+
+    async def get_intl_commission_detail_file_list_async(
+        self,
+        request: main_models.GetIntlCommissionDetailFileListRequest,
+    ) -> main_models.GetIntlCommissionDetailFileListResponse:
+        runtime = RuntimeOptions()
+        return await self.get_intl_commission_detail_file_list_with_options_async(request, runtime)
 
     def get_invite_status_with_options(
         self,

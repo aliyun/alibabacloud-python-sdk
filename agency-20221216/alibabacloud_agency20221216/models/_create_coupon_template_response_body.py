@@ -93,7 +93,7 @@ class CreateCouponTemplateResponseBodyData(DaraModel):
         # - All Products: All products.
         # - Custom: Custom products.
         self.applicable_products = applicable_products
-        # The party that bears the coupon cost.
+        # The cost bearer of the coupon.
         # - Partner: Borne by the partner.
         # - Alibaba Cloud: Borne by Alibaba Cloud.
         self.cost_bearer = cost_bearer
@@ -106,14 +106,14 @@ class CreateCouponTemplateResponseBodyData(DaraModel):
         self.expireddate = expireddate
         # The list of product codes.
         self.product_type = product_type
-        # The status of the coupon template. Valid values:
-        # - CREATED: Created.
-        # - APPROVING: Under review.
-        # - APPROVED: Approved.
-        # - UNAPPROVED: Unapproved.
-        # - ABANDONED: Abandoned.
-        # - EXPIRED: Expired.
-        # - EXHAUSTED: Exhausted.
+        # The status.
+        # CREATED: Created.
+        # APPROVING: Under review.
+        # APPROVED: Approved.
+        # UNAPPROVED: Unapproved.
+        # ABANDONED: Abandoned.
+        # EXPIRED: Expired.
+        # EXHAUSTED: Exhausted.
         self.status = status
         # The name of the coupon template.
         self.template_name = template_name

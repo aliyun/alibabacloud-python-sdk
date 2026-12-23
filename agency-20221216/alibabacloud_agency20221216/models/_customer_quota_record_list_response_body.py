@@ -109,19 +109,22 @@ class CustomerQuotaRecordListResponseBodyData(DaraModel):
         update_amount: str = None,
         update_before_amount: str = None,
     ):
-        # The method used to submit the operation, such as API or ACPN.
+        # The method used to initiate the operation, such as API or ACPN.
         self.operation_submit_type = operation_submit_type
         # The time when the operation was performed. Format: YYYY-MM-DD HH:mm:ss UTC+8.
         self.operation_time = operation_time
-        # The code of the change type. Valid values: all: All, quota_create: Create, quota_amount_adjust: Quota adjustment.
+        # The code of the change type. Valid values:
+        # - all: All.
+        # - quota_create: Quota creation.
+        # - quota_amount_adjust: Quota amount adjustment.
         self.operation_type_code = operation_type_code
         # The description of the change type.
         self.operation_type_desc = operation_type_desc
-        # The UID of the operator.
+        # The ID of the operator.
         self.operation_uid = operation_uid
         # The amount after the update.
         self.update_after_amount = update_after_amount
-        # The changed amount.
+        # The adjusted amount.
         self.update_amount = update_amount
         # The amount before the update.
         self.update_before_amount = update_before_amount

@@ -16,13 +16,13 @@ class IssueCouponForCustomerResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The error message.
+        # The message.
         self.message = message
         # Id of the request
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The returned data.
+        # The returned result.
         self.data = data
 
     def validate(self):
@@ -78,9 +78,9 @@ class IssueCouponForCustomerResponseBodyData(DaraModel):
         create_time: str = None,
         uidlist: str = None,
     ):
-        # The ID of the coupon template.
+        # The coupon template ID.
         self.coupon_template_id = coupon_template_id
-        # The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The creation time. Format: YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
         # The UIDs to which the coupons are issued.
         self.uidlist = uidlist

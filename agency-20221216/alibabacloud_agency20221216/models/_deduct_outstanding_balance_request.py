@@ -14,7 +14,7 @@ class DeductOutstandingBalanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.deduct_amount = deduct_amount
-        # The UID of the reseller\\"s customer account.
+        # The UID of the reseller\"s customer account.
         # 
         # This parameter is required.
         self.uid = uid

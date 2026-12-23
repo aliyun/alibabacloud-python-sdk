@@ -18,9 +18,9 @@ class GetCommissionableProductsResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
-        # The status code of the response. A value of 200 indicates success.
+        # The status code of the returned result. A value of 200 indicates success.
         self.code = code
-        # The list of returned data.
+        # The returned data list.
         self.data = data
         # The current page number.
         self.page_no = page_no
@@ -28,7 +28,7 @@ class GetCommissionableProductsResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call is successful. Valid values: True and False. This parameter indicates only the success of the API call and does not indicate the success of subsequent business operations.
+        # Indicates whether the API call is successful. This does not indicate whether subsequent business operations are successful. Valid values: true and false.
         self.success = success
         # The total number of entries.
         self.total = total
@@ -119,23 +119,23 @@ class GetCommissionableProductsResponseBodyData(DaraModel):
         self.commodity_code = commodity_code
         # The commodity name.
         self.commodity_name = commodity_name
-        # Specifies whether the commodity is eligible for commission.
+        # Indicates whether the product is eligible for commission.
         self.eligible_for_commission = eligible_for_commission
-        # Specifies whether the commodity is eligible for discounts.
+        # Indicates whether the product is eligible for a discount.
         self.eligible_for_discount = eligible_for_discount
-        # Specifies whether the commodity is counted towards performance.
+        # Indicates whether the product counts towards performance.
         self.eligible_for_performance = eligible_for_performance
         # The actual end month in the yyyymm format.
         self.end_month = end_month
-        # Specifies whether the commodity is a product line incentive commodity.
+        # Indicates whether the product is a product line incentive commodity.
         self.product_campaign = product_campaign
         # The product code.
         self.product_code = product_code
         # The product name.
         self.product_name = product_name
-        # Specifies whether the product is a core product.
+        # Indicates whether the product is a core product.
         self.seven_core_products = seven_core_products
-        # The display status of the product.
+        # The product display status.
         self.status = status
 
     def validate(self):

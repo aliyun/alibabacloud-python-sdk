@@ -15,12 +15,11 @@ class CustomerQuotaRecordListRequest(DaraModel):
         page_size: int = None,
         start_date: str = None,
     ):
-        # The end date.
-        # Format: yyyy-MM-dd.
+        # The end date. Format: yyyy-MM-dd.
         # 
         # This parameter is required.
         self.end_date = end_date
-        # The UID of the customer.
+        # The ID of the end user.
         # 
         # This parameter is required.
         self.end_user_pk = end_user_pk
@@ -31,8 +30,8 @@ class CustomerQuotaRecordListRequest(DaraModel):
         self.language = language
         # The operation type. Valid values:
         # - all: All.
-        # - quota_create: Create.
-        # - quota_amount_adjust: Quota adjustment.
+        # - quota_create: Quota creation.
+        # - quota_amount_adjust: Quota amount adjustment.
         # 
         # This parameter is required.
         self.operation_type = operation_type
@@ -44,8 +43,7 @@ class CustomerQuotaRecordListRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The start date.
-        # Format: yyyy-MM-dd.
+        # The start date. Format: yyyy-MM-dd.
         # 
         # This parameter is required.
         self.start_date = start_date
