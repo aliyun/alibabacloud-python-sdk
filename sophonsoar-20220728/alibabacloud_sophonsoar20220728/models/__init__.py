@@ -23,6 +23,9 @@ from ._delete_component_asset_response import DeleteComponentAssetResponse
 from ._delete_playbook_request import DeletePlaybookRequest
 from ._delete_playbook_response_body import DeletePlaybookResponseBody
 from ._delete_playbook_response import DeletePlaybookResponse
+from ._describe_api_list_request import DescribeApiListRequest
+from ._describe_api_list_response_body import DescribeApiListResponseBody
+from ._describe_api_list_response import DescribeApiListResponse
 from ._describe_component_asset_form_request import DescribeComponentAssetFormRequest
 from ._describe_component_asset_form_response_body import DescribeComponentAssetFormResponseBody
 from ._describe_component_asset_form_response import DescribeComponentAssetFormResponse
@@ -171,6 +174,7 @@ from ._compare_playbooks_response_body import ComparePlaybooksResponseBodyCompar
 from ._copy_playbook_response_body import CopyPlaybookResponseBodyData
 from ._copy_playbook_response_body import CopyPlaybookResponseBodyPage
 from ._create_playbook_response_body import CreatePlaybookResponseBodyData
+from ._describe_api_list_response_body import DescribeApiListResponseBodyApiList
 from ._describe_component_assets_response_body import DescribeComponentAssetsResponseBodyComponentAssets
 from ._describe_component_playbook_response_body import DescribeComponentPlaybookResponseBodyPlaybooks
 from ._describe_distinct_releases_response_body import DescribeDistinctReleasesResponseBodyRecords
@@ -241,6 +245,9 @@ __all__ = [
     DeletePlaybookRequest,
     DeletePlaybookResponseBody,
     DeletePlaybookResponse,
+    DescribeApiListRequest,
+    DescribeApiListResponseBody,
+    DescribeApiListResponse,
     DescribeComponentAssetFormRequest,
     DescribeComponentAssetFormResponseBody,
     DescribeComponentAssetFormResponse,
@@ -389,6 +396,7 @@ __all__ = [
     CopyPlaybookResponseBodyData,
     CopyPlaybookResponseBodyPage,
     CreatePlaybookResponseBodyData,
+    DescribeApiListResponseBodyApiList,
     DescribeComponentAssetsResponseBodyComponentAssets,
     DescribeComponentPlaybookResponseBodyPlaybooks,
     DescribeDistinctReleasesResponseBodyRecords,

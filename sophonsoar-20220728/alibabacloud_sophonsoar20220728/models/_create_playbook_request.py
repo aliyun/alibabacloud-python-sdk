@@ -23,7 +23,7 @@ class CreatePlaybookRequest(DaraModel):
         # The input configuration of the playbook.
         self.input_params = input_params
         # The language in which messages are received. Valid values:
-        # - **zh** (default): Chinese.
+        # - **zh**: Chinese. This is the default value.
         # - **en**: English.
         self.lang = lang
         # The output configuration of the playbook.

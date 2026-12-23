@@ -37,33 +37,33 @@ class DescribeProcessTasksRequest(DaraModel):
         self.alert_id = alert_id
         # The sort order. Valid values:
         # 
-        # - **desc**: Descending (default).
-        # - **asc**: Ascending.
+        # - **desc**: Descending order. This is the default value.
+        # - **asc**: Ascending order.
         self.direction = direction
         # The name of the entity.
         self.entity_name = entity_name
         # The type of the entity. Valid values:
         # 
-        # - **ip**: IP address.
-        # - **file**: File.
-        # - **process**: Process.
+        # - **ip**: IP address entity.
+        # - **file**: File entity.
+        # - **process**: Process entity.
         self.entity_type = entity_type
         # The UUID of the entity.
         self.entity_uuid = entity_uuid
         # The UUID of the event.
         self.event_uuid = event_uuid
-        # The UUID of the workflow task execution record.
+        # The UUID of the flow task execution record.
         self.execute_uuid = execute_uuid
         # The field by which to sort the results.
         # 
-        # > You can obtain the field name from the response of the relevant operation.
+        # > You can obtain the value of this parameter from the response of the operation.
         self.order_field = order_field
         # The page number of the page to return. Default value: 1.
         self.page_number = page_number
-        # The maximum number of entries to return on each page in a paged query. The default number of entries per page is 20. If this parameter is left empty, 10 entries are returned by default during paging.
+        # Specifies the maximum number of entries to return per page in a paged query. The default number of entries for paging is 20. If the PageSize parameter is left empty, 10 entries are returned by default.
         # > Do not leave this parameter empty.
         self.page_size = page_size
-        # Specifies the keyword for fuzzy match. The system searches entities, response scenarios, and response parameter fields.
+        # The keyword for fuzzy match. The system queries entities, response scenarios, and response parameter fields based on the keyword.
         self.param_content = param_content
         # The end time of the query for the response time. The value is a 13-digit timestamp.
         self.process_action_end = process_action_end
@@ -74,20 +74,20 @@ class DescribeProcessTasksRequest(DaraModel):
         # The start time of the query for the unblocking time. The value is a 13-digit timestamp.
         self.process_remove_start = process_remove_start
         # The UUID of the response strategy.
-        # > You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to query this parameter.
+        # > You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to obtain this parameter.
         self.process_strategy_uuid = process_strategy_uuid
         # The ID of the playbook trigger.
         self.req_uuid = req_uuid
-        # The ID of the response rule.
+        # The response rule ID.
         self.response_rule_id = response_rule_id
         # The scenario code of the response task.
-        # > You can call the [DescribeEnumItems](~~DescribeEnumItems~~) operation to query this parameter.
+        # > You can call the [DescribeEnumItems](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sophonsoar-2022-07-28-describeenumitems) operation to obtain this parameter.
         self.scene_code = scene_code
-        # The ID of the Alibaba Cloud account for the response task.
+        # The ID of the Alibaba Cloud account.
         self.scope = scope
-        # The trigger sources of the response tasks. The value is a string array. Valid values:
+        # The trigger source of the response task. The value is a string array. Valid values:
         # 
-        # - **system**: Triggered by manual event response.
+        # - **system**: Triggered by manual response to an event.
         # - **custom**: Triggered by an event based on an automatic response rule.
         # - **custom_alert**: Triggered by an alert based on an automatic response rule.
         # - **soar-manual**: Triggered by manually calling a playbook in SOAR.
@@ -95,9 +95,9 @@ class DescribeProcessTasksRequest(DaraModel):
         self.source = source
         # The unique identifier of the response task.
         # 
-        # > This parameter is used to query a specific task. You can obtain the value from the response of the relevant operation.
+        # > You can use this parameter to query a specific task. You can obtain the value of this parameter from the response of the operation.
         self.task_id = task_id
-        # The statuses of the response tasks. The value is a string. Valid values:
+        # The list of task statuses. The value is a string array. Valid values:
         # 
         # - **11**: Processing.
         # - **21**: Blocking.
@@ -107,17 +107,17 @@ class DescribeProcessTasksRequest(DaraModel):
         # - **20**: Successful.
         # - **90**: Failed.
         # - **91**: Unblocking failed.
-        # - **92**: De-isolation failed.
+        # - **92**: Isolation removal failed.
         self.task_status = task_status
         # The trigger source of the response task. Valid values:
         # 
-        # - **system**: Triggered by manual event response.
+        # - **system**: Triggered by manual response to an event.
         # - **custom**: Triggered by an event based on an automatic response rule.
         # - **custom_alert**: Triggered by an alert based on an automatic response rule.
         # - **soar-manual**: Triggered by manually calling a playbook in SOAR.
         # - **soar-mdr**: Triggered by Managed Security Service.
         self.trigger_source = trigger_source
-        # The cloud service associated with the response tasks. The value is a string. Valid values:
+        # The cloud services associated with the response task. The value is a string array. Valid values:
         # 
         # - **WAF**: Web Application Firewall (WAF).
         # - **CFW**: Cloud Firewall.

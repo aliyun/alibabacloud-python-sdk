@@ -1,3 +1,7 @@
+2026-12-23 Version: 4.1.0
+- Support API DescribeApiList.
+
+
 2026-12-08 Version: 4.0.3
 - Update API DescribeProcessTasks: add response parameters Body.ProcessTasks.$.ProtectionConfig.
 
