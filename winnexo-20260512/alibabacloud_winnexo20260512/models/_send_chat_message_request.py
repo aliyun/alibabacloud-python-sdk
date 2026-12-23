@@ -389,16 +389,33 @@ class SendChatMessageRequestTaskExecution(DaraModel):
 class SendChatMessageRequestSegments(DaraModel):
     def __init__(
         self,
+        action_id: str = None,
+        code: str = None,
+        connection_id: str = None,
         content: str = None,
+        graph_name: str = None,
+        is_dir: bool = None,
         mention_type: str = None,
         name: str = None,
         object_id: str = None,
         object_type: str = None,
+        published_version: int = None,
         session_type: str = None,
         type: str = None,
+        version_id: str = None,
     ):
+        # 业务动作 ID
+        self.action_id = action_id
+        # 技能或连接编码
+        self.code = code
+        # 多环境连接标识
+        self.connection_id = connection_id
         # The display content of the segment.
         self.content = content
+        # 主对象所属图谱
+        self.graph_name = graph_name
+        # 是否为目录
+        self.is_dir = is_dir
         # The category of the mentioned object.
         self.mention_type = mention_type
         # The name of the referenced object.
@@ -407,10 +424,14 @@ class SendChatMessageRequestSegments(DaraModel):
         self.object_id = object_id
         # The object type of the referenced object.
         self.object_type = object_type
+        # 动作发布版本
+        self.published_version = published_version
         # The session type.
         self.session_type = session_type
         # The segment type.
         self.type = type
+        # 指定产出版本
+        self.version_id = version_id
 
     def validate(self):
         pass
@@ -420,8 +441,23 @@ class SendChatMessageRequestSegments(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.action_id is not None:
+            result['actionId'] = self.action_id
+
+        if self.code is not None:
+            result['code'] = self.code
+
+        if self.connection_id is not None:
+            result['connectionId'] = self.connection_id
+
         if self.content is not None:
             result['content'] = self.content
+
+        if self.graph_name is not None:
+            result['graphName'] = self.graph_name
+
+        if self.is_dir is not None:
+            result['isDir'] = self.is_dir
 
         if self.mention_type is not None:
             result['mentionType'] = self.mention_type
@@ -435,18 +471,39 @@ class SendChatMessageRequestSegments(DaraModel):
         if self.object_type is not None:
             result['objectType'] = self.object_type
 
+        if self.published_version is not None:
+            result['publishedVersion'] = self.published_version
+
         if self.session_type is not None:
             result['sessionType'] = self.session_type
 
         if self.type is not None:
             result['type'] = self.type
 
+        if self.version_id is not None:
+            result['versionId'] = self.version_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('actionId') is not None:
+            self.action_id = m.get('actionId')
+
+        if m.get('code') is not None:
+            self.code = m.get('code')
+
+        if m.get('connectionId') is not None:
+            self.connection_id = m.get('connectionId')
+
         if m.get('content') is not None:
             self.content = m.get('content')
+
+        if m.get('graphName') is not None:
+            self.graph_name = m.get('graphName')
+
+        if m.get('isDir') is not None:
+            self.is_dir = m.get('isDir')
 
         if m.get('mentionType') is not None:
             self.mention_type = m.get('mentionType')
@@ -460,11 +517,17 @@ class SendChatMessageRequestSegments(DaraModel):
         if m.get('objectType') is not None:
             self.object_type = m.get('objectType')
 
+        if m.get('publishedVersion') is not None:
+            self.published_version = m.get('publishedVersion')
+
         if m.get('sessionType') is not None:
             self.session_type = m.get('sessionType')
 
         if m.get('type') is not None:
             self.type = m.get('type')
+
+        if m.get('versionId') is not None:
+            self.version_id = m.get('versionId')
 
         return self
 

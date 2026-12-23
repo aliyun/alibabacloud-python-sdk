@@ -188,6 +188,14 @@ from ._create_scheduled_task_request import CreateScheduledTaskRequest
 from ._create_scheduled_task_shrink_request import CreateScheduledTaskShrinkRequest
 from ._create_scheduled_task_response_body import CreateScheduledTaskResponseBody
 from ._create_scheduled_task_response import CreateScheduledTaskResponse
+from ._create_session_scan_message_request import CreateSessionScanMessageRequest
+from ._create_session_scan_message_shrink_request import CreateSessionScanMessageShrinkRequest
+from ._create_session_scan_message_response_body import CreateSessionScanMessageResponseBody
+from ._create_session_scan_message_response import CreateSessionScanMessageResponse
+from ._create_session_scan_task_request import CreateSessionScanTaskRequest
+from ._create_session_scan_task_shrink_request import CreateSessionScanTaskShrinkRequest
+from ._create_session_scan_task_response_body import CreateSessionScanTaskResponseBody
+from ._create_session_scan_task_response import CreateSessionScanTaskResponse
 from ._create_tenant_directory_request import CreateTenantDirectoryRequest
 from ._create_tenant_directory_shrink_request import CreateTenantDirectoryShrinkRequest
 from ._create_tenant_directory_response_body import CreateTenantDirectoryResponseBody
@@ -351,6 +359,15 @@ from ._get_scheduled_task_understand_detail_request import GetScheduledTaskUnder
 from ._get_scheduled_task_understand_detail_shrink_request import GetScheduledTaskUnderstandDetailShrinkRequest
 from ._get_scheduled_task_understand_detail_response_body import GetScheduledTaskUnderstandDetailResponseBody
 from ._get_scheduled_task_understand_detail_response import GetScheduledTaskUnderstandDetailResponse
+from ._get_session_scan_execution_request import GetSessionScanExecutionRequest
+from ._get_session_scan_execution_response_body import GetSessionScanExecutionResponseBody
+from ._get_session_scan_execution_response import GetSessionScanExecutionResponse
+from ._get_session_scan_result_request import GetSessionScanResultRequest
+from ._get_session_scan_result_response_body import GetSessionScanResultResponseBody
+from ._get_session_scan_result_response import GetSessionScanResultResponse
+from ._get_session_scan_task_request import GetSessionScanTaskRequest
+from ._get_session_scan_task_response_body import GetSessionScanTaskResponseBody
+from ._get_session_scan_task_response import GetSessionScanTaskResponse
 from ._get_skill_request import GetSkillRequest
 from ._get_skill_response_body import GetSkillResponseBody
 from ._get_skill_response import GetSkillResponse
@@ -426,6 +443,9 @@ from ._list_admin_knowledge_bases_request import ListAdminKnowledgeBasesRequest
 from ._list_admin_knowledge_bases_shrink_request import ListAdminKnowledgeBasesShrinkRequest
 from ._list_admin_knowledge_bases_response_body import ListAdminKnowledgeBasesResponseBody
 from ._list_admin_knowledge_bases_response import ListAdminKnowledgeBasesResponse
+from ._list_agent_connections_request import ListAgentConnectionsRequest
+from ._list_agent_connections_response_body import ListAgentConnectionsResponseBody
+from ._list_agent_connections_response import ListAgentConnectionsResponse
 from ._list_agents_request import ListAgentsRequest
 from ._list_agents_response_body import ListAgentsResponseBody
 from ._list_agents_response import ListAgentsResponse
@@ -449,6 +469,10 @@ from ._list_authorized_agents_response import ListAuthorizedAgentsResponse
 from ._list_authorized_users_request import ListAuthorizedUsersRequest
 from ._list_authorized_users_response_body import ListAuthorizedUsersResponseBody
 from ._list_authorized_users_response import ListAuthorizedUsersResponse
+from ._list_available_business_actions_request import ListAvailableBusinessActionsRequest
+from ._list_available_business_actions_shrink_request import ListAvailableBusinessActionsShrinkRequest
+from ._list_available_business_actions_response_body import ListAvailableBusinessActionsResponseBody
+from ._list_available_business_actions_response import ListAvailableBusinessActionsResponse
 from ._list_available_configs_request import ListAvailableConfigsRequest
 from ._list_available_configs_response_body import ListAvailableConfigsResponseBody
 from ._list_available_configs_response import ListAvailableConfigsResponse
@@ -520,6 +544,15 @@ from ._list_scheduled_tasks_request import ListScheduledTasksRequest
 from ._list_scheduled_tasks_shrink_request import ListScheduledTasksShrinkRequest
 from ._list_scheduled_tasks_response_body import ListScheduledTasksResponseBody
 from ._list_scheduled_tasks_response import ListScheduledTasksResponse
+from ._list_session_scan_executions_request import ListSessionScanExecutionsRequest
+from ._list_session_scan_executions_response_body import ListSessionScanExecutionsResponseBody
+from ._list_session_scan_executions_response import ListSessionScanExecutionsResponse
+from ._list_session_scan_messages_request import ListSessionScanMessagesRequest
+from ._list_session_scan_messages_response_body import ListSessionScanMessagesResponseBody
+from ._list_session_scan_messages_response import ListSessionScanMessagesResponse
+from ._list_session_scan_tasks_request import ListSessionScanTasksRequest
+from ._list_session_scan_tasks_response_body import ListSessionScanTasksResponseBody
+from ._list_session_scan_tasks_response import ListSessionScanTasksResponse
 from ._list_skills_request import ListSkillsRequest
 from ._list_skills_shrink_request import ListSkillsShrinkRequest
 from ._list_skills_response_body import ListSkillsResponseBody
@@ -724,6 +757,9 @@ from ._revoke_agent_users_request import RevokeAgentUsersRequest
 from ._revoke_agent_users_shrink_request import RevokeAgentUsersShrinkRequest
 from ._revoke_agent_users_response_body import RevokeAgentUsersResponseBody
 from ._revoke_agent_users_response import RevokeAgentUsersResponse
+from ._run_session_scan_task_request import RunSessionScanTaskRequest
+from ._run_session_scan_task_response_body import RunSessionScanTaskResponseBody
+from ._run_session_scan_task_response import RunSessionScanTaskResponse
 from ._run_skill_request import RunSkillRequest
 from ._run_skill_shrink_request import RunSkillShrinkRequest
 from ._run_skill_response_body import RunSkillResponseBody
@@ -858,6 +894,10 @@ from ._update_scheduled_task_request import UpdateScheduledTaskRequest
 from ._update_scheduled_task_shrink_request import UpdateScheduledTaskShrinkRequest
 from ._update_scheduled_task_response_body import UpdateScheduledTaskResponseBody
 from ._update_scheduled_task_response import UpdateScheduledTaskResponse
+from ._update_session_scan_task_request import UpdateSessionScanTaskRequest
+from ._update_session_scan_task_shrink_request import UpdateSessionScanTaskShrinkRequest
+from ._update_session_scan_task_response_body import UpdateSessionScanTaskResponseBody
+from ._update_session_scan_task_response import UpdateSessionScanTaskResponse
 from ._update_share_request import UpdateShareRequest
 from ._update_share_shrink_request import UpdateShareShrinkRequest
 from ._update_share_response_body import UpdateShareResponseBody
@@ -924,6 +964,17 @@ from ._create_scheduled_task_request import CreateScheduledTaskRequestTaskDetail
 from ._create_scheduled_task_request import CreateScheduledTaskRequestTaskDetail
 from ._create_scheduled_task_request import CreateScheduledTaskRequestTriggerConfigPushConfig
 from ._create_scheduled_task_request import CreateScheduledTaskRequestTriggerConfig
+from ._create_session_scan_message_request import CreateSessionScanMessageRequestSegments
+from ._create_session_scan_task_request import CreateSessionScanTaskRequestAnalysisSegments
+from ._create_session_scan_task_request import CreateSessionScanTaskRequestAnalysis
+from ._create_session_scan_task_request import CreateSessionScanTaskRequestFixedWindow
+from ._create_session_scan_task_request import CreateSessionScanTaskRequestSchedule
+from ._create_session_scan_task_request import CreateSessionScanTaskRequestScopeGroupFeedbackUsers
+from ._create_session_scan_task_request import CreateSessionScanTaskRequestScopeGroup
+from ._create_session_scan_task_request import CreateSessionScanTaskRequestScopePersonalFeedbackUsers
+from ._create_session_scan_task_request import CreateSessionScanTaskRequestScopePersonal
+from ._create_session_scan_task_request import CreateSessionScanTaskRequestScope
+from ._create_session_scan_task_response_body import CreateSessionScanTaskResponseBodyExecution
 from ._create_todo_request import CreateTodoRequestQuestionsOptions
 from ._create_todo_request import CreateTodoRequestQuestions
 from ._create_todo_response_body import CreateTodoResponseBodyAssignees
@@ -989,6 +1040,18 @@ from ._get_scheduled_task_understand_detail_request import GetScheduledTaskUnder
 from ._get_scheduled_task_understand_detail_response_body import GetScheduledTaskUnderstandDetailResponseBodyRelatedObjects
 from ._get_scheduled_task_understand_detail_response_body import GetScheduledTaskUnderstandDetailResponseBodyRelatedSemantics
 from ._get_scheduled_task_understand_detail_response_body import GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills
+from ._get_session_scan_result_response_body import GetSessionScanResultResponseBodyCreditConfirmationCandidates
+from ._get_session_scan_result_response_body import GetSessionScanResultResponseBodyCreditConfirmation
+from ._get_session_scan_result_response_body import GetSessionScanResultResponseBodyItems
+from ._get_session_scan_task_response_body import GetSessionScanTaskResponseBodyAnalysisSegments
+from ._get_session_scan_task_response_body import GetSessionScanTaskResponseBodyAnalysis
+from ._get_session_scan_task_response_body import GetSessionScanTaskResponseBodyFixedWindow
+from ._get_session_scan_task_response_body import GetSessionScanTaskResponseBodySchedule
+from ._get_session_scan_task_response_body import GetSessionScanTaskResponseBodyScopeGroupFeedbackUsers
+from ._get_session_scan_task_response_body import GetSessionScanTaskResponseBodyScopeGroup
+from ._get_session_scan_task_response_body import GetSessionScanTaskResponseBodyScopePersonalFeedbackUsers
+from ._get_session_scan_task_response_body import GetSessionScanTaskResponseBodyScopePersonal
+from ._get_session_scan_task_response_body import GetSessionScanTaskResponseBodyScope
 from ._get_skill_response_body import GetSkillResponseBodyArguments
 from ._get_source_response_body import GetSourceResponseBodyObjectBindings
 from ._get_source_response_body import GetSourceResponseBodyUnstructuredDocs
@@ -1000,6 +1063,7 @@ from ._get_todo_detail_response_body import GetTodoDetailResponseBodyQuestions
 from ._get_user_info_response_body import GetUserInfoResponseBodyTenantList
 from ._get_work_item_response_body import GetWorkItemResponseBodyAttachments
 from ._get_work_item_audit_response_body import GetWorkItemAuditResponseBodyItems
+from ._get_work_item_run_summaries_response_body import GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile
 from ._get_work_item_run_summaries_response_body import GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools
 from ._get_work_item_run_summaries_response_body import GetWorkItemRunSummariesResponseBodyItems
 from ._get_workflow_instance_response_body import GetWorkflowInstanceResponseBodyCurrentNode
@@ -1014,13 +1078,18 @@ from ._import_workflow_template_response_body import ImportWorkflowTemplateRespo
 from ._list_active_announcements_response_body import ListActiveAnnouncementsResponseBodyItems
 from ._list_admin_knowledge_bases_response_body import ListAdminKnowledgeBasesResponseBodyItemsObjectBindings
 from ._list_admin_knowledge_bases_response_body import ListAdminKnowledgeBasesResponseBodyItems
+from ._list_agent_connections_response_body import ListAgentConnectionsResponseBodyItems
 from ._list_agents_response_body import ListAgentsResponseBodyItems
 from ._list_ali_ding_group_messages_response_body import ListAliDingGroupMessagesResponseBodyItemsAttachments
 from ._list_ali_ding_group_messages_response_body import ListAliDingGroupMessagesResponseBodyItems
 from ._list_ali_ding_minutes_response_body import ListAliDingMinutesResponseBodyItems
 from ._list_app_resource_permission_records_response_body import ListAppResourcePermissionRecordsResponseBodyItems
 from ._list_app_resource_user_permissions_response_body import ListAppResourceUserPermissionsResponseBodyItems
+from ._list_authorized_agents_response_body import ListAuthorizedAgentsResponseBodyItems
 from ._list_authorized_users_response_body import ListAuthorizedUsersResponseBodyItems
+from ._list_available_business_actions_response_body import ListAvailableBusinessActionsResponseBodyDiagnostics
+from ._list_available_business_actions_response_body import ListAvailableBusinessActionsResponseBodyItemsTargetRefs
+from ._list_available_business_actions_response_body import ListAvailableBusinessActionsResponseBodyItems
 from ._list_available_configs_response_body import ListAvailableConfigsResponseBodyConfigs
 from ._list_billing_response_body import ListBillingResponseBodyList
 from ._list_chat_message_contents_response_body import ListChatMessageContentsResponseBodyItemsAttachments
@@ -1050,6 +1119,12 @@ from ._list_personal_directory_contents_response_body import ListPersonalDirecto
 from ._list_personal_sources_by_object_response_body import ListPersonalSourcesByObjectResponseBodySources
 from ._list_roles_response_body import ListRolesResponseBodyItems
 from ._list_scheduled_tasks_response_body import ListScheduledTasksResponseBodyItems
+from ._list_session_scan_executions_response_body import ListSessionScanExecutionsResponseBodyItems
+from ._list_session_scan_messages_response_body import ListSessionScanMessagesResponseBodyItemsCreditConfirmationCandidates
+from ._list_session_scan_messages_response_body import ListSessionScanMessagesResponseBodyItemsCreditConfirmation
+from ._list_session_scan_messages_response_body import ListSessionScanMessagesResponseBodyItems
+from ._list_session_scan_messages_response_body import ListSessionScanMessagesResponseBodyUnacceptedGenerations
+from ._list_session_scan_tasks_response_body import ListSessionScanTasksResponseBodyItems
 from ._list_skills_response_body import ListSkillsResponseBodyItems
 from ._list_source_usage_statistics_response_body import ListSourceUsageStatisticsResponseBodyItems
 from ._list_tenant_directory_response_body import ListTenantDirectoryResponseBodyItems
@@ -1144,6 +1219,14 @@ from ._update_scheduled_task_request import UpdateScheduledTaskRequestTaskDetail
 from ._update_scheduled_task_request import UpdateScheduledTaskRequestTaskDetail
 from ._update_scheduled_task_request import UpdateScheduledTaskRequestTriggerConfigPushConfig
 from ._update_scheduled_task_request import UpdateScheduledTaskRequestTriggerConfig
+from ._update_session_scan_task_request import UpdateSessionScanTaskRequestAnalysisSegments
+from ._update_session_scan_task_request import UpdateSessionScanTaskRequestAnalysis
+from ._update_session_scan_task_request import UpdateSessionScanTaskRequestFixedWindow
+from ._update_session_scan_task_request import UpdateSessionScanTaskRequestScopeGroupFeedbackUsers
+from ._update_session_scan_task_request import UpdateSessionScanTaskRequestScopeGroup
+from ._update_session_scan_task_request import UpdateSessionScanTaskRequestScopePersonalFeedbackUsers
+from ._update_session_scan_task_request import UpdateSessionScanTaskRequestScopePersonal
+from ._update_session_scan_task_request import UpdateSessionScanTaskRequestScope
 from ._update_user_info_response_body import UpdateUserInfoResponseBodyUserTenantList
 from ._update_user_info_response_body import UpdateUserInfoResponseBodyUser
 from ._update_work_item_request import UpdateWorkItemRequestAttachments
@@ -1342,6 +1425,14 @@ __all__ = [
     CreateScheduledTaskShrinkRequest,
     CreateScheduledTaskResponseBody,
     CreateScheduledTaskResponse,
+    CreateSessionScanMessageRequest,
+    CreateSessionScanMessageShrinkRequest,
+    CreateSessionScanMessageResponseBody,
+    CreateSessionScanMessageResponse,
+    CreateSessionScanTaskRequest,
+    CreateSessionScanTaskShrinkRequest,
+    CreateSessionScanTaskResponseBody,
+    CreateSessionScanTaskResponse,
     CreateTenantDirectoryRequest,
     CreateTenantDirectoryShrinkRequest,
     CreateTenantDirectoryResponseBody,
@@ -1505,6 +1596,15 @@ __all__ = [
     GetScheduledTaskUnderstandDetailShrinkRequest,
     GetScheduledTaskUnderstandDetailResponseBody,
     GetScheduledTaskUnderstandDetailResponse,
+    GetSessionScanExecutionRequest,
+    GetSessionScanExecutionResponseBody,
+    GetSessionScanExecutionResponse,
+    GetSessionScanResultRequest,
+    GetSessionScanResultResponseBody,
+    GetSessionScanResultResponse,
+    GetSessionScanTaskRequest,
+    GetSessionScanTaskResponseBody,
+    GetSessionScanTaskResponse,
     GetSkillRequest,
     GetSkillResponseBody,
     GetSkillResponse,
@@ -1580,6 +1680,9 @@ __all__ = [
     ListAdminKnowledgeBasesShrinkRequest,
     ListAdminKnowledgeBasesResponseBody,
     ListAdminKnowledgeBasesResponse,
+    ListAgentConnectionsRequest,
+    ListAgentConnectionsResponseBody,
+    ListAgentConnectionsResponse,
     ListAgentsRequest,
     ListAgentsResponseBody,
     ListAgentsResponse,
@@ -1603,6 +1706,10 @@ __all__ = [
     ListAuthorizedUsersRequest,
     ListAuthorizedUsersResponseBody,
     ListAuthorizedUsersResponse,
+    ListAvailableBusinessActionsRequest,
+    ListAvailableBusinessActionsShrinkRequest,
+    ListAvailableBusinessActionsResponseBody,
+    ListAvailableBusinessActionsResponse,
     ListAvailableConfigsRequest,
     ListAvailableConfigsResponseBody,
     ListAvailableConfigsResponse,
@@ -1674,6 +1781,15 @@ __all__ = [
     ListScheduledTasksShrinkRequest,
     ListScheduledTasksResponseBody,
     ListScheduledTasksResponse,
+    ListSessionScanExecutionsRequest,
+    ListSessionScanExecutionsResponseBody,
+    ListSessionScanExecutionsResponse,
+    ListSessionScanMessagesRequest,
+    ListSessionScanMessagesResponseBody,
+    ListSessionScanMessagesResponse,
+    ListSessionScanTasksRequest,
+    ListSessionScanTasksResponseBody,
+    ListSessionScanTasksResponse,
     ListSkillsRequest,
     ListSkillsShrinkRequest,
     ListSkillsResponseBody,
@@ -1878,6 +1994,9 @@ __all__ = [
     RevokeAgentUsersShrinkRequest,
     RevokeAgentUsersResponseBody,
     RevokeAgentUsersResponse,
+    RunSessionScanTaskRequest,
+    RunSessionScanTaskResponseBody,
+    RunSessionScanTaskResponse,
     RunSkillRequest,
     RunSkillShrinkRequest,
     RunSkillResponseBody,
@@ -2012,6 +2131,10 @@ __all__ = [
     UpdateScheduledTaskShrinkRequest,
     UpdateScheduledTaskResponseBody,
     UpdateScheduledTaskResponse,
+    UpdateSessionScanTaskRequest,
+    UpdateSessionScanTaskShrinkRequest,
+    UpdateSessionScanTaskResponseBody,
+    UpdateSessionScanTaskResponse,
     UpdateShareRequest,
     UpdateShareShrinkRequest,
     UpdateShareResponseBody,
@@ -2078,6 +2201,17 @@ __all__ = [
     CreateScheduledTaskRequestTaskDetail,
     CreateScheduledTaskRequestTriggerConfigPushConfig,
     CreateScheduledTaskRequestTriggerConfig,
+    CreateSessionScanMessageRequestSegments,
+    CreateSessionScanTaskRequestAnalysisSegments,
+    CreateSessionScanTaskRequestAnalysis,
+    CreateSessionScanTaskRequestFixedWindow,
+    CreateSessionScanTaskRequestSchedule,
+    CreateSessionScanTaskRequestScopeGroupFeedbackUsers,
+    CreateSessionScanTaskRequestScopeGroup,
+    CreateSessionScanTaskRequestScopePersonalFeedbackUsers,
+    CreateSessionScanTaskRequestScopePersonal,
+    CreateSessionScanTaskRequestScope,
+    CreateSessionScanTaskResponseBodyExecution,
     CreateTodoRequestQuestionsOptions,
     CreateTodoRequestQuestions,
     CreateTodoResponseBodyAssignees,
@@ -2143,6 +2277,18 @@ __all__ = [
     GetScheduledTaskUnderstandDetailResponseBodyRelatedObjects,
     GetScheduledTaskUnderstandDetailResponseBodyRelatedSemantics,
     GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills,
+    GetSessionScanResultResponseBodyCreditConfirmationCandidates,
+    GetSessionScanResultResponseBodyCreditConfirmation,
+    GetSessionScanResultResponseBodyItems,
+    GetSessionScanTaskResponseBodyAnalysisSegments,
+    GetSessionScanTaskResponseBodyAnalysis,
+    GetSessionScanTaskResponseBodyFixedWindow,
+    GetSessionScanTaskResponseBodySchedule,
+    GetSessionScanTaskResponseBodyScopeGroupFeedbackUsers,
+    GetSessionScanTaskResponseBodyScopeGroup,
+    GetSessionScanTaskResponseBodyScopePersonalFeedbackUsers,
+    GetSessionScanTaskResponseBodyScopePersonal,
+    GetSessionScanTaskResponseBodyScope,
     GetSkillResponseBodyArguments,
     GetSourceResponseBodyObjectBindings,
     GetSourceResponseBodyUnstructuredDocs,
@@ -2154,6 +2300,7 @@ __all__ = [
     GetUserInfoResponseBodyTenantList,
     GetWorkItemResponseBodyAttachments,
     GetWorkItemAuditResponseBodyItems,
+    GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile,
     GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools,
     GetWorkItemRunSummariesResponseBodyItems,
     GetWorkflowInstanceResponseBodyCurrentNode,
@@ -2168,13 +2315,18 @@ __all__ = [
     ListActiveAnnouncementsResponseBodyItems,
     ListAdminKnowledgeBasesResponseBodyItemsObjectBindings,
     ListAdminKnowledgeBasesResponseBodyItems,
+    ListAgentConnectionsResponseBodyItems,
     ListAgentsResponseBodyItems,
     ListAliDingGroupMessagesResponseBodyItemsAttachments,
     ListAliDingGroupMessagesResponseBodyItems,
     ListAliDingMinutesResponseBodyItems,
     ListAppResourcePermissionRecordsResponseBodyItems,
     ListAppResourceUserPermissionsResponseBodyItems,
+    ListAuthorizedAgentsResponseBodyItems,
     ListAuthorizedUsersResponseBodyItems,
+    ListAvailableBusinessActionsResponseBodyDiagnostics,
+    ListAvailableBusinessActionsResponseBodyItemsTargetRefs,
+    ListAvailableBusinessActionsResponseBodyItems,
     ListAvailableConfigsResponseBodyConfigs,
     ListBillingResponseBodyList,
     ListChatMessageContentsResponseBodyItemsAttachments,
@@ -2204,6 +2356,12 @@ __all__ = [
     ListPersonalSourcesByObjectResponseBodySources,
     ListRolesResponseBodyItems,
     ListScheduledTasksResponseBodyItems,
+    ListSessionScanExecutionsResponseBodyItems,
+    ListSessionScanMessagesResponseBodyItemsCreditConfirmationCandidates,
+    ListSessionScanMessagesResponseBodyItemsCreditConfirmation,
+    ListSessionScanMessagesResponseBodyItems,
+    ListSessionScanMessagesResponseBodyUnacceptedGenerations,
+    ListSessionScanTasksResponseBodyItems,
     ListSkillsResponseBodyItems,
     ListSourceUsageStatisticsResponseBodyItems,
     ListTenantDirectoryResponseBodyItems,
@@ -2298,6 +2456,14 @@ __all__ = [
     UpdateScheduledTaskRequestTaskDetail,
     UpdateScheduledTaskRequestTriggerConfigPushConfig,
     UpdateScheduledTaskRequestTriggerConfig,
+    UpdateSessionScanTaskRequestAnalysisSegments,
+    UpdateSessionScanTaskRequestAnalysis,
+    UpdateSessionScanTaskRequestFixedWindow,
+    UpdateSessionScanTaskRequestScopeGroupFeedbackUsers,
+    UpdateSessionScanTaskRequestScopeGroup,
+    UpdateSessionScanTaskRequestScopePersonalFeedbackUsers,
+    UpdateSessionScanTaskRequestScopePersonal,
+    UpdateSessionScanTaskRequestScope,
     UpdateUserInfoResponseBodyUserTenantList,
     UpdateUserInfoResponseBodyUser,
     UpdateWorkItemRequestAttachments,

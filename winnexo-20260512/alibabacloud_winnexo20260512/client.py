@@ -6734,6 +6734,318 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_scheduled_task_with_options_async(request, headers, runtime)
 
+    def create_session_scan_message_with_options(
+        self,
+        tmp_req: main_models.CreateSessionScanMessageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSessionScanMessageResponse:
+        tmp_req.validate()
+        request = main_models.CreateSessionScanMessageShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.reference_file_ids):
+            request.reference_file_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.reference_file_ids, 'referenceFileIds', 'json')
+        if not DaraCore.is_null(tmp_req.segments):
+            request.segments_shrink = Utils.array_to_string_with_specified_style(tmp_req.segments, 'segments', 'json')
+        if not DaraCore.is_null(tmp_req.skill_codes):
+            request.skill_codes_shrink = Utils.array_to_string_with_specified_style(tmp_req.skill_codes, 'skillCodes', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.confirmation_turn_id):
+            body['confirmationTurnId'] = request.confirmation_turn_id
+        if not DaraCore.is_null(request.content):
+            body['content'] = request.content
+        if not DaraCore.is_null(request.reference_file_ids_shrink):
+            body['referenceFileIds'] = request.reference_file_ids_shrink
+        if not DaraCore.is_null(request.request_key):
+            body['requestKey'] = request.request_key
+        if not DaraCore.is_null(request.segments_shrink):
+            body['segments'] = request.segments_shrink
+        if not DaraCore.is_null(request.skill_codes_shrink):
+            body['skillCodes'] = request.skill_codes_shrink
+        if not DaraCore.is_null(request.target_skill_code):
+            body['targetSkillCode'] = request.target_skill_code
+        if not DaraCore.is_null(request.task_key):
+            body['taskKey'] = request.task_key
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSessionScanMessage',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/createSessionScanMessage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSessionScanMessageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_session_scan_message_with_options_async(
+        self,
+        tmp_req: main_models.CreateSessionScanMessageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSessionScanMessageResponse:
+        tmp_req.validate()
+        request = main_models.CreateSessionScanMessageShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.reference_file_ids):
+            request.reference_file_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.reference_file_ids, 'referenceFileIds', 'json')
+        if not DaraCore.is_null(tmp_req.segments):
+            request.segments_shrink = Utils.array_to_string_with_specified_style(tmp_req.segments, 'segments', 'json')
+        if not DaraCore.is_null(tmp_req.skill_codes):
+            request.skill_codes_shrink = Utils.array_to_string_with_specified_style(tmp_req.skill_codes, 'skillCodes', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.confirmation_turn_id):
+            body['confirmationTurnId'] = request.confirmation_turn_id
+        if not DaraCore.is_null(request.content):
+            body['content'] = request.content
+        if not DaraCore.is_null(request.reference_file_ids_shrink):
+            body['referenceFileIds'] = request.reference_file_ids_shrink
+        if not DaraCore.is_null(request.request_key):
+            body['requestKey'] = request.request_key
+        if not DaraCore.is_null(request.segments_shrink):
+            body['segments'] = request.segments_shrink
+        if not DaraCore.is_null(request.skill_codes_shrink):
+            body['skillCodes'] = request.skill_codes_shrink
+        if not DaraCore.is_null(request.target_skill_code):
+            body['targetSkillCode'] = request.target_skill_code
+        if not DaraCore.is_null(request.task_key):
+            body['taskKey'] = request.task_key
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSessionScanMessage',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/createSessionScanMessage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSessionScanMessageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_session_scan_message(
+        self,
+        request: main_models.CreateSessionScanMessageRequest,
+    ) -> main_models.CreateSessionScanMessageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_session_scan_message_with_options(request, headers, runtime)
+
+    async def create_session_scan_message_async(
+        self,
+        request: main_models.CreateSessionScanMessageRequest,
+    ) -> main_models.CreateSessionScanMessageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_session_scan_message_with_options_async(request, headers, runtime)
+
+    def create_session_scan_task_with_options(
+        self,
+        tmp_req: main_models.CreateSessionScanTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSessionScanTaskResponse:
+        tmp_req.validate()
+        request = main_models.CreateSessionScanTaskShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agents):
+            request.agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.agents, 'agents', 'json')
+        if not DaraCore.is_null(tmp_req.analysis):
+            request.analysis_shrink = Utils.array_to_string_with_specified_style(tmp_req.analysis, 'analysis', 'json')
+        if not DaraCore.is_null(tmp_req.fixed_window):
+            request.fixed_window_shrink = Utils.array_to_string_with_specified_style(tmp_req.fixed_window, 'fixedWindow', 'json')
+        if not DaraCore.is_null(tmp_req.schedule):
+            request.schedule_shrink = Utils.array_to_string_with_specified_style(tmp_req.schedule, 'schedule', 'json')
+        if not DaraCore.is_null(tmp_req.scope):
+            request.scope_shrink = Utils.array_to_string_with_specified_style(tmp_req.scope, 'scope', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agents_shrink):
+            body['agents'] = request.agents_shrink
+        if not DaraCore.is_null(request.all_positions):
+            body['allPositions'] = request.all_positions
+        if not DaraCore.is_null(request.analysis_shrink):
+            body['analysis'] = request.analysis_shrink
+        if not DaraCore.is_null(request.analysis_type):
+            body['analysisType'] = request.analysis_type
+        if not DaraCore.is_null(request.execution_mode):
+            body['executionMode'] = request.execution_mode
+        if not DaraCore.is_null(request.fixed_window_shrink):
+            body['fixedWindow'] = request.fixed_window_shrink
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.include_collaboration):
+            body['includeCollaboration'] = request.include_collaboration
+        if not DaraCore.is_null(request.max_retry_count):
+            body['maxRetryCount'] = request.max_retry_count
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.request_key):
+            body['requestKey'] = request.request_key
+        if not DaraCore.is_null(request.schedule_shrink):
+            body['schedule'] = request.schedule_shrink
+        if not DaraCore.is_null(request.scope_shrink):
+            body['scope'] = request.scope_shrink
+        if not DaraCore.is_null(request.start_immediately):
+            body['startImmediately'] = request.start_immediately
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSessionScanTask',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/createSessionScanTask',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSessionScanTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_session_scan_task_with_options_async(
+        self,
+        tmp_req: main_models.CreateSessionScanTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSessionScanTaskResponse:
+        tmp_req.validate()
+        request = main_models.CreateSessionScanTaskShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agents):
+            request.agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.agents, 'agents', 'json')
+        if not DaraCore.is_null(tmp_req.analysis):
+            request.analysis_shrink = Utils.array_to_string_with_specified_style(tmp_req.analysis, 'analysis', 'json')
+        if not DaraCore.is_null(tmp_req.fixed_window):
+            request.fixed_window_shrink = Utils.array_to_string_with_specified_style(tmp_req.fixed_window, 'fixedWindow', 'json')
+        if not DaraCore.is_null(tmp_req.schedule):
+            request.schedule_shrink = Utils.array_to_string_with_specified_style(tmp_req.schedule, 'schedule', 'json')
+        if not DaraCore.is_null(tmp_req.scope):
+            request.scope_shrink = Utils.array_to_string_with_specified_style(tmp_req.scope, 'scope', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agents_shrink):
+            body['agents'] = request.agents_shrink
+        if not DaraCore.is_null(request.all_positions):
+            body['allPositions'] = request.all_positions
+        if not DaraCore.is_null(request.analysis_shrink):
+            body['analysis'] = request.analysis_shrink
+        if not DaraCore.is_null(request.analysis_type):
+            body['analysisType'] = request.analysis_type
+        if not DaraCore.is_null(request.execution_mode):
+            body['executionMode'] = request.execution_mode
+        if not DaraCore.is_null(request.fixed_window_shrink):
+            body['fixedWindow'] = request.fixed_window_shrink
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.include_collaboration):
+            body['includeCollaboration'] = request.include_collaboration
+        if not DaraCore.is_null(request.max_retry_count):
+            body['maxRetryCount'] = request.max_retry_count
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.request_key):
+            body['requestKey'] = request.request_key
+        if not DaraCore.is_null(request.schedule_shrink):
+            body['schedule'] = request.schedule_shrink
+        if not DaraCore.is_null(request.scope_shrink):
+            body['scope'] = request.scope_shrink
+        if not DaraCore.is_null(request.start_immediately):
+            body['startImmediately'] = request.start_immediately
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSessionScanTask',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/createSessionScanTask',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSessionScanTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_session_scan_task(
+        self,
+        request: main_models.CreateSessionScanTaskRequest,
+    ) -> main_models.CreateSessionScanTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_session_scan_task_with_options(request, headers, runtime)
+
+    async def create_session_scan_task_async(
+        self,
+        request: main_models.CreateSessionScanTaskRequest,
+    ) -> main_models.CreateSessionScanTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_session_scan_task_with_options_async(request, headers, runtime)
+
     def create_tenant_directory_with_options(
         self,
         tmp_req: main_models.CreateTenantDirectoryRequest,
@@ -11990,6 +12302,294 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_scheduled_task_understand_detail_with_options_async(request, headers, runtime)
 
+    def get_session_scan_execution_with_options(
+        self,
+        request: main_models.GetSessionScanExecutionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSessionScanExecutionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.task_key):
+            query['taskKey'] = request.task_key
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSessionScanExecution',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getSessionScanExecution',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSessionScanExecutionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_session_scan_execution_with_options_async(
+        self,
+        request: main_models.GetSessionScanExecutionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSessionScanExecutionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.task_key):
+            query['taskKey'] = request.task_key
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSessionScanExecution',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getSessionScanExecution',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSessionScanExecutionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_session_scan_execution(
+        self,
+        request: main_models.GetSessionScanExecutionRequest,
+    ) -> main_models.GetSessionScanExecutionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_session_scan_execution_with_options(request, headers, runtime)
+
+    async def get_session_scan_execution_async(
+        self,
+        request: main_models.GetSessionScanExecutionRequest,
+    ) -> main_models.GetSessionScanExecutionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_session_scan_execution_with_options_async(request, headers, runtime)
+
+    def get_session_scan_result_with_options(
+        self,
+        request: main_models.GetSessionScanResultRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSessionScanResultResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.generation_id):
+            query['generationId'] = request.generation_id
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.task_key):
+            query['taskKey'] = request.task_key
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSessionScanResult',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getSessionScanResult',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSessionScanResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_session_scan_result_with_options_async(
+        self,
+        request: main_models.GetSessionScanResultRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSessionScanResultResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.generation_id):
+            query['generationId'] = request.generation_id
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.task_key):
+            query['taskKey'] = request.task_key
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSessionScanResult',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getSessionScanResult',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSessionScanResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_session_scan_result(
+        self,
+        request: main_models.GetSessionScanResultRequest,
+    ) -> main_models.GetSessionScanResultResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_session_scan_result_with_options(request, headers, runtime)
+
+    async def get_session_scan_result_async(
+        self,
+        request: main_models.GetSessionScanResultRequest,
+    ) -> main_models.GetSessionScanResultResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_session_scan_result_with_options_async(request, headers, runtime)
+
+    def get_session_scan_task_with_options(
+        self,
+        request: main_models.GetSessionScanTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSessionScanTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.definition_id):
+            query['definitionId'] = request.definition_id
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSessionScanTask',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getSessionScanTask',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSessionScanTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_session_scan_task_with_options_async(
+        self,
+        request: main_models.GetSessionScanTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSessionScanTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.definition_id):
+            query['definitionId'] = request.definition_id
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSessionScanTask',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getSessionScanTask',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSessionScanTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_session_scan_task(
+        self,
+        request: main_models.GetSessionScanTaskRequest,
+    ) -> main_models.GetSessionScanTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_session_scan_task_with_options(request, headers, runtime)
+
+    async def get_session_scan_task_async(
+        self,
+        request: main_models.GetSessionScanTaskRequest,
+    ) -> main_models.GetSessionScanTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_session_scan_task_with_options_async(request, headers, runtime)
+
     def get_skill_with_options(
         self,
         request: main_models.GetSkillRequest,
@@ -14422,6 +15022,118 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_admin_knowledge_bases_with_options_async(request, headers, runtime)
 
+    def list_agent_connections_with_options(
+        self,
+        request: main_models.ListAgentConnectionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentConnectionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.keyword):
+            body['keyword'] = request.keyword
+        if not DaraCore.is_null(request.operating_object_name):
+            body['operatingObjectName'] = request.operating_object_name
+        if not DaraCore.is_null(request.page):
+            body['page'] = request.page
+        if not DaraCore.is_null(request.page_size):
+            body['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentConnections',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listAgentConnections',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentConnectionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_agent_connections_with_options_async(
+        self,
+        request: main_models.ListAgentConnectionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentConnectionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.keyword):
+            body['keyword'] = request.keyword
+        if not DaraCore.is_null(request.operating_object_name):
+            body['operatingObjectName'] = request.operating_object_name
+        if not DaraCore.is_null(request.page):
+            body['page'] = request.page
+        if not DaraCore.is_null(request.page_size):
+            body['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentConnections',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listAgentConnections',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentConnectionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_agent_connections(
+        self,
+        request: main_models.ListAgentConnectionsRequest,
+    ) -> main_models.ListAgentConnectionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_agent_connections_with_options(request, headers, runtime)
+
+    async def list_agent_connections_async(
+        self,
+        request: main_models.ListAgentConnectionsRequest,
+    ) -> main_models.ListAgentConnectionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_agent_connections_with_options_async(request, headers, runtime)
+
     def list_agents_with_options(
         self,
         request: main_models.ListAgentsRequest,
@@ -15201,6 +15913,122 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_authorized_users_with_options_async(request, headers, runtime)
+
+    def list_available_business_actions_with_options(
+        self,
+        tmp_req: main_models.ListAvailableBusinessActionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAvailableBusinessActionsResponse:
+        tmp_req.validate()
+        request = main_models.ListAvailableBusinessActionsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.employee_refs):
+            request.employee_refs_shrink = Utils.array_to_string_with_specified_style(tmp_req.employee_refs, 'employeeRefs', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.employee_refs_shrink):
+            body['employeeRefs'] = request.employee_refs_shrink
+        if not DaraCore.is_null(request.page):
+            body['page'] = request.page
+        if not DaraCore.is_null(request.page_size):
+            body['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.search):
+            body['search'] = request.search
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAvailableBusinessActions',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listAvailableBusinessActions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAvailableBusinessActionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_available_business_actions_with_options_async(
+        self,
+        tmp_req: main_models.ListAvailableBusinessActionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAvailableBusinessActionsResponse:
+        tmp_req.validate()
+        request = main_models.ListAvailableBusinessActionsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.employee_refs):
+            request.employee_refs_shrink = Utils.array_to_string_with_specified_style(tmp_req.employee_refs, 'employeeRefs', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.employee_refs_shrink):
+            body['employeeRefs'] = request.employee_refs_shrink
+        if not DaraCore.is_null(request.page):
+            body['page'] = request.page
+        if not DaraCore.is_null(request.page_size):
+            body['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.search):
+            body['search'] = request.search
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAvailableBusinessActions',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listAvailableBusinessActions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAvailableBusinessActionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_available_business_actions(
+        self,
+        request: main_models.ListAvailableBusinessActionsRequest,
+    ) -> main_models.ListAvailableBusinessActionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_available_business_actions_with_options(request, headers, runtime)
+
+    async def list_available_business_actions_async(
+        self,
+        request: main_models.ListAvailableBusinessActionsRequest,
+    ) -> main_models.ListAvailableBusinessActionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_available_business_actions_with_options_async(request, headers, runtime)
 
     def list_available_configs_with_options(
         self,
@@ -17617,6 +18445,310 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_scheduled_tasks_with_options_async(request, headers, runtime)
+
+    def list_session_scan_executions_with_options(
+        self,
+        request: main_models.ListSessionScanExecutionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSessionScanExecutionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.definition_id):
+            query['definitionId'] = request.definition_id
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSessionScanExecutions',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listSessionScanExecutions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSessionScanExecutionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_session_scan_executions_with_options_async(
+        self,
+        request: main_models.ListSessionScanExecutionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSessionScanExecutionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.definition_id):
+            query['definitionId'] = request.definition_id
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSessionScanExecutions',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listSessionScanExecutions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSessionScanExecutionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_session_scan_executions(
+        self,
+        request: main_models.ListSessionScanExecutionsRequest,
+    ) -> main_models.ListSessionScanExecutionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_session_scan_executions_with_options(request, headers, runtime)
+
+    async def list_session_scan_executions_async(
+        self,
+        request: main_models.ListSessionScanExecutionsRequest,
+    ) -> main_models.ListSessionScanExecutionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_session_scan_executions_with_options_async(request, headers, runtime)
+
+    def list_session_scan_messages_with_options(
+        self,
+        request: main_models.ListSessionScanMessagesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSessionScanMessagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.before_failed_generation_id):
+            query['beforeFailedGenerationId'] = request.before_failed_generation_id
+        if not DaraCore.is_null(request.before_message_id):
+            query['beforeMessageId'] = request.before_message_id
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.task_key):
+            query['taskKey'] = request.task_key
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSessionScanMessages',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listSessionScanMessages',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSessionScanMessagesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_session_scan_messages_with_options_async(
+        self,
+        request: main_models.ListSessionScanMessagesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSessionScanMessagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.before_failed_generation_id):
+            query['beforeFailedGenerationId'] = request.before_failed_generation_id
+        if not DaraCore.is_null(request.before_message_id):
+            query['beforeMessageId'] = request.before_message_id
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.task_key):
+            query['taskKey'] = request.task_key
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSessionScanMessages',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listSessionScanMessages',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSessionScanMessagesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_session_scan_messages(
+        self,
+        request: main_models.ListSessionScanMessagesRequest,
+    ) -> main_models.ListSessionScanMessagesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_session_scan_messages_with_options(request, headers, runtime)
+
+    async def list_session_scan_messages_async(
+        self,
+        request: main_models.ListSessionScanMessagesRequest,
+    ) -> main_models.ListSessionScanMessagesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_session_scan_messages_with_options_async(request, headers, runtime)
+
+    def list_session_scan_tasks_with_options(
+        self,
+        request: main_models.ListSessionScanTasksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSessionScanTasksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.execution_mode):
+            query['executionMode'] = request.execution_mode
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSessionScanTasks',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listSessionScanTasks',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSessionScanTasksResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_session_scan_tasks_with_options_async(
+        self,
+        request: main_models.ListSessionScanTasksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSessionScanTasksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.execution_mode):
+            query['executionMode'] = request.execution_mode
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSessionScanTasks',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listSessionScanTasks',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSessionScanTasksResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_session_scan_tasks(
+        self,
+        request: main_models.ListSessionScanTasksRequest,
+    ) -> main_models.ListSessionScanTasksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_session_scan_tasks_with_options(request, headers, runtime)
+
+    async def list_session_scan_tasks_async(
+        self,
+        request: main_models.ListSessionScanTasksRequest,
+    ) -> main_models.ListSessionScanTasksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_session_scan_tasks_with_options_async(request, headers, runtime)
 
     def list_skills_with_options(
         self,
@@ -24342,6 +25474,110 @@ class Client(OpenApiClient):
         headers = {}
         return await self.revoke_agent_users_with_options_async(request, headers, runtime)
 
+    def run_session_scan_task_with_options(
+        self,
+        request: main_models.RunSessionScanTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RunSessionScanTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.confirm_scope_change):
+            body['confirmScopeChange'] = request.confirm_scope_change
+        if not DaraCore.is_null(request.definition_id):
+            body['definitionId'] = request.definition_id
+        if not DaraCore.is_null(request.request_key):
+            body['requestKey'] = request.request_key
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RunSessionScanTask',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/runSessionScanTask',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RunSessionScanTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def run_session_scan_task_with_options_async(
+        self,
+        request: main_models.RunSessionScanTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RunSessionScanTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.confirm_scope_change):
+            body['confirmScopeChange'] = request.confirm_scope_change
+        if not DaraCore.is_null(request.definition_id):
+            body['definitionId'] = request.definition_id
+        if not DaraCore.is_null(request.request_key):
+            body['requestKey'] = request.request_key
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RunSessionScanTask',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/runSessionScanTask',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RunSessionScanTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def run_session_scan_task(
+        self,
+        request: main_models.RunSessionScanTaskRequest,
+    ) -> main_models.RunSessionScanTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.run_session_scan_task_with_options(request, headers, runtime)
+
+    async def run_session_scan_task_async(
+        self,
+        request: main_models.RunSessionScanTaskRequest,
+    ) -> main_models.RunSessionScanTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.run_session_scan_task_with_options_async(request, headers, runtime)
+
     def run_skill_with_options(
         self,
         tmp_req: main_models.RunSkillRequest,
@@ -29431,6 +30667,174 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_scheduled_task_with_options_async(request, headers, runtime)
+
+    def update_session_scan_task_with_options(
+        self,
+        tmp_req: main_models.UpdateSessionScanTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSessionScanTaskResponse:
+        tmp_req.validate()
+        request = main_models.UpdateSessionScanTaskShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agents):
+            request.agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.agents, 'agents', 'json')
+        if not DaraCore.is_null(tmp_req.analysis):
+            request.analysis_shrink = Utils.array_to_string_with_specified_style(tmp_req.analysis, 'analysis', 'json')
+        if not DaraCore.is_null(tmp_req.fixed_window):
+            request.fixed_window_shrink = Utils.array_to_string_with_specified_style(tmp_req.fixed_window, 'fixedWindow', 'json')
+        if not DaraCore.is_null(tmp_req.scope):
+            request.scope_shrink = Utils.array_to_string_with_specified_style(tmp_req.scope, 'scope', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agents_shrink):
+            body['agents'] = request.agents_shrink
+        if not DaraCore.is_null(request.all_positions):
+            body['allPositions'] = request.all_positions
+        if not DaraCore.is_null(request.analysis_shrink):
+            body['analysis'] = request.analysis_shrink
+        if not DaraCore.is_null(request.analysis_type):
+            body['analysisType'] = request.analysis_type
+        if not DaraCore.is_null(request.confirm_scope_change):
+            body['confirmScopeChange'] = request.confirm_scope_change
+        if not DaraCore.is_null(request.definition_id):
+            body['definitionId'] = request.definition_id
+        if not DaraCore.is_null(request.execution_mode):
+            body['executionMode'] = request.execution_mode
+        if not DaraCore.is_null(request.fixed_window_shrink):
+            body['fixedWindow'] = request.fixed_window_shrink
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.include_collaboration):
+            body['includeCollaboration'] = request.include_collaboration
+        if not DaraCore.is_null(request.max_retry_count):
+            body['maxRetryCount'] = request.max_retry_count
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.scope_shrink):
+            body['scope'] = request.scope_shrink
+        if not DaraCore.is_null(request.version):
+            body['version'] = request.version
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSessionScanTask',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/updateSessionScanTask',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSessionScanTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_session_scan_task_with_options_async(
+        self,
+        tmp_req: main_models.UpdateSessionScanTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSessionScanTaskResponse:
+        tmp_req.validate()
+        request = main_models.UpdateSessionScanTaskShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agents):
+            request.agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.agents, 'agents', 'json')
+        if not DaraCore.is_null(tmp_req.analysis):
+            request.analysis_shrink = Utils.array_to_string_with_specified_style(tmp_req.analysis, 'analysis', 'json')
+        if not DaraCore.is_null(tmp_req.fixed_window):
+            request.fixed_window_shrink = Utils.array_to_string_with_specified_style(tmp_req.fixed_window, 'fixedWindow', 'json')
+        if not DaraCore.is_null(tmp_req.scope):
+            request.scope_shrink = Utils.array_to_string_with_specified_style(tmp_req.scope, 'scope', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agents_shrink):
+            body['agents'] = request.agents_shrink
+        if not DaraCore.is_null(request.all_positions):
+            body['allPositions'] = request.all_positions
+        if not DaraCore.is_null(request.analysis_shrink):
+            body['analysis'] = request.analysis_shrink
+        if not DaraCore.is_null(request.analysis_type):
+            body['analysisType'] = request.analysis_type
+        if not DaraCore.is_null(request.confirm_scope_change):
+            body['confirmScopeChange'] = request.confirm_scope_change
+        if not DaraCore.is_null(request.definition_id):
+            body['definitionId'] = request.definition_id
+        if not DaraCore.is_null(request.execution_mode):
+            body['executionMode'] = request.execution_mode
+        if not DaraCore.is_null(request.fixed_window_shrink):
+            body['fixedWindow'] = request.fixed_window_shrink
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.include_collaboration):
+            body['includeCollaboration'] = request.include_collaboration
+        if not DaraCore.is_null(request.max_retry_count):
+            body['maxRetryCount'] = request.max_retry_count
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.scope_shrink):
+            body['scope'] = request.scope_shrink
+        if not DaraCore.is_null(request.version):
+            body['version'] = request.version
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSessionScanTask',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/updateSessionScanTask',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSessionScanTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_session_scan_task(
+        self,
+        request: main_models.UpdateSessionScanTaskRequest,
+    ) -> main_models.UpdateSessionScanTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_session_scan_task_with_options(request, headers, runtime)
+
+    async def update_session_scan_task_async(
+        self,
+        request: main_models.UpdateSessionScanTaskRequest,
+    ) -> main_models.UpdateSessionScanTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_session_scan_task_with_options_async(request, headers, runtime)
 
     def update_share_with_options(
         self,

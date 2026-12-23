@@ -18,19 +18,19 @@ class ListManagedAgentsResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # 业务执行状态码，成功时为 200
+        # The business execution status code. A value of 200 indicates success.
         self.code = code
-        # 本页可管理的数字员工摘要，无结果时为空数组
+        # The summaries of the manageable digital employees on the current page. If no results are found, an empty array is returned.
         self.items = items
-        # 业务结果描述，失败时包含错误说明
+        # The business result description. If the request fails, this parameter contains the error message.
         self.message = message
-        # 当前页码。请求从 1 开始，默认第 1 页
+        # The current page number. Pages start from 1. Default value: 1.
         self.page = page
-        # 每页条数，默认 20，最大 100
+        # The number of entries per page. Default value: 20. Maximum value: 100.
         self.page_size = page_size
-        # 本次请求的追踪标识
+        # The tracking ID of the request.
         self.request_id = request_id
-        # 授权范围和筛选条件内的总记录数
+        # The total number of records within the authorization scope and filter conditions.
         self.total = total
 
     def validate(self):
@@ -107,17 +107,17 @@ class ListManagedAgentsResponseBodyItems(DaraModel):
         is_active: bool = None,
         operating_object_name: str = None,
     ):
-        # 数字员工 ID，使用十进制字符串
+        # The ID of the digital employee, represented as a decimal string.
         self.agent_id = agent_id
-        # 使用授权模式，SPECIFIED_USERS 为指定用户，ALL_USERS 为所有用户
+        # The authorization mode. Valid values: SPECIFIED_USERS: Specified users. ALL_USERS: All users.
         self.auth_mode = auth_mode
-        # 数字员工展示名，最长 100 字符
+        # The display name of the digital employee. Maximum length: 100 characters.
         self.display_name = display_name
-        # 图谱技术名。未绑定时为空
+        # The technical name of the graph. This parameter is empty when no graph is bound.
         self.graph_name = graph_name
-        # 数字员工是否启用
+        # Indicates whether the digital employee is enabled.
         self.is_active = is_active
-        # 租户内唯一的数字员工技术名
+        # The technical name of the digital employee, which is unique within the tenant.
         self.operating_object_name = operating_object_name
 
     def validate(self):

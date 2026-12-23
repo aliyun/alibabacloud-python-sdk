@@ -17,19 +17,19 @@ class DeleteAgentSessionResponseBody(DaraModel):
         request_id: str = None,
         session_id: str = None,
     ):
-        # 业务状态码；成功为 200，失败时为对应错误码
+        # The POP response code. A value of 200 indicates success.
         self.code = code
-        # 是否删除成功
+        # Indicates whether the CodeAgent sandbox session was successfully deleted.
         self.deleted = deleted
-        # CodeAgent 返回的删除结果详情；无详情时为空
+        # The details of the deletion result returned by CodeAgent.
         self.detail = detail
-        # 实际执行删除的 CodeAgent 环境标识
+        # The identifier of the CodeAgent environment where the delete operation was actually performed.
         self.env = env
-        # 错误描述；成功时为空字符串
+        # The response message. The value is success if the request is successful, or an error description if the request fails.
         self.message = message
-        # 请求追踪 ID，用于定位本次调用
+        # The request ID, used for Tracing Analysis and troubleshooting.
         self.request_id = request_id
-        # 已执行删除的 CodeAgent Session ID
+        # The ID of the session for which the delete operation was performed.
         self.session_id = session_id
 
     def validate(self):

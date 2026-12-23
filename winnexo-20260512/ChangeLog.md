@@ -1,3 +1,34 @@
+2026-12-23 Version: 1.15.0
+- Support API CreateSessionScanMessage.
+- Support API CreateSessionScanTask.
+- Support API GetSessionScanExecution.
+- Support API GetSessionScanResult.
+- Support API GetSessionScanTask.
+- Support API ListAgentConnections.
+- Support API ListAvailableBusinessActions.
+- Support API ListSessionScanExecutions.
+- Support API ListSessionScanMessages.
+- Support API ListSessionScanTasks.
+- Support API RunSessionScanTask.
+- Support API UpdateSessionScanTask.
+- Update API GetWorkItemRunSummaries: add response parameters Body.items.$.runSummaryFile.
+- Update API ListAuthorizedAgents: add response parameters Body.items.
+- Update API SendAsyncChatMessage: add request parameters segments.$.actionId.
+- Update API SendAsyncChatMessage: add request parameters segments.$.code.
+- Update API SendAsyncChatMessage: add request parameters segments.$.connectionId.
+- Update API SendAsyncChatMessage: add request parameters segments.$.graphName.
+- Update API SendAsyncChatMessage: add request parameters segments.$.isDir.
+- Update API SendAsyncChatMessage: add request parameters segments.$.publishedVersion.
+- Update API SendAsyncChatMessage: add request parameters segments.$.versionId.
+- Update API SendChatMessage: add request parameters segments.$.actionId.
+- Update API SendChatMessage: add request parameters segments.$.code.
+- Update API SendChatMessage: add request parameters segments.$.connectionId.
+- Update API SendChatMessage: add request parameters segments.$.graphName.
+- Update API SendChatMessage: add request parameters segments.$.isDir.
+- Update API SendChatMessage: add request parameters segments.$.publishedVersion.
+- Update API SendChatMessage: add request parameters segments.$.versionId.
+
+
 2026-12-11 Version: 1.14.0
 - Support API AddCollaborationGroupAgents.
 - Support API AddCollaborationGroupMembers.

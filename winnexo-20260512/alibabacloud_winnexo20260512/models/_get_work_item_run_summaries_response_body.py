@@ -86,6 +86,7 @@ class GetWorkItemRunSummariesResponseBodyItems(DaraModel):
         result: Any = None,
         run_summary: Any = None,
         run_summary_error: str = None,
+        run_summary_file: main_models.GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile = None,
         run_summary_generated_at: str = None,
         run_summary_sources: List[Any] = None,
         run_summary_status: str = None,
@@ -119,6 +120,8 @@ class GetWorkItemRunSummariesResponseBodyItems(DaraModel):
         self.run_summary = run_summary
         # The reason for the run summary failure. This field is empty if the generation is successful.
         self.run_summary_error = run_summary_error
+        # 运行总结报告文件；历史文本总结或文件尚未生成时为空
+        self.run_summary_file = run_summary_file
         # The generation time of the run summary, in ISO8601 format.
         self.run_summary_generated_at = run_summary_generated_at
         # The list of data sources referenced by the run summary.
@@ -133,6 +136,8 @@ class GetWorkItemRunSummariesResponseBodyItems(DaraModel):
         self.turn_seq = turn_seq
 
     def validate(self):
+        if self.run_summary_file:
+            self.run_summary_file.validate()
         if self.run_summary_tools:
             for v1 in self.run_summary_tools:
                  if v1:
@@ -181,6 +186,9 @@ class GetWorkItemRunSummariesResponseBodyItems(DaraModel):
 
         if self.run_summary_error is not None:
             result['runSummaryError'] = self.run_summary_error
+
+        if self.run_summary_file is not None:
+            result['runSummaryFile'] = self.run_summary_file.to_map()
 
         if self.run_summary_generated_at is not None:
             result['runSummaryGeneratedAt'] = self.run_summary_generated_at
@@ -245,6 +253,10 @@ class GetWorkItemRunSummariesResponseBodyItems(DaraModel):
         if m.get('runSummaryError') is not None:
             self.run_summary_error = m.get('runSummaryError')
 
+        if m.get('runSummaryFile') is not None:
+            temp_model = main_models.GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile()
+            self.run_summary_file = temp_model.from_map(m.get('runSummaryFile'))
+
         if m.get('runSummaryGeneratedAt') is not None:
             self.run_summary_generated_at = m.get('runSummaryGeneratedAt')
 
@@ -302,6 +314,79 @@ class GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools(DaraModel):
 
         if m.get('type') is not None:
             self.type = m.get('type')
+
+        return self
+
+class GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile(DaraModel):
+    def __init__(
+        self,
+        artifact_id: str = None,
+        content_type: str = None,
+        downloadable: bool = None,
+        file_name: str = None,
+        previewable: bool = None,
+        ref_url: str = None,
+    ):
+        # 工作项文件 ID
+        self.artifact_id = artifact_id
+        # 文件内容类型
+        self.content_type = content_type
+        # 是否支持下载
+        self.downloadable = downloadable
+        # 报告文件名
+        self.file_name = file_name
+        # 是否支持在线预览
+        self.previewable = previewable
+        # 需重新鉴权的文件访问入口
+        self.ref_url = ref_url
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.artifact_id is not None:
+            result['artifactId'] = self.artifact_id
+
+        if self.content_type is not None:
+            result['contentType'] = self.content_type
+
+        if self.downloadable is not None:
+            result['downloadable'] = self.downloadable
+
+        if self.file_name is not None:
+            result['fileName'] = self.file_name
+
+        if self.previewable is not None:
+            result['previewable'] = self.previewable
+
+        if self.ref_url is not None:
+            result['refUrl'] = self.ref_url
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('artifactId') is not None:
+            self.artifact_id = m.get('artifactId')
+
+        if m.get('contentType') is not None:
+            self.content_type = m.get('contentType')
+
+        if m.get('downloadable') is not None:
+            self.downloadable = m.get('downloadable')
+
+        if m.get('fileName') is not None:
+            self.file_name = m.get('fileName')
+
+        if m.get('previewable') is not None:
+            self.previewable = m.get('previewable')
+
+        if m.get('refUrl') is not None:
+            self.ref_url = m.get('refUrl')
 
         return self
 
