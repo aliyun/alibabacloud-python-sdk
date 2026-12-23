@@ -12,24 +12,30 @@ class CreateVirusScanOnceTaskRequest(DaraModel):
         client_token: str = None,
         dry_run: bool = None,
         param: str = None,
+        resource_directory_account_id: int = None,
         scan_path: List[str] = None,
         scan_type: str = None,
         selection_key: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
+        # Specifies whether to perform a dry run on this request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
         self.dry_run = dry_run
-        # The extended information fields:
-        # - **additionType**: The extended scan type.
+        # The extended information field:
+        # - **additionType**: extended scan type
         self.param = param
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The scan path information required for a custom scan.
         self.scan_path = scan_path
         # The scan type of the virus scan. Valid values:
-        # - **system**: System scan.
-        # - **user**: Custom scan.
+        # - **system**: system scan
+        # - **user**: custom scan
         self.scan_type = scan_type
-        # The key that stores asset information. You can call the [GetAssetSelectionConfig](~~GetAssetSelectionConfig~~) operation to obtain this parameter.
+        # The key that stores the asset information.
+        # > You can call the [GetAssetSelectionConfig](~~GetAssetSelectionConfig~~) operation to obtain this parameter.
+        # > Note: This parameter is actually required. If it is not provided, the operation returns a param_error (HTTP 400) with the error message \"selectionKey can not be null\".
         self.selection_key = selection_key
 
     def validate(self):
@@ -48,6 +54,9 @@ class CreateVirusScanOnceTaskRequest(DaraModel):
 
         if self.param is not None:
             result['Param'] = self.param
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.scan_path is not None:
             result['ScanPath'] = self.scan_path
@@ -70,6 +79,9 @@ class CreateVirusScanOnceTaskRequest(DaraModel):
 
         if m.get('Param') is not None:
             self.param = m.get('Param')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ScanPath') is not None:
             self.scan_path = m.get('ScanPath')

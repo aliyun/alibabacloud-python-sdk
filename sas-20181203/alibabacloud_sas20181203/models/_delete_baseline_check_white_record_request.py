@@ -12,6 +12,7 @@ class DeleteBaselineCheckWhiteRecordRequest(DaraModel):
         check_ids: List[int] = None,
         lang: str = None,
         record_ids: List[int] = None,
+        resource_directory_account_id: int = None,
         source: str = None,
     ):
         # The list of check item IDs.
@@ -23,6 +24,7 @@ class DeleteBaselineCheckWhiteRecordRequest(DaraModel):
         self.lang = lang
         # The list of whitelist record IDs.
         self.record_ids = record_ids
+        self.resource_directory_account_id = resource_directory_account_id
         # The data source. Valid values:
         # - **default**: server baseline
         # - **agentless**: agentless baseline
@@ -45,6 +47,9 @@ class DeleteBaselineCheckWhiteRecordRequest(DaraModel):
         if self.record_ids is not None:
             result['RecordIds'] = self.record_ids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -60,6 +65,9 @@ class DeleteBaselineCheckWhiteRecordRequest(DaraModel):
 
         if m.get('RecordIds') is not None:
             self.record_ids = m.get('RecordIds')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

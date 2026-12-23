@@ -11,6 +11,7 @@ class AddContainerDefenseRuleRequest(DaraModel):
     def __init__(
         self,
         description: str = None,
+        resource_directory_account_id: int = None,
         rule_action: int = None,
         rule_id: int = None,
         rule_name: str = None,
@@ -19,30 +20,33 @@ class AddContainerDefenseRuleRequest(DaraModel):
         scope: List[main_models.AddContainerDefenseRuleRequestScope] = None,
         whitelist: main_models.AddContainerDefenseRuleRequestWhitelist = None,
     ):
-        # The description.
+        # The description of the rule.
         self.description = description
-        # The action to take when the rule is matched. Valid values:
+        # The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The action to perform when the rule is matched. Valid values:
         # 
         # - **1**: Alert.
         # 
         # - **2**: Block.
         self.rule_action = rule_action
-        # The rule ID. You do not need to specify this parameter when creating a rule.
+        # The ID of the rule. You do not need to specify this parameter when creating a rule.
         self.rule_id = rule_id
-        # The rule name.
+        # The name of the rule.
         self.rule_name = rule_name
-        # The rule switch. Valid values:
+        # Specifies whether to enable the rule. Valid values:
         # 
         # - **0**: Disabled.
         # 
         # - **1**: Enabled.
         self.rule_switch = rule_switch
-        # The rule type. Valid values:
-        # - 2: user rule
+        # The type of the rule. Valid values:
+        # - 2: Custom rule
         # 
         # >Notice: Only the value 2 is supported.
         self.rule_type = rule_type
-        # The scope. This parameter is required. Specify at least one Scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.
+        # The scope. This parameter is required. You must specify at least one scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.
         self.scope = scope
         # The whitelist.
         self.whitelist = whitelist
@@ -62,6 +66,9 @@ class AddContainerDefenseRuleRequest(DaraModel):
             result = _map
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.rule_action is not None:
             result['RuleAction'] = self.rule_action
@@ -92,6 +99,9 @@ class AddContainerDefenseRuleRequest(DaraModel):
         m = m or dict()
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleAction') is not None:
             self.rule_action = m.get('RuleAction')
@@ -175,14 +185,14 @@ class AddContainerDefenseRuleRequestScope(DaraModel):
     ):
         # Specifies whether to include all namespaces. Valid values:
         # 
-        # - **0**: Specifies the namespaces to include by using the Namespaces parameter.
+        # - **0**: Specify the namespaces to include by using the Namespaces parameter.
         # 
-        # - **1**: Includes all namespaces.
+        # - **1**: Include all namespaces.
         self.all_namespace = all_namespace
-        # The cluster ID.
-        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
+        # The ID of the cluster.
+        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to query this parameter.
         self.cluster_id = cluster_id
-        # The list of included namespaces.
+        # The list of namespaces to include.
         self.namespaces = namespaces
 
     def validate(self):

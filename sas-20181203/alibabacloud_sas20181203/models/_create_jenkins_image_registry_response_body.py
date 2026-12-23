@@ -13,13 +13,13 @@ class CreateJenkinsImageRegistryResponseBody(DaraModel):
         request_id: str = None,
         time_cost: int = None,
     ):
-        # The result of creating the image repository.
+        # The repository creation result.
         self.data = data
-        # The HTTP status code returned.
+        # The HTTP status code.
         self.http_status_code = http_status_code
         # The ID of the request.
         self.request_id = request_id
-        # The time consumed. Unit: seconds.
+        # The time taken to create the repository, in seconds.
         self.time_cost = time_cost
 
     def validate(self):
@@ -86,45 +86,45 @@ class CreateJenkinsImageRegistryResponseBodyData(DaraModel):
     ):
         # The blacklist.
         self.black_list = black_list
-        # The domain name of the image repository.
+        # The domain name of the repository.
         self.domain_name = domain_name
-        # The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
+        # The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.
         self.gmt_create = gmt_create
-        # The update time. The time is in the yyyy-MM-dd HH:mm:ss format.
+        # The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
         self.gmt_modified = gmt_modified
-        # The ID of the image repository.
+        # The unique ID.
         self.id = id
         # The network type. Valid values:
         # 
-        # *   **1**: Internet
-        # *   **2**: VPC
+        # - **1**: Internet.
+        # - **2**: VPC.
         self.net_type = net_type
         # The password.
         self.password = password
-        # The number of days during which assets can be retained.
+        # The retention period of the asset in days.
         self.persistence_day = persistence_day
-        # The type of the protocol. Valid values:
+        # The protocol type. Valid values:
         # 
-        # *   **1**: HTTP
-        # *   **2**: HTTPS
+        # - **1**: HTTP.
+        # - **2**: HTTPS.
         self.protocol_type = protocol_type
-        # The region ID of the image repository.
+        # The region ID of the repository.
         self.region_id = region_id
-        # The IP address of the image repository.
+        # The IP address of the repository.
         self.registry_host_ip = registry_host_ip
         # The alias of the image repository.
         self.registry_name = registry_name
         # The type of the image repository. Valid values:
         # 
-        # *   **CI/CD**: Jenkins
+        # - **CI/CD**: Jenkins environment.
         self.registry_type = registry_type
         # The authentication token of the user.
         self.token = token
-        # The number of images that can be scanned per hour.
+        # The number of scan tasks per hour.
         self.trans_per_hour = trans_per_hour
         # The username.
         self.user_name = user_name
-        # The ID of the VPC.
+        # The instance ID of the VPC.
         self.vpc_id = vpc_id
         # The whitelist.
         self.white_list = white_list

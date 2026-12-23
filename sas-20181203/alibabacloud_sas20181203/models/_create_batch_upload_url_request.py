@@ -10,12 +10,14 @@ class CreateBatchUploadUrlRequest(DaraModel):
     def __init__(
         self,
         md_5list: List[str] = None,
+        resource_directory_account_id: int = None,
         type: int = None,
     ):
         # The list of file MD5 hashes.
         # 
         # This parameter is required.
         self.md_5list = md_5list
+        self.resource_directory_account_id = resource_directory_account_id
         # The file type. Valid values:
         # 
         # - **0**: Unknown file type.
@@ -34,6 +36,9 @@ class CreateBatchUploadUrlRequest(DaraModel):
         if self.md_5list is not None:
             result['Md5List'] = self.md_5list
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -43,6 +48,9 @@ class CreateBatchUploadUrlRequest(DaraModel):
         m = m or dict()
         if m.get('Md5List') is not None:
             self.md_5list = m.get('Md5List')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

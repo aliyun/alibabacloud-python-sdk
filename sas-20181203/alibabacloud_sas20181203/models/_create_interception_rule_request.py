@@ -14,6 +14,7 @@ class CreateInterceptionRuleRequest(DaraModel):
         dst_target_list: Dict[str, Any] = None,
         intercept_type: int = None,
         order_index: int = None,
+        resource_directory_account_id: int = None,
         rule_name: str = None,
         rule_switch: int = None,
         rule_type: str = None,
@@ -48,6 +49,7 @@ class CreateInterceptionRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.order_index = order_index
+        self.resource_directory_account_id = resource_directory_account_id
         # The name of the rule.
         # 
         # This parameter is required.
@@ -89,6 +91,9 @@ class CreateInterceptionRuleRequest(DaraModel):
         if self.order_index is not None:
             result['OrderIndex'] = self.order_index
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_name is not None:
             result['RuleName'] = self.rule_name
 
@@ -119,6 +124,9 @@ class CreateInterceptionRuleRequest(DaraModel):
 
         if m.get('OrderIndex') is not None:
             self.order_index = m.get('OrderIndex')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleName') is not None:
             self.rule_name = m.get('RuleName')

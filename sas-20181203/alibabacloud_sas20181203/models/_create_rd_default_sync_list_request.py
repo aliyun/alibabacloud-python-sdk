@@ -8,11 +8,13 @@ class CreateRdDefaultSyncListRequest(DaraModel):
     def __init__(
         self,
         folder_ids: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The IDs of the folders in the resource directory.
         # 
         # > You can call the [GetRdTree](~~GetRdTree~~) operation to obtain the folder IDs. Separate multiple folder IDs with commas (,). If you do not specify this parameter, the existing configuration list is cleared.
         self.folder_ids = folder_ids
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -25,12 +27,18 @@ class CreateRdDefaultSyncListRequest(DaraModel):
         if self.folder_ids is not None:
             result['FolderIds'] = self.folder_ids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('FolderIds') is not None:
             self.folder_ids = m.get('FolderIds')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

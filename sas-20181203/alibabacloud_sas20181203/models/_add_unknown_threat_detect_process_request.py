@@ -13,6 +13,7 @@ class AddUnknownThreatDetectProcessRequest(DaraModel):
         event_id_list: List[int] = None,
         handle_remark: str = None,
         process_list: List[main_models.AddUnknownThreatDetectProcessRequestProcessList] = None,
+        resource_directory_account_id: int = None,
         uuid_list: List[str] = None,
     ):
         # The list of specified event IDs.
@@ -21,6 +22,7 @@ class AddUnknownThreatDetectProcessRequest(DaraModel):
         self.handle_remark = handle_remark
         # The list of processes.
         self.process_list = process_list
+        self.resource_directory_account_id = resource_directory_account_id
         # The list of asset UUIDs to which the processes are to be added.
         self.uuid_list = uuid_list
 
@@ -46,6 +48,9 @@ class AddUnknownThreatDetectProcessRequest(DaraModel):
             for k1 in self.process_list:
                 result['ProcessList'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid_list is not None:
             result['UuidList'] = self.uuid_list
 
@@ -64,6 +69,9 @@ class AddUnknownThreatDetectProcessRequest(DaraModel):
             for k1 in m.get('ProcessList'):
                 temp_model = main_models.AddUnknownThreatDetectProcessRequestProcessList()
                 self.process_list.append(temp_model.from_map(k1))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('UuidList') is not None:
             self.uuid_list = m.get('UuidList')

@@ -14,57 +14,61 @@ class CreateAntiBruteForceRuleShrinkRequest(DaraModel):
         forbidden_time: int = None,
         name: str = None,
         protocol_type_shrink: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
         span: int = None,
         uuid_list: List[str] = None,
     ):
-        # Specifies whether to set the defense rule as the default rule. Valid values:
+        # Specifies whether the protection rule against brute-force attacks is configured in the Settings as the default rule. Valid values:
         # 
-        # *   **true**: yes
-        # *   **false**: no
+        # - **true**: Yes.
+        # - **false**: No.
+        # 
+        # > If an asset is not covered by other rules, the default rule is applied.
         self.default_rule = default_rule
-        # The maximum number of failed logon attempts from an account. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
+        # Specifies the threshold for the number of account logon failures. Unit: attempts. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
         # 
         # This parameter is required.
         self.fail_count = fail_count
-        # The period of time during which logons from an account are not allowed. Unit: minutes. Valid values:
+        # Specifies the duration for which an account is blocked from logging on, in minutes. Valid values:
         # 
-        # *   **5**
-        # *   **15**
-        # *   **30**
-        # *   **60**
-        # *   **120**
-        # *   **360**
-        # *   **720**
-        # *   **1440**
-        # *   **10080**
-        # *   **52560000**: permanent
+        # - **5**: 5 minutes
+        # - **15**: 15 minutes
+        # - **30**: 30 minutes
+        # - **60**: 1 hour
+        # - **120**: 2 hours
+        # - **360**: 6 hours
+        # - **720**: 12 hours
+        # - **1440**: 24 hours
+        # - **10080**: 7 days
+        # - **52560000**: Permanent (100 years)
         # 
         # This parameter is required.
         self.forbidden_time = forbidden_time
-        # The name of the defense rule.
+        # The name of the protection rule against brute-force attacks.
         # 
         # This parameter is required.
         self.name = name
-        # The types of protocols supported for interception by the brute force attack rule creation.
+        # The protocol types supported for interception by the protection rule against brute-force attacks.
         self.protocol_type_shrink = protocol_type_shrink
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The source IP address of the request.
+        # The source IP address.
         self.source_ip = source_ip
-        # The maximum period of time during which failed logon attempts from an account can occur. Unit: minutes. Valid values:
+        # The Settings for the time threshold when account logon failed, in minutes. Valid values:
         # 
-        # *   **1**
-        # *   **2**
-        # *   **5**
-        # *   **10**
-        # *   **15**
+        # - **1**: 1 minute
+        # - **2**: 2 minutes
+        # - **5**: 5 minutes
+        # - **10**: 10 minutes
+        # - **15**: 15 minutes
         # 
-        # >  To configure a defense rule, you must specify the Span, FailCount, and ForbiddenTime parameters. If the number of failed logon attempts from an account within the minutes specified by Span exceeds the value specified by FailCount, the account cannot be used for logons within the minutes specified by ForbiddenTime.
+        # > The Span, FailCount, and ForbiddenTime parameters form an array that combines into a protection rule against brute-force attacks. This rule specifies that if an account exceeds the allowed number of times when account logon failed within a specified time span, the account is blocked from logging on for a specified duration.
         # 
         # This parameter is required.
         self.span = span
-        # The UUIDs of the servers to which you want to apply the defense rule.
+        # The list of UUIDs of the servers to which the protection rule against brute-force attacks applies.
         # 
         # This parameter is required.
         self.uuid_list = uuid_list
@@ -91,6 +95,9 @@ class CreateAntiBruteForceRuleShrinkRequest(DaraModel):
 
         if self.protocol_type_shrink is not None:
             result['ProtocolType'] = self.protocol_type_shrink
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
@@ -122,6 +129,9 @@ class CreateAntiBruteForceRuleShrinkRequest(DaraModel):
 
         if m.get('ProtocolType') is not None:
             self.protocol_type_shrink = m.get('ProtocolType')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

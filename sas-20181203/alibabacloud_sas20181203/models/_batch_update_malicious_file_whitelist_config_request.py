@@ -11,9 +11,13 @@ class BatchUpdateMaliciousFileWhitelistConfigRequest(DaraModel):
     def __init__(
         self,
         config_list: List[main_models.BatchUpdateMaliciousFileWhitelistConfigRequestConfigList] = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of whitelist rules for sensitive file alerts in agentless detection.
         self.config_list = config_list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.config_list:
@@ -31,6 +35,9 @@ class BatchUpdateMaliciousFileWhitelistConfigRequest(DaraModel):
             for k1 in self.config_list:
                 result['ConfigList'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -40,6 +47,9 @@ class BatchUpdateMaliciousFileWhitelistConfigRequest(DaraModel):
             for k1 in m.get('ConfigList'):
                 temp_model = main_models.BatchUpdateMaliciousFileWhitelistConfigRequestConfigList()
                 self.config_list.append(temp_model.from_map(k1))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 
@@ -58,25 +68,25 @@ class BatchUpdateMaliciousFileWhitelistConfigRequestConfigList(DaraModel):
         # The ID of the whitelist rule for sensitive file alerts in agentless detection. This parameter is optional. If you do not specify this parameter, a new rule is created. You can call the [ListMaliciousFileWhitelistConfigs](~~ListMaliciousFileWhitelistConfigs~~) operation to obtain the ID of the whitelist rule for sensitive files.
         self.config_id = config_id
         # The alerting name. Valid values:
-        # - **ALL**: all Alarm Metrics.
+        # - **ALL**: All Alarm Metrics.
         self.event_name = event_name
-        # The field used to determine the whitelist for sensitive file alerts.
+        # The field used for whitelist determination in sensitive file alerts.
         self.field = field
         # The expected field value to be whitelisted.
         self.field_value = field_value
-        # The operator used to evaluate the rule. Valid values:
-        # - strEqual: equal to.
+        # The operator used for rule determination. Valid values:
+        # - strEqual: String equality.
         self.operator = operator
         # The business source. Valid values:
-        # - agentless: agentless detection.
+        # - agentless: Agentless detection.
         self.source = source
         # The type of the target to which the rule applies. Valid values:
-        # - ALL: all assets.
-        # - SELECTION_KEY: assets selected by using the asset selection component.
+        # - ALL: All assets.
+        # - SELECTION_KEY: Assets selected by using the asset selection component.
         self.target_type = target_type
-        # The scope of the target to which the rule applies. Valid values:
-        # - ALL: all assets.
-        # - Other values: the key of the asset scope selected by using the asset selection component.
+        # The target scope to which the rule applies. Valid values:
+        # - ALL: All assets.
+        # - Other values: The key of the asset scope selected by using the asset selection component.
         self.target_value = target_value
 
     def validate(self):

@@ -18,6 +18,7 @@ class CreateOssBucketScanTaskRequest(DaraModel):
         key_prefix_list: List[str] = None,
         key_suffix_list: List[str] = None,
         last_modified_start_time: int = None,
+        resource_directory_account_id: int = None,
         scan_mode: int = None,
         source: str = None,
     ):
@@ -41,6 +42,7 @@ class CreateOssBucketScanTaskRequest(DaraModel):
         self.key_suffix_list = key_suffix_list
         # The start time used to filter files whose last modification time is later than the specified timestamp. Unit: milliseconds.
         self.last_modified_start_time = last_modified_start_time
+        self.resource_directory_account_id = resource_directory_account_id
         # The detection mode. Valid values:
         # 
         # - **1**: full file detection
@@ -89,6 +91,9 @@ class CreateOssBucketScanTaskRequest(DaraModel):
         if self.last_modified_start_time is not None:
             result['LastModifiedStartTime'] = self.last_modified_start_time
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.scan_mode is not None:
             result['ScanMode'] = self.scan_mode
 
@@ -125,6 +130,9 @@ class CreateOssBucketScanTaskRequest(DaraModel):
 
         if m.get('LastModifiedStartTime') is not None:
             self.last_modified_start_time = m.get('LastModifiedStartTime')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ScanMode') is not None:
             self.scan_mode = m.get('ScanMode')

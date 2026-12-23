@@ -8,6 +8,7 @@ class DeleteBinarySecurityPolicyRequest(DaraModel):
     def __init__(
         self,
         name: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
@@ -15,6 +16,9 @@ class DeleteBinarySecurityPolicyRequest(DaraModel):
         # 
         # This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.
         self.name = name
+        # The ID of the member accounts in the resource directory folder. This is an Alibaba Cloud account.
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The source IP address.
         self.source_ip = source_ip
@@ -30,6 +34,9 @@ class DeleteBinarySecurityPolicyRequest(DaraModel):
         if self.name is not None:
             result['Name'] = self.name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -42,6 +49,9 @@ class DeleteBinarySecurityPolicyRequest(DaraModel):
         m = m or dict()
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

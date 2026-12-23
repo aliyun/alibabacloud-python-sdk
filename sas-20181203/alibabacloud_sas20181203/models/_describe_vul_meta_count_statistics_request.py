@@ -9,6 +9,8 @@ class DescribeVulMetaCountStatisticsRequest(DaraModel):
         self,
         resource_directory_account_id: int = None,
     ):
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

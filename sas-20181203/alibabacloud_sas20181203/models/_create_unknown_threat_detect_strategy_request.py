@@ -11,6 +11,7 @@ class CreateUnknownThreatDetectStrategyRequest(DaraModel):
         duration_days_after_init: int = None,
         duration_days_after_stop: int = None,
         name: str = None,
+        resource_directory_account_id: int = None,
         study_mode: str = None,
     ):
         # The asset selection identifier.
@@ -21,6 +22,7 @@ class CreateUnknownThreatDetectStrategyRequest(DaraModel):
         self.duration_days_after_stop = duration_days_after_stop
         # The policy name.
         self.name = name
+        self.resource_directory_account_id = resource_directory_account_id
         # The whitelist mode. Valid values:
         # 
         # - **hash**: process hash
@@ -47,6 +49,9 @@ class CreateUnknownThreatDetectStrategyRequest(DaraModel):
         if self.name is not None:
             result['Name'] = self.name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.study_mode is not None:
             result['StudyMode'] = self.study_mode
 
@@ -65,6 +70,9 @@ class CreateUnknownThreatDetectStrategyRequest(DaraModel):
 
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StudyMode') is not None:
             self.study_mode = m.get('StudyMode')

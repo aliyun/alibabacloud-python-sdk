@@ -18,6 +18,7 @@ class CreateOpaStrategyNewRequest(DaraModel):
         label: List[str] = None,
         malicious_image: bool = None,
         registry_scope: main_models.CreateOpaStrategyNewRequestRegistryScope = None,
+        resource_directory_account_id: int = None,
         rule_action: int = None,
         scopes: List[main_models.CreateOpaStrategyNewRequestScopes] = None,
         strategy_id: int = None,
@@ -48,6 +49,7 @@ class CreateOpaStrategyNewRequest(DaraModel):
         self.malicious_image = malicious_image
         # The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
         self.registry_scope = registry_scope
+        self.resource_directory_account_id = resource_directory_account_id
         # The action to perform when the policy is matched. Valid values:
         # 
         # - **1**: Alert.
@@ -111,6 +113,9 @@ class CreateOpaStrategyNewRequest(DaraModel):
         if self.registry_scope is not None:
             result['RegistryScope'] = self.registry_scope.to_map()
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_action is not None:
             result['RuleAction'] = self.rule_action
 
@@ -163,6 +168,9 @@ class CreateOpaStrategyNewRequest(DaraModel):
         if m.get('RegistryScope') is not None:
             temp_model = main_models.CreateOpaStrategyNewRequestRegistryScope()
             self.registry_scope = temp_model.from_map(m.get('RegistryScope'))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleAction') is not None:
             self.rule_action = m.get('RuleAction')

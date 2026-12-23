@@ -13,6 +13,7 @@ class CreateSasTrialRequest(DaraModel):
         from_ecs: bool = None,
         lang: str = None,
         request_form: main_models.CreateSasTrialRequestRequestForm = None,
+        resource_directory_account_id: int = None,
         try_type: int = None,
         try_version: int = None,
     ):
@@ -30,6 +31,7 @@ class CreateSasTrialRequest(DaraModel):
         self.lang = lang
         # The reason for applying for the trial. You must specify a reason for a second trial.
         self.request_form = request_form
+        self.resource_directory_account_id = resource_directory_account_id
         # The trial type. Valid values:
         # - **0**: Trial not allowed.
         # - **1**: First trial.
@@ -69,6 +71,9 @@ class CreateSasTrialRequest(DaraModel):
         if self.request_form is not None:
             result['RequestForm'] = self.request_form.to_map()
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.try_type is not None:
             result['TryType'] = self.try_type
 
@@ -94,6 +99,9 @@ class CreateSasTrialRequest(DaraModel):
         if m.get('RequestForm') is not None:
             temp_model = main_models.CreateSasTrialRequestRequestForm()
             self.request_form = temp_model.from_map(m.get('RequestForm'))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TryType') is not None:
             self.try_type = m.get('TryType')

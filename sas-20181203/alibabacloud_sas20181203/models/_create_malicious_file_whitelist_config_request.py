@@ -12,32 +12,34 @@ class CreateMaliciousFileWhitelistConfigRequest(DaraModel):
         field_value: str = None,
         operator: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         source: str = None,
         target_type: str = None,
         target_value: str = None,
     ):
-        # Alert name:
-        # - ALL: All alerts
+        # The alert name. Valid values:
+        # - ALL: All alerts.
         self.event_name = event_name
-        # Field used for whitelist in sensitive file alerts.
+        # The field used to determine the whitelist for sensitive file alerts.
         self.field = field
-        # Expected value of the field to be whitelisted.
+        # The expected field value to be whitelisted.
         self.field_value = field_value
-        # Rule judgment operator:
-        # - strEqual: String equals
+        # The operator used for rule evaluation. Valid values:
+        # - strEqual: String equality.
         self.operator = operator
-        # Remarks.
+        # The remark.
         self.remark = remark
-        # Business source:
-        # - agentless: Agentless detection
+        self.resource_directory_account_id = resource_directory_account_id
+        # The business source. Valid values:
+        # - agentless: Agentless detection.
         self.source = source
-        # Effective target type:
-        # - ALL: All assets
-        # - SELECTION_KEY: Assets selected via the asset selection component
+        # The target type to which the rule applies. Valid values:
+        # - ALL: All assets.
+        # - SELECTION_KEY: Assets selected by using the asset selection component.
         self.target_type = target_type
-        # Target effective scope:
-        # - ALL: All assets
-        # - Other: Key of the asset range selected by the asset selection component
+        # The target scope. Valid values:
+        # - ALL: All assets.
+        # - Other values: The key of the asset scope selected by using the asset selection component.
         self.target_value = target_value
 
     def validate(self):
@@ -62,6 +64,9 @@ class CreateMaliciousFileWhitelistConfigRequest(DaraModel):
 
         if self.remark is not None:
             result['Remark'] = self.remark
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.source is not None:
             result['Source'] = self.source
@@ -90,6 +95,9 @@ class CreateMaliciousFileWhitelistConfigRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

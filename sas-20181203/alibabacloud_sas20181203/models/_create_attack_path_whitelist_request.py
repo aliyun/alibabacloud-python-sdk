@@ -14,6 +14,7 @@ class CreateAttackPathWhitelistRequest(DaraModel):
         path_name: str = None,
         path_type: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         whitelist_name: str = None,
         whitelist_type: str = None,
     ):
@@ -31,6 +32,7 @@ class CreateAttackPathWhitelistRequest(DaraModel):
         self.path_type = path_type
         # The remarks.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The whitelist name.
         # 
         # This parameter is required.
@@ -68,6 +70,9 @@ class CreateAttackPathWhitelistRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.whitelist_name is not None:
             result['WhitelistName'] = self.whitelist_name
 
@@ -92,6 +97,9 @@ class CreateAttackPathWhitelistRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('WhitelistName') is not None:
             self.whitelist_name = m.get('WhitelistName')

@@ -9,6 +9,8 @@ class ListClientUserDefineRuleTypesRequest(DaraModel):
         self,
         resource_directory_account_id: int = None,
     ):
+        # The ID of the primary Alibaba Cloud account of the member accounts in the resource folder.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

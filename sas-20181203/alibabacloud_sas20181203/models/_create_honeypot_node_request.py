@@ -12,6 +12,7 @@ class CreateHoneypotNodeRequest(DaraModel):
         allow_honeypot_access_internet: bool = None,
         available_probe_num: int = None,
         node_name: str = None,
+        resource_directory_account_id: int = None,
         security_group_probe_ip_list: List[str] = None,
     ):
         # Specifies whether to allow honeypots to access the Internet. Valid values:
@@ -25,6 +26,7 @@ class CreateHoneypotNodeRequest(DaraModel):
         # 
         # This parameter is required.
         self.node_name = node_name
+        self.resource_directory_account_id = resource_directory_account_id
         # The allowed CIDR blocks. This parameter is required. You must specify at least one allowed CIDR block, such as 0.0.0.0/0. If this parameter is not specified, the API returns InvalidParam (400).
         self.security_group_probe_ip_list = security_group_probe_ip_list
 
@@ -45,6 +47,9 @@ class CreateHoneypotNodeRequest(DaraModel):
         if self.node_name is not None:
             result['NodeName'] = self.node_name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.security_group_probe_ip_list is not None:
             result['SecurityGroupProbeIpList'] = self.security_group_probe_ip_list
 
@@ -60,6 +65,9 @@ class CreateHoneypotNodeRequest(DaraModel):
 
         if m.get('NodeName') is not None:
             self.node_name = m.get('NodeName')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SecurityGroupProbeIpList') is not None:
             self.security_group_probe_ip_list = m.get('SecurityGroupProbeIpList')

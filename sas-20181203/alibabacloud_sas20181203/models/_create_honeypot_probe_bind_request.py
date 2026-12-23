@@ -14,6 +14,7 @@ class CreateHoneypotProbeBindRequest(DaraModel):
         honeypot_id: str = None,
         lang: str = None,
         probe_id: str = None,
+        resource_directory_account_id: int = None,
         service_ip_list: List[str] = None,
     ):
         # The list of port bindings.
@@ -30,6 +31,7 @@ class CreateHoneypotProbeBindRequest(DaraModel):
         # > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value of this parameter.
         # This parameter is required. If you do not specify this parameter, the API returns InvalidParam(400).
         self.probe_id = probe_id
+        self.resource_directory_account_id = resource_directory_account_id
         # The list of listening IP addresses.
         self.service_ip_list = service_ip_list
 
@@ -58,6 +60,9 @@ class CreateHoneypotProbeBindRequest(DaraModel):
         if self.probe_id is not None:
             result['ProbeId'] = self.probe_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.service_ip_list is not None:
             result['ServiceIpList'] = self.service_ip_list
 
@@ -79,6 +84,9 @@ class CreateHoneypotProbeBindRequest(DaraModel):
 
         if m.get('ProbeId') is not None:
             self.probe_id = m.get('ProbeId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ServiceIpList') is not None:
             self.service_ip_list = m.get('ServiceIpList')

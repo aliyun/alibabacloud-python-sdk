@@ -8,6 +8,7 @@ class CreateRestoreJobRequest(DaraModel):
     def __init__(
         self,
         includes: str = None,
+        resource_directory_account_id: int = None,
         snapshot_hash: str = None,
         snapshot_id: str = None,
         snapshot_version: str = None,
@@ -16,44 +17,40 @@ class CreateRestoreJobRequest(DaraModel):
         uuid: str = None,
         vault_id: str = None,
     ):
-        # The directory in which the files included in the restoration task are located. This parameter is specified when you create the anti-ransomware policy. The value is a directory that requires protection.
+        # The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.
         # 
         # This parameter is required.
         self.includes = includes
+        self.resource_directory_account_id = resource_directory_account_id
         # The hash value of the snapshot.
-        # 
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.snapshot_hash = snapshot_hash
-        # The ID of the snapshot that you want to use for restoration.
-        # 
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+        # The ID of the snapshot to be restored.
+        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.snapshot_id = snapshot_id
-        # The version of the backup data.
-        # 
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+        # The restoration version of the server data, which is the backup version.
+        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.snapshot_version = snapshot_version
-        # The type of the data source. Valid values:
-        # 
-        # *   **ECS_FILE**: backup snapshots for Elastic Compute Service (ECS) files
-        # *   **File**: backup snapshots for on-premises servers
+        # The data source type. Valid values:
+        # * **ECS_FILE**: Backup snapshots of ECS files.
+        # * **File**: Backup snapshots of on-premises servers.
         self.source_type = source_type
-        # The path to which you want to restore data.
+        # The restoration path.
         # 
         # This parameter is required.
         self.target = target
-        # The UUID of the server whose data you want to restore.
+        # The UUID of the server to be restored.
         # 
         # This parameter is required.
         self.uuid = uuid
-        # The ID of the backup vault that is used in the restoration task.
-        # 
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+        # The ID of the backup vault for the restoration task.
+        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.vault_id = vault_id
@@ -68,6 +65,9 @@ class CreateRestoreJobRequest(DaraModel):
             result = _map
         if self.includes is not None:
             result['Includes'] = self.includes
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.snapshot_hash is not None:
             result['SnapshotHash'] = self.snapshot_hash
@@ -96,6 +96,9 @@ class CreateRestoreJobRequest(DaraModel):
         m = m or dict()
         if m.get('Includes') is not None:
             self.includes = m.get('Includes')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SnapshotHash') is not None:
             self.snapshot_hash = m.get('SnapshotHash')

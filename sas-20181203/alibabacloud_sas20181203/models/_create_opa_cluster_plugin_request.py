@@ -10,13 +10,14 @@ class CreateOpaClusterPluginRequest(DaraModel):
     def __init__(
         self,
         cluster_ids: List[str] = None,
+        resource_directory_account_id: int = None,
     ):
-        # The cluster IDs.
-        # 
-        # >  You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+        # The IDs of the container clusters.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this value.
         # 
         # This parameter is required.
         self.cluster_ids = cluster_ids
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -29,12 +30,18 @@ class CreateOpaClusterPluginRequest(DaraModel):
         if self.cluster_ids is not None:
             result['ClusterIds'] = self.cluster_ids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('ClusterIds') is not None:
             self.cluster_ids = m.get('ClusterIds')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

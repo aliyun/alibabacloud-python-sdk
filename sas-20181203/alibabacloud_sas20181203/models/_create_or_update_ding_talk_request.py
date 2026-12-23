@@ -12,6 +12,7 @@ class CreateOrUpdateDingTalkRequest(DaraModel):
         group_id_list: str = None,
         id: int = None,
         interval_time: int = None,
+        resource_directory_account_id: int = None,
         rule_action_name: str = None,
         send_url: str = None,
     ):
@@ -43,6 +44,7 @@ class CreateOrUpdateDingTalkRequest(DaraModel):
         # 
         # > The value **0** indicates unlimited.
         self.interval_time = interval_time
+        self.resource_directory_account_id = resource_directory_account_id
         # The name of the chatbot.
         # 
         # > The name of a chatbot must be 2 to 64 characters in length.
@@ -77,6 +79,9 @@ class CreateOrUpdateDingTalkRequest(DaraModel):
         if self.interval_time is not None:
             result['IntervalTime'] = self.interval_time
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_action_name is not None:
             result['RuleActionName'] = self.rule_action_name
 
@@ -101,6 +106,9 @@ class CreateOrUpdateDingTalkRequest(DaraModel):
 
         if m.get('IntervalTime') is not None:
             self.interval_time = m.get('IntervalTime')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleActionName') is not None:
             self.rule_action_name = m.get('RuleActionName')

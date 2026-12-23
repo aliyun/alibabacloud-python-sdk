@@ -16,6 +16,7 @@ class CreateAgentlessScanTaskRequest(DaraModel):
         from_: str = None,
         region_id: str = None,
         release_after_scan: bool = None,
+        resource_directory_account_id: int = None,
         resource_region_id: str = None,
         scan_data_disk: bool = None,
         target_type: int = None,
@@ -37,6 +38,7 @@ class CreateAgentlessScanTaskRequest(DaraModel):
         # - **true**: Enable.
         # - **false**: Disable.
         self.release_after_scan = release_after_scan
+        self.resource_directory_account_id = resource_directory_account_id
         # The region ID of the resource to be detected, such as cn-hangzhou.
         self.resource_region_id = resource_region_id
         # Specifies whether to detect data cloud disks. Valid values:
@@ -89,6 +91,9 @@ class CreateAgentlessScanTaskRequest(DaraModel):
         if self.release_after_scan is not None:
             result['ReleaseAfterScan'] = self.release_after_scan
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_region_id is not None:
             result['ResourceRegionId'] = self.resource_region_id
 
@@ -127,6 +132,9 @@ class CreateAgentlessScanTaskRequest(DaraModel):
 
         if m.get('ReleaseAfterScan') is not None:
             self.release_after_scan = m.get('ReleaseAfterScan')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceRegionId') is not None:
             self.resource_region_id = m.get('ResourceRegionId')

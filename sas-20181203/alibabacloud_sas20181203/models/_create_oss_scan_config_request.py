@@ -24,6 +24,7 @@ class CreateOssScanConfigRequest(DaraModel):
         last_modified_start_time: int = None,
         name: str = None,
         real_time_incr: bool = None,
+        resource_directory_account_id: int = None,
         scan_day_list: List[int] = None,
         source: str = None,
         start_time: str = None,
@@ -65,6 +66,7 @@ class CreateOssScanConfigRequest(DaraModel):
         self.name = name
         # Specifies whether to enable real-time incremental scanning. If this parameter is set to true, the ScanDayList, StartTime, and EndTime parameters do not take effect.
         self.real_time_incr = real_time_incr
+        self.resource_directory_account_id = resource_directory_account_id
         # The days of the week when the scan is performed, represented by numbers.
         self.scan_day_list = scan_day_list
         # The source service. Valid values:
@@ -127,6 +129,9 @@ class CreateOssScanConfigRequest(DaraModel):
         if self.real_time_incr is not None:
             result['RealTimeIncr'] = self.real_time_incr
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.scan_day_list is not None:
             result['ScanDayList'] = self.scan_day_list
 
@@ -184,6 +189,9 @@ class CreateOssScanConfigRequest(DaraModel):
 
         if m.get('RealTimeIncr') is not None:
             self.real_time_incr = m.get('RealTimeIncr')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ScanDayList') is not None:
             self.scan_day_list = m.get('ScanDayList')

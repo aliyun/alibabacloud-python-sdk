@@ -12,13 +12,14 @@ class CreateHoneypotRequest(DaraModel):
         honeypot_name: str = None,
         meta: str = None,
         node_id: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The honeypot image ID.
+        # The ID of the honeypot image.
         # > You can obtain this value from the **HoneypotImageId** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
         # 
         # This parameter is required.
         self.honeypot_image_id = honeypot_image_id
-        # The honeypot image name.
+        # The name of the honeypot image.
         # > You can obtain this value from the **HoneypotImageName** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
         # 
         # This parameter is required.
@@ -27,26 +28,29 @@ class CreateHoneypotRequest(DaraModel):
         # 
         # This parameter is required.
         self.honeypot_name = honeypot_name
-        # The custom configuration of the honeypot in JSON format. The following fields are included:
+        # The custom configurations of the honeypot. The value is in JSON format and includes the following fields:
         # 
-        # - **trojan_git**: The Git counter-intelligence method. Valid values:
-        #     -   **zip**: Git source code package.
-        #     -  **web**: .git folder leak.
-        #     -  **close**: Shutdown.
-        # - **trojan_git_addr**: The Git counter-intelligence endpoint.
-        # - **trojan_git.zip**: The Git counter-intelligence trojan package.
-        # - **burp**: The Burp counter-intelligence method. Valid values:
-        #      - **open**: Enabled.
-        #     - **close**: Shutdown.
-        # - **portrait_option**: The tracing configuration. Valid values:
-        #     - **false**: Shutdown.
-        #     - **true**: Enabled.
+        # - **trojan_git**: the Git countermeasure. Valid values:
+        #     -   **zip**: Git source code package
+        #     -  **web**: .git folder leak
+        #     -  **close**: shutdown
+        # - **trojan_git_addr**: the endpoint for the Git countermeasure
+        # - **trojan_git.zip**: the trojan package for the Git countermeasure
+        # - **burp**: the Burp countermeasure. Valid values:
+        #      - **open**: enabled
+        #     - **close**: shutdown
+        # - **portrait_option**: the tracing configuration. Valid values:
+        #     - **false**: disabled
+        #     - **true**: enabled
         self.meta = meta
         # The ID of the honeypot management node.
-        # > Call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
+        # > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
         # 
         # This parameter is required.
         self.node_id = node_id
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -71,6 +75,9 @@ class CreateHoneypotRequest(DaraModel):
         if self.node_id is not None:
             result['NodeId'] = self.node_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -89,6 +96,9 @@ class CreateHoneypotRequest(DaraModel):
 
         if m.get('NodeId') is not None:
             self.node_id = m.get('NodeId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

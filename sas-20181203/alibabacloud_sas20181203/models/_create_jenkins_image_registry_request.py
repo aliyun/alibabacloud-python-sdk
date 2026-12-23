@@ -18,58 +18,60 @@ class CreateJenkinsImageRegistryRequest(DaraModel):
         registry_name: str = None,
         registry_type: str = None,
         registry_version: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         trans_per_hour: int = None,
         user_name: str = None,
         vpc_id: str = None,
         white_list: str = None,
     ):
-        # The domain name of the image repository.
+        # The domain name of the repository.
         self.domain_name = domain_name
-        # The additional parameters of the image repository. The value of this parameter contains the following fields:
+        # The additional parameters for the image repository. Parameters include:
         # 
-        # *   **namespace**: the namespace
-        # *   **authToken**: the authorization token
+        # - **namespace**: The namespace.
+        # - **authToken**: The authorization token.
         self.extra_param = extra_param
         # The network type. Valid values:
         # 
-        # *   **1**: Internet
-        # *   **2**: Virtual Private Cloud (VPC)
+        # - **1**: Internet.
+        # - **2**: VPC.
         self.net_type = net_type
         # The password.
         self.password = password
-        # The number of days during which assets can be retained.
+        # The validity period of the asset in days.
         self.persistence_day = persistence_day
-        # The type of the protocol. Valid values:
+        # The protocol type. Valid values:
         # 
-        # *   **1**: HTTP
-        # *   **2**: HTTPS
+        # - **1**: HTTP.
+        # - **2**: HTTPS.
         self.protocol_type = protocol_type
-        # The region ID of the image repository.
+        # The region ID of the repository.
         self.region_id = region_id
-        # The IP address of the image repository.
+        # The IP address of the repository.
         self.registry_host_ip = registry_host_ip
         # The alias of the image repository.
         self.registry_name = registry_name
         # The type of the image repository. Valid values:
         # 
-        # *   **CI/CD**: Jenkins
+        # - **CI/CD**: Jenkins environment.
         self.registry_type = registry_type
-        # The version of the image repository. Default value: -. Valid values:
+        # The version of the image repository. Default value: **-**. Valid values:
         # 
-        # *   **-**: the default version
-        # *   **V1**: V1.0
-        # *   **V2**: V2.0
+        # - **-**: Default.
+        # - **V1**: Version 1.0.
+        # - **V2**: Version 2.0.
         self.registry_version = registry_version
-        # The source IP address of the request.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The IP address of the request source.
         self.source_ip = source_ip
-        # The number of images that can be scanned per hour.
+        # The number of images scanned per hour.
         self.trans_per_hour = trans_per_hour
         # The username.
         self.user_name = user_name
-        # The ID of the VPC.
+        # The instance ID of the VPC.
         self.vpc_id = vpc_id
-        # The whitelist of IP addresses.
+        # The IP address whitelist.
         self.white_list = white_list
 
     def validate(self):
@@ -112,6 +114,9 @@ class CreateJenkinsImageRegistryRequest(DaraModel):
 
         if self.registry_version is not None:
             result['RegistryVersion'] = self.registry_version
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
@@ -164,6 +169,9 @@ class CreateJenkinsImageRegistryRequest(DaraModel):
 
         if m.get('RegistryVersion') is not None:
             self.registry_version = m.get('RegistryVersion')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

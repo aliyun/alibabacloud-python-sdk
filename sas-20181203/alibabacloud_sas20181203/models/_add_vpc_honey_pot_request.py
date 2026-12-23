@@ -7,8 +7,10 @@ from darabonba.model import DaraModel
 class AddVpcHoneyPotRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         vpc_id: str = None,
     ):
+        self.resource_directory_account_id = resource_directory_account_id
         # The ID of the VPC where the cloud honeypot is created.
         # > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID from the InstanceId response parameter.
         # 
@@ -23,6 +25,9 @@ class AddVpcHoneyPotRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.vpc_id is not None:
             result['VpcId'] = self.vpc_id
 
@@ -30,6 +35,9 @@ class AddVpcHoneyPotRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('VpcId') is not None:
             self.vpc_id = m.get('VpcId')
 

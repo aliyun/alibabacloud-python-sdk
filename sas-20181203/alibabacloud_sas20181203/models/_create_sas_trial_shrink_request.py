@@ -12,6 +12,7 @@ class CreateSasTrialShrinkRequest(DaraModel):
         from_ecs: bool = None,
         lang: str = None,
         request_form_shrink: str = None,
+        resource_directory_account_id: int = None,
         try_type: int = None,
         try_version: int = None,
     ):
@@ -29,6 +30,7 @@ class CreateSasTrialShrinkRequest(DaraModel):
         self.lang = lang
         # The reason for applying for the trial. You must specify a reason for a second trial.
         self.request_form_shrink = request_form_shrink
+        self.resource_directory_account_id = resource_directory_account_id
         # The trial type. Valid values:
         # - **0**: Trial not allowed.
         # - **1**: First trial.
@@ -67,6 +69,9 @@ class CreateSasTrialShrinkRequest(DaraModel):
         if self.request_form_shrink is not None:
             result['RequestForm'] = self.request_form_shrink
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.try_type is not None:
             result['TryType'] = self.try_type
 
@@ -91,6 +96,9 @@ class CreateSasTrialShrinkRequest(DaraModel):
 
         if m.get('RequestForm') is not None:
             self.request_form_shrink = m.get('RequestForm')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TryType') is not None:
             self.try_type = m.get('TryType')

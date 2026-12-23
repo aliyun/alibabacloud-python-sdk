@@ -13,33 +13,35 @@ class AddInstallCodeRequest(DaraModel):
         os: str = None,
         private_link_id: int = None,
         proxy_cluster: str = None,
+        resource_directory_account_id: int = None,
         vendor_name: str = None,
     ):
-        # The validity period of the installation command. The value is a 13-digit timestamp.
-        # 
-        # >  The installation command is valid only within the validity period. An expired installation command cannot be used to install the Security Center agent.
+        # The expiration date of the installation verification code. The value is a 13-digit timestamp.
+        # >The installation verification code can only be used within its validity period. An expired installation verification code cannot be used.
         self.expired_date = expired_date
-        # The ID of the asset group to which you want to add the asset.
-        # 
-        # > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the IDs of asset groups.
+        # The ID of the group to which the asset is to be bound.
+        # >You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the value of this parameter.
         self.group_id = group_id
         # Specifies whether to create an image. Default value: **false**. Valid values:
         # 
-        # *   **false**: does not create an image.
-        # *   **true**: creates an image.
-        self.only_image = only_image
-        # The operating system of the asset. Default value: **linux**. Valid values:
+        # - **false**: No
         # 
-        # *   **linux**
-        # *   **windows**
+        # - **true**: Yes
+        self.only_image = only_image
+        # The operating system of the instance. Default value: **linux**. Valid values:
+        # 
+        # - **linux**: Linux
+        # 
+        # - **windows**: Windows
         self.os = os
         # The ID of the PrivateLink endpoint.
         self.private_link_id = private_link_id
         # The name of the proxy cluster.
         self.proxy_cluster = proxy_cluster
-        # The name of the service provider for the asset. Default value: **ALIYUN**.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The name of the service provider of the asset. Default value: **ALIYUN**.
         # 
-        # >  You can call the [DescribeVendorList](~~DescribeVendorList~~) operation to query the names of service providers.
+        # >You can call the [DescribeVendorList](~~DescribeVendorList~~) operation to query the value of this parameter.
         self.vendor_name = vendor_name
 
     def validate(self):
@@ -68,6 +70,9 @@ class AddInstallCodeRequest(DaraModel):
         if self.proxy_cluster is not None:
             result['ProxyCluster'] = self.proxy_cluster
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.vendor_name is not None:
             result['VendorName'] = self.vendor_name
 
@@ -92,6 +97,9 @@ class AddInstallCodeRequest(DaraModel):
 
         if m.get('ProxyCluster') is not None:
             self.proxy_cluster = m.get('ProxyCluster')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('VendorName') is not None:
             self.vendor_name = m.get('VendorName')

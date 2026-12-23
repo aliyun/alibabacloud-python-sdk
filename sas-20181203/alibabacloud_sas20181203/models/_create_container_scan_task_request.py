@@ -10,18 +10,22 @@ class CreateContainerScanTaskRequest(DaraModel):
         cluster_id: str = None,
         container_ids: str = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The ID of the container cluster.
-        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain the value of this parameter.
+        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to retrieve this parameter.
         self.cluster_id = cluster_id
-        # The IDs of the containers.
+        # The container IDs.
         # 
-        # This parameter is actually required. If you do not specify container IDs, the scan task cannot be created.
+        # This parameter is required. If no container ID is provided, the scan task cannot be created.
         self.container_ids = container_ids
-        # The language of the request and response. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -40,6 +44,9 @@ class CreateContainerScanTaskRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -52,6 +59,9 @@ class CreateContainerScanTaskRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

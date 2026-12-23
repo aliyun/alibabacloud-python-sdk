@@ -12,6 +12,7 @@ class CreateHoneypotPresetRequest(DaraModel):
         meta: str = None,
         node_id: str = None,
         preset_name: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The name of the honeypot image.
         # 
@@ -37,6 +38,7 @@ class CreateHoneypotPresetRequest(DaraModel):
         # 
         # This parameter is required.
         self.preset_name = preset_name
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -61,6 +63,9 @@ class CreateHoneypotPresetRequest(DaraModel):
         if self.preset_name is not None:
             result['PresetName'] = self.preset_name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -79,6 +84,9 @@ class CreateHoneypotPresetRequest(DaraModel):
 
         if m.get('PresetName') is not None:
             self.preset_name = m.get('PresetName')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

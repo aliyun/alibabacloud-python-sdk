@@ -9,17 +9,21 @@ class DeleteBackupPolicyRequest(DaraModel):
         self,
         id: int = None,
         policy_version: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The ID of the mitigation policies that you want to delete.
-        # >Invoke the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+        # The ID of the protection policy to delete.
+        # You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.id = id
-        # The version of the mitigation policies that you want to delete. You can invoke the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query this parameter. Valid values:
+        # The version of the protection policy to delete. You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query the value. Valid values:
         # 
-        # - **1.0.0**: The mitigation policies version is 1.0.0.
-        # - **2.0.0**: The mitigation policies version is 2.0.0.
+        # - **1.0.0**: The version of the protection policy is 1.0.0.
+        # - **2.0.0**: The version of the protection policy is 2.0.0.
         self.policy_version = policy_version
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -35,6 +39,9 @@ class DeleteBackupPolicyRequest(DaraModel):
         if self.policy_version is not None:
             result['PolicyVersion'] = self.policy_version
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -44,6 +51,9 @@ class DeleteBackupPolicyRequest(DaraModel):
 
         if m.get('PolicyVersion') is not None:
             self.policy_version = m.get('PolicyVersion')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

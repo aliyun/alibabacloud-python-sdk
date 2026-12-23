@@ -12,6 +12,7 @@ class AddFileProtectBindMachineRequest(DaraModel):
         alert_uuids: List[str] = None,
         block_uuids: List[str] = None,
         none_uuids: List[str] = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of servers for which the alert protection level is enabled.
         self.alert_uuids = alert_uuids
@@ -19,6 +20,7 @@ class AddFileProtectBindMachineRequest(DaraModel):
         self.block_uuids = block_uuids
         # The list of servers for which the file protection feature is disabled.
         self.none_uuids = none_uuids
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -37,6 +39,9 @@ class AddFileProtectBindMachineRequest(DaraModel):
         if self.none_uuids is not None:
             result['NoneUuids'] = self.none_uuids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -49,6 +54,9 @@ class AddFileProtectBindMachineRequest(DaraModel):
 
         if m.get('NoneUuids') is not None:
             self.none_uuids = m.get('NoneUuids')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

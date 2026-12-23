@@ -10,6 +10,7 @@ class CreateCustomBlockRecordRequest(DaraModel):
         block_ip: str = None,
         bound: str = None,
         expire_time: int = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         uuids: str = None,
     ):
@@ -29,6 +30,7 @@ class CreateCustomBlockRecordRequest(DaraModel):
         # 
         # This parameter is required.
         self.expire_time = expire_time
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The UUIDs of the asset instances. Separate multiple UUIDs with commas (,). You can call DescribeCloudCenterInstances to obtain the UUIDs of asset instances.
         # 
@@ -52,6 +54,9 @@ class CreateCustomBlockRecordRequest(DaraModel):
         if self.expire_time is not None:
             result['ExpireTime'] = self.expire_time
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -70,6 +75,9 @@ class CreateCustomBlockRecordRequest(DaraModel):
 
         if m.get('ExpireTime') is not None:
             self.expire_time = m.get('ExpireTime')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

@@ -11,31 +11,30 @@ class DeleteBackupPolicyMachineRequest(DaraModel):
         self,
         policy_id: int = None,
         policy_version: str = None,
+        resource_directory_account_id: int = None,
         uuid: str = None,
         uuid_list: List[str] = None,
     ):
-        # The ID of the anti-ransomware policy.
-        # 
-        # > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query the IDs of anti-ransomware policies.
+        # The ID of the anti-ransomware backup policy.
+        # > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.policy_id = policy_id
-        # The version of the anti-ransomware policy. Valid values:
-        # 
-        # *   **1.0.0**
-        # *   **2.0.0**
-        # 
-        # >  You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query the versions of anti-ransomware policies.
+        # The version of the policy. Valid values:
+        # - **1.0.0**
+        # - **2.0.0**
+        # > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.policy_version = policy_version
-        # The UUID of the server to which the anti-ransomware policy is applied.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The UUID of the server protected by the anti-ransomware backup policy.
         # 
-        # > You must specify at least one of the `UuidList` and `Uuid` parameters.
+        # > Either UuidList or UUID must be specified.
         self.uuid = uuid
-        # The UUIDs of the servers to which the anti-ransomware policy is applied.
+        # The list of UUIDs of the servers protected by the anti-ransomware backup policy.
         # 
-        # > You must specify at least one of the `UuidList` and `Uuid` parameters.
+        # > Either UuidList or UUID must be specified.
         self.uuid_list = uuid_list
 
     def validate(self):
@@ -52,6 +51,9 @@ class DeleteBackupPolicyMachineRequest(DaraModel):
         if self.policy_version is not None:
             result['PolicyVersion'] = self.policy_version
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid is not None:
             result['Uuid'] = self.uuid
 
@@ -67,6 +69,9 @@ class DeleteBackupPolicyMachineRequest(DaraModel):
 
         if m.get('PolicyVersion') is not None:
             self.policy_version = m.get('PolicyVersion')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuid') is not None:
             self.uuid = m.get('Uuid')

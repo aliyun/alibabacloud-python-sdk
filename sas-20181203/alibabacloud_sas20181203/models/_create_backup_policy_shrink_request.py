@@ -13,6 +13,7 @@ class CreateBackupPolicyShrinkRequest(DaraModel):
         policy_shrink: str = None,
         policy_region_id: str = None,
         policy_version: str = None,
+        resource_directory_account_id: int = None,
         select_type: str = None,
         server_type: str = None,
         uuid_list: List[str] = None,
@@ -51,6 +52,7 @@ class CreateBackupPolicyShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.policy_version = policy_version
+        self.resource_directory_account_id = resource_directory_account_id
         # The asset selection method. Valid values:
         # - **ALL_MACHINE**: all assets
         # > If you want to protect all assets of the specified server type, set this parameter to **ALL_MACHINE**. In this case, the **UuidList** parameter does not take effect. You can create only one policy that covers all assets of the same server type.
@@ -83,6 +85,9 @@ class CreateBackupPolicyShrinkRequest(DaraModel):
         if self.policy_version is not None:
             result['PolicyVersion'] = self.policy_version
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.select_type is not None:
             result['SelectType'] = self.select_type
 
@@ -107,6 +112,9 @@ class CreateBackupPolicyShrinkRequest(DaraModel):
 
         if m.get('PolicyVersion') is not None:
             self.policy_version = m.get('PolicyVersion')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SelectType') is not None:
             self.select_type = m.get('SelectType')

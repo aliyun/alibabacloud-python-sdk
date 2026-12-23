@@ -10,6 +10,7 @@ class AddPublishBatchRequest(DaraModel):
         batch_name: str = None,
         interval: int = None,
         operation_base: int = None,
+        resource_directory_account_id: int = None,
         upgrade_version: str = None,
     ):
         # The name of the release batch.
@@ -26,6 +27,7 @@ class AddPublishBatchRequest(DaraModel):
         # - **1**: server group
         # - **2**: VPC-connected instance ID
         self.operation_base = operation_base
+        self.resource_directory_account_id = resource_directory_account_id
         # Specifies the target upgrade version.
         # 
         # This parameter is required.
@@ -48,6 +50,9 @@ class AddPublishBatchRequest(DaraModel):
         if self.operation_base is not None:
             result['OperationBase'] = self.operation_base
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.upgrade_version is not None:
             result['UpgradeVersion'] = self.upgrade_version
 
@@ -63,6 +68,9 @@ class AddPublishBatchRequest(DaraModel):
 
         if m.get('OperationBase') is not None:
             self.operation_base = m.get('OperationBase')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('UpgradeVersion') is not None:
             self.upgrade_version = m.get('UpgradeVersion')

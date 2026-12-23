@@ -11,14 +11,18 @@ class CreateVulAutoRepairConfigRequest(DaraModel):
     def __init__(
         self,
         reason: str = None,
+        resource_directory_account_id: int = None,
         type: str = None,
         vul_auto_repair_config_list: List[main_models.CreateVulAutoRepairConfigRequestVulAutoRepairConfigList] = None,
     ):
-        # The reason for adding the vulnerabilities that can be automatically fixed.
+        # The reason for adding the auto-fixable vulnerability.
         self.reason = reason
-        # The type of the vulnerability. Valid values:
-        # - **cve**: Linux software vulnerability.
-        # - **sys**: Windows system vulnerability.
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The vulnerability type. Valid values:
+        # - **cve**: Linux software vulnerability
+        # - **sys**: Windows system vulnerability
         # 
         # This parameter is required.
         self.type = type
@@ -41,6 +45,9 @@ class CreateVulAutoRepairConfigRequest(DaraModel):
         if self.reason is not None:
             result['Reason'] = self.reason
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -55,6 +62,9 @@ class CreateVulAutoRepairConfigRequest(DaraModel):
         m = m or dict()
         if m.get('Reason') is not None:
             self.reason = m.get('Reason')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

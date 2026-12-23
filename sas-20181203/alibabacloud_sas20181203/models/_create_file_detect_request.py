@@ -13,6 +13,7 @@ class CreateFileDetectRequest(DaraModel):
         download_url: str = None,
         hash_key: str = None,
         oss_key: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         type: int = None,
     ):
@@ -38,6 +39,7 @@ class CreateFileDetectRequest(DaraModel):
         # 
         # Note: If Type is set to 0 and DownloadUrl is not provided, this parameter is required and must be obtained by calling the CreateFileDetectUploadUrl operation.
         self.oss_key = oss_key
+        self.resource_directory_account_id = resource_directory_account_id
         # The IP address of the access source.
         self.source_ip = source_ip
         # The type of the file to be detected. Valid values:
@@ -73,6 +75,9 @@ class CreateFileDetectRequest(DaraModel):
         if self.oss_key is not None:
             result['OssKey'] = self.oss_key
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -100,6 +105,9 @@ class CreateFileDetectRequest(DaraModel):
 
         if m.get('OssKey') is not None:
             self.oss_key = m.get('OssKey')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

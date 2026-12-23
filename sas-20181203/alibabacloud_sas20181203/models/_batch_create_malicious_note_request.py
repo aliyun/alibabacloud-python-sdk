@@ -11,9 +11,12 @@ class BatchCreateMaliciousNoteRequest(DaraModel):
     def __init__(
         self,
         image_malicious_file_list: List[main_models.BatchCreateMaliciousNoteRequestImageMaliciousFileList] = None,
+        resource_directory_account_id: int = None,
     ):
         # The batch list.
         self.image_malicious_file_list = image_malicious_file_list
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.image_malicious_file_list:
@@ -31,6 +34,9 @@ class BatchCreateMaliciousNoteRequest(DaraModel):
             for k1 in self.image_malicious_file_list:
                 result['ImageMaliciousFileList'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -41,6 +47,9 @@ class BatchCreateMaliciousNoteRequest(DaraModel):
                 temp_model = main_models.BatchCreateMaliciousNoteRequestImageMaliciousFileList()
                 self.image_malicious_file_list.append(temp_model.from_map(k1))
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         return self
 
 class BatchCreateMaliciousNoteRequestImageMaliciousFileList(DaraModel):
@@ -49,7 +58,7 @@ class BatchCreateMaliciousNoteRequestImageMaliciousFileList(DaraModel):
         event_id: int = None,
         note: str = None,
     ):
-        # The alert ID. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to query this parameter.
+        # The ID of the alert. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to query the ID.
         self.event_id = event_id
         # The note.
         self.note = note

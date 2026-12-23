@@ -11,7 +11,6 @@ class QueryIncidentTracingSubNodesCountRequest(DaraModel):
         self,
         vertex_id_and_type_list: List[List[str]] = None,
     ):
-        # List of key-value pairs composed of node IDs and types, where key-value pairs exist in the form of arrays
         self.vertex_id_and_type_list = vertex_id_and_type_list
 
     def validate(self):

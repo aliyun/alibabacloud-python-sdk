@@ -11,13 +11,18 @@ class DeleteCloudVendorAccountAKRequest(DaraModel):
         self,
         auth_id: int = None,
         auth_modules: List[str] = None,
+        resource_directory_account_id: int = None,
     ):
-        # The unique ID of the AccessKey pair.
+        # The unique ID of the AccessKey (AK).
+        # 
+        # > You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the AuthId.
+        # > -
         # 
         # This parameter is required.
         self.auth_id = auth_id
-        # The modules that are associated with the AccessKey pair.
+        # The list of modules associated with the AK.
         self.auth_modules = auth_modules
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -33,6 +38,9 @@ class DeleteCloudVendorAccountAKRequest(DaraModel):
         if self.auth_modules is not None:
             result['AuthModules'] = self.auth_modules
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -42,6 +50,9 @@ class DeleteCloudVendorAccountAKRequest(DaraModel):
 
         if m.get('AuthModules') is not None:
             self.auth_modules = m.get('AuthModules')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -9,6 +9,7 @@ class CreateOrUpdateAutoTagRuleRequest(DaraModel):
         self,
         check_all: bool = None,
         expression: str = None,
+        resource_directory_account_id: int = None,
         rule_desc: str = None,
         rule_id: int = None,
         rule_name: str = None,
@@ -22,6 +23,7 @@ class CreateOrUpdateAutoTagRuleRequest(DaraModel):
         self.check_all = check_all
         # The expression of the rule.
         self.expression = expression
+        self.resource_directory_account_id = resource_directory_account_id
         # The description of the rule.
         self.rule_desc = rule_desc
         # The ID of the rule.
@@ -59,6 +61,9 @@ class CreateOrUpdateAutoTagRuleRequest(DaraModel):
         if self.expression is not None:
             result['Expression'] = self.expression
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_desc is not None:
             result['RuleDesc'] = self.rule_desc
 
@@ -83,6 +88,9 @@ class CreateOrUpdateAutoTagRuleRequest(DaraModel):
 
         if m.get('Expression') is not None:
             self.expression = m.get('Expression')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleDesc') is not None:
             self.rule_desc = m.get('RuleDesc')

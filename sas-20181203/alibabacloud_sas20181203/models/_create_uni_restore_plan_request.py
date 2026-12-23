@@ -12,6 +12,7 @@ class CreateUniRestorePlanRequest(DaraModel):
         policy_id: int = None,
         reset_scn: str = None,
         reset_time: str = None,
+        resource_directory_account_id: int = None,
         restore_info: str = None,
         time_point: int = None,
     ):
@@ -40,6 +41,7 @@ class CreateUniRestorePlanRequest(DaraModel):
         # The **reset_time** value of the selected record among the queried recoverable points in time for an Oracle database backup.
         # > You can call the [DescribeUniRecoverableList](~~DescribeUniRecoverableList~~) operation to obtain this parameter. The format is YYYY-MM-DD HH:mm:ss.
         self.reset_time = reset_time
+        self.resource_directory_account_id = resource_directory_account_id
         # The database recovery information when the recovered database type is MSSQL. The value is a JSON string that contains the following fields:
         # - **name**: the name of the database.
         # - **files**: the path of the database files.
@@ -74,6 +76,9 @@ class CreateUniRestorePlanRequest(DaraModel):
         if self.reset_time is not None:
             result['ResetTime'] = self.reset_time
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.restore_info is not None:
             result['RestoreInfo'] = self.restore_info
 
@@ -98,6 +103,9 @@ class CreateUniRestorePlanRequest(DaraModel):
 
         if m.get('ResetTime') is not None:
             self.reset_time = m.get('ResetTime')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RestoreInfo') is not None:
             self.restore_info = m.get('RestoreInfo')

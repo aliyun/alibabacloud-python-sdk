@@ -15,22 +15,20 @@ class CheckTrialFixCountResponseBody(DaraModel):
         is_trial: bool = None,
     ):
         # Indicates whether the vulnerability can be fixed. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # - **true**: Supported.
+        # - **false**: Not supported.
         self.can_fix = can_fix
-        # The quota usage required for the current fix operation.
+        # The number of fix operations to be consumed by this fix.
         self.expend_count = expend_count
-        # The quota that remains after the current fix operation is complete.
+        # The number of remaining available fix operations after the current fix verification passes.
         self.remain_count = remain_count
-        # The number of the vulnerabilities that are fixed.
+        # The number of fixed vulnerabilities.
         self.repaired_count = repaired_count
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether Security Center is in free trial. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Indicates whether the edition is a trial edition. Valid values:
+        # - **true**: Trial edition.
+        # - **false**: Non-trial edition.
         self.is_trial = is_trial
 
     def validate(self):

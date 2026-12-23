@@ -12,12 +12,14 @@ class DeleteBackupSnapshotRequest(DaraModel):
         self,
         backup_region_id_list: List[str] = None,
         backup_snapshot_list: List[main_models.DeleteBackupSnapshotRequestBackupSnapshotList] = None,
+        resource_directory_account_id: int = None,
         retain_latest_snapshot: bool = None,
     ):
         # The backup regions.
         self.backup_region_id_list = backup_region_id_list
         # The backup snapshots.
         self.backup_snapshot_list = backup_snapshot_list
+        self.resource_directory_account_id = resource_directory_account_id
         # Specifies whether to retain the latest snapshot. Valid values:
         # - **true**: Yes.
         # - **false**: No.
@@ -42,6 +44,9 @@ class DeleteBackupSnapshotRequest(DaraModel):
             for k1 in self.backup_snapshot_list:
                 result['BackupSnapshotList'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.retain_latest_snapshot is not None:
             result['RetainLatestSnapshot'] = self.retain_latest_snapshot
 
@@ -57,6 +62,9 @@ class DeleteBackupSnapshotRequest(DaraModel):
             for k1 in m.get('BackupSnapshotList'):
                 temp_model = main_models.DeleteBackupSnapshotRequestBackupSnapshotList()
                 self.backup_snapshot_list.append(temp_model.from_map(k1))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RetainLatestSnapshot') is not None:
             self.retain_latest_snapshot = m.get('RetainLatestSnapshot')

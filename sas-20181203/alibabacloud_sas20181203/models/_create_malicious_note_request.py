@@ -9,17 +9,20 @@ class CreateMaliciousNoteRequest(DaraModel):
         self,
         event_id: int = None,
         note: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The ID of the alert event to which you want to add remarks.
-        # 
-        # >  You can call the [ListAgentlessMaliciousFiles](~~ListAgentlessMaliciousFiles~~) operation to obtain the ID of the alert event from the NoteId parameter.
+        # The ID of the alert event to which you want to add a note.
+        # >You can obtain this parameter by calling the [ListAgentlessMaliciousFiles](~~ListAgentlessMaliciousFiles~~) operation and viewing the NoteId field.
         # 
         # This parameter is required.
         self.event_id = event_id
-        # The remarks that you want to add.
+        # The note to add.
         # 
         # This parameter is required.
         self.note = note
+        # The ID of the resource folder member accounts (Alibaba Cloud accounts).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -35,6 +38,9 @@ class CreateMaliciousNoteRequest(DaraModel):
         if self.note is not None:
             result['Note'] = self.note
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -44,6 +50,9 @@ class CreateMaliciousNoteRequest(DaraModel):
 
         if m.get('Note') is not None:
             self.note = m.get('Note')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

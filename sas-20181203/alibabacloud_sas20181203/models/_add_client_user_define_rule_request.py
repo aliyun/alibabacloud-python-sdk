@@ -24,6 +24,7 @@ class AddClientUserDefineRuleRequest(DaraModel):
         proc_path: str = None,
         registry_content: str = None,
         registry_key: str = None,
+        resource_directory_account_id: int = None,
         target_default: str = None,
         type: int = None,
     ):
@@ -71,6 +72,7 @@ class AddClientUserDefineRuleRequest(DaraModel):
         self.registry_content = registry_content
         # The registry key.
         self.registry_key = registry_key
+        self.resource_directory_account_id = resource_directory_account_id
         # Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:
         # 
         # - **add**: Added by default.
@@ -151,6 +153,9 @@ class AddClientUserDefineRuleRequest(DaraModel):
         if self.registry_key is not None:
             result['RegistryKey'] = self.registry_key
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.target_default is not None:
             result['TargetDefault'] = self.target_default
 
@@ -211,6 +216,9 @@ class AddClientUserDefineRuleRequest(DaraModel):
 
         if m.get('RegistryKey') is not None:
             self.registry_key = m.get('RegistryKey')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TargetDefault') is not None:
             self.target_default = m.get('TargetDefault')

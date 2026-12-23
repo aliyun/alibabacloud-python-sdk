@@ -14,31 +14,34 @@ class CreateInterceptionTargetRequest(DaraModel):
         cluster_name: str = None,
         image_list: List[str] = None,
         namespace: str = None,
+        resource_directory_account_id: int = None,
         tag_list: List[str] = None,
         target_name: str = None,
         target_type: str = None,
     ):
-        # The name of the application to which the network object belongs.
+        # Specifies the application name included in the network object.
         self.app_name = app_name
         # The cluster ID.
         self.cluster_id = cluster_id
         # The cluster name.
         self.cluster_name = cluster_name
-        # An array that consists of the images of the network object.
+        # Specifies the list of images included in the network object.
         self.image_list = image_list
-        # The namespace to which the network object belongs.
+        # Specifies the namespace included in the network object.
         # 
         # This parameter is required.
         self.namespace = namespace
-        # An array that consists of the labels specified for the network object.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # Specifies the list of tags included in the network object.
         self.tag_list = tag_list
-        # The name of the object to be blocked.
+        # The name of the interception target.
         # 
         # This parameter is required.
         self.target_name = target_name
-        # The object type. Valid value:
-        # 
-        # *   **IMAGE**
+        # The object type. Valid values:
+        # - **IMAGE**: image
         # 
         # This parameter is required.
         self.target_type = target_type
@@ -65,6 +68,9 @@ class CreateInterceptionTargetRequest(DaraModel):
 
         if self.namespace is not None:
             result['Namespace'] = self.namespace
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.tag_list is not None:
             result['TagList'] = self.tag_list
@@ -93,6 +99,9 @@ class CreateInterceptionTargetRequest(DaraModel):
 
         if m.get('Namespace') is not None:
             self.namespace = m.get('Namespace')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TagList') is not None:
             self.tag_list = m.get('TagList')

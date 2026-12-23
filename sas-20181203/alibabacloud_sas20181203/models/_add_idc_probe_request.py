@@ -13,6 +13,7 @@ class AddIdcProbeRequest(DaraModel):
         ip_segments: str = None,
         linux_port: str = None,
         period_unit: str = None,
+        resource_directory_account_id: int = None,
         uuids: str = None,
         win_port: str = None,
     ):
@@ -42,6 +43,7 @@ class AddIdcProbeRequest(DaraModel):
         # 
         # This parameter is required.
         self.period_unit = period_unit
+        self.resource_directory_account_id = resource_directory_account_id
         # The UUIDs of the servers. Separate multiple UUIDs with commas (,).
         # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
         # 
@@ -78,6 +80,9 @@ class AddIdcProbeRequest(DaraModel):
         if self.period_unit is not None:
             result['PeriodUnit'] = self.period_unit
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuids is not None:
             result['Uuids'] = self.uuids
 
@@ -105,6 +110,9 @@ class AddIdcProbeRequest(DaraModel):
 
         if m.get('PeriodUnit') is not None:
             self.period_unit = m.get('PeriodUnit')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuids') is not None:
             self.uuids = m.get('Uuids')

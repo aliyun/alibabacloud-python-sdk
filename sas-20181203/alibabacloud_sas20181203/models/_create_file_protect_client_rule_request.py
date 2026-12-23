@@ -17,6 +17,7 @@ class CreateFileProtectClientRuleRequest(DaraModel):
         file_types: List[str] = None,
         platform: str = None,
         proc_paths: List[str] = None,
+        resource_directory_account_id: int = None,
         rule_action: str = None,
         rule_name: str = None,
         status: int = None,
@@ -52,6 +53,7 @@ class CreateFileProtectClientRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.proc_paths = proc_paths
+        self.resource_directory_account_id = resource_directory_account_id
         # The action to perform when the rule is matched. Valid values:
         # 
         # - **monitor**: Generates an alert.
@@ -106,6 +108,9 @@ class CreateFileProtectClientRuleRequest(DaraModel):
         if self.proc_paths is not None:
             result['ProcPaths'] = self.proc_paths
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_action is not None:
             result['RuleAction'] = self.rule_action
 
@@ -145,6 +150,9 @@ class CreateFileProtectClientRuleRequest(DaraModel):
 
         if m.get('ProcPaths') is not None:
             self.proc_paths = m.get('ProcPaths')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleAction') is not None:
             self.rule_action = m.get('RuleAction')

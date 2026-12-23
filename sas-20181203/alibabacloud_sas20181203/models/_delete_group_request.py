@@ -8,6 +8,7 @@ class DeleteGroupRequest(DaraModel):
     def __init__(
         self,
         group_id: int = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
         # Specifies the ID of the server group to delete.
@@ -15,6 +16,7 @@ class DeleteGroupRequest(DaraModel):
         # 
         # This parameter is required.
         self.group_id = group_id
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip
 
@@ -29,6 +31,9 @@ class DeleteGroupRequest(DaraModel):
         if self.group_id is not None:
             result['GroupId'] = self.group_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -38,6 +43,9 @@ class DeleteGroupRequest(DaraModel):
         m = m or dict()
         if m.get('GroupId') is not None:
             self.group_id = m.get('GroupId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

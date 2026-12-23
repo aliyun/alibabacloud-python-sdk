@@ -10,10 +10,12 @@ class AddBaselineCheckWhiteRecordRequest(DaraModel):
         check_id: int = None,
         lang: str = None,
         reason: str = None,
+        resource_directory_account_id: int = None,
         source: str = None,
         target_type: str = None,
     ):
         # The ID of the check item.
+        # 
         # > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the check item ID.
         self.check_id = check_id
         # The language of the request and response. Default value: **zh**. Valid values:
@@ -22,6 +24,9 @@ class AddBaselineCheckWhiteRecordRequest(DaraModel):
         self.lang = lang
         # The reason for adding the item to the whitelist.
         self.reason = reason
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The data source. If this parameter is left empty, servers are queried by default. Valid values:
         # - **default**: server
         # - **agentless**: agentless
@@ -48,6 +53,9 @@ class AddBaselineCheckWhiteRecordRequest(DaraModel):
         if self.reason is not None:
             result['Reason'] = self.reason
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -66,6 +74,9 @@ class AddBaselineCheckWhiteRecordRequest(DaraModel):
 
         if m.get('Reason') is not None:
             self.reason = m.get('Reason')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

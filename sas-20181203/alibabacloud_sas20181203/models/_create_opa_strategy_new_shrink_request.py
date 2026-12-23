@@ -18,6 +18,7 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
         label: List[str] = None,
         malicious_image: bool = None,
         registry_scope_shrink: str = None,
+        resource_directory_account_id: int = None,
         rule_action: int = None,
         scopes: List[main_models.CreateOpaStrategyNewShrinkRequestScopes] = None,
         strategy_id: int = None,
@@ -48,6 +49,7 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
         self.malicious_image = malicious_image
         # The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
         self.registry_scope_shrink = registry_scope_shrink
+        self.resource_directory_account_id = resource_directory_account_id
         # The action to perform when the policy is matched. Valid values:
         # 
         # - **1**: Alert.
@@ -107,6 +109,9 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
         if self.registry_scope_shrink is not None:
             result['RegistryScope'] = self.registry_scope_shrink
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_action is not None:
             result['RuleAction'] = self.rule_action
 
@@ -157,6 +162,9 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
 
         if m.get('RegistryScope') is not None:
             self.registry_scope_shrink = m.get('RegistryScope')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleAction') is not None:
             self.rule_action = m.get('RuleAction')

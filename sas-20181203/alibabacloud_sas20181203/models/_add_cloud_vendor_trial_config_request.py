@@ -9,33 +9,14 @@ class AddCloudVendorTrialConfigRequest(DaraModel):
         self,
         auth_id: int = None,
         auth_info: str = None,
+        resource_directory_account_id: int = None,
         vendor: str = None,
     ):
-        # The unique ID of the AccessKey.
-        # 
-        # > You can call [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) to retrieve the AuthId.
-        # > -
-        # 
         # This parameter is required.
         self.auth_id = auth_id
-        # The multi-cloud configuration information:
-        # - *AWS*: Specify the sqsQueueName and sqsRegion parameters.
-        # - *Tencent*: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.
-        # 
         # This parameter is required.
         self.auth_info = auth_info
-        # The cloud asset vendor. Valid values:
-        # 
-        # - **Tencent**: Tencent Cloud
-        # - **HUAWEICLOUD**: Huawei Cloud
-        # - **Azure**: Azure
-        # - **AWS**: AWS
-        # - **VOLCENGINE**: Volcengine
-        # - **google**: Google Cloud
-        # - **CHAITIN**: Chaitin Tech
-        # - **FORTINET**: Fortinet
-        # - **THREATBOOK**: ThreatBook
-        # 
+        self.resource_directory_account_id = resource_directory_account_id
         # This parameter is required.
         self.vendor = vendor
 
@@ -53,6 +34,9 @@ class AddCloudVendorTrialConfigRequest(DaraModel):
         if self.auth_info is not None:
             result['AuthInfo'] = self.auth_info
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.vendor is not None:
             result['Vendor'] = self.vendor
 
@@ -65,6 +49,9 @@ class AddCloudVendorTrialConfigRequest(DaraModel):
 
         if m.get('AuthInfo') is not None:
             self.auth_info = m.get('AuthInfo')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Vendor') is not None:
             self.vendor = m.get('Vendor')

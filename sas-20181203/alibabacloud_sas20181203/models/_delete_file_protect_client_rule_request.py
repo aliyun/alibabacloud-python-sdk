@@ -14,6 +14,7 @@ class DeleteFileProtectClientRuleRequest(DaraModel):
         file_name: str = None,
         id_list: List[int] = None,
         platform: str = None,
+        resource_directory_account_id: int = None,
         rule_action: str = None,
         rule_name: str = None,
         select_all: bool = None,
@@ -36,6 +37,7 @@ class DeleteFileProtectClientRuleRequest(DaraModel):
         # - **windows**: Windows
         # - **linux**: Linux
         self.platform = platform
+        self.resource_directory_account_id = resource_directory_account_id
         # The action to be performed by the policy. Valid values:
         # 
         # - **monitor**: alert
@@ -72,6 +74,9 @@ class DeleteFileProtectClientRuleRequest(DaraModel):
         if self.platform is not None:
             result['Platform'] = self.platform
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_action is not None:
             result['RuleAction'] = self.rule_action
 
@@ -99,6 +104,9 @@ class DeleteFileProtectClientRuleRequest(DaraModel):
 
         if m.get('Platform') is not None:
             self.platform = m.get('Platform')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleAction') is not None:
             self.rule_action = m.get('RuleAction')

@@ -12,6 +12,7 @@ class CreateAttackPathSensitiveAssetConfigRequest(DaraModel):
         self,
         attack_path_asset_list: List[main_models.CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList] = None,
         config_type: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of cloud service assets.
         # 
@@ -22,6 +23,7 @@ class CreateAttackPathSensitiveAssetConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.config_type = config_type
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.attack_path_asset_list:
@@ -42,6 +44,9 @@ class CreateAttackPathSensitiveAssetConfigRequest(DaraModel):
         if self.config_type is not None:
             result['ConfigType'] = self.config_type
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -54,6 +59,9 @@ class CreateAttackPathSensitiveAssetConfigRequest(DaraModel):
 
         if m.get('ConfigType') is not None:
             self.config_type = m.get('ConfigType')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

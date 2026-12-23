@@ -11,10 +11,12 @@ class AddSasContainerWebDefenseRuleRequest(DaraModel):
     def __init__(
         self,
         path_conf_dtolist: List[main_models.AddSasContainerWebDefenseRuleRequestPathConfDTOList] = None,
+        resource_directory_account_id: int = None,
         rule_name: str = None,
     ):
-        # The paths that you want to protect.
+        # The list of defense paths for the rule.
         self.path_conf_dtolist = path_conf_dtolist
+        self.resource_directory_account_id = resource_directory_account_id
         # The name of the rule.
         self.rule_name = rule_name
 
@@ -34,6 +36,9 @@ class AddSasContainerWebDefenseRuleRequest(DaraModel):
             for k1 in self.path_conf_dtolist:
                 result['PathConfDTOList'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_name is not None:
             result['RuleName'] = self.rule_name
 
@@ -46,6 +51,9 @@ class AddSasContainerWebDefenseRuleRequest(DaraModel):
             for k1 in m.get('PathConfDTOList'):
                 temp_model = main_models.AddSasContainerWebDefenseRuleRequestPathConfDTOList()
                 self.path_conf_dtolist.append(temp_model.from_map(k1))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleName') is not None:
             self.rule_name = m.get('RuleName')
@@ -68,33 +76,31 @@ class AddSasContainerWebDefenseRuleRequestPathConfDTOList(DaraModel):
     ):
         # The backup path.
         self.backup_path = backup_path
-        # The prevention mode. Valid values:
-        # 
-        # *   **block**
-        # *   **audit**
+        # The action to perform. Valid values:
+        # - **block**: Block.
+        # - **audit**: Alert.
         self.defense_mode = defense_mode
-        # The path that you want to protect.
+        # The defense path.
         # 
         # This parameter is required.
         self.defense_path = defense_path
-        # The file that you want to exclude.
+        # The excluded files.
         self.exclude_file = exclude_file
-        # The path to the file that you want to exclude.
+        # The excluded file path.
         self.exclude_file_path = exclude_file_path
-        # The type of the file that you want to exclude.
+        # The excluded file type.
         self.exclude_file_type = exclude_file_type
-        # The protecion mode. Valid values:
-        # 
-        # *   **0**: basic mode (whitelist)
-        # *   **1**: complex mode (blacklist)
+        # Defense mode. Valid values:
+        # - **0**: Basic pattern (whitelist).
+        # - **1**: Complex pattern (blacklist).
         # 
         # This parameter is required.
         self.guard_type = guard_type
-        # The file that you want to include.
+        # The included files.
         self.include_file = include_file
-        # The type of the file that you want to include.
+        # The included file type.
         self.include_file_type = include_file_type
-        # The processes that you want to add to the whitelist.
+        # The list of whitelisted processes.
         # 
         # This parameter is required.
         self.process_path_list = process_path_list

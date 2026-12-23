@@ -15,6 +15,7 @@ class CreateUniBackupPolicyShrinkRequest(DaraModel):
         inc_plan_shrink: str = None,
         instance_id: str = None,
         policy_name: str = None,
+        resource_directory_account_id: int = None,
         retention: int = None,
         speed_limiter: int = None,
         uni_region_id: str = None,
@@ -63,6 +64,7 @@ class CreateUniBackupPolicyShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.policy_name = policy_name
+        self.resource_directory_account_id = resource_directory_account_id
         # The number of days for which backups are retained.
         # 
         # This parameter is required.
@@ -111,6 +113,9 @@ class CreateUniBackupPolicyShrinkRequest(DaraModel):
         if self.policy_name is not None:
             result['PolicyName'] = self.policy_name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.retention is not None:
             result['Retention'] = self.retention
 
@@ -150,6 +155,9 @@ class CreateUniBackupPolicyShrinkRequest(DaraModel):
 
         if m.get('PolicyName') is not None:
             self.policy_name = m.get('PolicyName')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Retention') is not None:
             self.retention = m.get('Retention')

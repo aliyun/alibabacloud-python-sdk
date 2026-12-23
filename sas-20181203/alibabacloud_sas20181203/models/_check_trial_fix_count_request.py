@@ -10,35 +10,34 @@ class CheckTrialFixCountRequest(DaraModel):
     def __init__(
         self,
         info: str = None,
+        resource_directory_account_id: int = None,
         type: str = None,
         uuids: List[str] = None,
         vul_names: List[str] = None,
     ):
-        # The information about the vulnerability. The value of this parameter is in the JSON format and contains the following fields:
+        # The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:
         # 
-        # *   **name**: the name of the vulnerability.
+        # - **name**: The name of the vulnerability.
+        # - **uuid**: The UUID of the server where the vulnerability exists.
+        # - **tag**: The tag of the vulnerability. Valid values:
+        #     - **oval**: Linux software vulnerability
+        #     - **system**: Windows system vulnerability
+        #     - **cms**: Web-CMS vulnerability
         # 
-        # *   **uuid**: the UUID of the server on which the vulnerability is detected.
-        # 
-        # *   **tag**: the tag that is added to the vulnerability. Valid values:
-        # 
-        #     *   **oval**: Linux software vulnerability.
-        #     *   **system**: Windows system vulnerability.
-        #     *   **cms**: Web-CMS vulnerability.
-        # 
-        # >  You must specify a value for Info or values for VulNames and Uuids to identify a vulnerability.
+        # > Pass this parameter by using Info or by using a combination of VulNames and Uuids.
         self.info = info
-        # The type of the vulnerability that you want to fix. Valid values:
+        self.resource_directory_account_id = resource_directory_account_id
+        # The type of the vulnerability to be fixed. Valid values:
         # 
-        # *   **cve**: Linux software vulnerability.
-        # *   **sys**: Windows system vulnerability.
-        # *   **cms**: Web-CMS vulnerability.
+        # - **cve**: Linux vulnerability
+        # - **sys**: Windows vulnerability
+        # - **cms**: Web-CMS vulnerability
         # 
         # This parameter is required.
         self.type = type
-        # The UUIDs of the servers.
+        # The list of server UUIDs.
         self.uuids = uuids
-        # The names of the vulnerabilities.
+        # The list of vulnerability names.
         self.vul_names = vul_names
 
     def validate(self):
@@ -51,6 +50,9 @@ class CheckTrialFixCountRequest(DaraModel):
             result = _map
         if self.info is not None:
             result['Info'] = self.info
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.type is not None:
             result['Type'] = self.type
@@ -67,6 +69,9 @@ class CheckTrialFixCountRequest(DaraModel):
         m = m or dict()
         if m.get('Info') is not None:
             self.info = m.get('Info')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

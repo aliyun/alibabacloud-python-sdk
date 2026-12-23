@@ -17,6 +17,7 @@ class AddPrivateRegistryRequest(DaraModel):
         registry_region_id: str = None,
         registry_type: str = None,
         registry_version: str = None,
+        resource_directory_account_id: int = None,
         trans_per_hour: int = None,
         user_name: str = None,
         vpc_id: str = None,
@@ -70,6 +71,7 @@ class AddPrivateRegistryRequest(DaraModel):
         # 
         # This parameter is required.
         self.registry_version = registry_version
+        self.resource_directory_account_id = resource_directory_account_id
         # The number of images scanned per hour.
         self.trans_per_hour = trans_per_hour
         # The username of the image repository.
@@ -117,6 +119,9 @@ class AddPrivateRegistryRequest(DaraModel):
         if self.registry_version is not None:
             result['RegistryVersion'] = self.registry_version
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.trans_per_hour is not None:
             result['TransPerHour'] = self.trans_per_hour
 
@@ -159,6 +164,9 @@ class AddPrivateRegistryRequest(DaraModel):
 
         if m.get('RegistryVersion') is not None:
             self.registry_version = m.get('RegistryVersion')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TransPerHour') is not None:
             self.trans_per_hour = m.get('TransPerHour')

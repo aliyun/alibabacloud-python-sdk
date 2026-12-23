@@ -12,6 +12,7 @@ class CreateFileDetectUploadUrlRequest(DaraModel):
         self,
         hash_key_context_list: List[main_models.CreateFileDetectUploadUrlRequestHashKeyContextList] = None,
         hash_key_list: List[str] = None,
+        resource_directory_account_id: int = None,
         type: int = None,
     ):
         # The file identifier. Only MD5 is supported. You can specify up to 100 elements in the list.
@@ -20,6 +21,7 @@ class CreateFileDetectUploadUrlRequest(DaraModel):
         # The unique identifier of the file. You can specify up to 100 elements in the list.
         # > **HashKeyList** and **HashKeyContextList** cannot be empty at the same time.
         self.hash_key_list = hash_key_list
+        self.resource_directory_account_id = resource_directory_account_id
         # The file type. Valid values:
         # - **0**: Uncertain file type.
         # 
@@ -45,6 +47,9 @@ class CreateFileDetectUploadUrlRequest(DaraModel):
         if self.hash_key_list is not None:
             result['HashKeyList'] = self.hash_key_list
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -60,6 +65,9 @@ class CreateFileDetectUploadUrlRequest(DaraModel):
 
         if m.get('HashKeyList') is not None:
             self.hash_key_list = m.get('HashKeyList')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

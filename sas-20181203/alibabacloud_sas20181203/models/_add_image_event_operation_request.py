@@ -13,6 +13,7 @@ class AddImageEventOperationRequest(DaraModel):
         event_type: str = None,
         note: str = None,
         operation_code: str = None,
+        resource_directory_account_id: int = None,
         scenarios: str = None,
         source: str = None,
     ):
@@ -33,6 +34,7 @@ class AddImageEventOperationRequest(DaraModel):
         # The operation code. Valid values:
         # - **whitelist**: Whitelist.
         self.operation_code = operation_code
+        self.resource_directory_account_id = resource_directory_account_id
         # The rule scope in JSON format. Valid keys:
         # - **type**: The scope type.
         # - **value**: The scope value.
@@ -70,6 +72,9 @@ class AddImageEventOperationRequest(DaraModel):
         if self.operation_code is not None:
             result['OperationCode'] = self.operation_code
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.scenarios is not None:
             result['Scenarios'] = self.scenarios
 
@@ -97,6 +102,9 @@ class AddImageEventOperationRequest(DaraModel):
 
         if m.get('OperationCode') is not None:
             self.operation_code = m.get('OperationCode')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Scenarios') is not None:
             self.scenarios = m.get('Scenarios')

@@ -9,6 +9,7 @@ class AddImageVulWhiteListRequest(DaraModel):
         self,
         lang: str = None,
         reason: str = None,
+        resource_directory_account_id: int = None,
         source: str = None,
         target: str = None,
         type: str = None,
@@ -18,8 +19,11 @@ class AddImageVulWhiteListRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The reason for adding the whitelist.
+        # The reason for adding the entry to the whitelist.
         self.reason = reason
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The source of the whitelist. Valid values:
         # - **image**: image
         # - **agentless**: agentless
@@ -27,7 +31,7 @@ class AddImageVulWhiteListRequest(DaraModel):
         # The operation target. This parameter is in JSON format and contains the following fields:
         # 
         # - **type**: the target type. Set the value to repo.
-        # - **target**: the target content. Format: namespace/image repository.
+        # - **target**: the target content. Format: namespace/repository.
         self.target = target
         # The vulnerability type. Valid values:
         # - **cve**: system vulnerability
@@ -36,8 +40,8 @@ class AddImageVulWhiteListRequest(DaraModel):
         # The whitelist. This parameter is in JSON format and contains the following fields:
         # 
         # - **Type**: the vulnerability type. Valid values: cve and sca.
-        # - **Name**: the name in the vulnerability advisory.
-        # - **AliasName**: the alias in the vulnerability advisory.
+        # - **Name**: the name in the vulnerability announcement.
+        # - **AliasName**: the alias in the vulnerability announcement.
         self.whitelist = whitelist
 
     def validate(self):
@@ -53,6 +57,9 @@ class AddImageVulWhiteListRequest(DaraModel):
 
         if self.reason is not None:
             result['Reason'] = self.reason
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.source is not None:
             result['Source'] = self.source
@@ -75,6 +82,9 @@ class AddImageVulWhiteListRequest(DaraModel):
 
         if m.get('Reason') is not None:
             self.reason = m.get('Reason')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

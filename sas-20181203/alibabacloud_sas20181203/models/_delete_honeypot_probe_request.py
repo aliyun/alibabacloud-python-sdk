@@ -9,6 +9,7 @@ class DeleteHoneypotProbeRequest(DaraModel):
         self,
         lang: str = None,
         probe_id: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The language of the request and response messages. Default value: **zh**. Valid values:
         # 
@@ -19,6 +20,7 @@ class DeleteHoneypotProbeRequest(DaraModel):
         # 
         # This parameter is required.
         self.probe_id = probe_id
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -34,6 +36,9 @@ class DeleteHoneypotProbeRequest(DaraModel):
         if self.probe_id is not None:
             result['ProbeId'] = self.probe_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -43,6 +48,9 @@ class DeleteHoneypotProbeRequest(DaraModel):
 
         if m.get('ProbeId') is not None:
             self.probe_id = m.get('ProbeId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 
