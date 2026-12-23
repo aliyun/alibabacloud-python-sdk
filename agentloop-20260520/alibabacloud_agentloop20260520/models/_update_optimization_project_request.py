@@ -14,13 +14,13 @@ class UpdateOptimizationProjectRequest(DaraModel):
         display_name: str = None,
         client_token: str = None,
     ):
-        # The project configuration. trajectoryFilter is the trajectory filtering object, and the automation switch takes effect independently.
+        # The project configurations. trajectoryFilter is the trajectory filter object, and the automation switch takes effect independently.
         self.config = config
-        # The description can be up to 256 characters in length and cannot contain NUL characters. Pass an empty string to clear the description.
+        # The description can be up to 256 characters in length. NUL characters are not allowed. Pass an empty string to clear the description.
         self.description = description
         # The display name must be 1 to 128 single-line characters in length after leading and trailing whitespaces are removed.
         self.display_name = display_name
-        # Specifies the idempotency token used for request retries. The maximum length is 256 UTF-8 bytes after leading and trailing whitespaces are removed. The gateway also accepts values passed in the JSON request body by legacy clients. If the value is passed in both places, the values must be identical.
+        # The client token used for request retries. The value can be up to 256 UTF-8 bytes in length after leading and trailing whitespaces are removed. The gateway also accepts the value passed in the JSON request body by legacy clients. If the value is passed in both places, the values must be identical.
         self.client_token = client_token
 
     def validate(self):

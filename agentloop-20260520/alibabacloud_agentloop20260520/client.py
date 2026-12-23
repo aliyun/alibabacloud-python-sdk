@@ -2,7 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import Dict
+import json
+
+from typing import Dict, Generator, AsyncGenerator
 
 from alibabacloud_agentloop20260520 import models as main_models
 from alibabacloud_gateway_pop.client import Client as GatewayClientClient
@@ -400,6 +402,200 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.create_agent_space_with_options_async(request, headers, runtime)
+
+    def create_chat_with_sse(
+        self,
+        request: main_models.CreateChatRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> Generator[main_models.CreateChatResponse, None, None]:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.digital_employee_name):
+            body['digitalEmployeeName'] = request.digital_employee_name
+        if not DaraCore.is_null(request.messages):
+            body['messages'] = request.messages
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.thread_id):
+            body['threadId'] = request.thread_id
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateChat',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/chat',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        sse_resp = self.call_sseapi(params, req, runtime)
+        for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = json.loads(resp.event.data)
+                yield  DaraCore.from_map(
+                    main_models.CreateChatResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    async def create_chat_with_sse_async(
+        self,
+        request: main_models.CreateChatRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> AsyncGenerator[main_models.CreateChatResponse, None, None]:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.digital_employee_name):
+            body['digitalEmployeeName'] = request.digital_employee_name
+        if not DaraCore.is_null(request.messages):
+            body['messages'] = request.messages
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.thread_id):
+            body['threadId'] = request.thread_id
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateChat',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/chat',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        sse_resp = self.call_sseapi_async(params, req, runtime)
+        async for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = json.loads(resp.event.data)
+                yield  DaraCore.from_map(
+                    main_models.CreateChatResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    def create_chat_with_options(
+        self,
+        request: main_models.CreateChatRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateChatResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.digital_employee_name):
+            body['digitalEmployeeName'] = request.digital_employee_name
+        if not DaraCore.is_null(request.messages):
+            body['messages'] = request.messages
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.thread_id):
+            body['threadId'] = request.thread_id
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateChat',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/chat',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateChatResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_chat_with_options_async(
+        self,
+        request: main_models.CreateChatRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateChatResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.digital_employee_name):
+            body['digitalEmployeeName'] = request.digital_employee_name
+        if not DaraCore.is_null(request.messages):
+            body['messages'] = request.messages
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.thread_id):
+            body['threadId'] = request.thread_id
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateChat',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/chat',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateChatResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_chat(
+        self,
+        request: main_models.CreateChatRequest,
+    ) -> main_models.CreateChatResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_chat_with_options(request, headers, runtime)
+
+    async def create_chat_async(
+        self,
+        request: main_models.CreateChatRequest,
+    ) -> main_models.CreateChatResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_chat_with_options_async(request, headers, runtime)
 
     def create_context_store_with_options(
         self,
@@ -1500,6 +1696,258 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.create_gym_with_options_async(agent_space, request, headers, runtime)
+
+    def create_loopie_agent_with_options(
+        self,
+        request: main_models.CreateLoopieAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateLoopieAgentResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateLoopieAgent',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateLoopieAgentResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_loopie_agent_with_options_async(
+        self,
+        request: main_models.CreateLoopieAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateLoopieAgentResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateLoopieAgent',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateLoopieAgentResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_loopie_agent(
+        self,
+        request: main_models.CreateLoopieAgentRequest,
+    ) -> main_models.CreateLoopieAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_loopie_agent_with_options(request, headers, runtime)
+
+    async def create_loopie_agent_async(
+        self,
+        request: main_models.CreateLoopieAgentRequest,
+    ) -> main_models.CreateLoopieAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_loopie_agent_with_options_async(request, headers, runtime)
+
+    def create_loopie_artifact_upload_token_with_options(
+        self,
+        request: main_models.CreateLoopieArtifactUploadTokenRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateLoopieArtifactUploadTokenResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.artifact_path):
+            body['artifactPath'] = request.artifact_path
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateLoopieArtifactUploadToken',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/artifact/uploadToken',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateLoopieArtifactUploadTokenResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_loopie_artifact_upload_token_with_options_async(
+        self,
+        request: main_models.CreateLoopieArtifactUploadTokenRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateLoopieArtifactUploadTokenResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.artifact_path):
+            body['artifactPath'] = request.artifact_path
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateLoopieArtifactUploadToken',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/artifact/uploadToken',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateLoopieArtifactUploadTokenResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_loopie_artifact_upload_token(
+        self,
+        request: main_models.CreateLoopieArtifactUploadTokenRequest,
+    ) -> main_models.CreateLoopieArtifactUploadTokenResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_loopie_artifact_upload_token_with_options(request, headers, runtime)
+
+    async def create_loopie_artifact_upload_token_async(
+        self,
+        request: main_models.CreateLoopieArtifactUploadTokenRequest,
+    ) -> main_models.CreateLoopieArtifactUploadTokenResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_loopie_artifact_upload_token_with_options_async(request, headers, runtime)
+
+    def create_loopie_thread_with_options(
+        self,
+        name: str,
+        request: main_models.CreateLoopieThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateLoopieThreadResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.agentspace):
+            body['agentspace'] = request.agentspace
+        if not DaraCore.is_null(request.attributes):
+            body['attributes'] = request.attributes
+        if not DaraCore.is_null(request.title):
+            body['title'] = request.title
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateLoopieThread',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}/threads',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateLoopieThreadResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_loopie_thread_with_options_async(
+        self,
+        name: str,
+        request: main_models.CreateLoopieThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateLoopieThreadResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.agentspace):
+            body['agentspace'] = request.agentspace
+        if not DaraCore.is_null(request.attributes):
+            body['attributes'] = request.attributes
+        if not DaraCore.is_null(request.title):
+            body['title'] = request.title
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateLoopieThread',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}/threads',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateLoopieThreadResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_loopie_thread(
+        self,
+        name: str,
+        request: main_models.CreateLoopieThreadRequest,
+    ) -> main_models.CreateLoopieThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_loopie_thread_with_options(name, request, headers, runtime)
+
+    async def create_loopie_thread_async(
+        self,
+        name: str,
+        request: main_models.CreateLoopieThreadRequest,
+    ) -> main_models.CreateLoopieThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_loopie_thread_with_options_async(name, request, headers, runtime)
 
     def create_multi_modal_task_with_options(
         self,
@@ -4461,6 +4909,322 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_gym_with_options_async(agent_space, gym_id, request, headers, runtime)
 
+    def get_loopie_agent_with_options(
+        self,
+        name: str,
+        request: main_models.GetLoopieAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLoopieAgentResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLoopieAgent',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLoopieAgentResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_loopie_agent_with_options_async(
+        self,
+        name: str,
+        request: main_models.GetLoopieAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLoopieAgentResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLoopieAgent',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLoopieAgentResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_loopie_agent(
+        self,
+        name: str,
+        request: main_models.GetLoopieAgentRequest,
+    ) -> main_models.GetLoopieAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_loopie_agent_with_options(name, request, headers, runtime)
+
+    async def get_loopie_agent_async(
+        self,
+        name: str,
+        request: main_models.GetLoopieAgentRequest,
+    ) -> main_models.GetLoopieAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_loopie_agent_with_options_async(name, request, headers, runtime)
+
+    def get_loopie_artifact_download_url_with_options(
+        self,
+        request: main_models.GetLoopieArtifactDownloadUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLoopieArtifactDownloadUrlResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.artifact_path):
+            query['artifactPath'] = request.artifact_path
+        if not DaraCore.is_null(request.name):
+            query['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLoopieArtifactDownloadUrl',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/artifact/downloadUrl',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLoopieArtifactDownloadUrlResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_loopie_artifact_download_url_with_options_async(
+        self,
+        request: main_models.GetLoopieArtifactDownloadUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLoopieArtifactDownloadUrlResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.artifact_path):
+            query['artifactPath'] = request.artifact_path
+        if not DaraCore.is_null(request.name):
+            query['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLoopieArtifactDownloadUrl',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/artifact/downloadUrl',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLoopieArtifactDownloadUrlResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_loopie_artifact_download_url(
+        self,
+        request: main_models.GetLoopieArtifactDownloadUrlRequest,
+    ) -> main_models.GetLoopieArtifactDownloadUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_loopie_artifact_download_url_with_options(request, headers, runtime)
+
+    async def get_loopie_artifact_download_url_async(
+        self,
+        request: main_models.GetLoopieArtifactDownloadUrlRequest,
+    ) -> main_models.GetLoopieArtifactDownloadUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_loopie_artifact_download_url_with_options_async(request, headers, runtime)
+
+    def get_loopie_thread_with_options(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetLoopieThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLoopieThreadResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLoopieThread',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}/threads/{DaraURL.percent_encode(thread_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLoopieThreadResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_loopie_thread_with_options_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetLoopieThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLoopieThreadResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLoopieThread',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}/threads/{DaraURL.percent_encode(thread_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLoopieThreadResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_loopie_thread(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetLoopieThreadRequest,
+    ) -> main_models.GetLoopieThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_loopie_thread_with_options(name, thread_id, request, headers, runtime)
+
+    async def get_loopie_thread_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetLoopieThreadRequest,
+    ) -> main_models.GetLoopieThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_loopie_thread_with_options_async(name, thread_id, request, headers, runtime)
+
+    def get_loopie_thread_data_with_options(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetLoopieThreadDataRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLoopieThreadDataResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLoopieThreadData',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}/threads/{DaraURL.percent_encode(thread_id)}/data',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLoopieThreadDataResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_loopie_thread_data_with_options_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetLoopieThreadDataRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLoopieThreadDataResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLoopieThreadData',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}/threads/{DaraURL.percent_encode(thread_id)}/data',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLoopieThreadDataResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_loopie_thread_data(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetLoopieThreadDataRequest,
+    ) -> main_models.GetLoopieThreadDataResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_loopie_thread_data_with_options(name, thread_id, request, headers, runtime)
+
+    async def get_loopie_thread_data_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetLoopieThreadDataRequest,
+    ) -> main_models.GetLoopieThreadDataResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_loopie_thread_data_with_options_async(name, thread_id, request, headers, runtime)
+
     def get_optimization_project_with_options(
         self,
         agent_space: str,
@@ -6285,6 +7049,202 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_gyms_with_options_async(agent_space, request, headers, runtime)
 
+    def list_loopie_artifacts_with_options(
+        self,
+        name: str,
+        request: main_models.ListLoopieArtifactsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListLoopieArtifactsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.artifact_path):
+            query['artifactPath'] = request.artifact_path
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListLoopieArtifacts',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}/artifacts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListLoopieArtifactsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_loopie_artifacts_with_options_async(
+        self,
+        name: str,
+        request: main_models.ListLoopieArtifactsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListLoopieArtifactsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.artifact_path):
+            query['artifactPath'] = request.artifact_path
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListLoopieArtifacts',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}/artifacts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListLoopieArtifactsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_loopie_artifacts(
+        self,
+        name: str,
+        request: main_models.ListLoopieArtifactsRequest,
+    ) -> main_models.ListLoopieArtifactsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_loopie_artifacts_with_options(name, request, headers, runtime)
+
+    async def list_loopie_artifacts_async(
+        self,
+        name: str,
+        request: main_models.ListLoopieArtifactsRequest,
+    ) -> main_models.ListLoopieArtifactsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_loopie_artifacts_with_options_async(name, request, headers, runtime)
+
+    def list_loopie_threads_with_options(
+        self,
+        name: str,
+        request: main_models.ListLoopieThreadsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListLoopieThreadsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.agentspace):
+            query['agentspace'] = request.agentspace
+        if not DaraCore.is_null(request.include_mission):
+            query['includeMission'] = request.include_mission
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.object_id):
+            query['objectId'] = request.object_id
+        if not DaraCore.is_null(request.object_type):
+            query['objectType'] = request.object_type
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.thread_id):
+            query['threadId'] = request.thread_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListLoopieThreads',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}/threads',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListLoopieThreadsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_loopie_threads_with_options_async(
+        self,
+        name: str,
+        request: main_models.ListLoopieThreadsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListLoopieThreadsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.agentspace):
+            query['agentspace'] = request.agentspace
+        if not DaraCore.is_null(request.include_mission):
+            query['includeMission'] = request.include_mission
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.object_id):
+            query['objectId'] = request.object_id
+        if not DaraCore.is_null(request.object_type):
+            query['objectType'] = request.object_type
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.thread_id):
+            query['threadId'] = request.thread_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListLoopieThreads',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agents/{DaraURL.percent_encode(name)}/threads',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListLoopieThreadsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_loopie_threads(
+        self,
+        name: str,
+        request: main_models.ListLoopieThreadsRequest,
+    ) -> main_models.ListLoopieThreadsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_loopie_threads_with_options(name, request, headers, runtime)
+
+    async def list_loopie_threads_async(
+        self,
+        name: str,
+        request: main_models.ListLoopieThreadsRequest,
+    ) -> main_models.ListLoopieThreadsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_loopie_threads_with_options_async(name, request, headers, runtime)
+
     def list_optimization_projects_with_options(
         self,
         agent_space: str,
@@ -7419,6 +8379,8 @@ class Client(OpenApiClient):
     ) -> main_models.RunPipelineResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.backfill):
+            body['backfill'] = request.backfill
         if not DaraCore.is_null(request.from_time):
             body['fromTime'] = request.from_time
         if not DaraCore.is_null(request.output):
@@ -7455,6 +8417,8 @@ class Client(OpenApiClient):
     ) -> main_models.RunPipelineResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.backfill):
+            body['backfill'] = request.backfill
         if not DaraCore.is_null(request.from_time):
             body['fromTime'] = request.from_time
         if not DaraCore.is_null(request.output):

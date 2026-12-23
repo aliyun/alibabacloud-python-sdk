@@ -1,3 +1,20 @@
+2026-12-23 Version: 2.12.0
+- Support API CreateChat.
+- Support API CreateLoopieAgent.
+- Support API CreateLoopieArtifactUploadToken.
+- Support API CreateLoopieThread.
+- Support API GetLoopieAgent.
+- Support API GetLoopieArtifactDownloadUrl.
+- Support API GetLoopieThread.
+- Support API GetLoopieThreadData.
+- Support API ListLoopieArtifacts.
+- Support API ListLoopieThreads.
+- Update API GetPipelineRun: add response parameters Body.backfill.
+- Update API GetPipelineRun: add response parameters Body.backfillStats.
+- Update API RunPipeline: add request parameters body.backfill.
+- Update API RunPipeline: add response parameters Body.triggerType.
+
+
 2026-12-17 Version: 2.11.0
 - Support API CreateOptimizationProject.
 - Support API DeleteOptimizationProject.

@@ -15,15 +15,10 @@ class DataFilter(DaraModel):
         sampling_rate: int = None,
         service_names: List[str] = None,
     ):
-        # The maximum number of evaluation records. This parameter takes effect for both backfill and continuous runs. If this parameter is not specified, the backend does not apply an additional default value.
         self.max_records = max_records
-        # The single-shot input content for temporary evaluation, which is primarily used for one-shot tasks. Values are saved as strings. Object or array values are serialized into JSON strings.
         self.provided = provided
-        # The data query filter conditions that take effect together with the evaluator-level filters.query. For trace scenarios, you can specify filter expressions such as service name, environment, and tags.
         self.query = query
-        # The sampling rate percentage. Valid values: 0 to 100. A value of 0 or an unspecified value indicates no sampling. A value of 100 indicates full sampling. If the value is less than 100, random sampling is performed first, and then the maxRecords limit is applied.
         self.sampling_rate = sampling_rate
-        # The list of service names used to restrict the services involved in data filtering.
         self.service_names = service_names
 
     def validate(self):

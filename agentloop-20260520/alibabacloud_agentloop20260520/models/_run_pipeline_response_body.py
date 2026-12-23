@@ -12,6 +12,7 @@ class RunPipelineResponseBody(DaraModel):
         request_id: str = None,
         run_id: str = None,
         status: str = None,
+        trigger_type: str = None,
     ):
         # The name of the AgentSpace where the pipeline is located.
         self.agent_space_name = agent_space_name
@@ -23,6 +24,8 @@ class RunPipelineResponseBody(DaraModel):
         self.run_id = run_id
         # The current status of the run. The status is typically Pending after the run is enqueued.
         self.status = status
+        # The trigger type. A standard run returns RunOnce, and a historical backfill returns Backfill. If a retry uses the same client token, the trigger type of the original run is returned.
+        self.trigger_type = trigger_type
 
     def validate(self):
         pass
@@ -47,6 +50,9 @@ class RunPipelineResponseBody(DaraModel):
         if self.status is not None:
             result['status'] = self.status
 
+        if self.trigger_type is not None:
+            result['triggerType'] = self.trigger_type
+
         return result
 
     def from_map(self, m: dict = None):
@@ -65,6 +71,9 @@ class RunPipelineResponseBody(DaraModel):
 
         if m.get('status') is not None:
             self.status = m.get('status')
+
+        if m.get('triggerType') is not None:
+            self.trigger_type = m.get('triggerType')
 
         return self
 

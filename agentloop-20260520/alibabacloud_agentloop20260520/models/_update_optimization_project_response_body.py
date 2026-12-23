@@ -11,7 +11,7 @@ class UpdateOptimizationProjectResponseBody(DaraModel):
         project: main_models.OptimizationProject = None,
         request_id: str = None,
     ):
-        # The optimization project details.
+        # The details of the optimization project.
         self.project = project
         # The request ID.
         self.request_id = request_id

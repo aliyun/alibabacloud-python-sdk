@@ -41,6 +41,9 @@ from ._cancel_pipeline_run_response import CancelPipelineRunResponse
 from ._create_agent_space_request import CreateAgentSpaceRequest
 from ._create_agent_space_response_body import CreateAgentSpaceResponseBody
 from ._create_agent_space_response import CreateAgentSpaceResponse
+from ._create_chat_request import CreateChatRequest
+from ._create_chat_response_body import CreateChatResponseBody
+from ._create_chat_response import CreateChatResponse
 from ._create_context_store_request import CreateContextStoreRequest
 from ._create_context_store_response_body import CreateContextStoreResponseBody
 from ._create_context_store_response import CreateContextStoreResponse
@@ -71,6 +74,15 @@ from ._create_experiment_run_response import CreateExperimentRunResponse
 from ._create_gym_request import CreateGymRequest
 from ._create_gym_response_body import CreateGymResponseBody
 from ._create_gym_response import CreateGymResponse
+from ._create_loopie_agent_request import CreateLoopieAgentRequest
+from ._create_loopie_agent_response_body import CreateLoopieAgentResponseBody
+from ._create_loopie_agent_response import CreateLoopieAgentResponse
+from ._create_loopie_artifact_upload_token_request import CreateLoopieArtifactUploadTokenRequest
+from ._create_loopie_artifact_upload_token_response_body import CreateLoopieArtifactUploadTokenResponseBody
+from ._create_loopie_artifact_upload_token_response import CreateLoopieArtifactUploadTokenResponse
+from ._create_loopie_thread_request import CreateLoopieThreadRequest
+from ._create_loopie_thread_response_body import CreateLoopieThreadResponseBody
+from ._create_loopie_thread_response import CreateLoopieThreadResponse
 from ._create_multi_modal_task_request import CreateMultiModalTaskRequest
 from ._create_multi_modal_task_response_body import CreateMultiModalTaskResponseBody
 from ._create_multi_modal_task_response import CreateMultiModalTaskResponse
@@ -176,6 +188,18 @@ from ._get_experiment_run_response import GetExperimentRunResponse
 from ._get_gym_request import GetGymRequest
 from ._get_gym_response_body import GetGymResponseBody
 from ._get_gym_response import GetGymResponse
+from ._get_loopie_agent_request import GetLoopieAgentRequest
+from ._get_loopie_agent_response_body import GetLoopieAgentResponseBody
+from ._get_loopie_agent_response import GetLoopieAgentResponse
+from ._get_loopie_artifact_download_url_request import GetLoopieArtifactDownloadUrlRequest
+from ._get_loopie_artifact_download_url_response_body import GetLoopieArtifactDownloadUrlResponseBody
+from ._get_loopie_artifact_download_url_response import GetLoopieArtifactDownloadUrlResponse
+from ._get_loopie_thread_request import GetLoopieThreadRequest
+from ._get_loopie_thread_response_body import GetLoopieThreadResponseBody
+from ._get_loopie_thread_response import GetLoopieThreadResponse
+from ._get_loopie_thread_data_request import GetLoopieThreadDataRequest
+from ._get_loopie_thread_data_response_body import GetLoopieThreadDataResponseBody
+from ._get_loopie_thread_data_response import GetLoopieThreadDataResponse
 from ._get_optimization_project_request import GetOptimizationProjectRequest
 from ._get_optimization_project_response_body import GetOptimizationProjectResponseBody
 from ._get_optimization_project_response import GetOptimizationProjectResponse
@@ -238,6 +262,12 @@ from ._list_experiment_runs_response import ListExperimentRunsResponse
 from ._list_gyms_request import ListGymsRequest
 from ._list_gyms_response_body import ListGymsResponseBody
 from ._list_gyms_response import ListGymsResponse
+from ._list_loopie_artifacts_request import ListLoopieArtifactsRequest
+from ._list_loopie_artifacts_response_body import ListLoopieArtifactsResponseBody
+from ._list_loopie_artifacts_response import ListLoopieArtifactsResponse
+from ._list_loopie_threads_request import ListLoopieThreadsRequest
+from ._list_loopie_threads_response_body import ListLoopieThreadsResponseBody
+from ._list_loopie_threads_response import ListLoopieThreadsResponse
 from ._list_optimization_projects_request import ListOptimizationProjectsRequest
 from ._list_optimization_projects_response_body import ListOptimizationProjectsResponseBody
 from ._list_optimization_projects_response import ListOptimizationProjectsResponse
@@ -340,6 +370,9 @@ from ._audit_task_state import AuditTaskStateRuntimeError
 from ._gym import GymAssets
 from ._model_parameters import ModelParametersResponseFormatJsonSchema
 from ._model_parameters import ModelParametersResponseFormat
+from ._create_chat_request import CreateChatRequestMessagesContents
+from ._create_chat_request import CreateChatRequestMessages
+from ._create_chat_response_body import CreateChatResponseBodyMessages
 from ._create_context_store_request import CreateContextStoreRequestConfigAudit
 from ._create_context_store_request import CreateContextStoreRequestConfigExtractionPoliciesModel
 from ._create_context_store_request import CreateContextStoreRequestConfigExtractionPoliciesStoragePolicy
@@ -361,6 +394,7 @@ from ._create_context_store_request import CreateContextStoreRequestConfig
 from ._create_evaluator_request import CreateEvaluatorRequestSkillsFiles
 from ._create_evaluator_request import CreateEvaluatorRequestSkills
 from ._create_evaluator_skill_request import CreateEvaluatorSkillRequestFiles
+from ._create_loopie_thread_request import CreateLoopieThreadRequestVariables
 from ._create_pipeline_request import CreatePipelineRequestExecutePolicyContinuous
 from ._create_pipeline_request import CreatePipelineRequestExecutePolicyRunOnce
 from ._create_pipeline_request import CreatePipelineRequestExecutePolicyScheduled
@@ -418,6 +452,7 @@ from ._get_evaluator_response_body import GetEvaluatorResponseBodyEvaluator
 from ._get_evaluator_skill_response_body import GetEvaluatorSkillResponseBodySkillFiles
 from ._get_evaluator_skill_response_body import GetEvaluatorSkillResponseBodySkillVersions
 from ._get_evaluator_skill_response_body import GetEvaluatorSkillResponseBodySkill
+from ._get_loopie_thread_response_body import GetLoopieThreadResponseBodyVariables
 from ._get_pipeline_response_body import GetPipelineResponseBodyExecutePolicyContinuous
 from ._get_pipeline_response_body import GetPipelineResponseBodyExecutePolicyRunOnce
 from ._get_pipeline_response_body import GetPipelineResponseBodyExecutePolicyScheduled
@@ -439,6 +474,8 @@ from ._get_pipeline_response_body import GetPipelineResponseBodySourceTrajectory
 from ._get_pipeline_response_body import GetPipelineResponseBodySourceTrajectory
 from ._get_pipeline_response_body import GetPipelineResponseBodySource
 from ._get_pipeline_run_response_body import GetPipelineRunResponseBodyAsyncNodes
+from ._get_pipeline_run_response_body import GetPipelineRunResponseBodyBackfill
+from ._get_pipeline_run_response_body import GetPipelineRunResponseBodyBackfillStats
 from ._get_pipeline_run_response_body import GetPipelineRunResponseBodyNodeExecutionsInputRef
 from ._get_pipeline_run_response_body import GetPipelineRunResponseBodyNodeExecutionsOutputRef
 from ._get_pipeline_run_response_body import GetPipelineRunResponseBodyNodeExecutions
@@ -458,6 +495,9 @@ from ._list_evaluation_runs_response_body import ListEvaluationRunsResponseBodyE
 from ._list_evaluation_tasks_response_body import ListEvaluationTasksResponseBodyEvaluationTasks
 from ._list_evaluator_skills_response_body import ListEvaluatorSkillsResponseBodySkills
 from ._list_evaluators_response_body import ListEvaluatorsResponseBodyEvaluators
+from ._list_loopie_artifacts_response_body import ListLoopieArtifactsResponseBodyArtifacts
+from ._list_loopie_threads_response_body import ListLoopieThreadsResponseBodyThreadsVariables
+from ._list_loopie_threads_response_body import ListLoopieThreadsResponseBodyThreads
 from ._list_optimize_runs_response_body import ListOptimizeRunsResponseBodyOptimizeRuns
 from ._list_optimize_tasks_response_body import ListOptimizeTasksResponseBodyOptimizeTasks
 from ._list_pipeline_drafts_response_body import ListPipelineDraftsResponseBodyDrafts
@@ -494,6 +534,7 @@ from ._preview_pipeline_request import PreviewPipelineRequestSourceTrajectoryEnr
 from ._preview_pipeline_request import PreviewPipelineRequestSourceTrajectory
 from ._preview_pipeline_request import PreviewPipelineRequestSource
 from ._preview_pipeline_response_body import PreviewPipelineResponseBodyMeta
+from ._run_pipeline_request import RunPipelineRequestBackfill
 from ._run_pipeline_request import RunPipelineRequestOutput
 from ._search_context_request import SearchContextRequestScope
 from ._tag_resources_request import TagResourcesRequestTag
@@ -579,6 +620,9 @@ __all__ = [
     CreateAgentSpaceRequest,
     CreateAgentSpaceResponseBody,
     CreateAgentSpaceResponse,
+    CreateChatRequest,
+    CreateChatResponseBody,
+    CreateChatResponse,
     CreateContextStoreRequest,
     CreateContextStoreResponseBody,
     CreateContextStoreResponse,
@@ -609,6 +653,15 @@ __all__ = [
     CreateGymRequest,
     CreateGymResponseBody,
     CreateGymResponse,
+    CreateLoopieAgentRequest,
+    CreateLoopieAgentResponseBody,
+    CreateLoopieAgentResponse,
+    CreateLoopieArtifactUploadTokenRequest,
+    CreateLoopieArtifactUploadTokenResponseBody,
+    CreateLoopieArtifactUploadTokenResponse,
+    CreateLoopieThreadRequest,
+    CreateLoopieThreadResponseBody,
+    CreateLoopieThreadResponse,
     CreateMultiModalTaskRequest,
     CreateMultiModalTaskResponseBody,
     CreateMultiModalTaskResponse,
@@ -714,6 +767,18 @@ __all__ = [
     GetGymRequest,
     GetGymResponseBody,
     GetGymResponse,
+    GetLoopieAgentRequest,
+    GetLoopieAgentResponseBody,
+    GetLoopieAgentResponse,
+    GetLoopieArtifactDownloadUrlRequest,
+    GetLoopieArtifactDownloadUrlResponseBody,
+    GetLoopieArtifactDownloadUrlResponse,
+    GetLoopieThreadRequest,
+    GetLoopieThreadResponseBody,
+    GetLoopieThreadResponse,
+    GetLoopieThreadDataRequest,
+    GetLoopieThreadDataResponseBody,
+    GetLoopieThreadDataResponse,
     GetOptimizationProjectRequest,
     GetOptimizationProjectResponseBody,
     GetOptimizationProjectResponse,
@@ -776,6 +841,12 @@ __all__ = [
     ListGymsRequest,
     ListGymsResponseBody,
     ListGymsResponse,
+    ListLoopieArtifactsRequest,
+    ListLoopieArtifactsResponseBody,
+    ListLoopieArtifactsResponse,
+    ListLoopieThreadsRequest,
+    ListLoopieThreadsResponseBody,
+    ListLoopieThreadsResponse,
     ListOptimizationProjectsRequest,
     ListOptimizationProjectsResponseBody,
     ListOptimizationProjectsResponse,
@@ -878,6 +949,9 @@ __all__ = [
     GymAssets,
     ModelParametersResponseFormatJsonSchema,
     ModelParametersResponseFormat,
+    CreateChatRequestMessagesContents,
+    CreateChatRequestMessages,
+    CreateChatResponseBodyMessages,
     CreateContextStoreRequestConfigAudit,
     CreateContextStoreRequestConfigExtractionPoliciesModel,
     CreateContextStoreRequestConfigExtractionPoliciesStoragePolicy,
@@ -899,6 +973,7 @@ __all__ = [
     CreateEvaluatorRequestSkillsFiles,
     CreateEvaluatorRequestSkills,
     CreateEvaluatorSkillRequestFiles,
+    CreateLoopieThreadRequestVariables,
     CreatePipelineRequestExecutePolicyContinuous,
     CreatePipelineRequestExecutePolicyRunOnce,
     CreatePipelineRequestExecutePolicyScheduled,
@@ -956,6 +1031,7 @@ __all__ = [
     GetEvaluatorSkillResponseBodySkillFiles,
     GetEvaluatorSkillResponseBodySkillVersions,
     GetEvaluatorSkillResponseBodySkill,
+    GetLoopieThreadResponseBodyVariables,
     GetPipelineResponseBodyExecutePolicyContinuous,
     GetPipelineResponseBodyExecutePolicyRunOnce,
     GetPipelineResponseBodyExecutePolicyScheduled,
@@ -977,6 +1053,8 @@ __all__ = [
     GetPipelineResponseBodySourceTrajectory,
     GetPipelineResponseBodySource,
     GetPipelineRunResponseBodyAsyncNodes,
+    GetPipelineRunResponseBodyBackfill,
+    GetPipelineRunResponseBodyBackfillStats,
     GetPipelineRunResponseBodyNodeExecutionsInputRef,
     GetPipelineRunResponseBodyNodeExecutionsOutputRef,
     GetPipelineRunResponseBodyNodeExecutions,
@@ -996,6 +1074,9 @@ __all__ = [
     ListEvaluationTasksResponseBodyEvaluationTasks,
     ListEvaluatorSkillsResponseBodySkills,
     ListEvaluatorsResponseBodyEvaluators,
+    ListLoopieArtifactsResponseBodyArtifacts,
+    ListLoopieThreadsResponseBodyThreadsVariables,
+    ListLoopieThreadsResponseBodyThreads,
     ListOptimizeRunsResponseBodyOptimizeRuns,
     ListOptimizeTasksResponseBodyOptimizeTasks,
     ListPipelineDraftsResponseBodyDrafts,
@@ -1032,6 +1113,7 @@ __all__ = [
     PreviewPipelineRequestSourceTrajectory,
     PreviewPipelineRequestSource,
     PreviewPipelineResponseBodyMeta,
+    RunPipelineRequestBackfill,
     RunPipelineRequestOutput,
     SearchContextRequestScope,
     TagResourcesRequestTag,

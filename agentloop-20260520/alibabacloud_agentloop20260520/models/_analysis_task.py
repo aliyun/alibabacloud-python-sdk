@@ -20,25 +20,15 @@ class AnalysisTask(DaraModel):
         task_name: str = None,
         task_type: str = None,
     ):
-        # The time when the task was completed. The value is a UNIX timestamp in milliseconds.
         self.completed_at = completed_at
-        # The time when the task was created. The value is a UNIX timestamp in milliseconds.
         self.created_at = created_at
-        # The error code returned when the task fails.
         self.error_code = error_code
-        # The error message returned when the task fails.
         self.error_message = error_message
-        # The generated analysis report. This field is typically not returned by list operations.
         self.report = report
-        # The number of evaluation details selected by the user.
         self.selected_count = selected_count
-        # The status of the task. Valid values: PENDING, RUNNING, SUCCEEDED, PARTIAL_SUCCEEDED, or FAILED.
         self.status = status
-        # The ID of the analysis task.
         self.task_id = task_id
-        # The name of the analysis task.
         self.task_name = task_name
-        # The type of the analysis task.
         self.task_type = task_type
 
     def validate(self):

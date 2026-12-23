@@ -24,7 +24,7 @@ class ListPipelineRunsRequest(DaraModel):
         self.start_time = start_time
         # Filters the results by run status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled. If you do not specify this parameter, the results are not filtered by status.
         self.status = status
-        # Filters the results by trigger type. Valid values: Manual, Scheduled, and RunOnce. If you do not specify this parameter, the results are not filtered by trigger type.
+        # Filters by trigger type. Valid values: Manual, Scheduled, and RunOnce. If you do not specify this parameter, no filtering is applied.
         self.trigger_type = trigger_type
 
     def validate(self):

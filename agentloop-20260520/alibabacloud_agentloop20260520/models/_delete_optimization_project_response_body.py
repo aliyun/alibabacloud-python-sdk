@@ -10,7 +10,7 @@ class DeleteOptimizationProjectResponseBody(DaraModel):
         deleted: bool = None,
         request_id: str = None,
     ):
-        # Indicates whether the deletion operation is completed.
+        # Indicates whether the deletion operation is complete.
         self.deleted = deleted
         # The request ID.
         self.request_id = request_id

@@ -16,9 +16,9 @@ class ListOptimizationProjectsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of items per page for the current query.
+        # The maximum number of results per page for this query.
         self.max_results = max_results
-        # An empty string indicates that the last page has been reached.
+        # An empty string indicates that the last page is reached.
         self.next_token = next_token
         # The list of optimization projects.
         self.projects = projects

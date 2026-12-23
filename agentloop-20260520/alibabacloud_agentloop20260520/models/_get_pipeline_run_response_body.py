@@ -13,6 +13,8 @@ class GetPipelineRunResponseBody(DaraModel):
         agent_space_name: str = None,
         async_nodes: List[main_models.GetPipelineRunResponseBodyAsyncNodes] = None,
         attempt: int = None,
+        backfill: main_models.GetPipelineRunResponseBodyBackfill = None,
+        backfill_stats: main_models.GetPipelineRunResponseBodyBackfillStats = None,
         error_code: str = None,
         error_message: str = None,
         finish_time: str = None,
@@ -40,6 +42,10 @@ class GetPipelineRunResponseBody(DaraModel):
         self.async_nodes = async_nodes
         # The current number of retries.
         self.attempt = attempt
+        # The frozen configuration for the current backfill.
+        self.backfill = backfill
+        # The write statistics for the backfill. This applies only to backfills. It indicates the current progress during execution and may be omitted if statistics are not yet available.
+        self.backfill_stats = backfill_stats
         # The semantic error code.
         self.error_code = error_code
         # The error message.
@@ -86,7 +92,7 @@ class GetPipelineRunResponseBody(DaraModel):
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.trigger_time = trigger_time
-        # The trigger type. Valid values: Scheduled, Manual, and RunOnce.
+        # The trigger type: Scheduled, Manual, or RunOnce.
         self.trigger_type = trigger_type
 
     def validate(self):
@@ -94,6 +100,10 @@ class GetPipelineRunResponseBody(DaraModel):
             for v1 in self.async_nodes:
                  if v1:
                     v1.validate()
+        if self.backfill:
+            self.backfill.validate()
+        if self.backfill_stats:
+            self.backfill_stats.validate()
         if self.node_executions:
             for v1 in self.node_executions:
                  if v1:
@@ -116,6 +126,12 @@ class GetPipelineRunResponseBody(DaraModel):
 
         if self.attempt is not None:
             result['attempt'] = self.attempt
+
+        if self.backfill is not None:
+            result['backfill'] = self.backfill.to_map()
+
+        if self.backfill_stats is not None:
+            result['backfillStats'] = self.backfill_stats.to_map()
 
         if self.error_code is not None:
             result['errorCode'] = self.error_code
@@ -194,6 +210,14 @@ class GetPipelineRunResponseBody(DaraModel):
 
         if m.get('attempt') is not None:
             self.attempt = m.get('attempt')
+
+        if m.get('backfill') is not None:
+            temp_model = main_models.GetPipelineRunResponseBodyBackfill()
+            self.backfill = temp_model.from_map(m.get('backfill'))
+
+        if m.get('backfillStats') is not None:
+            temp_model = main_models.GetPipelineRunResponseBodyBackfillStats()
+            self.backfill_stats = temp_model.from_map(m.get('backfillStats'))
 
         if m.get('errorCode') is not None:
             self.error_code = m.get('errorCode')
@@ -712,6 +736,116 @@ class GetPipelineRunResponseBodyNodeExecutionsInputRef(DaraModel):
 
         if m.get('schemaVersion') is not None:
             self.schema_version = m.get('schemaVersion')
+
+        return self
+
+class GetPipelineRunResponseBodyBackfillStats(DaraModel):
+    def __init__(
+        self,
+        conflicts: int = None,
+        inserted: int = None,
+        skipped: int = None,
+        unconfirmed: int = None,
+        updated: int = None,
+    ):
+        # The number of records that cannot be written due to invalid business keys, multiple row matches during overwrites, or different values for the same key on the same page.
+        self.conflicts = conflicts
+        # The number of records that are confirmed to be inserted.
+        self.inserted = inserted
+        # The number of records skipped based on the policy after an existing business key is matched. This includes duplicate inputs with identical content within the same batch.
+        self.skipped = skipped
+        # The number of records whose write results cannot be confirmed. Verify the destination data first to prevent duplicate writes.
+        self.unconfirmed = unconfirmed
+        # The number of records that are confirmed to be updated. This value is 0 when the SkipExisting policy is used.
+        self.updated = updated
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.conflicts is not None:
+            result['conflicts'] = self.conflicts
+
+        if self.inserted is not None:
+            result['inserted'] = self.inserted
+
+        if self.skipped is not None:
+            result['skipped'] = self.skipped
+
+        if self.unconfirmed is not None:
+            result['unconfirmed'] = self.unconfirmed
+
+        if self.updated is not None:
+            result['updated'] = self.updated
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('conflicts') is not None:
+            self.conflicts = m.get('conflicts')
+
+        if m.get('inserted') is not None:
+            self.inserted = m.get('inserted')
+
+        if m.get('skipped') is not None:
+            self.skipped = m.get('skipped')
+
+        if m.get('unconfirmed') is not None:
+            self.unconfirmed = m.get('unconfirmed')
+
+        if m.get('updated') is not None:
+            self.updated = m.get('updated')
+
+        return self
+
+class GetPipelineRunResponseBodyBackfill(DaraModel):
+    def __init__(
+        self,
+        backfill_id: str = None,
+        key_columns: List[str] = None,
+        on_conflict: str = None,
+    ):
+        # The UUID v4 confirmed for the current run, which is shared across all windows.
+        self.backfill_id = backfill_id
+        # The business key columns used to match the source table. At least one column must be selected. Records are considered identical only if the values in all selected columns are exactly the same.
+        self.key_columns = key_columns
+        # The policy for handling business key conflicts. Valid values: SkipExisting (skips existing records) and UpdateExisting (updates changed writable columns only when the business key uniquely matches). Both policies insert missing records.
+        self.on_conflict = on_conflict
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.backfill_id is not None:
+            result['backfillId'] = self.backfill_id
+
+        if self.key_columns is not None:
+            result['keyColumns'] = self.key_columns
+
+        if self.on_conflict is not None:
+            result['onConflict'] = self.on_conflict
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('backfillId') is not None:
+            self.backfill_id = m.get('backfillId')
+
+        if m.get('keyColumns') is not None:
+            self.key_columns = m.get('keyColumns')
+
+        if m.get('onConflict') is not None:
+            self.on_conflict = m.get('onConflict')
 
         return self
 
