@@ -363,7 +363,7 @@ class InstallMcpMarketItemResponseBodyDataDeploymentConfig(DaraModel):
         proxy_configuration: main_models.InstallMcpMarketItemResponseBodyDataDeploymentConfigProxyConfiguration = None,
         runtime_configuration: main_models.InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntimeConfiguration = None,
     ):
-        # The MCP entry access control.
+        # The MCP entry point access control.
         self.access_control = access_control
         # The agent identity configuration.
         self.agent_identity_configuration = agent_identity_configuration
@@ -1470,6 +1470,8 @@ class InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfiguration(Dara
         code_package_token: str = None,
         command: List[str] = None,
         language: str = None,
+        oss_bucket_name: str = None,
+        oss_object_name: str = None,
     ):
         # The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after the presigned upload is complete.
         self.code_package_token = code_package_token
@@ -1477,6 +1479,10 @@ class InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfiguration(Dara
         self.command = command
         # The runtime environment for the code package. Valid values: python3.13, nodejs22, and java17.
         self.language = language
+        # The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. This parameter is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as is during queries. The platform does not retain a copy.
+        self.oss_bucket_name = oss_bucket_name
+        # The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or \. You must provide this parameter together with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as is during queries.
+        self.oss_object_name = oss_object_name
 
     def validate(self):
         pass
@@ -1495,6 +1501,12 @@ class InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfiguration(Dara
         if self.language is not None:
             result['language'] = self.language
 
+        if self.oss_bucket_name is not None:
+            result['ossBucketName'] = self.oss_bucket_name
+
+        if self.oss_object_name is not None:
+            result['ossObjectName'] = self.oss_object_name
+
         return result
 
     def from_map(self, m: dict = None):
@@ -1507,6 +1519,12 @@ class InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfiguration(Dara
 
         if m.get('language') is not None:
             self.language = m.get('language')
+
+        if m.get('ossBucketName') is not None:
+            self.oss_bucket_name = m.get('ossBucketName')
+
+        if m.get('ossObjectName') is not None:
+            self.oss_object_name = m.get('ossObjectName')
 
         return self
 
@@ -1572,11 +1590,11 @@ class InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl(DaraMode
         enabled: bool = None,
         mode: str = None,
     ):
-        # References an AgentCore credential when the mode is CREDENTIAL.
+        # References an AgentCore credential when mode is set to CREDENTIAL.
         self.credential_id = credential_id
-        # Specifies whether to enable entry access control.
+        # Specifies whether to enable entry point access control.
         self.enabled = enabled
-        # ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
+        # ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.
         self.mode = mode
 
     def validate(self):

@@ -132,6 +132,7 @@ class ListSkillsResponseBodyDataPageItems(DaraModel):
         self,
         biz_tags: str = None,
         description: str = None,
+        display_name: str = None,
         download_count: int = None,
         draft_mode: str = None,
         editable: bool = None,
@@ -152,6 +153,7 @@ class ListSkillsResponseBodyDataPageItems(DaraModel):
         self.biz_tags = biz_tags
         # The description.
         self.description = description
+        self.display_name = display_name
         # The total number of downloads.
         self.download_count = download_count
         # The draft mode. A value of HEAD indicates that the skill has a persistent draft. A value of VERSIONED indicates that a versioned draft is created for each edit. This is determined by the server, and the caller renders the status column accordingly.
@@ -196,6 +198,9 @@ class ListSkillsResponseBodyDataPageItems(DaraModel):
 
         if self.description is not None:
             result['description'] = self.description
+
+        if self.display_name is not None:
+            result['displayName'] = self.display_name
 
         if self.download_count is not None:
             result['downloadCount'] = self.download_count
@@ -251,6 +256,9 @@ class ListSkillsResponseBodyDataPageItems(DaraModel):
 
         if m.get('description') is not None:
             self.description = m.get('description')
+
+        if m.get('displayName') is not None:
+            self.display_name = m.get('displayName')
 
         if m.get('downloadCount') is not None:
             self.download_count = m.get('downloadCount')

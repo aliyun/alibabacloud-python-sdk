@@ -48,19 +48,19 @@ class UpdateIdentityProviderRequestBody(DaraModel):
         sync_enabled: bool = None,
         sync_scope: main_models.UpdateIdentityProviderRequestBodySyncScope = None,
     ):
-        # Do not pass true during CustomSSO initialization. A valid SAML configuration must be saved before enabling. Disabling it does not delete the configuration. In the event of an asynchronous failure, this expected value does not indicate that it has taken effect upstream.
+        # Specifies whether to allow members to log on through the configured identity provider. Before you enable CustomSSO, you must save a valid SAML or OIDC configuration. Disabling logon retains the existing configuration and does not disable SCIM synchronization. If an asynchronous failure occurs, this expected value does not indicate that the change has taken effect on the upstream side.
         self.login_enabled = login_enabled
-        # The vendor configurations for DingTalk and Feishu support partial updates: omitted fields retain their saved values, and submitted values cannot be null, empty strings, or blank strings. The complete configuration is verified after merging. CustomSSO updates use protocol and saml, and do not accept this field. The return value does not contain vendor keys.
+        # The vendor configurations for DingTalk, Lark, and WeCom support partial updates. Omitted fields retain the saved values. The submitted values must not be null, empty strings, or blank strings. The complete configuration is verified after merging. CustomSSO updates use the protocol and the corresponding saml or oidc configuration and do not accept this field. The response does not contain vendor keys.
         self.metadata = metadata
-        # Accepted only by CustomSSO and mutually exclusive with SAML. Submit the complete public configuration. If credentials are omitted, the existing values are retained. New values replace the existing ones. Blank and masked values cannot be used as credentials.
+        # The OIDC logon configuration for CustomSSO, which is mutually exclusive with the saml configuration. It is used to configure an external IdP and does not carry SCIM user synchronization. The client secret and private key are used only as sensitive input and are not echoed in the response.
         self.oidc = oidc
-        # The logon protocol for CustomSSO. Currently, only SAML is supported. You can pass SAML when saving the SAML configuration. You can omit this parameter if you only modify loginEnabled. DingTalk and Feishu do not accept this field.
+        # The logon protocol for CustomSSO. Valid values: SAML and OIDC. When you submit the protocol configuration, use the protocol value corresponding to saml or oidc. You can omit this parameter if you only modify loginEnabled. DingTalk and Lark do not accept this field.
         self.protocol = protocol
         # The SAML configuration for CustomSSO. Choose either metadataXml or the four manually entered fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Feishu do not accept this field.
         self.saml = saml
-        # Specifies whether to enable incremental synchronization for subsequent address book change events of DingTalk or Feishu. If not passed, the original value is retained. It does not control the initial synchronization or manual synchronization. CustomSSO does not accept this field. You must use UpdateIdentityProviderSCIM.
+        # Specifies whether to enable address book synchronization. If you omit this parameter, the original value is retained. For DingTalk and Lark, this switch controls the incremental synchronization of subsequent address book change events. For WeCom, enabling this switch for the first time triggers a full synchronization. To receive subsequent incremental events, you must configure address book callbacks. CustomSSO does not accept this field. You must use UpdateIdentityProviderSCIM.
         self.sync_enabled = sync_enabled
-        # Follows the definition of the department-based synchronization scope. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically execute full synchronization.
+        # Only DingTalk and Lark support setting the synchronization scope. Omit this field for WeCom. If you omit this parameter or pass null during an update, the original scope is retained. Saving the scope does not automatically perform a full synchronization.
         self.sync_scope = sync_scope
 
     def validate(self):
@@ -248,31 +248,31 @@ class UpdateIdentityProviderRequestBodyOidc(DaraModel):
         token_endpoint: str = None,
         userinfo_endpoint: str = None,
     ):
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The authorization endpoint.
         self.authorization_endpoint = authorization_endpoint
-        # The default value is client_secret_post. If the value is none, PKCE must be enabled.
+        # The client authentication method.
         self.client_auth_method = client_auth_method
-        # The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
+        # The client ID of the external IdP.
         self.client_id = client_id
-        # The private key required for private_key_jwt authentication. If omitted during an update, the original value is retained. The value is not echoed in the response.
+        # The external client private key.
         self.client_private_key = client_private_key
-        # Required for post or basic authentication. If omitted during an update, the original value is retained. Blank or fully asterisk-masked values are not accepted. The value is not echoed in the response.
+        # The external client secret.
         self.client_secret = client_secret
-        # The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.
+        # The OIDC Discovery URL.
         self.discovery_endpoint = discovery_endpoint
-        # The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
+        # OIDC Issuer
         self.issuer = issuer
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The JWKS URL.
         self.jwks_uri = jwks_uri
-        # Specifies whether PKCE is enabled. The default value is true. This parameter must be set to true when no client authentication is used.
+        # Specifies whether to enable PKCE.
         self.pkce_required = pkce_required
-        # The array of strings. It must include openid. The default values are openid, profile, and email.
+        # OIDC Scopes
         self.scopes = scopes
-        # The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, while oidcConfiguration returns the actual upstream value, which may be empty.
+        # The name of the ID token claim used to associate an OIDC logon user with an existing synchronized user. The value of this claim should be consistent with the externalId of the SCIM user. For example, Microsoft Entra ID can use oid and map the SCIM externalId to the objectId of the user.
         self.sso_mapping_claim = sso_mapping_claim
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The token endpoint.
         self.token_endpoint = token_endpoint
-        # The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.
+        # The UserInfo endpoint.
         self.userinfo_endpoint = userinfo_endpoint
 
     def validate(self):
@@ -382,7 +382,7 @@ class UpdateIdentityProviderRequestBodyMetadata(DaraModel):
         proxy_url: str = None,
         verification_token: str = None,
     ):
-        # The self-built application identifier used by WeCom. The merged WeCom configuration must contain this item. If omitted, the saved value is retained.
+        # The AgentId on the details page of the WeCom self-built application. Pass it as a string. If you omit this parameter, the saved value is used.
         self.agent_id = agent_id
         # The Feishu App ID. It can be omitted during an update to retain the saved value. The merged Feishu configuration of the old and new values must contain this item.
         self.app_id = app_id
@@ -390,17 +390,17 @@ class UpdateIdentityProviderRequestBodyMetadata(DaraModel):
         self.app_key = app_key
         # The vendor application secret. If omitted during an update, the saved value is retained. You can submit this field separately to update the secret. The explicit value cannot be empty. It is sensitive input and is not echoed in the response.
         self.app_secret = app_secret
-        # The signature verification token for the WeCom address book event server. When WeCom incremental synchronization is enabled, the merged configuration must contain this item. If omitted, the saved value is retained. It is sensitive input and is not echoed in the response.
+        # When you configure incremental synchronization, enter the token of the WeCom address book event receiving server to verify the callback signature. If you omit this parameter, the saved value is used. The response does not echo this value.
         self.callback_token = callback_token
-        # The secret for WeCom address book synchronization. The merged WeCom configuration must contain this item. If omitted, the saved value is retained. It is sensitive input and is not echoed in the response.
+        # The secret in "Management Tools > Address Book Synchronization" of WeCom. Configure it separately from the secret of the self-built application. If you omit this parameter, the saved value is used. The response does not echo this value.
         self.contact_sync_secret = contact_sync_secret
-        # The DingTalk enterprise CorpId. It can be omitted during an update to retain the saved value. The merged DingTalk configuration of the old and new values must contain this item.
+        # The enterprise ID of DingTalk or WeCom. If you omit this parameter, the saved value is used. The merged configuration must include this field.
         self.corp_id = corp_id
-        # The 43-character message encryption key for the WeCom address book event server. When WeCom incremental synchronization is enabled, the merged configuration must contain this item. If omitted, the saved value is retained. It is sensitive input and is not echoed in the response.
+        # When you configure incremental synchronization, enter the 43-character EncodingAESKey in the same server configuration to decrypt callback messages. If you omit this parameter, the saved value is used. The response does not echo this value.
         self.encoding_aes_key = encoding_aes_key
         # Required when synchronization is enabled for DingTalk and Feishu. It is sensitive input and is unrelated to the SCIM token.
         self.encrypt_key = encrypt_key
-        # The HTTP or HTTPS URL of the customer\"s self-built proxy, which is used to call the WeCom API. The merged WeCom configuration must contain this item. If omitted, the saved value is retained.
+        # The HTTP or HTTPS base URL used to proxy WeCom API requests. Use HTTPS, such as https://proxy.example.com. Do not enter the address book callback path. If you omit this parameter, the saved value is used.
         self.proxy_url = proxy_url
         # Required when synchronization is enabled for DingTalk and Feishu. It is sensitive input and is unrelated to the SCIM token.
         self.verification_token = verification_token

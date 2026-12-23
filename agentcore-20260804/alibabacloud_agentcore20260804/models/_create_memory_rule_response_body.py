@@ -119,7 +119,7 @@ class CreateMemoryRuleResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.strategy = strategy
-        # Returns all custom conditions after default values are populated. Extraction is triggered when any condition is met. This field is not returned when the system default policy is used.
+        # The configured custom trigger conditions. This field is not returned when the system default policy is used.
         self.trigger = trigger
         # The last update time in RFC 3339 format with time zone.
         # 
@@ -206,11 +206,11 @@ class CreateMemoryRuleResponseBodyDataTrigger(DaraModel):
         message_count: int = None,
         token_count: int = None,
     ):
-        # Timing starts when the server receives the earliest pending message in the same session, and extraction is triggered when the specified interval is reached. Subsequent messages do not reset the timer. Extraction is not triggered when there are no pending messages. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.
+        # Triggers extraction after a specified time elapses from the first new message in the same session. Valid values: 10 to 3000 seconds.
         self.interval_seconds = interval_seconds
-        # Extraction is triggered when the cumulative number of pending messages in the same session reaches this threshold. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.
+        # Triggers extraction when the cumulative number of new messages in the same session reaches the specified threshold. Valid values: 1 to 50.
         self.message_count = message_count
-        # Extraction is triggered when the cumulative number of tokens in the text of pending messages in the same session reaches this threshold. Valid values: 100 to 500,000. Default value: 5,000.
+        # Triggers extraction when the cumulative token count of new messages in the same session reaches the specified threshold. Valid values: 100 to 500000. If the message count is not configured, extraction is also triggered when the cumulative number of messages reaches 100.
         self.token_count = token_count
 
     def validate(self):

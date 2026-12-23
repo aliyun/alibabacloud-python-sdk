@@ -1,3 +1,36 @@
+2026-12-23 Version: 3.12.0
+- Support API UpdateSkillMeta.
+- Update API ConvertMcpToFreeEdit: add response parameters Body.data.deploymentConfig.codeConfiguration.ossBucketName.
+- Update API ConvertMcpToFreeEdit: add response parameters Body.data.deploymentConfig.codeConfiguration.ossObjectName.
+- Update API CreateManagedAgent: add request parameters body.memory.
+- Update API CreateManagedAgent: add response parameters Body.data.memory.
+- Update API CreateMcp: add request parameters body.deploymentConfig.codeConfiguration.ossBucketName.
+- Update API CreateMcp: add request parameters body.deploymentConfig.codeConfiguration.ossObjectName.
+- Update API CreateMcp: add response parameters Body.data.deploymentConfig.codeConfiguration.ossBucketName.
+- Update API CreateMcp: add response parameters Body.data.deploymentConfig.codeConfiguration.ossObjectName.
+- Update API CreateSkillDraft: add request parameters body.displayName.
+- Update API GetManagedAgent: add response parameters Body.data.memory.
+- Update API GetMcp: add response parameters Body.data.deploymentConfig.codeConfiguration.ossBucketName.
+- Update API GetMcp: add response parameters Body.data.deploymentConfig.codeConfiguration.ossObjectName.
+- Update API GetSkillDetail: add response parameters Body.data.displayName.
+- Update API InstallMcpMarketItem: add request parameters body.deploymentConfig.codeConfiguration.ossBucketName.
+- Update API InstallMcpMarketItem: add request parameters body.deploymentConfig.codeConfiguration.ossObjectName.
+- Update API InstallMcpMarketItem: add response parameters Body.data.deploymentConfig.codeConfiguration.ossBucketName.
+- Update API InstallMcpMarketItem: add response parameters Body.data.deploymentConfig.codeConfiguration.ossObjectName.
+- Update API ListMcps: add response parameters Body.items.$.deploymentConfig.codeConfiguration.ossBucketName.
+- Update API ListMcps: add response parameters Body.items.$.deploymentConfig.codeConfiguration.ossObjectName.
+- Update API ListSkills: add response parameters Body.data.pageItems.$.displayName.
+- Update API UpdateManagedAgent: add request parameters body.memory.
+- Update API UpdateManagedAgent: add response parameters Body.data.memory.
+- Update API UpdateMcp: add request parameters body.deploymentConfig.codeConfiguration.ossBucketName.
+- Update API UpdateMcp: add request parameters body.deploymentConfig.codeConfiguration.ossObjectName.
+- Update API UpdateMcpTemplateConfig: add request parameters body.deploymentConfig.codeConfiguration.ossBucketName.
+- Update API UpdateMcpTemplateConfig: add request parameters body.deploymentConfig.codeConfiguration.ossObjectName.
+- Update API UpdateMcpTemplateConfig: add response parameters Body.data.deploymentConfig.codeConfiguration.ossBucketName.
+- Update API UpdateMcpTemplateConfig: add response parameters Body.data.deploymentConfig.codeConfiguration.ossObjectName.
+- Update API UploadSkillViaOss: add request parameters body.displayName.
+
+
 2026-12-18 Version: 3.11.2
 - Update API CreateIdentityProvider: add request parameters body.metadata.agentId.
 - Update API CreateIdentityProvider: add request parameters body.metadata.callbackToken.

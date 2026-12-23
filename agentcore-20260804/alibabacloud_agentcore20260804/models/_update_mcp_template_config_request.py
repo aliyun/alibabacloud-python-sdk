@@ -144,7 +144,7 @@ class UpdateMcpTemplateConfigRequestBodyDeploymentConfig(DaraModel):
         proxy_configuration: main_models.UpdateMcpTemplateConfigRequestBodyDeploymentConfigProxyConfiguration = None,
         runtime_configuration: main_models.UpdateMcpTemplateConfigRequestBodyDeploymentConfigRuntimeConfiguration = None,
     ):
-        # The MCP ingress access control.
+        # The MCP entry point access control.
         self.access_control = access_control
         # The Agent Identity configuration.
         self.agent_identity_configuration = agent_identity_configuration
@@ -1248,6 +1248,8 @@ class UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration(DaraMo
         code_package_token: str = None,
         command: List[str] = None,
         language: str = None,
+        oss_bucket_name: str = None,
+        oss_object_name: str = None,
     ):
         # The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after a presigned upload is completed.
         self.code_package_token = code_package_token
@@ -1255,6 +1257,10 @@ class UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration(DaraMo
         self.command = command
         # The runtime environment for the code package, such as python3.13, nodejs22, or java17.
         self.language = language
+        # The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. It is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries, and the platform does not store a copy.
+        self.oss_bucket_name = oss_bucket_name
+        # The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and must not start with / or \. You must provide this parameter together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries.
+        self.oss_object_name = oss_object_name
 
     def validate(self):
         pass
@@ -1273,6 +1279,12 @@ class UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration(DaraMo
         if self.language is not None:
             result['language'] = self.language
 
+        if self.oss_bucket_name is not None:
+            result['ossBucketName'] = self.oss_bucket_name
+
+        if self.oss_object_name is not None:
+            result['ossObjectName'] = self.oss_object_name
+
         return result
 
     def from_map(self, m: dict = None):
@@ -1285,6 +1297,12 @@ class UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration(DaraMo
 
         if m.get('language') is not None:
             self.language = m.get('language')
+
+        if m.get('ossBucketName') is not None:
+            self.oss_bucket_name = m.get('ossBucketName')
+
+        if m.get('ossObjectName') is not None:
+            self.oss_object_name = m.get('ossObjectName')
 
         return self
 
@@ -1350,11 +1368,11 @@ class UpdateMcpTemplateConfigRequestBodyDeploymentConfigAccessControl(DaraModel)
         enabled: bool = None,
         mode: str = None,
     ):
-        # The AgentCore credential referenced when the mode is set to CREDENTIAL.
+        # The ID of the AgentCore credential referenced when mode is set to CREDENTIAL.
         self.credential_id = credential_id
-        # Specifies whether to enable ingress access control.
+        # Specifies whether to enable entry point access control.
         self.enabled = enabled
-        # The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication using AgentCore access credentials.
+        # The access control mode. Valid values: ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
         self.mode = mode
 
     def validate(self):

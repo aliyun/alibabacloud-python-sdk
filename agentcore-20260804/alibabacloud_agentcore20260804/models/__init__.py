@@ -761,6 +761,10 @@ from ._update_skill_labels_request import UpdateSkillLabelsRequest
 from ._update_skill_labels_shrink_request import UpdateSkillLabelsShrinkRequest
 from ._update_skill_labels_response_body import UpdateSkillLabelsResponseBody
 from ._update_skill_labels_response import UpdateSkillLabelsResponse
+from ._update_skill_meta_request import UpdateSkillMetaRequest
+from ._update_skill_meta_shrink_request import UpdateSkillMetaShrinkRequest
+from ._update_skill_meta_response_body import UpdateSkillMetaResponseBody
+from ._update_skill_meta_response import UpdateSkillMetaResponse
 from ._update_skill_scope_request import UpdateSkillScopeRequest
 from ._update_skill_scope_shrink_request import UpdateSkillScopeShrinkRequest
 from ._update_skill_scope_response_body import UpdateSkillScopeResponseBody
@@ -1040,6 +1044,9 @@ from ._create_managed_agent_request import CreateManagedAgentRequestBodyHarnessC
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyHarness
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyHitlAskUser
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyHitl
+from ._create_managed_agent_request import CreateManagedAgentRequestBodyMemoryScopeMapping
+from ._create_managed_agent_request import CreateManagedAgentRequestBodyMemoryScope
+from ._create_managed_agent_request import CreateManagedAgentRequestBodyMemory
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyModelQuota
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyModel
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyNetworkAccessInternet
@@ -1073,6 +1080,9 @@ from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyD
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataHarness
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataHitlAskUser
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataHitl
+from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataMemoryScopeMapping
+from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataMemoryScope
+from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataMemory
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataModelQuota
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataModel
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataNetworkAccessInternet
@@ -1391,6 +1401,9 @@ from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataHar
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataHarness
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataHitlAskUser
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataHitl
+from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataMemoryScopeMapping
+from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataMemoryScope
+from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataMemory
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataModelQuota
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataModel
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataNetworkAccessInternet
@@ -1931,6 +1944,9 @@ from ._update_managed_agent_request import UpdateManagedAgentRequestBodyHarnessC
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyHarness
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyHitlAskUser
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyHitl
+from ._update_managed_agent_request import UpdateManagedAgentRequestBodyMemoryScopeMapping
+from ._update_managed_agent_request import UpdateManagedAgentRequestBodyMemoryScope
+from ._update_managed_agent_request import UpdateManagedAgentRequestBodyMemory
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyModelQuota
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyModel
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyNetworkAccessInternet
@@ -1964,6 +1980,9 @@ from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyD
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataHarness
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataHitlAskUser
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataHitl
+from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataMemoryScopeMapping
+from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataMemoryScope
+from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataMemory
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataModelQuota
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataModel
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataNetworkAccessInternet
@@ -2108,6 +2127,7 @@ from ._update_service_endpoint_response_body import UpdateServiceEndpointRespons
 from ._update_service_endpoint_response_body import UpdateServiceEndpointResponseBodyData
 from ._update_skill_biz_tags_request import UpdateSkillBizTagsRequestBody
 from ._update_skill_labels_request import UpdateSkillLabelsRequestBody
+from ._update_skill_meta_request import UpdateSkillMetaRequestBody
 from ._update_skill_scope_request import UpdateSkillScopeRequestBody
 from ._update_team_request import UpdateTeamRequestBodyAgents
 from ._update_team_request import UpdateTeamRequestBodyUsers
@@ -2904,6 +2924,10 @@ __all__ = [
     UpdateSkillLabelsShrinkRequest,
     UpdateSkillLabelsResponseBody,
     UpdateSkillLabelsResponse,
+    UpdateSkillMetaRequest,
+    UpdateSkillMetaShrinkRequest,
+    UpdateSkillMetaResponseBody,
+    UpdateSkillMetaResponse,
     UpdateSkillScopeRequest,
     UpdateSkillScopeShrinkRequest,
     UpdateSkillScopeResponseBody,
@@ -3183,6 +3207,9 @@ __all__ = [
     CreateManagedAgentRequestBodyHarness,
     CreateManagedAgentRequestBodyHitlAskUser,
     CreateManagedAgentRequestBodyHitl,
+    CreateManagedAgentRequestBodyMemoryScopeMapping,
+    CreateManagedAgentRequestBodyMemoryScope,
+    CreateManagedAgentRequestBodyMemory,
     CreateManagedAgentRequestBodyModelQuota,
     CreateManagedAgentRequestBodyModel,
     CreateManagedAgentRequestBodyNetworkAccessInternet,
@@ -3216,6 +3243,9 @@ __all__ = [
     CreateManagedAgentResponseBodyDataHarness,
     CreateManagedAgentResponseBodyDataHitlAskUser,
     CreateManagedAgentResponseBodyDataHitl,
+    CreateManagedAgentResponseBodyDataMemoryScopeMapping,
+    CreateManagedAgentResponseBodyDataMemoryScope,
+    CreateManagedAgentResponseBodyDataMemory,
     CreateManagedAgentResponseBodyDataModelQuota,
     CreateManagedAgentResponseBodyDataModel,
     CreateManagedAgentResponseBodyDataNetworkAccessInternet,
@@ -3534,6 +3564,9 @@ __all__ = [
     GetManagedAgentResponseBodyDataHarness,
     GetManagedAgentResponseBodyDataHitlAskUser,
     GetManagedAgentResponseBodyDataHitl,
+    GetManagedAgentResponseBodyDataMemoryScopeMapping,
+    GetManagedAgentResponseBodyDataMemoryScope,
+    GetManagedAgentResponseBodyDataMemory,
     GetManagedAgentResponseBodyDataModelQuota,
     GetManagedAgentResponseBodyDataModel,
     GetManagedAgentResponseBodyDataNetworkAccessInternet,
@@ -4074,6 +4107,9 @@ __all__ = [
     UpdateManagedAgentRequestBodyHarness,
     UpdateManagedAgentRequestBodyHitlAskUser,
     UpdateManagedAgentRequestBodyHitl,
+    UpdateManagedAgentRequestBodyMemoryScopeMapping,
+    UpdateManagedAgentRequestBodyMemoryScope,
+    UpdateManagedAgentRequestBodyMemory,
     UpdateManagedAgentRequestBodyModelQuota,
     UpdateManagedAgentRequestBodyModel,
     UpdateManagedAgentRequestBodyNetworkAccessInternet,
@@ -4107,6 +4143,9 @@ __all__ = [
     UpdateManagedAgentResponseBodyDataHarness,
     UpdateManagedAgentResponseBodyDataHitlAskUser,
     UpdateManagedAgentResponseBodyDataHitl,
+    UpdateManagedAgentResponseBodyDataMemoryScopeMapping,
+    UpdateManagedAgentResponseBodyDataMemoryScope,
+    UpdateManagedAgentResponseBodyDataMemory,
     UpdateManagedAgentResponseBodyDataModelQuota,
     UpdateManagedAgentResponseBodyDataModel,
     UpdateManagedAgentResponseBodyDataNetworkAccessInternet,
@@ -4251,6 +4290,7 @@ __all__ = [
     UpdateServiceEndpointResponseBodyData,
     UpdateSkillBizTagsRequestBody,
     UpdateSkillLabelsRequestBody,
+    UpdateSkillMetaRequestBody,
     UpdateSkillScopeRequestBody,
     UpdateTeamRequestBodyAgents,
     UpdateTeamRequestBodyUsers,

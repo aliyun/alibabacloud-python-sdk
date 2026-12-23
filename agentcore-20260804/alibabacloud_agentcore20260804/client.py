@@ -19849,6 +19849,98 @@ class Client(OpenApiClient):
         headers = {}
         return await self.update_skill_labels_with_options_async(workspace_id, skill_name, request, headers, runtime)
 
+    def update_skill_meta_with_options(
+        self,
+        workspace_id: str,
+        skill_name: str,
+        tmp_req: main_models.UpdateSkillMetaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSkillMetaResponse:
+        tmp_req.validate()
+        request = main_models.UpdateSkillMetaShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSkillMeta',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/skills/{DaraURL.percent_encode(skill_name)}/meta',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSkillMetaResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_skill_meta_with_options_async(
+        self,
+        workspace_id: str,
+        skill_name: str,
+        tmp_req: main_models.UpdateSkillMetaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSkillMetaResponse:
+        tmp_req.validate()
+        request = main_models.UpdateSkillMetaShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSkillMeta',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/skills/{DaraURL.percent_encode(skill_name)}/meta',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSkillMetaResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_skill_meta(
+        self,
+        workspace_id: str,
+        skill_name: str,
+        request: main_models.UpdateSkillMetaRequest,
+    ) -> main_models.UpdateSkillMetaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_skill_meta_with_options(workspace_id, skill_name, request, headers, runtime)
+
+    async def update_skill_meta_async(
+        self,
+        workspace_id: str,
+        skill_name: str,
+        request: main_models.UpdateSkillMetaRequest,
+    ) -> main_models.UpdateSkillMetaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_skill_meta_with_options_async(workspace_id, skill_name, request, headers, runtime)
+
     def update_skill_scope_with_options(
         self,
         workspace_id: str,

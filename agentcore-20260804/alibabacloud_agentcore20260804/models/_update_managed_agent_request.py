@@ -58,6 +58,7 @@ class UpdateManagedAgentRequestBody(DaraModel):
         harness: main_models.UpdateManagedAgentRequestBodyHarness = None,
         hitl: main_models.UpdateManagedAgentRequestBodyHitl = None,
         instruction: str = None,
+        memory: main_models.UpdateManagedAgentRequestBodyMemory = None,
         model: main_models.UpdateManagedAgentRequestBodyModel = None,
         name: str = None,
         network: main_models.UpdateManagedAgentRequestBodyNetwork = None,
@@ -87,6 +88,8 @@ class UpdateManagedAgentRequestBody(DaraModel):
         self.hitl = hitl
         # The agent instructions used to guide the behavior of the agent.
         self.instruction = instruction
+        # 可选的记忆范围配置（memory.scope）。省略整个 memory 字段保留原配置；传入 memory.scope 整体替换记忆范围策略与映射；显式传 memory:null 清除该配置。
+        self.memory = memory
         # The model configuration.
         self.model = model
         # The name of the managed Harness agent.
@@ -121,6 +124,8 @@ class UpdateManagedAgentRequestBody(DaraModel):
             self.harness.validate()
         if self.hitl:
             self.hitl.validate()
+        if self.memory:
+            self.memory.validate()
         if self.model:
             self.model.validate()
         if self.network:
@@ -183,6 +188,9 @@ class UpdateManagedAgentRequestBody(DaraModel):
 
         if self.instruction is not None:
             result['instruction'] = self.instruction
+
+        if self.memory is not None:
+            result['memory'] = self.memory.to_map()
 
         if self.model is not None:
             result['model'] = self.model.to_map()
@@ -261,6 +269,10 @@ class UpdateManagedAgentRequestBody(DaraModel):
 
         if m.get('instruction') is not None:
             self.instruction = m.get('instruction')
+
+        if m.get('memory') is not None:
+            temp_model = main_models.UpdateManagedAgentRequestBodyMemory()
+            self.memory = temp_model.from_map(m.get('memory'))
 
         if m.get('model') is not None:
             temp_model = main_models.UpdateManagedAgentRequestBodyModel()
@@ -1115,6 +1127,130 @@ class UpdateManagedAgentRequestBodyModelQuota(DaraModel):
 
         if m.get('usageLimit') is not None:
             self.usage_limit = m.get('usageLimit')
+
+        return self
+
+class UpdateManagedAgentRequestBodyMemory(DaraModel):
+    def __init__(
+        self,
+        scope: main_models.UpdateManagedAgentRequestBodyMemoryScope = None,
+    ):
+        # 托管智能体的记忆范围配置，投影输出到 agent.yaml 的 spec.memory.scope。
+        self.scope = scope
+
+    def validate(self):
+        if self.scope:
+            self.scope.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.scope is not None:
+            result['scope'] = self.scope.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('scope') is not None:
+            temp_model = main_models.UpdateManagedAgentRequestBodyMemoryScope()
+            self.scope = temp_model.from_map(m.get('scope'))
+
+        return self
+
+class UpdateManagedAgentRequestBodyMemoryScope(DaraModel):
+    def __init__(
+        self,
+        mapping: main_models.UpdateManagedAgentRequestBodyMemoryScopeMapping = None,
+        mode: str = None,
+    ):
+        # 仅在 mode 为 custom_mapping 时有效（其他模式包括 custom 禁止传入）。通过单值 JSONPath 从请求体提取 agentId、userId、teamId（sessionId 为预留字段，当前运行时不消费，由系统自动管理）；省略、传 null 或 {} 时按 none 默认模式处理。
+        self.mapping = mapping
+        # 记忆范围策略模式，支持 none（默认模式）、agent_identity（用户认证）、appflow（IM 集成）、custom（显式传参）、custom_mapping（参数指定）。
+        self.mode = mode
+
+    def validate(self):
+        if self.mapping:
+            self.mapping.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.mapping is not None:
+            result['mapping'] = self.mapping.to_map()
+
+        if self.mode is not None:
+            result['mode'] = self.mode
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('mapping') is not None:
+            temp_model = main_models.UpdateManagedAgentRequestBodyMemoryScopeMapping()
+            self.mapping = temp_model.from_map(m.get('mapping'))
+
+        if m.get('mode') is not None:
+            self.mode = m.get('mode')
+
+        return self
+
+class UpdateManagedAgentRequestBodyMemoryScopeMapping(DaraModel):
+    def __init__(
+        self,
+        agent_id: str = None,
+        session_id: str = None,
+        team_id: str = None,
+        user_id: str = None,
+    ):
+        # 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 agentId；未配置或未命中时省略。
+        self.agent_id = agent_id
+        # 预留字段，当前运行时不消费（sessionId 由系统自动管理）。可选的单值 JSONPath（以 $ 开头，≤ 256 字节）；控制面校验格式并保留存储与返回，不投影到运行时配置。
+        self.session_id = session_id
+        # 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 teamId；未配置或未命中时省略。
+        self.team_id = team_id
+        # 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 userId；未配置或未命中时省略。
+        self.user_id = user_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.agent_id is not None:
+            result['agentId'] = self.agent_id
+
+        if self.session_id is not None:
+            result['sessionId'] = self.session_id
+
+        if self.team_id is not None:
+            result['teamId'] = self.team_id
+
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('agentId') is not None:
+            self.agent_id = m.get('agentId')
+
+        if m.get('sessionId') is not None:
+            self.session_id = m.get('sessionId')
+
+        if m.get('teamId') is not None:
+            self.team_id = m.get('teamId')
+
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
 
         return self
 

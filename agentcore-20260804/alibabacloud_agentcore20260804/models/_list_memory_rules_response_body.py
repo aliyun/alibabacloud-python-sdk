@@ -154,7 +154,7 @@ class ListMemoryRulesResponseBodyItems(DaraModel):
         # 
         # This parameter is required.
         self.strategy = strategy
-        # The custom conditions with default values filled in. Extraction is triggered when any condition is met. This field is not returned when the system default strategy is used.
+        # The custom trigger conditions set in Settings. This field is not returned when the system default policy is used.
         self.trigger = trigger
         # The time when the rule was last updated. The time is displayed in the RFC 3339 format with a time zone.
         # 
@@ -241,11 +241,11 @@ class ListMemoryRulesResponseBodyItemsTrigger(DaraModel):
         message_count: int = None,
         token_count: int = None,
     ):
-        # The time interval for triggering extraction. Timing starts when the server receives the earliest message to be extracted in the same session, and extraction is triggered when the specified interval is reached. Subsequent messages do not reset the timer. Extraction is not triggered when there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value for custom settings: 20.
+        # Triggers extraction after a specified duration elapses, starting from the first new message in the same session. Valid values: 10 to 3,000 seconds.
         self.interval_seconds = interval_seconds
-        # The threshold for the number of messages to be extracted in the same session. Extraction is triggered when the cumulative number of messages reaches this value. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value for custom settings: 6.
+        # Triggers extraction when the cumulative number of new messages in the same session reaches the specified count. Valid values: 1 to 50.
         self.message_count = message_count
-        # The threshold for the number of tokens in the text of messages to be extracted in the same session. Extraction is triggered when the cumulative number of tokens reaches this value. Valid values: 100 to 500,000. Default value for custom settings: 5,000.
+        # Triggers extraction when the cumulative number of tokens in the text of new messages within the same session reaches the specified threshold. Valid values: 100 to 500,000. If the message count is not configured, extraction is also triggered after 100 messages accumulate.
         self.token_count = token_count
 
     def validate(self):

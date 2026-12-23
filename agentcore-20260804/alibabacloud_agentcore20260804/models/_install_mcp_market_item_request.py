@@ -180,7 +180,7 @@ class InstallMcpMarketItemRequestBodyDeploymentConfig(DaraModel):
         proxy_configuration: main_models.InstallMcpMarketItemRequestBodyDeploymentConfigProxyConfiguration = None,
         runtime_configuration: main_models.InstallMcpMarketItemRequestBodyDeploymentConfigRuntimeConfiguration = None,
     ):
-        # The MCP entry access control.
+        # The MCP entry point access control.
         self.access_control = access_control
         # The agent identity configuration.
         self.agent_identity_configuration = agent_identity_configuration
@@ -1288,6 +1288,8 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration(DaraModel
         code_package_url: str = None,
         command: List[str] = None,
         language: str = None,
+        oss_bucket_name: str = None,
+        oss_object_name: str = None,
     ):
         # The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create a code deployment after a presigned upload is completed. This parameter and CodePackageUrl are mutually exclusive.
         self.code_package_token = code_package_token
@@ -1297,6 +1299,10 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration(DaraModel
         self.command = command
         # The runtime environment for the code package. Valid values: python3.13, nodejs22, and java17.
         self.language = language
+        # The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. This parameter is mutually exclusive with codePackageToken and codePackageUrl. Function Compute directly pulls the package for deployment, and the platform does not retain a copy.
+        self.oss_bucket_name = oss_bucket_name
+        # The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or \. You must provide this parameter together with ossBucketName.
+        self.oss_object_name = oss_object_name
 
     def validate(self):
         pass
@@ -1318,6 +1324,12 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration(DaraModel
         if self.language is not None:
             result['language'] = self.language
 
+        if self.oss_bucket_name is not None:
+            result['ossBucketName'] = self.oss_bucket_name
+
+        if self.oss_object_name is not None:
+            result['ossObjectName'] = self.oss_object_name
+
         return result
 
     def from_map(self, m: dict = None):
@@ -1333,6 +1345,12 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration(DaraModel
 
         if m.get('language') is not None:
             self.language = m.get('language')
+
+        if m.get('ossBucketName') is not None:
+            self.oss_bucket_name = m.get('ossBucketName')
+
+        if m.get('ossObjectName') is not None:
+            self.oss_object_name = m.get('ossObjectName')
 
         return self
 
@@ -1398,11 +1416,11 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl(DaraModel):
         enabled: bool = None,
         mode: str = None,
     ):
-        # References an AgentCore credential when the mode is CREDENTIAL.
+        # References an AgentCore credential when mode is set to CREDENTIAL.
         self.credential_id = credential_id
-        # Specifies whether to enable entry access control.
+        # Specifies whether to enable entry point access control.
         self.enabled = enabled
-        # ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
+        # ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.
         self.mode = mode
 
     def validate(self):

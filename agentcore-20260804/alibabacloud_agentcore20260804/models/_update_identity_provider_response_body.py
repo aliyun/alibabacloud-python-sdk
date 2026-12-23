@@ -98,21 +98,21 @@ class UpdateIdentityProviderResponseBodyData(DaraModel):
     ):
         # The actual upstream configuration. The actual SAML configuration is read back on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
         self.configuration = configuration
-        # General CRUD operations support DingTalk, Feishu, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.
+        # The type of the external identity provider. DingTalk indicates DingTalk, Feishu indicates Lark, WeCom indicates WeCom, and CustomSSO indicates custom single sign-on.
         self.identity_provider_type = identity_provider_type
-        # Do not pass true during CustomSSO initialization. A valid SAML configuration must be saved before enabling. Disabling it does not delete the configuration. In the event of an asynchronous failure, this expected value does not indicate that it has taken effect upstream.
+        # Specifies the expected value of the saved logon switch. Disabling logon retains the existing SAML or OIDC configurations and does not disable SCIM. If an asynchronous update fails, this value alone cannot prove that the upstream configuration has taken effect.
         self.login_enabled = login_enabled
-        # The security summary of the expected configuration, which does not include credentials. The original SAML fields and their meanings are retained.
+        # The OIDC public configuration summary.
         self.oidc = oidc
-        # The logon protocol for CustomSSO. Currently, only SAML is supported. You can pass SAML when saving the SAML configuration. You can omit this parameter if you only modify loginEnabled. DingTalk and Feishu do not accept this field.
+        # The logon protocol currently used by CustomSSO. Valid values: SAML and OIDC.
         self.protocol = protocol
         # The SAML configuration for CustomSSO. Choose either metadataXml or the four manually entered fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Feishu do not accept this field.
         self.saml = saml
         # The status of the identity source resource and logon configuration. A READY status in the CustomSSO shared pool does not mean that SAML is configured. Query operationStatus independently for SCIM operation results.
         self.status = status
-        # Specifies whether synchronization is enabled. Do not pass true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM. Evaluate the result in combination with operationStatus.
+        # Specifies the expected value of the address book synchronization switch. WeCom requires an address book callback to receive incremental events. Do not set this parameter to true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM, and you must determine the result based on operationStatus.
         self.sync_enabled = sync_enabled
-        # Follows the definition of the department-based synchronization scope. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically execute full synchronization.
+        # The saved synchronization scope for DingTalk or Lark. WeCom does not support synchronization for specified departments.
         self.sync_scope = sync_scope
         # Required. The ID of the destination workspace. The region of the request must be the same as the region of the destination workspace.
         self.workspace_id = workspace_id
@@ -309,27 +309,27 @@ class UpdateIdentityProviderResponseBodyDataOidc(DaraModel):
         token_endpoint: str = None,
         userinfo_endpoint: str = None,
     ):
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The authorization endpoint.
         self.authorization_endpoint = authorization_endpoint
-        # The default value is client_secret_post. If the value is none, PKCE must be enabled.
+        # The client authentication method.
         self.client_auth_method = client_auth_method
-        # The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
+        # The client ID of the external IdP.
         self.client_id = client_id
-        # The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.
+        # The OIDC Discovery URL.
         self.discovery_endpoint = discovery_endpoint
-        # The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
+        # OIDC Issuer
         self.issuer = issuer
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The JWKS URL.
         self.jwks_uri = jwks_uri
-        # Specifies whether PKCE is enabled. The default value is true. This parameter must be set to true when no client authentication is used.
+        # Specifies whether to enable PKCE.
         self.pkce_required = pkce_required
-        # The array of strings. It must include openid. The default values are openid, profile, and email.
+        # OIDC Scopes
         self.scopes = scopes
-        # The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, while oidcConfiguration returns the actual upstream value, which may be empty.
+        # The claim associated with the logon user.
         self.sso_mapping_claim = sso_mapping_claim
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The token endpoint.
         self.token_endpoint = token_endpoint
-        # The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.
+        # The UserInfo endpoint.
         self.userinfo_endpoint = userinfo_endpoint
 
     def validate(self):

@@ -2094,6 +2094,8 @@ class ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration(DaraModel):
         code_package_token: str = None,
         command: List[str] = None,
         language: str = None,
+        oss_bucket_name: str = None,
+        oss_object_name: str = None,
     ):
         # The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after a presigned upload is completed.
         self.code_package_token = code_package_token
@@ -2101,6 +2103,10 @@ class ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration(DaraModel):
         self.command = command
         # The code package runtime. Valid values: python3.13, nodejs22, and java17.
         self.language = language
+        # 当前阿里云账号下与工作空间同地域且以 agentcore- 开头的 OSS Bucket 名称（匹配 AliyunServiceRoleForAgentCore 默认 oss:GetObject 授权范围），需与 ossObjectName 成对提供，与 codePackageToken 互斥；更新时显式传入会触发新部署代次，查询时原样回显，平台不留存副本
+        self.oss_bucket_name = oss_bucket_name
+        # 客户自有同地域 OSS Bucket 中的 ZIP 代码包相对对象键（.zip 结尾，不以 / 或 \\ 开头），需与 ossBucketName 成对提供；更新时显式传入会触发新部署代次，查询时原样回显
+        self.oss_object_name = oss_object_name
 
     def validate(self):
         pass
@@ -2119,6 +2125,12 @@ class ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration(DaraModel):
         if self.language is not None:
             result['language'] = self.language
 
+        if self.oss_bucket_name is not None:
+            result['ossBucketName'] = self.oss_bucket_name
+
+        if self.oss_object_name is not None:
+            result['ossObjectName'] = self.oss_object_name
+
         return result
 
     def from_map(self, m: dict = None):
@@ -2131,6 +2143,12 @@ class ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration(DaraModel):
 
         if m.get('language') is not None:
             self.language = m.get('language')
+
+        if m.get('ossBucketName') is not None:
+            self.oss_bucket_name = m.get('ossBucketName')
+
+        if m.get('ossObjectName') is not None:
+            self.oss_object_name = m.get('ossObjectName')
 
         return self
 

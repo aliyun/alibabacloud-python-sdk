@@ -39,19 +39,22 @@ class UploadSkillViaOssRequestBody(DaraModel):
     def __init__(
         self,
         commit_msg: str = None,
+        display_name: str = None,
         oss_object_name: str = None,
         overwrite: bool = None,
         target_version: str = None,
     ):
         # The commit message.
         self.commit_msg = commit_msg
+        # The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.
+        self.display_name = display_name
         # The name of the OSS object.
         # 
         # This parameter is required.
         self.oss_object_name = oss_object_name
         # Specifies whether to overwrite an existing skill. Default value: false.
         self.overwrite = overwrite
-        # Specifies the target version number for the upload. This parameter is optional and serves as a fallback when no version information is included in the ZIP package.
+        # Specifies the target version for the upload. This parameter is optional and serves as a fallback when the ZIP file does not contain version information.
         self.target_version = target_version
 
     def validate(self):
@@ -64,6 +67,9 @@ class UploadSkillViaOssRequestBody(DaraModel):
             result = _map
         if self.commit_msg is not None:
             result['commitMsg'] = self.commit_msg
+
+        if self.display_name is not None:
+            result['displayName'] = self.display_name
 
         if self.oss_object_name is not None:
             result['ossObjectName'] = self.oss_object_name
@@ -80,6 +86,9 @@ class UploadSkillViaOssRequestBody(DaraModel):
         m = m or dict()
         if m.get('commitMsg') is not None:
             self.commit_msg = m.get('commitMsg')
+
+        if m.get('displayName') is not None:
+            self.display_name = m.get('displayName')
 
         if m.get('ossObjectName') is not None:
             self.oss_object_name = m.get('ossObjectName')

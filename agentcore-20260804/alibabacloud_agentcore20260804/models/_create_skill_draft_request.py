@@ -40,6 +40,7 @@ class CreateSkillDraftRequestBody(DaraModel):
         self,
         based_on_version: str = None,
         commit_msg: str = None,
+        display_name: str = None,
         skill_card: str = None,
         skill_name: str = None,
         target_version: str = None,
@@ -48,6 +49,7 @@ class CreateSkillDraftRequestBody(DaraModel):
         self.based_on_version = based_on_version
         # The commit message.
         self.commit_msg = commit_msg
+        self.display_name = display_name
         # The JSON string of the skill card, which contains the complete skill information.
         self.skill_card = skill_card
         # The skill name.
@@ -71,6 +73,9 @@ class CreateSkillDraftRequestBody(DaraModel):
         if self.commit_msg is not None:
             result['commitMsg'] = self.commit_msg
 
+        if self.display_name is not None:
+            result['displayName'] = self.display_name
+
         if self.skill_card is not None:
             result['skillCard'] = self.skill_card
 
@@ -89,6 +94,9 @@ class CreateSkillDraftRequestBody(DaraModel):
 
         if m.get('commitMsg') is not None:
             self.commit_msg = m.get('commitMsg')
+
+        if m.get('displayName') is not None:
+            self.display_name = m.get('displayName')
 
         if m.get('skillCard') is not None:
             self.skill_card = m.get('skillCard')

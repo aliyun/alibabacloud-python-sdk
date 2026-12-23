@@ -9,7 +9,7 @@ class UpdateChunksShrinkRequest(DaraModel):
         self,
         body_shrink: str = None,
     ):
-        # 同一资产内最多 100 条。
+        # A maximum of 100 items within the same asset.
         # 
         # This parameter is required.
         self.body_shrink = body_shrink

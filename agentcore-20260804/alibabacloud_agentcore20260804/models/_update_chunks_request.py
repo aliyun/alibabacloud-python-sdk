@@ -12,7 +12,7 @@ class UpdateChunksRequest(DaraModel):
         self,
         body: main_models.UpdateChunksRequestBody = None,
     ):
-        # 同一资产内最多 100 条。
+        # A maximum of 100 items within the same asset.
         # 
         # This parameter is required.
         self.body = body
@@ -44,7 +44,7 @@ class UpdateChunksRequestBody(DaraModel):
         self,
         chunks: List[main_models.UpdateChunksRequestBodyChunks] = None,
     ):
-        # 1 至 100 项，chunkSeq 不得重复。按请求开始读取的已发布结果校验所有令牌并固定写入目标。
+        # The list of chunks. 1 to 100 items are supported, and chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.
         # 
         # This parameter is required.
         self.chunks = chunks
@@ -84,12 +84,19 @@ class UpdateChunksRequestBodyChunks(DaraModel):
         chunk_token: str = None,
         enabled: bool = None,
     ):
+        # The logical sequence number of the chunk within the asset, starting from 1. This number must be returned together with the chunkToken of the item.
+        # 
         # This parameter is required.
         self.chunk_seq = chunk_seq
-        # 原样回传查询返回的 chunkToken，请求开始已过期返回 Chunk.VersionConflict。
+        # The chunk token returned by the query. Pass this value back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.
         # 
         # This parameter is required.
         self.chunk_token = chunk_token
+        # Specifies whether to enable the chunk. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
+        # Only the published results determined at the start of the request are modified. Indexes are synchronized asynchronously, and retrieval may experience brief delays.
+        # 
         # This parameter is required.
         self.enabled = enabled
 
