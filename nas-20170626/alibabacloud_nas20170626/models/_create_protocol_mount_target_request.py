@@ -15,6 +15,7 @@ class CreateProtocolMountTargetRequest(DaraModel):
         dry_run: bool = None,
         file_system_id: str = None,
         fset_id: str = None,
+        mount_target_type: str = None,
         path: str = None,
         protocol_service_id: str = None,
         v_switch_id: str = None,
@@ -57,6 +58,8 @@ class CreateProtocolMountTargetRequest(DaraModel):
         # - Only one export directory can be created for a single Fileset.
         # - You must specify either Fileset or Path, but not both.
         self.fset_id = fset_id
+        # The mount target type. Valid values: CPFS-NFS and NFS.
+        self.mount_target_type = mount_target_type
         # The path of the CPFS directory to be exported.
         # 
         # Limits:
@@ -110,6 +113,9 @@ class CreateProtocolMountTargetRequest(DaraModel):
         if self.fset_id is not None:
             result['FsetId'] = self.fset_id
 
+        if self.mount_target_type is not None:
+            result['MountTargetType'] = self.mount_target_type
+
         if self.path is not None:
             result['Path'] = self.path
 
@@ -146,6 +152,9 @@ class CreateProtocolMountTargetRequest(DaraModel):
 
         if m.get('FsetId') is not None:
             self.fset_id = m.get('FsetId')
+
+        if m.get('MountTargetType') is not None:
+            self.mount_target_type = m.get('MountTargetType')
 
         if m.get('Path') is not None:
             self.path = m.get('Path')

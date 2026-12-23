@@ -14,7 +14,7 @@ class GetProtocolMountTargetResponseBody(DaraModel):
         protocol_mount_target: main_models.GetProtocolMountTargetResponseBodyProtocolMountTarget = None,
         request_id: str = None,
     ):
-        # The next token. If the response is truncated, you can use NextToken to send another request to retrieve the remaining results.
+        # The token that is used to retrieve the next page of results when the returned results are truncated.
         self.next_token = next_token
         # The information about the protocol service export directory.
         self.protocol_mount_target = protocol_mount_target
@@ -63,6 +63,7 @@ class GetProtocolMountTargetResponseBodyProtocolMountTarget(DaraModel):
         description: str = None,
         export_id: str = None,
         fset_id: str = None,
+        mount_target_type: str = None,
         path: str = None,
         protocol_mount_target_domain: str = None,
         protocol_type: str = None,
@@ -82,8 +83,10 @@ class GetProtocolMountTargetResponseBodyProtocolMountTarget(DaraModel):
         self.description = description
         # The ID of the export directory.
         self.export_id = export_id
-        # The fileset ID.
+        # The Fileset ID.
         self.fset_id = fset_id
+        # The mount target type. Valid values: CPFS-NFS and NFS.
+        self.mount_target_type = mount_target_type
         # The path of the queried CPFS directory.
         # 
         # Format:
@@ -97,8 +100,8 @@ class GetProtocolMountTargetResponseBodyProtocolMountTarget(DaraModel):
         # 
         # Valid values:
         # 
-        # - NFS: NFS file protocol.
-        # - SMB: SMB file protocol.
+        # - NFS: NFS protocol.
+        # - SMB: SMB protocol.
         # - cpfs: The protocol type supported by CPFS file systems.
         self.protocol_type = protocol_type
         # The status of the protocol service export directory. Valid values:
@@ -137,6 +140,9 @@ class GetProtocolMountTargetResponseBodyProtocolMountTarget(DaraModel):
 
         if self.fset_id is not None:
             result['FsetId'] = self.fset_id
+
+        if self.mount_target_type is not None:
+            result['MountTargetType'] = self.mount_target_type
 
         if self.path is not None:
             result['Path'] = self.path
@@ -177,6 +183,9 @@ class GetProtocolMountTargetResponseBodyProtocolMountTarget(DaraModel):
 
         if m.get('FsetId') is not None:
             self.fset_id = m.get('FsetId')
+
+        if m.get('MountTargetType') is not None:
+            self.mount_target_type = m.get('MountTargetType')
 
         if m.get('Path') is not None:
             self.path = m.get('Path')

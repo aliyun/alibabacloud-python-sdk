@@ -2919,6 +2919,8 @@ class Client(OpenApiClient):
             query['FileSystemId'] = request.file_system_id
         if not DaraCore.is_null(request.fset_id):
             query['FsetId'] = request.fset_id
+        if not DaraCore.is_null(request.mount_target_type):
+            query['MountTargetType'] = request.mount_target_type
         if not DaraCore.is_null(request.path):
             query['Path'] = request.path
         if not DaraCore.is_null(request.protocol_service_id):
@@ -2967,6 +2969,8 @@ class Client(OpenApiClient):
             query['FileSystemId'] = request.file_system_id
         if not DaraCore.is_null(request.fset_id):
             query['FsetId'] = request.fset_id
+        if not DaraCore.is_null(request.mount_target_type):
+            query['MountTargetType'] = request.mount_target_type
         if not DaraCore.is_null(request.path):
             query['Path'] = request.path
         if not DaraCore.is_null(request.protocol_service_id):

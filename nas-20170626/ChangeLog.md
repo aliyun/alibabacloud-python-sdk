@@ -1,3 +1,9 @@
+2026-12-23 Version: 3.9.1
+- Update API CreateProtocolMountTarget: add request parameters MountTargetType.
+- Update API DescribeProtocolMountTarget: add response parameters Body.ProtocolMountTargets.$.MountTargetType.
+- Update API GetProtocolMountTarget: add response parameters Body.ProtocolMountTarget.MountTargetType.
+
+
 2026-12-18 Version: 3.9.0
 - Support API DeleteLifecycleRetrieveJob.
 

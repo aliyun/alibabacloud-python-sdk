@@ -69,6 +69,7 @@ class DescribeProtocolMountTargetResponseBodyProtocolMountTargets(DaraModel):
         description: str = None,
         export_id: str = None,
         fset_id: str = None,
+        mount_target_type: str = None,
         path: str = None,
         protocol_mount_target_domain: str = None,
         protocol_service_id: str = None,
@@ -88,6 +89,8 @@ class DescribeProtocolMountTargetResponseBodyProtocolMountTargets(DaraModel):
         self.export_id = export_id
         # The fileset ID of the protocol service export directory.
         self.fset_id = fset_id
+        # The mount target type. Valid values: CPFS-NFS and NFS.
+        self.mount_target_type = mount_target_type
         # The exported directory of the protocol service.
         self.path = path
         # The domain name of the protocol service export directory.
@@ -127,6 +130,9 @@ class DescribeProtocolMountTargetResponseBodyProtocolMountTargets(DaraModel):
 
         if self.fset_id is not None:
             result['FsetId'] = self.fset_id
+
+        if self.mount_target_type is not None:
+            result['MountTargetType'] = self.mount_target_type
 
         if self.path is not None:
             result['Path'] = self.path
@@ -170,6 +176,9 @@ class DescribeProtocolMountTargetResponseBodyProtocolMountTargets(DaraModel):
 
         if m.get('FsetId') is not None:
             self.fset_id = m.get('FsetId')
+
+        if m.get('MountTargetType') is not None:
+            self.mount_target_type = m.get('MountTargetType')
 
         if m.get('Path') is not None:
             self.path = m.get('Path')

@@ -14,9 +14,9 @@ class GetProtocolMountTargetRequest(DaraModel):
         next_token: str = None,
         protocol_service_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can generate the value on your client to ensure that the value is unique across different requests.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests.
         # 
-        # The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         # 
         # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
         self.client_token = client_token
@@ -24,7 +24,7 @@ class GetProtocolMountTargetRequest(DaraModel):
         # 
         # **How to obtain**:
         # - Call the [CreateProtocolMountTarget](https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-createprotocolmounttarget-cpfs) operation to create an export directory and obtain the ExportId from the response.
-        # - Alternatively, call the [DescribeProtocolMountTarget](https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolmounttarget-cpfs) operation to query the export directory list and obtain the ExportId from the response.
+        # - Alternatively, call the [DescribeProtocolMountTarget](https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolmounttarget-cpfs) operation to query the list of export directories and obtain the ExportId from the response.
         # 
         # This parameter is required.
         self.export_id = export_id
@@ -41,11 +41,11 @@ class GetProtocolMountTargetRequest(DaraModel):
         # 
         # Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The next token. If the response is truncated, you can use NextToken to send another request to retrieve the remaining results.
+        # The token that is used to retrieve the next page of results when the returned results are truncated.
         self.next_token = next_token
         # The ID of the protocol service. **Required**.
         # 
-        # **How to obtain**: Call the [DescribeProtocolService](https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolservice-cpfs) operation to query the protocol service list and obtain the ProtocolServiceId from the response.
+        # **How to obtain**: Call the [DescribeProtocolService](https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolservice-cpfs) operation to query the list of protocol services and obtain the ProtocolServiceId from the response.
         # 
         # This parameter is required.
         self.protocol_service_id = protocol_service_id
