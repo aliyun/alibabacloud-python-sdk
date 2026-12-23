@@ -2,6 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from ._add_nis_traffic_analyzer_data_mapping_request import AddNisTrafficAnalyzerDataMappingRequest
+from ._add_nis_traffic_analyzer_data_mapping_response_body import AddNisTrafficAnalyzerDataMappingResponseBody
+from ._add_nis_traffic_analyzer_data_mapping_response import AddNisTrafficAnalyzerDataMappingResponse
 from ._create_and_analyze_network_path_request import CreateAndAnalyzeNetworkPathRequest
 from ._create_and_analyze_network_path_response_body import CreateAndAnalyzeNetworkPathResponseBody
 from ._create_and_analyze_network_path_response import CreateAndAnalyzeNetworkPathResponse
@@ -82,6 +85,15 @@ from ._list_nis_inspection_task_reports_response import ListNisInspectionTaskRep
 from ._list_nis_inspection_tasks_request import ListNisInspectionTasksRequest
 from ._list_nis_inspection_tasks_response_body import ListNisInspectionTasksResponseBody
 from ._list_nis_inspection_tasks_response import ListNisInspectionTasksResponse
+from ._list_nis_traffic_analyzer_data_mappings_request import ListNisTrafficAnalyzerDataMappingsRequest
+from ._list_nis_traffic_analyzer_data_mappings_response_body import ListNisTrafficAnalyzerDataMappingsResponseBody
+from ._list_nis_traffic_analyzer_data_mappings_response import ListNisTrafficAnalyzerDataMappingsResponse
+from ._modify_nis_traffic_analyzer_data_mapping_request import ModifyNisTrafficAnalyzerDataMappingRequest
+from ._modify_nis_traffic_analyzer_data_mapping_response_body import ModifyNisTrafficAnalyzerDataMappingResponseBody
+from ._modify_nis_traffic_analyzer_data_mapping_response import ModifyNisTrafficAnalyzerDataMappingResponse
+from ._remove_nis_traffic_analyzer_data_mapping_request import RemoveNisTrafficAnalyzerDataMappingRequest
+from ._remove_nis_traffic_analyzer_data_mapping_response_body import RemoveNisTrafficAnalyzerDataMappingResponseBody
+from ._remove_nis_traffic_analyzer_data_mapping_response import RemoveNisTrafficAnalyzerDataMappingResponse
 from ._send_napal_stream_message_request import SendNapalStreamMessageRequest
 from ._send_napal_stream_message_shrink_request import SendNapalStreamMessageShrinkRequest
 from ._send_napal_stream_message_response_body import SendNapalStreamMessageResponseBody
@@ -121,6 +133,7 @@ from ._get_vbr_flow_top_nresponse_body import GetVbrFlowTopNResponseBodyVirtualB
 from ._list_nis_inspection_resource_type_response_body import ListNisInspectionResourceTypeResponseBodyResourceTypeList
 from ._list_nis_inspection_task_reports_response_body import ListNisInspectionTaskReportsResponseBodyInspectionReportList
 from ._list_nis_inspection_tasks_response_body import ListNisInspectionTasksResponseBodyInspectionTaskList
+from ._list_nis_traffic_analyzer_data_mappings_response_body import ListNisTrafficAnalyzerDataMappingsResponseBodyMappings
 from ._send_napal_stream_message_request import SendNapalStreamMessageRequestConfiguration
 from ._send_napal_stream_message_request import SendNapalStreamMessageRequestMessageParts
 from ._send_napal_stream_message_request import SendNapalStreamMessageRequestMessage
@@ -147,6 +160,9 @@ from ._send_napal_stream_message_response_body import SendNapalStreamMessageResp
 from ._start_nis_traffic_ranking_request import StartNisTrafficRankingRequestFilter
 
 __all__ = [
+    AddNisTrafficAnalyzerDataMappingRequest,
+    AddNisTrafficAnalyzerDataMappingResponseBody,
+    AddNisTrafficAnalyzerDataMappingResponse,
     CreateAndAnalyzeNetworkPathRequest,
     CreateAndAnalyzeNetworkPathResponseBody,
     CreateAndAnalyzeNetworkPathResponse,
@@ -227,6 +243,15 @@ __all__ = [
     ListNisInspectionTasksRequest,
     ListNisInspectionTasksResponseBody,
     ListNisInspectionTasksResponse,
+    ListNisTrafficAnalyzerDataMappingsRequest,
+    ListNisTrafficAnalyzerDataMappingsResponseBody,
+    ListNisTrafficAnalyzerDataMappingsResponse,
+    ModifyNisTrafficAnalyzerDataMappingRequest,
+    ModifyNisTrafficAnalyzerDataMappingResponseBody,
+    ModifyNisTrafficAnalyzerDataMappingResponse,
+    RemoveNisTrafficAnalyzerDataMappingRequest,
+    RemoveNisTrafficAnalyzerDataMappingResponseBody,
+    RemoveNisTrafficAnalyzerDataMappingResponse,
     SendNapalStreamMessageRequest,
     SendNapalStreamMessageShrinkRequest,
     SendNapalStreamMessageResponseBody,
@@ -266,6 +291,7 @@ __all__ = [
     ListNisInspectionResourceTypeResponseBodyResourceTypeList,
     ListNisInspectionTaskReportsResponseBodyInspectionReportList,
     ListNisInspectionTasksResponseBodyInspectionTaskList,
+    ListNisTrafficAnalyzerDataMappingsResponseBodyMappings,
     SendNapalStreamMessageRequestConfiguration,
     SendNapalStreamMessageRequestMessageParts,
     SendNapalStreamMessageRequestMessage,

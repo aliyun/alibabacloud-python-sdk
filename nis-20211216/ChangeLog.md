@@ -1,3 +1,10 @@
+2026-12-23 Version: 2.6.0
+- Support API AddNisTrafficAnalyzerDataMapping.
+- Support API ListNisTrafficAnalyzerDataMappings.
+- Support API ModifyNisTrafficAnalyzerDataMapping.
+- Support API RemoveNisTrafficAnalyzerDataMapping.
+
+
 2026-12-10 Version: 2.5.1
 - Update API CreateNetworkPath: add request parameters SourceAliUid.
 - Update API CreateNetworkPath: add request parameters TargetAliUid.

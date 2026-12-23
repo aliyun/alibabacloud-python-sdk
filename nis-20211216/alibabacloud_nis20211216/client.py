@@ -50,6 +50,100 @@ class Client(OpenApiClient):
             return endpoint_map.get(region_id)
         return Utils.get_endpoint_rules(product_id, region_id, endpoint_rule, network, suffix)
 
+    def add_nis_traffic_analyzer_data_mapping_with_options(
+        self,
+        request: main_models.AddNisTrafficAnalyzerDataMappingRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddNisTrafficAnalyzerDataMappingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_source_id):
+            query['DataSourceId'] = request.data_source_id
+        if not DaraCore.is_null(request.data_source_owner_id):
+            query['DataSourceOwnerId'] = request.data_source_owner_id
+        if not DaraCore.is_null(request.data_source_region_id):
+            query['DataSourceRegionId'] = request.data_source_region_id
+        if not DaraCore.is_null(request.data_source_type):
+            query['DataSourceType'] = request.data_source_type
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.mapping_name):
+            query['MappingName'] = request.mapping_name
+        if not DaraCore.is_null(request.traffic_analyzer_id):
+            query['TrafficAnalyzerId'] = request.traffic_analyzer_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddNisTrafficAnalyzerDataMapping',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddNisTrafficAnalyzerDataMappingResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def add_nis_traffic_analyzer_data_mapping_with_options_async(
+        self,
+        request: main_models.AddNisTrafficAnalyzerDataMappingRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddNisTrafficAnalyzerDataMappingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_source_id):
+            query['DataSourceId'] = request.data_source_id
+        if not DaraCore.is_null(request.data_source_owner_id):
+            query['DataSourceOwnerId'] = request.data_source_owner_id
+        if not DaraCore.is_null(request.data_source_region_id):
+            query['DataSourceRegionId'] = request.data_source_region_id
+        if not DaraCore.is_null(request.data_source_type):
+            query['DataSourceType'] = request.data_source_type
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.mapping_name):
+            query['MappingName'] = request.mapping_name
+        if not DaraCore.is_null(request.traffic_analyzer_id):
+            query['TrafficAnalyzerId'] = request.traffic_analyzer_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddNisTrafficAnalyzerDataMapping',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddNisTrafficAnalyzerDataMappingResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def add_nis_traffic_analyzer_data_mapping(
+        self,
+        request: main_models.AddNisTrafficAnalyzerDataMappingRequest,
+    ) -> main_models.AddNisTrafficAnalyzerDataMappingResponse:
+        runtime = RuntimeOptions()
+        return self.add_nis_traffic_analyzer_data_mapping_with_options(request, runtime)
+
+    async def add_nis_traffic_analyzer_data_mapping_async(
+        self,
+        request: main_models.AddNisTrafficAnalyzerDataMappingRequest,
+    ) -> main_models.AddNisTrafficAnalyzerDataMappingResponse:
+        runtime = RuntimeOptions()
+        return await self.add_nis_traffic_analyzer_data_mapping_with_options_async(request, runtime)
+
     def create_and_analyze_network_path_with_options(
         self,
         request: main_models.CreateAndAnalyzeNetworkPathRequest,
@@ -2321,6 +2415,256 @@ class Client(OpenApiClient):
     ) -> main_models.ListNisInspectionTasksResponse:
         runtime = RuntimeOptions()
         return await self.list_nis_inspection_tasks_with_options_async(request, runtime)
+
+    def list_nis_traffic_analyzer_data_mappings_with_options(
+        self,
+        request: main_models.ListNisTrafficAnalyzerDataMappingsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListNisTrafficAnalyzerDataMappingsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_source_id):
+            query['DataSourceId'] = request.data_source_id
+        if not DaraCore.is_null(request.data_source_region_id):
+            query['DataSourceRegionId'] = request.data_source_region_id
+        if not DaraCore.is_null(request.data_source_type):
+            query['DataSourceType'] = request.data_source_type
+        if not DaraCore.is_null(request.mapping_id):
+            query['MappingId'] = request.mapping_id
+        if not DaraCore.is_null(request.mapping_name):
+            query['MappingName'] = request.mapping_name
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.traffic_analyzer_id):
+            query['TrafficAnalyzerId'] = request.traffic_analyzer_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListNisTrafficAnalyzerDataMappings',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListNisTrafficAnalyzerDataMappingsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_nis_traffic_analyzer_data_mappings_with_options_async(
+        self,
+        request: main_models.ListNisTrafficAnalyzerDataMappingsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListNisTrafficAnalyzerDataMappingsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_source_id):
+            query['DataSourceId'] = request.data_source_id
+        if not DaraCore.is_null(request.data_source_region_id):
+            query['DataSourceRegionId'] = request.data_source_region_id
+        if not DaraCore.is_null(request.data_source_type):
+            query['DataSourceType'] = request.data_source_type
+        if not DaraCore.is_null(request.mapping_id):
+            query['MappingId'] = request.mapping_id
+        if not DaraCore.is_null(request.mapping_name):
+            query['MappingName'] = request.mapping_name
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.traffic_analyzer_id):
+            query['TrafficAnalyzerId'] = request.traffic_analyzer_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListNisTrafficAnalyzerDataMappings',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListNisTrafficAnalyzerDataMappingsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_nis_traffic_analyzer_data_mappings(
+        self,
+        request: main_models.ListNisTrafficAnalyzerDataMappingsRequest,
+    ) -> main_models.ListNisTrafficAnalyzerDataMappingsResponse:
+        runtime = RuntimeOptions()
+        return self.list_nis_traffic_analyzer_data_mappings_with_options(request, runtime)
+
+    async def list_nis_traffic_analyzer_data_mappings_async(
+        self,
+        request: main_models.ListNisTrafficAnalyzerDataMappingsRequest,
+    ) -> main_models.ListNisTrafficAnalyzerDataMappingsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_nis_traffic_analyzer_data_mappings_with_options_async(request, runtime)
+
+    def modify_nis_traffic_analyzer_data_mapping_with_options(
+        self,
+        request: main_models.ModifyNisTrafficAnalyzerDataMappingRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyNisTrafficAnalyzerDataMappingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.mapping_id):
+            query['MappingId'] = request.mapping_id
+        if not DaraCore.is_null(request.mapping_name):
+            query['MappingName'] = request.mapping_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyNisTrafficAnalyzerDataMapping',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyNisTrafficAnalyzerDataMappingResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_nis_traffic_analyzer_data_mapping_with_options_async(
+        self,
+        request: main_models.ModifyNisTrafficAnalyzerDataMappingRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyNisTrafficAnalyzerDataMappingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.mapping_id):
+            query['MappingId'] = request.mapping_id
+        if not DaraCore.is_null(request.mapping_name):
+            query['MappingName'] = request.mapping_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyNisTrafficAnalyzerDataMapping',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyNisTrafficAnalyzerDataMappingResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_nis_traffic_analyzer_data_mapping(
+        self,
+        request: main_models.ModifyNisTrafficAnalyzerDataMappingRequest,
+    ) -> main_models.ModifyNisTrafficAnalyzerDataMappingResponse:
+        runtime = RuntimeOptions()
+        return self.modify_nis_traffic_analyzer_data_mapping_with_options(request, runtime)
+
+    async def modify_nis_traffic_analyzer_data_mapping_async(
+        self,
+        request: main_models.ModifyNisTrafficAnalyzerDataMappingRequest,
+    ) -> main_models.ModifyNisTrafficAnalyzerDataMappingResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_nis_traffic_analyzer_data_mapping_with_options_async(request, runtime)
+
+    def remove_nis_traffic_analyzer_data_mapping_with_options(
+        self,
+        request: main_models.RemoveNisTrafficAnalyzerDataMappingRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveNisTrafficAnalyzerDataMappingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.mapping_id):
+            query['MappingId'] = request.mapping_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveNisTrafficAnalyzerDataMapping',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveNisTrafficAnalyzerDataMappingResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_nis_traffic_analyzer_data_mapping_with_options_async(
+        self,
+        request: main_models.RemoveNisTrafficAnalyzerDataMappingRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveNisTrafficAnalyzerDataMappingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.mapping_id):
+            query['MappingId'] = request.mapping_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveNisTrafficAnalyzerDataMapping',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveNisTrafficAnalyzerDataMappingResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_nis_traffic_analyzer_data_mapping(
+        self,
+        request: main_models.RemoveNisTrafficAnalyzerDataMappingRequest,
+    ) -> main_models.RemoveNisTrafficAnalyzerDataMappingResponse:
+        runtime = RuntimeOptions()
+        return self.remove_nis_traffic_analyzer_data_mapping_with_options(request, runtime)
+
+    async def remove_nis_traffic_analyzer_data_mapping_async(
+        self,
+        request: main_models.RemoveNisTrafficAnalyzerDataMappingRequest,
+    ) -> main_models.RemoveNisTrafficAnalyzerDataMappingResponse:
+        runtime = RuntimeOptions()
+        return await self.remove_nis_traffic_analyzer_data_mapping_with_options_async(request, runtime)
 
     def send_napal_stream_message_with_sse(
         self,
