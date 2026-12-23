@@ -1,3 +1,7 @@
+2026-12-23 Version: 2.62.0
+- Support API QueryUserMinutesPermission.
+
+
 2026-12-22 Version: 2.61.0
 - Support API GetDwsEventSubscription.
 - Support API ListDwsEventSubscriptions.

@@ -1339,6 +1339,12 @@ from ._query_user_honors_request import QueryUserHonorsRequest
 from ._query_user_honors_shrink_request import QueryUserHonorsShrinkRequest
 from ._query_user_honors_response_body import QueryUserHonorsResponseBody
 from ._query_user_honors_response import QueryUserHonorsResponse
+from ._query_user_minutes_permission_headers import QueryUserMinutesPermissionHeaders
+from ._query_user_minutes_permission_shrink_headers import QueryUserMinutesPermissionShrinkHeaders
+from ._query_user_minutes_permission_request import QueryUserMinutesPermissionRequest
+from ._query_user_minutes_permission_shrink_request import QueryUserMinutesPermissionShrinkRequest
+from ._query_user_minutes_permission_response_body import QueryUserMinutesPermissionResponseBody
+from ._query_user_minutes_permission_response import QueryUserMinutesPermissionResponse
 from ._recall_honor_headers import RecallHonorHeaders
 from ._recall_honor_shrink_headers import RecallHonorShrinkHeaders
 from ._recall_honor_request import RecallHonorRequest
@@ -2678,6 +2684,8 @@ from ._query_user_honors_headers import QueryUserHonorsHeadersAccountContext
 from ._query_user_honors_request import QueryUserHonorsRequestTenantContext
 from ._query_user_honors_response_body import QueryUserHonorsResponseBodyHonorsGrantHistory
 from ._query_user_honors_response_body import QueryUserHonorsResponseBodyHonors
+from ._query_user_minutes_permission_headers import QueryUserMinutesPermissionHeadersAccountContext
+from ._query_user_minutes_permission_request import QueryUserMinutesPermissionRequestTenantContext
 from ._recall_honor_headers import RecallHonorHeadersAccountContext
 from ._recall_honor_request import RecallHonorRequestTenantContext
 from ._recall_honor_response_body import RecallHonorResponseBodyContent
@@ -4171,6 +4179,12 @@ __all__ = [
     QueryUserHonorsShrinkRequest,
     QueryUserHonorsResponseBody,
     QueryUserHonorsResponse,
+    QueryUserMinutesPermissionHeaders,
+    QueryUserMinutesPermissionShrinkHeaders,
+    QueryUserMinutesPermissionRequest,
+    QueryUserMinutesPermissionShrinkRequest,
+    QueryUserMinutesPermissionResponseBody,
+    QueryUserMinutesPermissionResponse,
     RecallHonorHeaders,
     RecallHonorShrinkHeaders,
     RecallHonorRequest,
@@ -5510,6 +5524,8 @@ __all__ = [
     QueryUserHonorsRequestTenantContext,
     QueryUserHonorsResponseBodyHonorsGrantHistory,
     QueryUserHonorsResponseBodyHonors,
+    QueryUserMinutesPermissionHeadersAccountContext,
+    QueryUserMinutesPermissionRequestTenantContext,
     RecallHonorHeadersAccountContext,
     RecallHonorRequestTenantContext,
     RecallHonorResponseBodyContent,

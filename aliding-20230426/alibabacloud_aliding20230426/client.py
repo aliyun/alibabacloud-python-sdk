@@ -27629,6 +27629,116 @@ class Client(OpenApiClient):
         headers = main_models.QueryUserHonorsHeaders()
         return await self.query_user_honors_with_options_async(request, headers, runtime)
 
+    def query_user_minutes_permission_with_options(
+        self,
+        tmp_req: main_models.QueryUserMinutesPermissionRequest,
+        tmp_header: main_models.QueryUserMinutesPermissionHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryUserMinutesPermissionResponse:
+        tmp_req.validate()
+        request = main_models.QueryUserMinutesPermissionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        headers = main_models.QueryUserMinutesPermissionShrinkHeaders()
+        Utils.convert(tmp_header, headers)
+        if not DaraCore.is_null(tmp_header.account_context):
+            headers.account_context_shrink = Utils.array_to_string_with_specified_style(tmp_header.account_context, 'AccountContext', 'json')
+        if not DaraCore.is_null(tmp_req.tenant_context):
+            request.tenant_context_shrink = Utils.array_to_string_with_specified_style(tmp_req.tenant_context, 'TenantContext', 'json')
+        body = {}
+        if not DaraCore.is_null(request.tenant_context_shrink):
+            body['TenantContext'] = request.tenant_context_shrink
+        if not DaraCore.is_null(request.staff_id):
+            body['staffId'] = request.staff_id
+        if not DaraCore.is_null(request.task_uuid):
+            body['taskUuid'] = request.task_uuid
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.account_context_shrink):
+            real_headers['AccountContext'] = DaraCore.to_json_string(headers.account_context_shrink)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryUserMinutesPermission',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/dingtalk/v1/minutes/queryUserMinutesPermission',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryUserMinutesPermissionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_user_minutes_permission_with_options_async(
+        self,
+        tmp_req: main_models.QueryUserMinutesPermissionRequest,
+        tmp_header: main_models.QueryUserMinutesPermissionHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryUserMinutesPermissionResponse:
+        tmp_req.validate()
+        request = main_models.QueryUserMinutesPermissionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        headers = main_models.QueryUserMinutesPermissionShrinkHeaders()
+        Utils.convert(tmp_header, headers)
+        if not DaraCore.is_null(tmp_header.account_context):
+            headers.account_context_shrink = Utils.array_to_string_with_specified_style(tmp_header.account_context, 'AccountContext', 'json')
+        if not DaraCore.is_null(tmp_req.tenant_context):
+            request.tenant_context_shrink = Utils.array_to_string_with_specified_style(tmp_req.tenant_context, 'TenantContext', 'json')
+        body = {}
+        if not DaraCore.is_null(request.tenant_context_shrink):
+            body['TenantContext'] = request.tenant_context_shrink
+        if not DaraCore.is_null(request.staff_id):
+            body['staffId'] = request.staff_id
+        if not DaraCore.is_null(request.task_uuid):
+            body['taskUuid'] = request.task_uuid
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.account_context_shrink):
+            real_headers['AccountContext'] = DaraCore.to_json_string(headers.account_context_shrink)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryUserMinutesPermission',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/dingtalk/v1/minutes/queryUserMinutesPermission',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryUserMinutesPermissionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_user_minutes_permission(
+        self,
+        request: main_models.QueryUserMinutesPermissionRequest,
+    ) -> main_models.QueryUserMinutesPermissionResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.QueryUserMinutesPermissionHeaders()
+        return self.query_user_minutes_permission_with_options(request, headers, runtime)
+
+    async def query_user_minutes_permission_async(
+        self,
+        request: main_models.QueryUserMinutesPermissionRequest,
+    ) -> main_models.QueryUserMinutesPermissionResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.QueryUserMinutesPermissionHeaders()
+        return await self.query_user_minutes_permission_with_options_async(request, headers, runtime)
+
     def recall_honor_with_options(
         self,
         tmp_req: main_models.RecallHonorRequest,
