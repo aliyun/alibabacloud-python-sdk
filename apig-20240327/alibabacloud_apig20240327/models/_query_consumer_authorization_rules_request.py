@@ -35,9 +35,9 @@ class QueryConsumerAuthorizationRulesRequest(DaraModel):
         self.consumer_name_like = consumer_name_like
         # The environment ID.
         self.environment_id = environment_id
-        # The ID of the gateway. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+        # Gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway; when provided together with environmentId, both must belong to the same gateway.
         self.gateway_id = gateway_id
-        # Specifies whether to group the results by API.
+        # Specifies whether to group by API.
         self.group_by_api = group_by_api
         # The page number.
         self.page_number = page_number
@@ -45,7 +45,7 @@ class QueryConsumerAuthorizationRulesRequest(DaraModel):
         self.page_size = page_size
         # The parent resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
         self.parent_resource_id = parent_resource_id
-        # The type of the authorized principal. Valid values: Consumer and ConsumerGroup.
+        # The type of the authorized principal. Valid values: Consumer, ConsumerGroup.
         self.principal_type = principal_type
         # The resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
         self.resource_id = resource_id

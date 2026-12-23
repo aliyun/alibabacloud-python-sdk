@@ -155,6 +155,9 @@ from ._batch_undeploy_http_api_routes_response import BatchUndeployHttpApiRoutes
 from ._batch_update_http_api_operation_request import BatchUpdateHttpApiOperationRequest
 from ._batch_update_http_api_operation_response_body import BatchUpdateHttpApiOperationResponseBody
 from ._batch_update_http_api_operation_response import BatchUpdateHttpApiOperationResponse
+from ._change_gateway_charge_type_request import ChangeGatewayChargeTypeRequest
+from ._change_gateway_charge_type_response_body import ChangeGatewayChargeTypeResponseBody
+from ._change_gateway_charge_type_response import ChangeGatewayChargeTypeResponse
 from ._change_gateway_spec_request import ChangeGatewaySpecRequest
 from ._change_gateway_spec_response_body import ChangeGatewaySpecResponseBody
 from ._change_gateway_spec_response import ChangeGatewaySpecResponse
@@ -1856,6 +1859,9 @@ __all__ = [
     BatchUpdateHttpApiOperationRequest,
     BatchUpdateHttpApiOperationResponseBody,
     BatchUpdateHttpApiOperationResponse,
+    ChangeGatewayChargeTypeRequest,
+    ChangeGatewayChargeTypeResponseBody,
+    ChangeGatewayChargeTypeResponse,
     ChangeGatewaySpecRequest,
     ChangeGatewaySpecResponseBody,
     ChangeGatewaySpecResponse,

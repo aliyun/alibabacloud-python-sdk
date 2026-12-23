@@ -1143,6 +1143,86 @@ class Client(OpenApiClient):
         headers = {}
         return await self.batch_update_http_api_operation_with_options_async(http_api_id, request, headers, runtime)
 
+    def change_gateway_charge_type_with_options(
+        self,
+        gateway_id: str,
+        request: main_models.ChangeGatewayChargeTypeRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ChangeGatewayChargeTypeResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.charge_type):
+            body['chargeType'] = request.charge_type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ChangeGatewayChargeType',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/charge-type',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ChangeGatewayChargeTypeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def change_gateway_charge_type_with_options_async(
+        self,
+        gateway_id: str,
+        request: main_models.ChangeGatewayChargeTypeRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ChangeGatewayChargeTypeResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.charge_type):
+            body['chargeType'] = request.charge_type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ChangeGatewayChargeType',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/charge-type',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ChangeGatewayChargeTypeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def change_gateway_charge_type(
+        self,
+        gateway_id: str,
+        request: main_models.ChangeGatewayChargeTypeRequest,
+    ) -> main_models.ChangeGatewayChargeTypeResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.change_gateway_charge_type_with_options(gateway_id, request, headers, runtime)
+
+    async def change_gateway_charge_type_async(
+        self,
+        gateway_id: str,
+        request: main_models.ChangeGatewayChargeTypeRequest,
+    ) -> main_models.ChangeGatewayChargeTypeResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.change_gateway_charge_type_with_options_async(gateway_id, request, headers, runtime)
+
     def change_gateway_spec_with_options(
         self,
         gateway_id: str,

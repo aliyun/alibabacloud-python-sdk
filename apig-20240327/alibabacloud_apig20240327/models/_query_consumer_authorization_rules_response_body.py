@@ -167,7 +167,7 @@ class QueryConsumerAuthorizationRulesResponseBodyDataItems(DaraModel):
         self.deploy_status = deploy_status
         # The environment context.
         self.environment_info = environment_info
-        # The expiration mode. Valid values: LongTerm and ShortTerm.
+        # The expiration mode. Valid values: LongTerm, ShortTerm.
         self.expire_mode = expire_mode
         # The expiration status.
         self.expire_status = expire_status
@@ -175,7 +175,7 @@ class QueryConsumerAuthorizationRulesResponseBodyDataItems(DaraModel):
         self.expire_timestamp = expire_timestamp
         # The gateway information.
         self.gateway_info = gateway_info
-        # The type of the authorized principal. Valid values: Consumer and ConsumerGroup.
+        # The type of the authorized principal. Valid values: Consumer, ConsumerGroup.
         self.principal_type = principal_type
         # The resource ID.
         self.resource_id = resource_id

@@ -11,11 +11,8 @@ class HiMarketIdentityMapping(DaraModel):
         user_id_field: str = None,
         user_name_field: str = None,
     ):
-        # The name of the identity field that corresponds to the email address.
         self.email_field = email_field
-        # The name of the identity field that corresponds to the user ID.
         self.user_id_field = user_id_field
-        # The name of the identity field that corresponds to the username.
         self.user_name_field = user_name_field
 
     def validate(self):

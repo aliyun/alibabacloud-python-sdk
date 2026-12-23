@@ -21,7 +21,7 @@ class ListHttpApiOperationsResponseBody(DaraModel):
         self.data = data
         # The response message, which describes the request processing result.
         self.message = message
-        # The request ID, which is used to track the call.
+        # The request ID, which is used to trace the call.
         self.request_id = request_id
 
     def validate(self):

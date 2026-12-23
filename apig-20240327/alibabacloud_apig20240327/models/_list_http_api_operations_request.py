@@ -27,23 +27,23 @@ class ListHttpApiOperationsRequest(DaraModel):
         self.enable_auth = enable_auth
         # Specifies whether the request is for a deployment scenario.
         self.for_deploy = for_deploy
-        # The ID of the gateway used to filter API operations.
+        # The ID of the gateway used as a filter.
         self.gateway_id = gateway_id
         # The HTTP method used to filter API operations.
         self.method = method
-        # The exact name used to filter API operations.
+        # The exact name used to search for API operations.
         self.name = name
-        # The name prefix used to filter API operations.
+        # The API operation name prefix used to search for API operations.
         self.name_like = name_like
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
-        # The path prefix used to filter API operations.
+        # The path prefix used to search for API operations.
         self.path_like = path_like
-        # The list of authorization rules for a specified consumer in a specified environment, included in each API operation information in the response. You must also specify the withConsumerInfoById field.
+        # The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInfoById field.
         self.with_consumer_in_environment_id = with_consumer_in_environment_id
-        # The list of authorization rules for a specified consumer in a specified environment, included in each API operation information in the response. You must also specify the withConsumerInEnvironmentId field.
+        # The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInEnvironmentId field.
         self.with_consumer_info_by_id = with_consumer_info_by_id
         # The ID of the plugin used to retrieve the plugin release information.
         self.with_plugin_attachment_by_plugin_id = with_plugin_attachment_by_plugin_id

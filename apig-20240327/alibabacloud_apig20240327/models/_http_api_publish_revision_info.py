@@ -24,31 +24,18 @@ class HttpApiPublishRevisionInfo(DaraModel):
         sub_domains: List[main_models.HttpApiDomainInfo] = None,
         vip_configs: List[main_models.HttpApiPublishRevisionInfoVipConfigs] = None,
     ):
-        # The API release scenario.
         self.backend_scene = backend_scene
-        # The backend type.
         self.backend_type = backend_type
-        # The cloud service configuration.
         self.cloud_product_config = cloud_product_config
-        # The release timestamp.
         self.create_timestamp = create_timestamp
-        # The list of custom domain names.
         self.custom_domains = custom_domains
-        # The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
         self.dns_configs = dns_configs
-        # The environment context.
         self.environment_info = environment_info
-        # Indicates whether this is the current version.
         self.is_current_version = is_current_version
-        # The API operations.
         self.operations = operations
-        # The version number of the API release.
         self.revision_id = revision_id
-        # The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.
         self.service_configs = service_configs
-        # The list of default domain names for the environment.
         self.sub_domains = sub_domains
-        # The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
         self.vip_configs = vip_configs
 
     def validate(self):
@@ -209,11 +196,8 @@ class HttpApiPublishRevisionInfoVipConfigs(DaraModel):
         match: main_models.HttpApiBackendMatchConditions = None,
         weight: int = None,
     ):
-        # The list of fixed addresses.
         self.endpoints = endpoints
-        # The match condition. This parameter takes effect only in the content-based scenario.
         self.match = match
-        # The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
         self.weight = weight
 
     def validate(self):
@@ -260,17 +244,11 @@ class HttpApiPublishRevisionInfoServiceConfigs(DaraModel):
         version: str = None,
         weight: int = None,
     ):
-        # The service ID.
         self.gateway_service_id = gateway_service_id
-        # The match condition.
         self.match = match
-        # The service port.
         self.port = port
-        # The service protocol.
         self.protocol = protocol
-        # The service version.
         self.version = version
-        # The weight.
         self.weight = weight
 
     def validate(self):
@@ -333,13 +311,9 @@ class HttpApiPublishRevisionInfoEnvironmentInfo(DaraModel):
         gateway_info: main_models.HttpApiPublishRevisionInfoEnvironmentInfoGatewayInfo = None,
         name: str = None,
     ):
-        # The environment alias.
         self.alias = alias
-        # The environment ID.
         self.environment_id = environment_id
-        # The gateway instance information.
         self.gateway_info = gateway_info
-        # The environment name.
         self.name = name
 
     def validate(self):
@@ -388,9 +362,7 @@ class HttpApiPublishRevisionInfoEnvironmentInfoGatewayInfo(DaraModel):
         gateway_id: str = None,
         name: str = None,
     ):
-        # The gateway ID.
         self.gateway_id = gateway_id
-        # The gateway name.
         self.name = name
 
     def validate(self):
@@ -426,11 +398,8 @@ class HttpApiPublishRevisionInfoDnsConfigs(DaraModel):
         match: main_models.HttpApiBackendMatchConditions = None,
         weight: int = None,
     ):
-        # The list of DNS domain names.
         self.dns_list = dns_list
-        # The match condition. This parameter takes effect only in the content-based scenario.
         self.match = match
-        # The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
         self.weight = weight
 
     def validate(self):
@@ -475,13 +444,9 @@ class HttpApiPublishRevisionInfoCloudProductConfig(DaraModel):
         function_configs: List[main_models.HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs] = None,
         mse_nacos_configs: List[main_models.HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs] = None,
     ):
-        # The cloud service type.
         self.cloud_product_type = cloud_product_type
-        # The container service configurations.
         self.container_service_configs = container_service_configs
-        # The Function Compute configurations.
         self.function_configs = function_configs
-        # The MSE Nacos configurations.
         self.mse_nacos_configs = mse_nacos_configs
 
     def validate(self):
@@ -558,17 +523,11 @@ class HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs(DaraModel):
         namespace: str = None,
         weight: int = None,
     ):
-        # The associated service ID.
         self.gateway_service_id = gateway_service_id
-        # The service group.
         self.group_name = group_name
-        # The match condition.
         self.match = match
-        # The Nacos service name.
         self.name = name
-        # The Nacos namespace.
         self.namespace = namespace
-        # The service weight.
         self.weight = weight
 
     def validate(self):
@@ -632,15 +591,10 @@ class HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs(DaraModel):
         qualifier: str = None,
         weight: int = None,
     ):
-        # The associated service ID.
         self.gateway_service_id = gateway_service_id
-        # The match condition.
         self.match = match
-        # The function name.
         self.name = name
-        # The function version or alias.
         self.qualifier = qualifier
-        # The service weight.
         self.weight = weight
 
     def validate(self):
@@ -700,19 +654,12 @@ class HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs(DaraMo
         protocol: str = None,
         weight: str = None,
     ):
-        # The associated service ID.
         self.gateway_service_id = gateway_service_id
-        # The match condition.
         self.match = match
-        # The Kubernetes service name.
         self.name = name
-        # The Kubernetes service namespace.
         self.namespace = namespace
-        # The service port.
         self.port = port
-        # The protocol.
         self.protocol = protocol
-        # The service weight.
         self.weight = weight
 
     def validate(self):

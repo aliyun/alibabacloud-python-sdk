@@ -23,29 +23,17 @@ class AgentInfo(DaraModel):
         status: str = None,
         update_timestamp: int = None,
     ):
-        # The associated resource information for the agent access capability. If the agent access capability is not configured, null is always returned.
         self.agent_access = agent_access
-        # The agent ID.
         self.agent_id = agent_id
-        # The type of the agent. DashScope (Model Studio) allows only agent access, Dify allows agent access and model access, ClaudeCode allows only model access, and Custom allows agent access and model access.
         self.agent_type = agent_type
-        # The list of capabilities that the current agent type is allowed to configure. This field does not indicate that the capabilities are configured. To determine whether they are configured, check whether agentAccess or modelAccess is null.
         self.allowed_capabilities = allowed_capabilities
-        # The creation time of the agent, as a UNIX timestamp in milliseconds.
         self.create_timestamp = create_timestamp
-        # The description of the agent.
         self.description = description
-        # The ID of the gateway to which the agent belongs. When reading the associated API deployment configuration, select the configuration whose gatewayId matches this value.
         self.gateway_id = gateway_id
-        # The associated resource information for the model access capability. If the model access capability is not configured, null is always returned.
         self.model_access = model_access
-        # The name of the agent.
         self.name = name
-        # The ID of the resource group where the agent is saved.
         self.resource_group_id = resource_group_id
-        # The status of the agent. In the current phase, agents that are successfully created and can be queried always return Ready. Internal creation or compensation statuses are not returned externally.
         self.status = status
-        # The last update time of the agent, as a UNIX timestamp in milliseconds.
         self.update_timestamp = update_timestamp
 
     def validate(self):
@@ -145,9 +133,7 @@ class AgentInfoModelAccess(DaraModel):
         consumer_ids: List[str] = None,
         model_api_id: str = None,
     ):
-        # The list of consumer identity bindings maintained by the agent domain. The Model API ID and the consumer IDs in the list jointly locate the agent identity and take effect for all routes of the Model API. Consumer details and their Model API authorization details are obtained through existing Consumer API and consumer authorization query operations.
         self.consumer_ids = consumer_ids
-        # The ID of the Model API associated with the model access capability. Model access does not distinguish between routes. The frontend uses this ID to query the basic information and all routes of the Model API.
         self.model_api_id = model_api_id
 
     def validate(self):
@@ -181,7 +167,6 @@ class AgentInfoAgentAccess(DaraModel):
         self,
         http_api_id: str = None,
     ):
-        # The ID of the HTTP API associated with the agent access capability. The frontend uses this ID to call existing HTTP API, route, consumer authorization, policy, and plug-in query operations.
         self.http_api_id = http_api_id
 
     def validate(self):

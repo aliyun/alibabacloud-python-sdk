@@ -83,17 +83,17 @@ class GetPluginAttachmentResponseBodyData(DaraModel):
         self.environment_info = environment_info
         # The gateway information.
         self.gateway_info = gateway_info
-        # The parent attached resource information.
+        # The parent mounted resource information.
         self.parent_resource_info = parent_resource_info
         # The ID of the plugin attachment.
         self.plugin_attachment_id = plugin_attachment_id
-        # The plugin type information.
+        # The plugin class information.
         self.plugin_class_info = plugin_class_info
         # The Base64-encoded content of the original plugin configuration.
         self.plugin_config = plugin_config
         # The ID of the plugin.
         self.plugin_id = plugin_id
-        # The list of attached resource information.
+        # The list of mounted resource information.
         self.resource_infos = resource_infos
 
     def validate(self):
