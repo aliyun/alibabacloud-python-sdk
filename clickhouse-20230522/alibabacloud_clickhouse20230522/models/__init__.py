@@ -26,6 +26,7 @@ from ._create_endpoint_request import CreateEndpointRequest
 from ._create_endpoint_response_body import CreateEndpointResponseBody
 from ._create_endpoint_response import CreateEndpointResponse
 from ._create_langfuse_instance_request import CreateLangfuseInstanceRequest
+from ._create_langfuse_instance_shrink_request import CreateLangfuseInstanceShrinkRequest
 from ._create_langfuse_instance_response_body import CreateLangfuseInstanceResponseBody
 from ._create_langfuse_instance_response import CreateLangfuseInstanceResponse
 from ._create_langfuse_org_request import CreateLangfuseOrgRequest
@@ -242,6 +243,7 @@ from ._create_dbinstance_request import CreateDBInstanceRequestMultiZone
 from ._create_dbinstance_request import CreateDBInstanceRequestTags
 from ._create_dbinstance_shrink_request import CreateDBInstanceShrinkRequestTags
 from ._create_dbinstance_response_body import CreateDBInstanceResponseBodyData
+from ._create_langfuse_instance_request import CreateLangfuseInstanceRequestMultiZone
 from ._create_langfuse_instance_response_body import CreateLangfuseInstanceResponseBodyData
 from ._create_langfuse_org_response_body import CreateLangfuseOrgResponseBodyData
 from ._create_langfuse_org_member_response_body import CreateLangfuseOrgMemberResponseBodyData
@@ -378,6 +380,7 @@ __all__ = [
     CreateEndpointResponseBody,
     CreateEndpointResponse,
     CreateLangfuseInstanceRequest,
+    CreateLangfuseInstanceShrinkRequest,
     CreateLangfuseInstanceResponseBody,
     CreateLangfuseInstanceResponse,
     CreateLangfuseOrgRequest,
@@ -594,6 +597,7 @@ __all__ = [
     CreateDBInstanceRequestTags,
     CreateDBInstanceShrinkRequestTags,
     CreateDBInstanceResponseBodyData,
+    CreateLangfuseInstanceRequestMultiZone,
     CreateLangfuseInstanceResponseBodyData,
     CreateLangfuseOrgResponseBodyData,
     CreateLangfuseOrgMemberResponseBodyData,

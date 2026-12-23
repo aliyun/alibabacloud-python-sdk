@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for alibabacloud_clickhouse20230522.
 
-Created on 16/12/2026
+Created on 23/12/2026
 
 @author: Alibaba Cloud SDK
 """

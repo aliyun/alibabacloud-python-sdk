@@ -780,10 +780,14 @@ class Client(OpenApiClient):
 
     def create_langfuse_instance_with_options(
         self,
-        request: main_models.CreateLangfuseInstanceRequest,
+        tmp_req: main_models.CreateLangfuseInstanceRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateLangfuseInstanceResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateLangfuseInstanceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.multi_zone):
+            request.multi_zone_shrink = Utils.array_to_string_with_specified_style(tmp_req.multi_zone, 'MultiZone', 'json')
         query = {}
         if not DaraCore.is_null(request.click_house_instance_id):
             query['ClickHouseInstanceId'] = request.click_house_instance_id
@@ -791,6 +795,8 @@ class Client(OpenApiClient):
             query['ClickHouseInstanceType'] = request.click_house_instance_type
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.multi_zone_shrink):
+            query['MultiZone'] = request.multi_zone_shrink
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         req = open_api_util_models.OpenApiRequest(
@@ -814,10 +820,14 @@ class Client(OpenApiClient):
 
     async def create_langfuse_instance_with_options_async(
         self,
-        request: main_models.CreateLangfuseInstanceRequest,
+        tmp_req: main_models.CreateLangfuseInstanceRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateLangfuseInstanceResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateLangfuseInstanceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.multi_zone):
+            request.multi_zone_shrink = Utils.array_to_string_with_specified_style(tmp_req.multi_zone, 'MultiZone', 'json')
         query = {}
         if not DaraCore.is_null(request.click_house_instance_id):
             query['ClickHouseInstanceId'] = request.click_house_instance_id
@@ -825,6 +835,8 @@ class Client(OpenApiClient):
             query['ClickHouseInstanceType'] = request.click_house_instance_type
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.multi_zone_shrink):
+            query['MultiZone'] = request.multi_zone_shrink
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         req = open_api_util_models.OpenApiRequest(

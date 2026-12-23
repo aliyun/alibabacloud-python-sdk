@@ -106,9 +106,9 @@ class DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs(DaraModel):
     ):
         # Indicates whether accounts registered with the same email address through different methods can be merged into a single account.
         self.auth_allow_account_linking = auth_allow_account_linking
-        # The authentication check parameters of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple parameters with commas (,).
+        # The authentication check parameter of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple values with commas (,).
         self.auth_checks = auth_checks
-        # The email domain names that require SSO logon. Separate multiple domain names with commas (,).
+        # The email address domains that require SSO logon. Separate multiple domains with commas (,).
         self.auth_domains_with_ssoenforcement = auth_domains_with_ssoenforcement
         # The SSO authentication type. Valid values:
         # - **OIDC**
@@ -120,23 +120,23 @@ class DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs(DaraModel):
         self.client_auth_method = client_auth_method
         # The Client ID parameter of the SSO configuration.
         self.client_id = client_id
-        # The parameter in the SSO endpoint response used to retrieve the user\"s email address.
+        # The parameter in the response from the SSO endpoint used to retrieve the user\"s email address.
         self.email_claim = email_claim
         # Indicates whether logon through this SSO configuration is enabled.
         self.enable_ssoauth = enable_ssoauth
-        # Indicates whether to use the ID token. This parameter must be set to true for OIDC SSO logon.
+        # Indicates whether the ID token is used. This parameter must be set to true for OIDC SSO logon.
         self.id_token = id_token
         # The Issuer URL parameter of the SSO configuration.
         self.issuer = issuer
-        # The parameter in the SSO endpoint response used to retrieve the username.
+        # The parameter in the response from the SSO endpoint used to retrieve the username.
         self.name_claim = name_claim
-        # The scope parameter of the SSO configuration. Separate multiple parameters with spaces.
+        # The scope parameter of the SSO configuration. Separate multiple values with spaces.
         self.scope = scope
         # The ID of the SSO configuration.
         self.sso_config_id = sso_config_id
         # The name of the SSO configuration. This name is displayed on the Langfuse UI logon page.
         self.sso_config_name = sso_config_name
-        # The parameter in the SSO endpoint response used to retrieve the unique ID of the user.
+        # The parameter in the response from the SSO endpoint used to retrieve the unique ID of the user.
         self.sub_claim = sub_claim
         # The Token URL parameter of the SSO configuration.
         self.token_url = token_url

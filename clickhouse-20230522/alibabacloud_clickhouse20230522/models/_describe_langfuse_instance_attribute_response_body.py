@@ -80,7 +80,7 @@ class DescribeLangfuseInstanceAttributeResponseBodyData(DaraModel):
         vpc_id: str = None,
         zone_id: str = None,
     ):
-        # The name of the associated AI gateway instance, in the format of cgw- followed by 16 hexadecimal characters. This parameter is empty if no AI gateway is associated.
+        # The name of the associated AI gateway instance. The format is cgw- followed by 16 hexadecimal characters. If no AI gateway is associated, an empty value is returned.
         self.ai_gateway_instance_name = ai_gateway_instance_name
         # The billing method.
         self.charge_type = charge_type
@@ -90,34 +90,38 @@ class DescribeLangfuseInstanceAttributeResponseBodyData(DaraModel):
         self.clickhouse_instance_id = clickhouse_instance_id
         # The type of the ApsaraDB for ClickHouse instance used by Langfuse, such as Enterprise Edition or Community Edition.
         self.clickhouse_instance_type = clickhouse_instance_type
-        # The creation time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The creation time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.create_time = create_time
         # The cluster ID.
         self.dbinstance_id = dbinstance_id
         # The zone deployment status of the cluster. Valid values:
-        # - single_az: The server is deployed in the primary zone specified by ZoneId.
-        # - multi_az: The server is deployed in multiple zones specified by MultiZones.
-        # The keeper is always deployed in multiple zones specified by MultiZones.
+        # 
+        # - single_az: The server is deployed to the primary zone specified by ZoneId.
+        # - multi_az: The server is deployed to multiple zones specified by MultiZones.
+        # 
+        # The keeper is always deployed to multiple zones specified by MultiZones.
         self.deploy_schema = deploy_schema
         # The cluster description.
         self.description = description
         # Specifies whether registration through the Langfuse UI is disabled. Valid values:
         # - true: Registration is disabled.
         # - false: Registration is allowed.
-        # Default value: false.
+        # If this parameter is not specified, false is returned.
         self.disable_signup = disable_signup
-        # Specifies whether username and password logon is disabled. Valid values:
-        # - true: Disabled.
-        # - false: Allowed.
-        # Default value: false. If username and password logon is disabled, users can only log on through SSO.
+        # Specifies whether logon with a username and password is disabled. Valid values:
+        # - true: Logon with a username and password is disabled.
+        # - false: Logon with a username and password is allowed.
+        # If this parameter is not specified, false is returned. After logon with a username and password is disabled, users can only log on through SSO.
         self.disable_username_password = disable_username_password
         # The engine type.
         self.engine = engine
         # The DPI engine version.
         self.engine_version = engine_version
-        # The expiration time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format. This parameter is empty for pay-as-you-go clusters.
+        # The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # > For pay-as-you-go clusters, no expiration time is available and an empty value is returned.
         self.expire_time = expire_time
         # The instance class. Valid values:
+        # 
         # - enterprise: Enterprise Edition.
         self.instance_class = instance_class
         # The latest minor engine version.
@@ -126,10 +130,10 @@ class DescribeLangfuseInstanceAttributeResponseBodyData(DaraModel):
         self.lock_mode = lock_mode
         # The reason why the cluster is locked.
         self.lock_reason = lock_reason
-        # The type of the logon access endpoint, which determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:
-        # - public: Public network.
-        # - vpc: VPC internal network.
-        # Default value: public.
+        # The type of the logon access endpoint, which determines whether the public endpoint or the VPC internal endpoint is used as the base URL for SSO callbacks. Valid values:
+        # - public: The public endpoint.
+        # - vpc: The VPC internal endpoint.
+        # If this parameter is not specified, public is returned.
         self.login_endpoint_type = login_endpoint_type
         # The end time of the maintenance window.
         self.maintain_end_time = maintain_end_time
@@ -145,7 +149,7 @@ class DescribeLangfuseInstanceAttributeResponseBodyData(DaraModel):
         self.resource_group_id = resource_group_id
         # The instance status.
         self.status = status
-        # The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion, in the yyyy-MM-ddTHH:mm:ssZ format (UTC time). This parameter is empty if no upgrade is scheduled.
+        # The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion. Format: yyyy-MM-ddTHH:mm:ssZ (UTC). If no upgrade is scheduled, an empty value is returned.
         self.upgrade_switch_time = upgrade_switch_time
         # The vSwitch ID.
         self.v_switch_id = v_switch_id
