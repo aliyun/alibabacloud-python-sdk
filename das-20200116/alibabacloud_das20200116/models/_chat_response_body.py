@@ -46,6 +46,7 @@ class ChatResponseBody(DaraModel):
         self.content = content
         # Indicates whether the content is incremental.
         self.delta = delta
+        # The SSE sequence.
         self.id = id
         # The step type for STEP_STARTED, such as task.
         self.kind = kind

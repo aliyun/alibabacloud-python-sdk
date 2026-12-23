@@ -1,3 +1,7 @@
+2026-12-23 Version: 5.0.3
+- Update API DescribeSlowLogStatistic: add response parameters Body.Data.Data.Logs.$.App.
+
+
 2026-12-22 Version: 5.0.2
 - Update API Chat: add response parameters Body.Id.
 - Update API GetYaoChiAgent: add request parameters LastEventId.

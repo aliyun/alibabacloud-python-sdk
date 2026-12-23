@@ -306,6 +306,7 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
     def __init__(
         self,
         account_name: str = None,
+        app: str = None,
         avg_cputime: float = None,
         avg_cputime_seconds: float = None,
         avg_doc_examined: float = None,
@@ -409,6 +410,8 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
     ):
         # The database account.
         self.account_name = account_name
+        # The application identifier. It is derived from the ali-das comment at the end of the SQL statement in the slow query log and is supported only by MySQL and PolarDB for MySQL engines.
+        self.app = app
         # The average CPU time, in milliseconds.
         # > Supported only by ApsaraDB RDS for SQL Server instances.
         self.avg_cputime = avg_cputime
@@ -671,6 +674,9 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
             result = _map
         if self.account_name is not None:
             result['AccountName'] = self.account_name
+
+        if self.app is not None:
+            result['App'] = self.app
 
         if self.avg_cputime is not None:
             result['AvgCPUTime'] = self.avg_cputime
@@ -980,6 +986,9 @@ class DescribeSlowLogStatisticResponseBodyDataDataLogs(DaraModel):
         m = m or dict()
         if m.get('AccountName') is not None:
             self.account_name = m.get('AccountName')
+
+        if m.get('App') is not None:
+            self.app = m.get('App')
 
         if m.get('AvgCPUTime') is not None:
             self.avg_cputime = m.get('AvgCPUTime')
