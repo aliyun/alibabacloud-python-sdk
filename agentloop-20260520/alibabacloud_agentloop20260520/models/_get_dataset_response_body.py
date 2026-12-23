@@ -11,6 +11,7 @@ class GetDatasetResponseBody(DaraModel):
     def __init__(
         self,
         agent_space: str = None,
+        attribution: main_models.GetDatasetResponseBodyAttribution = None,
         create_time: str = None,
         dataset_name: str = None,
         description: str = None,
@@ -24,6 +25,8 @@ class GetDatasetResponseBody(DaraModel):
     ):
         # The name of the agent space.
         self.agent_space = agent_space
+        # 复制自数据广场时的开源许可证与来源归属快照信息。
+        self.attribution = attribution
         # The time when the resource was created in RFC 3339 format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
@@ -50,6 +53,8 @@ class GetDatasetResponseBody(DaraModel):
         self.update_time = update_time
 
     def validate(self):
+        if self.attribution:
+            self.attribution.validate()
         if self.schema:
             for v1 in self.schema.values():
                  if v1:
@@ -62,6 +67,9 @@ class GetDatasetResponseBody(DaraModel):
             result = _map
         if self.agent_space is not None:
             result['agentSpace'] = self.agent_space
+
+        if self.attribution is not None:
+            result['attribution'] = self.attribution.to_map()
 
         if self.create_time is not None:
             result['createTime'] = self.create_time
@@ -102,6 +110,10 @@ class GetDatasetResponseBody(DaraModel):
         if m.get('agentSpace') is not None:
             self.agent_space = m.get('agentSpace')
 
+        if m.get('attribution') is not None:
+            temp_model = main_models.GetDatasetResponseBodyAttribution()
+            self.attribution = temp_model.from_map(m.get('attribution'))
+
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
 
@@ -134,6 +146,105 @@ class GetDatasetResponseBody(DaraModel):
 
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
+
+        return self
+
+class GetDatasetResponseBodyAttribution(DaraModel):
+    def __init__(
+        self,
+        author: str = None,
+        catalog_id: str = None,
+        license: str = None,
+        license_text: str = None,
+        name: str = None,
+        notice: str = None,
+        release_id: str = None,
+        sha_256: str = None,
+        source_url: str = None,
+        variant_id: str = None,
+    ):
+        self.author = author
+        self.catalog_id = catalog_id
+        self.license = license
+        self.license_text = license_text
+        self.name = name
+        self.notice = notice
+        self.release_id = release_id
+        self.sha_256 = sha_256
+        self.source_url = source_url
+        self.variant_id = variant_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.author is not None:
+            result['author'] = self.author
+
+        if self.catalog_id is not None:
+            result['catalogId'] = self.catalog_id
+
+        if self.license is not None:
+            result['license'] = self.license
+
+        if self.license_text is not None:
+            result['licenseText'] = self.license_text
+
+        if self.name is not None:
+            result['name'] = self.name
+
+        if self.notice is not None:
+            result['notice'] = self.notice
+
+        if self.release_id is not None:
+            result['releaseId'] = self.release_id
+
+        if self.sha_256 is not None:
+            result['sha256'] = self.sha_256
+
+        if self.source_url is not None:
+            result['sourceUrl'] = self.source_url
+
+        if self.variant_id is not None:
+            result['variantId'] = self.variant_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('author') is not None:
+            self.author = m.get('author')
+
+        if m.get('catalogId') is not None:
+            self.catalog_id = m.get('catalogId')
+
+        if m.get('license') is not None:
+            self.license = m.get('license')
+
+        if m.get('licenseText') is not None:
+            self.license_text = m.get('licenseText')
+
+        if m.get('name') is not None:
+            self.name = m.get('name')
+
+        if m.get('notice') is not None:
+            self.notice = m.get('notice')
+
+        if m.get('releaseId') is not None:
+            self.release_id = m.get('releaseId')
+
+        if m.get('sha256') is not None:
+            self.sha_256 = m.get('sha256')
+
+        if m.get('sourceUrl') is not None:
+            self.source_url = m.get('sourceUrl')
+
+        if m.get('variantId') is not None:
+            self.variant_id = m.get('variantId')
 
         return self
 

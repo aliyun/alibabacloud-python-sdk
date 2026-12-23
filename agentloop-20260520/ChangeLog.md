@@ -1,3 +1,7 @@
+2026-12-23 Version: 2.12.1
+- Update API GetDataset: add response parameters Body.attribution.
+
+
 2026-12-23 Version: 2.12.0
 - Support API CreateChat.
 - Support API CreateLoopieAgent.
