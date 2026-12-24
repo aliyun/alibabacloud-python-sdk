@@ -18,7 +18,7 @@ class ListUserInvitationCodesRequest(DaraModel):
         user_name: str = None,
         user_type: str = None,
     ):
-        # 按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。
+        # Filters by enterprise AD domain name (applicable only to AD accounts). If this parameter is not specified, no filtering is performed.
         self.ad_domain = ad_domain
         # The user logon name. Queries all matching records of the user by exact match of the logon name.
         self.end_user_id = end_user_id
@@ -28,15 +28,15 @@ class ListUserInvitationCodesRequest(DaraModel):
         self.page_number = page_number
         # The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
         self.page_size = page_size
-        # Specifies the keyword for exact match against the invitation code or the user logon name EndUserId. Leading and trailing whitespaces are removed.
+        # Specifies the keyword for exact matching of the invitation code or the user logon name EndUserId. Leading and trailing whitespaces are removed.
         self.search_keyword = search_keyword
-        # The usage status used to filter the results. ACTIVE indicates that the binding is not completed, and USED indicates that the binding is completed. To determine whether the code has expired, read the Expired field.
+        # Filters by usage status. ACTIVE indicates that the binding is not completed, and USED indicates that the binding is completed. To determine whether the code has expired, read Expired.
         self.status = status
-        # Filters the results by the ID of the terminal group to which the invitation code belongs.
+        # Filters by the ID of the terminal group to which the invitation code belongs.
         self.terminal_group_id = terminal_group_id
         # The display name used to search for the user. If no matching user is found, an empty list is returned.
         self.user_name = user_name
-        # 按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。
+        # Filters by account type. Valid values: SIMPLE (convenience account) and AD (enterprise AD domain account). If this parameter is not specified, no filtering is performed.
         self.user_type = user_type
 
     def validate(self):

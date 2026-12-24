@@ -1,3 +1,7 @@
+2026-12-24 Version: 3.6.2
+- Update API SetLoginConfig: add request parameters HideOrgIdPage.
+
+
 2026-12-21 Version: 3.6.1
 - Update API CreateUserInvitationCode: add request parameters AdDomain.
 - Update API CreateUserInvitationCode: add request parameters UserType.

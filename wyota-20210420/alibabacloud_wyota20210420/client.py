@@ -3038,6 +3038,8 @@ class Client(OpenApiClient):
     ) -> main_models.SetLoginConfigResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.hide_org_id_page):
+            body['HideOrgIdPage'] = request.hide_org_id_page
         if not DaraCore.is_null(request.main_biz_type):
             body['MainBizType'] = request.main_biz_type
         if not DaraCore.is_null(request.office_site_id):
@@ -3070,6 +3072,8 @@ class Client(OpenApiClient):
     ) -> main_models.SetLoginConfigResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.hide_org_id_page):
+            body['HideOrgIdPage'] = request.hide_org_id_page
         if not DaraCore.is_null(request.main_biz_type):
             body['MainBizType'] = request.main_biz_type
         if not DaraCore.is_null(request.office_site_id):

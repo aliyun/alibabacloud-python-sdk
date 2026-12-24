@@ -16,19 +16,19 @@ class CreateUserInvitationCodeRequest(DaraModel):
         user_type: str = None,
         validity_minutes: int = None,
     ):
-        # UserType 为 AD 时必填，指定账号所属的企业 AD 域名；SIMPLE 用户不传。
+        # Required when UserType is set to AD. Specifies the enterprise AD domain name to which the account belongs. Do not specify this parameter for SIMPLE users.
         self.ad_domain = ad_domain
-        # The logon identifier (EndUserId) of a single user, used for compatibility with single-user creation. You must specify either this parameter or EndUserIds, but not both. If neither is specified, PARAMETER_MISSING is returned. If both are specified, PARAM_ERROR is returned.
+        # The logon identifier (EndUserId) of a single user, used for single-user creation compatibility. You must specify either this parameter or EndUserIds, but not both. If neither is specified, PARAMETER_MISSING is returned. If both are specified, PARAM_ERROR is returned.
         self.end_user_id = end_user_id
-        # The array of user logon identifiers (EndUserIds). You must specify either this parameter or EndUserId. You can specify 1 to 100 unique, non-empty strings at a time, and a code is generated for each user. If any user does not exist, USER_NOT_FOUND is returned. If the array is empty, or contains duplicate items, empty items, or non-string items, PARAM_ERROR is returned.
+        # The array of user logon identifiers (EndUserIds). You must specify either this parameter or EndUserId. You can specify 1 to 100 unique, non-empty strings at a time, and one code is generated for each user. If any user does not exist, USER_NOT_FOUND is returned. If the array is empty, or contains duplicate items, empty items, or non-string items, PARAM_ERROR is returned.
         self.end_user_ids = end_user_ids
         # The ID of the terminal group. The group must belong to the current account and must not be deleted. After the corresponding terminal uses the management code to complete management, it is added to this group. If the group does not exist, is deleted, or does not belong to the current account, TERMINAL_GROUP_NOT_FOUND is returned.
         # 
         # This parameter is required.
         self.terminal_group_id = terminal_group_id
-        # 用户类型，取值 SIMPLE（便捷账号，默认）或 AD（企业 AD 域账号）。
+        # The user type. Valid values: SIMPLE (convenience account, default) and AD (enterprise AD domain account).
         self.user_type = user_type
-        # The validity period of the management code, in minutes. A value of -1 indicates that the code is permanently valid. For values between 60 and 1440, only integer multiples of 60 (1 to 24 hours) are allowed. For values greater than 1440, only integer multiples of 1440 are allowed, up to a maximum of 12960 (2 to 9 days). If any other value is specified, PARAM_ERROR is returned. The server calculates the validity period based on this duration.
+        # The validity period of the management code, in minutes. A value of -1 indicates that the code is permanently valid. For values between 60 and 1440, only integer multiples of 60 (1 to 24 hours) are allowed. For values greater than 1440, only integer multiples of 1440 are allowed, up to a maximum of 12960 (2 to 9 days). Other values return PARAM_ERROR. The server calculates the validity period based on this duration.
         # 
         # This parameter is required.
         self.validity_minutes = validity_minutes

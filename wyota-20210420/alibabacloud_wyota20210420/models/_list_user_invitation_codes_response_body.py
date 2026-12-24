@@ -28,13 +28,13 @@ class ListUserInvitationCodesResponseBody(DaraModel):
         self.data = data
         # The HTTP status code of the request.
         self.http_status_code = http_status_code
-        # A reserved field in the paginated response. This operation does not set this value. Use Status, Expired, and Uuid to determine the status of the invitation code.
+        # A reserved field in the paginated response. This value is not set in this operation. Use Status, Expired, and Uuid to determine the invitation code status.
         self.is_vip = is_vip
         # The business error message. This field can be empty if the query is successful.
         self.message = message
-        # The unique identifier of the request, which can be used to locate the call log.
+        # The unique identifier of the request, which can be used to locate call logs.
         self.request_id = request_id
-        # Indicates whether the query was successful. A value of true indicates success. A value of false indicates failure.
+        # Indicates whether the query is successful. true indicates success. false indicates failure.
         self.success = success
         # The total number of records that meet the filter conditions.
         self.total_count = total_count
@@ -134,15 +134,15 @@ class ListUserInvitationCodesResponseBodyData(DaraModel):
         uuid: str = None,
         validity_minutes: int = None,
     ):
-        # 企业 AD 域名；便捷账号为空。
+        # The enterprise AD domain name. This field is empty for convenience accounts.
         self.ad_domain = ad_domain
-        # The time when the binding of the code was completed, including the time zone offset. This field is empty if the binding is not completed.
+        # The time when the binding of the code is completed, including the time zone offset. This field is empty if the binding is not completed.
         self.bind_time = bind_time
         # The user logon name corresponding to the code.
         self.end_user_id = end_user_id
         # The expiration time of the invitation code, including the time zone offset. This field is empty if the code is permanently valid.
         self.expire_time = expire_time
-        # The expiration flag determined by the server. A value of true indicates that the code has expired. A value of false indicates that the code has not expired or is permanently valid. To determine the binding result, you must also read the Status field.
+        # The expiration flag determined by the server. true indicates that the code has expired. false indicates that the code has not expired or is permanently valid. To determine the binding result, you must also read Status.
         self.expired = expired
         # The creation time of the invitation code, including the time zone offset.
         self.gmt_create = gmt_create
@@ -158,9 +158,9 @@ class ListUserInvitationCodesResponseBodyData(DaraModel):
         self.terminal_group_name = terminal_group_name
         # The display name of the user. If the user has a different nickname, both the logon name and the nickname are returned. This field can be empty if user details are not obtained.
         self.user_name = user_name
-        # 账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。
+        # The account type. Valid values: SIMPLE (convenience account) and AD (enterprise AD domain account).
         self.user_type = user_type
-        # The UUID of the terminal that has occupied or redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check the Status field to determine whether the binding is completed.
+        # The UUID of the terminal that occupies or has redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check Status to determine whether the binding is completed.
         self.uuid = uuid
         # The validity period of the invitation code, in minutes. A value of -1 indicates that the code is permanently valid.
         self.validity_minutes = validity_minutes
