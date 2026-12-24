@@ -1,3 +1,12 @@
+2026-12-24 Version: 3.26.1
+- Update API DocOcrMaxV2: add request parameters SceneId.
+- Update API FaceCompareV2: add request parameters SceneId.
+- Update API FaceDuplicationCheckIntl: add request parameters SceneId.
+- Update API FaceLivenessV2: add request parameters SceneId.
+- Update API FaceVerifyIntl: add request parameters SceneId.
+- Update API InitializeV2: add request parameters SceneId.
+
+
 2026-12-21 Version: 3.26.0
 - Support API EkycMinVerify.
 

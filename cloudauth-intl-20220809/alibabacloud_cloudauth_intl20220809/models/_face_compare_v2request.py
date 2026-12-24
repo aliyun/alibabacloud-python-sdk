@@ -10,6 +10,7 @@ class FaceCompareV2Request(DaraModel):
         face_picture_quality_check: str = None,
         face_quality_check: str = None,
         merchant_biz_id: str = None,
+        scene_id: str = None,
         source_face_picture: str = None,
         source_face_picture_file: str = None,
         source_face_picture_url: str = None,
@@ -24,6 +25,7 @@ class FaceCompareV2Request(DaraModel):
         self.face_quality_check = face_quality_check
         # The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Ensure that the value is unique.
         self.merchant_biz_id = merchant_biz_id
+        self.scene_id = scene_id
         # The Base64-encoded portrait photo.
         # 
         # Note
@@ -64,6 +66,9 @@ class FaceCompareV2Request(DaraModel):
         if self.merchant_biz_id is not None:
             result['MerchantBizId'] = self.merchant_biz_id
 
+        if self.scene_id is not None:
+            result['SceneId'] = self.scene_id
+
         if self.source_face_picture is not None:
             result['SourceFacePicture'] = self.source_face_picture
 
@@ -94,6 +99,9 @@ class FaceCompareV2Request(DaraModel):
 
         if m.get('MerchantBizId') is not None:
             self.merchant_biz_id = m.get('MerchantBizId')
+
+        if m.get('SceneId') is not None:
+            self.scene_id = m.get('SceneId')
 
         if m.get('SourceFacePicture') is not None:
             self.source_face_picture = m.get('SourceFacePicture')

@@ -58,6 +58,7 @@ class InitializeV2Request(DaraModel):
         return_url: str = None,
         save_face_picture: str = None,
         scene_code: str = None,
+        scene_id: str = None,
         security_level: str = None,
         show_album_icon: str = None,
         show_guide_page: str = None,
@@ -257,6 +258,7 @@ class InitializeV2Request(DaraModel):
         self.save_face_picture = save_face_picture
         # The scene code. This parameter is applicable to IDV products.
         self.scene_code = scene_code
+        self.scene_id = scene_id
         # The pattern that represents different security levels of the authentication flow. Valid values:
         # 
         # 01: Normal pattern. This is the default value.
@@ -472,6 +474,9 @@ class InitializeV2Request(DaraModel):
         if self.scene_code is not None:
             result['SceneCode'] = self.scene_code
 
+        if self.scene_id is not None:
+            result['SceneId'] = self.scene_id
+
         if self.security_level is not None:
             result['SecurityLevel'] = self.security_level
 
@@ -664,6 +669,9 @@ class InitializeV2Request(DaraModel):
 
         if m.get('SceneCode') is not None:
             self.scene_code = m.get('SceneCode')
+
+        if m.get('SceneId') is not None:
+            self.scene_id = m.get('SceneId')
 
         if m.get('SecurityLevel') is not None:
             self.security_level = m.get('SecurityLevel')

@@ -15,6 +15,7 @@ class FaceLivenessV2Request(DaraModel):
         merchant_biz_id: str = None,
         merchant_user_id: str = None,
         product_code: str = None,
+        scene_id: str = None,
     ):
         # Specifies whether to detect face attributes.
         self.face_attribute_check = face_attribute_check
@@ -41,6 +42,7 @@ class FaceLivenessV2Request(DaraModel):
         # 
         # This parameter is required.
         self.product_code = product_code
+        self.scene_id = scene_id
 
     def validate(self):
         pass
@@ -74,6 +76,9 @@ class FaceLivenessV2Request(DaraModel):
         if self.product_code is not None:
             result['ProductCode'] = self.product_code
 
+        if self.scene_id is not None:
+            result['SceneId'] = self.scene_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -101,6 +106,9 @@ class FaceLivenessV2Request(DaraModel):
 
         if m.get('ProductCode') is not None:
             self.product_code = m.get('ProductCode')
+
+        if m.get('SceneId') is not None:
+            self.scene_id = m.get('SceneId')
 
         return self
 

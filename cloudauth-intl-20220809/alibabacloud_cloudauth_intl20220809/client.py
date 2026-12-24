@@ -3241,6 +3241,8 @@ class Client(OpenApiClient):
             body['ProductCode'] = request.product_code
         if not DaraCore.is_null(request.scene_code):
             body['SceneCode'] = request.scene_code
+        if not DaraCore.is_null(request.scene_id):
+            body['SceneId'] = request.scene_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query),
             body = Utils.parse_to_map(body)
@@ -3297,6 +3299,8 @@ class Client(OpenApiClient):
             body['ProductCode'] = request.product_code
         if not DaraCore.is_null(request.scene_code):
             body['SceneCode'] = request.scene_code
+        if not DaraCore.is_null(request.scene_id):
+            body['SceneId'] = request.scene_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query),
             body = Utils.parse_to_map(body)
@@ -5024,6 +5028,8 @@ class Client(OpenApiClient):
             query['FaceQualityCheck'] = request.face_quality_check
         if not DaraCore.is_null(request.merchant_biz_id):
             query['MerchantBizId'] = request.merchant_biz_id
+        if not DaraCore.is_null(request.scene_id):
+            query['SceneId'] = request.scene_id
         if not DaraCore.is_null(request.source_face_picture_url):
             query['SourceFacePictureUrl'] = request.source_face_picture_url
         if not DaraCore.is_null(request.target_face_picture_url):
@@ -5070,6 +5076,8 @@ class Client(OpenApiClient):
             query['FaceQualityCheck'] = request.face_quality_check
         if not DaraCore.is_null(request.merchant_biz_id):
             query['MerchantBizId'] = request.merchant_biz_id
+        if not DaraCore.is_null(request.scene_id):
+            query['SceneId'] = request.scene_id
         if not DaraCore.is_null(request.source_face_picture_url):
             query['SourceFacePictureUrl'] = request.source_face_picture_url
         if not DaraCore.is_null(request.target_face_picture_url):
@@ -5469,6 +5477,8 @@ class Client(OpenApiClient):
             body['SaveFacePicture'] = request.save_face_picture
         if not DaraCore.is_null(request.scene_code):
             body['SceneCode'] = request.scene_code
+        if not DaraCore.is_null(request.scene_id):
+            body['SceneId'] = request.scene_id
         if not DaraCore.is_null(request.source_face_picture):
             body['SourceFacePicture'] = request.source_face_picture
         if not DaraCore.is_null(request.source_face_picture_url):
@@ -5535,6 +5545,8 @@ class Client(OpenApiClient):
             body['SaveFacePicture'] = request.save_face_picture
         if not DaraCore.is_null(request.scene_code):
             body['SceneCode'] = request.scene_code
+        if not DaraCore.is_null(request.scene_id):
+            body['SceneId'] = request.scene_id
         if not DaraCore.is_null(request.source_face_picture):
             body['SourceFacePicture'] = request.source_face_picture
         if not DaraCore.is_null(request.source_face_picture_url):
@@ -5798,6 +5810,8 @@ class Client(OpenApiClient):
             query['MerchantUserId'] = request.merchant_user_id
         if not DaraCore.is_null(request.product_code):
             query['ProductCode'] = request.product_code
+        if not DaraCore.is_null(request.scene_id):
+            query['SceneId'] = request.scene_id
         body = {}
         if not DaraCore.is_null(request.face_picture_base_64):
             body['FacePictureBase64'] = request.face_picture_base_64
@@ -5842,6 +5856,8 @@ class Client(OpenApiClient):
             query['MerchantUserId'] = request.merchant_user_id
         if not DaraCore.is_null(request.product_code):
             query['ProductCode'] = request.product_code
+        if not DaraCore.is_null(request.scene_id):
+            query['SceneId'] = request.scene_id
         body = {}
         if not DaraCore.is_null(request.face_picture_base_64):
             body['FacePictureBase64'] = request.face_picture_base_64
@@ -6566,6 +6582,8 @@ class Client(OpenApiClient):
             query['ProductCode'] = request.product_code
         if not DaraCore.is_null(request.return_faces):
             query['ReturnFaces'] = request.return_faces
+        if not DaraCore.is_null(request.scene_id):
+            query['SceneId'] = request.scene_id
         if not DaraCore.is_null(request.source_face_picture_file):
             query['SourceFacePictureFile'] = request.source_face_picture_file
         if not DaraCore.is_null(request.source_face_picture_url):
@@ -6628,6 +6646,8 @@ class Client(OpenApiClient):
             query['ProductCode'] = request.product_code
         if not DaraCore.is_null(request.return_faces):
             query['ReturnFaces'] = request.return_faces
+        if not DaraCore.is_null(request.scene_id):
+            query['SceneId'] = request.scene_id
         if not DaraCore.is_null(request.source_face_picture_file):
             query['SourceFacePictureFile'] = request.source_face_picture_file
         if not DaraCore.is_null(request.source_face_picture_url):
@@ -7862,6 +7882,8 @@ class Client(OpenApiClient):
             query['SaveFacePicture'] = request.save_face_picture
         if not DaraCore.is_null(request.scene_code):
             query['SceneCode'] = request.scene_code
+        if not DaraCore.is_null(request.scene_id):
+            query['SceneId'] = request.scene_id
         if not DaraCore.is_null(request.security_level):
             query['SecurityLevel'] = request.security_level
         if not DaraCore.is_null(request.show_album_icon):
@@ -8020,6 +8042,8 @@ class Client(OpenApiClient):
             query['SaveFacePicture'] = request.save_face_picture
         if not DaraCore.is_null(request.scene_code):
             query['SceneCode'] = request.scene_code
+        if not DaraCore.is_null(request.scene_id):
+            query['SceneId'] = request.scene_id
         if not DaraCore.is_null(request.security_level):
             query['SecurityLevel'] = request.security_level
         if not DaraCore.is_null(request.show_album_icon):

@@ -21,6 +21,7 @@ class DocOcrMaxV2Request(DaraModel):
         ocr_value_standard: str = None,
         product_code: str = None,
         scene_code: str = None,
+        scene_id: str = None,
     ):
         # Specifies whether to enable authoritative data source verification to enhance the ID document anti-counterfeiting capability. Valid values:
         # - **T**: enabled.
@@ -75,6 +76,7 @@ class DocOcrMaxV2Request(DaraModel):
         self.product_code = product_code
         # The custom authentication scene ID, which is used to query related records by entering this scene ID in the console later. The value can be up to 10 characters in length and can contain letters, digits, and underscores.
         self.scene_code = scene_code
+        self.scene_id = scene_id
 
     def validate(self):
         pass
@@ -126,6 +128,9 @@ class DocOcrMaxV2Request(DaraModel):
         if self.scene_code is not None:
             result['SceneCode'] = self.scene_code
 
+        if self.scene_id is not None:
+            result['SceneId'] = self.scene_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -171,6 +176,9 @@ class DocOcrMaxV2Request(DaraModel):
 
         if m.get('SceneCode') is not None:
             self.scene_code = m.get('SceneCode')
+
+        if m.get('SceneId') is not None:
+            self.scene_id = m.get('SceneId')
 
         return self
 

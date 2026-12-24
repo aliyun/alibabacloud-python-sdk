@@ -18,6 +18,7 @@ class FaceVerifyIntlAdvanceRequest(DaraModel):
         merchant_user_id: str = None,
         product_code: str = None,
         return_faces: str = None,
+        scene_id: str = None,
         source_face_picture: str = None,
         source_face_picture_file_object: BinaryIO = None,
         source_face_picture_url: str = None,
@@ -61,6 +62,7 @@ class FaceVerifyIntlAdvanceRequest(DaraModel):
         # 
         # The custom number of faces to return when multiple faces exceed the matching threshold. Default value: 1. Maximum value: 5.
         self.return_faces = return_faces
+        self.scene_id = scene_id
         # The Base64-encoded portrait photo.
         # 
         # Note
@@ -138,6 +140,9 @@ class FaceVerifyIntlAdvanceRequest(DaraModel):
         if self.return_faces is not None:
             result['ReturnFaces'] = self.return_faces
 
+        if self.scene_id is not None:
+            result['SceneId'] = self.scene_id
+
         if self.source_face_picture is not None:
             result['SourceFacePicture'] = self.source_face_picture
 
@@ -192,6 +197,9 @@ class FaceVerifyIntlAdvanceRequest(DaraModel):
 
         if m.get('ReturnFaces') is not None:
             self.return_faces = m.get('ReturnFaces')
+
+        if m.get('SceneId') is not None:
+            self.scene_id = m.get('SceneId')
 
         if m.get('SourceFacePicture') is not None:
             self.source_face_picture = m.get('SourceFacePicture')

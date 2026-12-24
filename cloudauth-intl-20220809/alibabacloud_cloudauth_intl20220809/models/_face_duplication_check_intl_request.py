@@ -20,6 +20,7 @@ class FaceDuplicationCheckIntlRequest(DaraModel):
         return_faces: str = None,
         save_face_picture: str = None,
         scene_code: str = None,
+        scene_id: str = None,
         source_face_picture: str = None,
         source_face_picture_url: str = None,
         target_face_picture: str = None,
@@ -68,6 +69,7 @@ class FaceDuplicationCheckIntlRequest(DaraModel):
         self.save_face_picture = save_face_picture
         # The custom authentication scene ID.
         self.scene_code = scene_code
+        self.scene_id = scene_id
         # The Base64-encoded portrait photo.
         self.source_face_picture = source_face_picture
         # The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.
@@ -141,6 +143,9 @@ class FaceDuplicationCheckIntlRequest(DaraModel):
         if self.scene_code is not None:
             result['SceneCode'] = self.scene_code
 
+        if self.scene_id is not None:
+            result['SceneId'] = self.scene_id
+
         if self.source_face_picture is not None:
             result['SourceFacePicture'] = self.source_face_picture
 
@@ -201,6 +206,9 @@ class FaceDuplicationCheckIntlRequest(DaraModel):
 
         if m.get('SceneCode') is not None:
             self.scene_code = m.get('SceneCode')
+
+        if m.get('SceneId') is not None:
+            self.scene_id = m.get('SceneId')
 
         if m.get('SourceFacePicture') is not None:
             self.source_face_picture = m.get('SourceFacePicture')
