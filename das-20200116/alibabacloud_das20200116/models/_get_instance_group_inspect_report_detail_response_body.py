@@ -81,7 +81,7 @@ class GetInstanceGroupInspectReportDetailResponseBodyData(DaraModel):
         report_detail: str = None,
         report_id: str = None,
     ):
-        # The content of the operations report, which mainly includes the report date and diagnostic details of managed instances.
+        # The content of the O&M report, which mainly includes the report date and the diagnostic details of the managed instances.
         self.report_detail = report_detail
         # The report ID.
         self.report_id = report_id

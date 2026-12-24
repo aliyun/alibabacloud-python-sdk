@@ -11,13 +11,13 @@ class GetInstanceGroupInspectReportDetailRequest(DaraModel):
         report_id: str = None,
         report_type: str = None,
     ):
-        # The ID of the agent that the user purchased.
+        # The ID of the purchased agent.
         self.agent_id = agent_id
-        # The ID of the operations report.
+        # The O&M report ID.
         # 
         # This parameter is required.
         self.report_id = report_id
-        # The type of the report.
+        # The report type.
         self.report_type = report_type
 
     def validate(self):

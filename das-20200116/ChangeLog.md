@@ -1,3 +1,9 @@
+2026-12-24 Version: 5.0.4
+- Update API GetInstanceGroupInspectReportList: add response parameters Body.Data.$.Region.
+- Update API GetInstanceGroupInspectReportList: add response parameters Body.Data.$.ReportLanguage.
+- Update API GetInstanceGroupInspectReportList: add response parameters Body.Data.$.Sections.
+
+
 2026-12-23 Version: 5.0.3
 - Update API DescribeSlowLogStatistic: add response parameters Body.Data.Data.Logs.$.App.
 

@@ -87,9 +87,12 @@ class GetInstanceGroupInspectReportListResponseBodyData(DaraModel):
         self,
         create_time: str = None,
         end_date: str = None,
+        region: str = None,
         report_date: str = None,
         report_id: str = None,
+        report_language: str = None,
         report_type: str = None,
+        sections: List[str] = None,
         start_date: str = None,
         status: str = None,
     ):
@@ -97,12 +100,18 @@ class GetInstanceGroupInspectReportListResponseBodyData(DaraModel):
         self.create_time = create_time
         # The end date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
         self.end_date = end_date
+        # The aggregated region to which the report belongs. For security daily reports, this value is fixed to cn-shanghai. This parameter is returned only for security daily reports.
+        self.region = region
         # The diagnosis date. The format is YYYY-MM-DD.
         self.report_date = report_date
         # The ID of the report.
         self.report_id = report_id
-        # The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.
+        # The language of the report, such as zh-CN or en-US. This parameter is returned only for security daily reports.
+        self.report_language = report_language
+        # The type of the report. Valid values: daily (daily report), weekly (weekly report), and monthly (monthly report). If null is returned for historical data, it is processed as a daily report.
         self.report_type = report_type
+        # The sections enabled for the security daily report. This parameter is returned only for security daily reports.
+        self.sections = sections
         # The start date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
         self.start_date = start_date
         # The task status. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.
@@ -122,14 +131,23 @@ class GetInstanceGroupInspectReportListResponseBodyData(DaraModel):
         if self.end_date is not None:
             result['EndDate'] = self.end_date
 
+        if self.region is not None:
+            result['Region'] = self.region
+
         if self.report_date is not None:
             result['ReportDate'] = self.report_date
 
         if self.report_id is not None:
             result['ReportId'] = self.report_id
 
+        if self.report_language is not None:
+            result['ReportLanguage'] = self.report_language
+
         if self.report_type is not None:
             result['ReportType'] = self.report_type
+
+        if self.sections is not None:
+            result['Sections'] = self.sections
 
         if self.start_date is not None:
             result['StartDate'] = self.start_date
@@ -147,14 +165,23 @@ class GetInstanceGroupInspectReportListResponseBodyData(DaraModel):
         if m.get('EndDate') is not None:
             self.end_date = m.get('EndDate')
 
+        if m.get('Region') is not None:
+            self.region = m.get('Region')
+
         if m.get('ReportDate') is not None:
             self.report_date = m.get('ReportDate')
 
         if m.get('ReportId') is not None:
             self.report_id = m.get('ReportId')
 
+        if m.get('ReportLanguage') is not None:
+            self.report_language = m.get('ReportLanguage')
+
         if m.get('ReportType') is not None:
             self.report_type = m.get('ReportType')
+
+        if m.get('Sections') is not None:
+            self.sections = m.get('Sections')
 
         if m.get('StartDate') is not None:
             self.start_date = m.get('StartDate')
