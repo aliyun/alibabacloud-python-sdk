@@ -10,11 +10,18 @@ from darabonba.model import DaraModel
 class ListCloudAccountsRequest(DaraModel):
     def __init__(
         self,
+        cloud_account_health: str = None,
+        cloud_account_name_starts_with: str = None,
         filter: List[main_models.ListCloudAccountsRequestFilter] = None,
         instance_id: str = None,
         max_results: int = None,
         next_token: str = None,
+        privilege_status: str = None,
     ):
+        # The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+        self.cloud_account_health = cloud_account_health
+        # The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+        self.cloud_account_name_starts_with = cloud_account_name_starts_with
         # The filter conditions.
         self.filter = filter
         # The instance ID.
@@ -28,6 +35,8 @@ class ListCloudAccountsRequest(DaraModel):
         # The token that specifies the starting position of the next page.
         # - If this parameter is not specified, the query starts from the first page by default.
         self.next_token = next_token
+        # The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+        self.privilege_status = privilege_status
 
     def validate(self):
         if self.filter:
@@ -40,6 +49,12 @@ class ListCloudAccountsRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.cloud_account_health is not None:
+            result['CloudAccountHealth'] = self.cloud_account_health
+
+        if self.cloud_account_name_starts_with is not None:
+            result['CloudAccountNameStartsWith'] = self.cloud_account_name_starts_with
+
         result['Filter'] = []
         if self.filter is not None:
             for k1 in self.filter:
@@ -54,10 +69,19 @@ class ListCloudAccountsRequest(DaraModel):
         if self.next_token is not None:
             result['NextToken'] = self.next_token
 
+        if self.privilege_status is not None:
+            result['PrivilegeStatus'] = self.privilege_status
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('CloudAccountHealth') is not None:
+            self.cloud_account_health = m.get('CloudAccountHealth')
+
+        if m.get('CloudAccountNameStartsWith') is not None:
+            self.cloud_account_name_starts_with = m.get('CloudAccountNameStartsWith')
+
         self.filter = []
         if m.get('Filter') is not None:
             for k1 in m.get('Filter'):
@@ -72,6 +96,9 @@ class ListCloudAccountsRequest(DaraModel):
 
         if m.get('NextToken') is not None:
             self.next_token = m.get('NextToken')
+
+        if m.get('PrivilegeStatus') is not None:
+            self.privilege_status = m.get('PrivilegeStatus')
 
         return self
 

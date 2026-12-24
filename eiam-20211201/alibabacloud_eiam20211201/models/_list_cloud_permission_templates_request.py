@@ -7,6 +7,7 @@ from darabonba.model import DaraModel
 class ListCloudPermissionTemplatesRequest(DaraModel):
     def __init__(
         self,
+        approval_exempt_status: str = None,
         cloud_account_id: str = None,
         cloud_permission_template_name_prefix: str = None,
         cloud_permission_template_sharing_mode: str = None,
@@ -15,7 +16,10 @@ class ListCloudPermissionTemplatesRequest(DaraModel):
         instance_id: str = None,
         max_results: int = None,
         next_token: str = None,
+        status: str = None,
     ):
+        # The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+        self.approval_exempt_status = approval_exempt_status
         # The ID of the cloud account.
         # 
         # This parameter is required.
@@ -36,6 +40,8 @@ class ListCloudPermissionTemplatesRequest(DaraModel):
         self.max_results = max_results
         # The query token. The value is the NextToken parameter value returned by the previous API call.
         self.next_token = next_token
+        # The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+        self.status = status
 
     def validate(self):
         pass
@@ -45,6 +51,9 @@ class ListCloudPermissionTemplatesRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.approval_exempt_status is not None:
+            result['ApprovalExemptStatus'] = self.approval_exempt_status
+
         if self.cloud_account_id is not None:
             result['CloudAccountId'] = self.cloud_account_id
 
@@ -69,10 +78,16 @@ class ListCloudPermissionTemplatesRequest(DaraModel):
         if self.next_token is not None:
             result['NextToken'] = self.next_token
 
+        if self.status is not None:
+            result['Status'] = self.status
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ApprovalExemptStatus') is not None:
+            self.approval_exempt_status = m.get('ApprovalExemptStatus')
+
         if m.get('CloudAccountId') is not None:
             self.cloud_account_id = m.get('CloudAccountId')
 
@@ -96,6 +111,9 @@ class ListCloudPermissionTemplatesRequest(DaraModel):
 
         if m.get('NextToken') is not None:
             self.next_token = m.get('NextToken')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
 
         return self
 

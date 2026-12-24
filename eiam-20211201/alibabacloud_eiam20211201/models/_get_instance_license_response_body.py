@@ -11,7 +11,7 @@ class GetInstanceLicenseResponseBody(DaraModel):
         license: main_models.GetInstanceLicenseResponseBodyLicense = None,
         request_id: str = None,
     ):
-        # The license information.
+        # The returned result.
         self.license = license
         # The request ID.
         self.request_id = request_id
@@ -189,9 +189,9 @@ class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail(DaraModel):
         prepaid_active_user_number: int = None,
         user_quota: int = None,
     ):
-        # The conditional access license status.
+        # The license status of conditional access.
         self.conditional_access_policy_license_status = conditional_access_policy_license_status
-        # 一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。
+        # The license status of the identity security gateway.
         self.identity_gateway_license_status = identity_gateway_license_status
         # The M2M license status.
         self.m_2m_application_license_status = m_2m_application_license_status
@@ -205,11 +205,11 @@ class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail(DaraModel):
         self.pam_active_user_base_quota = pam_active_user_base_quota
         # The additional quota of monthly active users purchased for PAM.
         self.pam_active_user_purchased_quota = pam_active_user_purchased_quota
-        # Specifies whether elastic billing for PAM is enabled.
+        # Specifies whether elastic billing is enabled for PAM.
         self.pam_elastic_billing_enabled = pam_elastic_billing_enabled
-        # The Privileged Access Management (PAM) license status.
+        # The license status of Privileged Access Management (PAM).
         self.pam_license_status = pam_license_status
-        # The number of active users in the subscription plan.
+        # The number of active subscription users.
         self.prepaid_active_user_number = prepaid_active_user_number
         # The user quota of the license.
         self.user_quota = user_quota

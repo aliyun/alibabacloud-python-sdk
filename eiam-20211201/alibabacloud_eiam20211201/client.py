@@ -18635,6 +18635,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cloud_account_id):
             query['CloudAccountId'] = request.cloud_account_id
+        if not DaraCore.is_null(request.cloud_account_role_health):
+            query['CloudAccountRoleHealth'] = request.cloud_account_role_health
+        if not DaraCore.is_null(request.cloud_account_role_name_starts_with):
+            query['CloudAccountRoleNameStartsWith'] = request.cloud_account_role_name_starts_with
         if not DaraCore.is_null(request.filter):
             query['Filter'] = request.filter
         if not DaraCore.is_null(request.instance_id):
@@ -18643,6 +18647,8 @@ class Client(OpenApiClient):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -18671,6 +18677,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cloud_account_id):
             query['CloudAccountId'] = request.cloud_account_id
+        if not DaraCore.is_null(request.cloud_account_role_health):
+            query['CloudAccountRoleHealth'] = request.cloud_account_role_health
+        if not DaraCore.is_null(request.cloud_account_role_name_starts_with):
+            query['CloudAccountRoleNameStartsWith'] = request.cloud_account_role_name_starts_with
         if not DaraCore.is_null(request.filter):
             query['Filter'] = request.filter
         if not DaraCore.is_null(request.instance_id):
@@ -18679,6 +18689,8 @@ class Client(OpenApiClient):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -18719,6 +18731,10 @@ class Client(OpenApiClient):
     ) -> main_models.ListCloudAccountsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.cloud_account_health):
+            query['CloudAccountHealth'] = request.cloud_account_health
+        if not DaraCore.is_null(request.cloud_account_name_starts_with):
+            query['CloudAccountNameStartsWith'] = request.cloud_account_name_starts_with
         if not DaraCore.is_null(request.filter):
             query['Filter'] = request.filter
         if not DaraCore.is_null(request.instance_id):
@@ -18727,6 +18743,8 @@ class Client(OpenApiClient):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.privilege_status):
+            query['PrivilegeStatus'] = request.privilege_status
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -18753,6 +18771,10 @@ class Client(OpenApiClient):
     ) -> main_models.ListCloudAccountsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.cloud_account_health):
+            query['CloudAccountHealth'] = request.cloud_account_health
+        if not DaraCore.is_null(request.cloud_account_name_starts_with):
+            query['CloudAccountNameStartsWith'] = request.cloud_account_name_starts_with
         if not DaraCore.is_null(request.filter):
             query['Filter'] = request.filter
         if not DaraCore.is_null(request.instance_id):
@@ -18761,6 +18783,8 @@ class Client(OpenApiClient):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.privilege_status):
+            query['PrivilegeStatus'] = request.privilege_status
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -18801,6 +18825,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListCloudPermissionTemplatesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.approval_exempt_status):
+            query['ApprovalExemptStatus'] = request.approval_exempt_status
         if not DaraCore.is_null(request.cloud_account_id):
             query['CloudAccountId'] = request.cloud_account_id
         if not DaraCore.is_null(request.cloud_permission_template_name_prefix):
@@ -18817,6 +18843,8 @@ class Client(OpenApiClient):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -18843,6 +18871,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListCloudPermissionTemplatesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.approval_exempt_status):
+            query['ApprovalExemptStatus'] = request.approval_exempt_status
         if not DaraCore.is_null(request.cloud_account_id):
             query['CloudAccountId'] = request.cloud_account_id
         if not DaraCore.is_null(request.cloud_permission_template_name_prefix):
@@ -18859,6 +18889,8 @@ class Client(OpenApiClient):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )

@@ -11,15 +11,22 @@ class ListCloudAccountRolesRequest(DaraModel):
     def __init__(
         self,
         cloud_account_id: str = None,
+        cloud_account_role_health: str = None,
+        cloud_account_role_name_starts_with: str = None,
         filter: List[main_models.ListCloudAccountRolesRequestFilter] = None,
         instance_id: str = None,
         max_results: int = None,
         next_token: str = None,
+        status: str = None,
     ):
         # The cloud account ID.
         # 
         # This parameter is required.
         self.cloud_account_id = cloud_account_id
+        # The health status of the cloud role. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+        self.cloud_account_role_health = cloud_account_role_health
+        # The prefix of the cloud role name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+        self.cloud_account_role_name_starts_with = cloud_account_role_name_starts_with
         # The filter conditions.
         self.filter = filter
         # The instance ID.
@@ -36,6 +43,8 @@ class ListCloudAccountRolesRequest(DaraModel):
         # 
         # - If you do not specify this parameter, the query starts from the first page by default.
         self.next_token = next_token
+        # The status of the cloud role. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+        self.status = status
 
     def validate(self):
         if self.filter:
@@ -51,6 +60,12 @@ class ListCloudAccountRolesRequest(DaraModel):
         if self.cloud_account_id is not None:
             result['CloudAccountId'] = self.cloud_account_id
 
+        if self.cloud_account_role_health is not None:
+            result['CloudAccountRoleHealth'] = self.cloud_account_role_health
+
+        if self.cloud_account_role_name_starts_with is not None:
+            result['CloudAccountRoleNameStartsWith'] = self.cloud_account_role_name_starts_with
+
         result['Filter'] = []
         if self.filter is not None:
             for k1 in self.filter:
@@ -65,12 +80,21 @@ class ListCloudAccountRolesRequest(DaraModel):
         if self.next_token is not None:
             result['NextToken'] = self.next_token
 
+        if self.status is not None:
+            result['Status'] = self.status
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('CloudAccountId') is not None:
             self.cloud_account_id = m.get('CloudAccountId')
+
+        if m.get('CloudAccountRoleHealth') is not None:
+            self.cloud_account_role_health = m.get('CloudAccountRoleHealth')
+
+        if m.get('CloudAccountRoleNameStartsWith') is not None:
+            self.cloud_account_role_name_starts_with = m.get('CloudAccountRoleNameStartsWith')
 
         self.filter = []
         if m.get('Filter') is not None:
@@ -86,6 +110,9 @@ class ListCloudAccountRolesRequest(DaraModel):
 
         if m.get('NextToken') is not None:
             self.next_token = m.get('NextToken')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
 
         return self
 
