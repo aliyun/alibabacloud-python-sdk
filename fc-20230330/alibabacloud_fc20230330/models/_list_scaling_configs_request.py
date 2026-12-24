@@ -11,7 +11,7 @@ class ListScalingConfigsRequest(DaraModel):
         limit: int = None,
         next_token: str = None,
     ):
-        # The name of the function.
+        # The function name.
         self.function_name = function_name
         # The number of elastic configurations to return.
         self.limit = limit

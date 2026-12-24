@@ -26,7 +26,7 @@ class CORSConfig(DaraModel):
         self.allow_origins = allow_origins
         # The list of exposed response headers.
         self.expose_headers = expose_headers
-        # The cache time for preflight requests, in seconds.
+        # The cache duration for preflight requests, in seconds.
         self.max_age = max_age
 
     def validate(self):

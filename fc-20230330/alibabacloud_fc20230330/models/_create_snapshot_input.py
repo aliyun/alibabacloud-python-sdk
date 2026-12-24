@@ -10,7 +10,9 @@ class CreateSnapshotInput(DaraModel):
         description: str = None,
         session_id: str = None,
     ):
+        # The description of the snapshot. It cannot contain control characters and is limited to 256 UTF-8 bytes in length.
         self.description = description
+        # The unique identifier of the function session.
         self.session_id = session_id
 
     def validate(self):

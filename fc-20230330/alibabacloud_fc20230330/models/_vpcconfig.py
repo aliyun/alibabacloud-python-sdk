@@ -14,11 +14,11 @@ class VPCConfig(DaraModel):
         v_switch_ids: List[str] = None,
         vpc_id: str = None,
     ):
-        # The RAM role that is assumed by Function Compute to access VPC.
+        # The RAM role that grants Function Compute the required permissions to access the user VPC.
         self.role = role
         # The security group ID.
         self.security_group_id = security_group_id
-        # The list of vSwitches.
+        # The vSwitch list.
         self.v_switch_ids = v_switch_ids
         # The VPC ID.
         self.vpc_id = vpc_id

@@ -15,17 +15,11 @@ class EventSourceParameters(DaraModel):
         source_rabbit_mqparameters: main_models.SourceRabbitMQParameters = None,
         source_rocket_mqparameters: main_models.SourceRocketMQParameters = None,
     ):
-        # Custom parameter settings when the event source is Data Transmission Service DTS.
         self.source_dtsparameters = source_dtsparameters
-        # Custom parameter settings when the event source is Kafka.
         self.source_kafka_parameters = source_kafka_parameters
-        # Custom parameter settings when the event source is Simple Message Queue (formerly MNS).
         self.source_mnsparameters = source_mnsparameters
-        # Custom parameter settings when the event source is ApsaraMQ for MQTT.
         self.source_mqttparameters = source_mqttparameters
-        # Custom parameter settings when the event source is Message Queue for RabbitMQ.
         self.source_rabbit_mqparameters = source_rabbit_mqparameters
-        # Custom parameter settings when the event source is Message Queue for RocketMQ.
         self.source_rocket_mqparameters = source_rocket_mqparameters
 
     def validate(self):

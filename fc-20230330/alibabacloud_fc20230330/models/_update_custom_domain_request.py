@@ -10,7 +10,7 @@ class UpdateCustomDomainRequest(DaraModel):
         self,
         body: main_models.UpdateCustomDomainInput = None,
     ):
-        # The information about the custom domain name.
+        # The custom domain name information.
         # 
         # This parameter is required.
         self.body = body

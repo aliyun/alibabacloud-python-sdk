@@ -13,9 +13,9 @@ class SessionNetworkRuleTransform(DaraModel):
         header_value_replacements: List[main_models.SessionNetworkHeaderValueReplacement] = None,
         headers: Dict[str, str] = None,
     ):
-        # The list of rules for replacing placeholders in HTTP header values before the request is forwarded to the matched host.
+        # The list of rules for replacing placeholders in HTTP header values before forwarding requests to the matched host.
         self.header_value_replacements = header_value_replacements
-        # The HTTP headers injected or overwritten before the request is forwarded to the matched host. Header values are returned in plaintext in GetSession and ListSessions.
+        # The HTTP headers injected or overwritten before forwarding requests to the matched host. Header values are returned in plaintext in GetSession and ListSessions.
         self.headers = headers
 
     def validate(self):

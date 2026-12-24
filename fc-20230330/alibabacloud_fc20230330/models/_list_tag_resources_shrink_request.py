@@ -13,9 +13,9 @@ class ListTagResourcesShrinkRequest(DaraModel):
         resource_type: str = None,
         tag_shrink: str = None,
     ):
-        # The number of resources to return.
+        # The resource count.
         self.limit = limit
-        # The token that is used to retrieve the next page of results.
+        # The token used to start the next query.
         self.next_token = next_token
         # The list of resource IDs.
         self.resource_id_shrink = resource_id_shrink
@@ -25,7 +25,7 @@ class ListTagResourcesShrinkRequest(DaraModel):
         self.resource_type = resource_type
         # The list of tags.
         # 
-        # You can specify up to 20 tags.
+        # You can specify up to 20 tags in a single query.
         self.tag_shrink = tag_shrink
 
     def validate(self):

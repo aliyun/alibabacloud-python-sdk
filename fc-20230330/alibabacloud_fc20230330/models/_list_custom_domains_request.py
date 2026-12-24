@@ -11,7 +11,7 @@ class ListCustomDomainsRequest(DaraModel):
         next_token: str = None,
         prefix: str = None,
     ):
-        # The number of custom domain names to return.
+        # The number of custom domain names returned.
         self.limit = limit
         # The pagination start token.
         self.next_token = next_token

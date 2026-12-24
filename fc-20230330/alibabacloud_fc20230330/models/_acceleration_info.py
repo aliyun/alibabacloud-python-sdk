@@ -9,7 +9,7 @@ class AccelerationInfo(DaraModel):
         self,
         status: str = None,
     ):
-        # The status of image acceleration.
+        # The image acceleration status.
         self.status = status
 
     def validate(self):

@@ -9,7 +9,7 @@ class DisableFunctionInvocationResponseBody(DaraModel):
         self,
         success: bool = None,
     ):
-        # Indicates whether the function invocation was successfully disabled.
+        # Indicates whether the function invocations are successfully disabled.
         self.success = success
 
     def validate(self):

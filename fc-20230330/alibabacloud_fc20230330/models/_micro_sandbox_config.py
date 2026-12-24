@@ -18,7 +18,7 @@ class MicroSandboxConfig(DaraModel):
         start_command: str = None,
         steps: List[main_models.Step] = None,
     ):
-        # The ID of the ACR Enterprise Edition image repository instance. It is used in combination with MicroSandbox images. This parameter is optional. If it is not provided, the server resolves it on demand.
+        # The ID of the ACR Enterprise Edition image repository instance. It is used in pair with the MicroSandbox image. This parameter is optional. If it is not provided, the server resolves it on demand.
         self.acr_instance_id = acr_instance_id
         # The image address.
         self.image = image
@@ -28,7 +28,7 @@ class MicroSandboxConfig(DaraModel):
         self.ready_command = ready_command
         # The image repository configuration.
         self.registry_config = registry_config
-        # The startup command.
+        # The start command.
         self.start_command = start_command
         # The build steps.
         self.steps = steps

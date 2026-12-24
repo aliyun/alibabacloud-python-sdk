@@ -12,23 +12,31 @@ class AsyncTaskEvent(DaraModel):
         status: str = None,
         timestamp: int = None,
     ):
-        # The details of the event payload.
+        # The event payload content.
         self.event_detail = event_detail
         # The event ID.
         self.event_id = event_id
-        # The state of the event.
+        # The event execution status. Valid values:
         # 
-        # *   Enqueued: The asynchronous invocation is enqueued and is waiting to be executed.
-        # *   Succeeded: The invocation is successful.
-        # *   Failed: The invocation fails.
-        # *   Running: The invocation is being executed.
-        # *   Stopped: The invocation is terminated.
-        # *   Stopping: The invocation is being terminated.
-        # *   Invalid: The invocation is invalid and not executed due to specific reasons. For example, the function is deleted.
-        # *   Expired: The maximum validity period of messages is specified for asynchronous invocation. The invocation is discarded and not executed because the specified maximum validity period of has elapsed.
-        # *   Retrying: The asynchronous invocation is being retried due to an execution error.
+        # - Enqueued: The asynchronous message is enqueued and waiting to be processed.
+        # 
+        # - Succeeded: The call succeeded.
+        # 
+        # - Failed: The call failed.
+        # 
+        # - Running: The call is running.
+        # 
+        # - Stopped: The call is stopped.
+        # 
+        # - Stopping: The execution is stopping.
+        # 
+        # - Invalid: The execution is in an invalid state because the function was deleted or for other reasons. The task was not executed.
+        # 
+        # - Expired: A maximum queue waiting period was configured for the task. The task was discarded because it expired. The task was not executed.
+        # 
+        # - Retrying: The asynchronous call is being retried due to an execution error.
         self.status = status
-        # The timestamp when the event occurred. Unit: milliseconds.
+        # The time when the event occurred, in milliseconds.
         self.timestamp = timestamp
 
     def validate(self):

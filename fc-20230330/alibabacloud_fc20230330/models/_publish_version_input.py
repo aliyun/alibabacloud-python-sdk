@@ -9,7 +9,7 @@ class PublishVersionInput(DaraModel):
         self,
         description: str = None,
     ):
-        # The description of the layer version.
+        # The version description.
         self.description = description
 
     def validate(self):

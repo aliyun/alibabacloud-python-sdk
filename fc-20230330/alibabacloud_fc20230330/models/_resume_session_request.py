@@ -10,6 +10,7 @@ class ResumeSessionRequest(DaraModel):
         file_system_only: bool = None,
         qualifier: str = None,
     ):
+        # Specifies whether to save only the file system.
         self.file_system_only = file_system_only
         # The alias or version of the function associated with the session ID to be resumed.
         self.qualifier = qualifier

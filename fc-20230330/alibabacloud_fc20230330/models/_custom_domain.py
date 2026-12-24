@@ -31,23 +31,25 @@ class CustomDomain(DaraModel):
         self.auth_config = auth_config
         # The HTTPS certificate information.
         self.cert_config = cert_config
+        # The Cross-Origin Resource Sharing (CORS) configuration of the custom domain name.
         self.cors_config = cors_config
         # The time when the custom domain name was created.
         self.created_time = created_time
         # The domain name.
         self.domain_name = domain_name
+        # Specifies whether the custom domain name is used for E2B micro-sandboxes.
         self.is_e2b = is_e2b
         # The time when the custom domain name was last updated.
         self.last_modified_time = last_modified_time
-        # The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both the HTTP and HTTPS protocols.
+        # The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both HTTP and HTTPS protocols.
         self.protocol = protocol
-        # The route table that maps paths to functions when the custom domain name is accessed.
+        # The route table that maps the PATH to the function when the custom domain name is accessed.
         self.route_config = route_config
         # The number of subdomains.
         self.subdomain_count = subdomain_count
-        # The TLS configuration.
+        # The TLS configuration information.
         self.tls_config = tls_config
-        # The Web Application Firewall (WAF) configuration.
+        # The Web Application Firewall configuration information.
         self.waf_config = waf_config
 
     def validate(self):

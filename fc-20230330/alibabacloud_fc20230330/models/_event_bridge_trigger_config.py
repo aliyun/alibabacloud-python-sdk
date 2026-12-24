@@ -15,29 +15,11 @@ class EventBridgeTriggerConfig(DaraModel):
         run_options: main_models.RunOptions = None,
         trigger_enable: bool = None,
     ):
-        # The method used by the trigger to invoke the function. Valid values:
-        # 
-        # - **true**: synchronous call.
-        # 
-        # - **false**: asynchronous invocation.
-        # 
-        # > Default value: **false**
         self.async_invocation_type = async_invocation_type
-        # Event pattern. Use JSON format. For detailed rules, see [event pattern](https://help.aliyun.com/document_detail/181432.html).
         self.event_rule_filter_pattern = event_rule_filter_pattern
-        # Event target configuration
         self.event_sink_config = event_sink_config
-        # Event source configuration.
         self.event_source_config = event_source_config
-        # Environment parameter configuration
         self.run_options = run_options
-        # Whether to enable the trigger. Valid values:
-        # 
-        # - **true**: enable the trigger.
-        # 
-        # - **false**: disable the trigger.
-        # 
-        # > Default value: **true**
         self.trigger_enable = trigger_enable
 
     def validate(self):

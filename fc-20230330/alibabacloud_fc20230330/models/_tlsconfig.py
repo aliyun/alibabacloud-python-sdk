@@ -13,7 +13,7 @@ class TLSConfig(DaraModel):
         max_version: str = None,
         min_version: str = None,
     ):
-        # The TLS cipher suites.
+        # The list of TLS cipher suites.
         # 
         # This parameter is required.
         self.cipher_suites = cipher_suites

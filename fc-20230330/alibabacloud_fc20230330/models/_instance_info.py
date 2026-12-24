@@ -15,14 +15,19 @@ class InstanceInfo(DaraModel):
         status: str = None,
         version_id: str = None,
     ):
+        # The time when the instance was created, represented as a UNIX timestamp in milliseconds.
         self.created_time_ms = created_time_ms
+        # The time when the instance was destroyed, represented as a UNIX timestamp in milliseconds.
         self.destroyed_time_ms = destroyed_time_ms
-        # Instance ID.
+        # The instance ID.
         self.instance_id = instance_id
+        # The version or alias of the function to which the instance belongs.
         self.qualifier = qualifier
+        # The resource type of the instance.
         self.resource_type = resource_type
+        # The instance status.
         self.status = status
-        # The version of the function to which the instance belongs. If the instance is under the LATEST alias of the function, the returned version number is 0.
+        # The version of the function to which the instance belongs. If the function instance belongs to the LATEST alias, 0 is returned as the version ID.
         self.version_id = version_id
 
     def validate(self):

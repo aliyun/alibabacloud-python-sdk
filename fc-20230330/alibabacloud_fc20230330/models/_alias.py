@@ -18,15 +18,15 @@ class Alias(DaraModel):
     ):
         # The weight of the canary release version.
         self.additional_version_weight = additional_version_weight
-        # The name of the alias.
+        # The alias.
         self.alias_name = alias_name
-        # The time when the alias was created.
+        # The creation time.
         self.created_time = created_time
-        # The description of the alias.
+        # The alias description.
         self.description = description
-        # The time when the alias was modified.
+        # The modification time.
         self.last_modified_time = last_modified_time
-        # The version to which the alias points.
+        # The version pointed to by the alias.
         self.version_id = version_id
 
     def validate(self):

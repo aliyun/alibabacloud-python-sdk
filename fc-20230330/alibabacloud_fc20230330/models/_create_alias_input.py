@@ -16,7 +16,7 @@ class CreateAliasInput(DaraModel):
     ):
         # The weight of the canary release version.
         self.additional_version_weight = additional_version_weight
-        # The name of the alias.
+        # The alias.
         # 
         # This parameter is required.
         self.alias_name = alias_name

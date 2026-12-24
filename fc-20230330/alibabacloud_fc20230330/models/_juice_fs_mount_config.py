@@ -15,6 +15,7 @@ class JuiceFsMountConfig(DaraModel):
         token: str = None,
         volume_name: str = None,
     ):
+        # The additional JuiceFS mount parameters.
         self.args = args
         # The directory mounted to the function.
         self.mount_dir = mount_dir

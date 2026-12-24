@@ -13,8 +13,9 @@ class ListInstancesOutput(DaraModel):
         instances: List[main_models.InstanceInfo] = None,
         request_id: str = None,
     ):
-        # List of instance information.
+        # The instance list information.
         self.instances = instances
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

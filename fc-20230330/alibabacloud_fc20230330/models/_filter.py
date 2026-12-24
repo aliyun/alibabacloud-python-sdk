@@ -10,7 +10,6 @@ class Filter(DaraModel):
         self,
         key: main_models.Key = None,
     ):
-        # Description of event filter rules.
         self.key = key
 
     def validate(self):

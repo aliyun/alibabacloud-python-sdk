@@ -13,9 +13,9 @@ class ListAliasesOutput(DaraModel):
         aliases: List[main_models.Alias] = None,
         next_token: str = None,
     ):
-        # The information about aliases.
+        # The alias list.
         self.aliases = aliases
-        # The next version.
+        # The next version name.
         self.next_token = next_token
 
     def validate(self):

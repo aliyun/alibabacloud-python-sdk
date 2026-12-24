@@ -10,7 +10,7 @@ class RegexRule(DaraModel):
         match: str = None,
         replacement: str = None,
     ):
-        # The matching rule.
+        # The match rule.
         # 
         # This parameter is required.
         self.match = match

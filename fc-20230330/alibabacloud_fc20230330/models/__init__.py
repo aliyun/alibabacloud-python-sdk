@@ -21,6 +21,9 @@ from ._create_custom_domain_input import CreateCustomDomainInput
 from ._create_function_input import CreateFunctionInput
 from ._create_layer_version_input import CreateLayerVersionInput
 from ._create_session_input import CreateSessionInput
+from ._create_session_managed_identity_config import CreateSessionManagedIdentityConfig
+from ._create_session_managed_identity_oauth_config import CreateSessionManagedIdentityOAuthConfig
+from ._create_session_managed_identity_role_config import CreateSessionManagedIdentityRoleConfig
 from ._create_session_network_config import CreateSessionNetworkConfig
 from ._create_snapshot_input import CreateSnapshotInput
 from ._create_timed_resident_resource_pool_application_input import CreateTimedResidentResourcePoolApplicationInput
@@ -94,6 +97,9 @@ from ._log_config import LogConfig
 from ._mcpssesession_affinity_config import MCPSSESessionAffinityConfig
 from ._mcpstreamable_session_affinity_config import MCPStreamableSessionAffinityConfig
 from ._mnstopic_trigger_config import MNSTopicTriggerConfig
+from ._managed_identity_oauth_authorization_context import ManagedIdentityOAuthAuthorizationContext
+from ._managed_identity_oauth_options import ManagedIdentityOAuthOptions
+from ._managed_identity_user_oauth_options import ManagedIdentityUserOAuthOptions
 from ._micro_sandbox_config import MicroSandboxConfig
 from ._nasconfig import NASConfig
 from ._nasmount_config import NASMountConfig
@@ -135,10 +141,12 @@ from ._scaling_policy import ScalingPolicy
 from ._scaling_status import ScalingStatus
 from ._scheduled_action import ScheduledAction
 from ._scheduled_policy import ScheduledPolicy
+from ._security_guard_config import SecurityGuardConfig
 from ._session import Session
 from ._session_network_header_value_replacement import SessionNetworkHeaderValueReplacement
 from ._session_network_rule import SessionNetworkRule
 from ._session_network_rule_transform import SessionNetworkRuleTransform
+from ._session_resource_credential_options import SessionResourceCredentialOptions
 from ._snapshot import Snapshot
 from ._source_config import SourceConfig
 from ._source_dtsparameters import SourceDTSParameters
@@ -164,6 +172,8 @@ from ._update_custom_domain_input import UpdateCustomDomainInput
 from ._update_function_input import UpdateFunctionInput
 from ._update_resident_resource_pool_input import UpdateResidentResourcePoolInput
 from ._update_session_input import UpdateSessionInput
+from ._update_session_managed_identity_config import UpdateSessionManagedIdentityConfig
+from ._update_session_managed_identity_oauth_config import UpdateSessionManagedIdentityOAuthConfig
 from ._update_session_network_config import UpdateSessionNetworkConfig
 from ._update_trigger_input import UpdateTriggerInput
 from ._vpcconfig import VPCConfig
@@ -331,6 +341,9 @@ __all__ = [
     CreateFunctionInput,
     CreateLayerVersionInput,
     CreateSessionInput,
+    CreateSessionManagedIdentityConfig,
+    CreateSessionManagedIdentityOAuthConfig,
+    CreateSessionManagedIdentityRoleConfig,
     CreateSessionNetworkConfig,
     CreateSnapshotInput,
     CreateTimedResidentResourcePoolApplicationInput,
@@ -404,6 +417,9 @@ __all__ = [
     MCPSSESessionAffinityConfig,
     MCPStreamableSessionAffinityConfig,
     MNSTopicTriggerConfig,
+    ManagedIdentityOAuthAuthorizationContext,
+    ManagedIdentityOAuthOptions,
+    ManagedIdentityUserOAuthOptions,
     MicroSandboxConfig,
     NASConfig,
     NASMountConfig,
@@ -445,10 +461,12 @@ __all__ = [
     ScalingStatus,
     ScheduledAction,
     ScheduledPolicy,
+    SecurityGuardConfig,
     Session,
     SessionNetworkHeaderValueReplacement,
     SessionNetworkRule,
     SessionNetworkRuleTransform,
+    SessionResourceCredentialOptions,
     Snapshot,
     SourceConfig,
     SourceDTSParameters,
@@ -474,6 +492,8 @@ __all__ = [
     UpdateFunctionInput,
     UpdateResidentResourcePoolInput,
     UpdateSessionInput,
+    UpdateSessionManagedIdentityConfig,
+    UpdateSessionManagedIdentityOAuthConfig,
     UpdateSessionNetworkConfig,
     UpdateTriggerInput,
     VPCConfig,

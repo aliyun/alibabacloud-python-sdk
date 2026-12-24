@@ -14,11 +14,11 @@ class UpdateTriggerInput(DaraModel):
     ):
         # The description of the trigger.
         self.description = description
-        # The role that is used by the event source such as object Storage Service (OSS) to invoke the function.
+        # The role required for an event source such as OSS to invoke the function.
         self.invocation_role = invocation_role
-        # The version or alias of the service to which the function belongs.
+        # The version or alias of the function.
         self.qualifier = qualifier
-        # The configuration of the trigger. The configuration vary based on the trigger type.
+        # The trigger configuration, which varies based on the trigger type.
         self.trigger_config = trigger_config
 
     def validate(self):

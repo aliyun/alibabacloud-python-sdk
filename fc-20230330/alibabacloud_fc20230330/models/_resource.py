@@ -13,11 +13,8 @@ class Resource(DaraModel):
         resource_arn: str = None,
         tags: Dict[str, str] = None,
     ):
-        # The name of the resource type. For a function in Function Compute 3.0, use ALIYUN::FC::FUNCTION. For a service in an earlier version of Function Compute, use ALIYUN::FC::SERVICE.
         self.resouce_type = resouce_type
-        # The Alibaba Cloud resource descriptor.
         self.resource_arn = resource_arn
-        # The tag dictionary.
         self.tags = tags
 
     def validate(self):

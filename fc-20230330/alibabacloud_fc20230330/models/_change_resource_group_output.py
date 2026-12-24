@@ -11,8 +11,11 @@ class ChangeResourceGroupOutput(DaraModel):
         old_resource_group_id: str = None,
         resource_id: str = None,
     ):
+        # The ID of the new resource group.
         self.new_resource_group_id = new_resource_group_id
+        # The ID of the original resource group.
         self.old_resource_group_id = old_resource_group_id
+        # The ID of the resource whose resource group is changed.
         self.resource_id = resource_id
 
     def validate(self):

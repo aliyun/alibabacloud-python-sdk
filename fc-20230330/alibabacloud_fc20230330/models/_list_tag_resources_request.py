@@ -16,9 +16,9 @@ class ListTagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag: List[main_models.ListTagResourcesRequestTag] = None,
     ):
-        # The number of resources to return.
+        # The resource count.
         self.limit = limit
-        # The token that is used to retrieve the next page of results.
+        # The token used to start the next query.
         self.next_token = next_token
         # The list of resource IDs.
         self.resource_id = resource_id
@@ -28,7 +28,7 @@ class ListTagResourcesRequest(DaraModel):
         self.resource_type = resource_type
         # The list of tags.
         # 
-        # You can specify up to 20 tags.
+        # You can specify up to 20 tags in a single query.
         self.tag = tag
 
     def validate(self):
@@ -91,11 +91,11 @@ class ListTagResourcesRequestTag(DaraModel):
     ):
         # The tag key.
         # 
-        # The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+        # The key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
         # The tag value.
         # 
-        # The tag value can be up to 128 characters in length. It can be an empty string.
+        # The value can be up to 128 characters in length and can be an empty string.
         self.value = value
 
     def validate(self):

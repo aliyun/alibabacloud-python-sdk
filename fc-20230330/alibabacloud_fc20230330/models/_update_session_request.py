@@ -13,7 +13,7 @@ class UpdateSessionRequest(DaraModel):
     ):
         # The session update configuration.
         self.body = body
-        # The alias or version of the function associated with the session ID to update.
+        # The alias or version of the function associated with the session ID to be updated.
         self.qualifier = qualifier
 
     def validate(self):

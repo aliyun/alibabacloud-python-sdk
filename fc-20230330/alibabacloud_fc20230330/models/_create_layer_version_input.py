@@ -17,11 +17,11 @@ class CreateLayerVersionInput(DaraModel):
     ):
         # The code information of the layer.
         self.code = code
-        # The runtimes that are supported by the layer.
+        # The list of runtime environments supported by the layer.
         self.compatible_runtime = compatible_runtime
         # The description of the layer version.
         self.description = description
-        # The license agreement for the layer.
+        # The license agreement of the layer.
         self.license = license
 
     def validate(self):

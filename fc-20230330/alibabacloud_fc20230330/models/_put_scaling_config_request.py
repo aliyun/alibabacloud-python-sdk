@@ -11,9 +11,9 @@ class PutScalingConfigRequest(DaraModel):
         body: main_models.PutScalingConfigInput = None,
         qualifier: str = None,
     ):
-        # The elastic configuration for the function.
+        # The elastic configuration of the function.
         self.body = body
-        # The function alias.
+        # The alias of the function.
         self.qualifier = qualifier
 
     def validate(self):

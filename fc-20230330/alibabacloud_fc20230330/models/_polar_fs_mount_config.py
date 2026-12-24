@@ -13,15 +13,15 @@ class PolarFsMountConfig(DaraModel):
         read_only: bool = None,
         remote_dir: str = None,
     ):
-        # The additional mount parameter settings.
+        # The other mount parameter settings.
         self.extra_options = extra_options
-        # The PolarFS instance ID.
+        # The PolarFs instance ID.
         self.instance_id = instance_id
         # The local mount directory.
         self.mount_dir = mount_dir
         # The read-only mount.
         self.read_only = read_only
-        # The PolarFS directory.
+        # The PolarFs directory.
         self.remote_dir = remote_dir
 
     def validate(self):

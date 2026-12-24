@@ -38,17 +38,18 @@ class UpdateFunctionInput(DaraModel):
         polar_fs_config: main_models.PolarFsConfig = None,
         role: str = None,
         runtime: str = None,
+        security_guard_config: main_models.SecurityGuardConfig = None,
         session_affinity: str = None,
         session_affinity_config: str = None,
         timeout: int = None,
         tracing_config: main_models.TracingConfig = None,
         vpc_config: main_models.VPCConfig = None,
     ):
-        # The ZIP package of the function code. Specify either code or customContainerConfig.
+        # The function code ZIP package. Specify either code or customContainerConfig.
         self.code = code
-        # The CPU specification of the function in vCPU. The value must be a multiple of 0.05 vCPU.
+        # The CPU specification of the function, in vCPUs. The value must be a multiple of 0.05 vCPU.
         self.cpu = cpu
-        # The custom container runtime configuration. After this parameter is configured, the function can use a custom container image for execution. Specify either code or customContainerConfig.
+        # The configuration of the custom container runtime. After the configuration is successful, the function can use a custom container image for execution. Specify either code or customContainerConfig.
         self.custom_container_config = custom_container_config
         # The custom DNS configuration.
         self.custom_dns = custom_dns
@@ -57,59 +58,61 @@ class UpdateFunctionInput(DaraModel):
         # The description of the function.
         self.description = description
         # Specifies whether to disable STS token injection. Valid values:
-        # - None: Injects STS tokens in all methods.
-        # - Env: Does not inject STS tokens through environment variables.
-        # - Request: Does not inject STS tokens through requests, including context and headers.
-        # - All: Does not inject STS tokens in any method.
+        # - None: Injects tokens into both environment variables and requests.
+        # - Env: Does not inject tokens into environment variables.
+        # - Request: Does not inject tokens into requests, including context and headers.
+        # - All: Does not inject tokens into either environment variables or requests.
         self.disable_inject_credentials = disable_inject_credentials
         # Specifies whether to disable the creation of on-demand instances. After this feature is enabled, on-demand instances are not created, and only provisioned instances can be used.
         self.disable_ondemand = disable_ondemand
-        # The disk specification of the function in MB. Valid values: 512 and 10240.
+        # The disk size of the function, in MB. Valid values: 512 and 10240.
         self.disk_size = disk_size
-        # Specifies whether to allow provisioned instances of GPU functions to be long-running. When this feature is enabled, function instances that are created are not injected with STS tokens.
+        # Specifies whether to allow provisioned instances of GPU functions to remain long-lived. When this feature is enabled, STS tokens are not injected into the created function instances.
         self.enable_long_living = enable_long_living
         # The environment variables of the function. You can access the configured environment variables in the runtime environment.
         self.environment_variables = environment_variables
         # The GPU configuration of the function.
         self.gpu_config = gpu_config
-        # The function entry point. The specific format is related to the runtime.
+        # The entry point for function execution. The specific format depends on the runtime.
         self.handler = handler
         # The delayed release time of the instance.
         self.idle_timeout = idle_timeout
-        # The maximum concurrency of an instance.
+        # The maximum concurrency of the instance.
         self.instance_concurrency = instance_concurrency
-        # The instance isolation mode.
+        # The isolation mode of the instance.
         self.instance_isolation_mode = instance_isolation_mode
-        # The instance lifecycle hook method configuration.
+        # The instance lifecycle hook configuration.
         self.instance_lifecycle_config = instance_lifecycle_config
         # Specifies whether to allow access to the Internet.
         self.internet_access = internet_access
-        # The JuiceFs mount configuration.
+        # The JuiceFS mount configuration.
         self.juice_fs_config = juice_fs_config
-        # The list of layers. Multiple layers are merged in descending order of array index. Content from a layer with a smaller index overwrites files with the same name from a layer with a larger index.
+        # The list of layers. Multiple layers are merged in descending order of array indices. The content of a layer with a smaller index overwrites the files with the same name in layers with larger indices.
         self.layers = layers
         # The log configuration. Logs generated by the function are written to the configured Logstore.
         self.log_config = log_config
-        # The memory specification of the function in MB. The value must be a multiple of 64 MB. The memory specification varies depending on the function instance type.
+        # The memory size of the function, in MB. The value must be a multiple of 64 MB. The memory size varies based on the function instance type.
         self.memory_size = memory_size
+        # The MicroSandbox configuration.
         self.micro_sandbox_config = micro_sandbox_config
         # The NAS configuration. After this parameter is configured, the function can access the specified NAS resources.
         self.nas_config = nas_config
         # The OSS mount configuration.
         self.oss_mount_config = oss_mount_config
-        # The PolarFs configuration. After this parameter is configured, the function can access the specified PolarFs resources.
+        # The PolarFS configuration. After this parameter is configured, the function can access the specified PolarFS resources.
         self.polar_fs_config = polar_fs_config
-        # The RAM role that grants Function Compute the required permissions. Scenarios include: 1. Sending logs generated by the function to your Logstore. 2. Generating temporary access tokens for the function to access other cloud resources during the execute procedure.
+        # The RAM role that grants the required permissions to Function Compute. Use scenarios include: 1. Sending logs generated by the function to your Logstore. 2. Generating temporary access tokens for the function to access other cloud resources during execution.
         self.role = role
         # The runtime environment of the function.
         self.runtime = runtime
-        # The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie-based affinity, set this parameter to GENERATED_COOKIE. To use header-based affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied, and requests are routed based on the default scheduling policy of Function Compute.
+        self.security_guard_config = security_guard_config
+        # The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie affinity, set this parameter to GENERATED_COOKIE. To use header affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied, and requests are routed based on the default scheduling policy of Function Compute.
         self.session_affinity = session_affinity
-        # The session affinity configuration that corresponds to the sessionAffinity type. For MCP_SSE affinity, populate the MCPSSESessionAffinityConfig configuration. For cookie-based affinity, populate the CookieSessionAffinityConfig configuration. For header field affinity, populate the HeaderFieldSessionAffinityConfig configuration.
+        # The affinity configuration required when a session affinity type is set. For MCP_SSE affinity, specify the MCPSSESessionAffinityConfig configuration. For cookie affinity, specify the CookieSessionAffinityConfig configuration. For header field affinity, specify the HeaderFieldSessionAffinityConfig configuration.
         self.session_affinity_config = session_affinity_config
-        # The timeout period for function execution, in seconds. Minimum value: 1. Default value: 3. The function is terminated if it exceeds this time limit.
+        # The timeout period for function execution, in seconds. Minimum value: 1. Default value: 3. If the function execution exceeds this period, the execution is terminated.
         self.timeout = timeout
-        # The Tracing Analysis configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed by internal function operations.
+        # The tracing configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed within functions.
         self.tracing_config = tracing_config
         # The VPC configuration. After this parameter is configured, the function can access the specified VPC resources.
         self.vpc_config = vpc_config
@@ -139,6 +142,8 @@ class UpdateFunctionInput(DaraModel):
             self.oss_mount_config.validate()
         if self.polar_fs_config:
             self.polar_fs_config.validate()
+        if self.security_guard_config:
+            self.security_guard_config.validate()
         if self.tracing_config:
             self.tracing_config.validate()
         if self.vpc_config:
@@ -232,6 +237,9 @@ class UpdateFunctionInput(DaraModel):
 
         if self.runtime is not None:
             result['runtime'] = self.runtime
+
+        if self.security_guard_config is not None:
+            result['securityGuardConfig'] = self.security_guard_config.to_map()
 
         if self.session_affinity is not None:
             result['sessionAffinity'] = self.session_affinity
@@ -347,6 +355,10 @@ class UpdateFunctionInput(DaraModel):
 
         if m.get('runtime') is not None:
             self.runtime = m.get('runtime')
+
+        if m.get('securityGuardConfig') is not None:
+            temp_model = main_models.SecurityGuardConfig()
+            self.security_guard_config = temp_model.from_map(m.get('securityGuardConfig'))
 
         if m.get('sessionAffinity') is not None:
             self.session_affinity = m.get('sessionAffinity')

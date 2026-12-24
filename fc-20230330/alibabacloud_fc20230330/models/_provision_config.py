@@ -37,7 +37,7 @@ class ProvisionConfig(DaraModel):
         # The current target number of resources. If a metric-based scaling policy or scheduled scaling policy exists, this value is the number of resources calculated by the policy. Otherwise, it is the default number of provisioned instances.
         # 
         # 
-        # > What is the difference between target and defaultTarget?\\
+        # > What is the difference between target and defaultTarget?\
         # > Assume that the number of provisioned instances is configured as 1, and then a scheduled scaling policy is added to set the number of provisioned instances to 5 during a specific time period.
         # > - During the **active period** of the scheduled scaling policy, target and defaultTarget are 5 and 1, respectively.
         # >-  During the **inactive period** of the scheduled scaling policy, both target and defaultTarget are 1.

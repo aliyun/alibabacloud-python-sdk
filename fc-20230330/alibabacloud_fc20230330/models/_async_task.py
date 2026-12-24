@@ -28,43 +28,42 @@ class AsyncTask(DaraModel):
     ):
         # The number of retries after the asynchronous task fails.
         self.already_retried_times = already_retried_times
-        # The final state of the asynchronous task.
+        # The final status of the asynchronous task.
         self.destination_status = destination_status
         # The execution duration of the asynchronous task.
         self.duration_ms = duration_ms
-        # The end time of the asynchronous task. Unit: milliseconds.
+        # The end time of the asynchronous task, in milliseconds.
         self.end_time = end_time
-        # The events of the asynchronous task.
+        # The list of asynchronous task events.
         self.events = events
-        # The Alibaba Cloud Resource Name (ARN) of the function.
+        # The function resource identifier.
         self.function_arn = function_arn
-        # The ID of the instance that corresponds to the asynchronous task.
+        # The ID of the instance corresponding to the asynchronous task.
         self.instance_id = instance_id
         # The version or alias of the function.
         self.qualifier = qualifier
-        # The ID of the request corresponding to this asynchronous task.
+        # The request ID corresponding to the asynchronous task.
         self.request_id = request_id
-        # The content of the response after the asynchronous task is executed. The maximum size is 1 MB. This parameter is in public preview. If you want to use this parameter, [contact us](https://help.aliyun.com/document_detail/2513733.html).
+        # The response content after the asynchronous task execution is complete. The size limit is 1 MB. This field is currently in closed beta. To use it, [contact us](https://help.aliyun.com/document_detail/2513733.html) to request access.
         self.return_payload = return_payload
-        # The start time of the asynchronous task. Unit: milliseconds.
+        # The start time of the asynchronous task, in milliseconds.
         self.started_time = started_time
-        # The state of the asynchronous task.
-        # 
-        # *   Enqueued: The asynchronous invocation is enqueued and waiting to be executed.
-        # *   Succeeded: The invocation is successful.
-        # *   Failed: The invocation fails.
-        # *   Running: The invocation is being executed.
-        # *   Stopped: The invocation is terminated.
-        # *   Stopping: The invocation is being terminated.
-        # *   Invalid: The invocation is invalid and not executed due to specific reasons. For example, the function is deleted.
-        # *   Expired: The maximum validity period of messages is specified for asynchronous invocation. The invocation is discarded and not executed because the specified maximum validity period of messages expires.
-        # *   Retrying: The asynchronous invocation is being retried due to an execution error.
+        # The execution status of the asynchronous task. Valid values:
+        # - Enqueued: The asynchronous message is enqueued and waiting to be processed.
+        # - Succeeded: The invocation succeeded.
+        # - Failed: The invocation failed.
+        # - Running: The invocation is running.
+        # - Stopped: The invocation was stopped.
+        # - Stopping: The invocation is being stopped.
+        # - Invalid: The invocation is in an invalid state because the function was deleted or for other reasons. The task was not executed.
+        # - Expired: A maximum queue waiting period was configured for the task, and the task was discarded due to expiration. The task was not executed.
+        # - Retrying: The asynchronous invocation is being retried due to an execution error.
         self.status = status
-        # The error message for an asynchronous task failure.
+        # The error message for the asynchronous task failure.
         self.task_error_message = task_error_message
         # The ID of the asynchronous task.
         self.task_id = task_id
-        # The content of the input parameter during asynchronous task execution.
+        # The input payload during the execution of the asynchronous task.
         self.task_payload = task_payload
 
     def validate(self):

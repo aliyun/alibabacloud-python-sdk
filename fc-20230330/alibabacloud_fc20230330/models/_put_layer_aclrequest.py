@@ -10,9 +10,12 @@ class PutLayerACLRequest(DaraModel):
         acl: str = None,
         public: str = None,
     ):
-        # The access permissions of the layer. Valid values: 1 (public) and 0 (private). The default value is 0.
+        # Sets the access permissions for the layer. Valid values:
+        # - 1: Public.
+        # - 0: Private.
+        # Default value: 0.
         self.acl = acl
-        # Specifies whether to make the layer public. Valid values: true and false.
+        # Specifies whether the layer is public. Valid values: true and false.
         self.public = public
 
     def validate(self):

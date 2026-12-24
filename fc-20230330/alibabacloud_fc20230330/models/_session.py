@@ -21,6 +21,7 @@ class Session(DaraModel):
         nas_config: main_models.NASConfig = None,
         network: main_models.CreateSessionNetworkConfig = None,
         oss_mount_config: main_models.OSSMountConfig = None,
+        paused_expiration_seconds: int = None,
         polar_fs_config: main_models.PolarFsConfig = None,
         qualifier: str = None,
         session_affinity_type: str = None,
@@ -28,46 +29,54 @@ class Session(DaraModel):
         session_idle_timeout_in_seconds: int = None,
         session_status: str = None,
         session_ttlin_seconds: int = None,
+        snapshot_expiration_seconds: int = None,
         traffic_access_token: str = None,
     ):
+        # Specifies whether to allow the session to access the Internet.
         self.allow_internet_access = allow_internet_access
+        # Specifies whether to save only the file system during auto-pause.
         self.auto_pause_file_system_only = auto_pause_file_system_only
         # The instance ID of the function associated with the session.
         self.container_id = container_id
         # The time when the session was created.
         self.created_time = created_time
-        # Specifies whether to disable session ID reuse after the session expires. Valid values:
-        # - False: After the session expires, you can use the same session ID to initiate requests. The system treats it as a new session and binds it to a new instance.
-        # - True: After the session expires, the session ID cannot be reused.
-        # 
-        # Default value: False.
+        # Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.
         self.disable_session_id_reuse = disable_session_id_reuse
+        # Specifies whether to enable auto-pause for the session.
         self.enable_auto_pause = enable_auto_pause
+        # Specifies whether to enable auto-resume for the session.
         self.enable_auto_resume = enable_auto_resume
         # The name of the function to which the session belongs.
         self.function_name = function_name
+        # The JuiceFS mount configuration.
         self.juice_fs_config = juice_fs_config
         # The time when the session was last updated.
         self.last_modified_time = last_modified_time
-        # The NAS configuration. After configuration, the instance associated with the session can access the specified NAS resource.
+        # The NAS configuration. After this configuration is applied, the instance associated with the session can access specified NAS resources.
         self.nas_config = nas_config
+        # The network configuration of the session.
         self.network = network
+        # The OSS mount configuration, which allows the associated function instance to access specified OSS resources.
         self.oss_mount_config = oss_mount_config
+        # The retention duration for the session in deep hibernation, in seconds. The minimum value is 600. The timing starts each time the session successfully enters deep hibernation. If not configured, this field may not be returned.
+        self.paused_expiration_seconds = paused_expiration_seconds
+        # The PolarFS mount configuration, which allows the associated function instance to access specified PolarFS resources.
         self.polar_fs_config = polar_fs_config
-        # The qualifier passed when the customer created the session. If not specified, the default value is LATEST.
+        # The qualifier passed when the session is created. If not specified, the default value LATEST is used.
         self.qualifier = qualifier
         # The session affinity type.
         self.session_affinity_type = session_affinity_type
         # The unique identifier of the function session.
         self.session_id = session_id
-        # The session idle timeout.
+        # The idle timeout of the session.
         self.session_idle_timeout_in_seconds = session_idle_timeout_in_seconds
-        # The session status. Valid values:
-        # - Active: The session is valid.
-        # - Expired: The session has expired.
+        # The status of the session. Valid values: Active: The session is valid. Expired: The session has expired.
         self.session_status = session_status
-        # The maximum session lifetime.
+        # The maximum time-to-live (TTL) of the session.
         self.session_ttlin_seconds = session_ttlin_seconds
+        # The retention duration for subsequent user snapshots saved by the session, in seconds. The minimum value is 600. Updating this policy only affects newly created user snapshots and does not modify the expiration time of existing snapshots.
+        self.snapshot_expiration_seconds = snapshot_expiration_seconds
+        # The traffic access token of the session.
         self.traffic_access_token = traffic_access_token
 
     def validate(self):
@@ -126,6 +135,9 @@ class Session(DaraModel):
         if self.oss_mount_config is not None:
             result['ossMountConfig'] = self.oss_mount_config.to_map()
 
+        if self.paused_expiration_seconds is not None:
+            result['pausedExpirationSeconds'] = self.paused_expiration_seconds
+
         if self.polar_fs_config is not None:
             result['polarFsConfig'] = self.polar_fs_config.to_map()
 
@@ -146,6 +158,9 @@ class Session(DaraModel):
 
         if self.session_ttlin_seconds is not None:
             result['sessionTTLInSeconds'] = self.session_ttlin_seconds
+
+        if self.snapshot_expiration_seconds is not None:
+            result['snapshotExpirationSeconds'] = self.snapshot_expiration_seconds
 
         if self.traffic_access_token is not None:
             result['trafficAccessToken'] = self.traffic_access_token
@@ -197,6 +212,9 @@ class Session(DaraModel):
             temp_model = main_models.OSSMountConfig()
             self.oss_mount_config = temp_model.from_map(m.get('ossMountConfig'))
 
+        if m.get('pausedExpirationSeconds') is not None:
+            self.paused_expiration_seconds = m.get('pausedExpirationSeconds')
+
         if m.get('polarFsConfig') is not None:
             temp_model = main_models.PolarFsConfig()
             self.polar_fs_config = temp_model.from_map(m.get('polarFsConfig'))
@@ -218,6 +236,9 @@ class Session(DaraModel):
 
         if m.get('sessionTTLInSeconds') is not None:
             self.session_ttlin_seconds = m.get('sessionTTLInSeconds')
+
+        if m.get('snapshotExpirationSeconds') is not None:
+            self.snapshot_expiration_seconds = m.get('snapshotExpirationSeconds')
 
         if m.get('trafficAccessToken') is not None:
             self.traffic_access_token = m.get('trafficAccessToken')

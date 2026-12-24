@@ -17,25 +17,40 @@ class UpdateSessionInput(DaraModel):
         nas_config: main_models.NASConfig = None,
         network: main_models.UpdateSessionNetworkConfig = None,
         oss_mount_config: main_models.OSSMountConfig = None,
+        paused_expiration_seconds: int = None,
         polar_fs_config: main_models.PolarFsConfig = None,
         session_idle_timeout_in_seconds: int = None,
         session_ttlin_seconds: int = None,
+        snapshot_expiration_seconds: int = None,
     ):
+        # Specifies whether to allow the session to access the Internet.
         self.allow_internet_access = allow_internet_access
+        # The auto-pause file system only.
         self.auto_pause_file_system_only = auto_pause_file_system_only
-        # Specifies whether to disable session ID reuse after the session expires. Default value: False, which indicates that after a session expires, you can use the same session ID to initiate requests. The system treats the request as a new session and binds it to a new instance. If you set this parameter to True, the session ID cannot be reused after the session expires.
+        # Default value: false. Indicates that after a session ID expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. When set to true, the session ID cannot be reused after the session expires.
         self.disable_session_id_reuse = disable_session_id_reuse
+        # Specifies whether to enable automatic session pause.
         self.enable_auto_pause = enable_auto_pause
+        # Specifies whether to enable automatic session resume.
         self.enable_auto_resume = enable_auto_resume
+        # The JuiceFS mount configuration.
         self.juice_fs_config = juice_fs_config
+        # The session NAS mount point configuration.
         self.nas_config = nas_config
+        # The session network configuration to be updated.
         self.network = network
+        # The session OSS mount point configuration.
         self.oss_mount_config = oss_mount_config
+        # The deep sleep retention duration in seconds. The minimum value is 600, and the upper limit is determined by the plan configuration. If not specified, the original value is retained. The update takes effect on the next successful pause. Modification is not allowed in the paused state.
+        self.paused_expiration_seconds = paused_expiration_seconds
+        # The session PolarFS mount point configuration.
         self.polar_fs_config = polar_fs_config
         # The session idle timeout.
         self.session_idle_timeout_in_seconds = session_idle_timeout_in_seconds
-        # The session lifetime.
+        # The session lifecycle.
         self.session_ttlin_seconds = session_ttlin_seconds
+        # The retention duration for subsequently created user snapshots in seconds. The minimum value is 600, and the upper limit is determined by the plan configuration. If not specified, the original value is retained. This only affects snapshots created after the update, and the expiration time of existing snapshots remains unchanged.
+        self.snapshot_expiration_seconds = snapshot_expiration_seconds
 
     def validate(self):
         if self.juice_fs_config:
@@ -81,6 +96,9 @@ class UpdateSessionInput(DaraModel):
         if self.oss_mount_config is not None:
             result['ossMountConfig'] = self.oss_mount_config.to_map()
 
+        if self.paused_expiration_seconds is not None:
+            result['pausedExpirationSeconds'] = self.paused_expiration_seconds
+
         if self.polar_fs_config is not None:
             result['polarFsConfig'] = self.polar_fs_config.to_map()
 
@@ -89,6 +107,9 @@ class UpdateSessionInput(DaraModel):
 
         if self.session_ttlin_seconds is not None:
             result['sessionTTLInSeconds'] = self.session_ttlin_seconds
+
+        if self.snapshot_expiration_seconds is not None:
+            result['snapshotExpirationSeconds'] = self.snapshot_expiration_seconds
 
         return result
 
@@ -125,6 +146,9 @@ class UpdateSessionInput(DaraModel):
             temp_model = main_models.OSSMountConfig()
             self.oss_mount_config = temp_model.from_map(m.get('ossMountConfig'))
 
+        if m.get('pausedExpirationSeconds') is not None:
+            self.paused_expiration_seconds = m.get('pausedExpirationSeconds')
+
         if m.get('polarFsConfig') is not None:
             temp_model = main_models.PolarFsConfig()
             self.polar_fs_config = temp_model.from_map(m.get('polarFsConfig'))
@@ -134,6 +158,9 @@ class UpdateSessionInput(DaraModel):
 
         if m.get('sessionTTLInSeconds') is not None:
             self.session_ttlin_seconds = m.get('sessionTTLInSeconds')
+
+        if m.get('snapshotExpirationSeconds') is not None:
+            self.snapshot_expiration_seconds = m.get('snapshotExpirationSeconds')
 
         return self
 

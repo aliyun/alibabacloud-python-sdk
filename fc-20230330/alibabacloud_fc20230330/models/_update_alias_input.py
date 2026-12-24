@@ -13,11 +13,11 @@ class UpdateAliasInput(DaraModel):
         description: str = None,
         version_id: str = None,
     ):
-        # Weight of the canary release version
+        # The weight of the canary release version.
         self.additional_version_weight = additional_version_weight
-        # Description of the alias
+        # The description of the alias.
         self.description = description
-        # Version that the alias points to
+        # The version pointed to by the alias.
         self.version_id = version_id
 
     def validate(self):

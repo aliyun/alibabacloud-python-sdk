@@ -12,9 +12,9 @@ class TracingConfig(DaraModel):
         params: Dict[str, str] = None,
         type: str = None,
     ):
-        # The parameters for Tracing Analysis. The value is a map[string]string where the key is "endpoint" and the value is the internal network endpoint for Tracing Analysis. For example: endpoint: http\\://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/otlp/traces.
+        # The tracing parameters. The parameter is a map[string]string, where the key is "endpoint" and the value is your Tracing Analysis internal network endpoint. Example: endpoint: http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/otlp/traces.
         self.params = params
-        # The Protocol Type for Tracing Analysis. Only Jaeger is supported.
+        # The Tracing Analysis protocol type. Currently, only Jaeger is supported.
         self.type = type
 
     def validate(self):

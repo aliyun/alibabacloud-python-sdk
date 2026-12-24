@@ -12,14 +12,21 @@ class UpdateSessionNetworkConfig(DaraModel):
         self,
         allow_out: List[str] = None,
         deny_out: List[str] = None,
+        managed_identity: main_models.UpdateSessionManagedIdentityConfig = None,
         rules: Dict[str, List[main_models.SessionNetworkRule]] = None,
     ):
+        # Allowed outbound destinations. Entries may be IP addresses, CIDR blocks, exact domains, or domains with a left-most wildcard label such as *.example.com. Allow rules take precedence over deny rules.
         self.allow_out = allow_out
+        # Denied outbound destinations. Entries accept the same IP, CIDR, and domain formats as allowOut. A matching allow rule takes precedence over a deny rule.
         self.deny_out = deny_out
-        # The request transform rules configured by exact target host. If omitted, existing rules are retained. An empty object clears all rules, and a non-empty object replaces all rules entirely. Null is not supported. The transform.headers and transform.headerValueReplacements fields are supported.
+        # Updates OAuth provider options and user identity for an existing managed identity. Supports m2mOptions, userFederationOptions, userToken and userId through oauth. Workload identity name and role settings cannot be updated.
+        self.managed_identity = managed_identity
+        # The request transform rules configured by exact target host. If omitted, existing rules are retained. An empty object clears the rules, and a non-empty object replaces them entirely. Null is not supported. transform.headers and transform.headerValueReplacements are supported.
         self.rules = rules
 
     def validate(self):
+        if self.managed_identity:
+            self.managed_identity.validate()
         if self.rules:
             for v1 in self.rules.values():
                 for v2 in v1:
@@ -36,6 +43,9 @@ class UpdateSessionNetworkConfig(DaraModel):
 
         if self.deny_out is not None:
             result['denyOut'] = self.deny_out
+
+        if self.managed_identity is not None:
+            result['managedIdentity'] = self.managed_identity.to_map()
 
         result['rules'] = {}
         if self.rules is not None:
@@ -54,6 +64,10 @@ class UpdateSessionNetworkConfig(DaraModel):
 
         if m.get('denyOut') is not None:
             self.deny_out = m.get('denyOut')
+
+        if m.get('managedIdentity') is not None:
+            temp_model = main_models.UpdateSessionManagedIdentityConfig()
+            self.managed_identity = temp_model.from_map(m.get('managedIdentity'))
 
         self.rules = {}
         if m.get('rules') is not None:

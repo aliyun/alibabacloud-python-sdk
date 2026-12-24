@@ -18,19 +18,19 @@ class ListFunctionsShrinkRequest(DaraModel):
         runtime: str = None,
         tags_shrink: str = None,
     ):
-        # The description used to filter functions.
+        # The function descriptions used for filtering.
         self.description = description
-        # The version of the function. Valid values:
+        # The version to which the function belongs. Valid values:
         # - v3: Lists only Function Compute 3.0 functions.
         # - v2: Lists only Function Compute 2.0 functions.
         # 
-        # Default value: empty. An empty value indicates that both Function Compute 3.0 and Function Compute 2.0 functions are listed.
+        # If you leave this parameter empty, both Function Compute 3.0 and Function Compute 2.0 functions are listed.
         self.fc_version = fc_version
         # The name of the function.
         self.function_name = function_name
-        # The GPU type used to filter functions.
+        # The GPU types of the functions used for filtering.
         self.gpu_type = gpu_type
-        # The number of functions to return. Valid values: 1 to 100.
+        # The number of functions to return. Minimum value: 1. Maximum value: 100.
         self.limit = limit
         # The pagination token.
         self.next_token = next_token
@@ -38,9 +38,9 @@ class ListFunctionsShrinkRequest(DaraModel):
         self.prefix = prefix
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The runtime used to filter functions.
+        # The function runtimes used for filtering.
         self.runtime = runtime
-        # The tags used to filter functions.
+        # The function tags used for filtering.
         self.tags_shrink = tags_shrink
 
     def validate(self):

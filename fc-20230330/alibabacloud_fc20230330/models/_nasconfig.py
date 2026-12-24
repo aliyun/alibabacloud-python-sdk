@@ -16,7 +16,7 @@ class NASConfig(DaraModel):
     ):
         # The group ID.
         self.group_id = group_id
-        # The mount targets.
+        # The list of mount points.
         self.mount_points = mount_points
         # The account ID.
         self.user_id = user_id

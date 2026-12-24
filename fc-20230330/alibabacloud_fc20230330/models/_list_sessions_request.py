@@ -13,15 +13,15 @@ class ListSessionsRequest(DaraModel):
         session_id: str = None,
         session_status: str = None,
     ):
-        # The maximum number of sessions to return. Default value: 20.
+        # The number of sessions to return. Default value: 20.
         self.limit = limit
         # The pagination token.
         self.next_token = next_token
         # The alias or version of the function.
         self.qualifier = qualifier
-        # The ID of the session used for filtering. If you specify this parameter, all active or expired status information associated with the session is returned.
+        # The session ID used for filtering. If specified, all active and expired status information associated with this session is returned.
         self.session_id = session_id
-        # The session status to filter. By default, all session information in the Active or Expired state is returned. You can specify Active to retrieve only active session information, or specify Expired to retrieve only expired session information.
+        # The session status to filter. By default, session information for all active and expired sessions is returned. You can specify Active to retrieve only active session information, or specify Expired to retrieve only expired session information.
         self.session_status = session_status
 
     def validate(self):

@@ -11,7 +11,7 @@ class CreateSessionRequest(DaraModel):
         body: main_models.CreateSessionInput = None,
         qualifier: str = None,
     ):
-        # The session configuration.
+        # The configuration for creating a session.
         self.body = body
         # The version or alias of the function.
         self.qualifier = qualifier

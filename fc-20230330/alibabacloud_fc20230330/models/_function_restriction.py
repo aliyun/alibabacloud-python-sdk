@@ -11,8 +11,11 @@ class FunctionRestriction(DaraModel):
         last_modified_time: str = None,
         reason: str = None,
     ):
+        # Specifies whether invocations are disabled.
         self.disable = disable
+        # The last modification time of the function invocation limit configuration.
         self.last_modified_time = last_modified_time
+        # The reason for disabling function invocations.
         self.reason = reason
 
     def validate(self):

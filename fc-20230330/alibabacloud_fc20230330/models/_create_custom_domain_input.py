@@ -24,21 +24,22 @@ class CreateCustomDomainInput(DaraModel):
         self.cert_config = cert_config
         # The CORS configuration.
         self.cors_config = cors_config
-        # The domain name. Specify a custom domain name that has an ICP filing obtained through Alibaba Cloud or has been added to Alibaba Cloud for ICP filing.
+        # The domain name. Enter a custom domain name that has an ICP filing or has been transferred for ICP filing on Alibaba Cloud.
         # 
         # This parameter is required.
         self.domain_name = domain_name
+        # Specifies whether the custom domain name is used for the E2B micro-sandbox.
         self.is_e2b = is_e2b
         # The protocol types supported by the domain name. Valid values:
-        # - HTTP: Only the HTTP protocol is supported.
-        # - HTTPS: Only the HTTPS protocol is supported.
-        # - HTTP,HTTPS: Both the HTTP and HTTPS protocols are supported.
+        # - HTTP: Supports only the HTTP protocol.
+        # - HTTPS: Supports only the HTTPS protocol.
+        # - HTTP,HTTPS: Supports both the HTTP and HTTPS protocols.
         self.protocol = protocol
         # The route table that maps paths to functions when the custom domain name is accessed.
         self.route_config = route_config
         # The TLS configuration information.
         self.tls_config = tls_config
-        # The WAF configuration information.
+        # The Web Application Firewall (WAF) configuration information.
         self.waf_config = waf_config
 
     def validate(self):

@@ -15,7 +15,7 @@ class FunctionLockInfo(DaraModel):
     ):
         # The lock time.
         self.locked_at = locked_at
-        # The name of the locking entity.
+        # The name of the lock owner.
         self.locked_by = locked_by
         # The list of locked resource types.
         self.locked_resources = locked_resources
