@@ -16,15 +16,15 @@ class GetResultToReviewResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result code. A value of **200** indicates success, and any other value indicates failure. You can use this field to determine the cause of the failure.
+        # The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
         self.code = code
         # The detailed response data.
         self.data = data
-        # The error details when an error occurs, or **successful** when the request is successful.
+        # The error message. This field displays the error details when an error occurs, or **successful** when the request succeeds.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. **true** indicates success, and **false** or **null** indicates failure.
+        # Indicates whether the request is successful. You can use this field to determine the request status. A value of **true** indicates success, whereas **false** or **null** indicates failure.
         self.success = success
 
     def validate(self):
@@ -96,7 +96,7 @@ class GetResultToReviewResponseBodyData(DaraModel):
         self.artificial_score = artificial_score
         # The protocol of the audio URL. Valid values: http and https.
         self.audio_scheme = audio_scheme
-        # The audio URL, excluding http:// and https://. This value and AudioScheme form the complete URL.
+        # The audio URL. This value does not include http:// or https:// and forms a complete URL with AudioScheme.
         self.audio_url = audio_url
         # The review comments.
         self.comments = comments
@@ -111,10 +111,10 @@ class GetResultToReviewResponseBodyData(DaraModel):
         self.review_type_id_list = review_type_id_list
         # The automated check score.
         self.smart_check_score = smart_check_score
-        # The current status of the task. Valid values:
-        # - 0: The task is not completed.
-        # - 1: The task is completed.
-        # You can use this field to determine whether the task is completed. Any other value indicates an error.
+        # The current status of the task. You can use this field to determine whether the task is complete. Valid values:
+        # - 0: The task is not complete.
+        # - 1: The task is complete.
+        # Any other value indicates an error.
         self.status = status
         # The quality inspection score.
         self.total_score = total_score

@@ -271,6 +271,10 @@ from ._run_completion_message_request import RunCompletionMessageRequest
 from ._run_completion_message_shrink_request import RunCompletionMessageShrinkRequest
 from ._run_completion_message_response_body import RunCompletionMessageResponseBody
 from ._run_completion_message_response import RunCompletionMessageResponse
+from ._run_decision_model_request import RunDecisionModelRequest
+from ._run_decision_model_shrink_request import RunDecisionModelShrinkRequest
+from ._run_decision_model_response_body import RunDecisionModelResponseBody
+from ._run_decision_model_response import RunDecisionModelResponse
 from ._save_config_data_set_request import SaveConfigDataSetRequest
 from ._save_config_data_set_response_body import SaveConfigDataSetResponseBody
 from ._save_config_data_set_response import SaveConfigDataSetResponse
@@ -971,6 +975,10 @@ __all__ = [
     RunCompletionMessageShrinkRequest,
     RunCompletionMessageResponseBody,
     RunCompletionMessageResponse,
+    RunDecisionModelRequest,
+    RunDecisionModelShrinkRequest,
+    RunDecisionModelResponseBody,
+    RunDecisionModelResponse,
     SaveConfigDataSetRequest,
     SaveConfigDataSetResponseBody,
     SaveConfigDataSetResponse,

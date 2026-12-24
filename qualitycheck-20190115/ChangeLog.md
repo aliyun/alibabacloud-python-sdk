@@ -1,3 +1,7 @@
+2026-12-24 Version: 10.3.0
+- Support API RunDecisionModel.
+
+
 2026-12-09 Version: 10.2.1
 - Update API GetResultToReview: add response parameters Body.Data.ManualScoreInfoList.$.Rid.
 - Update API GetResultToReview: add response parameters Body.Data.ManualScoreInfoList.$.RuleName.

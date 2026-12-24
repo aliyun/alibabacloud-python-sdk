@@ -6772,6 +6772,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.run_completion_message_with_options_async(request, runtime)
 
+    def run_decision_model_with_options(
+        self,
+        tmp_req: main_models.RunDecisionModelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RunDecisionModelResponse:
+        tmp_req.validate()
+        request = main_models.RunDecisionModelShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.input):
+            request.input_shrink = Utils.array_to_string_with_specified_style(tmp_req.input, 'Input', 'json')
+        body = {}
+        if not DaraCore.is_null(request.input_shrink):
+            body['Input'] = request.input_shrink
+        if not DaraCore.is_null(request.model_code):
+            body['ModelCode'] = request.model_code
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RunDecisionModel',
+            version = '2019-01-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RunDecisionModelResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def run_decision_model_with_options_async(
+        self,
+        tmp_req: main_models.RunDecisionModelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RunDecisionModelResponse:
+        tmp_req.validate()
+        request = main_models.RunDecisionModelShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.input):
+            request.input_shrink = Utils.array_to_string_with_specified_style(tmp_req.input, 'Input', 'json')
+        body = {}
+        if not DaraCore.is_null(request.input_shrink):
+            body['Input'] = request.input_shrink
+        if not DaraCore.is_null(request.model_code):
+            body['ModelCode'] = request.model_code
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RunDecisionModel',
+            version = '2019-01-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RunDecisionModelResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def run_decision_model(
+        self,
+        request: main_models.RunDecisionModelRequest,
+    ) -> main_models.RunDecisionModelResponse:
+        runtime = RuntimeOptions()
+        return self.run_decision_model_with_options(request, runtime)
+
+    async def run_decision_model_async(
+        self,
+        request: main_models.RunDecisionModelRequest,
+    ) -> main_models.RunDecisionModelResponse:
+        runtime = RuntimeOptions()
+        return await self.run_decision_model_with_options_async(request, runtime)
+
     def save_config_data_set_with_options(
         self,
         request: main_models.SaveConfigDataSetRequest,

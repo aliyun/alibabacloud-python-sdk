@@ -13,17 +13,15 @@ class CreateAgentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result code. A value of **200** indicates success, and other values indicate failure. You can use this field to determine the cause of the failure.
+        # The result code. A value of **200** indicates success, whereas any other value indicates failure. The caller can use this field to determine the cause of the failure.
         self.code = code
-        # The ID of the agent for the task.
+        # The agent ID of the task.
         self.data = data
-        # The error message. This field is returned if an error occurs.
+        # The error message returned if an error occurs.
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Specifies whether the call was successful. Valid values:
-        # - true: The call was successful.
-        # - false: The call failed.
+        # Indicates whether the call is successful. Valid values: true: The call is successful. false: The call fails.
         self.success = success
 
     def validate(self):
