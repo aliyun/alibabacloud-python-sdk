@@ -12,13 +12,13 @@ class DescribeClusterTasksRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The maximum number of results to return per request.
+        # The maximum number of results to return for a single request.
         self.max_results = max_results
-        # The pagination token. Set the value to the next_token parameter value returned from the previous API call.
+        # The query token. Set the value to the next_token value returned from the previous API call.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
-        # The number of items per page.
+        # The number of entries to return on each page.
         self.page_size = page_size
 
     def validate(self):

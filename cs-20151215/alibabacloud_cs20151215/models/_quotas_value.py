@@ -12,11 +12,11 @@ class QuotasValue(DaraModel):
         adjustable: bool = None,
         unit: str = None,
     ):
-        # The quota value. If the quota is exceeded, [submit an application in Quota Center](https://quotas.console.aliyun.com/products/csk/quotas) to increase the quota.
+        # The quota value. To increase the quota, [submit an application in Quota Center](https://quotas.console.aliyun.com/products/csk/quotas).
         self.quota = quota
         # The quota code.
         self.operation_code = operation_code
-        # Specifies whether the quota can be adjusted.
+        # Specifies whether the quota is adjustable.
         self.adjustable = adjustable
         # The unit.
         self.unit = unit

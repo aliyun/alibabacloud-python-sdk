@@ -58,7 +58,7 @@ class ModifyAutoRepairPolicyRequestRules(DaraModel):
         incidents: List[main_models.ModifyAutoRepairPolicyRequestRulesIncidents] = None,
         repair_procedure: List[main_models.ModifyAutoRepairPolicyRequestRulesRepairProcedure] = None,
     ):
-        # The list of identified incidents.
+        # The list of identified faults.
         self.incidents = incidents
         # The repair procedure.
         self.repair_procedure = repair_procedure
@@ -113,9 +113,9 @@ class ModifyAutoRepairPolicyRequestRulesRepairProcedure(DaraModel):
         intervention: main_models.ModifyAutoRepairPolicyRequestRulesRepairProcedureIntervention = None,
         name: str = None,
     ):
-        # The parameter settings for the flow.
+        # The parameter settings of the flow.
         self.config = config
-        # The configuration for the manual intervention procedure.
+        # The manual intervention configuration.
         self.intervention = intervention
         # The name of the procedure.
         self.name = name
@@ -162,7 +162,7 @@ class ModifyAutoRepairPolicyRequestRulesRepairProcedureIntervention(DaraModel):
         inquiring_label: main_models.ModifyAutoRepairPolicyRequestRulesRepairProcedureInterventionInquiringLabel = None,
         type: str = None,
     ):
-        # The label configuration for authorization confirmation. Adding the following labels to the node authorizes ACK to execute the operation for this stage. After completing the operation for this stage, ACK automatically removes the authorization inquiry and confirmation labels for this stage. If you do not promptly add the following labels to grant authorization, ACK does not execute the action for this stage or subsequent actions, and the node may remain in an impaired state.
+        # The label configuration for authorization confirmation. When you add the following labels to the node, you authorize ACK to execute the operation for this stage. After completing the operation for this stage, ACK automatically removes the authorization inquiry and confirmation labels corresponding to this stage. If you do not add the following labels to grant authorization in time, ACK will not execute the action for this stage and subsequent actions, and the node may remain in a damaged state.
         self.approved_label = approved_label
         # Specifies whether to enable manual approval.
         self.enable = enable
@@ -220,9 +220,9 @@ class ModifyAutoRepairPolicyRequestRulesRepairProcedureInterventionInquiringLabe
         key: str = None,
         value: str = None,
     ):
-        # The `key` of the label.
+        # The key of the label.
         self.key = key
-        # The `value` of the label.
+        # The value of the label.
         self.value = value
 
     def validate(self):
@@ -257,9 +257,9 @@ class ModifyAutoRepairPolicyRequestRulesRepairProcedureInterventionApprovedLabel
         key: str = None,
         value: str = None,
     ):
-        # The `key` of the label.
+        # The key of the label.
         self.key = key
-        # The `value` of the label.
+        # The value of the label.
         self.value = value
 
     def validate(self):
@@ -294,7 +294,7 @@ class ModifyAutoRepairPolicyRequestRulesIncidents(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The name of the incident.
+        # The name of the fault.
         self.name = name
         # The type of manual approval.
         self.type = type

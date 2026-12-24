@@ -72,7 +72,7 @@ class ListNodePoolComponentInstancesResponseBodyComponentInstances(DaraModel):
     ):
         # The configuration of the component.
         self.config = config
-        # The version number of the component configuration.
+        # The configuration revision of the component.
         self.config_revision = config_revision
         # The name of the component.
         self.name = name

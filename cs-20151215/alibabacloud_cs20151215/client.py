@@ -9261,6 +9261,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_operation_plans_for_region_with_options_async(region_id, request, headers, runtime)
 
+    def list_sessions_with_options(
+        self,
+        request: main_models.ListSessionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSessionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.filters):
+            query['filters'] = request.filters
+        if not DaraCore.is_null(request.max_results):
+            query['max_results'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['next_token'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSessions',
+            version = '2015-12-15',
+            protocol = 'HTTPS',
+            pathname = f'/intelligence/sessions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSessionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_sessions_with_options_async(
+        self,
+        request: main_models.ListSessionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSessionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.filters):
+            query['filters'] = request.filters
+        if not DaraCore.is_null(request.max_results):
+            query['max_results'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['next_token'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSessions',
+            version = '2015-12-15',
+            protocol = 'HTTPS',
+            pathname = f'/intelligence/sessions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSessionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_sessions(
+        self,
+        request: main_models.ListSessionsRequest,
+    ) -> main_models.ListSessionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_sessions_with_options(request, headers, runtime)
+
+    async def list_sessions_async(
+        self,
+        request: main_models.ListSessionsRequest,
+    ) -> main_models.ListSessionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_sessions_with_options_async(request, headers, runtime)
+
     def list_tag_resources_with_options(
         self,
         tmp_req: main_models.ListTagResourcesRequest,

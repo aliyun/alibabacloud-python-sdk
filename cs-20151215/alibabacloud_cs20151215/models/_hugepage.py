@@ -14,11 +14,17 @@ class Hugepage(DaraModel):
         transparent_defrag: str = None,
         transparent_enabled: str = None,
     ):
+        # The amount of time that khugepaged waits before retrying after failing to allocate a large page. Unit: milliseconds.
         self.khugepaged_alloc_sleep_millisecs = khugepaged_alloc_sleep_millisecs
+        # Specifies whether khugepaged is allowed to defragment memory when attempting to merge large pages. 0 indicates disabled, and 1 indicates enabled.
         self.khugepaged_defrag = khugepaged_defrag
+        # The number of memory pages that khugepaged scans in each cycle. Unit: pages.
         self.khugepaged_pages_to_scan = khugepaged_pages_to_scan
+        # The wait time between two scan cycles of khugepaged. Unit: milliseconds.
         self.khugepaged_scan_sleep_millisecs = khugepaged_scan_sleep_millisecs
+        # The memory defragmentation policy used when allocating transparent huge pages. For example, `madvise` indicates that synchronous defragmentation is performed only on memory regions marked by applications with `MADV_HUGEPAGE`.
         self.transparent_defrag = transparent_defrag
+        # The enablement mode for transparent huge pages. For example, `always` indicates that transparent huge pages are enabled system-wide.
         self.transparent_enabled = transparent_enabled
 
     def validate(self):

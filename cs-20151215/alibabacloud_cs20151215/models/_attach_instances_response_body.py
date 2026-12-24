@@ -13,7 +13,7 @@ class AttachInstancesResponseBody(DaraModel):
         list: List[main_models.AttachInstancesResponseBodyList] = None,
         task_id: str = None,
     ):
-        # The list of node addition information.
+        # The list of node addition results.
         self.list = list
         # The task ID.
         self.task_id = task_id

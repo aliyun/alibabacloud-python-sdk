@@ -18,7 +18,7 @@ class CreateNodePoolComponentInstancesRequest(DaraModel):
         # 
         # This parameter is required.
         self.components = components
-        # The list of nodes specified for the rolling update. Default value: all nodes.
+        # The list of nodes specified for the rolling update. By default, all nodes are updated.
         self.node_names = node_names
         # The rolling update configuration.
         self.rolling_policy = rolling_policy
@@ -74,13 +74,13 @@ class CreateNodePoolComponentInstancesRequestRollingPolicy(DaraModel):
         max_parallelism: int = None,
         pause_policy: str = None,
     ):
-        # The upgrade interval between batches, in seconds. Default value: 0.
+        # The interval between batches in seconds. Default value: 0.
         self.batch_interval = batch_interval
-        # The maximum number of nodes allowed to fail during the rolling update. Default value: 0. A value of 0 indicates that the task fails if any node fails. A value greater than 0 indicates that the task fails and stops if the cumulative number of failed nodes exceeds this value.
+        # The maximum number of nodes that can fail during the rolling update. Default value: 0. A value of 0 indicates that the task fails if any node fails. A value greater than 0 indicates that the task fails and stops if the cumulative number of failed nodes exceeds this value.
         self.max_failed_nodes = max_failed_nodes
-        # The maximum number of parallel operations per batch. Default value: 1.
+        # The maximum number of parallel updates per batch. Default value: 1.
         self.max_parallelism = max_parallelism
-        # The automatic pause policy during the node upgrade. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
+        # The auto-pause policy during the node upgrade process. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
         self.pause_policy = pause_policy
 
     def validate(self):
@@ -128,13 +128,13 @@ class CreateNodePoolComponentInstancesRequestComponents(DaraModel):
         name: str = None,
         version: str = None,
     ):
-        # The component configuration.
+        # The configuration of the component.
         self.config = config
-        # The component name.
+        # The name of the component.
         # 
         # This parameter is required.
         self.name = name
-        # The component version.
+        # The version of the component.
         # 
         # This parameter is required.
         self.version = version
@@ -224,9 +224,9 @@ class CreateNodePoolComponentInstancesRequestComponentsConfigEnvs(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The environment variable name.
+        # The name of the environment variable.
         self.name = name
-        # The environment variable value.
+        # The value of the environment variable.
         self.value = value
 
     def validate(self):

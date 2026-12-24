@@ -77,7 +77,7 @@ class DescribePolicyInstancesResponseBody(DaraModel):
         total_violations: int = None,
         is_deleted: int = None,
     ):
-        # The UID of the policy instance enforcer.
+        # The UID of the policy instance implementer.
         self.ali_uid = ali_uid
         # The ID of the target cluster.
         self.cluster_id = cluster_id
@@ -93,7 +93,11 @@ class DescribePolicyInstancesResponseBody(DaraModel):
         self.policy_parameters = policy_parameters
         # The governance level of the rule instance.
         self.policy_severity = policy_severity
-        # The enforcement scope of the policy instance. A value of "*" indicates all namespaces in the cluster. Otherwise, the names of the target namespaces are returned, separated by commas (,).
+        # The enforcement scope of the policy instance.
+        # 
+        # A value of * indicates all namespaces in the cluster.
+        # 
+        # Otherwise, the names of the affected namespaces are returned. Multiple namespaces are separated by commas (,).
         self.policy_scope = policy_scope
         # The governance action of the rule. Valid values:
         # 
@@ -101,15 +105,15 @@ class DescribePolicyInstancesResponseBody(DaraModel):
         # 
         # - `warn`: Triggers an alert.
         self.policy_action = policy_action
-        # **[Deprecated]** The creation time. Do not use this parameter.
+        # **[Deprecated]** The creation time. Do not use this field.
         self.created = created
-        # **[Deprecated]** The update time. Do not use this parameter.
+        # **[Deprecated]** The update time. Do not use this field.
         self.updated = updated
-        # **[Deprecated]** The resource ID. Do not use this parameter.
+        # **[Deprecated]** The resource ID. Do not use this field.
         self.resource_id = resource_id
-        # **[Deprecated]** The count of processed violations in the cluster. Do not use this parameter.
+        # **[Deprecated]** The count of processed violations in the cluster. Do not use this field.
         self.total_violations = total_violations
-        # **[Deprecated]** The deletion status. Do not use this parameter.
+        # **[Deprecated]** The deletion status. Do not use this field.
         self.is_deleted = is_deleted
 
     def validate(self):

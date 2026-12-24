@@ -15,11 +15,11 @@ class ListNodePoolComponentInstanceNodesResponseBody(DaraModel):
         node_list: List[main_models.ListNodePoolComponentInstanceNodesResponseBodyNodeList] = None,
         total_count: int = None,
     ):
-        # The maximum number of records returned in a single response for pagination.
+        # The maximum number of records to return in a single response for pagination.
         self.max_results = max_results
         # The pagination cursor. Do not specify this parameter for the first request. For subsequent requests, specify the token returned in the previous response.
         self.next_token = next_token
-        # The list of nodes.
+        # The node list.
         self.node_list = node_list
         # The total number of nodes.
         self.total_count = total_count
@@ -77,7 +77,7 @@ class ListNodePoolComponentInstanceNodesResponseBodyNodeList(DaraModel):
         instance_id: str = None,
         node_name: str = None,
     ):
-        # The detailed information about the component on the node.
+        # The details object of the component on the node.
         self.component = component
         # The instance ID.
         self.instance_id = instance_id
@@ -128,7 +128,7 @@ class ListNodePoolComponentInstanceNodesResponseBodyNodeListComponent(DaraModel)
     ):
         # The configuration of the node component.
         self.config = config
-        # The custom configuration revision of the component on the node.
+        # The custom configuration version number of the component on the node.
         self.config_revision = config_revision
         # The name of the component on the node.
         self.name = name

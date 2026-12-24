@@ -76,26 +76,26 @@ class DescribeClusterResourcesResponseBody(DaraModel):
     ):
         # The cluster ID.
         self.cluster_id = cluster_id
-        # The time when the resource was created.
+        # The resource creation time.
         self.created = created
         # The resource ID.
         self.instance_id = instance_id
-        # The resource metadata. For more information about the source information of resources, see [ListStackResources](https://help.aliyun.com/document_detail/133836.html).
+        # The resource information. For more information about the source information of resources, see [ListStackResources](https://help.aliyun.com/document_detail/133836.html).
         self.resource_info = resource_info
         # The resource type.
         self.resource_type = resource_type
         # The resource state. Valid values:
         # 
         # - `CREATE_COMPLETE`: The resource is created.
-        # - `CREATE_FAILED`: The resource failed to be created.
+        # - `CREATE_FAILED`: Resource creation failed.
         # - `CREATE_IN_PROGRESS`: The resource is being created.
-        # - `DELETE_FAILED`: The resource failed to be deleted.
+        # - `DELETE_FAILED`: Resource deletion failed.
         # - `DELETE_IN_PROGRESS`: The resource is being deleted.
-        # - `ROLLBACK_COMPLETE`: The rollback is successful.
+        # - `ROLLBACK_COMPLETE`: The rollback succeeded.
         # - `ROLLBACK_FAILED`: The rollback failed.
         # - `ROLLBACK_IN_PROGRESS`: The rollback is in progress.
         self.state = state
-        # Specifies whether the resource is created by ACK:
+        # Specifies whether the resource is created by ACK. Valid values:
         # 
         # - 1: The resource is created by ACK.
         # - 0: The resource is an existing resource.
@@ -220,17 +220,17 @@ class DescribeClusterResourcesResponseBodyDeleteBehavior(DaraModel):
         delete_by_default: bool = None,
         changeable: bool = None,
     ):
-        # Specifies whether the resource is deleted by default when the cluster is deleted.
+        # Specifies whether the resource is deleted by default when the cluster is deleted. Valid values:
         # 
         # - true: The resource is deleted by default.
         # 
         # - false: The resource is not deleted.
         self.delete_by_default = delete_by_default
-        # Specifies whether the default behavior returned in `delete_by_default` can be changed.
+        # Specifies whether the default behavior returned in `delete_by_default` can be changed. Valid values:
         # 
-        # - true: The default behavior can be changed.
+        # - true: The behavior can be changed.
         # 
-        # - false: The default behavior cannot be changed.
+        # - false: The behavior cannot be changed.
         self.changeable = changeable
 
     def validate(self):
@@ -314,9 +314,9 @@ class DescribeClusterResourcesResponseBodyDependencies(DaraModel):
     ):
         # The cluster ID of the dependent resource.
         self.cluster_id = cluster_id
-        # The type of the dependent resource.
+        # The dependent resource type.
         self.resource_type = resource_type
-        # The instance ID of the dependent resource.
+        # The dependent resource instance ID.
         self.instance_id = instance_id
 
     def validate(self):

@@ -16,7 +16,7 @@ class ModifyNodePoolNodeConfigRequest(DaraModel):
         os_config: main_models.ModifyNodePoolNodeConfigRequestOsConfig = None,
         rolling_policy: main_models.ModifyNodePoolNodeConfigRequestRollingPolicy = None,
     ):
-        # The containerd runtime configurations.
+        # The containerd runtime configuration.
         self.containerd_config = containerd_config
         # The kubelet parameter settings.
         self.kubelet_config = kubelet_config
@@ -90,7 +90,7 @@ class ModifyNodePoolNodeConfigRequestRollingPolicy(DaraModel):
     ):
         # The maximum number of nodes that are allowed to fail during a rolling update. Default value: 0. A value of 0 indicates that the task fails if any node fails. A value greater than 0 indicates that the task fails and stops if the cumulative number of failed nodes exceeds this value.
         self.max_failed_nodes = max_failed_nodes
-        # Nodes in the node pool are updated in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.
+        # Node updates in the node pool are performed in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.
         # 
         # Valid values: 1 to 10.
         # 
@@ -129,7 +129,7 @@ class ModifyNodePoolNodeConfigRequestOsConfig(DaraModel):
         hugepage: main_models.Hugepage = None,
         sysctl: Dict[str, Any] = None,
     ):
-        # The hugepage configurations.
+        # The hugepage configuration.
         self.hugepage = hugepage
         # The custom sysctl parameter settings.
         self.sysctl = sysctl

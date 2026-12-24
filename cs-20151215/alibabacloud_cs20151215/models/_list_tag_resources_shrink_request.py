@@ -13,24 +13,22 @@ class ListTagResourcesShrinkRequest(DaraModel):
         resource_type: str = None,
         tags_shrink: str = None,
     ):
-        # The token for the next query.
+        # The token used to start the next query.
         self.next_token = next_token
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The list of resource IDs to query.
+        # The IDs of the resources to query.
         # 
         # This parameter is required.
         self.resource_ids_shrink = resource_ids_shrink
-        # The resource type.
-        # 
-        # Valid values:
+        # The resource type. Valid values:
         # - CLUSTER: cluster.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The list of tags to query. You can specify a maximum of 20 tags.
+        # The tags to query. You can specify up to 20 tags.
         self.tags_shrink = tags_shrink
 
     def validate(self):

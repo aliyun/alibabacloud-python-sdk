@@ -75,11 +75,11 @@ class DescribeKubernetesVersionMetadataResponseBody(DaraModel):
     ):
         # The features of the Kubernetes version.
         self.capabilities = capabilities
-        # Specifies whether the Kubernetes version is available for cluster creation.
+        # Indicates whether the Kubernetes version can be used to create clusters.
         self.creatable = creatable
         # The expiration time of the Kubernetes version, in ISO 8601 format with time zone information.
         self.expiration_date = expiration_date
-        # The expiration time of the extended support for the Kubernetes version. An empty value indicates that extended support is not provided for this version.
+        # The expiration time of the extended support for the Kubernetes version, in ISO 8601 UTC format, such as 2026-04-30T00:00:00Z. An empty value indicates that extended support is not provided for this version.
         self.extended_expiration_date = extended_expiration_date
         # The list of system images.
         self.images = images
@@ -89,9 +89,11 @@ class DescribeKubernetesVersionMetadataResponseBody(DaraModel):
         self.release_date = release_date
         # The container runtime configurations.
         self.runtimes = runtimes
-        # The support policy required to obtain the patch version. The values are case-sensitive. Valid values:
-        # - Standard: regular patch version
-        # - Extended: patch version exclusive to the extended support period, which includes backported CVE and critical bug fixes, and is only available for clusters with extended support enabled
+        # The support policy required to obtain this patch version. The value is case-sensitive. Valid values:
+        # 
+        # - Standard: Standard patch version.
+        # - Extended: Patch version exclusive to the extended support period, which includes backported CVE and critical bug fixes. Only clusters with extended support enabled can be upgraded to this version.
+        # 
         # This field always has a value. It shares the same name and value range as the support_policy of the cluster. You can directly compare the policy enabled for the cluster with the policy required for this version.
         self.support_policy = support_policy
         # The list of upgradable versions.
@@ -208,20 +210,20 @@ class DescribeKubernetesVersionMetadataResponseBodyImages(DaraModel):
         os_version: str = None,
         platform: str = None,
     ):
-        # The architecture of the image.
+        # The image architecture.
         self.architecture = architecture
-        # The category of the image. Valid values:
+        # The image category. Valid values:
         # 
-        # - `system`: public image
-        # - `self`: custom image
-        # - `others`: shared image
-        # - `marketplace`: Alibaba Cloud Marketplace image
+        # - `system`: Public images.
+        # - `self`: Custom images.
+        # - `others`: Shared images.
+        # - `marketplace`: Alibaba Cloud Marketplace images.
         self.image_category = image_category
-        # The ID of the image.
+        # The image ID.
         self.image_id = image_id
-        # The name of the image.
+        # The image name.
         self.image_name = image_name
-        # The type of the operating system distribution. Use this field to specify the operating system for nodes. Valid values:
+        # The operating system distribution type. We recommend that you use this field to specify the node operating system. Valid values:
         # 
         # - `CentOS`
         # - `AliyunLinux`
@@ -233,7 +235,7 @@ class DescribeKubernetesVersionMetadataResponseBodyImages(DaraModel):
         # - `AliyunLinux3Arm64`
         # - `ContainerOS`
         self.image_type = image_type
-        # The type of the operating system. Examples:
+        # The operating system type. Valid values:
         # 
         # - `Windows`
         # - `Linux`
@@ -241,6 +243,7 @@ class DescribeKubernetesVersionMetadataResponseBodyImages(DaraModel):
         # The image version.
         self.os_version = os_version
         # The operating system platform. Valid values:
+        # 
         # - `AliyunLinux`
         # - `CentOS`
         # - `Windows`

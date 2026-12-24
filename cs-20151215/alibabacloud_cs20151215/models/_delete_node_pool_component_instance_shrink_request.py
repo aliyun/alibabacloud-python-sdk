@@ -19,9 +19,9 @@ class DeleteNodePoolComponentInstanceShrinkRequest(DaraModel):
         self.max_failed_nodes = max_failed_nodes
         # The maximum number of parallel operations per batch. Default value: 1.
         self.max_parallelism = max_parallelism
-        # The list of nodes to be rotated. Default value: all nodes.
+        # The list of nodes to rotate. Default value: all nodes.
         self.node_names_shrink = node_names_shrink
-        # The automatic pause policy during node upgrades. Valid values:
+        # The auto-pause policy during a node upgrade. Valid values:
         # - NotPause
         # - FirstBatch
         # - EveryBatch

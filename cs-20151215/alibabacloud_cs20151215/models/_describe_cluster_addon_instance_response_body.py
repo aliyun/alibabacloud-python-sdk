@@ -17,14 +17,13 @@ class DescribeClusterAddonInstanceResponseBody(DaraModel):
         # The name of the add-on.
         self.name = name
         # The state of the add-on. Valid values:
-        # 
-        # - initial: The add-on is being installed.
-        # - active: The add-on is installed.
-        # - unhealthy: The add-on is in an abnormal state.
-        # - upgrading: The add-on is being upgraded.
-        # - updating: The add-on is being updated.
-        # - deleting: The add-on is being uninstalled.
-        # - deleted: The add-on is deleted.
+        # - initial: Installing.
+        # - active: Installed.
+        # - unhealthy: Abnormal state.
+        # - upgrading: Upgrading.
+        # - updating: Updating.
+        # - deleting: Uninstalling.
+        # - deleted: Deleted.
         self.state = state
         # The version of the add-on.
         self.version = version

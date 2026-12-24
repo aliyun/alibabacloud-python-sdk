@@ -73,7 +73,7 @@ class DescribeEventsForRegionResponseBodyPageInfo(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The maximum number of results to display per page.
+        # The maximum number of results to display on each page.
         self.page_size = page_size
         # The total number of results.
         self.total_count = total_count
@@ -131,7 +131,7 @@ class DescribeEventsForRegionResponseBodyEvents(DaraModel):
         self.source = source
         # The object associated with the event.
         self.subject = subject
-        # The time when the event was generated. The time follows the ISO 8601 standard and includes time zone information.
+        # The time when the event was generated. The time is in ISO 8601 format and includes time zone information.
         self.time = time
         # The event type.
         self.type = type

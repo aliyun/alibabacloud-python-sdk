@@ -21,7 +21,7 @@ class DescribeClusterTasksResponseBody(DaraModel):
         self.page_info = page_info
         # The request ID.
         self.request_id = request_id
-        # The array of tasks.
+        # The task array.
         self.tasks = tasks
 
     def validate(self):
@@ -85,9 +85,9 @@ class DescribeClusterTasksResponseBodyTasks(DaraModel):
     ):
         # The creation time.
         self.created = created
-        # The node fault message.
+        # The task fault message.
         self.error = error
-        # The task status.
+        # The task state.
         self.state = state
         # The task ID.
         self.task_id = task_id
@@ -194,7 +194,7 @@ class DescribeClusterTasksResponseBodyPageInfo(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The number of items per page.
+        # The number of entries per page.
         self.page_size = page_size
         # The total number of results.
         self.total_count = total_count

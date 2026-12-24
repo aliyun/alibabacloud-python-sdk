@@ -16,7 +16,7 @@ class UpdateNodePoolComponentInstanceRequest(DaraModel):
         rolling_policy: main_models.UpdateNodePoolComponentInstanceRequestRollingPolicy = None,
         version: str = None,
     ):
-        # The node component configuration.
+        # The configuration of the node component.
         self.config = config
         # Specifies whether to disable the rolling update. Default value: false. Updating the baseline configuration synchronously triggers a rolling update of the nodes.
         self.disable_rolling = disable_rolling
@@ -24,7 +24,7 @@ class UpdateNodePoolComponentInstanceRequest(DaraModel):
         self.node_names = node_names
         # The rolling update configuration.
         self.rolling_policy = rolling_policy
-        # The node component version.
+        # The version of the node component.
         self.version = version
 
     def validate(self):
@@ -90,7 +90,7 @@ class UpdateNodePoolComponentInstanceRequestRollingPolicy(DaraModel):
         self.max_failed_nodes = max_failed_nodes
         # The maximum number of parallel updates per batch. Default value: 1.
         self.max_parallelism = max_parallelism
-        # The automatic pause policy during the node upgrade process. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
+        # The automatic pause policy during the node upgrade. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
         self.pause_policy = pause_policy
 
     def validate(self):

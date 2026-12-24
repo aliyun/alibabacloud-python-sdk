@@ -1,3 +1,7 @@
+2026-12-24 Version: 7.5.0
+- Support API ListSessions.
+
+
 2026-12-02 Version: 7.4.3
 - Generated python 2015-12-15 for CS.
 

@@ -14,11 +14,11 @@ class ListTagResourcesResponseBody(DaraModel):
         request_id: str = None,
         tag_resources: main_models.ListTagResourcesResponseBodyTagResources = None,
     ):
-        # The token for the next query.
+        # The token used to start the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The collection of tagged resources.
+        # The tag resources.
         self.tag_resources = tag_resources
 
     def validate(self):
@@ -60,7 +60,7 @@ class ListTagResourcesResponseBodyTagResources(DaraModel):
         self,
         tag_resource: List[main_models.ListTagResourcesResponseBodyTagResourcesTagResource] = None,
     ):
-        # The tagged resource.
+        # The tag resource.
         self.tag_resource = tag_resource
 
     def validate(self):
@@ -103,9 +103,9 @@ class ListTagResourcesResponseBodyTagResourcesTagResource(DaraModel):
         self.resource_id = resource_id
         # The resource type.
         self.resource_type = resource_type
-        # The tag key.
+        # The key of the tag.
         self.tag_key = tag_key
-        # The tag value.
+        # The value of the tag.
         self.tag_value = tag_value
 
     def validate(self):

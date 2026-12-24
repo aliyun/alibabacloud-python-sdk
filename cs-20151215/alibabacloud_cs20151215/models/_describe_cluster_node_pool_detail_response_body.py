@@ -27,48 +27,48 @@ class DescribeClusterNodePoolDetailResponseBody(DaraModel):
         status: main_models.DescribeClusterNodePoolDetailResponseBodyStatus = None,
         tee_config: main_models.DescribeClusterNodePoolDetailResponseBodyTeeConfig = None,
     ):
-        # インテリジェント管理構成。
+        # The auto mode configuration.
         self.auto_mode = auto_mode
-        # ノードプールの auto scaling 構成。
+        # The auto scaling configurations of the node pool.
         self.auto_scaling = auto_scaling
-        # Lingjun ノードグループ情報 (フォーマット)。
+        # The Lingjun node group information.
         self.eflo_node_group = eflo_node_group
-        # Pod ネットワークモードでホストネットワークモードを使用するかどうかを指定します。
-        # - true: ホストネットワーク。Pod はホストのネットワークスタックを直接使用し、ホストと IP アドレスおよびポートを共有します。
-        # - false: コンテナネットワーク。Pod は独立したネットワークスタックを持ち、ホストのネットワークポートを占有しません。
+        # Specifies whether the pod network mode uses the host network mode.
+        # - `true`: Host network. Pods directly use the network stack of the host and share the IP address and ports with the host.
+        # - `false`: Container network. Pods have independent network stacks and do not occupy host network ports.
         self.host_network = host_network
-        # **[非推奨]**
+        # **[Deprecated]**
         # 
-        # エッジノードプールのネットワーク関連の構成。この値は、タイプが edge のノードプールに対してのみ意味を持ちます。
+        # The network configuration related to the edge node pool. This value is only meaningful for node pools of the edge type.
         self.interconnect_config = interconnect_config
-        # エッジノードプールのネットワークタイプ。このパラメーターは、タイプが edge のノードプールに対してのみ有効です。有効な値:
+        # The network type of the edge node pool. This parameter takes effect only for node pools whose `type` is `edge`. Valid values:
         # 
-        # - basic: パブリックネットワーク。クラウドノードプール内のノードは、パブリックネットワーク経由でクラウドノードと対話します。クラウドノードプール内のアプリケーションは、クラウド VPC の内部ネットワークに直接アクセスできません。
-        # - private: 非公開ネットワーク。クラウドノードプール内のノードは、Express Connect 回線、VPN、または CEN を介してクラウドとオンプレミスネットワークを接続します。これにより、クラウドエッジ間の通信品質が向上し、より効果的なセキュリティ保証が提供されます。
+        # - `basic`: Internet. Nodes in cloud node pool interact with cloud nodes over the Internet. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.
+        # - `private`: Private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN, providing higher cloud-edge communication quality and more effective security guarantees.
         self.interconnect_mode = interconnect_mode
-        # エッジノードプール内のノードがレイヤー 3 ネットワーク経由で相互に通信する作業ができるかどうかを示します。
-        # - true: 接続済み。ノードプール内のすべてのノードがレイヤー 3 ネットワーク経由で相互に通信できます。
-        # - false: 切断済み。ノードプール内のすべてのノードはレイヤー 3 ネットワーク経由で相互に通信できません。
+        # Specifies whether nodes in the edge node pool can communicate with each other over a Layer 3 network.
+        # - `true`: Connected. All nodes in the node pool can communicate with each other over a Layer 3 network.
+        # - `false`: Disconnected. All hosts in the node pool cannot communicate with each other over a Layer 3 network.
         self.intranet = intranet
-        # クラスター関連の構成。
+        # The cluster-related configuration.
         self.kubernetes_config = kubernetes_config
-        # マネージドノードプールの構成。
+        # The managed node pool configuration.
         self.management = management
-        # **[非推奨]**
+        # **[Deprecated]**
         # 
-        # エッジノードプールで許可されるノードの最大値。
+        # The maximum number of nodes allowed in the edge node pool.
         self.max_nodes = max_nodes
-        # ノードコンポーネントのリスト。
+        # The list of node components.
         self.node_components = node_components
-        # ノード構成。
+        # The node configuration.
         self.node_config = node_config
-        # ノードプールの構成。
+        # The node pool configurations.
         self.nodepool_info = nodepool_info
-        # ノードプールのスケーリンググループ構成。
+        # The scaling group configuration of the node pool.
         self.scaling_group = scaling_group
-        # ノードプールのステータス。
+        # The status of the node pool.
         self.status = status
-        # 機密コンピューティングクラスターの構成。
+        # The confidential computing cluster configuration.
         self.tee_config = tee_config
 
     def validate(self):
@@ -227,10 +227,10 @@ class DescribeClusterNodePoolDetailResponseBodyTeeConfig(DaraModel):
         self,
         tee_enable: bool = None,
     ):
-        # 機密コンピューティングクラスターを有効にするかどうかを指定します。有効な値:
+        # Specifies whether to enable the confidential computing cluster. Valid values:
         # 
-        # - true: 有効。
-        # - false: 無効。
+        # - `true`: Enabled.
+        # - `false`: Disabled.
         self.tee_enable = tee_enable
 
     def validate(self):
@@ -266,28 +266,28 @@ class DescribeClusterNodePoolDetailResponseBodyStatus(DaraModel):
         state: str = None,
         total_nodes: int = None,
     ):
-        # ノードプールの現在の条件。ノードプールのさまざまな次元におけるステータス情報を表します。
+        # The conditions of the node pool, which indicate the status information of the node pool in different dimensions.
         self.conditions = conditions
-        # 失敗したノードの数。
+        # The number of failed nodes.
         self.failed_nodes = failed_nodes
-        # 正常なノードの数。
+        # The number of healthy nodes.
         self.healthy_nodes = healthy_nodes
-        # 作成中のノードの数。
+        # The number of nodes that are being created.
         self.initial_nodes = initial_nodes
-        # オフラインノードの数。
+        # The number of offline nodes.
         self.offline_nodes = offline_nodes
-        # 削除中のノードの数。
+        # The number of nodes that are being removed.
         self.removing_nodes = removing_nodes
-        # 作業中のノードの数。
+        # The number of working nodes.
         self.serving_nodes = serving_nodes
-        # ノードプールの状態。有効な値:
-        # - `active`: ノードプールはアクティブな状態です。
-        # - `scaling`: ノードプールはスケーリング中です。
-        # - `removing`: ノードプールからノードが削除されています。
-        # - `deleting`: ノードプールは削除中です。
-        # - `updating`: ノードプールは更新中です。
+        # The state of the node pool. Valid values:
+        # - `active`: The node pool is active.
+        # - `scaling`: The node pool is scaling.
+        # - `removing`: Nodes are being removed from the node pool.
+        # - `deleting`: The node pool is being deleted.
+        # - `updating`: The node pool is being updated.
         self.state = state
-        # ノードプール内のノードの総数。
+        # The total number of nodes in the node pool.
         self.total_nodes = total_nodes
 
     def validate(self):
@@ -375,15 +375,15 @@ class DescribeClusterNodePoolDetailResponseBodyStatusConditions(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # 最後のステータストランジションの時間。ISO 8601 フォーマットで、タイムゾーン情報を含みます。
+        # The time of the last status transition, in ISO 8601 format with time zone information.
         self.last_transition_time = last_transition_time
-        # 条件の詳細情報。
+        # The detailed information about the condition.
         self.message = message
-        # 条件の理由。
+        # The reason for the condition.
         self.reason = reason
-        # 条件のステータス。
+        # The status of the condition.
         self.status = status
-        # 条件のタイプ。
+        # The type of the condition.
         self.type = type
 
     def validate(self):
@@ -488,184 +488,181 @@ class DescribeClusterNodePoolDetailResponseBodyScalingGroup(DaraModel):
         tags: List[main_models.Tag] = None,
         vswitch_ids: List[str] = None,
     ):
-        # ノードの自動更新を有効にするかどうかを指定します。このパラメーターは、instance_charge_type が PrePaid に設定されている場合にのみ効果を発揮します。有効な値:
+        # Specifies whether to enable auto-renewal for the nodes. This parameter takes effect only when instance_charge_type is set to PrePaid. Valid values:
         # 
-        # - true: 自動更新を有効にします。
-        # - false: 自動更新を無効にします。
+        # - true: Auto-renewal is enabled.
+        # - false: Auto-renewal is disabled.
         self.auto_renew = auto_renew
-        # 自動更新期間。有効な値:
-        # - PeriodUnit が Week に設定されている場合、有効な値は 1、2、3 です。
-        # - PeriodUnit が Month に設定されている場合、有効な値は 1、2、3、6、12、24、36、48、60 です。
+        # The auto-renewal duration for a single auto-renewal. Valid values:
+        # 
+        # - When PeriodUnit is set to Week: 1, 2, and 3.
+        # - When PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
         self.auto_renew_period = auto_renew_period
-        # **[非推奨]** 代わりに security_hardening_os パラメーターを使用してください。
+        # **[Deprecated]** Use the security_hardening_os parameter instead.
         self.cis_enabled = cis_enabled
-        # multi_az_policy が COST_OPTIMIZED にセットされている場合に、価格または在庫の制約により十分なスポットインスタンスを作成できない場合、必須の ECS インスタンス数を満たすために従量課金インスタンスを自動的に作成するかどうかを指定します。有効な値:
-        # - true: 必須の ECS インスタンス数を満たすために、システムが従量課金インスタンスを自動的に作成することを許可します。
-        # - false: 必須の ECS インスタンス数を満たすために、システムが従量課金インスタンスを自動的に作成することを許可しません。
+        # Specifies whether to automatically create pay-as-you-spot instances to meet the required number of ECS instances if sufficient preemptible instances cannot be created due to price or inventory constraints when multi_az_policy is set to COST_OPTIMIZED. Valid values:
+        # - `true`: automatically creates pay-as-you-spot instances to meet the required number of ECS instances.
+        # - `false`: does not automatically create pay-as-you-spot instances to meet the required number of ECS instances.
         self.compensate_with_on_demand = compensate_with_on_demand
-        # CPU 関連の構成オプション。
+        # The CPU-related configuration options.
         self.cpu_options = cpu_options
-        # ノードのデータディスクのカテゴリやサイズなどの構成の組み合わせ。
+        # The configurations of the data cloud disks, such as the category and size.
         self.data_disks = data_disks
-        # デプロイメントセットの ID。
+        # The ID of the deployment set.
         self.deploymentset_id = deploymentset_id
-        # ノードプール内の予想ノード数。
+        # The expected number of nodes in the node pool.
         self.desired_size = desired_size
-        # ブロックデバイスの初期化構成。
+        # The block device initialization configuration.
         self.disk_init = disk_init
-        # 高密度クラウドディスクモードを有効にするかどうかを指定します。このモードは、ノードプールが特定のインスタンスタイプを使用している場合にのみサポートされます。このモードを有効にすると、システムディスクとデータディスクの合計数は、インスタンスタイプでサポートされる高密度クラウドディスクの最大値を超えません。
+        # Specifies whether to enable the high-density cloud disk mode. This feature is supported only when the node pool uses instance types. After this feature is enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.
         self.enable_high_density_mode = enable_high_density_mode
-        # カスタムイメージの ID。
+        # The ID of the custom image.
         self.image_id = image_id
-        # オペレーティングシステムイメージのタイプ。このフィールドを使用してノードのオペレーティングシステムを指定することを推奨します。有効な値:
+        # The type of the operating system image. Valid values:
         # 
-        # - AliyunLinux: Alinux2 イメージ
-        # - AliyunLinuxSecurity: Alinux2 UEFI イメージ
-        # - AliyunLinux3: Alinux3 イメージ
-        # - AliyunLinux3Arm64: Alinux3 ARM イメージ
-        # - AliyunLinux3Security: Alinux3 UEFI イメージ
-        # - CentOS: CentOS イメージ
-        # - Windows: Windows イメージ
-        # - WindowsCore: Windows Core イメージ
-        # - ContainerOS: コンテナ最適化イメージ
-        # - AliyunLinux3ContainerOptimized: Alinux3 コンテナ最適化イメージ
+        # - AliyunLinux: Alinux2 image.
+        # - AliyunLinuxSecurity: Alinux2 UEFI image.
+        # - AliyunLinux3: Alinux3 image.
+        # - AliyunLinux3Arm64: Alinux3 ARM image.
+        # - AliyunLinux3Security: Alinux3 UEFI image.
+        # - CentOS: CentOS image.
+        # - Windows: Windows image.
+        # - WindowsCore: Windows Core image.
+        # - ContainerOS: Container-optimized image.
+        # - AliyunLinux3ContainerOptimized: Alinux3 container-optimized image.
         self.image_type = image_type
-        # ノードプール内のノードの課金方法。有効な値:
+        # The billing method of the nodes in the node pool. Valid values:
         # 
-        # - PrePaid: サブスクリプション
-        # - PostPaid: 従量課金
+        # - PrePaid: Subscription.
+        # - PostPaid: Pay-as-you-go.
         self.instance_charge_type = instance_charge_type
-        # Elastic Compute Service (ECS) インスタンスのメタデータアクセス構成。
+        # The metadata access configuration for ECS instances.
         self.instance_metadata_options = instance_metadata_options
-        # インスタンスプロパティの構成。
+        # The instance property configuration.
         self.instance_patterns = instance_patterns
-        # ノードのインスタンスタイプのリスト。
+        # The list of instance types for the nodes.
         self.instance_types = instance_types
-        # ノードのパブリック IP アドレスの課金方法。有効な値:
-        # - PayByBandwidth: 帯域幅課金。
-        # - PayByTraffic: データ転送量課金。
+        # The billing method for the public IP address of the node. Valid values:
+        # - PayByBandwidth: pay-by-bandwidth.
+        # - PayByTraffic: pay-by-data-transfer.
         self.internet_charge_type = internet_charge_type
-        # パブリック IP アドレスのアウトバウンド帯域幅の最大値。単位: Mbit/s。有効な値: 1 ~ 100。
+        # The maximum outbound bandwidth for the public IP address of the node. Unit: Mbit/s. Valid values: 1 to 100.
         self.internet_max_bandwidth_out = internet_max_bandwidth_out
-        # キーペアの名前。このパラメーターまたは login_password のいずれかを指定する必要があります。ノードプールがマネージドノードプールである場合、key_pair のみがサポートされます。
+        # The name of the key pair. You must specify this parameter or login_password. If the node pool is a managed node pool, only key_pair is supported.
         self.key_pair = key_pair
-        # 作成された ECS インスタンスに非ルートユーザーとしてログインするかどうかを指定します。有効な値:
-        # - true: 非ルートユーザー (ecs-user) としてログインします。
-        # - false: ルートユーザーとしてログインします。
+        # Specifies whether to log on to the created ECS instances as a non-root user. Valid values:
+        # - true: logs on as a non-root user (ecs-user).
+        # - false: logs on as the root user.
         self.login_as_non_root = login_as_non_root
-        # SSH ログインパスワード。このパラメーターまたは key_pair のいずれかを指定する必要があります。パスワードは 8 ~ 30 文字の長さで、大文字、小文字、数字、特殊文字のうち少なくとも 3 種類を含む必要があります。セキュリティ上の理由から、クエリ結果ではパスワードを暗号化します。
+        # The SSH logon password. You must specify this parameter or key_pair. The password must be 8 to 30 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. For security reasons, the password is encrypted in the query result.
         self.login_password = login_password
-        # マルチゾーンスケーリンググループ内の ECS インスタンスのスケーリングポリシー。有効な値:
-        # 
-        # - PRIORITY: 指定した vSwitch (VSwitchIds.N) に基づいて ECS インスタンスをスケーリングします。最も優先度の高い vSwitch が存在するアクティブなゾーンで ECS インスタンスを作成できない場合、システムは自動的に次に優先度の高い vSwitch を使用して ECS インスタンスを作成します。
-        # 
-        # - COST_OPTIMIZED: vCPU の単位価格の昇順で ECS インスタンスを作成します。スケーリング設定で複数のインスタンスタイプが指定されており、課金方法にスポットインスタンスが含まれている場合、システムは優先的にスポットインスタンスを作成します。CompensateWithOnDemand パラメーターを使用して、在庫不足によりスポットインスタンスを作成できない場合に、従量課金インスタンスを自動的に作成するかどうかを指定できます。
-        # 
-        #   > COST_OPTIMIZED は、スケーリング設定で複数のインスタンスタイプが指定されているか、スポットインスタンスが使用されている場合にのみ効果を発揮します。
-        # 
-        # - BALANCE: システムは、スケーリンググループで指定されたゾーン全体に ECS インスタンスを均等に割り当てるよう構成されます。在庫不足によりインスタンスがゾーン間に不均等に分散されている場合は、RebalanceInstances 操作を呼び出してリソースのバランスを調整できます。詳細については、「[RebalanceInstances](https://help.aliyun.com/document_detail/71516.html)」を参照してください。
-        # 
-        # デフォルト値: PRIORITY。
+        # The scaling policy for ECS instances in a multi-zone scaling group. Valid values:
+        # - `PRIORITY`: scales ECS instances based on the priorities of the vSwitches that you specify in VSwitchIds.N. If ECS instances cannot be created in the active zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
+        # - `COST_OPTIMIZED`: creates ECS instances based on the unit prices of vCPUs in ascending order. If the scaling configuration specifies multiple instance types and the billing method is set to preemptible, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically create pay-as-you-go instances if spot instances cannot be created due to insufficient inventory.
+        #   > `COST_OPTIMIZED` takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
+        # - `BALANCE`: evenly allocates ECS instances across the active zones specified in the scaling group. If the instances are unevenly distributed across active zones due to insufficient inventory, you can call the RebalanceInstances operation to balance the resources. For more information, see [RebalanceInstances](https://help.aliyun.com/document_detail/71516.html).
+        # Default value: `PRIORITY`.
         self.multi_az_policy = multi_az_policy
-        # スケーリンググループで必須の従量課金インスタンスの最小値。有効な値: 0 ~ 1000。従量課金インスタンスの数がこの値未満の場合、システムは優先的に従量課金インスタンスを作成します。
+        # The minimum number of pay-as-you-go instances required in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.
         self.on_demand_base_capacity = on_demand_base_capacity
-        # スケーリンググループが従量課金インスタンスの最小値 (on_demand_base_capacity) を満たした後の超過インスタンスにおける従量課金インスタンスの割合。有効な値: 0 ~ 100。
+        # The percentage of pay-as-you-go instances among the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by on_demand_base_capacity. Valid values: 0 to 100.
         self.on_demand_percentage_above_base_capacity = on_demand_percentage_above_base_capacity
-        # ノードのサブスクリプション期間。このパラメーターは必須であり、instance_charge_type が PrePaid に設定されている場合にのみ効果を発揮します。有効な値:
+        # The subscription duration of the nodes. This parameter takes effect and is required only when instance_charge_type is set to PrePaid.
         # 
-        # - period_unit が Week に設定されている場合、有効な値は 1、2、3、4 です。
-        # - period_unit が Month に設定されている場合、有効な値は 1、2、3、4、5、6、7、8、9、12、24、36、48、60 です。
+        # - When period_unit is set to Week, valid values are 1, 2, 3, and 4.
+        # - When period_unit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
         self.period = period
-        # ノードの課金エポック。instance_charge_type が PrePaid に設定されている場合は、エポックを指定する必要があります。有効な値:
+        # The subscription epoch unit of the nodes. This parameter is required when instance_charge_type is set to PrePaid. Valid values:
         # 
-        # - Month: 月。
-        # - Week: 計算ユニット (CU) としての週。
+        # - Month: Uses the month as the time unit.
+        # - Week: Uses the week as the compute unit (CU).
         self.period_unit = period_unit
-        # オペレーティングシステムのディストリビューション。有効な値:
-        # - CentOS
-        # - AliyunLinux
-        # - Windows
-        # - WindowsCore
+        # The operating system distribution. Valid values:
+        # - `CentOS`
+        # - `AliyunLinux`
+        # - `Windows`
+        # - `WindowsCore`
         self.platform = platform
-        # ノードプールの非公開プール構成。
+        # The configurations of the private node pool.
         self.private_pool_options = private_pool_options
-        # **[非推奨]** 代わりに RAM ロール名 (ram_role_name) を使用します。
+        # **[Deprecated]** Use ram_role_name instead.
         self.ram_policy = ram_policy
-        # ワーカー RAM ロールの名前。
+        # The name of the RAM role for worker nodes.
         self.ram_role_name = ram_role_name
-        # ApsaraDB RDS インスタンスを指定すると、クラスター内の ECS インスタンスが自動的に ApsaraDB RDS インスタンスのホワイトリストに追加されます。
+        # If you specify ApsaraDB RDS instances, the ECS instances in the cluster are automatically added to the whitelists of the ApsaraDB RDS instances.
         self.rds_instances = rds_instances
-        # インスタンス作成時に使用されるリソースプールおよびリソースプールポリシー。
+        # The resource pools and resource pool policies used when creating instances.
         self.resource_pool_options = resource_pool_options
-        # スケーリンググループの ID。
+        # The ID of the scaling group.
         self.scaling_group_id = scaling_group_id
-        # スケーリンググループのスケーリングモード。有効な値:
-        # - release: 標準モード。スケーリンググループは、リクエストされたリソースに基づいて ECS インスタンスを作成およびリリースすることでインスタンスをスケーリングします。
-        # - recycle: 高速モード。スケーリンググループは、ECS インスタンスの作成、停止、起動を行うことでインスタンスをスケーリングし、後続のスケーリング操作を高速化します。インスタンスが停止されている場合、コンピューティングリソースに対しては課金されませんが、ローカルディスクを持つインスタンスを除き、ストレージリソースに対しては引き続き課金されます。
+        # The mode of the scaling group. Valid values:
+        # - `release`: standard mode. The scaling group scales instances by creating and releasing ECS instances based on the requested resources.
+        # - `recycle`: swift mode. The scaling group scales instances by creating, stopping, and starting ECS instances to accelerate subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources, except for instances with local disks.
         self.scaling_policy = scaling_policy
-        # ノードプールのセキュリティグループ ID。ノードプールが複数のセキュリティグループに関連付けられている場合、この値は security_group_ids の最初の ID です。
+        # The ID of the security group to which the node pool belongs. If the node pool is associated with multiple security groups, this parameter returns the first value in security_group_ids.
         self.security_group_id = security_group_id
-        # ノードプールのセキュリティグループ ID のリスト。
+        # The IDs of the security groups to which the node pool belongs.
         self.security_group_ids = security_group_ids
-        # Alibaba Cloud OS セキュリティ強化を有効にするかどうかを指定します。有効な値:
-        # - true: Alibaba Cloud OS セキュリティ強化を有効にします。
-        # - false: Alibaba Cloud OS セキュリティ強化を無効にします。
-        # デフォルト値: false。
+        # Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:
+        # - `true`: enables Alibaba Cloud OS security hardening.
+        # - `false`: disables Alibaba Cloud OS security hardening.
+        # Default value: `false`.
         self.security_hardening_os = security_hardening_os
-        # MLPS 2.0 セキュリティ強化を有効にするかどうかを指定します。この特徴は、システムイメージが Alibaba Cloud Linux 2 または Alibaba Cloud Linux 3 の場合にのみノードに対して有効にできます。Alibaba Cloud は、MLPS 2.0 Level 3 エディションの Alibaba Cloud Linux 2 および Alibaba Cloud Linux 3 イメージに対して、等級保護コンプライアンスベースラインチェック標準およびスキャンプログラムを提供しています。
+        # Specifies whether to enable mlps 2.0 security hardening. You can enable this feature only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides classified protection compliance baseline check standards and scanning programs for Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3 MLPS 2.0 Level 3 images.
         self.soc_enabled = soc_enabled
-        # 使用可能なインスタンスタイプの数。スケーリンググループは、最も費用対効果の高いインスタンスタイプに基づいてスポットインスタンスを均等に作成します。有効な値: 1 ~ 10。
+        # The number of active instance types. The scaling group evenly creates spot instances based on the most cost-effective instance types. Valid values: 1 to 10.
         self.spot_instance_pools = spot_instance_pools
-        # スポットインスタンスの補充を有効にするかどうかを指定します。この特徴を有効にすると、スポットインスタンスが回収されるというシステムメッセージをスケーリンググループが受信した際に、回収されるスポットインスタンスを置き換える新しいインスタンスの作成を試みます。有効な値:
-        # - true: スポットインスタンスの補充を有効にします。
-        # - false: スポットインスタンスの補充を無効にします。
+        # Specifies whether to enable spot instance replenishment. After this feature is enabled, if the scaling group receives a system message indicating that a preemptible instance will be reclaimed, the scaling group attempts to create a new instance to replace the preemptible instance to be reclaimed. Valid values:
+        # - `true`: enables spot instance replenishment.
+        # - `false`: disables spot instance replenishment.
         self.spot_instance_remedy = spot_instance_remedy
-        # スポットインスタンスの市場価格範囲の構成。
+        # The market price range configuration for spot instances.
         self.spot_price_limit = spot_price_limit
-        # スポットインスタンスの入札戦略。有効な値:
-        # - NoSpot: 非スポットインスタンス
-        # - SpotWithPriceLimit: スポットインスタンスの最大値価格を設定します
-        # - SpotAsPriceGo: 実際の市場価格に従うシステムの自動入札戦略を使用します
+        # The spot instance type. Valid values:
         # 
-        # 詳細については、「[スポットインスタンス](https://help.aliyun.com/document_detail/157759.html)」を参照してください。
+        # - NoSpot: Non-spot instance.
+        # - SpotWithPriceLimit: Sets the maximum price for the spot instance.
+        # - SpotAsPriceGo: The system automatically places bids based on the current market price.
+        # 
+        # For more information, see [Spot instances](https://help.aliyun.com/document_detail/157759.html).
         self.spot_strategy = spot_strategy
-        # システムディスクのバースト機能を有効にするかどうかを指定します。有効な値:
-        # - true: バースト機能を有効にします。この特徴を有効にすると、ワークロードでデータの読み取りおよび書き込みリクエストが急増した場合、クラウドディスクはワークロードが安定するまで、実際のワークロード条件に基づいて一時的にパフォーマンスを向上させます。
-        # - false: バースト機能を無効にします。
-        # このパラメーターは、system_disk_category が cloud_auto にセットされている場合にのみサポートされます。詳細については、「[ESSD AutoPL ディスク](https://help.aliyun.com/document_detail/368372.html)」を参照してください。
+        # Specifies whether to enable bursting for the system cloud disk. Valid values:
+        # - true: enables bursting. After this feature is enabled, if your workloads experience sudden spikes in data read and write requests, the cloud disk temporarily increases its performance based on your workload requirements until the workloads stabilize.
+        # - false: disables bursting.
+        # This parameter is supported only when system_disk_category is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
         self.system_disk_bursting_enabled = system_disk_bursting_enabled
-        # システムディスクのカテゴリ。優先度の高いディスクカテゴリが利用できない場合、システムは自動的に優先度リスト内の次のディスクカテゴリを使用してシステムディスクを作成します。
+        # The system cloud disk categories. If a disk category with a higher priority is unavailable, the system automatically tries the next disk category in the priority list to create the system cloud disk.
         self.system_disk_categories = system_disk_categories
-        # ノードのシステムディスクカテゴリ。有効な値:
-        # - cloud_efficiency: Ultra ディスク。
-        # - cloud_ssd: 標準 SSD。
-        # - cloud_essd: ESSD。
-        # - cloud_auto: ESSD AutoPL。
-        # - cloud_essd_entry: ESSD Entry。
+        # The system cloud disk category of the node. Valid values:
+        # - `cloud_efficiency`: ultra disk.
+        # - `cloud_ssd`: standard SSD.
+        # - `cloud_essd`: ESSD.
+        # - `cloud_auto`: ESSD AutoPL disk.
+        # - `cloud_essd_entry`: ESSD Entry disk.
         self.system_disk_category = system_disk_category
-        # システムディスクに使用される暗号化アルゴリズム。有効な値: aes-256。
+        # The encryption algorithm used for the system cloud disk. Valid value: aes-256.
         self.system_disk_encrypt_algorithm = system_disk_encrypt_algorithm
-        # システムディスクを暗号化するかどうかを指定します。有効な値:
-        # - true: システムディスクを暗号化します。
-        # - false: システムディスクを暗号化しません。
+        # Specifies whether to encrypt the system cloud disk. Valid values:
+        # - `true`: encrypts the system cloud disk.
+        # - `false`: does not encrypt the system cloud disk.
         self.system_disk_encrypted = system_disk_encrypted
-        # システムディスクに使用されるキー管理サービス (KMS) キーの ID。
+        # The ID of the Key Management Service (KMS) key used to encrypt the system cloud disk.
         self.system_disk_kms_key_id = system_disk_kms_key_id
-        # システムディスクのパフォーマンスレベル。このパラメーターは ESSD に対してのみ効果を発揮します。パフォーマンスレベルはディスクサイズに関連しています。詳細については、「[ESSD](https://help.aliyun.com/document_detail/122389.html)」を参照してください。有効な値:
-        # - PL0: 中間の同時 I/O パフォーマンスと、比較的安定した読み取り/書き込み待機時間。
-        # - PL1: 中間の同時 I/O パフォーマンスと、比較的安定した読み取り/書き込み待機時間。
-        # - PL2: 高い同時 I/O パフォーマンスと、安定した読み取り/書き込み待機時間。
-        # - PL3: 非常に高い同時 I/O パフォーマンスと、非常に安定した読み取り/書き込み待機時間。
+        # The performance level of the system cloud disk. This parameter takes effect only for ESSDs. The performance level varies based on the disk size. For more information, see [ESSD](https://help.aliyun.com/document_detail/122389.html). Valid values:
+        # - PL0: medium maximum concurrent I/O performance and relatively stable read/write latency.
+        # - PL1: medium maximum concurrent I/O performance and relatively stable read/write latency.
+        # - PL2: high maximum concurrent I/O performance and stable read/write latency.
+        # - PL3: extremely high maximum concurrent I/O performance and extremely stable read/write latency.
         self.system_disk_performance_level = system_disk_performance_level
-        # システムディスクのプロビジョニング済み読み取りおよび書き込み IOPS。有効な値: 0 ~ min(50,000, 1000 × Capacity - Baseline performance)。Baseline performance = min(1,800 + 50 × Capacity, 50,000)。このパラメーターは、system_disk_category が cloud_auto にセットされている場合にのみサポートされます。詳細については、「[ESSD AutoPL ディスク](https://help.aliyun.com/document_detail/368372.html)」を参照してください。
+        # The provisioned read/write IOPS of the system cloud disk. Valid values: 0 to min(50,000, 1000 × Capacity - Baseline performance). Baseline performance = min(1,800 + 50 × Capacity, 50,000). This parameter is supported only when system_disk_category is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
         self.system_disk_provisioned_iops = system_disk_provisioned_iops
-        # システムディスクのサイズ。単位: GiB。有効な値: 20 ~ 2048。
+        # The size of the system cloud disk. Unit: GiB. Valid values: 20 to 2048.
         self.system_disk_size = system_disk_size
-        # システムクラウドディスクのスナップショットポリシー。
+        # The snapshot policy for the system cloud disk.
         self.system_disk_snapshot_policy_id = system_disk_snapshot_policy_id
-        # ECS インスタンスのタグ。
+        # The ECS instance labels.
         self.tags = tags
-        # vSwitch ID のリスト。
+        # The list of vSwitch IDs.
         self.vswitch_ids = vswitch_ids
 
     def validate(self):
@@ -1068,16 +1065,16 @@ class DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit(DaraMo
         instance_type: str = None,
         price_limit: str = None,
     ):
-        # スポットインスタンスのインスタンスタイプ。
+        # The instance type of the spot instance.
         self.instance_type = instance_type
-        # インスタンスあたりの市場価格。
+        # The market price of a single instance.
         # 
-        # <props="china">単位: CNY/時間。
-        # 
-        # 
+        # <props="china">Unit: CNY/hour.
         # 
         # 
-        # <props="intl">単位: USD/時間。
+        # 
+        # 
+        # <props="intl">Unit: USD/hour.
         self.price_limit = price_limit
 
     def validate(self):
@@ -1112,12 +1109,12 @@ class DescribeClusterNodePoolDetailResponseBodyScalingGroupResourcePoolOptions(D
         private_pool_ids: List[str] = None,
         strategy: str = None,
     ):
-        # 非公開プール ID のリスト。
+        # The list of private pool IDs.
         self.private_pool_ids = private_pool_ids
-        # インスタンス作成時に使用されるリソースプール戦略。有効な値:
-        # - PrivatePoolFirst: 非公開プールが優先されます。
-        # - PrivatePoolOnly: 非公開プールのみが使用されます。
-        # - None: リソースプール戦略は使用されません。
+        # The resource pool strategy used when creating instances. Valid values:
+        # - PrivatePoolFirst: Private pools take precedence.
+        # - PrivatePoolOnly: Only private pools are used.
+        # - None: No resource pool strategy is used.
         self.strategy = strategy
 
     def validate(self):
@@ -1152,12 +1149,12 @@ class DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOptions(Da
         id: str = None,
         match_criteria: str = None,
     ):
-        # ノードプールの非公開プールの ID。
+        # The ID of the private node pool.
         self.id = id
-        # ノードプールの非公開プールのタイプ。このパラメーターは、インスタンス起動時の非公開プール容量の一致条件を指定します。エラスティシティ保証または容量予約が効果を発揮すると、インスタンスを起動するための非公開プールが生成されます。有効な値:
-        # - Open: オープンモード。システムは自動的にオープンの非公開プールの容量に一致させます。条件を満たす非公開プール容量がない場合、システムはパブリックプールリソースを使用してインスタンスを起動します。このモードでは、PrivatePoolOptions.Id パラメーターを指定する必要はありません。
-        # - Target: 指定モード。システムは指定された非公開プールの容量を使用してインスタンスを起動します。指定された非公開プール容量が利用できない場合、インスタンスの起動は失敗します。このモードでは、非公開プール ID を指定する必要があるため、PrivatePoolOptions.Id パラメーターが必須です。
-        # - None: 非公開プールなし。システムは非公開プール容量を使用してインスタンスを起動しません。
+        # The type of the private node pool and the private pool capacity option for instance startup. After an elasticity assurance or capacity reservation takes effect, it generates private pool capacity for you to select when you start instances. Valid values:
+        # - `Open`: open mode. The system automatically matches the open private pool capacity. If no eligible private pool capacity is available, the system uses public pool resources to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.
+        # - `Target`: specified mode. The system uses the specified private pool capacity to start the instance. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID by setting the PrivatePoolOptions.Id parameter.
+        # - `None`: no private pool. The system does not use private pool capacity to start the instance.
         self.match_criteria = match_criteria
 
     def validate(self):
@@ -1191,9 +1188,9 @@ class DescribeClusterNodePoolDetailResponseBodyScalingGroupCpuOptions(DaraModel)
         self,
         nested_virtualization: str = None,
     ):
-        # 入れ子になった仮想化を有効にするかどうかを指定します。有効な値:
-        # - disabled: 入れ子になった仮想化を無効にします。
-        # - enabled: 入れ子になった仮想化を有効にします。
+        # Specifies whether to enable nested virtualization. Valid values:
+        # - disabled: Disable nested virtualization.
+        # - enabled: Enable nested virtualization.
         self.nested_virtualization = nested_virtualization
 
     def validate(self):
@@ -1228,26 +1225,26 @@ class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo(DaraModel):
         type: str = None,
         updated: str = None,
     ):
-        # ノードプールが作成された時間。
+        # The time when the node pool was created.
         self.created = created
-        # ノードプールがデフォルトノードプールであるかどうかを示します。通常、クラスターにはデフォルトノードプールが 1 つだけ存在します。有効な値:
-        # - `true`: ノードプールはデフォルトノードプールです。
-        # - `false`: ノードプールはデフォルトノードプールではありません。
+        # Indicates whether the node pool is the default node pool. Typically, a cluster has only one default node pool. Valid values:
+        # - `true`: The node pool is the default node pool.
+        # - `false`: The node pool is not the default node pool.
         self.is_default = is_default
-        # ノードプールの名前。
+        # The name of the node pool.
         self.name = name
-        # ノードプールの ID。
+        # The node pool ID.
         self.nodepool_id = nodepool_id
-        # リージョン ID。
+        # The region ID.
         self.region_id = region_id
-        # リソースグループの ID。
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # ノードプールのタイプ。有効な値:
-        # - `ess`: 標準ノードプール。マネージドおよび弾力的スケーリングの特徴が含まれます。
-        # - `edge`: エッジノードプール。
-        # - `lingjun`: Lingjun ノードプール。
+        # The type of the node pool. Valid values:
+        # - `ess`: standard node pool, which includes managed features and automatic elastic scaling features.
+        # - `edge`: edge node pool.
+        # - `lingjun`: Lingjun node pool.
         self.type = type
-        # ノードプールが更新された時間。
+        # The time when the node pool was updated.
         self.updated = updated
 
     def validate(self):
@@ -1318,9 +1315,9 @@ class DescribeClusterNodePoolDetailResponseBodyNodeConfig(DaraModel):
         kubelet_configuration: main_models.KubeletConfig = None,
         node_os_config: main_models.DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig = None,
     ):
-        # Kubelet のパラメータ設定。
+        # The Kubelet parameter settings.
         self.kubelet_configuration = kubelet_configuration
-        # ノードのオペレーティングシステム構成。
+        # The node operating system configuration.
         self.node_os_config = node_os_config
 
     def validate(self):
@@ -1360,9 +1357,9 @@ class DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig(DaraModel)
         hugepage: main_models.Hugepage = None,
         sysctl: Dict[str, Any] = None,
     ):
-        # Hugepage 構成。
+        # The Hugepage configuration.
         self.hugepage = hugepage
-        # sysctl カーネルパラメーター設定。
+        # The sysctl kernel parameter settings.
         self.sysctl = sysctl
 
     def validate(self):
@@ -1401,13 +1398,13 @@ class DescribeClusterNodePoolDetailResponseBodyNodeComponents(DaraModel):
         name: str = None,
         version: str = None,
     ):
-        # ノードコンポーネントの構成。
+        # The configuration of the node component.
         self.config = config
-        # ノードコンポーネントのカスタム構成のバージョン番号。
+        # The version number of the custom configuration for the node component.
         self.config_revision = config_revision
-        # ノードコンポーネントの名前。
+        # The name of the node component.
         self.name = name
-        # ノードコンポーネントのバージョン。
+        # The version of the node component.
         self.version = version
 
     def validate(self):
@@ -1456,9 +1453,9 @@ class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig(DaraModel):
         custom_config: Dict[str, Any] = None,
         envs: List[main_models.DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs] = None,
     ):
-        # ノードコンポーネントのカスタム構成。
+        # The custom configuration of the node component.
         self.custom_config = custom_config
-        # ノードコンポーネントの環境変数。
+        # The environment variables of the node component.
         self.envs = envs
 
     def validate(self):
@@ -1501,9 +1498,9 @@ class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs(DaraMode
         name: str = None,
         value: str = None,
     ):
-        # 環境変数の名前。
+        # The name of the environment variable.
         self.name = name
-        # 環境変数の値。
+        # The value of the environment variable.
         self.value = value
 
     def validate(self):
@@ -1546,36 +1543,37 @@ class DescribeClusterNodePoolDetailResponseBodyManagement(DaraModel):
         enable: bool = None,
         upgrade_config: main_models.DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig = None,
     ):
-        # ノードの自動修復のために Elastic Compute Service (ECS) の障害検出を有効にするかどうかを指定します。
+        # Specifies whether to enable Elastic Compute Service (ECS) fault detection for node self-healing.
         self.auto_fault_diagnosis = auto_fault_diagnosis
-        # 自動修復を有効にするかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:
+        # Specifies whether to enable auto-repair. This parameter takes effect only when enable is set to true. Valid values:
         # 
-        # - true: 自動修復を有効にします。
-        # - false: 自動修復を無効にします。
+        # - true: Auto-repair is enabled.
+        # - false: Auto-repair is disabled.
         self.auto_repair = auto_repair
-        # ノードの自動修復ポリシー。
+        # The auto-repair node policy.
         self.auto_repair_policy = auto_repair_policy
-        # ノードを自動的にスペックアップするかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:
-        # - true: 自動スペックアップを有効にします。
-        # - false: 自動スペックアップを無効にします。
+        # Specifies whether to automatically upgrade nodes. This parameter takes effect only when enable is set to true. Valid values:
+        # 
+        # - true: Automatic upgrade is enabled.
+        # - false: Automatic upgrade is disabled.
         self.auto_upgrade = auto_upgrade
-        # 自動スペックアップポリシー。
+        # The automatic upgrade policy.
         self.auto_upgrade_policy = auto_upgrade_policy
-        # Common Vulnerabilities and Exposures (CVE) を自動的に修復するかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:
+        # Specifies whether to automatically repair Common Vulnerabilities and Exposures (CVEs). This parameter takes effect only when enable is set to true. Valid values:
         # 
-        # - true: CVE を自動的に修復します。
-        # - false: CVE を自動的に修復しません。
+        # - true: Automatic CVE repair is allowed.
+        # - false: Automatic CVE repair is not allowed.
         self.auto_vul_fix = auto_vul_fix
-        # CVE を自動的に修復するためのポリシー。
+        # The automatic CVE repair policy.
         self.auto_vul_fix_policy = auto_vul_fix_policy
-        # ノードローテーションを有効にするかどうかを指定します。この特徴はインテリジェントマネージドノードプールでのみサポートされており、デフォルトで有効になっています。通常のノードプールではサポートされていません。
+        # Specifies whether to enable node rotation. This feature is supported only by intelligent managed node pools and is enabled by default. It is not supported by regular node pools.
         self.drift_enabled = drift_enabled
-        # マネージドノードプールを有効にするかどうかを指定します。有効な値:
+        # Specifies whether to enable the managed node pool. Valid values:
         # 
-        # - true: マネージドノードプールを有効にします。
-        # - false: マネージドノードプールを有効にしません。その他の関連構成は、enable が true に設定されている場合にのみ効果を発揮します。
+        # - true: The managed node pool is enabled.
+        # - false: The managed node pool is disabled. Other related configurations take effect only when enable is set to true.
         self.enable = enable
-        # 自動スペックアップの構成。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。
+        # The automatic upgrade configuration. This parameter takes effect only when enable is set to true.
         self.upgrade_config = upgrade_config
 
     def validate(self):
@@ -1671,18 +1669,20 @@ class DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig(DaraModel
         surge: int = None,
         surge_percentage: int = None,
     ):
-        # 自動スペックアップを有効にするかどうかを指定します。有効な値:
+        # Specifies whether to enable automatic upgrades. Valid values:
         # 
-        # - true: 自動スペックアップを有効にします。
-        # - false: 自動スペックアップを無効にします。
+        # - true: Automatic upgrades are enabled.
+        # - false: Automatic upgrades are disabled.
         self.auto_upgrade = auto_upgrade
-        # 使用不可ノードの最大数。有効な値: 1～1000。
+        # The maximum number of unavailable nodes. Valid values: 1 to 1000.
         # 
-        # デフォルト値: 1。
+        # Default value: 1.
         self.max_unavailable = max_unavailable
-        # 追加ノードの数。このパラメーターまたは surge_percentage のいずれかを指定する必要があります。
+        # The number of extra nodes. This parameter and surge_percentage are mutually exclusive.
         self.surge = surge
-        # 追加ノードの割合。このパラメーターまたは surge のいずれかを指定する必要があります。追加ノードの数は、追加ノードの割合にノードの総数を乗じて計算されます。たとえば、追加ノードの割合が 50% に設定され、ノードの総数が 6 の場合、生成される追加ノードの数は 3 (50% × 6) になります。
+        # The percentage of extra nodes. This parameter and surge are mutually exclusive.
+        # 
+        # Number of extra nodes = Percentage of extra nodes × Total number of nodes. For example, if the percentage of extra nodes is set to 50% and the total number of nodes is 6, the number of extra nodes generated is 50% × 6 = 3.
         self.surge_percentage = surge_percentage
 
     def validate(self):
@@ -1730,17 +1730,18 @@ class DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy(DaraMo
         restart_node: bool = None,
         vul_level: str = None,
     ):
-        # 脆弱性修復中に除外するパッケージ。
+        # The packages to be excluded during vulnerability repair.
         self.exclude_packages = exclude_packages
-        # ノードの再起動を許可するかどうかを指定します。このパラメーターは、auto_vul_fix が true に設定されている場合にのみ効果を発揮します。有効な値:
-        # - true: ノードの再起動を許可します。
-        # - false: ノードの再起動を許可しません。
-        self.restart_node = restart_node
-        # 自動修復が許可される脆弱性レベル。カンマで区切ります。有効な値:
+        # Specifies whether to allow node restarts. This parameter takes effect only when auto_vul_fix is set to true. Valid values:
         # 
-        # - asap: 高
-        # - later: 中間
-        # - nntf: 低
+        # - true: Node restarts are allowed.
+        # - false: Node restarts are not allowed.
+        self.restart_node = restart_node
+        # The vulnerability levels that are allowed for automatic repair, separated by commas. Valid values:
+        # 
+        # - asap: High.
+        # - later: Medium.
+        # - nntf: Low.
         self.vul_level = vul_level
 
     def validate(self):
@@ -1780,9 +1781,10 @@ class DescribeClusterNodePoolDetailResponseBodyManagementAutoUpgradePolicy(DaraM
         self,
         auto_upgrade_kubelet: bool = None,
     ):
-        # kubelet の自動スペックアップを許可するかどうかを指定します。このパラメーターは、auto_upgrade が true に設定されている場合にのみ効果を発揮します。有効な値:
-        # - true: kubelet の自動スペックアップを許可します。
-        # - false: kubelet の自動スペックアップを許可しません。
+        # Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when auto_upgrade is set to true. Valid values:
+        # 
+        # - true: Automatic kubelet upgrades are allowed.
+        # - false: Automatic kubelet upgrades are not allowed.
         self.auto_upgrade_kubelet = auto_upgrade_kubelet
 
     def validate(self):
@@ -1814,18 +1816,18 @@ class DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy(DaraMo
         max_unhealthy_nodes_threshold: str = None,
         restart_node: bool = None,
     ):
-        # ノードの修復に手動での承認が必要かどうかを指定します。
+        # Specifies whether manual approval is required for node repair.
         self.approval_required = approval_required
-        # 自動修復ポリシーの ID。
+        # The ID of the auto-repair policy.
         self.auto_repair_policy_id = auto_repair_policy_id
-        # ノードプール内に多数の異常なノードが存在する場合に同時に修復できるノードの最大数または割合。
+        # The maximum number or percentage of nodes that can be repaired simultaneously when a large number of abnormal nodes exist in the node pool.
         self.max_parallel_repairing_nodes = max_parallel_repairing_nodes
-        # 自動修復のサーキットブレーカーしきい値。失敗したノードの数または割合がこのしきい値を超えると、自動修復プロセスはサーキットブレーカー状態に入り、新しい自動修復アクションの開始を停止します。
+        # The self-healing circuit breaker condition. When the number or percentage of failed nodes exceeds this threshold, self-healing enters the circuit breaker state and stops initiating new self-healing repair actions.
         self.max_unhealthy_nodes_threshold = max_unhealthy_nodes_threshold
-        # ノードの再起動を許可するかどうかを指定します。このパラメーターは、auto_repair が true に設定されている場合にのみ効果を発揮します。有効な値:
+        # Specifies whether to allow node restarts. This parameter takes effect only when auto_repair is set to true. Valid values:
         # 
-        # - true: ノードの再起動を許可します。
-        # - false: ノードの再起動を許可しません。
+        # - true: Node restarts are allowed.
+        # - false: Node restarts are not allowed.
         self.restart_node = restart_node
 
     def validate(self):
@@ -1886,46 +1888,46 @@ class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig(DaraModel):
         unschedulable: bool = None,
         user_data: str = None,
     ):
-        # ECS ノードに CloudMonitor をインストールするかどうかを指定します。インストール後、CloudMonitor コンソールで作成された ECS インスタンスのモニタリング情報のビューを確認できます。推奨。有効な値:
+        # Specifies whether to install CloudMonitor on ECS nodes. After installation, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Recommended. Valid values:
         # 
-        # - true: ECS ノードに CloudMonitor をインストールします。
-        # - false: ECS ノードに CloudMonitor をインストールしません。
+        # - `true`: Install CloudMonitor on ECS nodes.
+        # - `false`: Do not install CloudMonitor on ECS nodes.
         self.cms_enabled = cms_enabled
-        # ノードの CPU 管理ポリシー。クラスターバージョンが 1.12.6 以降の場合、次の 2 つのポリシーがサポートされています。
+        # The CPU management policy for nodes. The following two policies are supported when the cluster version is 1.12.6 or later:
         # 
-        # - static: 静的ポリシー。ノード上の特定のリソース特性を持つ Pod の CPU アフィニティと排他性を強化できます。
-        # - none: 既存のデフォルト CPU アフィニティスキームが有効であることを示します。
+        # - `static`: Allows pods with certain resource characteristics on the node to have enhanced CPU affinity and exclusivity.
+        # - `none`: Indicates that the existing default CPU affinity scheme is enabled.
         self.cpu_policy = cpu_policy
-        # ノードのタグ。
+        # The tag of a node.
         self.labels = labels
-        # カスタムノード名。
+        # The custom node name.
         # 
-        # ノード名は、プレフィックス + ノード IP アドレスの部分文字列 + サフィックスの 3 つの部分で構成されます。
+        # A node name consists of three parts: prefix + node IP address substring + suffix:
         #  
-        # - プレフィックスとサフィックスは、ドット (.) で区切られた 1 つ以上の部分で構成できます。各部分には、小文字、数字、ハイフン (-) を含めることができます。ノード名は、小文字または数字で始まり、小文字または数字で終わる必要があります。
-        # - IP アドレスの部分文字列の長さは、ノード IP アドレスの末尾から切り捨てられる桁数を指します。有効な値: 5 ～ 12。
+        # - The prefix and suffix can each consist of one or more parts separated by a period (.). Each part can contain lowercase letters, digits, and hyphens (-). The node name must start and end with a lowercase letter or digit.
+        # - The IP address substring length refers to the number of digits truncated from the end of the node IP address. Valid values: 5 to 12.
         #  
-        # たとえば、ノード IP アドレスが 192.168.0.55 で、指定されたプレフィックスが aliyun.com、IP アドレスの部分文字列の長さが 5、サフィックスが test の場合、ノード名は aliyun.com00055test になります。
+        # For example, if the node IP address is 192.168.0.55, the specified prefix is aliyun.com, the IP address substring length is 5, and the suffix is test, the node name is aliyun.com00055test.
         self.node_name_mode = node_name_mode
-        # ノードプールの事前カスタムデータ。ノードの初期化前に実行されるスクリプトを指します。詳細については、「[インスタンスユーザーデータの生成](https://help.aliyun.com/document_detail/49121.html)」を参照してください。
+        # The pre-custom data of the node pool, which is the script that runs before node initialization. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
         self.pre_user_data = pre_user_data
-        # コンテナランタイムの名前。ACK は次の 3 つのコンテナランタイムをサポートしています。
+        # The name of the container runtime. ACK supports the following three container runtimes:
         # 
-        # - containerd: 推奨。すべてのクラスターバージョンでサポートされています。
-        # - Sandboxed-Container.runv: より高い隔離を提供するサンドボックスコンテナ。バージョン 1.31 以前のクラスターでサポートされています。
-        # - docker: 保守終了。バージョン 1.22 以前のクラスターでサポートされています。
+        # - containerd: Recommended. Supported by all cluster versions.
+        # - Sandboxed-Container.runv: Sandboxed containers that provide higher isolation. Supported by clusters of version 1.31 and earlier.
+        # - docker: No longer maintained. Supported by clusters of version 1.22 and earlier.
         self.runtime = runtime
-        # コンテナランタイムのバージョン。
+        # The container runtime version.
         self.runtime_version = runtime_version
-        # ノードの Taint 情報。Taint と Toleration は連携して機能し、Pod が不適切なノードにスケジューリングされたりエビクションされたりするのを防ぎます。詳細については、「[Taint と Toleration](https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/)」を参照してください。
+        # The taint information of nodes. Taints and tolerations work together to prevent pods from being scheduled onto inappropriate nodes. For more information, see [Taints and Tolerations](https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/).
         self.taints = taints
-        # スケールアウト後にノードがスケジュール不可になるかどうかを指定します。
+        # Specifies whether nodes are unschedulable after scale-out.
         # 
-        # - true: スケジュール不可。
+        # - true: Unschedulable.
         # 
-        # - false: スケジュール可能。
+        # - false: Schedulable.
         self.unschedulable = unschedulable
-        # ノードプールのカスタムデータ。ノードの初期化後に実行されるスクリプトを指します。詳細については、「[インスタンスユーザーデータの生成](https://help.aliyun.com/document_detail/49121.html)」を参照してください。
+        # The custom data of the node pool, which is the script that runs after node initialization. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
         self.user_data = user_data
 
     def validate(self):
@@ -2028,25 +2030,25 @@ class DescribeClusterNodePoolDetailResponseBodyInterconnectConfig(DaraModel):
         cen_id: str = None,
         improved_period: str = None,
     ):
-        # **[非推奨]**
+        # **[Deprecated]**
         # 
-        # エッジ最適化ノードプールのネットワーク帯域幅 (Mbit/s)。
+        # The network bandwidth of the edge-optimized node pool, in Mbit/s.
         self.bandwidth = bandwidth
-        # **[非推奨]**
+        # **[Deprecated]**
         # 
-        # エッジ最適化ノードプールにアタッチされた Cloud Connect Network (CCN) のインスタンス ID。
+        # The Cloud Connect Network (CCN) instance ID to attach to the edge-optimized node pool.
         self.ccn_id = ccn_id
-        # **[非推奨]**
+        # **[Deprecated]**
         # 
-        # エッジ最適化ノードプールにバインドされた CCN インスタンスのリージョン。
+        # The region to which the CCN instance bound to the edge-optimized node pool belongs.
         self.ccn_region_id = ccn_region_id
-        # **[非推奨]**
+        # **[Deprecated]**
         # 
-        # エッジ最適化ノードプールにアタッチされた Cloud Enterprise Network (CEN) のインスタンス ID。
+        # The Cloud Enterprise Network (CEN) instance ID to attach to the edge-optimized node pool.
         self.cen_id = cen_id
-        # **[非推奨]**
+        # **[Deprecated]**
         # 
-        # エッジ最適化ノードプールのサブスクリプション期間 (月)。
+        # The subscription duration of the edge-optimized node pool, in months.
         self.improved_period = improved_period
 
     def validate(self):
@@ -2101,13 +2103,13 @@ class DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup(DaraModel):
         group_id: str = None,
         worker_ram_role_name: str = None,
     ):
-        # Lingjun ノードプールで自動追加が有効かどうかを示します。
+        # Specifies whether auto-addition is enabled for the Lingjun node pool.
         self.auto_attach_enabled = auto_attach_enabled
-        # Lingjun クラスターの ID。
+        # The ID of the Lingjun cluster.
         self.cluster_id = cluster_id
-        # Lingjun グループの ID。
+        # The ID of the Lingjun group.
         self.group_id = group_id
-        # Lingjun ノードプールで使用される作業 RAM ロール。
+        # The worker RAM role used by the Lingjun node pool.
         self.worker_ram_role_name = worker_ram_role_name
 
     def validate(self):
@@ -2162,36 +2164,36 @@ class DescribeClusterNodePoolDetailResponseBodyAutoScaling(DaraModel):
         scaling_config_enabled: bool = None,
         type: str = None,
     ):
-        # Elastic IP (EIP) のピーク帯域幅。有効な値: 1～100。単位: Mbit/s。
+        # The peak bandwidth of the elastic IP address (EIP). Valid values: 1 to 100. Unit: Mbit/s.
         self.eip_bandwidth = eip_bandwidth
-        # EIP の課金方法。有効な値:
-        # - `PayByBandwidth`: 帯域幅課金。
-        # - `PayByTraffic`: データ転送量課金。
+        # The billing method of the elastic IP address (EIP). Valid values:
+        # - `PayByBandwidth`: pay-by-bandwidth.
+        # - `PayByTraffic`: pay-by-data-transfer.
         self.eip_internet_charge_type = eip_internet_charge_type
-        # auto scaling を有効にするかどうかを指定します。有効な値:
-        # - `true`: ノードプールの auto scaling を有効にします。クラスターの容量計画がアプリケーション Pod のスケジューリング要件を満たせない場合、ACK は設定されたインスタンスの最小値と最大値に基づいてノードリソースを自動的にスケーリングします。Kubernetes 1.24 以降のクラスターでは、ジャストインタイム弾力性がデフォルトで有効になります。Kubernetes 1.24 より前のクラスターでは、auto scaling がデフォルトで有効になります。詳細については、「[ノードの auto scaling](https://help.aliyun.com/document_detail/2746785.html)」を参照してください。
-        # - `false`: auto scaling を無効にします。ACK は、設定された期待ノード数に基づいてノードプール内のノード数を調整し、常にノード数を期待値に維持します。
-        # このパラメーターが false にセットされている場合、`auto_scaling` 内の他の構成パラメーターは効果を発揮しません。
+        # Specifies whether to enable auto scaling. Valid values:
+        # - `true`: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales the node resources based on the configured minimum and maximum number of instances. For clusters of version 1.24 and later, just-in-time elasticity is enabled by default. For clusters earlier than version 1.24, auto scaling is enabled by default. For more information, see [Auto scaling of nodes](https://help.aliyun.com/document_detail/2746785.html).
+        # - `false`: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes to keep the number of nodes at the expected value.
+        # If this parameter is set to false, other configuration parameters in auto_scaling do not take effect.
         self.enable = enable
-        # EIP をバインドするかどうかを指定します。有効な値:
-        # - `true`: EIP をバインドします。
-        # - `false`: EIP をバインドしません。
+        # Specifies whether to bind an EIP. Valid values:
+        # - `true`: binds an EIP.
+        # - `false`: does not bind an EIP.
         self.is_bond_eip = is_bond_eip
-        # 既存のインスタンスを除く、ノードプール内のスケーラブルなインスタンスの最大値。
+        # The maximum number of scalable instances in the node pool, excluding existing instances.
         self.max_instances = max_instances
-        # 既存のインスタンスを除く、ノードプール内のスケーラブルなインスタンスの最小値。
+        # The minimum number of scalable instances in the node pool, excluding existing instances.
         self.min_instances = min_instances
-        # ノードプール内でのスケールアウトの優先ポリシー。有効な値: byInstanceType (ノードプールに渡されたインスタンスタイプの注文に基づいてスケールアウトします。ランクが高いほど優先度が高くなります)、byInstanceTypeFamily (ノードプールに渡されたインスタンスファミリーの注文に基づいてスケールアウトします。ランクが高いほど優先度が高くなります)、および none (優先ソートは実行されず、auto scaling コンポーネントがオンデマンドでインスタンスを選択します)。空の値または none は、優先ソートが実行されず、auto scaling コンポーネントがオンデマンドでインスタンスを選択することを示します。
+        # The priority policy for scale-out within the node pool. Valid values: byInstanceType (scales out based on the order of instance types passed to the node pool, where a higher order indicates a higher priority), byInstanceTypeFamily (scales out based on the order of instance families passed to the node pool, where a higher order indicates a higher priority), and none (does not prioritize, and the auto scaling component selects instances on demand). An empty value or none indicates no priority sorting, and the auto scaling component selects instances on demand.
         self.priority_policy = priority_policy
-        # ノードプールレベルのスケールダウン構成。この構成は scaling_config_enabled が true にセットされている場合にのみ効果を発揮します。指定されていないサブフィールドは、auto scaling コンポーネントのグローバル構成を継承します。
+        # The node pool-level scale-down configurations. These configurations take effect only when scaling_config_enabled is set to true. Unspecified sub-fields inherit the global configurations of the auto scaling component.
         self.scaling_config = scaling_config
-        # ノードプールレベルのスケーリング構成を有効にするかどうかを指定します。このパラメーターは scaling_config にのみ適用されます。
+        # Specifies whether to enable node pool-level scaling configurations. This parameter only applies to scaling_config.
         self.scaling_config_enabled = scaling_config_enabled
-        # auto scaling タイプ。auto scaling インスタンスタイプによって分類されます。有効な値:
-        # - `cpu`: スタンダードインスタンス。
-        # - `gpu`: GPU アクセラレーションインスタンス。
-        # - `gpushare`: 共有 GPU インスタンス。
-        # - `spot`: スポットインスタンス。
+        # The auto scaling type, which is classified by the type of auto scaling instances. Valid values:
+        # - `cpu`: standard instance.
+        # - `gpu`: GPU-accelerated instance.
+        # - `gpushare`: shared GPU instance.
+        # - `spot`: spot instance.
         self.type = type
 
     def validate(self):
@@ -2278,13 +2280,13 @@ class DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig(DaraMode
         unneeded_duration: str = None,
         utilization_threshold: str = None,
     ):
-        # GPU ノードの低使用率しきい値。有効な値: [0,1]。指定されていない場合、グローバルの --scale-down-gpu-utilization-threshold 値が継承されます。
+        # The low utilization threshold for GPU nodes. Valid values: [0,1]. If not specified, the global --scale-down-gpu-utilization-threshold value is inherited.
         self.gpu_utilization_threshold = gpu_utilization_threshold
-        # このノードプールのスケールダウンを有効にするかどうかを指定します。指定されていない場合、グローバルの --scale-down-enabled 値が継承されます。
+        # Specifies whether to allow scale-down for the node pool. If not specified, the global --scale-down-enabled value is inherited.
         self.scale_down_enabled = scale_down_enabled
-        # ノードがスケールダウンされるまでに継続的に低使用率である持続時間。10m や 1h などの Go の duration 構文を使用します。指定されていない場合、グローバルの --scale-down-unneeded-time 値が継承されます。
+        # The duration of low utilization after which a node can be scaled down. Use the Go duration syntax, such as 10m or 1h. If not specified, the global --scale-down-unneeded-time value is inherited.
         self.unneeded_duration = unneeded_duration
-        # 標準ノードの低使用率しきい値。有効な値: [0,1]。指定されていない場合、グローバルの --scale-down-utilization-threshold 値が継承されます。
+        # The low utilization threshold for standard nodes. Valid values: [0,1]. If not specified, the global --scale-down-utilization-threshold value is inherited.
         self.utilization_threshold = utilization_threshold
 
     def validate(self):
@@ -2330,7 +2332,7 @@ class DescribeClusterNodePoolDetailResponseBodyAutoMode(DaraModel):
         self,
         enable: bool = None,
     ):
-        # インテリジェント管理が有効かどうかを示します。
+        # Specifies whether auto mode is enabled.
         self.enable = enable
 
     def validate(self):
