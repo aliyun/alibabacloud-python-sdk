@@ -6399,6 +6399,8 @@ class Client(OpenApiClient):
             query['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.sources):
             query['Sources'] = request.sources
+        if not DaraCore.is_null(request.usage_types):
+            query['UsageTypes'] = request.usage_types
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -6439,6 +6441,8 @@ class Client(OpenApiClient):
             query['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.sources):
             query['Sources'] = request.sources
+        if not DaraCore.is_null(request.usage_types):
+            query['UsageTypes'] = request.usage_types
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )

@@ -14,6 +14,7 @@ class ListAgentUsageConversationsRequest(DaraModel):
         month: str = None,
         page_number: int = None,
         sources: str = None,
+        usage_types: str = None,
     ):
         # The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.
         self.channel_ids = channel_ids
@@ -29,6 +30,8 @@ class ListAgentUsageConversationsRequest(DaraModel):
         self.page_number = page_number
         # The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).
         self.sources = sources
+        # Filters the usage types aggregated by session or task. Valid values: free, postpay, included, and mixed. Separate multiple values with commas. Only the specified types are matched. The total count is calculated and the results are paginated after filtering.
+        self.usage_types = usage_types
 
     def validate(self):
         pass
@@ -59,6 +62,9 @@ class ListAgentUsageConversationsRequest(DaraModel):
         if self.sources is not None:
             result['Sources'] = self.sources
 
+        if self.usage_types is not None:
+            result['UsageTypes'] = self.usage_types
+
         return result
 
     def from_map(self, m: dict = None):
@@ -83,6 +89,9 @@ class ListAgentUsageConversationsRequest(DaraModel):
 
         if m.get('Sources') is not None:
             self.sources = m.get('Sources')
+
+        if m.get('UsageTypes') is not None:
+            self.usage_types = m.get('UsageTypes')
 
         return self
 
