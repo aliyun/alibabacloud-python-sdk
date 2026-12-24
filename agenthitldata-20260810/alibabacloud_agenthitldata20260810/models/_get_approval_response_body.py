@@ -11,6 +11,7 @@ class GetApprovalResponseBody(DaraModel):
     def __init__(
         self,
         action_plan: str = None,
+        agent_scene: str = None,
         approval_req_id: str = None,
         approved_at: str = None,
         approver_principal_id: str = None,
@@ -33,6 +34,11 @@ class GetApprovalResponseBody(DaraModel):
     ):
         # The action plan submitted for approval, which lists the actions to be executed.
         self.action_plan = action_plan
+        # The execution scenario of the agent.
+        # 
+        # - Chat
+        # - ScheduledTask
+        self.agent_scene = agent_scene
         # The ID of the approval ticket. You can use this ID to query the details of the approval ticket or process the approval ticket.
         self.approval_req_id = approval_req_id
         # The time when the approval ticket was actually processed. This field may have a value when the ticket is approved, rejected, or recalled. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
@@ -91,6 +97,9 @@ class GetApprovalResponseBody(DaraModel):
             result = _map
         if self.action_plan is not None:
             result['ActionPlan'] = self.action_plan
+
+        if self.agent_scene is not None:
+            result['AgentScene'] = self.agent_scene
 
         if self.approval_req_id is not None:
             result['ApprovalReqId'] = self.approval_req_id
@@ -155,6 +164,9 @@ class GetApprovalResponseBody(DaraModel):
         m = m or dict()
         if m.get('ActionPlan') is not None:
             self.action_plan = m.get('ActionPlan')
+
+        if m.get('AgentScene') is not None:
+            self.agent_scene = m.get('AgentScene')
 
         if m.get('ApprovalReqId') is not None:
             self.approval_req_id = m.get('ApprovalReqId')

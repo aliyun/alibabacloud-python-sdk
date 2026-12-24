@@ -84,6 +84,7 @@ class ListApprovalsResponseBody(DaraModel):
 class ListApprovalsResponseBodyApprovals(DaraModel):
     def __init__(
         self,
+        agent_scene: str = None,
         approval_req_id: str = None,
         client_agent_name: str = None,
         created_at: str = None,
@@ -96,6 +97,10 @@ class ListApprovalsResponseBodyApprovals(DaraModel):
         status: str = None,
         title: str = None,
     ):
+        # The execution scenario of the agent.
+        # - Chat
+        # - ScheduledTask
+        self.agent_scene = agent_scene
         # The approval ID. Use this ID to query approval details or process the approval.
         self.approval_req_id = approval_req_id
         # The name of the client agent that initiated the operation.
@@ -135,6 +140,9 @@ class ListApprovalsResponseBodyApprovals(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_scene is not None:
+            result['AgentScene'] = self.agent_scene
+
         if self.approval_req_id is not None:
             result['ApprovalReqId'] = self.approval_req_id
 
@@ -172,6 +180,9 @@ class ListApprovalsResponseBodyApprovals(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AgentScene') is not None:
+            self.agent_scene = m.get('AgentScene')
+
         if m.get('ApprovalReqId') is not None:
             self.approval_req_id = m.get('ApprovalReqId')
 
