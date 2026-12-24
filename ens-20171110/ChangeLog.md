@@ -1,3 +1,7 @@
+2026-12-24 Version: 12.2.3
+- Update API RunInstances: add request parameters AutoInstallSAS.
+
+
 2026-12-17 Version: 12.2.2
 - Update API DescribeInstanceTypes: add response parameters Body.InstanceTypes.$.InstancePpsRx.
 - Update API DescribeInstanceTypes: add response parameters Body.InstanceTypes.$.QueueNumber.

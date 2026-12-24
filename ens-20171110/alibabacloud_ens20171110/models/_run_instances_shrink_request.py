@@ -12,6 +12,7 @@ class RunInstancesShrinkRequest(DaraModel):
         self,
         amount: int = None,
         auto_install_cloud_assistant: bool = None,
+        auto_install_sas: bool = None,
         auto_release_time: str = None,
         auto_renew: bool = None,
         auto_use_coupon: str = None,
@@ -62,6 +63,8 @@ class RunInstancesShrinkRequest(DaraModel):
         self.amount = amount
         # Specifies whether to automatically install the Cloud Assistant client on the instance.
         self.auto_install_cloud_assistant = auto_install_cloud_assistant
+        # Specifies whether to install the cloud security component.
+        self.auto_install_sas = auto_install_sas
         # The automatic release time of the pay-as-you-go instance. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
         # 
         # - If the value of seconds (`ss`) is not `00`, the time is automatically set to the start of the current minute (`mm`).
@@ -261,6 +264,9 @@ class RunInstancesShrinkRequest(DaraModel):
         if self.auto_install_cloud_assistant is not None:
             result['AutoInstallCloudAssistant'] = self.auto_install_cloud_assistant
 
+        if self.auto_install_sas is not None:
+            result['AutoInstallSAS'] = self.auto_install_sas
+
         if self.auto_release_time is not None:
             result['AutoReleaseTime'] = self.auto_release_time
 
@@ -407,6 +413,9 @@ class RunInstancesShrinkRequest(DaraModel):
 
         if m.get('AutoInstallCloudAssistant') is not None:
             self.auto_install_cloud_assistant = m.get('AutoInstallCloudAssistant')
+
+        if m.get('AutoInstallSAS') is not None:
+            self.auto_install_sas = m.get('AutoInstallSAS')
 
         if m.get('AutoReleaseTime') is not None:
             self.auto_release_time = m.get('AutoReleaseTime')

@@ -24734,6 +24734,8 @@ class Client(OpenApiClient):
             query['Amount'] = request.amount
         if not DaraCore.is_null(request.auto_install_cloud_assistant):
             query['AutoInstallCloudAssistant'] = request.auto_install_cloud_assistant
+        if not DaraCore.is_null(request.auto_install_sas):
+            query['AutoInstallSAS'] = request.auto_install_sas
         if not DaraCore.is_null(request.auto_release_time):
             query['AutoReleaseTime'] = request.auto_release_time
         if not DaraCore.is_null(request.auto_renew):
@@ -24862,6 +24864,8 @@ class Client(OpenApiClient):
             query['Amount'] = request.amount
         if not DaraCore.is_null(request.auto_install_cloud_assistant):
             query['AutoInstallCloudAssistant'] = request.auto_install_cloud_assistant
+        if not DaraCore.is_null(request.auto_install_sas):
+            query['AutoInstallSAS'] = request.auto_install_sas
         if not DaraCore.is_null(request.auto_release_time):
             query['AutoReleaseTime'] = request.auto_release_time
         if not DaraCore.is_null(request.auto_renew):
