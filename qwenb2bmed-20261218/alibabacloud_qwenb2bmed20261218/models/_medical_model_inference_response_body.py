@@ -16,15 +16,15 @@ class MedicalModelInferenceResponseBody(DaraModel):
         error: main_models.MedicalModelInferenceResponseBodyError = None,
         request_id: str = None,
     ):
-        # The optional list of audio frames in the response. It can be empty or omitted when no audio is present.
+        # The optional list of audio frames in the response. This list can be empty or omitted when no audio is present.
         self.audio_frames = audio_frames
-        # The information used to associate response frames with the original business request and session.
+        # The information used to associate the response frame with the original business request and session.
         self.communication = communication
-        # The business data returned in this response, including messages and optional extension information.
+        # The business data returned in this response, including messages and optional extended information.
         self.data = data
         # The error details returned when a business call fails.
         self.error = error
-        # The optional business request correlation ID. For the POP request ID, see x-acs-request-id.
+        # The optional business request correlation ID. For the POP request ID, refer to x-acs-request-id.
         self.request_id = request_id
 
     def validate(self):
@@ -95,11 +95,11 @@ class MedicalModelInferenceResponseBodyError(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The business error code for the client to identify the failure type.
+        # The business error code used by the client to identify the failure type.
         self.code = code
         # The descriptive text of the business error.
         self.message = message
-        # The business request correlation ID of the failed call, used for troubleshooting.
+        # The business request correlation ID of the failed call, used to troubleshoot the issue.
         self.request_id = request_id
 
     def validate(self):
@@ -143,7 +143,7 @@ class MedicalModelInferenceResponseBodyData(DaraModel):
     ):
         # The optional business debug information.
         self.debug = debug
-        # The business extension information, which may include inputResources.
+        # The business extended information, which may include inputResources.
         self.extra_info = extra_info
         # The list of messages returned in this business response or the current streaming response frame.
         self.messages = messages
@@ -201,7 +201,7 @@ class MedicalModelInferenceResponseBodyDataMessages(DaraModel):
     ):
         # The text or content of the corresponding message type.
         self.content = content
-        # The extension metadata associated with this message.
+        # The extended metadata associated with this message.
         self.meta_data = meta_data
         # The message type.
         self.mime_type = mime_type
@@ -261,9 +261,9 @@ class MedicalModelInferenceResponseBodyDataMessagesMetaData(DaraModel):
         self.bar_title = bar_title
         # The metadata content.
         self.content = content
-        # The optional additional list in compatible responses.
+        # The optional additional list in the compatibility response.
         self.multi_load = multi_load
-        # The optional message correlation identifier.
+        # The optional message correlation ID.
         self.source_seq = source_seq
         # The metadata type.
         self.type = type
@@ -327,11 +327,11 @@ class MedicalModelInferenceResponseBodyDataMessagesMetaDataMultiLoad(DaraModel):
         source_seq: str = None,
         type: str = None,
     ):
-        # The optional additional item content.
+        # The content of the optional additional item.
         self.content = content
-        # The optional additional item correlation identifier.
+        # The correlation ID of the optional additional item.
         self.source_seq = source_seq
-        # The optional additional item type.
+        # The type of the optional additional item.
         self.type = type
 
     def validate(self):
@@ -371,7 +371,7 @@ class MedicalModelInferenceResponseBodyDataExtraInfo(DaraModel):
         self,
         input_resources: List[main_models.MedicalModelInferenceResponseBodyDataExtraInfoInputResources] = None,
     ):
-        # The transfer results of the input resources for the current round.
+        # The transfer results of the input resources for this round.
         self.input_resources = input_resources
 
     def validate(self):
@@ -411,15 +411,15 @@ class MedicalModelInferenceResponseBodyDataExtraInfoInputResources(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # The original content block index.
+        # The index of the original content block.
         self.content_index = content_index
-        # The resource file name.
+        # The name of the resource file.
         self.file_name = file_name
-        # The resource ID after transfer.
+        # The ID of the transferred resource.
         self.resource_id = resource_id
         # The input resource type.
         self.type = type
-        # The resource URL after transfer.
+        # The URL of the transferred resource.
         self.url = url
 
     def validate(self):
@@ -473,9 +473,9 @@ class MedicalModelInferenceResponseBodyCommunication(DaraModel):
         response_id: int = None,
         session_id: str = None,
     ):
-        # The same as the business request ID when present.
+        # The business request ID, which is the same as the original request ID when present.
         self.request_id = request_id
-        # The business response frame identifier.
+        # The business response frame ID.
         self.response_id = response_id
         # The session ID.
         self.session_id = session_id
@@ -526,13 +526,13 @@ class MedicalModelInferenceResponseBodyAudioFrames(DaraModel):
         self.code = code
         # The encoded audio data.
         self.data = data
-        # Indicates whether it is the last audio frame.
+        # Indicates whether this is the last audio frame.
         self.last = last
         # The error description.
         self.message = message
         # The business request correlation ID.
         self.request_id = request_id
-        # The audio or error frame type.
+        # The type of the audio or error frame.
         self.type = type
 
     def validate(self):

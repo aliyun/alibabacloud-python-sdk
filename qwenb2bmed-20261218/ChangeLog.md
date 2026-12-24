@@ -1,3 +1,11 @@
+2026-12-24 Version: 2.0.1
+- Update API MedicalModelInference: add request parameters body.params.presencePenalty.
+- Update API MedicalModelInference: add request parameters body.params.reasoningEffort.
+- Update API MedicalModelInference: add request parameters body.params.repetitionPenalty.
+- Update API MedicalModelInference: add request parameters body.params.temperature.
+- Update API MedicalModelInference: add request parameters body.params.topP.
+
+
 2026-12-21 Version: 2.0.0
 - Update API MedicalAgentChat: add request parameters body.
 - Update API MedicalAgentChat: delete request parameters communication.
