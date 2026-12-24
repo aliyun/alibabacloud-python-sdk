@@ -12,11 +12,8 @@ class FieldRef(DaraModel):
         name: str = None,
         type: main_models.FullDataType = None,
     ):
-        # The data sequence of the field.
         self.index = index
-        # The field name.
         self.name = name
-        # The data type of the field.
         self.type = type
 
     def validate(self):

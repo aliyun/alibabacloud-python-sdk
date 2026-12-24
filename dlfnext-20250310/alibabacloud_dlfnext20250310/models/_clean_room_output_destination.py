@@ -14,17 +14,17 @@ class CleanRoomOutputDestination(DaraModel):
         destination_type: str = None,
         table_format: str = None,
     ):
-        # The ID of the managed Paimon catalog under the creator\"s account.
+        # 创建者账号下托管 Paimon catalog 的 ID。
         self.catalog_id = catalog_id
-        # The name of the destination Paimon catalog under the creator\"s account.
+        # 创建者账号下目标 Paimon catalog 的名称。
         self.catalog_name = catalog_name
-        # The ID of the destination Paimon database.
+        # 目标 Paimon 数据库的 databaseId。
         self.database_id = database_id
-        # The name of the destination Paimon database, which is located in the creator\"s account and is not the system database.
+        # 目标 Paimon 数据库名称（位于创建者账号内且非 system 库）。
         self.database_name = database_name
-        # The output destination type. Valid values: TABLE.
+        # 输出目标类型，当前取值：TABLE。
         self.destination_type = destination_type
-        # The result table format. The value is fixed to PAIMON.
+        # 结果表格式，当前固定为 PAIMON。
         self.table_format = table_format
 
     def validate(self):

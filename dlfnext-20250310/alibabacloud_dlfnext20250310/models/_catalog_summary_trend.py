@@ -17,17 +17,17 @@ class CatalogSummaryTrend(DaraModel):
         total_file_size_in_bytes: List[main_models.DateSummary] = None,
         total_meta_count: List[main_models.DateSummary] = None,
     ):
-        # The trend of total metadata requests.
+        # The trend of the total number of metadata requests.
         self.api_visit_count = api_visit_count
-        # The trend of file access count.
+        # The trend of the file access count.
         self.file_access_count = file_access_count
         # The data access traffic trend.
         self.throughput = throughput
-        # The trend of total file count.
+        # The trend of the total number of files.
         self.total_file_count = total_file_count
-        # The trend of total storage capacity.
+        # The trend of the total storage capacity.
         self.total_file_size_in_bytes = total_file_size_in_bytes
-        # The trend of total metadata object count.
+        # The trend of the total number of metadata objects.
         self.total_meta_count = total_meta_count
 
     def validate(self):

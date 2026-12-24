@@ -23,7 +23,7 @@ class Receiver(DaraModel):
         self.created_by = created_by
         # The name of the receiver.
         self.receiver_name = receiver_name
-        # The receiver\"s account ID.
+        # The ID of the receiver\"s account.
         self.receiver_tenant_id = receiver_tenant_id
         # The time when the receiver was last updated.
         self.updated_at = updated_at

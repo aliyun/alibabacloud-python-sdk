@@ -26,37 +26,29 @@ class PartitionSummary(DaraModel):
         total_file_size_in_bytes: int = None,
         updated_at: int = None,
     ):
-        # The creation time of the partition.
+        # The time when the partition was created.
         self.created_at = created_at
         # The name of the database.
         self.database_name = database_name
         # The time when the data was last accessed.
         self.last_access_time = last_access_time
-        # The last requester.
         self.last_requester = last_requester
         # The name of the partition.
         self.partition_name = partition_name
-        # The storage action parameters.
         self.storage_action_params = storage_action_params
-        # The time when the storage class was changed.
         self.storage_action_timestamp = storage_action_timestamp
-        # The storage class.
         self.storage_class = storage_class
         # The name of the table.
         self.table_name = table_name
-        # The top requester of the day.
         self.top_requester = top_requester
-        # The total number of file accesses.
         self.total_file_access_num = total_file_access_num
-        # The total number of file accesses in the last 30 days.
         self.total_file_access_num_30d = total_file_access_num_30d
-        # The total number of file accesses in the last 7 days.
         self.total_file_access_num_7d = total_file_access_num_7d
         # The total number of files.
         self.total_file_count = total_file_count
         # The storage capacity in bytes.
         self.total_file_size_in_bytes = total_file_size_in_bytes
-        # The last update time.
+        # The time of the last update.
         self.updated_at = updated_at
 
     def validate(self):

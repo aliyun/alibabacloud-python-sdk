@@ -25,35 +25,21 @@ class LanceTableTask(DaraModel):
         table_uri: str = None,
         updated_at: int = None,
     ):
-        # The Lance branch name. It is empty for the main branch.
         self.branch = branch
-        # LANCE catalog ID
         self.catalog_id = catalog_id
-        # Specifies whether periodic small file compaction is enabled.
         self.compact_enabled = compact_enabled
-        # The JSON object where both keys and values are strings. An empty object {} is returned when not configured.
+        # JSON object，键和值均为字符串；未配置时返回空对象 {}。
         self.config = config
-        # The configuration version. This value must be passed when updating or deleting.
         self.config_version = config_version
-        # The Morax job deployment ID. It is empty when the job has not been submitted.
         self.deployment_id = deployment_id
-        # Specifies whether the nextRunAt time has been reached based on the current database time. This does not indicate that the job has started.
         self.due = due
-        # Specifies whether periodic index building is enabled.
         self.index_enabled = index_enabled
-        # The maintenance interval in seconds.
         self.interval_seconds = interval_seconds
-        # The Lance namespace. It is case-sensitive and can be up to 2,048 characters in length. An empty string indicates the root namespace. Multiple levels are separated by $.
         self.namespace_name = namespace_name
-        # The next allowed scheduling time in Unix epoch milliseconds.
         self.next_run_at = next_run_at
-        # The execution status. SUSPEND indicates idle, and RUNNING indicates that the job is being submitted or tracked.
         self.status = status
-        # The Lance table name. It is case-sensitive and can be up to 2,048 characters in length, excluding the .lance suffix.
         self.table_name = table_name
-        # The OSS URI of the Lance dataset.
         self.table_uri = table_uri
-        # The last update time in Unix epoch milliseconds.
         self.updated_at = updated_at
 
     def validate(self):

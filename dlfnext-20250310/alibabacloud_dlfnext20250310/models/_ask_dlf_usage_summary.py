@@ -13,11 +13,11 @@ class AskDlfUsageSummary(DaraModel):
         data_as_of: int = None,
         groups: List[main_models.AskDlfUsageSummaryGroups] = None,
     ):
-        # The time of this query, in UNIX milliseconds.
+        # 本次查询时间，Unix 毫秒。
         # 
         # This parameter is required.
         self.data_as_of = data_as_of
-        # The grouping details of the confirmed usage.
+        # 已确认用量的分组明细。
         # 
         # This parameter is required.
         self.groups = groups
@@ -79,39 +79,39 @@ class AskDlfUsageSummaryGroups(DaraModel):
         text_tokens: str = None,
         usage_scene: str = None,
     ):
-        # The number of cache creation input tokens, as a decimal integer string. This field can be empty if unknown.
+        # 缓存写入输入 Token，十进制整数字符串。未知时可为空。
         self.cache_creation_tokens = cache_creation_tokens
-        # The cache mode.
+        # 缓存模式。
         self.cache_mode = cache_mode
-        # The number of cache hit input tokens, as a decimal integer string. This field can be empty if unknown.
+        # 缓存命中输入 Token，十进制整数字符串。未知时可为空。
         self.cached_tokens = cached_tokens
-        # The calendar day in UTC+8 when grouped by day, in the YYYY-MM-DD format.
+        # 按日分组时返回 UTC+8 的自然日，格式为 YYYY-MM-DD。
         self.date = date
-        # The deployment scope of Model Studio.
+        # 百炼部署范围。
         self.deployment_scope = deployment_scope
-        # The number of image input tokens, as a decimal integer string. This field can be empty if unknown.
+        # 图像输入 Token，十进制整数字符串。未知时可为空。
         self.image_tokens = image_tokens
-        # The input volume range for a single call.
+        # 单次调用的输入量区间。
         self.input_tier = input_tier
-        # The total number of input tokens, as a decimal integer string. This field can be empty if unknown.
+        # 总输入 Token，十进制整数字符串。未知时可为空。
         self.input_tokens = input_tokens
-        # The model name in the response. If omitted, the requested model name is used.
+        # 回包模型名，缺省时使用请求模型名。
         self.model = model
-        # The number of output tokens, as a decimal integer string. This field can be empty if unknown.
+        # 输出 Token，十进制整数字符串。未知时可为空。
         self.output_tokens = output_tokens
-        # The protocol used for the call.
+        # 调用协议。
         self.protocol = protocol
-        # The region of the Model Studio service.
+        # 百炼服务地域。
         self.provider_region = provider_region
-        # The number of regular input tokens, as a decimal integer string. This field can be empty if unknown.
+        # 普通输入 Token，十进制整数字符串，未知时可为空。
         self.regular_input_tokens = regular_input_tokens
-        # The number of confirmed calls for this group, as a decimal integer string.
+        # 此分组的确认调用次数，十进制整数字符串。
         self.request_count = request_count
-        # The service source that uses Model Studio.
+        # 使用百炼的服务来源。
         self.source_system = source_system
-        # The number of text input tokens, as a decimal integer string. This field can be empty if unknown.
+        # 文本输入 Token，十进制整数字符串。未知时可为空。
         self.text_tokens = text_tokens
-        # The usage scenario returned when grouped by scenario, or UNCLASSIFIED if unclassified.
+        # 按场景分组时返回业务场景，未分类返回 UNCLASSIFIED。
         self.usage_scene = usage_scene
 
     def validate(self):

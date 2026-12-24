@@ -15,19 +15,19 @@ class PrepayResource(DaraModel):
         instance_id: str = None,
         instance_status: str = None,
     ):
-        # The catalog ID.
+        # The ID of the data catalog.
         self.catalog_id = catalog_id
-        # The catalog name.
+        # The name of the data catalog.
         self.catalog_name = catalog_name
-        # The number of CUs.
+        # The current number of subscription CUs.
         self.cu = cu
-        # The time when the subscription expires.
+        # The expiration time of the subscription.
         self.expire_time = expire_time
-        # The time when the resources are purchased.
+        # The purchase time of the subscription.
         self.gmt_create = gmt_create
-        # The instance ID of computing resource.
+        # The instance ID of the subscription compute resource.
         self.instance_id = instance_id
-        # The status of the computing resource.
+        # The status of the subscription compute resource.
         self.instance_status = instance_status
 
     def validate(self):

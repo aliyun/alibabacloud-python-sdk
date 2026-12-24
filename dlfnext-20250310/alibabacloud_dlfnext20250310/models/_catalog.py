@@ -22,29 +22,26 @@ class Catalog(DaraModel):
         updated_at: int = None,
         updated_by: str = None,
     ):
-        # The creation time.
+        # The time when the catalog was created.
         self.created_at = created_at
-        # The creator.
+        # The user who created the catalog.
         self.created_by = created_by
         # The ID of the data catalog.
         self.id = id
-        # Indicates whether the data catalog is shared.
         self.is_shared = is_shared
         # The name of the data catalog.
         self.name = name
-        # The extended options.
+        # The extension options.
         self.options = options
         # The owner.
         self.owner = owner
-        # The share ID.
         self.share_id = share_id
-        # The status.
+        # The status of the catalog.
         self.status = status
-        # The type.
         self.type = type
-        # The last update time.
+        # The time when the catalog was last modified.
         self.updated_at = updated_at
-        # The last updater.
+        # The user who last modified the catalog.
         self.updated_by = updated_by
 
     def validate(self):

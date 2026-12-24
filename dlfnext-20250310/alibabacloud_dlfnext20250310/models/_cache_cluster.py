@@ -25,42 +25,19 @@ class CacheCluster(DaraModel):
         v_switches: List[main_models.CacheClusterVSwitches] = None,
         vpc_id: str = None,
     ):
-        # The cluster ID.
         self.cluster_id = cluster_id
-        # The cluster name.
         self.cluster_name = cluster_name
-        # The creation time.
         self.created_at = created_at
-        # The name of the creator.
         self.created_by = created_by
-        # The deployed instance version.
         self.deploy_instance_version = deploy_instance_version
-        # The deployed options version.
         self.deploy_options_version = deploy_options_version
-        # The instance version.
         self.instance_version = instance_version
-        # The cache cluster configuration.
         self.options = options
-        # The options version.
         self.options_version = options_version
-        # The cache cluster status. Valid values:
-        # - NEW: The cluster is created but not started.
-        # - STARTING: The cluster is starting.
-        # - START_FAILED: The cluster failed to start.
-        # - RUNNING: The cluster is running.
-        # - PENDING_RESTART: The cluster is pending a restart.
-        # - PENDING_TERMINATE: The cluster is pending termination.
-        # - TERMINATING: The cluster is being terminated.
-        # - TERMINATE_FAILED: The cluster failed to terminate.
-        # - TERMINATED: The cluster is terminated.
         self.status = status
-        # The update time.
         self.updated_at = updated_at
-        # The name of the updater.
         self.updated_by = updated_by
-        # The list of vSwitches.
         self.v_switches = v_switches
-        # VPC ID
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -175,9 +152,7 @@ class CacheClusterVSwitches(DaraModel):
         v_switch_id: str = None,
         zone: str = None,
     ):
-        # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # The zone of the instance.
         self.zone = zone
 
     def validate(self):

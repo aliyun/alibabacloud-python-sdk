@@ -37,59 +37,43 @@ class TableSummary(DaraModel):
         unaccessed_std_partition_count_30d: int = None,
         updated_at: int = None,
     ):
-        # The table creation time.
+        # The time when the table was created.
         self.created_at = created_at
         # The database name.
         self.database_name = database_name
-        # The update date of the storage overview data.
+        # The date when the storage overview data was updated.
         self.generated_date = generated_date
-        # The last data access time of the table.
+        # The time when the table data was last accessed.
         self.last_access_time = last_access_time
-        # The last requester.
         self.last_requester = last_requester
-        # The storage size of the latest snapshot, in bytes.
         self.latest_snapshot_data_size_in_bytes = latest_snapshot_data_size_in_bytes
-        # The storage size of archived data files.
         self.obj_type_archive_size = obj_type_archive_size
-        # The storage size of cold archive data files.
         self.obj_type_cold_archive_size = obj_type_cold_archive_size
-        # The storage size of infrequently accessed data files.
         self.obj_type_ia_size = obj_type_ia_size
-        # The storage size of standard data files.
         self.obj_type_standard_size = obj_type_standard_size
         # The total number of partitions.
         self.partition_count = partition_count
         # The storage location.
         self.path = path
-        # The storage action parameters.
         self.storage_action_params = storage_action_params
-        # The storage class conversion time.
         self.storage_action_timestamp = storage_action_timestamp
-        # The storage class.
         self.storage_class = storage_class
         # The table name.
         self.table_name = table_name
-        # The top requester of the day.
         self.top_requester = top_requester
-        # The total number of file accesses.
         self.total_file_access_num = total_file_access_num
-        # The total number of file accesses in the last 7 days.
         self.total_file_access_num_30d = total_file_access_num_30d
-        # The total number of file accesses in the last 30 days.
         self.total_file_access_num_7d = total_file_access_num_7d
-        # The total number of table files.
+        # The total number of files in the table.
         self.total_file_count = total_file_count
         # The storage capacity of the table, in bytes.
         self.total_file_size_in_bytes = total_file_size_in_bytes
-        # The number of metadata files.
         self.total_meta_file_count = total_meta_file_count
-        # The storage size of metadata files.
         self.total_meta_size_in_bytes = total_meta_size_in_bytes
-        # The number of standard or infrequently accessed partitions that have not been accessed in the last 180 days.
+        # Creation timestamp in milliseconds
         self.unaccessed_std_ia_partition_count_180d = unaccessed_std_ia_partition_count_180d
-        # The number of standard storage partitions that have not been accessed in the last 30 days.
+        # Creation timestamp in milliseconds
         self.unaccessed_std_partition_count_30d = unaccessed_std_partition_count_30d
-        # The update time.
         self.updated_at = updated_at
 
     def validate(self):

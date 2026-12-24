@@ -16,15 +16,15 @@ class Schema(DaraModel):
         partition_keys: List[str] = None,
         primary_keys: List[str] = None,
     ):
-        # The comment information of the table.
+        # The comment for the table.
         self.comment = comment
-        # The list of field definitions for the table.
+        # A list of table field definitions.
         self.fields = fields
-        # The list of configuration parameters for the table.
+        # A list of table configuration parameters.
         self.options = options
-        # The list of partition field names for the table.
+        # A list of partition field names.
         self.partition_keys = partition_keys
-        # The list of primary key field names for the table.
+        # A list of primary key field names.
         self.primary_keys = primary_keys
 
     def validate(self):

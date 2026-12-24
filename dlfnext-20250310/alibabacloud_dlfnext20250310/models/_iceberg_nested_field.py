@@ -15,11 +15,11 @@ class IcebergNestedField(DaraModel):
     ):
         # The comment.
         self.doc = doc
-        # id
+        # The ID.
         self.id = id
         # The column name.
         self.name = name
-        # Specifies whether the column is optional.
+        # Indicates whether the field is optional.
         self.optional = optional
         # The type.
         self.type = type

@@ -10,13 +10,9 @@ class GetAccessControlSettingsResponseBody(DaraModel):
         can_manage: bool = None,
         catalog_visibility_enabled: bool = None,
     ):
-        # Indicates whether the current caller has permissions to update the tenant access control settings. Valid values:
-        # - true: The caller has permissions to update the settings.
-        # - false: The caller does not have permissions to update the settings.
+        # Indicates whether the current caller has permissions to update the tenant access control settings. A value of true indicates that the caller has the permissions, and a value of false indicates that the caller does not.
         self.can_manage = can_manage
-        # Indicates whether catalog visibility control is enabled. Valid values:
-        # - true: Enabled.
-        # - false: Disabled.
+        # Indicates whether catalog visibility control is enabled. A value of true indicates that it is enabled, and a value of false indicates that it is disabled.
         self.catalog_visibility_enabled = catalog_visibility_enabled
 
     def validate(self):

@@ -13,15 +13,15 @@ class CleanRoomReview(DaraModel):
         reviewer_alias: str = None,
         revision: int = None,
     ):
-        # The approval comments or rejection reasons provided by the reviewer, up to 1,024 characters in length.
+        # 审批方填写的审批意见或拒绝原因，最长 1024 个字符。
         self.comment = comment
-        # The time when the approval record was submitted. The value is a UNIX timestamp in milliseconds.
+        # 提交该审批记录的时间，Unix 毫秒时间戳。
         self.created_at = created_at
-        # The approval decision made by the participant. Valid values: APPROVE (approved) and REJECT (rejected).
+        # 参与方给出的审批决定，取值：APPROVE（同意）、REJECT（拒绝）。
         self.decision = decision
-        # The alias of the participant who submitted the approval record.
+        # 提交该审批记录的参与方别名。
         self.reviewer_alias = reviewer_alias
-        # The revision number of the analysis corresponding to this approval record.
+        # 该审批记录对应的分析修订版本号。
         self.revision = revision
 
     def validate(self):

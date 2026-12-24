@@ -10,9 +10,9 @@ class CleanRoomAssetColumn(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The name of the field in the source table.
+        # 源表中的字段名称。
         self.name = name
-        # The data type string of the field in the source table, such as STRING, BIGINT, INT, or DOUBLE.
+        # 源表字段的数据类型字符串（例如 STRING、BIGINT、INT、DOUBLE 等）。
         self.type = type
 
     def validate(self):

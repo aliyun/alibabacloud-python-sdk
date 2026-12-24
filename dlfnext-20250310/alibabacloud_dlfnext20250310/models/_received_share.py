@@ -21,15 +21,14 @@ class ReceivedShare(DaraModel):
     ):
         # The catalog name.
         self.catalog_name = catalog_name
-        # The comment on the share.
+        # The comment of the share.
         self.comment = comment
         # The creation time.
         self.created_at = created_at
-        # The creator.
+        # The creator of the share.
         self.created_by = created_by
-        # Specifies whether write operations are allowed on the shared resources.
         self.enable_write = enable_write
-        # The share owner.
+        # The owner of the share.
         self.owner = owner
         # The account ID of the provider.
         self.provider_tenant_id = provider_tenant_id
@@ -39,7 +38,7 @@ class ReceivedShare(DaraModel):
         self.share_name = share_name
         # The update time.
         self.updated_at = updated_at
-        # The updater.
+        # The user who last updated the share.
         self.updated_by = updated_by
 
     def validate(self):

@@ -30,15 +30,14 @@ class Table(DaraModel):
         updated_at: int = None,
         updated_by: str = None,
     ):
-        # The creation time.
+        # The time when the table was created.
         self.created_at = created_at
-        # The creator.
+        # The user who created the table.
         self.created_by = created_by
-        # The Iceberg table metadata.
         self.iceberg_table_metadata = iceberg_table_metadata
         # The UUID of the table.
         self.id = id
-        # Specifies whether the table is an external table.
+        # Indicates whether the table is an external table.
         self.is_external = is_external
         # The name of the table.
         self.name = name
@@ -46,27 +45,20 @@ class Table(DaraModel):
         self.owner = owner
         # The path of the table.
         self.path = path
-        # The table schema information.
+        # The table schema.
         self.schema = schema
-        # The ID of the table schema information.
+        # The ID of the table schema.
         self.schema_id = schema_id
-        # The table status. A value of active indicates that the table is normal. A value of retained indicates that the table is soft-deleted but still retained in the recycle bin. A value of releasing indicates that the table is about to be permanently purged.
         self.status = status
-        # The storage class transition status.
         self.storage_action = storage_action
-        # The parameters for the storage action.
         self.storage_action_params = storage_action_params
-        # The time of the storage class transition.
         self.storage_action_timestamp = storage_action_timestamp
-        # The storage class.
         self.storage_class = storage_class
-        # The refresh status of the storage class.
         self.storage_refresh_status = storage_refresh_status
-        # The type.
         self.type = type
-        # The update time.
+        # The time when the table was last updated.
         self.updated_at = updated_at
-        # The updater.
+        # The user who last updated the table.
         self.updated_by = updated_by
 
     def validate(self):

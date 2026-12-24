@@ -11,11 +11,8 @@ class TableConsumer(DaraModel):
         last_modified_time: int = None,
         next_snapshot: int = None,
     ):
-        # Consumer ID
         self.consumer_id = consumer_id
-        # The last modified time of the consumer file in Unix milliseconds.
         self.last_modified_time = last_modified_time
-        # The ID of the next snapshot to be consumed.
         self.next_snapshot = next_snapshot
 
     def validate(self):

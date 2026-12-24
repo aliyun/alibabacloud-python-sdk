@@ -19,7 +19,7 @@ class DataField(DaraModel):
         self.id = id
         # The name of the table field.
         self.name = name
-        # The type of the table field.
+        # The data type of the table field.
         self.type = type
 
     def validate(self):

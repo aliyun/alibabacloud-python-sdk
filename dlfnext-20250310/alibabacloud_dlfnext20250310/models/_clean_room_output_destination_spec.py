@@ -12,15 +12,15 @@ class CleanRoomOutputDestinationSpec(DaraModel):
         destination_type: str = None,
         table_format: str = None,
     ):
-        # The ID of the non-shared managed Paimon catalog under the creator account. The ID can be up to 64 characters in length. This parameter is required when destinationType is set to TABLE.
+        # 创建者账号下的非共享托管 Paimon catalog ID（最长 64 个字符；destinationType 为 TABLE 时必填）。
         self.catalog_id = catalog_id
-        # The name of the existing non-system database in the destination Paimon catalog. The name can be up to 128 characters in length. This parameter is required when destinationType is set to TABLE.
+        # 目标 Paimon catalog 中已存在的非 system 数据库名称（最长 128 个字符；destinationType 为 TABLE 时必填）。
         self.database_name = database_name
-        # The output destination type. Currently, only TABLE is supported.
+        # 输出目标类型，当前仅支持 TABLE。
         # 
         # This parameter is required.
         self.destination_type = destination_type
-        # The destination table format. Only PAIMON is supported. Default value: PAIMON.
+        # 目标表格式（可选），仅支持 PAIMON，省略时默认为 PAIMON。
         self.table_format = table_format
 
     def validate(self):

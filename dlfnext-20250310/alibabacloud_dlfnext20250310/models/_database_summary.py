@@ -22,21 +22,17 @@ class DatabaseSummary(DaraModel):
         total_meta_file_count: int = None,
         total_meta_size_in_bytes: int = None,
     ):
-        # The database creation time.
+        # The time when the database was created.
         self.created_at = created_at
-        # The database name.
+        # The name of the database.
         self.database_name = database_name
         # The date when the storage overview data was updated.
         self.generated_date = generated_date
         # The storage location.
         self.location = location
-        # The storage size of Archive data files.
         self.obj_type_archive_size = obj_type_archive_size
-        # The storage size of Cold Archive data files.
         self.obj_type_cold_archive_size = obj_type_cold_archive_size
-        # The storage size of Infrequent Access data files.
         self.obj_type_ia_size = obj_type_ia_size
-        # The storage size of Standard data files.
         self.obj_type_standard_size = obj_type_standard_size
         # The total number of partitions.
         self.partition_count = partition_count
@@ -46,9 +42,7 @@ class DatabaseSummary(DaraModel):
         self.total_file_count = total_file_count
         # The storage capacity.
         self.total_file_size_in_bytes = total_file_size_in_bytes
-        # The total number of metadata files.
         self.total_meta_file_count = total_meta_file_count
-        # The storage size of metadata files, in bytes.
         self.total_meta_size_in_bytes = total_meta_size_in_bytes
 
     def validate(self):

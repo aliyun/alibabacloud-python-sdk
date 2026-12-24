@@ -10,11 +10,11 @@ class SavedQueryResource(DaraModel):
         provider: str = None,
         spec: str = None,
     ):
-        # The resource provider. The value is fixed to DLF.
+        # 资源提供方，固定为 DLF。
         # 
         # This parameter is required.
         self.provider = provider
-        # The extensible Fusion tier identifier, such as standard or preview. The value cannot be empty or consist only of whitespace, and can contain up to 32 Unicode characters. The system does not verify whether the specification is enabled when saving the value.
+        # 可扩展的 Fusion tier 标识，例如 standard、preview。非空且不能全为空白，最多 32 个 Unicode 字符；保存时不校验规格是否已启用。
         # 
         # This parameter is required.
         self.spec = spec

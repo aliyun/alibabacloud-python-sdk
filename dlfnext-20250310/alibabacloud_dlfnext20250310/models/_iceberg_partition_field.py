@@ -18,7 +18,7 @@ class IcebergPartitionField(DaraModel):
         self.name = name
         # The ID of the corresponding column.
         self.source_id = source_id
-        # The transform rule.
+        # The transformation rule.
         self.transform = transform
 
     def validate(self):

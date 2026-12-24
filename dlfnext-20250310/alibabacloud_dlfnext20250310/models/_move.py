@@ -11,11 +11,11 @@ class Move(DaraModel):
         reference_field_name: str = None,
         type: str = None,
     ):
-        # The name of the column.
+        # The name of the field.
         self.field_name = field_name
-        # The name of the reference column.
+        # The name of the reference field.
         self.reference_field_name = reference_field_name
-        # The move type.
+        # The type of shift.
         self.type = type
 
     def validate(self):

@@ -25,11 +25,11 @@ class Role(DaraModel):
         self.created_at = created_at
         # The name of the user who created the role.
         self.created_by = created_by
-        # The role description.
+        # The description of the role.
         self.description = description
         # The display name of the role.
         self.display_name = display_name
-        # Indicates whether the role is a system role.
+        # Indicates whether the role is a predefined role.
         self.is_predefined = is_predefined
         # The name of the role.
         self.role_name = role_name
@@ -39,7 +39,7 @@ class Role(DaraModel):
         self.updated_at = updated_at
         # The name of the user who last updated the role.
         self.updated_by = updated_by
-        # The users for the role.
+        # A list of user information.
         self.users = users
 
     def validate(self):

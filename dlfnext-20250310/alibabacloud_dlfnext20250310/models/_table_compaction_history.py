@@ -19,27 +19,16 @@ class TableCompactionHistory(DaraModel):
         updated_at: int = None,
         updated_by: str = None,
     ):
-        # The total number of files after the merge.
         self.after_files_count = after_files_count
-        # The total size of the files after the merge.
         self.after_files_size = after_files_size
-        # The total number of files before the merge.
         self.before_files_count = before_files_count
-        # The latest creation time of the files before the merge.
         self.before_files_last_creation_time = before_files_last_creation_time
-        # The total size of the files before the merge.
         self.before_files_size = before_files_size
-        # The ID of the data catalog.
         self.catalog_id = catalog_id
-        # The commit time.
         self.commit_time = commit_time
-        # The ID of the snapshot.
         self.snapshot_id = snapshot_id
-        # The ID of the table.
         self.table_id = table_id
-        # The time when the record was updated.
         self.updated_at = updated_at
-        # The user who updated the record.
         self.updated_by = updated_by
 
     def validate(self):

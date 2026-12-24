@@ -10,9 +10,9 @@ class Identifier(DaraModel):
         database: str = None,
         object: str = None,
     ):
-        # The database name.
+        # Database name.
         self.database = database
-        # The table name.
+        # Table name.
         self.object = object
 
     def validate(self):

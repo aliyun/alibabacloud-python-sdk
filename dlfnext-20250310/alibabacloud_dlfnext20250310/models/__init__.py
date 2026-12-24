@@ -91,6 +91,8 @@ from ._alter_catalog_response import AlterCatalogResponse
 from ._alter_database_request import AlterDatabaseRequest
 from ._alter_database_response_body import AlterDatabaseResponseBody
 from ._alter_database_response import AlterDatabaseResponse
+from ._alter_partition_storage_request import AlterPartitionStorageRequest
+from ._alter_partition_storage_response import AlterPartitionStorageResponse
 from ._alter_receiver_request import AlterReceiverRequest
 from ._alter_receiver_response import AlterReceiverResponse
 from ._alter_share_request import AlterShareRequest
@@ -103,6 +105,8 @@ from ._alter_table_request import AlterTableRequest
 from ._alter_table_response import AlterTableResponse
 from ._alter_table_schema_request import AlterTableSchemaRequest
 from ._alter_table_schema_response import AlterTableSchemaResponse
+from ._alter_table_storage_request import AlterTableStorageRequest
+from ._alter_table_storage_response import AlterTableStorageResponse
 from ._batch_grant_permissions_request import BatchGrantPermissionsRequest
 from ._batch_grant_permissions_response_body import BatchGrantPermissionsResponseBody
 from ._batch_grant_permissions_response import BatchGrantPermissionsResponse
@@ -368,6 +372,8 @@ __all__ = [
     AlterDatabaseRequest,
     AlterDatabaseResponseBody,
     AlterDatabaseResponse,
+    AlterPartitionStorageRequest,
+    AlterPartitionStorageResponse,
     AlterReceiverRequest,
     AlterReceiverResponse,
     AlterShareRequest,
@@ -380,6 +386,8 @@ __all__ = [
     AlterTableResponse,
     AlterTableSchemaRequest,
     AlterTableSchemaResponse,
+    AlterTableStorageRequest,
+    AlterTableStorageResponse,
     BatchGrantPermissionsRequest,
     BatchGrantPermissionsResponseBody,
     BatchGrantPermissionsResponse,

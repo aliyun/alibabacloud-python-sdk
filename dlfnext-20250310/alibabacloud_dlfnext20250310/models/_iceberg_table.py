@@ -19,19 +19,19 @@ class IcebergTable(DaraModel):
         updated_by: str = None,
         version: int = None,
     ):
-        # The table creation time.
+        # The time when the table was created.
         self.created_at = created_at
-        # The table creator.
+        # The user who created the table.
         self.created_by = created_by
         # The metadata of the table.
         self.iceberg_table_metadata = iceberg_table_metadata
-        # The table UUID.
+        # The universally unique identifier (UUID) of the table.
         self.id = id
-        # The table name.
+        # The name of the table.
         self.name = name
         # The owner of the table.
         self.owner = owner
-        # The table URI.
+        # The path of the table.
         self.path = path
         # The time when the table was last updated.
         self.updated_at = updated_at

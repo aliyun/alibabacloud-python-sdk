@@ -21,7 +21,7 @@ class ShareResource(DaraModel):
         self.created_by = created_by
         # The database name.
         self.database_name = database_name
-        # The shared resource type.
+        # The share type.
         self.share_type = share_type
         # The table name.
         self.table_name = table_name

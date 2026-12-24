@@ -14,17 +14,16 @@ class ViewChange(DaraModel):
         query: str = None,
         value: str = None,
     ):
-        # The type of the view change operation.
         self.action = action
-        # The view comment. Required when you perform the updateComment operation.
+        # required in UpdateComment
         self.comment = comment
-        # The dialect used in the view query statement. Required when you perform the addDialect, updateDialect, or dropDialect operation.
+        # required in AddDialect/UpdateDialect/DropDialect
         self.dialect = dialect
-        # The key of the view property. Required when you perform the setOption or removeOption operation.
+        # required in SetOption/RemoveOption
         self.key = key
-        # The view query statement. Required when you perform the addDialect or updateDialect operation.
+        # required in AddDialect/UpdateDialect
         self.query = query
-        # The value of the view property. Required when you perform the setOption operation.
+        # required in SetOption
         self.value = value
 
     def validate(self):

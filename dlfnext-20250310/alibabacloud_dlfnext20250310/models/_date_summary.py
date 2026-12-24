@@ -10,9 +10,9 @@ class DateSummary(DaraModel):
         date: str = None,
         value: int = None,
     ):
-        # The date.
+        # The date of the storage overview.
         self.date = date
-        # The value.
+        # The value of the storage overview.
         self.value = value
 
     def validate(self):

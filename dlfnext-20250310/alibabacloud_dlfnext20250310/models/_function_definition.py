@@ -27,7 +27,6 @@ class FunctionDefinition(DaraModel):
         self.function_name = function_name
         # required in LambdaFunctionDefinition/FileFunctionDefinition
         self.language = language
-        # The type.
         self.type = type
 
     def validate(self):

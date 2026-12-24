@@ -21,27 +21,25 @@ class Database(DaraModel):
         updated_at: int = None,
         updated_by: str = None,
     ):
-        # The creation time.
+        # The time when the database was created.
         self.created_at = created_at
-        # The creator.
+        # The user who created the database.
         self.created_by = created_by
-        # The database UUID.
+        # The UUID of the database.
         self.id = id
-        # The database storage path.
+        # The storage path of the database.
         self.location = location
-        # The database name.
+        # The name of the database.
         self.name = name
-        # The extended options.
+        # The extension options.
         self.options = options
-        # The database owner.
+        # The owner of the database.
         self.owner = owner
-        # The database status.
         self.status = status
-        # The number of tables in the database.
         self.table_count = table_count
-        # The update time.
+        # The time when the database was last updated.
         self.updated_at = updated_at
-        # The updater.
+        # The user who last updated the database.
         self.updated_by = updated_by
 
     def validate(self):

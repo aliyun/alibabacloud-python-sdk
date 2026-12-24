@@ -20,25 +20,23 @@ class IcebergSnapshot(DaraModel):
         summary: Dict[str, str] = None,
         timestamp_millis: int = None,
     ):
-        # The number of added rows.
+        # Number of added rows
         self.added_rows = added_rows
-        # id
+        # ID
         self.id = id
-        # The string representation of the snapshot ID.
         self.id_string = id_string
-        # The operation.
+        # Operation
         self.operation = operation
-        # The parent ID.
+        # Parent ID
         self.parent_id = parent_id
-        # The string representation of the parent snapshot ID.
         self.parent_id_string = parent_id_string
-        # The schema ID.
+        # Schema ordinal number
         self.schema_id = schema_id
-        # The sequence number.
+        # Sequence number
         self.sequence_number = sequence_number
-        # The summary.
+        # Summary
         self.summary = summary
-        # The timestamp.
+        # Timestamp
         self.timestamp_millis = timestamp_millis
 
     def validate(self):

@@ -25,27 +25,27 @@ class FullSchemaChange(DaraModel):
     ):
         # The type of change.
         self.action = action
-        # The description. This parameter is required when `action` is `UpdateComment` or `AddColumn`.
+        # The description. This parameter is required when action is UpdateComment or AddColumn.
         self.comment = comment
-        # The column type. This parameter is required when `action` is `AddColumn`.
+        # The data type of the field. This parameter is required when action is AddColumn.
         self.data_type = data_type
-        # The table column names. This parameter is required when `action` is `AddColumn`, `RenameColumn`, `DropColumn`, `UpdateColumnComment`, `UpdateColumnType`, or `UpdateColumnNullability`.
+        # A list of table field names. This parameter is required when action is AddColumn, RenameColumn, DropColumn, UpdateColumnComment, UpdateColumnType, or UpdateColumnNullability.
         self.field_names = field_names
-        # Specifies whether the column is nullable. This parameter is required when the `action` is `UpdateColumnType`.
+        # Specifies whether the field can be null. This parameter is required when action is UpdateColumnType.
         self.keep_nullability = keep_nullability
-        # The key for the configuration. This parameter is required when `action` is `SetOption` or `RemoveOption`.
+        # The key for the configuration. This parameter is required when action is SetOption or RemoveOption.
         self.key = key
-        # The column to move. This parameter is required when `action` is `AddColumn` or `UpdateColumnPosition`.
+        # The column to shift. This parameter is required when action is AddColumn or UpdateColumnPosition.
         self.move = move
-        # The new description for the column. This parameter is required when `action` is `UpdateColumnComment`.
+        # The new description of the field. This parameter is required when action is UpdateColumnComment.
         self.new_comment = new_comment
-        # The new column type. This parameter is required when `action` is `UpdateColumnType`.
+        # The new data type of the field. This parameter is required when action is UpdateColumnType.
         self.new_data_type = new_data_type
-        # The new name of the column. This parameter is required when `action` is `RenameColumn`.
+        # The new name of the field. This parameter is required when action is RenameColumn.
         self.new_name = new_name
-        # Specifies whether the new column is nullable. This parameter is required when `action` is `UpdateColumnType`.
+        # Specifies whether the new field can be null. This parameter is required when action is UpdateColumnType.
         self.new_nullability = new_nullability
-        # The value of the configuration. This parameter is required when `action` is `SetOption`.
+        # The value of the configuration. This parameter is required when action is SetOption.
         self.value = value
 
     def validate(self):

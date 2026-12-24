@@ -18,13 +18,12 @@ class Share(DaraModel):
         updated_at: int = None,
         updated_by: str = None,
     ):
-        # The comment information of the share.
+        # The comment on the share.
         self.comment = comment
-        # The creation time of the share.
+        # The time when the share was created.
         self.created_at = created_at
-        # The creator.
+        # The user who created the share.
         self.created_by = created_by
-        # Specifies whether write operations are allowed on shared resources.
         self.enable_write = enable_write
         # The owner of the share.
         self.owner = owner
@@ -34,9 +33,9 @@ class Share(DaraModel):
         self.share_id = share_id
         # The share name.
         self.share_name = share_name
-        # The update time.
+        # The time when the share was last updated.
         self.updated_at = updated_at
-        # The updater.
+        # The user who last updated the share.
         self.updated_by = updated_by
 
     def validate(self):

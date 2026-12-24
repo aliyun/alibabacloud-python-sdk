@@ -15,7 +15,7 @@ class PartitionSummaries(DaraModel):
     ):
         # The token to retrieve the next page of results. A null value indicates that the last page of results has been returned.
         self.next_page_token = next_page_token
-        # The partitions.
+        # A list of partition storage overviews.
         self.partitions = partitions
 
     def validate(self):

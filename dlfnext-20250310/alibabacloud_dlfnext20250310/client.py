@@ -217,6 +217,106 @@ class Client(OpenApiClient):
         headers = {}
         return await self.alter_database_with_options_async(catalog_id, database, request, headers, runtime)
 
+    def alter_partition_storage_with_options(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.AlterPartitionStorageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AlterPartitionStorageResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.partition_name):
+            body['partitionName'] = request.partition_name
+        if not DaraCore.is_null(request.storage_action):
+            body['storageAction'] = request.storage_action
+        if not DaraCore.is_null(request.storage_action_params):
+            body['storageActionParams'] = request.storage_action_params
+        if not DaraCore.is_null(request.storage_class):
+            body['storageClass'] = request.storage_class
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AlterPartitionStorage',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/{DaraURL.percent_encode(catalog_id)}/databases/{DaraURL.percent_encode(database)}/tables/{DaraURL.percent_encode(table)}/partitions/storage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.AlterPartitionStorageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def alter_partition_storage_with_options_async(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.AlterPartitionStorageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AlterPartitionStorageResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.partition_name):
+            body['partitionName'] = request.partition_name
+        if not DaraCore.is_null(request.storage_action):
+            body['storageAction'] = request.storage_action
+        if not DaraCore.is_null(request.storage_action_params):
+            body['storageActionParams'] = request.storage_action_params
+        if not DaraCore.is_null(request.storage_class):
+            body['storageClass'] = request.storage_class
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AlterPartitionStorage',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/{DaraURL.percent_encode(catalog_id)}/databases/{DaraURL.percent_encode(database)}/tables/{DaraURL.percent_encode(table)}/partitions/storage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.AlterPartitionStorageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def alter_partition_storage(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.AlterPartitionStorageRequest,
+    ) -> main_models.AlterPartitionStorageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.alter_partition_storage_with_options(catalog_id, database, table, request, headers, runtime)
+
+    async def alter_partition_storage_async(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.AlterPartitionStorageRequest,
+    ) -> main_models.AlterPartitionStorageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.alter_partition_storage_with_options_async(catalog_id, database, table, request, headers, runtime)
+
     def alter_receiver_with_options(
         self,
         receiver: str,
@@ -732,6 +832,102 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.alter_table_schema_with_options_async(catalog_id, database, table, request, headers, runtime)
+
+    def alter_table_storage_with_options(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.AlterTableStorageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AlterTableStorageResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.storage_action):
+            body['storageAction'] = request.storage_action
+        if not DaraCore.is_null(request.storage_action_params):
+            body['storageActionParams'] = request.storage_action_params
+        if not DaraCore.is_null(request.storage_class):
+            body['storageClass'] = request.storage_class
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AlterTableStorage',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/{DaraURL.percent_encode(catalog_id)}/databases/{DaraURL.percent_encode(database)}/tables/{DaraURL.percent_encode(table)}/storage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.AlterTableStorageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def alter_table_storage_with_options_async(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.AlterTableStorageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AlterTableStorageResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.storage_action):
+            body['storageAction'] = request.storage_action
+        if not DaraCore.is_null(request.storage_action_params):
+            body['storageActionParams'] = request.storage_action_params
+        if not DaraCore.is_null(request.storage_class):
+            body['storageClass'] = request.storage_class
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AlterTableStorage',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/{DaraURL.percent_encode(catalog_id)}/databases/{DaraURL.percent_encode(database)}/tables/{DaraURL.percent_encode(table)}/storage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.AlterTableStorageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def alter_table_storage(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.AlterTableStorageRequest,
+    ) -> main_models.AlterTableStorageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.alter_table_storage_with_options(catalog_id, database, table, request, headers, runtime)
+
+    async def alter_table_storage_async(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.AlterTableStorageRequest,
+    ) -> main_models.AlterTableStorageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.alter_table_storage_with_options_async(catalog_id, database, table, request, headers, runtime)
 
     def batch_grant_permissions_with_options(
         self,

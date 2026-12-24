@@ -18,25 +18,15 @@ class JuiceMeta(DaraModel):
         vswitch_id: str = None,
         zone_id: str = None,
     ):
-        # The catalog ID.
         self.catalog_id = catalog_id
-        # The comment.
         self.comment = comment
-        # The creation time. UNIX timestamp in milliseconds.
         self.created_at = created_at
-        # The data storage directory.
         self.location = location
-        # The file system mount address.
         self.meta_address = meta_address
-        # The JuiceMeta instance name.
         self.name = name
-        # The instance status. Valid values: CREATING, RUNNING, CREATE_FAILED, DELETING, and DELETE_FAILED.
         self.status = status
-        # The VPC ID.
         self.vpc_id = vpc_id
-        # The vSwitch ID.
         self.vswitch_id = vswitch_id
-        # The zone ID.
         self.zone_id = zone_id
 
     def validate(self):

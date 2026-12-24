@@ -27,39 +27,22 @@ class CacheLoadTaskInfo(DaraModel):
         total_bytes: int = None,
         total_files: int = None,
     ):
-        # The data catalog ID.
         self.catalog_id = catalog_id
-        # The number of files for which cache loading is completed.
         self.completed_files = completed_files
-        # The database name.
         self.database = database
-        # The number of enumerated files.
         self.enumerated_files = enumerated_files
-        # The file enumeration completion status.
         self.enumeration_done = enumeration_done
-        # The additional parameters.
         self.extra_options = extra_options
-        # The number of files for which cache loading failed.
         self.failed_files = failed_files
-        # The most recent error message, which is empty when the task runs normally.
         self.last_error = last_error
-        # The number of bytes loaded into the cache.
         self.loaded_bytes = loaded_bytes
-        # The storage location.
         self.path = path
-        # The start time of the task execution, in milliseconds.
         self.started_at = started_at
-        # The task execution status.
         self.status = status
-        # The table name.
         self.table = table
-        # The task ID.
         self.task_id = task_id
-        # The time when the task was updated, in milliseconds.
         self.task_updated_at = task_updated_at
-        # The total number of bytes.
         self.total_bytes = total_bytes
-        # The total number of files.
         self.total_files = total_files
 
     def validate(self):
