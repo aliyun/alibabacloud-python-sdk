@@ -79,7 +79,7 @@ class ThirdAppSecrets(DaraModel):
         enable: bool = None,
         secret: str = None,
     ):
-        # Specifies whether it is enabled.
+        # Specifies whether the secret is enabled.
         self.enable = enable
         # The ciphertext.
         self.secret = secret
@@ -128,13 +128,13 @@ class ThirdAppOidcSsoConfig(DaraModel):
         self.access_token_effective_time = access_token_effective_time
         # 1
         self.code_effective_time = code_effective_time
-        # Specifies whether to enable authorized logon.
+        # Specifies whether authorization logon is enabled.
         self.enable_auth_login = enable_auth_login
-        # The endpoints.
+        # The domain name.
         self.endpoints = endpoints
-        # The grant scopes.
+        # The authorization.
         self.grant_scopes = grant_scopes
-        # The grant types.
+        # The type.
         self.grant_types = grant_types
         # The signature type.
         self.id_token_algorithm_type = id_token_algorithm_type

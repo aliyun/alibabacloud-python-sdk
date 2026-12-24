@@ -1,3 +1,7 @@
+2026-12-24 Version: 2.6.1
+- Update API AuthorizeSase: add request parameters BusinessChannel.
+
+
 2026-12-20 Version: 2.6.0
 - Support API PrepareMcpAuthorization.
 

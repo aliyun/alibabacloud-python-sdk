@@ -128,7 +128,12 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.AuthorizeSaseResponse:
         request.validate()
-        req = open_api_util_models.OpenApiRequest()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
         params = open_api_util_models.Params(
             action = 'AuthorizeSase',
             version = '2021-03-08',
@@ -151,7 +156,12 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.AuthorizeSaseResponse:
         request.validate()
-        req = open_api_util_models.OpenApiRequest()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
         params = open_api_util_models.Params(
             action = 'AuthorizeSase',
             version = '2021-03-08',
