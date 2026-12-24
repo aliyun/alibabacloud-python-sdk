@@ -12,17 +12,13 @@ class DeleteExporterOutputResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code.
-        # 
-        # > A status code of 200 indicates success, and other values indicate failure.
+        # The business status code. A value of `200` indicates that the deletion was successful, and other values indicate failure.
         self.code = code
-        # The returned message.
+        # The processing result message returned by the API.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:  
-        # - `true`: The call was successful.
-        # - `false`: The call failed.
+        # Indicates whether the deletion was successful. A value of `true` indicates success, and a value of `false` indicates failure.
         self.success = success
 
     def validate(self):

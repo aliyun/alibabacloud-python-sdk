@@ -18,22 +18,18 @@ class DescribeExporterOutputListResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
-        # The status code.
-        # 
-        # > A status code of 200 indicates success. Other values indicate failure.
+        # The status code returned by the operation. `200` indicates that the request is successful.
         self.code = code
         self.datapoints = datapoints
-        # The error message.
+        # The message returned by the operation. If the request fails, this field indicates the cause of the error.
         self.message = message
-        # The current page number.
+        # The page number of the returned result.
         self.page_number = page_number
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:  
-        # - `true`: The call was successful.
-        # - `false`: The call failed.
+        # Indicates whether the request is successful. `true` indicates success, and `false` indicates failure.
         self.success = success
-        # The total number of entries.
+        # The total number of export configurations that meet the query conditions.
         self.total = total
 
     def validate(self):

@@ -10,7 +10,7 @@ class DeleteExporterOutputRequest(DaraModel):
         dest_name: str = None,
         region_id: str = None,
     ):
-        # The destination name of the configuration.
+        # The name of the monitoring data export destination to delete.
         # 
         # This parameter is required.
         self.dest_name = dest_name
