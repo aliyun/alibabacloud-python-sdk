@@ -1,3 +1,9 @@
+2026-12-24 Version: 1.2.6
+- Update API CreateCallOutboundInstant: add request parameters OutBizId.
+- Update API ReadOutboundTaskCallList: add response parameters Body.Records.$.Robot.
+- Update API ReadOutboundTaskCallList: add response parameters Body.Records.$.RobotReason.
+
+
 2026-11-18 Version: 1.2.5
 - Update API CreateCallOutboundInstant: add request parameters CurrentWorkspaceCode.
 - Update API QueryTaskConcurrency: add request parameters CurrentWorkspaceCode.

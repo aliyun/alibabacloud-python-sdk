@@ -140,6 +140,8 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
         record_url: str = None,
         remark: str = None,
         retry_count: int = None,
+        robot: bool = None,
+        robot_reason: str = None,
         scene_id: str = None,
         status: str = None,
         structured_label_tags: List[main_models.ReadOutboundTaskCallListResponseBodyRecordsStructuredLabelTags] = None,
@@ -172,6 +174,8 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
         self.record_url = record_url
         self.remark = remark
         self.retry_count = retry_count
+        self.robot = robot
+        self.robot_reason = robot_reason
         self.scene_id = scene_id
         self.status = status
         self.structured_label_tags = structured_label_tags
@@ -266,6 +270,12 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
 
         if self.retry_count is not None:
             result['RetryCount'] = self.retry_count
+
+        if self.robot is not None:
+            result['Robot'] = self.robot
+
+        if self.robot_reason is not None:
+            result['RobotReason'] = self.robot_reason
 
         if self.scene_id is not None:
             result['SceneId'] = self.scene_id
@@ -368,6 +378,12 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
 
         if m.get('RetryCount') is not None:
             self.retry_count = m.get('RetryCount')
+
+        if m.get('Robot') is not None:
+            self.robot = m.get('Robot')
+
+        if m.get('RobotReason') is not None:
+            self.robot_reason = m.get('RobotReason')
 
         if m.get('SceneId') is not None:
             self.scene_id = m.get('SceneId')

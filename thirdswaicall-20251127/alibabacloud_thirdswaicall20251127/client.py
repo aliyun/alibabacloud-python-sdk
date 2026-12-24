@@ -67,6 +67,8 @@ class Client(OpenApiClient):
             body['CustomerName'] = request.customer_name
         if not DaraCore.is_null(request.encrypt_call):
             body['EncryptCall'] = request.encrypt_call
+        if not DaraCore.is_null(request.out_biz_id):
+            body['OutBizId'] = request.out_biz_id
         if not DaraCore.is_null(request.prompt_variables):
             body['PromptVariables'] = request.prompt_variables
         if not DaraCore.is_null(request.task_id):
@@ -113,6 +115,8 @@ class Client(OpenApiClient):
             body['CustomerName'] = request.customer_name
         if not DaraCore.is_null(request.encrypt_call):
             body['EncryptCall'] = request.encrypt_call
+        if not DaraCore.is_null(request.out_biz_id):
+            body['OutBizId'] = request.out_biz_id
         if not DaraCore.is_null(request.prompt_variables):
             body['PromptVariables'] = request.prompt_variables
         if not DaraCore.is_null(request.task_id):

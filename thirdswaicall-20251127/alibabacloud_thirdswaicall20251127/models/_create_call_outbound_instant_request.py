@@ -15,6 +15,7 @@ class CreateCallOutboundInstantRequest(DaraModel):
         customer_line_code: str = None,
         customer_name: str = None,
         encrypt_call: bool = None,
+        out_biz_id: str = None,
         prompt_variables: str = None,
         task_id: int = None,
     ):
@@ -26,6 +27,7 @@ class CreateCallOutboundInstantRequest(DaraModel):
         self.customer_line_code = customer_line_code
         self.customer_name = customer_name
         self.encrypt_call = encrypt_call
+        self.out_biz_id = out_biz_id
         self.prompt_variables = prompt_variables
         self.task_id = task_id
 
@@ -61,6 +63,9 @@ class CreateCallOutboundInstantRequest(DaraModel):
         if self.encrypt_call is not None:
             result['EncryptCall'] = self.encrypt_call
 
+        if self.out_biz_id is not None:
+            result['OutBizId'] = self.out_biz_id
+
         if self.prompt_variables is not None:
             result['PromptVariables'] = self.prompt_variables
 
@@ -94,6 +99,9 @@ class CreateCallOutboundInstantRequest(DaraModel):
 
         if m.get('EncryptCall') is not None:
             self.encrypt_call = m.get('EncryptCall')
+
+        if m.get('OutBizId') is not None:
+            self.out_biz_id = m.get('OutBizId')
 
         if m.get('PromptVariables') is not None:
             self.prompt_variables = m.get('PromptVariables')
