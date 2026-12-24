@@ -1,3 +1,8 @@
+2026-12-24 Version: 2.17.0
+- Support API DeleteResourceWithEnv.
+- Support API GetFileStorageCredentialWithEnv.
+
+
 2026-12-22 Version: 2.16.0
 - Support API BatchCreateDerivedIndexes.
 - Support API CreateAtomicIndex.

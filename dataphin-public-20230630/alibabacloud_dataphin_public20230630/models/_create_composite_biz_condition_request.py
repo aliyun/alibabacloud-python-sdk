@@ -13,7 +13,7 @@ class CreateCompositeBizConditionRequest(DaraModel):
         op_user_id: str = None,
         project_id: int = None,
     ):
-        # Required. Pass this parameter as a JSON object. Example: {"Name":"paid_online","DisplayName":"线上已支付","BizEntityId":202,"Expression":"is_paid AND is_online"}. Replace the IDs, names, and expressions in the example with actual values.
+        # Required. Pass this parameter as a JSON object. Example: {"Name":"paid_online","DisplayName":"Paid online","BizEntityId":202,"Expression":"is_paid AND is_online"}. Replace the IDs, names, and expressions in the example with actual values.
         # 
         # This parameter is required.
         self.command = command

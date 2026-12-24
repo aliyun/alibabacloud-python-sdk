@@ -372,6 +372,9 @@ from ._delete_register_lineage_response import DeleteRegisterLineageResponse
 from ._delete_resource_request import DeleteResourceRequest
 from ._delete_resource_response_body import DeleteResourceResponseBody
 from ._delete_resource_response import DeleteResourceResponse
+from ._delete_resource_with_env_request import DeleteResourceWithEnvRequest
+from ._delete_resource_with_env_response_body import DeleteResourceWithEnvResponseBody
+from ._delete_resource_with_env_response import DeleteResourceWithEnvResponse
 from ._delete_row_permission_request import DeleteRowPermissionRequest
 from ._delete_row_permission_shrink_request import DeleteRowPermissionShrinkRequest
 from ._delete_row_permission_response_body import DeleteRowPermissionResponseBody
@@ -604,6 +607,9 @@ from ._get_directory_tree_response import GetDirectoryTreeResponse
 from ._get_file_storage_credential_request import GetFileStorageCredentialRequest
 from ._get_file_storage_credential_response_body import GetFileStorageCredentialResponseBody
 from ._get_file_storage_credential_response import GetFileStorageCredentialResponse
+from ._get_file_storage_credential_with_env_request import GetFileStorageCredentialWithEnvRequest
+from ._get_file_storage_credential_with_env_response_body import GetFileStorageCredentialWithEnvResponseBody
+from ._get_file_storage_credential_with_env_response import GetFileStorageCredentialWithEnvResponse
 from ._get_granularity_by_summary_id_request import GetGranularityBySummaryIdRequest
 from ._get_granularity_by_summary_id_response_body import GetGranularityBySummaryIdResponseBody
 from ._get_granularity_by_summary_id_response import GetGranularityBySummaryIdResponse
@@ -2091,6 +2097,7 @@ from ._get_directory_tree_response_body import GetDirectoryTreeResponseBodyDataC
 from ._get_directory_tree_response_body import GetDirectoryTreeResponseBodyDataParent
 from ._get_directory_tree_response_body import GetDirectoryTreeResponseBodyData
 from ._get_file_storage_credential_response_body import GetFileStorageCredentialResponseBodyStorageCredential
+from ._get_file_storage_credential_with_env_response_body import GetFileStorageCredentialWithEnvResponseBodyStorageCredential
 from ._get_granularity_by_summary_id_response_body import GetGranularityBySummaryIdResponseBodyData
 from ._get_instance_down_stream_request import GetInstanceDownStreamRequestInstanceGet
 from ._get_instance_down_stream_response_body import GetInstanceDownStreamResponseBodyInstanceRelationListFieldInstanceList
@@ -3399,6 +3406,9 @@ __all__ = [
     DeleteResourceRequest,
     DeleteResourceResponseBody,
     DeleteResourceResponse,
+    DeleteResourceWithEnvRequest,
+    DeleteResourceWithEnvResponseBody,
+    DeleteResourceWithEnvResponse,
     DeleteRowPermissionRequest,
     DeleteRowPermissionShrinkRequest,
     DeleteRowPermissionResponseBody,
@@ -3631,6 +3641,9 @@ __all__ = [
     GetFileStorageCredentialRequest,
     GetFileStorageCredentialResponseBody,
     GetFileStorageCredentialResponse,
+    GetFileStorageCredentialWithEnvRequest,
+    GetFileStorageCredentialWithEnvResponseBody,
+    GetFileStorageCredentialWithEnvResponse,
     GetGranularityBySummaryIdRequest,
     GetGranularityBySummaryIdResponseBody,
     GetGranularityBySummaryIdResponse,
@@ -5118,6 +5131,7 @@ __all__ = [
     GetDirectoryTreeResponseBodyDataParent,
     GetDirectoryTreeResponseBodyData,
     GetFileStorageCredentialResponseBodyStorageCredential,
+    GetFileStorageCredentialWithEnvResponseBodyStorageCredential,
     GetGranularityBySummaryIdResponseBodyData,
     GetInstanceDownStreamRequestInstanceGet,
     GetInstanceDownStreamResponseBodyInstanceRelationListFieldInstanceList,

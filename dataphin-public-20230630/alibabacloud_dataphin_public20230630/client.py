@@ -8764,6 +8764,96 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_resource_with_options_async(request, runtime)
 
+    def delete_resource_with_env_with_options(
+        self,
+        request: main_models.DeleteResourceWithEnvRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteResourceWithEnvResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
+        if not DaraCore.is_null(request.env):
+            query['Env'] = request.env
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteResourceWithEnv',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteResourceWithEnvResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_resource_with_env_with_options_async(
+        self,
+        request: main_models.DeleteResourceWithEnvRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteResourceWithEnvResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
+        if not DaraCore.is_null(request.env):
+            query['Env'] = request.env
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteResourceWithEnv',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteResourceWithEnvResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_resource_with_env(
+        self,
+        request: main_models.DeleteResourceWithEnvRequest,
+    ) -> main_models.DeleteResourceWithEnvResponse:
+        runtime = RuntimeOptions()
+        return self.delete_resource_with_env_with_options(request, runtime)
+
+    async def delete_resource_with_env_async(
+        self,
+        request: main_models.DeleteResourceWithEnvRequest,
+    ) -> main_models.DeleteResourceWithEnvResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_resource_with_env_with_options_async(request, runtime)
+
     def delete_row_permission_with_options(
         self,
         tmp_req: main_models.DeleteRowPermissionRequest,
@@ -14695,6 +14785,96 @@ class Client(OpenApiClient):
     ) -> main_models.GetFileStorageCredentialResponse:
         runtime = RuntimeOptions()
         return await self.get_file_storage_credential_with_options_async(request, runtime)
+
+    def get_file_storage_credential_with_env_with_options(
+        self,
+        request: main_models.GetFileStorageCredentialWithEnvRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetFileStorageCredentialWithEnvResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['Env'] = request.env
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.purpose):
+            query['Purpose'] = request.purpose
+        if not DaraCore.is_null(request.use_vpc_endpoint):
+            query['UseVpcEndpoint'] = request.use_vpc_endpoint
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetFileStorageCredentialWithEnv',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetFileStorageCredentialWithEnvResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_file_storage_credential_with_env_with_options_async(
+        self,
+        request: main_models.GetFileStorageCredentialWithEnvRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetFileStorageCredentialWithEnvResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['Env'] = request.env
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.purpose):
+            query['Purpose'] = request.purpose
+        if not DaraCore.is_null(request.use_vpc_endpoint):
+            query['UseVpcEndpoint'] = request.use_vpc_endpoint
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetFileStorageCredentialWithEnv',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetFileStorageCredentialWithEnvResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_file_storage_credential_with_env(
+        self,
+        request: main_models.GetFileStorageCredentialWithEnvRequest,
+    ) -> main_models.GetFileStorageCredentialWithEnvResponse:
+        runtime = RuntimeOptions()
+        return self.get_file_storage_credential_with_env_with_options(request, runtime)
+
+    async def get_file_storage_credential_with_env_async(
+        self,
+        request: main_models.GetFileStorageCredentialWithEnvRequest,
+    ) -> main_models.GetFileStorageCredentialWithEnvResponse:
+        runtime = RuntimeOptions()
+        return await self.get_file_storage_credential_with_env_with_options_async(request, runtime)
 
     def get_granularity_by_summary_id_with_options(
         self,

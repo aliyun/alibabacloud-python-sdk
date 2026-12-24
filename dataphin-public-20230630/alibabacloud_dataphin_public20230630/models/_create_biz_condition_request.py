@@ -15,7 +15,7 @@ class CreateBizConditionRequest(DaraModel):
         op_user_id: str = None,
         project_id: int = None,
     ):
-        # Required. Pass the parameters as a JSON object. Example: {"Name":"is_paid","DisplayName":"已支付","BizEntityId":202,"Logics":[{"ModelId":301,"Expression":"pay_status = 1"}]}. Replace the IDs, names, and expressions in the example with actual values.
+        # Required. Pass the parameters as a JSON object. Example: {"Name":"is_paid","DisplayName":"Paid","BizEntityId":202,"Logics":[{"ModelId":301,"Expression":"pay_status = 1"}]}. Replace the IDs, names, and expressions in the example with actual values.
         # 
         # This parameter is required.
         self.command = command
