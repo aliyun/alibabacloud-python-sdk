@@ -481,6 +481,8 @@ class Client(OpenApiClient):
             query['AccountId'] = request.account_id
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -513,6 +515,8 @@ class Client(OpenApiClient):
             query['AccountId'] = request.account_id
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -839,6 +843,98 @@ class Client(OpenApiClient):
         headers = {}
         return await self.disable_api_key_with_options_async(api_key_id, request, headers, runtime)
 
+    def disable_telemetry_with_options(
+        self,
+        request: main_models.DisableTelemetryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DisableTelemetryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.locale):
+            query['locale'] = request.locale
+        if not DaraCore.is_null(request.resource_id):
+            query['resourceId'] = request.resource_id
+        if not DaraCore.is_null(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not DaraCore.is_null(request.telemetry_type):
+            query['telemetryType'] = request.telemetry_type
+        if not DaraCore.is_null(request.workspace_id):
+            query['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DisableTelemetry',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/telemetry-settings/disable',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DisableTelemetryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def disable_telemetry_with_options_async(
+        self,
+        request: main_models.DisableTelemetryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DisableTelemetryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.locale):
+            query['locale'] = request.locale
+        if not DaraCore.is_null(request.resource_id):
+            query['resourceId'] = request.resource_id
+        if not DaraCore.is_null(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not DaraCore.is_null(request.telemetry_type):
+            query['telemetryType'] = request.telemetry_type
+        if not DaraCore.is_null(request.workspace_id):
+            query['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DisableTelemetry',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/telemetry-settings/disable',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DisableTelemetryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def disable_telemetry(
+        self,
+        request: main_models.DisableTelemetryRequest,
+    ) -> main_models.DisableTelemetryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.disable_telemetry_with_options(request, headers, runtime)
+
+    async def disable_telemetry_async(
+        self,
+        request: main_models.DisableTelemetryRequest,
+    ) -> main_models.DisableTelemetryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.disable_telemetry_with_options_async(request, headers, runtime)
+
     def enable_api_key_with_options(
         self,
         api_key_id: str,
@@ -910,6 +1006,98 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.enable_api_key_with_options_async(api_key_id, request, headers, runtime)
+
+    def enable_telemetry_with_options(
+        self,
+        request: main_models.EnableTelemetryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.EnableTelemetryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.locale):
+            query['locale'] = request.locale
+        if not DaraCore.is_null(request.resource_id):
+            query['resourceId'] = request.resource_id
+        if not DaraCore.is_null(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not DaraCore.is_null(request.telemetry_type):
+            query['telemetryType'] = request.telemetry_type
+        if not DaraCore.is_null(request.workspace_id):
+            query['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EnableTelemetry',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/telemetry-settings/enable',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EnableTelemetryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def enable_telemetry_with_options_async(
+        self,
+        request: main_models.EnableTelemetryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.EnableTelemetryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.locale):
+            query['locale'] = request.locale
+        if not DaraCore.is_null(request.resource_id):
+            query['resourceId'] = request.resource_id
+        if not DaraCore.is_null(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not DaraCore.is_null(request.telemetry_type):
+            query['telemetryType'] = request.telemetry_type
+        if not DaraCore.is_null(request.workspace_id):
+            query['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EnableTelemetry',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/telemetry-settings/enable',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EnableTelemetryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def enable_telemetry(
+        self,
+        request: main_models.EnableTelemetryRequest,
+    ) -> main_models.EnableTelemetryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.enable_telemetry_with_options(request, headers, runtime)
+
+    async def enable_telemetry_async(
+        self,
+        request: main_models.EnableTelemetryRequest,
+    ) -> main_models.EnableTelemetryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.enable_telemetry_with_options_async(request, headers, runtime)
 
     def get_api_key_with_options(
         self,
@@ -1529,6 +1717,190 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_subscription_stats_with_options_async(request, headers, runtime)
 
+    def get_telemetry_settings_with_options(
+        self,
+        tmp_req: main_models.GetTelemetrySettingsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTelemetrySettingsResponse:
+        tmp_req.validate()
+        request = main_models.GetTelemetrySettingsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.resource_ids):
+            request.resource_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.resource_ids, 'resourceIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.locale):
+            query['locale'] = request.locale
+        if not DaraCore.is_null(request.resource_ids_shrink):
+            query['resourceIds'] = request.resource_ids_shrink
+        if not DaraCore.is_null(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not DaraCore.is_null(request.telemetry_type):
+            query['telemetryType'] = request.telemetry_type
+        if not DaraCore.is_null(request.workspace_id):
+            query['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTelemetrySettings',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/telemetry-settings',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTelemetrySettingsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_telemetry_settings_with_options_async(
+        self,
+        tmp_req: main_models.GetTelemetrySettingsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTelemetrySettingsResponse:
+        tmp_req.validate()
+        request = main_models.GetTelemetrySettingsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.resource_ids):
+            request.resource_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.resource_ids, 'resourceIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.locale):
+            query['locale'] = request.locale
+        if not DaraCore.is_null(request.resource_ids_shrink):
+            query['resourceIds'] = request.resource_ids_shrink
+        if not DaraCore.is_null(request.resource_type):
+            query['resourceType'] = request.resource_type
+        if not DaraCore.is_null(request.telemetry_type):
+            query['telemetryType'] = request.telemetry_type
+        if not DaraCore.is_null(request.workspace_id):
+            query['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTelemetrySettings',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/telemetry-settings',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTelemetrySettingsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_telemetry_settings(
+        self,
+        request: main_models.GetTelemetrySettingsRequest,
+    ) -> main_models.GetTelemetrySettingsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_telemetry_settings_with_options(request, headers, runtime)
+
+    async def get_telemetry_settings_async(
+        self,
+        request: main_models.GetTelemetrySettingsRequest,
+    ) -> main_models.GetTelemetrySettingsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_telemetry_settings_with_options_async(request, headers, runtime)
+
+    def get_telemetry_store_instance_with_options(
+        self,
+        request: main_models.GetTelemetryStoreInstanceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTelemetryStoreInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.locale):
+            query['locale'] = request.locale
+        if not DaraCore.is_null(request.service_type):
+            query['serviceType'] = request.service_type
+        if not DaraCore.is_null(request.workspace_id):
+            query['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTelemetryStoreInstance',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/telemetry-store-instances',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTelemetryStoreInstanceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_telemetry_store_instance_with_options_async(
+        self,
+        request: main_models.GetTelemetryStoreInstanceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTelemetryStoreInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.locale):
+            query['locale'] = request.locale
+        if not DaraCore.is_null(request.service_type):
+            query['serviceType'] = request.service_type
+        if not DaraCore.is_null(request.workspace_id):
+            query['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTelemetryStoreInstance',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/telemetry-store-instances',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTelemetryStoreInstanceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_telemetry_store_instance(
+        self,
+        request: main_models.GetTelemetryStoreInstanceRequest,
+    ) -> main_models.GetTelemetryStoreInstanceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_telemetry_store_instance_with_options(request, headers, runtime)
+
+    async def get_telemetry_store_instance_async(
+        self,
+        request: main_models.GetTelemetryStoreInstanceRequest,
+    ) -> main_models.GetTelemetryStoreInstanceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_telemetry_store_instance_with_options_async(request, headers, runtime)
+
     def get_token_plan_account_detail_with_options(
         self,
         request: main_models.GetTokenPlanAccountDetailRequest,
@@ -1732,6 +2104,90 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_token_plan_org_invite_config_with_options_async(request, headers, runtime)
+
+    def init_telemetry_store_instance_with_options(
+        self,
+        request: main_models.InitTelemetryStoreInstanceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.InitTelemetryStoreInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.locale):
+            query['locale'] = request.locale
+        if not DaraCore.is_null(request.service_type):
+            query['serviceType'] = request.service_type
+        if not DaraCore.is_null(request.workspace_id):
+            query['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'InitTelemetryStoreInstance',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/telemetry-store-instances',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.InitTelemetryStoreInstanceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def init_telemetry_store_instance_with_options_async(
+        self,
+        request: main_models.InitTelemetryStoreInstanceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.InitTelemetryStoreInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.locale):
+            query['locale'] = request.locale
+        if not DaraCore.is_null(request.service_type):
+            query['serviceType'] = request.service_type
+        if not DaraCore.is_null(request.workspace_id):
+            query['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'InitTelemetryStoreInstance',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/telemetry-store-instances',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.InitTelemetryStoreInstanceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def init_telemetry_store_instance(
+        self,
+        request: main_models.InitTelemetryStoreInstanceRequest,
+    ) -> main_models.InitTelemetryStoreInstanceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.init_telemetry_store_instance_with_options(request, headers, runtime)
+
+    async def init_telemetry_store_instance_async(
+        self,
+        request: main_models.InitTelemetryStoreInstanceRequest,
+    ) -> main_models.InitTelemetryStoreInstanceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.init_telemetry_store_instance_with_options_async(request, headers, runtime)
 
     def list_api_keys_with_options(
         self,

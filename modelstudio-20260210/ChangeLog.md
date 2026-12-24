@@ -1,3 +1,18 @@
+2026-12-24 Version: 2.3.0
+- Support API DisableTelemetry.
+- Support API EnableTelemetry.
+- Support API GetTelemetrySettings.
+- Support API GetTelemetryStoreInstance.
+- Support API InitTelemetryStoreInstance.
+- Update API CreateTokenPlanKey: add request parameters Name.
+- Update API CreateTokenPlanKey: add response parameters Body.Data.KeyType.
+- Update API CreateTokenPlanKey: add response parameters Body.Data.Name.
+- Update API CreateTokenPlanKey: add response parameters Body.Data.ParentApiKeyId.
+- Update API ListOrganizationMembers: add response parameters Body.Data.$.ApiKeyCount.
+- Update API RotateTokenPlanKey: add response parameters Body.Data.KeyType.
+- Update API RotateTokenPlanKey: add response parameters Body.Data.ParentApiKeyId.
+
+
 2026-11-19 Version: 2.2.5
 - Update API GetSubscriptionSeatDetails: add request parameters InstanceCode.
 

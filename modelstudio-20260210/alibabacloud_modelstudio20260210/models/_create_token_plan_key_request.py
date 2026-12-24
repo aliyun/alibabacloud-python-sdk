@@ -9,6 +9,7 @@ class CreateTokenPlanKeyRequest(DaraModel):
         self,
         account_id: str = None,
         description: str = None,
+        name: str = None,
     ):
         # The account ID.
         # 
@@ -16,6 +17,8 @@ class CreateTokenPlanKeyRequest(DaraModel):
         self.account_id = account_id
         # The description of the key.
         self.description = description
+        # The name of the API key. If this parameter is omitted or left blank, the default API key is used.
+        self.name = name
 
     def validate(self):
         pass
@@ -31,6 +34,9 @@ class CreateTokenPlanKeyRequest(DaraModel):
         if self.description is not None:
             result['Description'] = self.description
 
+        if self.name is not None:
+            result['Name'] = self.name
+
         return result
 
     def from_map(self, m: dict = None):
@@ -40,6 +46,9 @@ class CreateTokenPlanKeyRequest(DaraModel):
 
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
 
         return self
 

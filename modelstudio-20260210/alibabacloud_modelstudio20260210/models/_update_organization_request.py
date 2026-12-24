@@ -10,9 +10,9 @@ class UpdateOrganizationRequest(DaraModel):
         description: str = None,
         name: str = None,
     ):
-        # The description of the organization.
+        # The organization description.
         self.description = description
-        # The name of the organization.
+        # The organization name.
         self.name = name
 
     def validate(self):

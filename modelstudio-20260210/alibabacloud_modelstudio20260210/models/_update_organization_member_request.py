@@ -14,7 +14,7 @@ class UpdateOrganizationMemberRequest(DaraModel):
     ):
         # The list of account IDs for batch operations.
         self.account_ids = account_ids
-        # The code of the new role. In batch operations, this role is applied to all specified accounts.
+        # The code of the new role. In batch operations, all accounts are updated to this role.
         # 
         # This parameter is required.
         self.new_role_code = new_role_code

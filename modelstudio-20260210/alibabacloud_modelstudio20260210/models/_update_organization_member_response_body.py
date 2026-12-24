@@ -13,11 +13,11 @@ class UpdateOrganizationMemberResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code. This parameter is empty if the request is successful.
+        # The response status code.
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The error message. This parameter is empty if the request is successful.
+        # The response message.
         self.message = message
         # The unique ID of the request.
         self.request_id = request_id

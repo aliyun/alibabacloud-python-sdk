@@ -68,7 +68,10 @@ class CreateTokenPlanKeyResponseBodyData(DaraModel):
         api_key_id: str = None,
         created_at: str = None,
         description: str = None,
+        key_type: str = None,
         masked_api_key: str = None,
+        name: str = None,
+        parent_api_key_id: str = None,
         plain_api_key: str = None,
         source_id: str = None,
     ):
@@ -78,8 +81,14 @@ class CreateTokenPlanKeyResponseBodyData(DaraModel):
         self.created_at = created_at
         # The description of the key.
         self.description = description
+        # The key type. Valid values: MAIN: primary key. DERIVED: derived key.
+        self.key_type = key_type
         # The masked API key returned by Model Studio, such as sk_***cdef.
         self.masked_api_key = masked_api_key
+        # The name of the API key.
+        self.name = name
+        # The ID of the primary seat key corresponding to the derived key. This field is empty for primary keys.
+        self.parent_api_key_id = parent_api_key_id
         # The plaintext API key returned by Model Studio. This key is returned only once upon creation.
         self.plain_api_key = plain_api_key
         # The source ID returned by Model Studio.
@@ -102,8 +111,17 @@ class CreateTokenPlanKeyResponseBodyData(DaraModel):
         if self.description is not None:
             result['Description'] = self.description
 
+        if self.key_type is not None:
+            result['KeyType'] = self.key_type
+
         if self.masked_api_key is not None:
             result['MaskedApiKey'] = self.masked_api_key
+
+        if self.name is not None:
+            result['Name'] = self.name
+
+        if self.parent_api_key_id is not None:
+            result['ParentApiKeyId'] = self.parent_api_key_id
 
         if self.plain_api_key is not None:
             result['PlainApiKey'] = self.plain_api_key
@@ -124,8 +142,17 @@ class CreateTokenPlanKeyResponseBodyData(DaraModel):
         if m.get('Description') is not None:
             self.description = m.get('Description')
 
+        if m.get('KeyType') is not None:
+            self.key_type = m.get('KeyType')
+
         if m.get('MaskedApiKey') is not None:
             self.masked_api_key = m.get('MaskedApiKey')
+
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
+
+        if m.get('ParentApiKeyId') is not None:
+            self.parent_api_key_id = m.get('ParentApiKeyId')
 
         if m.get('PlainApiKey') is not None:
             self.plain_api_key = m.get('PlainApiKey')

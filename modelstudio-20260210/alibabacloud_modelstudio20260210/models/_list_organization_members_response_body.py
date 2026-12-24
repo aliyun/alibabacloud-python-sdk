@@ -103,6 +103,7 @@ class ListOrganizationMembersResponseBodyData(DaraModel):
         account_biz_id: str = None,
         account_id: str = None,
         account_name: str = None,
+        api_key_count: int = None,
         api_key_id: str = None,
         email: str = None,
         gmt_create: str = None,
@@ -121,6 +122,8 @@ class ListOrganizationMembersResponseBodyData(DaraModel):
         self.account_id = account_id
         # The name of the member accounts.
         self.account_name = account_name
+        # The total number of undeleted enabled primary and derived keys by member accounts in the current environment without an increase in workspace filtering.
+        self.api_key_count = api_key_count
         # API Key ID
         self.api_key_id = api_key_id
         # The email address of the member.
@@ -167,6 +170,9 @@ class ListOrganizationMembersResponseBodyData(DaraModel):
         if self.account_name is not None:
             result['AccountName'] = self.account_name
 
+        if self.api_key_count is not None:
+            result['ApiKeyCount'] = self.api_key_count
+
         if self.api_key_id is not None:
             result['ApiKeyId'] = self.api_key_id
 
@@ -212,6 +218,9 @@ class ListOrganizationMembersResponseBodyData(DaraModel):
 
         if m.get('AccountName') is not None:
             self.account_name = m.get('AccountName')
+
+        if m.get('ApiKeyCount') is not None:
+            self.api_key_count = m.get('ApiKeyCount')
 
         if m.get('ApiKeyId') is not None:
             self.api_key_id = m.get('ApiKeyId')
@@ -444,8 +453,12 @@ class ListOrganizationMembersResponseBodyDataPackLimitInfo(DaraModel):
         # The frozen quota.
         self.frozen_credits = frozen_credits
         # Indicates whether a quota limit exists for the shared usage package.
+        # 
+        # Example values: true/false.
         self.has_share_limit = has_share_limit
         # Indicates whether the quota is currently available.
+        # 
+        # Example values: true/false.
         self.is_available = is_available
         # The time when the quota limit configuration was last modified.
         self.last_confirmed_time = last_confirmed_time

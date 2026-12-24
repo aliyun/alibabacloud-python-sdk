@@ -23,7 +23,7 @@ class UpdateOrganizationResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The response message.
         self.message = message
-        # The unique ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the API call was successful. Valid values:
         # 
@@ -96,24 +96,23 @@ class UpdateOrganizationResponseBodyData(DaraModel):
         owner_id: str = None,
         status: str = None,
     ):
-        # The description of the organization.
+        # The organization description.
         self.description = description
-        # The time when the organization was created.
+        # The creation time.
         self.gmt_create = gmt_create
-        # The time when the organization was updated.
+        # The update time.
         self.gmt_modified = gmt_modified
-        # The name of the organization.
+        # The organization name.
         self.name = name
-        # The ID of the product namespace.
+        # The product namespace ID.
         self.namespace_id = namespace_id
-        # The ID of the organization.
+        # The organization ID.
         self.org_id = org_id
         # The business account identifier of the organization owner. For the ALIYUN type, the value is aliyunUid. For the SSO type, the value is userIdentifier.
         self.owner_biz_account_id = owner_biz_account_id
         # The UAC account ID of the organization owner.
         self.owner_id = owner_id
         # The status. Valid values:
-        # 
         # - ACTIVE
         # - FROZEN
         self.status = status
