@@ -77,6 +77,7 @@ class GetTranslatedFileUrlResponseBodyData(DaraModel):
         download_url: str = None,
         expire_time: int = None,
         file_name: str = None,
+        top_up_required: bool = None,
     ):
         # The download URL of the file.
         self.download_url = download_url
@@ -84,6 +85,7 @@ class GetTranslatedFileUrlResponseBodyData(DaraModel):
         self.expire_time = expire_time
         # The name of the file.
         self.file_name = file_name
+        self.top_up_required = top_up_required
 
     def validate(self):
         pass
@@ -102,6 +104,9 @@ class GetTranslatedFileUrlResponseBodyData(DaraModel):
         if self.file_name is not None:
             result['FileName'] = self.file_name
 
+        if self.top_up_required is not None:
+            result['TopUpRequired'] = self.top_up_required
+
         return result
 
     def from_map(self, m: dict = None):
@@ -114,6 +119,9 @@ class GetTranslatedFileUrlResponseBodyData(DaraModel):
 
         if m.get('FileName') is not None:
             self.file_name = m.get('FileName')
+
+        if m.get('TopUpRequired') is not None:
+            self.top_up_required = m.get('TopUpRequired')
 
         return self
 

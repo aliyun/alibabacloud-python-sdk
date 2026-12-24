@@ -17,6 +17,7 @@ class ListTranslationTasksRequest(DaraModel):
         status: str = None,
         target_language: str = None,
         task_id: str = None,
+        use_new_commercial_flow: bool = None,
     ):
         # The API key that identifies the identity of member accounts. You can obtain it from the RuiYiBao console.
         self.apikey = apikey
@@ -50,6 +51,7 @@ class ListTranslationTasksRequest(DaraModel):
         self.target_language = target_language
         # The translation task ID, which is the TaskId obtained from UploadTranslationFile.
         self.task_id = task_id
+        self.use_new_commercial_flow = use_new_commercial_flow
 
     def validate(self):
         pass
@@ -89,6 +91,9 @@ class ListTranslationTasksRequest(DaraModel):
         if self.task_id is not None:
             result['TaskId'] = self.task_id
 
+        if self.use_new_commercial_flow is not None:
+            result['UseNewCommercialFlow'] = self.use_new_commercial_flow
+
         return result
 
     def from_map(self, m: dict = None):
@@ -122,6 +127,9 @@ class ListTranslationTasksRequest(DaraModel):
 
         if m.get('TaskId') is not None:
             self.task_id = m.get('TaskId')
+
+        if m.get('UseNewCommercialFlow') is not None:
+            self.use_new_commercial_flow = m.get('UseNewCommercialFlow')
 
         return self
 

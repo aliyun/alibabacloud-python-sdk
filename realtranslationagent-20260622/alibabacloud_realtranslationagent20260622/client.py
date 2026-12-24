@@ -551,6 +551,8 @@ class Client(OpenApiClient):
             query['TargetLanguage'] = request.target_language
         if not DaraCore.is_null(request.task_id):
             query['TaskId'] = request.task_id
+        if not DaraCore.is_null(request.use_new_commercial_flow):
+            query['UseNewCommercialFlow'] = request.use_new_commercial_flow
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -597,6 +599,8 @@ class Client(OpenApiClient):
             query['TargetLanguage'] = request.target_language
         if not DaraCore.is_null(request.task_id):
             query['TaskId'] = request.task_id
+        if not DaraCore.is_null(request.use_new_commercial_flow):
+            query['UseNewCommercialFlow'] = request.use_new_commercial_flow
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -654,6 +658,8 @@ class Client(OpenApiClient):
             body['Config'] = request.config_shrink
         if not DaraCore.is_null(request.task_id):
             body['TaskId'] = request.task_id
+        if not DaraCore.is_null(request.use_new_commercial_flow):
+            body['UseNewCommercialFlow'] = request.use_new_commercial_flow
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query),
             body = Utils.parse_to_map(body)
@@ -698,6 +704,8 @@ class Client(OpenApiClient):
             body['Config'] = request.config_shrink
         if not DaraCore.is_null(request.task_id):
             body['TaskId'] = request.task_id
+        if not DaraCore.is_null(request.use_new_commercial_flow):
+            body['UseNewCommercialFlow'] = request.use_new_commercial_flow
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query),
             body = Utils.parse_to_map(body)

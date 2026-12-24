@@ -12,6 +12,7 @@ class SubmitTranslationTaskShrinkRequest(DaraModel):
         config_shrink: str = None,
         custom_terms_shrink: str = None,
         task_id: str = None,
+        use_new_commercial_flow: bool = None,
     ):
         # The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.
         self.apikey = apikey
@@ -29,6 +30,7 @@ class SubmitTranslationTaskShrinkRequest(DaraModel):
         # - The task ID obtained from UploadTranslationFile.
         # - Specify either this parameter or BaseTaskId.
         self.task_id = task_id
+        self.use_new_commercial_flow = use_new_commercial_flow
 
     def validate(self):
         pass
@@ -53,6 +55,9 @@ class SubmitTranslationTaskShrinkRequest(DaraModel):
         if self.task_id is not None:
             result['TaskId'] = self.task_id
 
+        if self.use_new_commercial_flow is not None:
+            result['UseNewCommercialFlow'] = self.use_new_commercial_flow
+
         return result
 
     def from_map(self, m: dict = None):
@@ -71,6 +76,9 @@ class SubmitTranslationTaskShrinkRequest(DaraModel):
 
         if m.get('TaskId') is not None:
             self.task_id = m.get('TaskId')
+
+        if m.get('UseNewCommercialFlow') is not None:
+            self.use_new_commercial_flow = m.get('UseNewCommercialFlow')
 
         return self
 

@@ -76,11 +76,13 @@ class ListTranslationTasksResponseBody(DaraModel):
 class ListTranslationTasksResponseBodyData(DaraModel):
     def __init__(
         self,
+        concurrency: main_models.ListTranslationTasksResponseBodyDataConcurrency = None,
         list: List[main_models.ListTranslationTasksResponseBodyDataList] = None,
         max_results: int = None,
         next_token: str = None,
         total: int = None,
     ):
+        self.concurrency = concurrency
         # The data list.
         self.list = list
         # The maximum number of results returned per request when using the NextToken-based pagination.
@@ -93,6 +95,8 @@ class ListTranslationTasksResponseBodyData(DaraModel):
         self.total = total
 
     def validate(self):
+        if self.concurrency:
+            self.concurrency.validate()
         if self.list:
             for v1 in self.list:
                  if v1:
@@ -103,6 +107,9 @@ class ListTranslationTasksResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.concurrency is not None:
+            result['Concurrency'] = self.concurrency.to_map()
+
         result['List'] = []
         if self.list is not None:
             for k1 in self.list:
@@ -121,6 +128,10 @@ class ListTranslationTasksResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('Concurrency') is not None:
+            temp_model = main_models.ListTranslationTasksResponseBodyDataConcurrency()
+            self.concurrency = temp_model.from_map(m.get('Concurrency'))
+
         self.list = []
         if m.get('List') is not None:
             for k1 in m.get('List'):
@@ -361,6 +372,92 @@ class ListTranslationTasksResponseBodyDataList(DaraModel):
 
         if m.get('WorkSpaceId') is not None:
             self.work_space_id = m.get('WorkSpaceId')
+
+        return self
+
+class ListTranslationTasksResponseBodyDataConcurrency(DaraModel):
+    def __init__(
+        self,
+        categories: List[main_models.ListTranslationTasksResponseBodyDataConcurrencyCategories] = None,
+        seat_tier: str = None,
+    ):
+        self.categories = categories
+        self.seat_tier = seat_tier
+
+    def validate(self):
+        if self.categories:
+            for v1 in self.categories:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        result['Categories'] = []
+        if self.categories is not None:
+            for k1 in self.categories:
+                result['Categories'].append(k1.to_map() if k1 else None)
+
+        if self.seat_tier is not None:
+            result['SeatTier'] = self.seat_tier
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.categories = []
+        if m.get('Categories') is not None:
+            for k1 in m.get('Categories'):
+                temp_model = main_models.ListTranslationTasksResponseBodyDataConcurrencyCategories()
+                self.categories.append(temp_model.from_map(k1))
+
+        if m.get('SeatTier') is not None:
+            self.seat_tier = m.get('SeatTier')
+
+        return self
+
+class ListTranslationTasksResponseBodyDataConcurrencyCategories(DaraModel):
+    def __init__(
+        self,
+        limit: int = None,
+        processing_task_count: int = None,
+        type: str = None,
+    ):
+        self.limit = limit
+        self.processing_task_count = processing_task_count
+        self.type = type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.limit is not None:
+            result['Limit'] = self.limit
+
+        if self.processing_task_count is not None:
+            result['ProcessingTaskCount'] = self.processing_task_count
+
+        if self.type is not None:
+            result['Type'] = self.type
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Limit') is not None:
+            self.limit = m.get('Limit')
+
+        if m.get('ProcessingTaskCount') is not None:
+            self.processing_task_count = m.get('ProcessingTaskCount')
+
+        if m.get('Type') is not None:
+            self.type = m.get('Type')
 
         return self
 

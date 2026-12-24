@@ -1,3 +1,12 @@
+2026-12-24 Version: 1.0.5
+- Update API GetTranslatedFileUrl: add response parameters Body.Data.TopUpRequired.
+- Update API GetTranslationTask: add response parameters Body.Data.CreditsDeducted.
+- Update API GetTranslationTask: add response parameters Body.Data.FullPreviewAllowed.
+- Update API ListTranslationTasks: add request parameters UseNewCommercialFlow.
+- Update API ListTranslationTasks: add response parameters Body.Data.Concurrency.
+- Update API SubmitTranslationTask: add request parameters UseNewCommercialFlow.
+
+
 2026-12-17 Version: 1.0.4
 - Update API GetTranslationTask: add response parameters Body.Data.AgentRequestId.
 - Update API GetTranslationTask: add response parameters Body.Data.AgentSessionId.

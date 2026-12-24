@@ -83,6 +83,7 @@ class GetTranslationTaskResponseBodyData(DaraModel):
         config: main_models.GetTranslationTaskResponseBodyDataConfig = None,
         cost_credits: float = None,
         cost_time: int = None,
+        credits_deducted: bool = None,
         error_message: str = None,
         estimated_cost_credits: float = None,
         estimated_time: int = None,
@@ -91,6 +92,7 @@ class GetTranslationTaskResponseBodyData(DaraModel):
         file_name: str = None,
         finished_at: str = None,
         fonts: Dict[str, List[str]] = None,
+        full_preview_allowed: bool = None,
         org_id: str = None,
         original_file_name: str = None,
         page_count: int = None,
@@ -115,6 +117,7 @@ class GetTranslationTaskResponseBodyData(DaraModel):
         self.cost_credits = cost_credits
         # The time consumed, in milliseconds.
         self.cost_time = cost_time
+        self.credits_deducted = credits_deducted
         # The error message returned when the task fails.
         self.error_message = error_message
         # The estimated number of credits to be consumed.
@@ -131,6 +134,7 @@ class GetTranslationTaskResponseBodyData(DaraModel):
         self.finished_at = finished_at
         # The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.
         self.fonts = fonts
+        self.full_preview_allowed = full_preview_allowed
         # The ID of the organization to which the task belongs.
         self.org_id = org_id
         # The URL of the source file.
@@ -185,6 +189,9 @@ class GetTranslationTaskResponseBodyData(DaraModel):
         if self.cost_time is not None:
             result['CostTime'] = self.cost_time
 
+        if self.credits_deducted is not None:
+            result['CreditsDeducted'] = self.credits_deducted
+
         if self.error_message is not None:
             result['ErrorMessage'] = self.error_message
 
@@ -210,6 +217,9 @@ class GetTranslationTaskResponseBodyData(DaraModel):
 
         if self.fonts is not None:
             result['Fonts'] = self.fonts
+
+        if self.full_preview_allowed is not None:
+            result['FullPreviewAllowed'] = self.full_preview_allowed
 
         if self.org_id is not None:
             result['OrgId'] = self.org_id
@@ -264,6 +274,9 @@ class GetTranslationTaskResponseBodyData(DaraModel):
         if m.get('CostTime') is not None:
             self.cost_time = m.get('CostTime')
 
+        if m.get('CreditsDeducted') is not None:
+            self.credits_deducted = m.get('CreditsDeducted')
+
         if m.get('ErrorMessage') is not None:
             self.error_message = m.get('ErrorMessage')
 
@@ -290,6 +303,9 @@ class GetTranslationTaskResponseBodyData(DaraModel):
 
         if m.get('Fonts') is not None:
             self.fonts = m.get('Fonts')
+
+        if m.get('FullPreviewAllowed') is not None:
+            self.full_preview_allowed = m.get('FullPreviewAllowed')
 
         if m.get('OrgId') is not None:
             self.org_id = m.get('OrgId')

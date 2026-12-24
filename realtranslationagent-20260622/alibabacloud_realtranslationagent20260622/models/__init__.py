@@ -31,6 +31,8 @@ from ._get_translated_file_url_response_body import GetTranslatedFileUrlResponse
 from ._get_translation_task_response_body import GetTranslationTaskResponseBodyDataConfig
 from ._get_translation_task_response_body import GetTranslationTaskResponseBodyDataExtractedTerms
 from ._get_translation_task_response_body import GetTranslationTaskResponseBodyData
+from ._list_translation_tasks_response_body import ListTranslationTasksResponseBodyDataConcurrencyCategories
+from ._list_translation_tasks_response_body import ListTranslationTasksResponseBodyDataConcurrency
 from ._list_translation_tasks_response_body import ListTranslationTasksResponseBodyDataList
 from ._list_translation_tasks_response_body import ListTranslationTasksResponseBodyData
 from ._submit_translation_task_request import SubmitTranslationTaskRequestConfig
@@ -68,6 +70,8 @@ __all__ = [
     GetTranslationTaskResponseBodyDataConfig,
     GetTranslationTaskResponseBodyDataExtractedTerms,
     GetTranslationTaskResponseBodyData,
+    ListTranslationTasksResponseBodyDataConcurrencyCategories,
+    ListTranslationTasksResponseBodyDataConcurrency,
     ListTranslationTasksResponseBodyDataList,
     ListTranslationTasksResponseBodyData,
     SubmitTranslationTaskRequestConfig,
