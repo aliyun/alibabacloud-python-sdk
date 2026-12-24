@@ -1,3 +1,8 @@
+2026-12-24 Version: 3.13.0
+- Support API RefreshPartitionStorage.
+- Support API RefreshTableStorage.
+
+
 2026-12-24 Version: 3.12.0
 - Support API AlterPartitionStorage.
 - Support API AlterTableStorage.

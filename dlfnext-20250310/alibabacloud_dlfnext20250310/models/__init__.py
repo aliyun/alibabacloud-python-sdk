@@ -251,6 +251,10 @@ from ._list_view_details_response import ListViewDetailsResponse
 from ._list_views_request import ListViewsRequest
 from ._list_views_response_body import ListViewsResponseBody
 from ._list_views_response import ListViewsResponse
+from ._refresh_partition_storage_request import RefreshPartitionStorageRequest
+from ._refresh_partition_storage_response import RefreshPartitionStorageResponse
+from ._refresh_table_storage_request import RefreshTableStorageRequest
+from ._refresh_table_storage_response import RefreshTableStorageResponse
 from ._refresh_user_sync_response import RefreshUserSyncResponse
 from ._revoke_role_from_users_request import RevokeRoleFromUsersRequest
 from ._revoke_role_from_users_response import RevokeRoleFromUsersResponse
@@ -532,6 +536,10 @@ __all__ = [
     ListViewsRequest,
     ListViewsResponseBody,
     ListViewsResponse,
+    RefreshPartitionStorageRequest,
+    RefreshPartitionStorageResponse,
+    RefreshTableStorageRequest,
+    RefreshTableStorageResponse,
     RefreshUserSyncResponse,
     RevokeRoleFromUsersRequest,
     RevokeRoleFromUsersResponse,

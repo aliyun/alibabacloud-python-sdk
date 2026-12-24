@@ -6067,6 +6067,174 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_views_with_options_async(catalog_id, database, request, headers, runtime)
 
+    def refresh_partition_storage_with_options(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.RefreshPartitionStorageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RefreshPartitionStorageResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.partition_name):
+            body['partitionName'] = request.partition_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RefreshPartitionStorage',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/{DaraURL.percent_encode(catalog_id)}/databases/{DaraURL.percent_encode(database)}/tables/{DaraURL.percent_encode(table)}/partitions/refresh-storage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.RefreshPartitionStorageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def refresh_partition_storage_with_options_async(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.RefreshPartitionStorageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RefreshPartitionStorageResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.partition_name):
+            body['partitionName'] = request.partition_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RefreshPartitionStorage',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/{DaraURL.percent_encode(catalog_id)}/databases/{DaraURL.percent_encode(database)}/tables/{DaraURL.percent_encode(table)}/partitions/refresh-storage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.RefreshPartitionStorageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def refresh_partition_storage(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.RefreshPartitionStorageRequest,
+    ) -> main_models.RefreshPartitionStorageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.refresh_partition_storage_with_options(catalog_id, database, table, request, headers, runtime)
+
+    async def refresh_partition_storage_async(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.RefreshPartitionStorageRequest,
+    ) -> main_models.RefreshPartitionStorageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.refresh_partition_storage_with_options_async(catalog_id, database, table, request, headers, runtime)
+
+    def refresh_table_storage_with_options(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.RefreshTableStorageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RefreshTableStorageResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RefreshTableStorage',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/{DaraURL.percent_encode(catalog_id)}/databases/{DaraURL.percent_encode(database)}/tables/{DaraURL.percent_encode(table)}/refresh-storage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.RefreshTableStorageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def refresh_table_storage_with_options_async(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.RefreshTableStorageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RefreshTableStorageResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RefreshTableStorage',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/{DaraURL.percent_encode(catalog_id)}/databases/{DaraURL.percent_encode(database)}/tables/{DaraURL.percent_encode(table)}/refresh-storage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.RefreshTableStorageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def refresh_table_storage(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.RefreshTableStorageRequest,
+    ) -> main_models.RefreshTableStorageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.refresh_table_storage_with_options(catalog_id, database, table, request, headers, runtime)
+
+    async def refresh_table_storage_async(
+        self,
+        catalog_id: str,
+        database: str,
+        table: str,
+        request: main_models.RefreshTableStorageRequest,
+    ) -> main_models.RefreshTableStorageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.refresh_table_storage_with_options_async(catalog_id, database, table, request, headers, runtime)
+
     def refresh_user_sync_with_options(
         self,
         headers: Dict[str, str],

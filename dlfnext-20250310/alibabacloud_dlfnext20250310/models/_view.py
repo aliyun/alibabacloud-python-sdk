@@ -21,17 +21,17 @@ class View(DaraModel):
         self.created_at = created_at
         # The creator.
         self.created_by = created_by
-        # The UUID of the view.
+        # The view UUID.
         self.id = id
-        # The name of the view.
+        # The view name.
         self.name = name
-        # The owner of the view.
+        # The view owner.
         self.owner = owner
-        # The view schema.
+        # The view structure information.
         self.schema = schema
-        # The time of the last update.
+        # The update time.
         self.updated_at = updated_at
-        # The user who last updated the view.
+        # The updater.
         self.updated_by = updated_by
 
     def validate(self):
