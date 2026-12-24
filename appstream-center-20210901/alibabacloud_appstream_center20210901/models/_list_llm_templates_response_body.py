@@ -82,6 +82,7 @@ class ListLlmTemplatesResponseBody(DaraModel):
 class ListLlmTemplatesResponseBodyData(DaraModel):
     def __init__(
         self,
+        capabilities: List[str] = None,
         config: str = None,
         credit_multiplier: main_models.ListLlmTemplatesResponseBodyDataCreditMultiplier = None,
         description: str = None,
@@ -99,6 +100,8 @@ class ListLlmTemplatesResponseBodyData(DaraModel):
         route_policy_count: int = None,
         status: str = None,
     ):
+        # When querying by model group, only wuying-plan returns capability codes consistent with the model catalog. An empty array is returned if no matching capabilities are found, and the field is omitted if no model pool data is matched.
+        self.capabilities = capabilities
         # The model configuration JSON object.
         self.config = config
         # The credit consumption multiplier. If this field is empty, the model does not participate in credit billing.
@@ -147,6 +150,9 @@ class ListLlmTemplatesResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.capabilities is not None:
+            result['Capabilities'] = self.capabilities
+
         if self.config is not None:
             result['Config'] = self.config
 
@@ -201,6 +207,9 @@ class ListLlmTemplatesResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('Capabilities') is not None:
+            self.capabilities = m.get('Capabilities')
+
         if m.get('Config') is not None:
             self.config = m.get('Config')
 

@@ -1,3 +1,7 @@
+2026-12-24 Version: 5.19.2
+- Update API ListLlmTemplates: add response parameters Body.Data.$.Capabilities.
+
+
 2026-12-17 Version: 5.19.1
 - Update API CreateWuyingServer: add request parameters ModelConfig.ServerRunConfigMap.
 - Update API DeleteWuyingServer: add request parameters ProductType.
