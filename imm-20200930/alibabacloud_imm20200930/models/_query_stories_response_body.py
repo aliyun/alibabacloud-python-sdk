@@ -14,7 +14,7 @@ class QueryStoriesResponseBody(DaraModel):
         request_id: str = None,
         stories: List[main_models.Story] = None,
     ):
-        # The pagination token. An empty value indicates that all data has been read.
+        # The pagination token returned for the current call. An empty value indicates that all data has been read.
         self.next_token = next_token
         # The ID of the request.
         self.request_id = request_id

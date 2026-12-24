@@ -16,9 +16,9 @@ class ContextualMessage(DaraModel):
     ):
         # The message content.
         self.content = content
-        # The files involved in the dialogue.
+        # The list of files in the conversation.
         self.files = files
-        # The role in the dialogue.
+        # The conversation role.
         self.role = role
 
     def validate(self):

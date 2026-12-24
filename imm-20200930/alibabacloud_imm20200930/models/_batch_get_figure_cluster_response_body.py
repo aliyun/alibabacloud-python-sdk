@@ -15,7 +15,7 @@ class BatchGetFigureClusterResponseBody(DaraModel):
     ):
         # The list of figure clusters.
         self.figure_clusters = figure_clusters
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

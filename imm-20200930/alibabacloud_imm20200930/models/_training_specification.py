@@ -20,33 +20,19 @@ class TrainingSpecification(DaraModel):
         validation_source_uri: str = None,
         validation_split: float = None,
     ):
-        # Name of the dataset
         self.dataset_name = dataset_name
-        # The endpoint of the storage where the dataset is stored.
-        # 
         # This parameter is required.
         self.endpoint = endpoint
-        # The model specification details.
-        # 
         # This parameter is required.
         self.model_specification = model_specification
-        # The information about the runtime for model training.
-        # 
         # This parameter is required.
         self.runtime = runtime
-        # URI of the dataset
-        # 
         # This parameter is required.
         self.source_uri = source_uri
-        # The storage path to the model data. Only an Object Storage Service (OSS) path is supported.
-        # 
         # This parameter is required.
         self.target_uri = target_uri
-        # Local preprocessing parameters for the dataset.
         self.transforms = transforms
-        # The URI of the evaluation dataset. You must specify this parameter or the ValidationSplit parameter.
         self.validation_source_uri = validation_source_uri
-        # The ratio for splitting the training dataset into the evaluation dataset. You must specify this parameter or the ValidationSourceURI parameter.
         self.validation_split = validation_split
 
     def validate(self):

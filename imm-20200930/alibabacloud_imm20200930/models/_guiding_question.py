@@ -10,9 +10,7 @@ class GuidingQuestion(DaraModel):
         answer: str = None,
         question: str = None,
     ):
-        # The answer.
         self.answer = answer
-        # The question.
         self.question = question
 
     def validate(self):

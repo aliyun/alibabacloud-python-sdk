@@ -20,29 +20,29 @@ class SubtitleStream(DaraModel):
         start_time: float = None,
         width: int = None,
     ):
-        # The bitrate. Unit: bit/s.
+        # The bitrate, in bits per second (bit/s).
         self.bitrate = bitrate
         # The full name of the codec.
         self.codec_long_name = codec_long_name
-        # The abbreviated name of the codec.
+        # The codec name.
         self.codec_name = codec_name
-        # The tag of the codec.
+        # The codec tag.
         self.codec_tag = codec_tag
         # The description of the codec tag.
         self.codec_tag_string = codec_tag_string
         # The subtitle content.
         self.content = content
-        # The duration of the subtitle stream in seconds.
+        # The duration of the subtitle stream, in seconds (s).
         self.duration = duration
-        # The height of the subtitles. Unit: pixels.
+        # The height of the subtitle, in pixels (px).
         self.height = height
-        # The index number of the subtitle stream.
+        # The index of the subtitle stream.
         self.index = index
-        # The subtitle language in the BCP 47 standard.
+        # The subtitle language, in BCP 47 format.
         self.language = language
-        # The start time of the subtitle stream in seconds.
+        # The start time of the subtitle stream, in seconds (s).
         self.start_time = start_time
-        # The width of the subtitles. Unit: pixels.
+        # The width of the subtitle, in pixels (px).
         self.width = width
 
     def validate(self):

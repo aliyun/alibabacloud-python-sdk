@@ -15,11 +15,11 @@ class UpdateStoryShrinkRequest(DaraModel):
         project_name: str = None,
         story_name: str = None,
     ):
-        # The cover image of the story.
+        # The cover image.
         self.cover_shrink = cover_shrink
         # The custom ID.
         self.custom_id = custom_id
-        # The custom tags. You can specify up to 100 custom tags.
+        # The custom labels. A maximum of 100 custom labels are supported.
         self.custom_labels_shrink = custom_labels_shrink
         # The name of the dataset.
         # 

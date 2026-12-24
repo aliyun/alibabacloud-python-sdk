@@ -12,13 +12,9 @@ class Property(DaraModel):
         value: str = None,
         value_type: str = None,
     ):
-        # If you set the ValueType field to array, you must specify the type of the elements within the array. The enumerated values include float, integer, and string.
         self.items_type = items_type
-        # The property name.
         self.name = name
-        # The value.
         self.value = value
-        # The type of the property. Supported enumerated values: float, integer, string, and array.
         self.value_type = value_type
 
     def validate(self):

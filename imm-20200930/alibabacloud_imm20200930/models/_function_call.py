@@ -10,10 +10,7 @@ class FunctionCall(DaraModel):
         arguments: str = None,
         name: str = None,
     ):
-        # The parameters detected by the large language model.
         self.arguments = arguments
-        # The function name.
-        # 
         # This parameter is required.
         self.name = name
 

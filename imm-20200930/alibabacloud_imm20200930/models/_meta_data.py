@@ -11,11 +11,8 @@ class MetaData(DaraModel):
         provider: str = None,
         version: str = None,
     ):
-        # The model type identifier.
         self.identifier = identifier
-        # The model provider.
         self.provider = provider
-        # The model version.
         self.version = version
 
     def validate(self):

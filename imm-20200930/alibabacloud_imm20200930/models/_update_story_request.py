@@ -18,11 +18,11 @@ class UpdateStoryRequest(DaraModel):
         project_name: str = None,
         story_name: str = None,
     ):
-        # The cover image of the story.
+        # The cover image.
         self.cover = cover
         # The custom ID.
         self.custom_id = custom_id
-        # The custom tags. You can specify up to 100 custom tags.
+        # The custom labels. A maximum of 100 custom labels are supported.
         self.custom_labels = custom_labels
         # The name of the dataset.
         # 
@@ -102,9 +102,7 @@ class UpdateStoryRequestCover(DaraModel):
         self,
         uri: str = None,
     ):
-        # The URI of the cover image.
-        # 
-        # Specify the OSS URI in the oss://${Bucket}/${Object} format, where `${Bucket}` is the name of the bucket in the same region as the current project and `${Object}` is the path of the object with the extension included.
+        # The storage location of the image file. The OSS address must follow the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of the OSS bucket that resides in the same area as the current project, and `${Object}` is the full path of the file, including the file name extension.
         self.uri = uri
 
     def validate(self):

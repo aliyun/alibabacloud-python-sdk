@@ -13,18 +13,13 @@ class Codes(DaraModel):
         content: str = None,
         type: str = None,
     ):
-        # The boundary of the code.
+        # The boundary information of the code.
         self.boundary = boundary
-        # The confidence level of the code. A greater value indicates a higher confidence level. A value exceeding 0.8 signifies a high degree of confidence in the result.
+        # The confidence level of the code. A higher confidence level indicates higher reliability. A value greater than 0.8 is considered reliable.
         self.confidence = confidence
-        # The content of the code.
+        # The code content.
         self.content = content
-        # The type of the code.
-        # 
-        # Enumerated values:
-        # 
-        # *   qrcode
-        # *   barcode
+        # The code type.
         self.type = type
 
     def validate(self):

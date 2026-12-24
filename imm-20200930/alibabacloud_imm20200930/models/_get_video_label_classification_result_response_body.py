@@ -23,27 +23,27 @@ class GetVideoLabelClassificationResultResponseBody(DaraModel):
         task_type: str = None,
         user_data: str = None,
     ):
-        # The task error code.
+        # The error code of the task.
         self.code = code
-        # The time when the task ended. The time is in the ISO 8601 UTC timestamp format with millisecond-level precision.
+        # The end time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
         self.end_time = end_time
-        # The event ID.
+        # The ID of the event.
         self.event_id = event_id
         # The list of labels.
         self.labels = labels
-        # The task error message.
+        # The error message of the task.
         self.message = message
-        # The project name.
+        # The name of the project.
         self.project_name = project_name
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The time when the task started. The time is in the ISO 8601 UTC timestamp format with millisecond-level precision.
+        # The start time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
         self.start_time = start_time
-        # The task status.
+        # The status of the task.
         self.status = status
-        # The task ID.
+        # The ID of the task.
         self.task_id = task_id
-        # The task type.
+        # The type of the task.
         self.task_type = task_type
         # The user-defined information.
         self.user_data = user_data

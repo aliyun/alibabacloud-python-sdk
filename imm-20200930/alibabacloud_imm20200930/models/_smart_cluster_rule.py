@@ -14,13 +14,9 @@ class SmartClusterRule(DaraModel):
         rule_type: str = None,
         sensitivity: float = None,
     ):
-        # The array of URIs for the reference files.
         self.base_uris = base_uris
-        # The keywords.
         self.keywords = keywords
-        # The rule type.
         self.rule_type = rule_type
-        # The sensitivity.
         self.sensitivity = sensitivity
 
     def validate(self):

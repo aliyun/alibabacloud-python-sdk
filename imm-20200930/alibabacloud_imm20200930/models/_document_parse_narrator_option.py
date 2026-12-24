@@ -9,7 +9,6 @@ class DocumentParseNarratorOption(DaraModel):
         self,
         narrate: bool = None,
     ):
-        # The article reading guide.
         self.narrate = narrate
 
     def validate(self):

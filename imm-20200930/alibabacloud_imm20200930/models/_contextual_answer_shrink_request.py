@@ -11,15 +11,13 @@ class ContextualAnswerShrinkRequest(DaraModel):
         messages_shrink: str = None,
         project_name: str = None,
     ):
-        # The content of the files involved in the current Q&A. It is recommended to use the return value of the ContextualRetrieval interface as input.
+        # The file content involved in the current Q&A. Use the response of the ContextualRetrieval operation as the input parameter.
         self.files_shrink = files_shrink
-        # Yes, the history of conversations and tool invocations. The latest message is at the end (index n-1), and the oldest message is at the beginning (index 0).
-        # It must be in the form of user-assistant pairs, with a total count of 2*n+1, and the length of the latest question should not exceed 1000 characters.
-        # The length of the historical conversation is limited to 100.
+        # The conversation history and tool calling history. The latest message is at the end (index n-1), and the oldest message is at the beginning (index 0). The messages must be in user-assistant pairs, with a total of 2*n+1 messages, and the length of the latest question cannot exceed 1,000 characters. The conversation history is limited to 100 messages.
         # 
         # This parameter is required.
         self.messages_shrink = messages_shrink
-        # Project name. For how to obtain it, see [Creating a Project](https://help.aliyun.com/zh/imm/getting-started/create-a-project-1?spm=a2c4g.11186623.help-menu-search-62354.d_0).
+        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://www.alibabacloud.com/help/en/imm/getting-started/create-a-project-1).
         # 
         # This parameter is required.
         self.project_name = project_name

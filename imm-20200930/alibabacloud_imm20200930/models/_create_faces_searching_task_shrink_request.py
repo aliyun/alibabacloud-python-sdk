@@ -14,21 +14,21 @@ class CreateFacesSearchingTaskShrinkRequest(DaraModel):
         sources_shrink: str = None,
         user_data: str = None,
     ):
-        # The name of the dataset. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
+        # The name of the dataset. For more information about how to obtain the dataset name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
         # 
         # This parameter is required.
         self.dataset_name = dataset_name
-        # The number of most similar faces to return. Valid values: 0 to 100. Default value: 5.
+        # The maximum number of most similar faces to return. Valid values: 0 to 100. Default value: 5.
         self.max_result = max_result
-        # The notification configuration. For more information about the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+        # The message notification configuration. For more information, see Notification. For more information about the format of asynchronous notification messages, see [Format of asynchronous notification messages](https://help.aliyun.com/document_detail/2743997.html).
         self.notification_shrink = notification_shrink
-        # The name of the project. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
-        # A list of images.
+        # The list of images.
         self.sources_shrink = sources_shrink
-        # Custom user information. This information is returned in the asynchronous notification message to help you associate the message with your system. The maximum length is 2048 bytes.
+        # The custom user information. This information is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.
         self.user_data = user_data
 
     def validate(self):

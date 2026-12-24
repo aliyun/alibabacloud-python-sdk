@@ -11,9 +11,9 @@ class Body(DaraModel):
         boundary: main_models.Boundary = None,
         confidence: float = None,
     ):
-        # The boundary of the human body.
+        # The human body boundary object.
         self.boundary = boundary
-        # The confidence level of the result. A higher value indicates greater confidence. Specifically, a value exceeding 0.8 signifies a high degree of confidence in the result.
+        # The confidence level of the human body. A higher confidence level indicates greater reliability. A value greater than 0.8 is considered reliable.
         self.confidence = confidence
 
     def validate(self):

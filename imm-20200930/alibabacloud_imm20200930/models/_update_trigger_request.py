@@ -16,19 +16,19 @@ class UpdateTriggerRequest(DaraModel):
         project_name: str = None,
         tags: Dict[str, Any] = None,
     ):
-        # The processing templates.
+        # The list of processing templates.
         self.actions = actions
-        # The ID of the trigger. You can obtain the ID of the trigger from the response of the [CreateTrigger](https://help.aliyun.com/document_detail/479912.html) operation.
+        # The data ingestion ID. For more information about how to obtain the ID, see [Create a trigger](https://help.aliyun.com/document_detail/479912.html).
         # 
         # This parameter is required.
         self.id = id
-        # The data source configurations.
+        # The input datasource config.
         self.input = input
-        # The name of the project. You can obtain the name of the project from the response of the [CreateProject](https://help.aliyun.com/document_detail/478153.html) operation.
+        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The custom tags. You can search for or filter asynchronous tasks by custom tag.
+        # The custom labels used to search and filter asynchronous tasks.
         self.tags = tags
 
     def validate(self):
@@ -92,9 +92,9 @@ class UpdateTriggerRequestActions(DaraModel):
         name: str = None,
         parameters: List[str] = None,
     ):
-        # The template name.
+        # The name of the template.
         self.name = name
-        # The template parameters.
+        # The list of template parameters.
         self.parameters = parameters
 
     def validate(self):

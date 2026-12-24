@@ -11,7 +11,7 @@ class BatchGetFigureClusterShrinkRequest(DaraModel):
         object_ids_shrink: str = None,
         project_name: str = None,
     ):
-        # The name of the dataset.
+        # The dataset name.
         # 
         # This parameter is required.
         self.dataset_name = dataset_name
@@ -19,7 +19,7 @@ class BatchGetFigureClusterShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.object_ids_shrink = object_ids_shrink
-        # The name of the project.
+        # The project name.
         # 
         # This parameter is required.
         self.project_name = project_name

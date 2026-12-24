@@ -19,33 +19,34 @@ class CreateFileUncompressionTaskRequest(DaraModel):
         target_uri: str = None,
         user_data: str = None,
     ):
-        # **Leave this parameter empty unless you have specific requirements.**
+        # **Leave this parameter empty unless otherwise required.**
         # 
-        # The chained authorization configuration. This parameter is optional. For more information, see [Use chained authorization to access other entity resources](https://help.aliyun.com/document_detail/465340.html).
+        # The chain authorization configuration. This parameter is optional. For more information, see [Use chain authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
         self.credential_config = credential_config
         # The message notification configuration. For details, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
         # 
-        # > Intelligent Media Management API callbacks do not support custom webhook addresses. Use MNS instead.
+        # > Intelligent Media Management does not support specifying a callback URL for API callbacks. Use MNS.
+        # >
         self.notification = notification
-        # The password for the encrypted compressed package.
+        # The password of the encrypted archive.
         self.password = password
-        # The name of the project. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The list of files to decompress. If this parameter is empty, the entire compressed package is decompressed. The default value is empty.
+        # The list of files to extract. If this parameter is empty, the entire archive is extracted. Default value: empty.
         self.selected_files = selected_files
-        # The Object Storage Service (OSS) address where the compressed file is stored.
+        # The OSS URL of the archive.
         # 
-        # The OSS address must be in the \\`oss\\://${Bucket}/${Object}\\` format. \\`${Bucket}\\` is the name of the OSS bucket in the same region as the current project. \\`${Object}\\` is the full path of the file, including the file name extension.
+        # The OSS URL format is oss://${Bucket}/${Object}. `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project. `${Object}` is the full path of compressed file, including compressed file name extension.
         # 
         # This parameter is required.
         self.source_uri = source_uri
-        # The destination OSS address for the decompressed files. The selected files or the entire compressed package are decompressed to this address.
+        # The destination OSS URL for the extracted files. The selected files or the entire archive are extracted to this URL.
         # 
-        # The OSS address must be in the \\`oss\\://${Bucket}/${Object}\\` format. \\`${Bucket}\\` is the name of the OSS bucket in the same region as the current project. \\`${Object}\\` is the full path of the file, including the file name extension.
+        # The OSS URL format is oss://${Bucket}/${Object}. `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project. `${Object}` is the full path of the file, including the file name extension.
         self.target_uri = target_uri
-        # Custom user information. It is returned in the asynchronous notification message to help you associate the notification with your system. The maximum length is 2,048 bytes.
+        # The custom user data. This data is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.
         self.user_data = user_data
 
     def validate(self):

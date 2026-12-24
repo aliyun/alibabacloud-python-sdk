@@ -49,7 +49,7 @@ class CreateOfficeConversionTaskRequest(DaraModel):
         self.credential_config = credential_config
         # The end page for the document conversion. The default value is -1, which indicates that all pages from the start page to the last page are converted.
         # 
-        # > - If the source file is a spreadsheet, you must specify the worksheet number (\\`SheetIndex\\`).
+        # > - If the source file is a spreadsheet, you must specify the worksheet number (\`SheetIndex\`).
         # >
         # > - If the document has many pages, we recommend that you convert them in batches. Otherwise, the conversion may time out.
         # >
@@ -107,7 +107,7 @@ class CreateOfficeConversionTaskRequest(DaraModel):
         self.max_sheet_row = max_sheet_row
         # The message notification configuration. For more information, click Notification. For more information about the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
         self.notification = notification
-        # The page numbers to convert. This parameter has a higher priority than the \\`StartPage\\` and \\`EndPage\\` parameters. The format is as follows:
+        # The page numbers to convert. This parameter has a higher priority than the \`StartPage\` and \`EndPage\` parameters. The format is as follows:
         # 
         # - Separate multiple page numbers with commas (,), for example, 1,2.
         # 
@@ -163,7 +163,7 @@ class CreateOfficeConversionTaskRequest(DaraModel):
         self.source_type = source_type
         # The storage address of the source data.
         # 
-        # The OSS address must be in the oss\\://${Bucket}/${Object} format. \\`${Bucket}\\` is the name of the OSS bucket that is in the same region as the current project. \\`${Object}\\` is the full path of the file, including the file name extension.
+        # The OSS address must be in the oss\://${Bucket}/${Object} format. \`${Bucket}\` is the name of the OSS bucket that is in the same region as the current project. \`${Object}\` is the full path of the file, including the file name extension.
         self.source_uri = source_uri
         # A list of input images. The images are converted in the order of their URIs in the list. (**This parameter is not yet published. Do not use it.**)
         self.sources = sources
@@ -191,13 +191,13 @@ class CreateOfficeConversionTaskRequest(DaraModel):
         # 
         # The address must be in the `oss://{bucket}/{tags.custom}/{dirname}/{barename}.{autoext}` format. For more information, see [TargetURI templates](https://help.aliyun.com/document_detail/465762.html).
         # 
-        # > Specify either this parameter or \\`TargetURIPrefix\\`.
+        # > Specify either this parameter or \`TargetURIPrefix\`.
         self.target_uri = target_uri
         # The prefix of the storage address for the output file after document conversion.
         # 
-        # The prefix must be in the `oss://${Bucket}/${Prefix}/` format. \\`${Bucket}\\` is the name of the OSS bucket that is in the same region as the current project. \\`${Prefix}\\` is the prefix of the storage address for the output file.
+        # The prefix must be in the `oss://${Bucket}/${Prefix}/` format. \`${Bucket}\` is the name of the OSS bucket that is in the same region as the current project. \`${Prefix}\` is the prefix of the storage address for the output file.
         # 
-        # > Specify either this parameter or \\`TargetURI\\`.
+        # > Specify either this parameter or \`TargetURI\`.
         self.target_uriprefix = target_uriprefix
         # The trimming policy for spreadsheet conversion. For example, if a spreadsheet contains many empty rows and columns, a large amount of white space may be generated if no trimming policy is specified.
         self.trim_policy = trim_policy
@@ -445,7 +445,7 @@ class CreateOfficeConversionTaskRequestSources(DaraModel):
         self.rotate = rotate
         # The OSS address of the source image.
         # 
-        # The OSS address must be in the oss\\://${Bucket}/${Object} format. ${Bucket} is the name of the OSS bucket that is in the same region as the current project. ${Object} is the full path of the file, including the file name extension.
+        # The OSS address must be in the oss\://${Bucket}/${Object} format. ${Bucket} is the name of the OSS bucket that is in the same region as the current project. ${Object} is the full path of the file, including the file name extension.
         # 
         # Supported image formats: jpg, jp2, png, tiff, webp, bmp, and svg.
         self.uri = uri

@@ -26,7 +26,7 @@ class QueryStoriesShrinkRequest(DaraModel):
     ):
         # The creation time range of the story.
         self.create_time_range_shrink = create_time_range_shrink
-        # The custom label key-value pairs. Only stories that match the specified label pairs are returned.
+        # The custom label key-value pairs. Only stories that match the specified label pairs are queried.
         self.custom_labels = custom_labels
         # The name of the dataset. For more information about how to obtain the name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
         # 
@@ -36,7 +36,7 @@ class QueryStoriesShrinkRequest(DaraModel):
         self.figure_cluster_ids_shrink = figure_cluster_ids_shrink
         # The maximum number of entries to return in a single call. Valid values: 1 to 100. Default value: 100.
         self.max_results = max_results
-        # The pagination token. If this parameter is left empty, the query starts from the beginning. To query the next page, set this parameter to the NextToken value returned in the previous call.
+        # The pagination token. If the query results are paginated, this parameter specifies the position from which the query starts. If this parameter is left empty, the query starts from the beginning. If you query the next page, you must set this parameter to the value of NextToken returned from the previous call.
         self.next_token = next_token
         # The ID of the story object.
         self.object_id = object_id
@@ -72,9 +72,11 @@ class QueryStoriesShrinkRequest(DaraModel):
         self.story_type = story_type
         # Specifies whether to return empty stories. Valid values:
         # 
-        # - true: Returns empty stories. This is the default value.
+        # - true: Returns empty stories.
         # 
         # - false: Does not return empty stories.
+        # 
+        # Default value: true.
         self.with_empty_stories = with_empty_stories
 
     def validate(self):

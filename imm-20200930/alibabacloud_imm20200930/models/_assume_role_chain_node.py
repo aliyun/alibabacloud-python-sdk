@@ -11,18 +11,18 @@ class AssumeRoleChainNode(DaraModel):
         role: str = None,
         type: str = None,
     ):
-        # The UID of the account.
+        # The account UID.
         # 
         # This parameter is required.
         self.owner_id = owner_id
-        # The role.
+        # The authorized role.
         # 
         # This parameter is required.
         self.role = role
-        # The type of the account. Valid values:
+        # The account type. Valid values:
         # 
-        # *   user: Alibaba Cloud account.
-        # *   service: Alibaba Cloud service.
+        # - user: Alibaba Cloud account
+        # - service: Alibaba Cloud service
         # 
         # This parameter is required.
         self.type = type

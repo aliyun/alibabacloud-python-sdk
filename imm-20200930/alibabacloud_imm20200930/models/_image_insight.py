@@ -14,9 +14,11 @@ class ImageInsight(DaraModel):
         description: str = None,
         multilingual_content: Dict[str, main_models.MultilingualContentEntry] = None,
     ):
+        # The short description of the image content.
         self.caption = caption
+        # The image description.
         self.description = description
-        # The multilingual image content.
+        # The multilingual image information content.
         self.multilingual_content = multilingual_content
 
     def validate(self):

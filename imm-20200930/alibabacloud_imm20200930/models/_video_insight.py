@@ -14,7 +14,9 @@ class VideoInsight(DaraModel):
         description: str = None,
         multilingual_content: Dict[str, main_models.MultilingualContentEntry] = None,
     ):
+        # The video synopsis.
         self.caption = caption
+        # The detailed description of the video content.
         self.description = description
         # The multilingual video information content.
         self.multilingual_content = multilingual_content

@@ -11,15 +11,15 @@ class GetVideoLabelClassificationResultRequest(DaraModel):
         task_id: str = None,
         task_type: str = None,
     ):
-        # The project name. For information about how to obtain the project name, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
+        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The task ID. For information about how to obtain the task ID, see the response parameters of [CreateVideoLabelClassificationTask](https://help.aliyun.com/document_detail/478223.html).
+        # The ID of the task. You can obtain the task ID from the response parameters of [Create a video tagging task](https://help.aliyun.com/document_detail/478223.html).
         # 
         # This parameter is required.
         self.task_id = task_id
-        # The task type.
+        # The type of the task.
         # 
         # This parameter is required.
         self.task_type = task_type

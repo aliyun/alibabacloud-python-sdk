@@ -11,9 +11,9 @@ class DetectImageScoreResponseBody(DaraModel):
         image_score: main_models.DetectImageScoreResponseBodyImageScore = None,
         request_id: str = None,
     ):
-        # The quality score of the image.
+        # The image score.
         self.image_score = image_score
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -49,7 +49,7 @@ class DetectImageScoreResponseBodyImageScore(DaraModel):
         self,
         overall_quality_score: float = None,
     ):
-        # The overall quality score.
+        # The overall visual quality score of the image.
         self.overall_quality_score = overall_quality_score
 
     def validate(self):

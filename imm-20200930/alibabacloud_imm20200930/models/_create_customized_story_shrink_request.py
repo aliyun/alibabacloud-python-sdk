@@ -16,21 +16,21 @@ class CreateCustomizedStoryShrinkRequest(DaraModel):
         story_sub_type: str = None,
         story_type: str = None,
     ):
-        # The cover image of the story. You can specify an image as the cover image of the custom story.
+        # The cover of the story. You can specify an image as the cover for the custom story.
         # 
         # This parameter is required.
         self.cover_shrink = cover_shrink
-        # The custom labels. You can specify labels to help you identify and retrieve the story.
+        # The custom labels. These labels mark user-defined information for the story and can be used for retrieval.
         self.custom_labels_shrink = custom_labels_shrink
-        # The name of the dataset.[](~~478160~~)
+        # The name of the dataset. For more information about how to obtain the name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
         # 
         # This parameter is required.
         self.dataset_name = dataset_name
-        # The files of the story. You can specify up to 100 files in a custom story.
+        # The list of files for the custom story. Each custom story supports up to 100 files.
         # 
         # This parameter is required.
         self.files_shrink = files_shrink
-        # The name of the project.[](~~478153~~)
+        # The name of the project. For more information about how to obtain the name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
@@ -38,11 +38,11 @@ class CreateCustomizedStoryShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.story_name = story_name
-        # The subtype of the story. For information about valid subtypes, see [Story types and subtypes](https://help.aliyun.com/document_detail/2743998.html).
+        # The subtype of the story. Specifies the subtype of the album story to generate. For type descriptions and valid values, see [Story types and subtypes](https://help.aliyun.com/document_detail/2743998.html).
         # 
         # This parameter is required.
         self.story_sub_type = story_sub_type
-        # The type of the story. For information about valid types, see [Story types and subtypes](https://help.aliyun.com/document_detail/2743998.html).
+        # The type of the story. Specifies the type of the album story to generate. For type descriptions and valid values, see [Story types and subtypes](https://help.aliyun.com/document_detail/2743998.html).
         # 
         # This parameter is required.
         self.story_type = story_type

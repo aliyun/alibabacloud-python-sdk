@@ -541,6 +541,7 @@ from ._target_video import TargetVideoFilterVideoDelogos
 from ._target_video import TargetVideoFilterVideoDesensitizationFace
 from ._target_video import TargetVideoFilterVideoDesensitizationLicensePlate
 from ._target_video import TargetVideoFilterVideoDesensitization
+from ._target_video import TargetVideoFilterVideoSuperResolution
 from ._target_video import TargetVideoFilterVideoWatermarks
 from ._target_video import TargetVideoFilterVideo
 from ._target_video import TargetVideoTranscodeVideo
@@ -1145,6 +1146,7 @@ __all__ = [
     TargetVideoFilterVideoDesensitizationFace,
     TargetVideoFilterVideoDesensitizationLicensePlate,
     TargetVideoFilterVideoDesensitization,
+    TargetVideoFilterVideoSuperResolution,
     TargetVideoFilterVideoWatermarks,
     TargetVideoFilterVideo,
     TargetVideoTranscodeVideo,

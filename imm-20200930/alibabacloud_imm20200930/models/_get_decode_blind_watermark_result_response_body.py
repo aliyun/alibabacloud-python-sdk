@@ -24,25 +24,25 @@ class GetDecodeBlindWatermarkResultResponseBody(DaraModel):
         self.code = code
         # The watermark content.
         self.content = content
-        # The time when the task ended. The time is in the ISO 8601 UTC timestamp format with millisecond precision.
+        # The end time of the task. Format: ISO 8601 UTC timestamp with millisecond precision.
         self.end_time = end_time
         # The event ID.
         self.event_id = event_id
         # The task error message.
         self.message = message
-        # The project name.
+        # The name of the project.
         self.project_name = project_name
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The time when the task started. The time is in the ISO 8601 UTC timestamp format with millisecond precision.
+        # The start time of the task. Format: ISO 8601 UTC timestamp with millisecond precision.
         self.start_time = start_time
-        # The task status.
+        # The running status of the task.
         self.status = status
         # The task ID.
         self.task_id = task_id
         # The task type.
         self.task_type = task_type
-        # The custom information.
+        # The user-defined data.
         self.user_data = user_data
 
     def validate(self):

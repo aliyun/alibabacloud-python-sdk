@@ -17,23 +17,14 @@ class App(DaraModel):
         owner_id: str = None,
         package_name: str = None,
     ):
-        # AppDescription
         self.app_description = app_description
-        # AppId
         self.app_id = app_id
-        # AppKey
         self.app_key = app_key
-        # AppName
         self.app_name = app_name
-        # AppRegion
         self.app_region = app_region
-        # AppType
         self.app_type = app_type
-        # EnglishName
         self.english_name = english_name
-        # OwnerId
         self.owner_id = owner_id
-        # PackageName
         self.package_name = package_name
 
     def validate(self):

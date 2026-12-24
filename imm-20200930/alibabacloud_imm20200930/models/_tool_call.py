@@ -11,9 +11,7 @@ class ToolCall(DaraModel):
         function: main_models.FunctionCall = None,
         type: str = None,
     ):
-        # The definition of the function that can be called by the AI assistant.
         self.function = function
-        # The type of the tool.
         self.type = type
 
     def validate(self):

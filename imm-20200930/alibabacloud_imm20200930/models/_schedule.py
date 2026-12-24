@@ -11,11 +11,8 @@ class Schedule(DaraModel):
         lrscheduler: str = None,
         step_size: int = None,
     ):
-        # The learning rate decay. This parameter takes effect only when LRScheduler is set to StepLR.
         self.gamma = gamma
-        # The learning rate scheduler.
         self.lrscheduler = lrscheduler
-        # The number of epochs the learning rate is changed after. This parameter takes effect only when LRScheduler is set to StepLR.
         self.step_size = step_size
 
     def validate(self):

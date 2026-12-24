@@ -78,7 +78,7 @@ class CreateImageSplicingTaskRequest(DaraModel):
         self.tags = tags
         # The OSS URI where the output image is stored.
         # 
-        # The URI must be in the oss\\://${bucketname}/${objectname} format. ${bucketname} is the name of the OSS bucket that is in the same region as the project. ${objectname} is the path of the file, including the file name.
+        # The URI must be in the oss\://${bucketname}/${objectname} format. ${bucketname} is the name of the OSS bucket that is in the same region as the project. ${objectname} is the path of the file, including the file name.
         # 
         # This parameter is required.
         self.target_uri = target_uri
@@ -221,7 +221,7 @@ class CreateImageSplicingTaskRequestSources(DaraModel):
         self.rotate = rotate
         # The OSS URI of the source image.
         # 
-        # The URI must be in the oss\\://${Bucket}/${Object} format. `${Bucket}` is the name of the OSS bucket that is in the same region as the project. `${Object}` is the full path of the file, including the file name extension.
+        # The URI must be in the oss\://${Bucket}/${Object} format. `${Bucket}` is the name of the OSS bucket that is in the same region as the project. `${Object}` is the full path of the file, including the file name extension.
         # 
         # Supported image formats: JPG and PNG.
         # 

@@ -10,9 +10,7 @@ class Optimization(DaraModel):
         learning_rate: float = None,
         optimizer: str = None,
     ):
-        # The initial learning rate.
         self.learning_rate = learning_rate
-        # The optimization method.
         self.optimizer = optimizer
 
     def validate(self):

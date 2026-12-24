@@ -17,21 +17,13 @@ class GetDocumentAnalysisOption(DaraModel):
         question: bool = None,
         summary: bool = None,
     ):
-        # Specifies whether to retrieve chapter-by-chapter summaries of the document.
         self.chapter_summary = chapter_summary
-        # The options for retrieving chapter-by-chapter summaries of the document.
         self.chapter_summary_option = chapter_summary_option
-        # Specifies whether to retrieve images extracted from the document, such as pictures, tables, and formulas.
         self.images = images
-        # Specifies whether to retrieve keywords.
         self.keyword = keyword
-        # Specifies whether to retrieve the layout.jsonl file.
         self.layouts = layouts
-        # Specifies whether to retrieve the document reading guide results.
         self.narrator = narrator
-        # Specifies whether to retrieve the generated questions and corresponding answers.
         self.question = question
-        # Specifies whether to retrieve the full-text summary.
         self.summary = summary
 
     def validate(self):

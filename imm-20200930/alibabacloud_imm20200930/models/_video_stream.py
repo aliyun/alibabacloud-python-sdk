@@ -36,61 +36,61 @@ class VideoStream(DaraModel):
         time_base: str = None,
         width: int = None,
     ):
-        # The average frame rate of the video stream.
+        # AverageFrameRate
         self.average_frame_rate = average_frame_rate
-        # The bit depth.
+        # BitDepth
         self.bit_depth = bit_depth
-        # The bitrate. Unit: bit/s.
+        # Bitrate
         self.bitrate = bitrate
-        # The full name of the codec.
+        # CodecLongName
         self.codec_long_name = codec_long_name
-        # The abbreviated name of the codec.
+        # CodecName
         self.codec_name = codec_name
-        # The tag of the codec.
+        # CodecTag
         self.codec_tag = codec_tag
-        # The description of the codec tag.
+        # CodecTagString
         self.codec_tag_string = codec_tag_string
-        # The time base of the codec.
+        # CodecTimeBase
         self.codec_time_base = codec_time_base
-        # The primary colors.
+        # ColorPrimaries
         self.color_primaries = color_primaries
-        # The color range.
+        # ColorRange
         self.color_range = color_range
-        # The color space.
+        # ColorSpace
         self.color_space = color_space
-        # The color transfer function.
+        # ColorTransfer
         self.color_transfer = color_transfer
-        # The display aspect ratio of the video stream.
+        # DisplayAspectRatio
         self.display_aspect_ratio = display_aspect_ratio
-        # The duration of the video stream. Unit: seconds.
+        # Duration
         self.duration = duration
-        # The number of frames.
+        # FrameCount
         self.frame_count = frame_count
-        # The frame rate of the video stream.
+        # FrameRate
         self.frame_rate = frame_rate
-        # Specifies whether the video stream contains B frames.
+        # HasBFrames
         self.has_bframes = has_bframes
-        # The image height of the video stream. Unit: pixels.
+        # Height
         self.height = height
-        # The index number of the video stream.
+        # Index
         self.index = index
-        # The language used in the video stream. The language is indicated by using a BCP 47 language tag.
+        # Language
         self.language = language
-        # The level.
+        # Level
         self.level = level
-        # The pixel format of the video stream.
+        # PixelFormat
         self.pixel_format = pixel_format
-        # The profile.
+        # Profile
         self.profile = profile
-        # The image rotation angle of the video stream.
+        # Rotate
         self.rotate = rotate
-        # The sampling aspect ratio of the video stream.
+        # SampleAspectRatio
         self.sample_aspect_ratio = sample_aspect_ratio
-        # The start time of the video stream. Unit: seconds.
+        # StartTime
         self.start_time = start_time
-        # The time base.
+        # TimeBase
         self.time_base = time_base
-        # The image width of the video stream. Unit: pixels.
+        # Width
         self.width = width
 
     def validate(self):

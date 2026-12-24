@@ -25,29 +25,29 @@ class GetImageModerationResultResponseBody(DaraModel):
     ):
         # The error code of the task.
         self.code = code
-        # The end time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+        # The end time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
         self.end_time = end_time
-        # The event ID.
+        # The ID of the event.
         self.event_id = event_id
         # The error message of the task.
         self.message = message
-        # The content moderation result.
+        # The moderation result.
         self.moderation_result = moderation_result
-        # The project name.
+        # The name of the project.
         self.project_name = project_name
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The start time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+        # The start time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
         self.start_time = start_time
         # The running status of the task. Valid values:
         # 
         # - Running: The task is running.
-        # - Succeeded: The task is completed successfully.
-        # - Failed: The task failed.
+        # - Succeeded: The task is completed and successful.
+        # - Failed: The task is completed and failed.
         self.status = status
-        # The task ID.
+        # The ID of the task.
         self.task_id = task_id
-        # The task type.
+        # The type of the task.
         self.task_type = task_type
         # The custom user data.
         self.user_data = user_data
@@ -150,17 +150,17 @@ class GetImageModerationResultResponseBodyModerationResult(DaraModel):
     ):
         # The list of categories.
         self.categories = categories
-        # The frame information for video or animated image moderation.
+        # The information about the frames detected in videos and animated images.
         self.frames = frames
         # The recommended action. Valid values:
         # 
-        # - pass: The image is normal. No further action is required.
+        # - pass: The image is normal and no further action is required.
         # 
-        # - review: The moderation result is uncertain. Manual review is required.
+        # - review: The moderation result is uncertain and manual review is required.
         # 
-        # - block: The image violates content policies. Further action is recommended, such as deleting or restricting the image.
+        # - block: The image contains violations and further actions such as deletion or restriction are recommended.
         self.suggestion = suggestion
-        # The storage location of the OSS file. The address follows the format oss://${bucketname}/${objectname}, where bucketname is the name of an OSS bucket in the same region as the current project, and objectname is the file path.
+        # The storage location of the OSS file. The address format of the storage location is oss://${bucketname}/${objectname}, where bucketname is the name of the OSS bucket that resides in the same region as the current project, and objectname is the file path.
         self.uri = uri
 
     def validate(self):
@@ -209,9 +209,9 @@ class GetImageModerationResultResponseBodyModerationResultFrames(DaraModel):
         block_frames: List[main_models.GetImageModerationResultResponseBodyModerationResultFramesBlockFrames] = None,
         total_count: int = None,
     ):
-        # The frames that violate content policies.
+        # The frames that contain violations.
         self.block_frames = block_frames
-        # The total number of frames that were moderated.
+        # The total number of detected frames.
         self.total_count = total_count
 
     def validate(self):

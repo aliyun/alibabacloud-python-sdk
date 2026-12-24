@@ -14,6 +14,7 @@ class SmartCluster(DaraModel):
         create_time: str = None,
         dataset_name: str = None,
         description: str = None,
+        meta_lock_version: int = None,
         name: str = None,
         object_id: str = None,
         object_status: str = None,
@@ -25,33 +26,20 @@ class SmartCluster(DaraModel):
         rules: List[main_models.SmartClusterRule] = None,
         update_time: str = None,
     ):
-        # The category of the grouping.
         self.cluster_type = cluster_type
-        # The time when the grouping was created.
         self.create_time = create_time
-        # The dataset name.
         self.dataset_name = dataset_name
-        # The description of the grouping.
         self.description = description
-        # The grouping name.
+        self.meta_lock_version = meta_lock_version
         self.name = name
-        # The intelligent grouping ID.
         self.object_id = object_id
-        # The status of the grouping.
         self.object_status = object_status
-        # The grouping type.
         self.object_type = object_type
-        # The user ID.
         self.owner_id = owner_id
-        # The project name.
         self.project_name = project_name
-        # The reason why the grouping failed.
         self.reason = reason
-        # The grouping rule. This parameter is deprecated. Use the Rules parameter instead.
         self.rule = rule
-        # The list of grouping rules.
         self.rules = rules
-        # The time when the grouping was last updated.
         self.update_time = update_time
 
     def validate(self):
@@ -78,6 +66,9 @@ class SmartCluster(DaraModel):
 
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.meta_lock_version is not None:
+            result['MetaLockVersion'] = self.meta_lock_version
 
         if self.name is not None:
             result['Name'] = self.name
@@ -126,6 +117,9 @@ class SmartCluster(DaraModel):
 
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('MetaLockVersion') is not None:
+            self.meta_lock_version = m.get('MetaLockVersion')
 
         if m.get('Name') is not None:
             self.name = m.get('Name')

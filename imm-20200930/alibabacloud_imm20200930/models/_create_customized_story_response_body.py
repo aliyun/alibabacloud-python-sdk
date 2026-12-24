@@ -10,7 +10,7 @@ class CreateCustomizedStoryResponseBody(DaraModel):
         object_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the story.
+        # The object ID.
         self.object_id = object_id
         # The request ID.
         self.request_id = request_id

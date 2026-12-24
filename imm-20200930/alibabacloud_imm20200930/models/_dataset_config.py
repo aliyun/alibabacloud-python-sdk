@@ -12,11 +12,8 @@ class DatasetConfig(DaraModel):
         reverse_image: main_models.ReverseImageConfig = None,
         smart_cluster: main_models.SmartClusterConfig = None,
     ):
-        # The content awareness configuration.
         self.insights = insights
-        # The reverse image search configuration.
         self.reverse_image = reverse_image
-        # The intelligent clustering configuration.
         self.smart_cluster = smart_cluster
 
     def validate(self):

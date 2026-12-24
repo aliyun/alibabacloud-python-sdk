@@ -16,7 +16,7 @@ class RemoveStoryFilesShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.dataset_name = dataset_name
-        # The files that you want to delete.
+        # The list of files to delete.
         # 
         # This parameter is required.
         self.files_shrink = files_shrink

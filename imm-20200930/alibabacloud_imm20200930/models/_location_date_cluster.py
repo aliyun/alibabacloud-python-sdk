@@ -21,33 +21,25 @@ class LocationDateCluster(DaraModel):
         title: str = None,
         update_time: str = None,
     ):
-        # The addresses.
+        # The list of addresses in the group.
         self.addresses = addresses
-        # The time when the spatiotemporal cluster was created.
+        # The creation time of the group.
         self.create_time = create_time
         # The custom ID.
         self.custom_id = custom_id
         # The custom labels.
         self.custom_labels = custom_labels
-        # The end time of the spatiotemporal cluster.
+        # The end time of the group.
         self.location_date_cluster_end_time = location_date_cluster_end_time
-        # The administrative level of the spatiotemporal cluster.
-        # 
-        # Enumerated values:
-        # 
-        # *   country
-        # *   province
-        # *   city
-        # *   district
-        # *   township
+        # The administrative level of the group.
         self.location_date_cluster_level = location_date_cluster_level
-        # The start time of the spatiotemporal cluster.
+        # The start time of the group.
         self.location_date_cluster_start_time = location_date_cluster_start_time
-        # The cluster ID.
+        # The ID of the group.
         self.object_id = object_id
-        # The custom title.
+        # The user-defined title.
         self.title = title
-        # The time when the spatiotemporal cluster was updated.
+        # The update time of the group.
         self.update_time = update_time
 
     def validate(self):

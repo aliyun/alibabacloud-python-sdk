@@ -13,9 +13,9 @@ class Answer(DaraModel):
         content: str = None,
         references: List[main_models.ReferenceFile] = None,
     ):
-        # The answer.
+        # The answer content.
         self.content = content
-        # The reference sources of the answer.
+        # The sources of the answer content, namely the reference files.
         self.references = references
 
     def validate(self):

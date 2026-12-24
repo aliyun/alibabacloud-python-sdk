@@ -10,7 +10,7 @@ class CreateBatchResponseBody(DaraModel):
         id: str = None,
         request_id: str = None,
     ):
-        # The batch processing task ID.
+        # The ID of the batch task.
         self.id = id
         # The request ID.
         self.request_id = request_id

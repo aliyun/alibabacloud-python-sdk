@@ -14,13 +14,15 @@ class ListTriggersResponseBody(DaraModel):
         request_id: str = None,
         triggers: List[main_models.DataIngestion] = None,
     ):
-        # A pagination token. It can be used in the next request to retrieve a new page of results.
+        # The pagination token.
         # 
-        # If NextToken is empty, no next page exists.
+        # If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from NextToken.
+        # 
+        # Leave this parameter empty when you call this operation for the first time.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The triggers.
+        # The list of triggers.
         self.triggers = triggers
 
     def validate(self):

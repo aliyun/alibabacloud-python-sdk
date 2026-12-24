@@ -16,19 +16,19 @@ class UpdateBatchRequest(DaraModel):
         project_name: str = None,
         tags: Dict[str, Any] = None,
     ):
-        # A list of data processing templates.
+        # The list of processing templates.
         self.actions = actions
-        # The ID of the batch processing task. For more information, see [Create a batch processing task](https://help.aliyun.com/document_detail/606694.html).
+        # The ID of the batch task. For more information about how to obtain the batch task ID, see [Create a batch task](https://help.aliyun.com/document_detail/606694.html).
         # 
         # This parameter is required.
         self.id = id
-        # The data source configuration.
+        # The input datasource config.
         self.input = input
-        # The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
-        # Custom tags used to search for and filter asynchronous tasks.
+        # The custom tags used to search and filter asynchronous tasks.
         self.tags = tags
 
     def validate(self):
@@ -92,9 +92,9 @@ class UpdateBatchRequestActions(DaraModel):
         name: str = None,
         parameters: List[str] = None,
     ):
-        # The template name.
+        # The name of the template.
         self.name = name
-        # A list of template parameters.
+        # The list of template parameters.
         self.parameters = parameters
 
     def validate(self):

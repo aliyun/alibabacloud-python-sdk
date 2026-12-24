@@ -13,13 +13,9 @@ class DocumentReadOption(DaraModel):
         question: main_models.DocumentReadQuestionOption = None,
         summary: main_models.DocumentReadSummaryOption = None,
     ):
-        # The document intensive reading keyword extraction options.
         self.keyword = keyword
-        # The document intensive reading guide options.
         self.narrator = narrator
-        # The document intensive reading question guide options.
         self.question = question
-        # The document intensive reading summary options.
         self.summary = summary
 
     def validate(self):

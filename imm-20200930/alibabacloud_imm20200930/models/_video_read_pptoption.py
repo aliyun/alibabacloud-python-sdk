@@ -9,7 +9,6 @@ class VideoReadPPTOption(DaraModel):
         self,
         extract: bool = None,
     ):
-        # Specifies whether to fetch.
         self.extract = extract
 
     def validate(self):

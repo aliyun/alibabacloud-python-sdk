@@ -14,13 +14,9 @@ class FigureClusterConfig(DaraModel):
         enabled_features: List[str] = None,
         min_entity_count: int = None,
     ):
-        # Specifies whether to allow IMM to perform classification tasks on files in the dataset. Default value: False.
         self.auto_clustering = auto_clustering
-        # Indicates whether IMM is allowed to perform automatic creation of new groups. Default value: False.
         self.auto_generate = auto_generate
-        # The features supported by figure clustering.
         self.enabled_features = enabled_features
-        # The minimum threshold for the number of entities when automatic generation of new groups is allowed. Default value: 3.
         self.min_entity_count = min_entity_count
 
     def validate(self):

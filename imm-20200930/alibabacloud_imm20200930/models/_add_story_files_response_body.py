@@ -13,7 +13,7 @@ class AddStoryFilesResponseBody(DaraModel):
         files: List[main_models.AddStoryFilesResponseBodyFiles] = None,
         request_id: str = None,
     ):
-        # The objects that were added.
+        # The list of added files.
         self.files = files
         # The request ID.
         self.request_id = request_id
@@ -61,11 +61,11 @@ class AddStoryFilesResponseBodyFiles(DaraModel):
     ):
         # The error code.
         self.error_code = error_code
-        # The error message that is returned.
+        # The error message.
         self.error_message = error_message
-        # The URI of the object.
+        # The file address.
         # 
-        # The OSS URI follows the `oss://{bucketname}/{objectname}` format, where `bucketname` is the name of the bucket in the same region as the current project and `objectname` is the path of the object with the extension included.
+        # The address format is `oss://{bucketname}/{objectname}`, where `bucketname` is the name of the OSS bucket that resides in the same region as the current project, and `objectname` is the file path including the file name.
         self.uri = uri
 
     def validate(self):

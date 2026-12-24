@@ -23,29 +23,31 @@ class TaskInfo(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The end time of the task.
+        # The task end time.
         self.end_time = end_time
         # The error message.
         self.message = message
-        # The progress of the task.
+        # The task progress.
         self.progress = progress
-        # The start time of the task.
+        # The task start time.
         self.start_time = start_time
-        # The status of the task. Valid values:
+        # The task running status. Valid values:
         # 
-        # *   Running: The task is running.
-        # *   Succeeded: The task is successful.
-        # *   Failed: The task failed.
+        # - Running: The task is running.
+        # 
+        # - Succeeded: The task succeeded.
+        # 
+        # - Failed: The task failed.
         self.status = status
-        # The tags of the task. You can search for tasks by tag.
+        # The tag information of the task, used to search for tasks by tag.
         self.tags = tags
-        # The ID of the task.
+        # The task ID.
         self.task_id = task_id
-        # The parameter definition in the JSON string format. For more information, see the Request parameters section of the topic about an asynchronous processing task.
+        # The format is a JSON string. The content refers to the request parameter definitions for various data processing asynchronous nodes.
         self.task_request_definition = task_request_definition
-        # The type of the task.
+        # The task type.
         self.task_type = task_type
-        # The custom user data.
+        # The user-defined data.
         self.user_data = user_data
 
     def validate(self):

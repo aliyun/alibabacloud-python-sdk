@@ -14,25 +14,25 @@ class CreateVideoLabelClassificationTaskShrinkRequest(DaraModel):
         tags_shrink: str = None,
         user_data: str = None,
     ):
-        # **If you do not have special requirements, leave this parameter empty.**
+        # **Leave this parameter empty unless otherwise required.**
         # 
-        # The chained authorization configuration. This parameter is not required. For more information, see [Use chained authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
+        # The chain authorization configuration. This parameter is optional. For more information, see [Use chain authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
         self.credential_config_shrink = credential_config_shrink
-        # The message notification configuration. For more information, click Notification. For more information about the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+        # The message notification configuration. For details, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
         self.notification_shrink = notification_shrink
-        # The project name. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The Object Storage Service (OSS) URI of the video.
+        # The OSS URI of the video.
         # 
-        # The OSS URI must follow the format oss\\://${Bucket}/${Object}. ${Bucket} is the name of the OSS bucket that is in the same region as the current project. ${Object} is the full path of the file, including the file name extension.
+        # The OSS URI format is oss://${Bucket}/${Object}. `${Bucket}` is the name of the OSS bucket that resides in the same area as the current project. `${Object}` is the full path of the file, including the file name extension.
         # 
         # This parameter is required.
         self.source_uri = source_uri
-        # Custom tags that you can use to search for and filter asynchronous tasks.
+        # The custom tags used to search for and filter asynchronous tasks.
         self.tags_shrink = tags_shrink
-        # Custom information. This information is returned in the asynchronous notification message. You can use this information to associate the notification message with your services. The maximum length is 2,048 bytes.
+        # The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. The maximum length is 2,048 bytes.
         self.user_data = user_data
 
     def validate(self):

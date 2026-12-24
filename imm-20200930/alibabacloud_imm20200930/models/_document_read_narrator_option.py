@@ -9,7 +9,6 @@ class DocumentReadNarratorOption(DaraModel):
         self,
         narrate: bool = None,
     ):
-        # Specifies whether to fetch.
         self.narrate = narrate
 
     def validate(self):

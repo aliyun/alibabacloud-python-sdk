@@ -10,12 +10,13 @@ class DetectTextAnomalyResponseBody(DaraModel):
         request_id: str = None,
         suggestion: str = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the text contains anomalies. Valid values:
+        # Indicates whether the text content is compliant. Valid values:
         # 
-        # *   pass: the text does not contain anomalies.
-        # *   block: the text contains anomalies.
+        # - pass: Compliant.
+        # 
+        # - block: Non-compliant.
         self.suggestion = suggestion
 
     def validate(self):

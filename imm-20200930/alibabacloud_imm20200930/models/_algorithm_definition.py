@@ -20,23 +20,14 @@ class AlgorithmDefinition(DaraModel):
         training_specification: main_models.TrainingSpecification = None,
         update_time: str = None,
     ):
-        # The ID of the algorithm definition.
         self.algorithm_definition_id = algorithm_definition_id
-        # The creation time.
         self.create_time = create_time
-        # Custom labels.
         self.custom_labels = custom_labels
-        # The description.
         self.description = description
-        # The name of the algorithm.
         self.name = name
-        # The ID of the Alibaba Cloud account.
         self.owner_id = owner_id
-        # The name of the project.
         self.project_name = project_name
-        # The model training parameters.
         self.training_specification = training_specification
-        # The update time.
         self.update_time = update_time
 
     def validate(self):

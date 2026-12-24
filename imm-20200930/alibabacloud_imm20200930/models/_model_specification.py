@@ -11,12 +11,8 @@ class ModelSpecification(DaraModel):
         meta_data: main_models.MetaData = None,
         spec: main_models.Spec = None,
     ):
-        # The basic model information.
-        # 
         # This parameter is required.
         self.meta_data = meta_data
-        # The model specification information.
-        # 
         # This parameter is required.
         self.spec = spec
 

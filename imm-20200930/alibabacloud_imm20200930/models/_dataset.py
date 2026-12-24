@@ -26,35 +26,35 @@ class Dataset(DaraModel):
         update_time: str = None,
         workflow_parameters: List[main_models.WorkflowParameter] = None,
     ):
-        # The number of OSS buckets currently bound to the dataset.
+        # The current number of OSS buckets bound to the dataset.
         self.bind_count = bind_count
         # The timestamp when the dataset was created, in RFC3339Nano format.
         self.create_time = create_time
-        # The maximum number of bindings allowed for each dataset.
+        # The maximum number of bindings for each dataset.
         self.dataset_max_bind_count = dataset_max_bind_count
-        # The maximum number of metadata entities allowed in the dataset.
+        # The maximum number of metadata entities in the dataset.
         self.dataset_max_entity_count = dataset_max_entity_count
-        # The maximum number of files allowed in the dataset.
+        # The maximum number of files in the dataset.
         self.dataset_max_file_count = dataset_max_file_count
-        # The maximum number of metadata relationships allowed in the dataset.
+        # The maximum number of metadata relations in the dataset.
         self.dataset_max_relation_count = dataset_max_relation_count
-        # The maximum total file size allowed in the dataset, in bytes.
+        # The maximum total size of files in the dataset, in bytes.
         self.dataset_max_total_file_size = dataset_max_total_file_size
-        # The dataset name.
+        # The name of the dataset.
         self.dataset_name = dataset_name
         # The description of the dataset.
         self.description = description
         # The current number of files in the dataset.
         self.file_count = file_count
-        # The project name.
+        # The name of the project.
         self.project_name = project_name
-        # The workflow template ID.
+        # The ID of the workflow template.
         self.template_id = template_id
-        # The total file size in the dataset, in bytes.
+        # The total size of files in the dataset, in bytes.
         self.total_file_size = total_file_size
-        # The timestamp when the dataset was last modified, in RFC3339Nano format.
+        # The timestamp when the dataset was last updated, in RFC3339Nano format.
         # 
-        # >If the dataset has not been updated since it was created, this timestamp is the same as the creation timestamp.
+        # >After a dataset is created, if the dataset has not been updated, the update timestamp is the same as the creation timestamp.
         self.update_time = update_time
         # The custom parameters.
         self.workflow_parameters = workflow_parameters

@@ -14,17 +14,11 @@ class Resource(DaraModel):
         name: str = None,
         ram: int = None,
     ):
-        # The number of CPU cores. Valid values: 4 to 96.
         self.cpu = cpu
-        # The Elastic Compute Service (ECS) instance.
         self.ecsinstance = ecsinstance
-        # The GPU.
         self.gpumodel = gpumodel
-        # The number of GPUs.
         self.gpunum = gpunum
-        # The displayed name of the resource.
         self.name = name
-        # The RAM size. Unit: GB. Valid values: 30 to 736.
         self.ram = ram
 
     def validate(self):

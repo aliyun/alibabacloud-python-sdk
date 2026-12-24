@@ -10,7 +10,7 @@ class ElementRelation(DaraModel):
         object_id: str = None,
         type: str = None,
     ):
-        # The ID of the element.
+        # The ID of the document snippet.
         self.object_id = object_id
         # The type.
         self.type = type

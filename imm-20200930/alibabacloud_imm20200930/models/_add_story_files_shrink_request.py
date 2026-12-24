@@ -12,19 +12,19 @@ class AddStoryFilesShrinkRequest(DaraModel):
         object_id: str = None,
         project_name: str = None,
     ):
-        # The name of the dataset.
+        # The dataset name.
         # 
         # This parameter is required.
         self.dataset_name = dataset_name
-        # The objects that you want to add.
+        # The list of files to add.
         # 
         # This parameter is required.
         self.files_shrink = files_shrink
-        # The ID of the story.
+        # The story ID.
         # 
         # This parameter is required.
         self.object_id = object_id
-        # The name of the project.
+        # The project name.
         # 
         # This parameter is required.
         self.project_name = project_name

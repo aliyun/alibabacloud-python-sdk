@@ -23,7 +23,7 @@ class FigureClusterForReq(DaraModel):
         self.custom_id = custom_id
         # A key-value map of custom labels that can be used to search for the figure cluster.
         self.custom_labels = custom_labels
-        # The metadata lock version. This parameter enables optimistic locking to prevent conflicting updates during high concurrency. To ensure data consistency, pass the current MetaLockVersion value when updating a figure cluster. You can retrieve this value from a Get or List operation. The service proceeds with the update only if the provided version matches the system\\"s current version. The initial value is 0 and is incremented by 1 after each successful update.
+        # The metadata lock version. This parameter enables optimistic locking to prevent conflicting updates during high concurrency. To ensure data consistency, pass the current MetaLockVersion value when updating a figure cluster. You can retrieve this value from a Get or List operation. The service proceeds with the update only if the provided version matches the system\"s current version. The initial value is 0 and is incremented by 1 after each successful update.
         self.meta_lock_version = meta_lock_version
         # The cluster name.
         self.name = name

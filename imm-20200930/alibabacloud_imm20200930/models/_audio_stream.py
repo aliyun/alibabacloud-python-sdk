@@ -25,39 +25,39 @@ class AudioStream(DaraModel):
         start_time: float = None,
         time_base: str = None,
     ):
-        # The bitrate. Unit: bit/s.
+        # Bitrate
         self.bitrate = bitrate
-        # The sound channel layout.
+        # ChannelLayout
         self.channel_layout = channel_layout
-        # The number of sound channels.
+        # Channels
         self.channels = channels
-        # The full name of the codec.
+        # CodecLongName
         self.codec_long_name = codec_long_name
-        # The abbreviated name of the codec.
+        # CodecName
         self.codec_name = codec_name
-        # The tag of the codec.
+        # CodecTag
         self.codec_tag = codec_tag
-        # The description of the codec tag.
+        # CodecTagString
         self.codec_tag_string = codec_tag_string
-        # The time base of the codec.
+        # CodecTimeBase
         self.codec_time_base = codec_time_base
-        # The duration of the audio stream in seconds.
+        # Duration
         self.duration = duration
-        # The number of frames.
+        # FrameCount
         self.frame_count = frame_count
-        # The index number of the audio stream.
+        # Index
         self.index = index
-        # The audio language in the BCP 47 standard.
+        # Language
         self.language = language
-        # The lyric.
+        # Lyric
         self.lyric = lyric
-        # The sample format.
+        # SampleFormat
         self.sample_format = sample_format
-        # The sampling rate. Unit: Hz.
+        # SampleRate
         self.sample_rate = sample_rate
-        # The start time of the audio stream in seconds.
+        # StartTime
         self.start_time = start_time
-        # The time base.
+        # TimeBase
         self.time_base = time_base
 
     def validate(self):

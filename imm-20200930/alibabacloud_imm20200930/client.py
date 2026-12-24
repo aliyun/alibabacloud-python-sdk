@@ -6,6 +6,7 @@ import json
 
 from typing import Dict, Generator, AsyncGenerator
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_imm20200930 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -22,6 +23,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'imm'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'cn-beijing-gov-1': 'imm-vpc.cn-beijing-gov-1.aliyuncs.com'
@@ -7756,6 +7760,8 @@ class Client(OpenApiClient):
             query['NextToken'] = request.next_token
         if not DaraCore.is_null(request.project_name):
             query['ProjectName'] = request.project_name
+        if not DaraCore.is_null(request.uri):
+            query['URI'] = request.uri
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -7792,6 +7798,8 @@ class Client(OpenApiClient):
             query['NextToken'] = request.next_token
         if not DaraCore.is_null(request.project_name):
             query['ProjectName'] = request.project_name
+        if not DaraCore.is_null(request.uri):
+            query['URI'] = request.uri
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )

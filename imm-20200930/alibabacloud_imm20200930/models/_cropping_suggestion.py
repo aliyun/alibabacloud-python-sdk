@@ -12,11 +12,11 @@ class CroppingSuggestion(DaraModel):
         boundary: main_models.Boundary = None,
         confidence: float = None,
     ):
-        # The aspect ratio.
+        # The aspect ratio for image cropping.
         self.aspect_ratio = aspect_ratio
-        # The boundary of the cropping.
+        # The cropping boundary information.
         self.boundary = boundary
-        # The confidence score. Valid values: 0 to 1. A higher score indicates greater confidence in the result.
+        # The confidence level. Valid values: 0 to 1, where 0 indicates the lowest confidence and 1 indicates the highest confidence.
         self.confidence = confidence
 
     def validate(self):

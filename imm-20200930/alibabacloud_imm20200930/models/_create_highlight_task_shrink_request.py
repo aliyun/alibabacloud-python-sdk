@@ -26,11 +26,12 @@ class CreateHighlightTaskShrinkRequest(DaraModel):
         # The highlight configuration.
         self.highlight_shrink = highlight_shrink
         # The highlight recognition mode. Valid values:
+        # 
         # - Scene: scene and frame recognition
-        # - Average: average clip recognition
-        # Default value: Average.
+        # 
+        # - Average: average clip recognition. This is the default value.
         self.mode = mode
-        # The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
+        # The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
         self.notification_shrink = notification_shrink
         # The output configuration.
         # 
@@ -40,15 +41,18 @@ class CreateHighlightTaskShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The list of media resources to be processed. You can specify up to 10 videos.
+        # The list of media resources to be processed. A maximum of 10 videos are supported.
         # 
         # This parameter is required.
         self.sources_shrink = sources_shrink
         # The custom tags used to search and filter asynchronous tasks.
         self.tags_shrink = tags_shrink
         # The processing type. Valid values:
+        # 
         # - Retrieval: highlight extraction
+        # 
         # - Concat: video composition
+        # 
         # - Compose: one-click video creation
         # 
         # This parameter is required.

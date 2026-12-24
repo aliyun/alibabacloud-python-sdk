@@ -9,7 +9,6 @@ class PersonReferenceConfig(DaraModel):
         self,
         enable: bool = None,
     ):
-        # Specifies whether to enable character reference configuration. Default value: false.
         self.enable = enable
 
     def validate(self):

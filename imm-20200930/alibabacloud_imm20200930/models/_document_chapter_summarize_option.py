@@ -11,11 +11,8 @@ class DocumentChapterSummarizeOption(DaraModel):
         marker: int = None,
         version: str = None,
     ):
-        # The number of section-by-section summaries. If neither Marker nor Index is specified, the entire article is summarized by default. Marker and Index must either both be specified or both be omitted.
         self.limit = limit
-        # The start position for section-by-section summarization.
         self.marker = marker
-        # The version of section-by-section summarization.
         self.version = version
 
     def validate(self):

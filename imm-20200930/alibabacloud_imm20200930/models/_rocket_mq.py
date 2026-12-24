@@ -10,9 +10,9 @@ class RocketMQ(DaraModel):
         instance_id: str = None,
         topic_name: str = None,
     ):
-        # The RocketMQ instance ID. Required for RocketMQ message notifications.
+        # InstanceId
         self.instance_id = instance_id
-        # The name of the RocketMQ topic. Required for RocketMQ message notifications.
+        # TopicName
         self.topic_name = topic_name
 
     def validate(self):

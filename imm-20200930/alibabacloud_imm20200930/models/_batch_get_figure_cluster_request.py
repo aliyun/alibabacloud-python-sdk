@@ -13,7 +13,7 @@ class BatchGetFigureClusterRequest(DaraModel):
         object_ids: List[str] = None,
         project_name: str = None,
     ):
-        # The name of the dataset.
+        # The dataset name.
         # 
         # This parameter is required.
         self.dataset_name = dataset_name
@@ -21,7 +21,7 @@ class BatchGetFigureClusterRequest(DaraModel):
         # 
         # This parameter is required.
         self.object_ids = object_ids
-        # The name of the project.
+        # The project name.
         # 
         # This parameter is required.
         self.project_name = project_name

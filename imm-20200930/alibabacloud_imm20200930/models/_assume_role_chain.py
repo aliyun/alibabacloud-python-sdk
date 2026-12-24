@@ -13,9 +13,9 @@ class AssumeRoleChain(DaraModel):
         chain: List[main_models.AssumeRoleChainNode] = None,
         policy: str = None,
     ):
-        # The authorization chains.
+        # The list of authorization links.
         self.chain = chain
-        # The policy.
+        # The authorization policy.
         self.policy = policy
 
     def validate(self):

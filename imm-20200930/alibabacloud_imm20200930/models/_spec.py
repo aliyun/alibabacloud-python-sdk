@@ -18,25 +18,15 @@ class Spec(DaraModel):
         num_landmarks: int = None,
         pretrained_path: str = None,
     ):
-        # The custom parameters for model training.
         self.backbone = backbone
-        # The number of output classes of the last layer.
         self.class_num = class_num
-        # The custom parameters for model training.
         self.head = head
-        # 3
         self.input_channel = input_channel
-        # The custom parameters for model training.
         self.loss = loss
-        # The name of the model. The available model names vary with the model category.
-        # 
         # This parameter is required.
         self.name = name
-        # The custom parameters for model training.
         self.neck = neck
-        # The number of face landmarks. This parameter is required for face detection. In most cases, you can set the parameter to 5.
         self.num_landmarks = num_landmarks
-        # The path to the pretrained model.
         self.pretrained_path = pretrained_path
 
     def validate(self):

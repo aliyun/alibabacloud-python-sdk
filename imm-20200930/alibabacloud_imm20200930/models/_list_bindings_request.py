@@ -12,22 +12,25 @@ class ListBindingsRequest(DaraModel):
         name: str = None,
         next_token: str = None,
         project_name: str = None,
+        uri: str = None,
     ):
-        # The dataset name. For information about how to obtain the dataset name, see [CreateDataset](https://help.aliyun.com/document_detail/478160.html).
+        # The name of the dataset. For more information about how to obtain the dataset name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
         self.dataset_name = dataset_name
         # - The maximum number of bindings to return. Valid values: 0 to 200.
-        # - If this parameter is not set or is set to 0, the default value 100 is used.
+        # - If you do not specify this parameter or set it to 0, the default value is 100.
         self.max_results = max_results
         # The name of the binding task.
         self.name = name
-        # - The pagination token that is used when the total number of bindings exceeds the MaxResults value.
-        # - Binding information is returned in alphabetical order starting from the NextToken value.
-        # - Leave this parameter empty for the first request.
+        # - The token used to return the next page when the total number of bindings exceeds the value of MaxResults.
+        # - The list of bindings is returned in lexicographical order starting from the NextToken value.
+        # - Leave this parameter empty when you call this operation for the first time.
         self.next_token = next_token
-        # The project name. For information about how to obtain the project name, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
+        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
+        # The URI of the source OSS bucket.
+        self.uri = uri
 
     def validate(self):
         pass
@@ -52,6 +55,9 @@ class ListBindingsRequest(DaraModel):
         if self.project_name is not None:
             result['ProjectName'] = self.project_name
 
+        if self.uri is not None:
+            result['URI'] = self.uri
+
         return result
 
     def from_map(self, m: dict = None):
@@ -70,6 +76,9 @@ class ListBindingsRequest(DaraModel):
 
         if m.get('ProjectName') is not None:
             self.project_name = m.get('ProjectName')
+
+        if m.get('URI') is not None:
+            self.uri = m.get('URI')
 
         return self
 

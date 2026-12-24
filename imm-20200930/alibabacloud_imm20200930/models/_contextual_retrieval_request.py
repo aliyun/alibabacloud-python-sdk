@@ -20,17 +20,17 @@ class ContextualRetrievalRequest(DaraModel):
         # 
         # This parameter is required.
         self.dataset_name = dataset_name
-        # The conversation history and tool calling history. The latest message is at the end (index n-1), and the oldest message is at the beginning (index 0). The messages must be in user-assistant pairs, with a total count of 2*n+1, and the length of the latest question cannot exceed 1,000 characters. The conversation history is limited to 100 messages.
+        # The conversation history and tool calling (invoke) history. The latest message is at the end (index n-1), and the legacy message is at the beginning (index 0). The messages must be in user-assistant pairs, with a total of 2*n+1 messages, and the length of the latest question cannot exceed 1,000 characters. The maximum length of the conversation history is 100.
         # 
         # This parameter is required.
         self.messages = messages
-        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://www.alibabacloud.com/help/en/imm/getting-started/create-a-project-1).
+        # The name of the project. For information about how to obtain the project name, see [Create a project](https://www.alibabacloud.com/help/en/imm/getting-started/create-a-project-1).
         # 
         # This parameter is required.
         self.project_name = project_name
         # Specifies whether to enable only the recall process (embedding search). If this parameter is set to true, the returned data is not reranked, which allows you to customize the reranking process. Default value: false.
         self.recall_only = recall_only
-        # The list of smart cluster IDs, which are used to retrieve files within specific smart clusters.
+        # The list of smart cluster IDs used to retrieve files within specific smart clusters.
         self.smart_cluster_ids = smart_cluster_ids
 
     def validate(self):

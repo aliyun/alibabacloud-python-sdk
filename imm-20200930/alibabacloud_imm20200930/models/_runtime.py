@@ -11,12 +11,8 @@ class Runtime(DaraModel):
         hyperparameters: main_models.Hyperparameters = None,
         resource: main_models.Resource = None,
     ):
-        # The hyperparameters.
-        # 
         # This parameter is required.
         self.hyperparameters = hyperparameters
-        # The resource.
-        # 
         # This parameter is required.
         self.resource = resource
 

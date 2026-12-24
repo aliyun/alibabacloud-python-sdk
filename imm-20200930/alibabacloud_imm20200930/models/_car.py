@@ -18,34 +18,45 @@ class Car(DaraModel):
         confidence: float = None,
         license_plates: List[main_models.LicensePlate] = None,
     ):
-        # The boundary information.
+        # The bounding box of the vehicle.
         self.boundary = boundary
-        # The vehicle color. Valid values
+        # The vehicle color. Valid values:
         # 
-        # *   white
-        # *   grey
-        # *   yellow
-        # *   red
-        # *   green
-        # *   blue
-        # *   black
-        # *   purple
-        # *   brown
+        # - white: White.
+        # 
+        # - grey: Grey.
+        # 
+        # - yellow: Yellow.
+        # 
+        # - red: Red.
+        # 
+        # - green: Green.
+        # 
+        # - blue: Blue.
+        # 
+        # - black: Black.
+        # 
+        # - purple: Purple.
+        # 
+        # - brown: Brown.
         self.car_color = car_color
-        # The confidence level of the vehicle color. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+        # The confidence level of the vehicle color. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
         self.car_color_confidence = car_color_confidence
         # The vehicle type. Valid values:
         # 
-        # *   car
-        # *   bus
-        # *   truck
-        # *   van
+        # - car: Car.
+        # 
+        # - bus: Bus.
+        # 
+        # - truck: Truck.
+        # 
+        # - van: Van.
         self.car_type = car_type
-        # The confidence level of the vehicle type. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+        # The confidence level of the vehicle type. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
         self.car_type_confidence = car_type_confidence
-        # The confidence level of the vehicle detection result. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+        # The confidence level of the vehicle. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
         self.confidence = confidence
-        # The license plates.
+        # The list of license plates.
         self.license_plates = license_plates
 
     def validate(self):

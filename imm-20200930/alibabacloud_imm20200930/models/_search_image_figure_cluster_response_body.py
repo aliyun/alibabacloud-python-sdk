@@ -13,7 +13,7 @@ class SearchImageFigureClusterResponseBody(DaraModel):
         clusters: List[main_models.SearchImageFigureClusterResponseBodyClusters] = None,
         request_id: str = None,
     ):
-        # The face clusters.
+        # The array of face clusters.
         self.clusters = clusters
         # The request ID.
         self.request_id = request_id
@@ -59,11 +59,11 @@ class SearchImageFigureClusterResponseBodyClusters(DaraModel):
         cluster_id: str = None,
         similarity: float = None,
     ):
-        # The bounding box of the face.
+        # The face bounding box information.
         self.boundary = boundary
-        # The ID of the face cluster that contains faces similar to the face within the bounding box.
+        # The ID of the face cluster that contains faces similar to the face in the bounding box.
         self.cluster_id = cluster_id
-        # The similarity between the face within the bounding box and the face cluster. Valid value: 0 to 1.
+        # The similarity between the face and the selected face cluster. A larger value indicates a higher similarity. Valid values: 0 to 1.
         self.similarity = similarity
 
     def validate(self):

@@ -29,60 +29,41 @@ class InputFile(DaraModel):
         title: str = None,
         uri: str = None,
     ):
-        # The addresses.
+        # Addresses
         self.addresses = addresses
-        # The album.
+        # Album
         self.album = album
-        # The album artist.
+        # AlbumArtist
         self.album_artist = album_artist
-        # The artist.
+        # Artist
         self.artist = artist
-        # The composer.
+        # Composer
         self.composer = composer
-        # In most cases, you can leave this parameter empty. The Multipurpose Internet Mail Extensions (MIME) type of the file.
+        # ContentType
         self.content_type = content_type
-        # The custom ID of the file. This parameter is optional. When the metadata of the file is indexed into the dataset, the custom ID is stored as the data attribute. You can map the custom ID to other data in your business system. You can configure this parameter based on your business requirements. For example, you can associate a URI with an ID in your business system. We recommend that you set this parameter to a unique value.
-        # 
-        # This parameter supports prefix searches and sorting during queries. For more information, see [Supported fields and operators](https://help.aliyun.com/document_detail/252856.html).
+        # CustomId
         self.custom_id = custom_id
-        # The custom labels of the file. This parameter is optional. The parameter stores custom key-value labels, which can be used to filter data. For more information, see [Supported fields and operators](https://help.aliyun.com/document_detail/252856.html).
+        # CustomLabels
         self.custom_labels = custom_labels
-        # This parameter is optional. The persons. This parameter is used to remove a face from a face group or modify a face group. For more information, see [Face clustering](https://help.aliyun.com/document_detail/477175.html).
-        # 
-        # >  This parameter takes effect only for the UpdateFileMeta or BatchUpdateFileMeta operation.
+        # Figures
         self.figures = figures
-        # The file hash. In most cases, you can leave this parameter empty. This parameter is required only when the URI parameter specifies a file in Photo and Drive Service.
+        # FileHash
         self.file_hash = file_hash
-        # The intelligent labels.
+        # Labels
         self.labels = labels
-        # The GPS latitude and longitude information.
+        # LatLong
         self.lat_long = lat_long
-        # In most cases, you can leave this parameter empty. The media type of the file.
-        # 
-        # Enumerated values:
-        # 
-        # *   image
-        # *   other
-        # *   document
-        # *   archive
-        # *   video
-        # *   audio
+        # MediaType
         self.media_type = media_type
-        # The path of the OSS object. In most cases, you can leave this parameter empty. You can specify this parameter only if the URI parameter specifies a file in Photo and Drive Service.
+        # OSSURI
         self.ossuri = ossuri
-        # The performer.
+        # Performer
         self.performer = performer
-        # The time when the image was taken.
+        # ProduceTime
         self.produce_time = produce_time
-        # The file title.
+        # Title
         self.title = title
-        # The URI of the file for which you want to create or update an index in the request. This parameter is required. The URI can represent an object in Object Storage Service (OSS) or a file in Photo and Drive Service.
-        # 
-        # The OSS URI must be in the oss://${Bucket}/${Object} format. `${Bucket}` specifies the name of the OSS bucket that is in the same region as the current project. `${Object}` specifies the full file path that contains the object name extension.
-        # 
-        # The URI of a file in Photo and Drive Service must be in the `pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}` format.
-        # 
-        # >  URIs that start with HTTP are not supported.
+        # URI
         self.uri = uri
 
     def validate(self):
@@ -240,14 +221,11 @@ class InputFileFigures(DaraModel):
         figure_id: str = None,
         figure_type: str = None,
     ):
-        # The ID of the face cluster. The following IDs of special face clusters are reserved:
-        # 
-        # *   figure-cluster-id-independent: indicates that the face does not belong to any face cluster. The face may be added to a face cluster in subsequent face clustering tasks after new images are added to the dataset.
-        # *   figure-cluster-id-unavailable: indicates that the face has not been included in a face clustering task since a new image was added to the dataset.
+        # FigureClusterId
         self.figure_cluster_id = figure_cluster_id
-        # The person ID.
+        # FigureId
         self.figure_id = figure_id
-        # The figure type. Set this parameter to `face`.
+        # FigureType
         self.figure_type = figure_type
 
     def validate(self):

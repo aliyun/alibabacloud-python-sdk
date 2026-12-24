@@ -10,9 +10,7 @@ class VideoReadKeywordOption(DaraModel):
         count: int = None,
         extract: bool = None,
     ):
-        # The number of keywords. Valid values: 0 to 10.
         self.count = count
-        # Specifies whether to fetch keywords.
         self.extract = extract
 
     def validate(self):

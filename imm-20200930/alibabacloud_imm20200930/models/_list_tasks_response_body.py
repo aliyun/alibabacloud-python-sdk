@@ -16,17 +16,17 @@ class ListTasksResponseBody(DaraModel):
         request_id: str = None,
         tasks: List[main_models.TaskInfo] = None,
     ):
-        # The length of the returned result list.
+        # The number of tasks returned in the current request.
         self.max_results = max_results
-        # The pagination token. The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. This parameter has a value only when not all results are returned.
+        # The pagination token. If the total number of tasks exceeds the value of MaxResults, you can use this token to retrieve the remaining tasks. This parameter is returned only when not all tasks that meet the conditions are returned.
         # 
-        # You can specify the value of the NextToken parameter in the next request to list remaining results.
+        # Pass this value as the NextToken parameter in the next request to retrieve the remaining tasks.
         self.next_token = next_token
         # The name of the project.
         self.project_name = project_name
         # The request ID.
         self.request_id = request_id
-        # The tasks.
+        # The list of tasks.
         self.tasks = tasks
 
     def validate(self):

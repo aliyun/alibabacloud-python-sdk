@@ -25,19 +25,19 @@ class GetVideoModerationResultResponseBody(DaraModel):
     ):
         # The task error code.
         self.code = code
-        # The time when the task ended. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+        # The task end time. Format: ISO 8601 UTC timestamp (millisecond precision).
         self.end_time = end_time
         # The event ID.
         self.event_id = event_id
         # The task error message.
         self.message = message
-        # The content moderation details.
+        # The moderation details.
         self.moderation_result = moderation_result
         # The project name.
         self.project_name = project_name
         # The request ID.
         self.request_id = request_id
-        # The time when the task started. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+        # The task start time. Format: ISO 8601 UTC timestamp (millisecond precision).
         self.start_time = start_time
         # The task status. Valid values:
         # 
@@ -49,7 +49,7 @@ class GetVideoModerationResultResponseBody(DaraModel):
         self.task_id = task_id
         # The task type.
         self.task_type = task_type
-        # The custom user data.
+        # The user-defined data.
         self.user_data = user_data
 
     def validate(self):
@@ -150,15 +150,15 @@ class GetVideoModerationResultResponseBodyModerationResult(DaraModel):
     ):
         # The category list.
         self.categories = categories
-        # The frame-related information for video and animated image moderation.
+        # The information about the frames detected in the video or animated image.
         self.frames = frames
-        # The moderation result suggestion. Valid values:
+        # The moderation suggestion. Valid values:
         # 
-        # - **block**: Violation detected.
-        # - **review**: Suspected violation.
-        # - **pass**: Passed.
+        # - **block**: Non-compliant.
+        # - **review**: Suspected.
+        # - **pass**: Compliant.
         self.suggestion = suggestion
-        # The file URI. The storage address of the OSS file. The address follows the format `oss://${bucketname}/${objectname}`, where `bucketname` is the name of an OSS bucket in the same region as the current project, and `objectname` is the file path.
+        # The file URI. The storage address of the OSS file. The address format is `oss://${bucketname}/${objectname}`, where `bucketname` is the name of the OSS bucket that resides in the same region as the current project, and `objectname` is the file path.
         self.uri = uri
 
     def validate(self):
@@ -207,9 +207,9 @@ class GetVideoModerationResultResponseBodyModerationResultFrames(DaraModel):
         block_frames: List[main_models.GetVideoModerationResultResponseBodyModerationResultFramesBlockFrames] = None,
         total_count: int = None,
     ):
-        # The frames that contain violations.
+        # The non-compliant frames.
         self.block_frames = block_frames
-        # The total number of frames inspected.
+        # The total number of detected frames.
         self.total_count = total_count
 
     def validate(self):
@@ -255,9 +255,9 @@ class GetVideoModerationResultResponseBodyModerationResultFramesBlockFrames(Dara
     ):
         # The violation label.
         self.label = label
-        # The offset of the frame.
+        # The frame offset.
         self.offset = offset
-        # The confidence score of the violation.
+        # The confidence level of the violation.
         self.rate = rate
 
     def validate(self):

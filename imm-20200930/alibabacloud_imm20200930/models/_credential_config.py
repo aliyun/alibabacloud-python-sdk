@@ -14,11 +14,11 @@ class CredentialConfig(DaraModel):
         policy: str = None,
         service_role: str = None,
     ):
-        # The authorization chains. All roles in the array must have the `sts:AssumeRole` permission. You need to only grant other permissions, such as read and write permissions on OSS, to the last role in the array. You can grant permissions in the RAM console.
+        # The list of authorization chains. All roles in the array must be granted the `sts:AssumeRole` permission. Only the last role in the array requires additional permissions for actual access, such as read and write permissions on OSS. You can grant permissions in the Resource Access Management (RAM) console.
         self.chain = chain
-        # The policy that is attached to the role specified by the ServiceRole parameter. For example, the policy allows access to OSS. This parameter is optional.
+        # The access policy required for the role specified by the ServiceRole parameter, such as a policy that allows access to OSS. This parameter is optional.
         self.policy = policy
-        # The service role in the account that is used to call an IMM API operation. The role must have the `sts:AssumeRole` permission. You can configure permissions for the role in the Resource Access Management (RAM) console.
+        # The service role. The account that calls the IMM API operation must create a role that has the `sts:AssumeRole` permission. You can configure the role in the Resource Access Management (RAM) console.
         self.service_role = service_role
 
     def validate(self):
@@ -68,14 +68,13 @@ class CredentialConfigChain(DaraModel):
         role: str = None,
         role_type: str = None,
     ):
-        # The ID of the account that you use to grant permissions.
+        # The ID of the account that provides authorization.
         self.assume_role_for = assume_role_for
-        # The RAM role that can be assumed.
+        # The RAM role that is allowed to be assumed.
         self.role = role
         # The role type. Valid values:
-        # 
-        # *   user: Alibaba Cloud account.
-        # *   service: Alibaba Cloud service.
+        # - user: Alibaba Cloud account.
+        # - service: Alibaba Cloud service.
         self.role_type = role_type
 
     def validate(self):

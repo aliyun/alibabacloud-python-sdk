@@ -11,11 +11,8 @@ class DatasetTaskStatus(DaraModel):
         start_time: str = None,
         status: str = None,
     ):
-        # The time of the last completion.
         self.last_succeeded_time = last_succeeded_time
-        # The start time of the task.
         self.start_time = start_time
-        # The status of the task.
         self.status = status
 
     def validate(self):

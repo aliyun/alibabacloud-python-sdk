@@ -114,7 +114,7 @@ class GenerateWebofficeTokenRequest(DaraModel):
         self.source_uri = source_uri
         # The user information. You can pass in user information from the business side, and the WebOffice page displays this information.
         # 
-        # The system distinguishes different users by User.Id. User.Name is used only for frontend display. If User.Id is not specified, the backend automatically generates a random ID. Users with different IDs are treated as different principals and cannot modify or delete each other\\"s comments.
+        # The system distinguishes different users by User.Id. User.Name is used only for frontend display. If User.Id is not specified, the backend automatically generates a random ID. Users with different IDs are treated as different principals and cannot modify or delete each other\"s comments.
         # 
         # The default format is: Unknown_RandomString. If User.Id is not specified, the user information is displayed as "Unknown" by default.
         self.user = user

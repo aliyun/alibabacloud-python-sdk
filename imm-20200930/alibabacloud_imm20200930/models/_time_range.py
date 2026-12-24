@@ -10,9 +10,9 @@ class TimeRange(DaraModel):
         end: str = None,
         start: str = None,
     ):
-        # The end time.
+        # end time
         self.end = end
-        # The start time.
+        # start time
         self.start = start
 
     def validate(self):

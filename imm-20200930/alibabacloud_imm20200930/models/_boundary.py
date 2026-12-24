@@ -16,17 +16,15 @@ class Boundary(DaraModel):
         top: int = None,
         width: int = None,
     ):
-        # The height. Unit: pixel.
+        # Height
         self.height = height
-        # The distance from the X-coordinate of the vertex to the left edge.
+        # Left
         self.left = left
-        # The polygon formed by a number of points. This parameter takes effect only when the boundary describes a polygon rather than a rectangle.
-        # 
-        # >  This parameter is mutually exclusive to the following parameters that form a rectangle: Width, Height, Left, and Top. A boundary describes only a rectangle or a polygon.
+        # The polygon coordinate list.
         self.polygon = polygon
-        # The distance from the Y-coordinate of the vertex to the top.
+        # Top
         self.top = top
-        # The width. Unit: pixel.
+        # Width
         self.width = width
 
     def validate(self):

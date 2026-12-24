@@ -16,15 +16,15 @@ class ClusterForReq(DaraModel):
         name: str = None,
         object_id: str = None,
     ):
-        # The cover.
+        # The cover information object.
         self.cover = cover
         # The custom ID.
         self.custom_id = custom_id
         # The custom labels.
         self.custom_labels = custom_labels
-        # The name of the cluster.
+        # The group name.
         self.name = name
-        # The ID of the cluster.
+        # The group object ID.
         self.object_id = object_id
 
     def validate(self):
@@ -78,7 +78,7 @@ class ClusterForReqCover(DaraModel):
         self,
         figures: List[main_models.ClusterForReqCoverFigures] = None,
     ):
-        # The persons.
+        # The list of figures.
         self.figures = figures
 
     def validate(self):
@@ -116,7 +116,7 @@ class ClusterForReqCoverFigures(DaraModel):
         self,
         figure_id: str = None,
     ):
-        # The person ID.
+        # The figure object ID.
         self.figure_id = figure_id
 
     def validate(self):

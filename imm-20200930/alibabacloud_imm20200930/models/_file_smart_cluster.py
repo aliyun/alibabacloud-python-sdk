@@ -10,9 +10,7 @@ class FileSmartCluster(DaraModel):
         similarity: float = None,
         smart_cluster_id: str = None,
     ):
-        # Similarity
         self.similarity = similarity
-        # SmartClusterId
         self.smart_cluster_id = smart_cluster_id
 
     def validate(self):

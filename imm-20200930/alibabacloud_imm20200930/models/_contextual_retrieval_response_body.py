@@ -13,9 +13,9 @@ class ContextualRetrievalResponseBody(DaraModel):
         request_id: str = None,
         results: List[main_models.File] = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The list of retrieved files. The document-related structural content is included in File.Elements.
+        # The list of retrieved files. The structural content related to the document is included in File.Elements.
         self.results = results
 
     def validate(self):

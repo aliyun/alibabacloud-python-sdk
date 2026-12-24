@@ -23,7 +23,7 @@ class Address(DaraModel):
         self.country = country
         # The district.
         self.district = district
-        # The BCP 47 language code.
+        # The language, in BCP 47 format.
         self.language = language
         # The province.
         self.province = province

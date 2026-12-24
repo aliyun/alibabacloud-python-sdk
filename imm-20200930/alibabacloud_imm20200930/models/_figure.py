@@ -35,61 +35,56 @@ class Figure(DaraModel):
         mouth_confidence: float = None,
         sharpness: float = None,
     ):
-        # The age.
+        # Age
         self.age = age
-        # The age standard deviation.
+        # AgeSD
         self.age_sd = age_sd
-        # The face attractiveness score. A higher score indicates greater attractiveness. Valid values: 0 to 1.
+        # Attractive
         self.attractive = attractive
-        # Indicates whether the person has a beard.
+        # Beard
         self.beard = beard
-        # The confidence score for whether the person has a beard. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+        # BeardConfidence
         self.beard_confidence = beard_confidence
-        # The face boundary information.
+        # Boundary
         self.boundary = boundary
-        # The emotion.
+        # Emotion
         self.emotion = emotion
-        # The emotion confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+        # EmotionConfidence
         self.emotion_confidence = emotion_confidence
-        # The face quality score, which evaluates whether the image quality is suitable for face recognition. A higher score indicates better quality. Valid values: 0 to 1.
+        # FaceQuality
         self.face_quality = face_quality
-        # The clustering confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+        # FigureClusterConfidence
         self.figure_cluster_confidence = figure_cluster_confidence
-        # The figure cluster ID. The following reserved special cluster ID names are included:
-        # 
-        # - figure-cluster-id-independent: The face does not currently belong to any suitable group. After new images are added to the dataset and face clustering is performed, the face may be assigned to a group.
-        # 
-        # - figure-cluster-id-unavailable: The face has not been clustered yet. This means that after new images were added to the dataset, face clustering has not been performed.
+        # FigureClusterId
         self.figure_cluster_id = figure_cluster_id
-        # The confidence score of the figure object. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+        # FigureConfidence
         self.figure_confidence = figure_confidence
-        # The ID of the figure object.
+        # FigureId
         self.figure_id = figure_id
-        # The figure type.
+        # FigureType
         self.figure_type = figure_type
-        # The gender.
+        # Gender
         self.gender = gender
-        # The gender confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+        # GenderConfidence
         self.gender_confidence = gender_confidence
-        # Indicates whether the person is wearing glasses.
+        # Glasses
         self.glasses = glasses
-        # The confidence score for whether the person is wearing glasses. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+        # GlassesConfidence
         self.glasses_confidence = glasses_confidence
-        # Indicates whether the person is wearing a hat.
+        # Hat
         self.hat = hat
-        # The confidence score for whether the person is wearing a hat. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+        # HatConfidence
         self.hat_confidence = hat_confidence
-        # The head pose information.
         self.head_pose = head_pose
-        # Indicates whether the person is wearing a mask.
+        # Mask
         self.mask = mask
-        # The confidence score for whether the person is wearing a mask. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+        # MaskConfidence
         self.mask_confidence = mask_confidence
-        # Indicates whether the mouth is open.
+        # Mouth
         self.mouth = mouth
-        # The confidence score for whether the mouth is open. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+        # MouthConfidence
         self.mouth_confidence = mouth_confidence
-        # The sharpness score. A higher score indicates a clearer face. Valid values: 0 to 1.
+        # Sharpness
         self.sharpness = sharpness
 
     def validate(self):

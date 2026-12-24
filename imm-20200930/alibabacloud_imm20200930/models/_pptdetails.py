@@ -11,11 +11,8 @@ class PPTDetails(DaraModel):
         pptshot_index: int = None,
         start_time: int = None,
     ):
-        # The image path of the PPT frame capture.
         self.image_path = image_path
-        # The index of the PPT frame capture.
         self.pptshot_index = pptshot_index
-        # The time in the video.
         self.start_time = start_time
 
     def validate(self):

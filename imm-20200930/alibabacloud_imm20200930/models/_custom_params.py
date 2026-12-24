@@ -13,9 +13,7 @@ class CustomParams(DaraModel):
         name: str = None,
         properties: List[main_models.Property] = None,
     ):
-        # The name of the parameter.
         self.name = name
-        # The properties.
         self.properties = properties
 
     def validate(self):

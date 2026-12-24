@@ -15,33 +15,34 @@ class QuerySimilarImageClustersRequest(DaraModel):
         project_name: str = None,
         sort: str = None,
     ):
-        # The custom tags, which are used to filter tasks.
+        # The custom labels used to filter tasks.
         self.custom_labels = custom_labels
-        # The name of the dataset. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
+        # The name of the dataset. For more information about how to obtain the dataset name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
         # 
         # This parameter is required.
         self.dataset_name = dataset_name
-        # The number of entries per page. Value range: 0 to 100. Default value: 100.
+        # The maximum number of clusters to return. Valid values: (0, 100]. Default value: 100.
         self.max_results = max_results
         # The pagination token.
         # 
-        # If the total number of clusters is greater than the value of MaxResults, you must specify this parameter. The next call to the operation returns results lexicographically after the NextToken parameter value.
+        # If the total number of files exceeds the value of MaxResults, this token is used for pagination. The system returns the list of file information in lexicographical order starting from NextToken.
         # 
-        # >  The first time you call this operation in a query, set this parameter to null.
+        # > Set this parameter to empty when you call this operation for the first time in a query.
         self.next_token = next_token
-        # The sorting order. Valid values:
+        # The sort order. Valid values:
         # 
-        # *   asc: ascending order.
-        # *   desc: descending order. This is the default value.
+        # - asc: ascending order.
+        # - desc: descending order. This is the default value.
         self.order = order
-        # The name of the project. For more information, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
+        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The sorting field.
+        # The field by which to sort the results. Valid values:
         # 
-        # *   CreateTime: the time when the clusters were created.
-        # *   UpdateTime: the time when the clusters were updated. This is the default value.
+        # - CreateTime: the creation time of the cluster.
+        # 
+        # - UpdateTime: the update time of the cluster. This is the default value.
         self.sort = sort
 
     def validate(self):

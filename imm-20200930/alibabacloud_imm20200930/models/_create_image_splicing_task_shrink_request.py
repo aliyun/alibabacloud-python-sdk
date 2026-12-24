@@ -75,7 +75,7 @@ class CreateImageSplicingTaskShrinkRequest(DaraModel):
         self.tags_shrink = tags_shrink
         # The OSS URI where the output image is stored.
         # 
-        # The URI must be in the oss\\://${bucketname}/${objectname} format. ${bucketname} is the name of the OSS bucket that is in the same region as the project. ${objectname} is the path of the file, including the file name.
+        # The URI must be in the oss\://${bucketname}/${objectname} format. ${bucketname} is the name of the OSS bucket that is in the same region as the project. ${objectname} is the path of the file, including the file name.
         # 
         # This parameter is required.
         self.target_uri = target_uri

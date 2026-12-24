@@ -17,29 +17,29 @@ class CreateTriggerRequest(DaraModel):
         service_role: str = None,
         tags: Dict[str, Any] = None,
     ):
-        # A list of data processing templates.
+        # The list of processing templates.
         # 
         # This parameter is required.
         self.actions = actions
-        # The data source configuration.
+        # The input datasource config.
         # 
         # This parameter is required.
         self.input = input
-        # The notification recipient. Various message intermediaries are supported. For details about the message format, see Asynchronous notification message. Choose one of the following methods to receive messages:
+        # The Notification Recipient. Multiple message middleware services are supported. For details about the message format, see Asynchronous notification message format. Select one of the following methods to accept messages:
         # 
-        # Activate and connect to EventBridge in the same region as Intelligent Media Management (IMM) to receive task notifications. For more information, see IMM events. Activate Message Service (MNS) in the same region as IMM and configure a subscription.
+        # Activate and integrate the EventBridge event bus service in the same region as Intelligent Media Management (IMM) to promptly obtain node information notifications. For more information, see IMM events. Activate Message Service (MNS) in the same region as IMM and subscribe.
         self.notification = notification
-        # The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The service role that grants Intelligent Media Management (IMM) permissions to access other cloud resources, such as Object Storage Service (OSS). The default value is AliyunIMMBatchTriggerRole.
+        # The service role that grants IMM the permissions to access other cloud resources such as OSS. Default value: AliyunIMMBatchTriggerRole.
         # 
-        # To use a custom service role, create a service role and grant permissions to the role in the Resource Access Management (RAM) console. For more information, see [Create a service role](https://help.aliyun.com/document_detail/116800.html) and [Grant permissions to a RAM role](https://help.aliyun.com/document_detail/116147.html).
+        # To use a custom service role, you can create a standard service role in the Resource Access Management (RAM) console and grant permissions to the role. For more information, see [Create a standard service role](https://help.aliyun.com/document_detail/116800.html) and [Grant permissions to a RAM role](https://help.aliyun.com/document_detail/116147.html).
         # 
         # This parameter is required.
         self.service_role = service_role
-        # Custom tags used to search and filter asynchronous tasks.
+        # The custom tags used to search and filter asynchronous tasks.
         self.tags = tags
 
     def validate(self):
@@ -111,7 +111,7 @@ class CreateTriggerRequestNotification(DaraModel):
         self,
         mns: main_models.MNS = None,
     ):
-        # The parameter object for MNS notifications.
+        # The MNS notification parameter object.
         self.mns = mns
 
     def validate(self):
@@ -143,13 +143,13 @@ class CreateTriggerRequestActions(DaraModel):
         name: str = None,
         parameters: List[str] = None,
     ):
-        # The fast-fail policy configuration.
+        # The configuration of the fast-fail execution policy.
         self.fast_fail_policy = fast_fail_policy
         # The name of the template.
         # 
         # This parameter is required.
         self.name = name
-        # A list of template parameters.
+        # The list of template parameters.
         self.parameters = parameters
 
     def validate(self):

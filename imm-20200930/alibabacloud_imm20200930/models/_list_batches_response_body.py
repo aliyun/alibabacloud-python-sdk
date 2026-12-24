@@ -14,11 +14,11 @@ class ListBatchesResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The batch processing tasks.
+        # The list of batch tasks.
         self.batches = batches
         # The pagination token.
-        # 
-        # The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. The next call to the operation returns results lexicographically after the NextToken parameter value.
+        # If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from the NextToken value.
+        # Leave this parameter empty when you call this operation for the first time.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

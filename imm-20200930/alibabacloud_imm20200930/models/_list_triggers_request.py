@@ -15,39 +15,40 @@ class ListTriggersRequest(DaraModel):
         state: str = None,
         tag_selector: str = None,
     ):
-        # The maximum number of entries to return. Valid values: 0 to 100.
+        # The maximum number of files to return. Valid values: 0 to 100.
         # 
-        # Default value: 100.
+        # If this parameter is not specified or is set to 0, the default value is 100.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results.
+        # The pagination token.
         # 
-        # If the total number of triggers is greater than the value of MaxResults, you must specify NextToken.
+        # If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from NextToken.
         # 
-        # You do not need to specify this parameter for the first request.
+        # Leave this parameter empty when you call this operation for the first time.
         self.next_token = next_token
-        # The sort order. Default value: DESC.
+        # The sort order. Default value: DESC. Valid values:
         # 
-        # *   ASC (default): ascending order.
-        # *   DESC: descending order.
+        # - ASC: Ascending order.
+        # - DESC: Descending order.
         self.order = order
-        # The name of the project. You can obtain the name of the project from the response of the [CreateProject](https://help.aliyun.com/document_detail/478153.html) operation.
+        # The name of the project. For information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
         # The sort field. Valid values:
         # 
-        # *   CreateTime: the point in time when the trigger is created.
-        # *   UpdateTime: the most recent point in time when the trigger is updated.
-        self.sort = sort
-        # The status of the trigger. Valid values:
+        # - CreateTime: Sorts by task creation time.
         # 
-        # *   Ready: The trigger is ready.
-        # *   Running: The trigger is running.
-        # *   Failed: The trigger failed and cannot be automatically recovered.
-        # *   Suspended: The trigger is suspended.
-        # *   Succeeded: The trigger is complete.
+        # - UpdateTime: Sorts by task update time.
+        self.sort = sort
+        # The task status. Valid values:
+        # 
+        # - Ready: The task is ready. Newly created tasks are in the Ready state.
+        # - Running: The task is running. This is the normal state of a running task.
+        # - Failed: The task failed. An error occurred during task execution and the task cannot be automatically recovered.
+        # - Suspended: The task is suspended.
+        # - Succeeded: The task is completed.
         self.state = state
-        # The custom tag. You can specify this parameter only if you specified Tags when you called the CreateTrigger operation.
+        # The custom task tags. If you specified the Tags parameter when creating a task, you can use this parameter to search for the task.
         self.tag_selector = tag_selector
 
     def validate(self):

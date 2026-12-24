@@ -36,7 +36,7 @@ class QueryFigureClustersShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The field used for sorting. By default, this parameter is left empty, which indicates that the results are sorted by cluster ID.
+        # The field by which to sort. By default, this parameter is empty, which indicates that the results are sorted by cluster ID.
         self.sort = sort
         # The time range during which the face clusters were updated.
         self.update_time_range_shrink = update_time_range_shrink

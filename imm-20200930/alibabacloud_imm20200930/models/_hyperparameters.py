@@ -19,25 +19,15 @@ class Hyperparameters(DaraModel):
         optimization: main_models.Optimization = None,
         schedule: main_models.Schedule = None,
     ):
-        # The frequency at which the model configuration is saved. If you set this parameter to 1, model configuration is saved every epoch.
         self.backup_interval = backup_interval
-        # The batch size for model training.
         self.batch_size = batch_size
-        # The number of threads used to read the training data.
         self.data_loader_workers = data_loader_workers
-        # The custom parameters for model training.
-        # 
         # This parameter is required.
         self.evaluator = evaluator
-        # The image size. The array contains the width and height of the image.
-        # 
         # This parameter is required.
         self.input_size = input_size
-        # The number of epochs.
         self.max_epoch = max_epoch
-        # The optimization algorithm.
         self.optimization = optimization
-        # The learning rate scheduler.
         self.schedule = schedule
 
     def validate(self):

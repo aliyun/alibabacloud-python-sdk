@@ -13,19 +13,19 @@ class UpdateBatchShrinkRequest(DaraModel):
         project_name: str = None,
         tags_shrink: str = None,
     ):
-        # A list of data processing templates.
+        # The list of processing templates.
         self.actions_shrink = actions_shrink
-        # The ID of the batch processing task. For more information, see [Create a batch processing task](https://help.aliyun.com/document_detail/606694.html).
+        # The ID of the batch task. For more information about how to obtain the batch task ID, see [Create a batch task](https://help.aliyun.com/document_detail/606694.html).
         # 
         # This parameter is required.
         self.id = id
-        # The data source configuration.
+        # The input datasource config.
         self.input_shrink = input_shrink
-        # The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+        # The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
-        # Custom tags used to search for and filter asynchronous tasks.
+        # The custom tags used to search and filter asynchronous tasks.
         self.tags_shrink = tags_shrink
 
     def validate(self):

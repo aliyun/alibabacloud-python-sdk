@@ -11,7 +11,7 @@ class CreateBindingResponseBody(DaraModel):
         binding: main_models.Binding = None,
         request_id: str = None,
     ):
-        # The information about the binding.
+        # The binding information.
         self.binding = binding
         # The request ID.
         self.request_id = request_id

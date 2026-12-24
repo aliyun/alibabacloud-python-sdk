@@ -13,13 +13,13 @@ class OCRContents(DaraModel):
         contents: str = None,
         language: str = None,
     ):
-        # The boundary information.
+        # The boundary.
         self.boundary = boundary
-        # The confidence level of the content. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+        # The confidence level of the text. Valid values range from 0 (lowest confidence) to 1 (highest confidence).
         self.confidence = confidence
-        # The content.
+        # The text content.
         self.contents = contents
-        # The BCP 47 language code. This parameter is not supported in the current version.
+        # The language in BCP 47 format. This parameter is not supported in the current version.
         self.language = language
 
     def validate(self):

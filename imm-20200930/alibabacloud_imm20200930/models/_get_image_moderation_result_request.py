@@ -11,15 +11,15 @@ class GetImageModerationResultRequest(DaraModel):
         task_id: str = None,
         task_type: str = None,
     ):
-        # The project name.
+        # The name of the project.
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The task ID.
+        # The ID of the task.
         # 
         # This parameter is required.
         self.task_id = task_id
-        # The task type.
+        # The type of the task.
         # 
         # This parameter is required.
         self.task_type = task_type

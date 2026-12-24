@@ -20,29 +20,17 @@ class Message(DaraModel):
         tone: str = None,
         topic: str = None,
     ):
-        # Assistant type.
         self.assistant_type = assistant_type
-        # The content of the question.
         self.content = content
-        # The time when the message was created.
         self.create_time = create_time
-        # The dataset that the answer references to.
         self.dataset_name = dataset_name
-        # The language of the answer.
         self.language = language
-        # Indicates whether the message is a regenerated answer.
         self.regenerate = regenerate
-        # The answer.
         self.reply = reply
-        # Rate
         self.score = score
-        # The URI of the source file from which the answer was generated.
         self.source_uri = source_uri
-        # The compliance check results. Valid values: pass block
         self.suggestion = suggestion
-        # The tone of the answer.
         self.tone = tone
-        # The topic in the question.
         self.topic = topic
 
     def validate(self):

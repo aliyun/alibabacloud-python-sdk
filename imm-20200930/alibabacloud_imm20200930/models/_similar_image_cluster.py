@@ -18,13 +18,13 @@ class SimilarImageCluster(DaraModel):
     ):
         # The creation time.
         self.create_time = create_time
-        # The custom tag.
+        # The custom labels.
         self.custom_labels = custom_labels
-        # The similar images.
+        # The list of similar image files.
         self.files = files
-        # The ID of the cluster.
+        # The similar image classification ID.
         self.object_id = object_id
-        # The time when the cluster was updated.
+        # The update time.
         self.update_time = update_time
 
     def validate(self):

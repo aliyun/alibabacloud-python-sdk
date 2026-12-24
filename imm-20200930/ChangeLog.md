@@ -1,3 +1,6 @@
+2026-12-24 Version: 5.0.4
+- Generated python 2020-09-30 for imm.
+
 2026-10-08 Version: 5.0.2
 - Update API CreateHighlightTask: add request parameters Output.TargetDuration.
 

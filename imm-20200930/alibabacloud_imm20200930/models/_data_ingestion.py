@@ -24,41 +24,36 @@ class DataIngestion(DaraModel):
         tags: Dict[str, Any] = None,
         update_time: str = None,
     ):
-        # A list of processing templates.
+        # The list of processing templates.
         self.actions = actions
-        # The time when the task was created.
+        # The task creation time.
         self.create_time = create_time
         # The error message.
         self.error = error
-        # The unique ID of the data ingestion.
+        # The unique identifier of the data import.
         self.id = id
         # The data source information.
         self.input = input
         # The task execution position.
         self.marker = marker
-        # The notification for task completion.
+        # The task completion notification.
         self.notification = notification
-        # The scanning phase.
+        # The scan phase.
         self.phase = phase
         # The service authorization role.
         self.service_role = service_role
-        # The state of the batch processing task:
-        # 
+        # The batch task status. Valid values:
         # - Ready: The task is ready. A newly created task is in the Ready state.
-        # 
-        # - Running: The task is running. This is the state of a task that is executing normally.
-        # 
-        # - Failed: The task failed. An error occurred during task execution, and the task cannot be automatically recovered.
-        # 
-        # - Suspended: The task is paused.
-        # 
-        # - Succeeded: The task is complete.
+        # - Running: The task is running. This is the normal execution state.
+        # - Failed: The task failed. An error occurred during task execution and the task cannot be automatically recovered.
+        # - Suspended: The task is suspended.
+        # - Succeeded: The task is completed.
         self.state = state
         # The statistics information.
         self.statistic = statistic
         # The task tags.
         self.tags = tags
-        # The time when the task was last updated.
+        # The task update time.
         self.update_time = update_time
 
     def validate(self):
@@ -224,7 +219,7 @@ class DataIngestionNotification(DaraModel):
         rocket_mq: main_models.RocketMQ = None,
         topic: str = None,
     ):
-        # The MNS Endpoint.
+        # The MNS endpoint.
         self.endpoint = endpoint
         # MNS
         self.mns = mns
@@ -283,7 +278,7 @@ class DataIngestionActions(DaraModel):
         name: str = None,
         parameters: List[str] = None,
     ):
-        # The configuration of the fast-fail policy for data processing.
+        # The fast-fail policy configuration for data processing.
         self.fast_fail_policy = fast_fail_policy
         # The template name.
         self.name = name

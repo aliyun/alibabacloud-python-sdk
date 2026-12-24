@@ -10,11 +10,11 @@ class SuspendTriggerRequest(DaraModel):
         id: str = None,
         project_name: str = None,
     ):
-        # The ID of the trigger.[](~~479912~~)
+        # The data integration ID. For more information, see [Create a trigger](https://help.aliyun.com/document_detail/479912.html).
         # 
         # This parameter is required.
         self.id = id
-        # The name of the project.[](~~478153~~)
+        # The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         # 
         # This parameter is required.
         self.project_name = project_name
