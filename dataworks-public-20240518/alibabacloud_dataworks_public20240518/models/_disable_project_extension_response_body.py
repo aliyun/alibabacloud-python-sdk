@@ -9,7 +9,7 @@ class DisableProjectExtensionResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
-        # The request ID of the operation. The operation does not return the extension list. You can call ListEnabledExtensionsForProject to query the result.
+        # The request ID of the operation. This operation does not return the extension list. You can call ListEnabledExtensionsForProject to verify the result.
         self.request_id = request_id
 
     def validate(self):

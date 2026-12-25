@@ -12,11 +12,11 @@ class UpdateIDEEventResultRequest(DaraModel):
         extension_code: str = None,
         message_id: str = None,
     ):
-        # The check status of the extension for the current extension point event. Valid values:
+        # The result of the extension\"s check of the current extension point event. Valid values:
         # 
-        # - OK: The extension passes the check for the current extension point event.
-        # - FAIL: The extension fails the check for the current extension point event. You must view and handle the error promptly to avoid affecting the normal execution of subsequent programs.
-        # - WARN: The extension passes the check for the current extension point event, but a warning is generated.
+        # - OK: The event passes the extension\"s check.
+        # - FAIL: The event fails the extension\"s check. You must view and handle the error promptly to avoid affecting the normal execution of subsequent programs.
+        # - WARN: The event passes the extension\"s check, but a warning is generated.
         self.check_result = check_result
         # The summary information of the check performed by the extension on the current extension point event. This information is displayed on your current development page. When a warning is generated or the check fails, you can use this summary information to quickly locate the cause.
         self.check_result_tip = check_result_tip

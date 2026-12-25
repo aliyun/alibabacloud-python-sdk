@@ -13,7 +13,7 @@ class LoadAgentSessionShrinkRequest(DaraModel):
     ):
         # The ID provided by the requester, which is echoed back as is.
         self.id = id
-        # The JSON-RPC version. The value is always `2.0`.
+        # The JSON-RPC version. Set the value to 2.0.
         self.jsonrpc = jsonrpc
         # The business parameters.
         self.params_shrink = params_shrink

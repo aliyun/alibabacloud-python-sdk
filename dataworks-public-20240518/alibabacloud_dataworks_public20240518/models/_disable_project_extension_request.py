@@ -14,7 +14,7 @@ class DisableProjectExtensionRequest(DaraModel):
         # 
         # This parameter is required.
         self.extension_code = extension_code
-        # The ID of the target workspace. The value is a positive integer. You can view the ID in the workspace list of the DataWorks console.
+        # The ID of the target workspace. The value must be a positive integer. You can view the ID in the workspace list of the DataWorks console.
         # 
         # This parameter is required.
         self.project_id = project_id

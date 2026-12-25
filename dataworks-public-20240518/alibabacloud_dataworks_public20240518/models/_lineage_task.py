@@ -13,11 +13,11 @@ class LineageTask(DaraModel):
         id: str = None,
         type: str = None,
     ):
-        # The task properties.
+        # The properties of the task.
         self.attributes = attributes
         # The task ID.
         self.id = id
-        # The task type.
+        # The type of the task.
         self.type = type
 
     def validate(self):

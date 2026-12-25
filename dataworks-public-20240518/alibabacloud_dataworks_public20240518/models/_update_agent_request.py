@@ -27,7 +27,7 @@ class UpdateAgentRequest(DaraModel):
         visibility: str = None,
         visibility_scope: main_models.UpdateAgentRequestVisibilityScope = None,
     ):
-        # The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.
+        # The list of callable sub-agent references. Non-empty references must refer to agents that are visible to the caller. The agent cannot reference itself or form a call cycle. Omit this parameter if no modification is needed. Do not use an empty array as a general way to retain or clear references.
         self.callable_agents = callable_agents
         # The description of the agent.
         self.description = description
@@ -222,9 +222,9 @@ class UpdateAgentRequestVisibilityScope(DaraModel):
         project_ids: List[str] = None,
         user_ids: List[str] = None,
     ):
-        # The list of visible project IDs. This parameter takes effect only when Visibility is set to `PROJECT`.
+        # The list of IDs of projects to which the agent is visible. This parameter takes effect only when Visibility is set to `PROJECT`.
         self.project_ids = project_ids
-        # The list of visible user IDs. This parameter takes effect only when Visibility is set to USER.
+        # The list of IDs of users to whom the agent is visible. This parameter takes effect only when Visibility is set to USER.
         self.user_ids = user_ids
 
     def validate(self):

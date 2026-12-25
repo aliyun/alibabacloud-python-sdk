@@ -17,35 +17,33 @@ class Catalog(DaraModel):
     ):
         # The comment.
         self.comment = comment
-        # The creation time. The value is a millisecond-level timestamp.
+        # The creation time. The value is a UNIX timestamp. Unit: milliseconds.
         self.create_time = create_time
-        # The ID of the data catalog entity. Currently, the DLF and StarRocks types are supported. For more information, see [Concepts of metadata entities](https://help.aliyun.com/document_detail/2880092.html).
+        # The catalog ID. Currently, only the DLF and StarRocks types are supported. For details, see [description of concepts related to metadata entities.](https://help.aliyun.com/document_detail/2880092.html)
         # 
-        # - For the DLF type, the format is `dlf-catalog::catalog_id`.
+        # *   For the DLF type, the format is `dlf-catalog::catalog_id`.
+        # *   For the starrocks type, the format is `starrocks-catalog:(instance_id|encoded_jdbc_url):catalog_name`.
         # 
-        # - For the StarRocks type, the format is `starrocks-catalog:(instance_id|encoded_jdbc_url):catalog_name`.
-        # 
-        # > Where:  
-        # `catalog_id`: The DLF catalog ID.  
-        # `instance_id`: The instance ID, which is required when the data source is registered in instance mode.  
-        # `encoded_jdbc_url`: the URL-encoded JDBC connection string, which is required when the data source is registered by using a connection string.  
-        # `catalog_name`: the name of the StarRocks catalog.
+        # > \
+        # `catalog_id`: The the DLF catalog ID.\
+        # `instance_id`: The instance ID, required if the data source is registered in instance mode.\
+        # `encoded_jdbc_url`: The URL-encoded JDBC connection string, required if the data source is registered using a connection string.\
+        # `catalog_name`: The StarRocks catalog name.
         self.id = id
-        # The modification time. The value is a millisecond-level timestamp.
+        # The modification time. The value is a UNIX timestamp. Unit: milliseconds.
         self.modify_time = modify_time
-        # The name.
+        # The catalog name.
         self.name = name
-        # The ID of the parent entity.
+        # The parent entity ID.
         # 
-        # - For the DLF type, the format of `ParentMetaEntityId` is `dlf`.
+        # *   For the DLF type, the format of `ParentMetaEntityId` is `dlf`.
+        # *   For the StarRocks type, the format of `ParentMetaEntityId` is `starrocks:(instance_id|encoded_jdbc_url)`.
         # 
-        # - For the StarRocks type, the format of `ParentMetaEntityId` is `starrocks:(instance_id|encoded_jdbc_url)`.
-        # 
-        # > Where:  
-        # `instance_id`: The instance ID, which is required when the data source is registered in instance mode.  
-        # `encoded_jdbc_url`: the URL-encoded JDBC connection string, which is required when the data source is registered by using a connection string.
+        # > \
+        # `instance_id`: The instance ID, required when the data source is registered in instance mode.\
+        # `encoded_jdbc_url`: The URL-encoded JDBC connection string, required if the data source is registered via a connection string.
         self.parent_meta_entity_id = parent_meta_entity_id
-        # The catalog type. The valid values depend on the metadata collector type.
+        # The catalog type. The value of this parameter varies based on the type of the metadata crawler.
         self.type = type
 
     def validate(self):

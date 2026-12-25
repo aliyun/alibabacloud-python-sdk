@@ -13,7 +13,7 @@ class LineageEntity(DaraModel):
         id: str = None,
         name: str = None,
     ):
-        # The other properties.
+        # The additional properties.
         self.attributes = attributes
         # The entity ID.
         self.id = id

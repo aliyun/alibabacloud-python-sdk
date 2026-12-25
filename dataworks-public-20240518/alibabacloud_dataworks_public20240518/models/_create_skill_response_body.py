@@ -81,7 +81,7 @@ class CreateSkillResponseBodySkill(DaraModel):
         self.modifier_id = modifier_id
         # The skill name.
         self.name = name
-        # The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+        # The integer version pointed to by the current publish pointer. This value is empty if the skill has not been published. If PublishImmediately is set to true and the publication succeeds, this value points to the version saved in this request.
         self.published_version = published_version
         # The stable resource identifier of the skill.
         self.skill_id = skill_id
@@ -196,7 +196,7 @@ class CreateSkillResponseBodySkillVisibilityScope(DaraModel):
     ):
         # The list of visible project IDs.
         self.project_ids = project_ids
-        # The list of visible user IDs. This field applies when `Visibility` is set to `USER`.
+        # The list of visible user IDs. This field is returned when Visibility is set to USER.
         self.user_ids = user_ids
 
     def validate(self):

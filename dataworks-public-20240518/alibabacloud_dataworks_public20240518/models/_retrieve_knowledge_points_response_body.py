@@ -16,11 +16,11 @@ class RetrieveKnowledgePointsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business error code. This parameter is omitted if the request is successful. If the request fails, the common error response protocol is followed.
+        # The business error code. This field may be omitted if the request is successful. If the request fails, the common error response protocol is followed.
         self.code = code
-        # The knowledge point summaries, relationship paths, ambiguity candidates, and warnings for the current search.
+        # The knowledge point summaries, relationship paths, candidates for ambiguous matches, and warnings for the current search.
         self.data = data
-        # The human-readable explanation of the business error. This parameter is omitted if the request is successful. When troubleshooting a failure, provide the RequestId as well.
+        # The human-readable explanation of the business error. This field may be omitted if the request is successful. When troubleshooting a failure, provide RequestId as well.
         self.message = message
         # The unique identifier of the request, which can be used to troubleshoot issues.
         self.request_id = request_id
@@ -85,7 +85,7 @@ class RetrieveKnowledgePointsResponseBodyData(DaraModel):
         self.ambiguities = ambiguities
         # The object relationship paths matched in the current search. These paths do not correspond to the Results array by index, and the system does not guarantee that all relationships are exhaustively listed.
         self.paths = paths
-        # The knowledge point summaries returned by unified relevance, with the total count across knowledge bases not exceeding MaxResults. The results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.
+        # Knowledge point summaries ranked using a common relevance measure. The total number of results across knowledge bases does not exceed MaxResults. The results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.
         self.results = results
         # The truncation, scope limitation, or degradation warnings for the current call. Use Code for programmatic judgment, and use Message only for human-readable explanations.
         self.warnings = warnings
@@ -220,11 +220,11 @@ class RetrieveKnowledgePointsResponseBodyDataResults(DaraModel):
         self.expression = expression
         # The explicitly annotated expression dialect of the published definition. This parameter is omitted if no dialect is annotated.
         self.expression_dialect = expression_dialect
-        # The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+        # The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
         self.id = id
         # The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
         self.knowledge_base_id = knowledge_base_id
-        # The semantics context returned when a metric in the knowledge graph is hit. The object can contain the following character string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specifications, such as deduplicate rules and filter conditions). Only fields with values are returned. This object is omitted if no semantics information is active. The retrieved summary may be incomplete. To view details, invoke GetKnowledgePoint by using the KnowledgeBaseId, Type, and Id from the result.
+        # The semantic context returned when a metric in the knowledge graph matches the query. The object can contain the following string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation rules, such as deduplication rules and filter conditions). Only fields with values are returned. This object is omitted if no semantic information is available. The search summary may be incomplete. To view details, call GetKnowledgePoint by using the KnowledgeBaseId, Type, and Id from the result.
         self.semantic_context = semantic_context
         # The download information of the uploaded original documents explicitly associated with the current content. This parameter is omitted if no reliable source is available or if the caller lacks read permissions for the original files. The ability to retrieve a knowledge point does not imply the permission to download the complete original file.
         self.sources = sources
@@ -232,7 +232,7 @@ class RetrieveKnowledgePointsResponseBodyDataResults(DaraModel):
         self.summary = summary
         # The display title of the current knowledge point.
         self.title = title
-        # The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
+        # The category used to retrieve the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
         self.type = type
 
     def validate(self):
@@ -425,13 +425,13 @@ class RetrieveKnowledgePointsResponseBodyDataPathsNodes(DaraModel):
         title: str = None,
         type: str = None,
     ):
-        # The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+        # The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
         self.id = id
         # The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
         self.knowledge_base_id = knowledge_base_id
         # The display title of the current knowledge point.
         self.title = title
-        # The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
+        # The category used to retrieve the knowledge point. Use GRAPH for the current focus objects and graph nodes.
         self.type = type
 
     def validate(self):
@@ -571,13 +571,13 @@ class RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates(DaraModel):
         title: str = None,
         type: str = None,
     ):
-        # The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+        # The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
         self.id = id
         # The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
         self.knowledge_base_id = knowledge_base_id
         # The display title of the current knowledge point.
         self.title = title
-        # The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
+        # The category used to retrieve the knowledge point. Use GRAPH for the current focus objects and graph nodes.
         self.type = type
 
     def validate(self):

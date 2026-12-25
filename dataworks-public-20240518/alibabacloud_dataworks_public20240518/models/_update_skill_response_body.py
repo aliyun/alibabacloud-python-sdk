@@ -69,11 +69,11 @@ class UpdateSkillResponseBodySkill(DaraModel):
         self.creator_id = creator_id
         # The description of the skill.
         self.description = description
-        # The creation time as a timestamp in milliseconds.
+        # The creation time in milliseconds.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_create_time = gmt_create_time
-        # The last modification time as a timestamp in milliseconds.
+        # The last modification time in milliseconds.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_modified_time = gmt_modified_time
@@ -81,7 +81,7 @@ class UpdateSkillResponseBodySkill(DaraModel):
         self.modifier_id = modifier_id
         # The name of the skill.
         self.name = name
-        # The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+        # The integer version pointed to by the current publish pointer. This parameter is empty if the skill has not been published. If PublishImmediately is set to true and the operation succeeds, this parameter points to the version saved in this request.
         self.published_version = published_version
         # The stable resource identifier of the skill.
         self.skill_id = skill_id

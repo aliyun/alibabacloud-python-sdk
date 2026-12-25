@@ -29,7 +29,7 @@ class CreateAgentShrinkRequest(DaraModel):
         self.description = description
         # The display name of the agent.
         self.display_name = display_name
-        # The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+        # The optional workspace environment variables. They take effect for new managed sessions after the agent is published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
         self.env_vars_shrink = env_vars_shrink
         # The list of expert suite references.
         self.expert_suites_shrink = expert_suites_shrink

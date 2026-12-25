@@ -222,7 +222,7 @@ class GetIDEEventDetailResponseBodyEventDetailTableModelColumns(DaraModel):
         self.column_type = column_type
         # The comment of the field.
         self.comment = comment
-        # Specifies whether the field is a partition field. Valid values:
+        # Indicates whether the field is a partition field. Valid values:
         # - true: The field is a partition field.
         # - false: The field is not a partition field.
         self.is_partition_column = is_partition_column
@@ -608,9 +608,9 @@ class GetIDEEventDetailResponseBodyEventDetailCommittedFileNodeConfiguration(Dar
         # 
         # This parameter corresponds to the "Scheduling configuration > Time attributes > Scheduling cycle" setting for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.cycle_type = cycle_type
-        # The IDs of the nodes on which the current file depends. This parameter is used for the Settings of the specific node IDs on which the current file depends when the DependentType parameter settings are set to USER_DEFINE. Separate multiple node IDs with commas (,).
+        # The IDs of the nodes on which the current file depends when DependentType is set to USER_DEFINE. Separate multiple node IDs with commas (,).
         # 
-        # This parameter corresponds to the Settings in "Scheduling Settings > Scheduling dependencies > Cross-epoch dependencies (formerly Previous epoch)" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console) when "Other nodes" is selected for the dependent item.
+        # This parameter corresponds to the settings for "Other nodes" under "Scheduling configuration > Scheduling dependencies > Cross-cycle dependencies (formerly Previous cycle)" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.dependent_node_id_list = dependent_node_id_list
         # The method used to depend on the previous cycle. Valid values:
         # - SELF: The dependent item is the current node.

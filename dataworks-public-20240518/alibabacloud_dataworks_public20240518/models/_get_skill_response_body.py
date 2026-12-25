@@ -84,7 +84,7 @@ class GetSkillResponseBodySkill(DaraModel):
         self.modifier_id = modifier_id
         # **The skill name.**
         self.name = name
-        # The version number of the currently published skill. This field is empty if the skill has not been published. When you query a historical version, this field contains the version number only if that version is currently published. An empty field can also occur for a version that was published in the past.
+        # The current publish pointer. This field is empty if the skill is not published. When querying a historical version, the version number is returned only if the version is still the current publish pointer. This does not mean that the historical version was never published.
         self.published_version = published_version
         # The stable resource identifier of the skill.
         self.skill_id = skill_id

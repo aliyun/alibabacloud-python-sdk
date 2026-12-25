@@ -20,7 +20,7 @@ class GetFileVersionRequest(DaraModel):
         # 
         # This parameter is required.
         self.file_version = file_version
-        # The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner to go to the storage management page and view the ID.
+        # The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner to go to the workspace management page and view the ID.
         self.project_id = project_id
         # The unique identifier of the DataWorks workspace. It is the English identifier displayed when you switch workspaces at the top of the DataStudio page.
         # 

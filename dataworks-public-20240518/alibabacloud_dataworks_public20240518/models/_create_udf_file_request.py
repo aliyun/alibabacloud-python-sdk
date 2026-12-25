@@ -25,15 +25,14 @@ class CreateUdfFileRequest(DaraModel):
         # 
         # This parameter is required.
         self.class_name = class_name
-        # The invoke command format for function calling. This parameter corresponds to the Command Format field in the Create Function form.
+        # The command format for calling the function. This parameter corresponds to the Command Format field in the Create Function form.
         self.cmd_description = cmd_description
-        # Specifies whether to perform automatic creation of the folder specified by the FileFolderPath parameter if it does not exist in the system. Valid values:
+        # Specifies whether to automatically create the folder specified by FileFolderPath if it does not exist. Valid values:
         # 
-        # - true: Performs automatic creation of the folder if it does not exist.
-        # 
-        # - false: The invoke is failed if the folder does not exist.
+        # - true: Automatically creates the folder if it does not exist.
+        # - false: The call fails if the folder does not exist.
         self.create_folder_if_not_exists = create_folder_if_not_exists
-        # The invoke example for function calling. This parameter corresponds to the Example field in the Create Function form.
+        # An example of calling the function. This parameter corresponds to the Example field in the Create Function form.
         self.example = example
         # The path of the folder where the function file resides.
         # 
@@ -47,9 +46,9 @@ class CreateUdfFileRequest(DaraModel):
         # 
         # This parameter is required.
         self.function_type = function_type
-        # The description of the input parameters for the function. This parameter corresponds to the metric description field in the Create Function form.
+        # The description of the input parameters for the function. This parameter corresponds to the Parameter Description field in the Create Function form.
         self.parameter_description = parameter_description
-        # The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner of the page to go to the storage management page and view the ID. You must specify at least one of the ProjectId and ProjectIdentifier parameters to determine the workspace for this invoke operation.
+        # The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner of the page to go to the workspace management page and view the ID. You must specify at least one of the ProjectId and ProjectIdentifier parameters to determine the workspace for this API operation.
         self.project_id = project_id
         # The unique identifier of the DataWorks workspace. This is the English identifier displayed when you switch workspaces at the top of the DataStudio page. You must specify at least one of the ProjectId and ProjectIdentifier parameters to determine the workspace for this operation.
         self.project_identifier = project_identifier

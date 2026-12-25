@@ -295,9 +295,9 @@ class GetAgentResponseBodyAgentVisibilityScope(DaraModel):
         project_ids: List[str] = None,
         user_ids: List[str] = None,
     ):
-        # The list of visible project IDs.
+        # The list of IDs of projects to which the agent is visible.
         self.project_ids = project_ids
-        # The list of visible user IDs.
+        # The list of IDs of users to whom the agent is visible.
         self.user_ids = user_ids
 
     def validate(self):
@@ -470,7 +470,7 @@ class GetAgentResponseBodyAgentModel(DaraModel):
         self.max_tokens = max_tokens
         # The model name.
         self.model_name = model_name
-        # Specifies whether to use streaming output.
+        # Indicates whether streaming output is enabled.
         self.stream = stream
         # The sampling temperature.
         self.temperature = temperature

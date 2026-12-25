@@ -151,16 +151,22 @@ class ListAgentSessionArtifactsResponseBodyJsonRpcResponseResult(DaraModel):
 class ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts(DaraModel):
     def __init__(
         self,
+        artifact_id: str = None,
         artifact_name: str = None,
         artifact_path: str = None,
         artifact_type: str = None,
+        file_size: int = None,
     ):
+        # The stable artifact identifier, which remains unchanged for the same session and path. To download an artifact, pass SessionId and ArtifactPath to GetAgentSessionArtifactMeta and set IncludeDownloadUrl to true.
+        self.artifact_id = artifact_id
         # The name of the model artifact.
         self.artifact_name = artifact_name
         # The path of the model artifact.
         self.artifact_path = artifact_path
         # The type of the model artifact, typically a file extension.
         self.artifact_type = artifact_type
+        # The size of the original file in bytes.
+        self.file_size = file_size
 
     def validate(self):
         pass
@@ -170,6 +176,9 @@ class ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts(DaraMo
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.artifact_id is not None:
+            result['ArtifactId'] = self.artifact_id
+
         if self.artifact_name is not None:
             result['ArtifactName'] = self.artifact_name
 
@@ -179,10 +188,16 @@ class ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts(DaraMo
         if self.artifact_type is not None:
             result['ArtifactType'] = self.artifact_type
 
+        if self.file_size is not None:
+            result['FileSize'] = self.file_size
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ArtifactId') is not None:
+            self.artifact_id = m.get('ArtifactId')
+
         if m.get('ArtifactName') is not None:
             self.artifact_name = m.get('ArtifactName')
 
@@ -191,6 +206,9 @@ class ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts(DaraMo
 
         if m.get('ArtifactType') is not None:
             self.artifact_type = m.get('ArtifactType')
+
+        if m.get('FileSize') is not None:
+            self.file_size = m.get('FileSize')
 
         return self
 

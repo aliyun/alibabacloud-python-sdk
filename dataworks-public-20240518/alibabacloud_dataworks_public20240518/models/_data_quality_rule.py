@@ -23,31 +23,17 @@ class DataQualityRule(DaraModel):
         template_code: str = None,
         tenant_id: int = None,
     ):
-        # The sample verification settings.
         self.checking_config = checking_config
-        # The rule description. The description can be up to 500 characters in length.
         self.description = description
-        # Indicates whether the rule is enabled.
         self.enabled = enabled
-        # The quality rule check issue handlers.
         self.error_handlers = error_handlers
-        # The rule ID.
         self.id = id
-        # The rule name. The name can contain digits, English letters, Chinese characters, and half-width or full-width punctuation marks. The name can be up to 255 characters in length.
         self.name = name
-        # The DataWorks workspace ID.
         self.project_id = project_id
-        # The settings required for sample collection.
         self.sampling_config = sampling_config
-        # The severity level of the rule for business, which corresponds to strong and weak rules on the page. Valid values:
-        # - Normal
-        # - High
         self.severity = severity
-        # The object monitored by the rule.
         self.target = target
-        # The rule template referenced when creating the rule.
         self.template_code = template_code
-        # The DataWorks tenant ID.
         self.tenant_id = tenant_id
 
     def validate(self):
@@ -161,21 +147,9 @@ class DataQualityRuleTarget(DaraModel):
         table_guid: str = None,
         type: str = None,
     ):
-        # The database type of the table for a table-type dataset. Valid values:
-        # - maxcompute
-        # - emr
-        # - cdh
-        # - hologres
-        # - analyticdb_for_postgresql
-        # - analyticdb_for_mysql
-        # - starrocks
         self.database_type = database_type
-        # The partition settings of the partitioned table.
         self.partition_spec = partition_spec
-        # The unique ID of the table in Data Map.
         self.table_guid = table_guid
-        # The monitored object type. Valid values:
-        # - Table
         self.type = type
 
     def validate(self):
@@ -224,28 +198,9 @@ class DataQualityRuleSamplingConfig(DaraModel):
         sampling_filter: str = None,
         setting_config: str = None,
     ):
-        # The sampling metric name. Valid values:
-        # - Count: the number of table rows.
-        # - Min: the minimum value of the field.
-        # - Max: the maximum value of the field.
-        # - Avg: the average value of the field.
-        # - DistinctCount: the number of unique values in the field.
-        # - DistinctPercent: the ratio of unique values to the total number of rows.
-        # - DuplicatedCount: the number of duplicate values in the field.
-        # - DuplicatedPercent: the ratio of duplicate values to the total number of rows.
-        # - TableSize: the table size.
-        # - NullValueCount: the number of rows where the field is null.
-        # - NullValuePercent: the percentage of rows where the field is null.
-        # - GroupCount: the number of rows for each value after aggregation by field value.
-        # - CountNotIn: the number of rows that do not match the enumerated values.
-        # - CountDistinctNotIn: the number of unique values that do not match the enumerated values.
-        # - UserDefinedSql: sample collection through a custom SQL statement.
         self.metric = metric
-        # The parameters required for sample collection.
         self.metric_parameters = metric_parameters
-        # The filter condition for secondary filtering of irrelevant data during sampling. The value can be up to 16,777,215 characters in length.
         self.sampling_filter = sampling_filter
-        # The runtime parameter setting statements to be executed before the sampling statement. The value can be up to 1000 characters in length. Currently, only MaxCompute is supported.
         self.setting_config = setting_config
 
     def validate(self):
@@ -292,11 +247,7 @@ class DataQualityRuleErrorHandlers(DaraModel):
         error_data_filter: str = None,
         type: str = None,
     ):
-        # The SQL statement specified by the user to filter problematic data. This parameter is required for custom SQL rules.
         self.error_data_filter = error_data_filter
-        # The handler type. Valid values:
-        # 
-        # - SaveErrorData
         self.type = type
 
     def validate(self):
@@ -332,17 +283,8 @@ class DataQualityRuleCheckingConfig(DaraModel):
         thresholds: main_models.DataQualityRuleCheckingConfigThresholds = None,
         type: str = None,
     ):
-        # Some threshold types require querying reference samples and then aggregating the values of these samples to derive the comparison threshold. This parameter uses an expression to specify how to query the reference samples.
         self.referenced_samples_filter = referenced_samples_filter
-        # The threshold settings.
         self.thresholds = thresholds
-        # The threshold calculation method. Valid values:
-        # - Fixed
-        # - Fluctation
-        # - FluctationDiscreate
-        # - Auto
-        # - Average
-        # - Variance
         self.type = type
 
     def validate(self):
@@ -386,11 +328,8 @@ class DataQualityRuleCheckingConfigThresholds(DaraModel):
         expected: main_models.DataQualityRuleCheckingConfigThresholdsExpected = None,
         warned: main_models.DataQualityRuleCheckingConfigThresholdsWarned = None,
     ):
-        # The critical warning threshold settings.
         self.critical = critical
-        # The expected threshold settings.
         self.expected = expected
-        # The warning threshold settings.
         self.warned = warned
 
     def validate(self):
@@ -440,17 +379,8 @@ class DataQualityRuleCheckingConfigThresholdsWarned(DaraModel):
         operator: str = None,
         value: str = None,
     ):
-        # The threshold expression.
         self.expression = expression
-        # The comparison operator. Valid values:
-        # - />
-        # - />=
-        # - <
-        # - <=
-        # - !=
-        # - =
         self.operator = operator
-        # The threshold value.
         self.value = value
 
     def validate(self):
@@ -492,17 +422,8 @@ class DataQualityRuleCheckingConfigThresholdsExpected(DaraModel):
         operator: str = None,
         value: str = None,
     ):
-        # The threshold expression.
         self.expression = expression
-        # The comparison operator. Valid values:
-        # - />
-        # - />=
-        # - <
-        # - <=
-        # - !=
-        # - =
         self.operator = operator
-        # The threshold value.
         self.value = value
 
     def validate(self):
@@ -544,17 +465,8 @@ class DataQualityRuleCheckingConfigThresholdsCritical(DaraModel):
         operator: str = None,
         value: str = None,
     ):
-        # The verification expression.
         self.expression = expression
-        # The comparison operator. Valid values:
-        # - />
-        # - />=
-        # - <
-        # - <=
-        # - !=
-        # - =
         self.operator = operator
-        # The threshold value.
         self.value = value
 
     def validate(self):

@@ -39,7 +39,7 @@ class ListFilesRequest(DaraModel):
         # 
         # Common code types and their corresponding file types include 6 (Shell), 10 (ODPS SQL), 11 (ODPS MR), 23 (Data Integration), 24 (ODPS Script), 97 (PAI), 98 (Combination node), 99 (Virtual node), 221 (PyODPS 2), 225 (ODPS Spark), 227 (EMR Hive), 228 (EMR Spark), 229 (EMR Spark SQL), 230 (EMR MR), 239 (OSS object check), 257 (EMR Shell), 258 (EMR Spark Shell), 259 (EMR Presto), 260 (EMR Impala), 900 (Real-time synchronization), 1002 (PAI internal node), 1089 (Cross-tenant node), 1091 (Hologres development), 1093 (Hologres SQL), 1100 (Assignment node), 1106 (For-each node), and 1221 (PyODPS 3).
         self.file_types = file_types
-        # The keyword in the file name. Fuzzy match is supported. You can enter a keyword to query all files that contain the keyword.
+        # The keyword in the file name. Fuzzy matching is supported. You can enter a keyword to query all files whose names contain the keyword.
         self.keyword = keyword
         # The Alibaba Cloud ID of the user who last updated the file.
         self.last_edit_user = last_edit_user
@@ -64,11 +64,10 @@ class ListFilesRequest(DaraModel):
         # You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace on which the API operation is performed.
         self.project_identifier = project_identifier
         # The functional module to which the file belongs. Valid values:
-        # 
-        # - NORMAL: Data Studio.
+        # - NORMAL: Data development.
         # - MANUAL: Manual task.
         # - MANUAL_BIZ: Manual workflow.
-        # - SKIP: Dry run in Data Studio.
+        # - SKIP: Dry-run scheduling in data development.
         # - ADHOCQUERY: Ad hoc query.
         # - COMPONENT: Component management.
         self.use_type = use_type

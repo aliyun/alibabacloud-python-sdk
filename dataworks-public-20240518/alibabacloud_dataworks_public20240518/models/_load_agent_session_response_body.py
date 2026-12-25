@@ -22,7 +22,7 @@ class LoadAgentSessionResponseBody(DaraModel):
         self.error = error
         # The ID provided by the requester, which is echoed back as is.
         self.id = id
-        # The JSON-RPC version. The value is always `2.0`.
+        # The JSON-RPC version. Set the value to 2.0.
         self.jsonrpc = jsonrpc
         # The SSE method. The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com/protocol/prompt-turn.
         self.method = method

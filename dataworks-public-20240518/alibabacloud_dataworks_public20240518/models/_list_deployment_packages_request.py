@@ -26,7 +26,7 @@ class ListDeploymentPackagesRequest(DaraModel):
         self.end_execute_time = end_execute_time
         # The Alibaba Cloud account ID of the executor of the deployment package.
         self.executor = executor
-        # The keyword in the name of the deployment package. DataWorks supports fuzzy match. You can enter a keyword to query deployment packages whose names contain the keyword.
+        # The keyword in the name of the deployment package. DataWorks supports fuzzy matching. You can enter a keyword to query deployment packages whose names contain the keyword.
         self.keyword = keyword
         # The page number.
         self.page_number = page_number

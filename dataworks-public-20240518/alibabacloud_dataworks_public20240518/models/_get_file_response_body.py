@@ -143,7 +143,7 @@ class GetFileResponseBodyDataResourceDownloadLink(DaraModel):
         self,
         download_link: str = None,
     ):
-        # The link to the resource download URL.
+        # The resource download URL.
         self.download_link = download_link
 
     def validate(self):
@@ -207,9 +207,9 @@ class GetFileResponseBodyDataNodeConfiguration(DaraModel):
         # 
         # This parameter corresponds to the Scheduling Cycle setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.cycle_type = cycle_type
-        # When the parameter settings for DependentType are USER_DEFINE, this parameter is used to specify the Settings for the node IDs on which the current file depends. Separate multiple node IDs with commas (,).
+        # The IDs of the nodes on which the current file depends when DependentType is set to USER_DEFINE. Separate multiple node IDs with commas (,).
         # 
-        # This parameter corresponds to the configuration when you select the previous epoch for Scheduling Dependencies and then select Other Nodes for the dependent item of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the settings for Other Nodes when you select Previous Cycle for Scheduling Dependencies of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.dependent_node_id_list = dependent_node_id_list
         # The dependency on the previous cycle. Valid values:
         # - SELF: The node depends on itself.
@@ -244,7 +244,7 @@ class GetFileResponseBodyDataNodeConfiguration(DaraModel):
         # 
         # This parameter corresponds to the Rerun parameter in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.rerun_mode = rerun_mode
-        # The resource group used when the node is executed after the file is published as a node. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) operation to query the available resource groups in the workspace.
+        # The resource group used when the node is executed after the file is deployed as a node. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) operation to query the available resource groups in the workspace.
         self.resource_group_id = resource_group_id
         # The scheduling type. Valid values:
         # - NORMAL: Regular scheduling node.
@@ -670,7 +670,7 @@ class GetFileResponseBodyDataFile(DaraModel):
         # 
         # > Advanced parameters are not supported for EMR Shell nodes.
         # 
-        # For more information about the advanced metric description for different EMR nodes, see [Develop EMR nodes](https://help.aliyun.com/document_detail/473077.html).
+        # For more information about the advanced parameters for different EMR nodes, see [Develop EMR nodes](https://help.aliyun.com/document_detail/473077.html).
         self.advanced_settings = advanced_settings
         # Indicates whether the automatic parsing feature is enabled for the file. Valid values:
         # - true: The system automatically parses the code in the file.

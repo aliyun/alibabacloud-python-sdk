@@ -32,7 +32,7 @@ class CreateAgentRequest(DaraModel):
         self.description = description
         # The display name of the agent.
         self.display_name = display_name
-        # The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+        # The optional workspace environment variables. They take effect for new managed sessions after the agent is published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
         self.env_vars = env_vars
         # The list of expert suite references.
         self.expert_suites = expert_suites
@@ -216,9 +216,9 @@ class CreateAgentRequestVisibilityScope(DaraModel):
         project_ids: List[str] = None,
         user_ids: List[str] = None,
     ):
-        # The list of visible project IDs. Takes effect when Visibility is `PROJECT`.
+        # The list of IDs of projects to which the agent is visible. This parameter takes effect when Visibility is `PROJECT`.
         self.project_ids = project_ids
-        # The list of visible user IDs. Takes effect when Visibility is `USER`.
+        # The list of IDs of users to whom the agent is visible. This parameter takes effect when Visibility is `USER`.
         self.user_ids = user_ids
 
     def validate(self):
@@ -260,9 +260,9 @@ class CreateAgentRequestTools(DaraModel):
         self.builtin_name = builtin_name
         # The tool type. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For the former, BuiltinName must also be specified. For the latter, McpServerName must also be specified. The target server validates the reference based on the tool type.
         self.kind = kind
-        # The list of selected MCP tool names. If omitted or an empty array, no filtering by tool name is applied. Each item must be a tool name that actually exists in the target service.
+        # The list of selected MCP tool names. If this parameter is omitted or an empty array is passed, no filtering by tool name is performed. Each item must be the name of a tool that actually exists in the target service.
         self.mcp_items = mcp_items
-        # The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to invoke and that has an active published version.
+        # The MCP service name. This parameter is required when Kind is MCP_TOOLSET. The service must be one that the current caller has permission to reference and that has an available published version.
         self.mcp_server_name = mcp_server_name
         # A reserved field for the legacy model. Specifying Name alone does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
         self.name = name
@@ -384,7 +384,7 @@ class CreateAgentRequestInitialConfigOptions(DaraModel):
     ):
         # The default execution mode. Valid values: plan, default, auto-edit, auto, and yolo.
         self.mode = mode
-        # Saves the identifier of the default model used by the agent. The actual model selection is subject to the available models in the directory at execution time.
+        # The identifier of the model used by default by the agent. The actual model selection is based on the available models in the catalog at execution time.
         self.model = model
         # The default reasoning effort. Valid values: none, default, low, medium, high, xhigh, and max.
         self.reasoning_effort = reasoning_effort

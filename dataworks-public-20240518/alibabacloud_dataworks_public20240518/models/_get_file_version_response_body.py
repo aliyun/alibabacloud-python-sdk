@@ -109,9 +109,9 @@ class GetFileVersionResponseBodyData(DaraModel):
         self.commit_user = commit_user
         # The file code that generated this file version.
         self.file_content = file_content
-        # The name of the file that generated this file version.
+        # The name of the file for this version.
         self.file_name = file_name
-        # The basic information of the file that generated this file version.
+        # The basic information about the file for this version.
         self.file_property_content = file_property_content
         # The version of the file.
         self.file_version = file_version
@@ -129,7 +129,7 @@ class GetFileVersionResponseBodyData(DaraModel):
         # - PACKAGED: ready for deployment
         # - DEPLOYING: deploying
         # - DEPLOYED: deployed
-        # - CANCELLED: canceled
+        # - CANCELLED: deployment canceled
         self.status = status
         # The functional module to which the file belongs. Valid values:
         # - 0: NORMAL (DataStudio)

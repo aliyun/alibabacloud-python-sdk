@@ -134,10 +134,10 @@ class ListExtensionsResponseBodyPagingInfoExtensions(DaraModel):
         # - 1: online.
         # - 2: disabled.
         # - 3: invalid.
-        # - 4: under approval.
+        # - 4: pending approval.
         # - 5: approved.
         # - 6: rejected.
-        # To query the effective status in a workspace, call ListEnabledExtensionsForProject.
+        # To check whether the extension is enabled in a workspace, call the ListEnabledExtensionsForProject operation.
         self.status = status
 
     def validate(self):

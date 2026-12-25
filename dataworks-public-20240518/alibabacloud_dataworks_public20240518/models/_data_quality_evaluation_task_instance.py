@@ -16,15 +16,10 @@ class DataQualityEvaluationTaskInstance(DaraModel):
         status: str = None,
         task: main_models.DataQualityEvaluationTaskInstanceTask = None,
     ):
-        # The creation time of the task instance.
         self.create_time = create_time
-        # The end time of the task instance.
         self.finish_time = finish_time
-        # The task instance ID.
         self.id = id
-        # The current running status.
         self.status = status
-        # The snapshot of the data quality check task at the start of the check.
         self.task = task
 
     def validate(self):
@@ -87,25 +82,15 @@ class DataQualityEvaluationTaskInstanceTask(DaraModel):
         tenant_id: int = None,
         trigger: main_models.DataQualityEvaluationTaskInstanceTaskTrigger = None,
     ):
-        # The ID of the data source used to execute the data quality check task.
         self.data_source_id = data_source_id
-        # The callback settings for the lifecycle of the data quality check task instance. Currently, only one hook that blocks the scheduled task is supported.
         self.hooks = hooks
-        # The ID of the data quality check task.
         self.id = id
-        # The name of the data quality check task. The name can contain digits, letters, Chinese characters, and half-width or full-width punctuation marks, and can be up to 255 characters in length.
         self.name = name
-        # The alert subscription configuration of the data quality check task.
         self.notifications = notifications
-        # The ID of the DataWorks workspace.
         self.project_id = project_id
-        # The settings used when the data source is accessed. Currently, you can only specify the YARN queue for EMR and set the SQL engine to SPARK_SQL, KYUUBI, PRESTO_SQL, or HIVE_SQL when collecting EMR tables.
         self.runtime_conf = runtime_conf
-        # The monitored object of the data quality check task.
         self.target = target
-        # The ID of the DataWorks tenant.
         self.tenant_id = tenant_id
-        # The trigger configuration of the data quality check task.
         self.trigger = trigger
 
     def validate(self):
@@ -211,10 +196,7 @@ class DataQualityEvaluationTaskInstanceTaskTrigger(DaraModel):
         task_ids: List[int] = None,
         type: str = None,
     ):
-        # The IDs of the scheduled nodes whose successful instance execution triggers the check. This parameter takes effect only when Type is set to ByScheduledTaskInstance.
         self.task_ids = task_ids
-        # The type of event that triggers the execution of the quality check task. Valid values:
-        # - ByScheduledTaskInstance: A scheduled instance completes successfully.
         self.type = type
 
     def validate(self):
@@ -251,21 +233,9 @@ class DataQualityEvaluationTaskInstanceTaskTarget(DaraModel):
         table_guid: str = None,
         type: str = None,
     ):
-        # The database type to which the table belongs, applicable when the dataset is of the table type. Valid values:
-        # - maxcompute
-        # - emr
-        # - cdh
-        # - hologres
-        # - analyticdb_for_postgresql
-        # - analyticdb_for_mysql
-        # - starrocks
         self.database_type = database_type
-        # The partition settings of the partitioned table.
         self.partition_spec = partition_spec
-        # The unique ID of the table in DataWorks Data Map.
         self.table_guid = table_guid
-        # The monitored object type.
-        # - Table
         self.type = type
 
     def validate(self):
@@ -312,9 +282,7 @@ class DataQualityEvaluationTaskInstanceTaskNotifications(DaraModel):
         condition: str = None,
         notifications: List[main_models.DataQualityEvaluationTaskInstanceTaskNotificationsNotifications] = None,
     ):
-        # The alert trigger condition.
         self.condition = condition
-        # The specific message notification settings.
         self.notifications = notifications
 
     def validate(self):
@@ -357,9 +325,7 @@ class DataQualityEvaluationTaskInstanceTaskNotificationsNotifications(DaraModel)
         notification_channels: List[main_models.DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificationChannels] = None,
         notification_receivers: List[main_models.DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificationReceivers] = None,
     ):
-        # The notification channel.
         self.notification_channels = notification_channels
-        # The notification recipient configuration.
         self.notification_receivers = notification_receivers
 
     def validate(self):
@@ -412,11 +378,8 @@ class DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificatio
         receiver_type: str = None,
         receiver_values: List[str] = None,
     ):
-        # The extension information in JSON format. For example, DingTalk chatbots support mentioning all users.
         self.extension = extension
-        # The notification recipient type.
         self.receiver_type = receiver_type
-        # The notification recipient values.
         self.receiver_values = receiver_values
 
     def validate(self):
@@ -456,7 +419,6 @@ class DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificatio
         self,
         channels: List[str] = None,
     ):
-        # The notification channel.
         self.channels = channels
 
     def validate(self):
@@ -485,10 +447,7 @@ class DataQualityEvaluationTaskInstanceTaskHooks(DaraModel):
         condition: str = None,
         type: str = None,
     ):
-        # The trigger condition of the hook.
         self.condition = condition
-        # The type of the subsequent action. Valid values:
-        # - BlockTaskInstance: Blocks the execution of the DataWorks task instance.
         self.type = type
 
     def validate(self):

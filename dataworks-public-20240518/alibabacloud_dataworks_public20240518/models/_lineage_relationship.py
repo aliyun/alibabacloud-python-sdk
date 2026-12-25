@@ -16,9 +16,9 @@ class LineageRelationship(DaraModel):
     ):
         # The creation time.
         self.create_time = create_time
-        # The target entity.
+        # The destination entity.
         self.dst_entity = dst_entity
-        # ID
+        # The ID.
         self.id = id
         # The source entity.
         self.src_entity = src_entity

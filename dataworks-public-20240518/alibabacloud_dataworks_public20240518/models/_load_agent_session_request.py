@@ -14,7 +14,7 @@ class LoadAgentSessionRequest(DaraModel):
     ):
         # The ID provided by the requester, which is echoed back as is.
         self.id = id
-        # The JSON-RPC version. The value is always `2.0`.
+        # The JSON-RPC version. Set the value to 2.0.
         self.jsonrpc = jsonrpc
         # The business parameters.
         self.params = params
@@ -96,11 +96,14 @@ class LoadAgentSessionRequestParamsMeta(DaraModel):
     def __init__(
         self,
         begin_log_offset: int = None,
+        include_pending_interactions: bool = None,
         is_reload: bool = None,
     ):
-        # The offset from which to retrieve subsequent SSE output when resuming an interrupted stream.
+        # In a resumable transfer scenario, pulls subsequent SSE output from the specified position.
         self.begin_log_offset = begin_log_offset
-        # Specifies whether to resume an interrupted SSE stream. For example, if an unstable network connection interrupts the stream, use this flag to retrieve the remaining data from the saved offset.
+        # Specifies whether to query the pending interaction status. If you set this parameter to true, the system attempts to return hasActivePrompt and pendingInteractions in the Result._meta of the final history frame to verify unanswered questions or pending approval requests when resuming a session. If this parameter is omitted or set to false, the original loading behavior applies. The history can still be returned when the status query is unavailable. The absence of status fields indicates that the status is unknown. An empty list in an archived snapshot does not indicate that there are no pending interaction requests.
+        self.include_pending_interactions = include_pending_interactions
+        # Specifies whether the scenario is a resumable transfer. In scenarios where the SSE stream is unstable, such as network instability causing the SSE stream to be interrupted, you can use this flag to indicate that SSE return data should be repulled from the breakpoint position.
         self.is_reload = is_reload
 
     def validate(self):
@@ -114,6 +117,9 @@ class LoadAgentSessionRequestParamsMeta(DaraModel):
         if self.begin_log_offset is not None:
             result['BeginLogOffset'] = self.begin_log_offset
 
+        if self.include_pending_interactions is not None:
+            result['IncludePendingInteractions'] = self.include_pending_interactions
+
         if self.is_reload is not None:
             result['IsReload'] = self.is_reload
 
@@ -123,6 +129,9 @@ class LoadAgentSessionRequestParamsMeta(DaraModel):
         m = m or dict()
         if m.get('BeginLogOffset') is not None:
             self.begin_log_offset = m.get('BeginLogOffset')
+
+        if m.get('IncludePendingInteractions') is not None:
+            self.include_pending_interactions = m.get('IncludePendingInteractions')
 
         if m.get('IsReload') is not None:
             self.is_reload = m.get('IsReload')

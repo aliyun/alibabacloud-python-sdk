@@ -1,3 +1,16 @@
+2026-12-25 Version: 10.4.2
+- Update API GetAgentSessionArtifactMeta: add request parameters Params.IncludeContent.
+- Update API GetAgentSessionArtifactMeta: add request parameters Params.IncludeDownloadUrl.
+- Update API GetAgentSessionArtifactMeta: add response parameters Body.JsonRpcResponse.Result.ArtifactId.
+- Update API GetAgentSessionArtifactMeta: add response parameters Body.JsonRpcResponse.Result.ArtifactType.
+- Update API GetAgentSessionArtifactMeta: add response parameters Body.JsonRpcResponse.Result.DownloadUrl.
+- Update API GetAgentSessionArtifactMeta: add response parameters Body.JsonRpcResponse.Result.DownloadUrlExpireTime.
+- Update API GetAgentSessionArtifactMeta: add response parameters Body.JsonRpcResponse.Result.FileSize.
+- Update API ListAgentSessionArtifacts: add response parameters Body.JsonRpcResponse.Result.Artifacts.$.ArtifactId.
+- Update API ListAgentSessionArtifacts: add response parameters Body.JsonRpcResponse.Result.Artifacts.$.FileSize.
+- Update API LoadAgentSession: add request parameters Params.Meta.IncludePendingInteractions.
+
+
 2026-12-22 Version: 10.4.1
 - Update API CreateAgent: add request parameters EnvVars.
 - Update API GetAgent: add response parameters Body.Agent.EnvVars.

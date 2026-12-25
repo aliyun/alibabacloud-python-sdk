@@ -76,7 +76,7 @@ class ListEnabledExtensionsForProjectResponseBodyExtensions(DaraModel):
         self.modify_user = modify_user
         # The user ID of the extension owner.
         self.owner = owner
-        # The parameter settings of the extension. This field may not be returned when querying the list of effective extensions. To view the settings, call GetExtension.
+        # The parameter settings of the extension. This field may be absent when querying extensions that apply to an event. To view the settings, call the GetExtension operation.
         self.parameter_setting = parameter_setting
         # The ID of the tenant to which the extension belongs.
         self.tenant_id = tenant_id
