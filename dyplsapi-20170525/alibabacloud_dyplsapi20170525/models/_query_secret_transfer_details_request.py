@@ -11,9 +11,11 @@ class QuerySecretTransferDetailsRequest(DaraModel):
         page_size: int = None,
         record_id: int = None,
     ):
+        # The current page number.
         self.page_no = page_no
+        # The number of entries per page.
         self.page_size = page_size
-        # 迁移记录的id
+        # The ID of the migration record.
         # 
         # This parameter is required.
         self.record_id = record_id

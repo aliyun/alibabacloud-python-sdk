@@ -13,11 +13,11 @@ class CancelPickUpWaybillRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The cancellation reason.
+        # The reason for cancellation.
         # 
         # This parameter is required.
         self.cancel_desc = cancel_desc
-        # The ID of the external order.
+        # The external order ID.
         # 
         # This parameter is required.
         self.outer_order_code = outer_order_code

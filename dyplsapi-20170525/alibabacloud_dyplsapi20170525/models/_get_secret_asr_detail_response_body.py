@@ -15,11 +15,11 @@ class GetSecretAsrDetailResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response code.
+        # The error code.
         self.code = code
         # The ASR details.
         self.data = data
-        # The returned message.
+        # The description of the error code.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -76,19 +76,19 @@ class GetSecretAsrDetailResponseBodyData(DaraModel):
         sentences: List[main_models.GetSecretAsrDetailResponseBodyDataSentences] = None,
         type: str = None,
     ):
-        # The total duration of the audio file that was recognized. Unit: milliseconds.
+        # The total duration of the recognized audio file, in milliseconds.
         self.biz_duration = biz_duration
-        # The ID of the business process.
+        # The ID of the business flow.
         self.business_id = business_id
         # The business keyword.
         self.business_key = business_key
-        # The status code. The status code 21050000 indicates that the request was successful.
+        # The status code. A value of 21050000 indicates that the request is successful.
         self.code = code
         # The description.
         self.msg = msg
         # The request ID.
         self.request_id = request_id
-        # The ASR result.
+        # The ASR recognition results.
         self.sentences = sentences
         # The type.
         self.type = type
@@ -174,19 +174,19 @@ class GetSecretAsrDetailResponseBodyDataSentences(DaraModel):
         speech_rate: int = None,
         text: str = None,
     ):
-        # The start time offset of the sentence. Unit: milliseconds.
+        # The start time offset of the sentence, in milliseconds.
         self.begin_time = begin_time
         # The ID of the audio track to which the sentence belongs.
         self.channel_id = channel_id
-        # The emotion value. Value range: 1 to 10. The higher the value, the stronger the emotion.
+        # The emotion energy value. Valid values: **1 to 10**. A larger value indicates a stronger emotion.
         self.emotion_value = emotion_value
-        # The end time offset of the sentence. Unit: milliseconds.
+        # The end time offset of the sentence, in milliseconds.
         self.end_time = end_time
-        # The silence duration between the current sentence and the previous sentence. Unit: seconds.
+        # The silence duration between the current sentence and the previous sentence, in seconds.
         self.silence_duration = silence_duration
-        # The average speech rate of the sentence. Unit: number of words per minute.
+        # The average speech rate of the sentence, in words per minute.
         self.speech_rate = speech_rate
-        # The recognition result of the sentence.
+        # The recognized text of the sentence.
         self.text = text
 
     def validate(self):

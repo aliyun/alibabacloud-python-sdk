@@ -12,14 +12,13 @@ class QueryRecordFileDownloadUrlResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response code.
-        # 
-        # *   The value OK indicates that the request was successful.
-        # *   Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+        # The request status code.
+        # * A value of OK indicates that the request is successful.
+        # * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
         self.code = code
-        # The download URL of the recording file. The download URL is valid for 2 hours.
+        # The download URL of the recording file. The URL is valid for 2 hours.
         self.download_url = download_url
-        # The returned message.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id

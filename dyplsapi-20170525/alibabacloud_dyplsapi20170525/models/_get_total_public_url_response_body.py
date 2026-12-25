@@ -13,16 +13,16 @@ class GetTotalPublicUrlResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response code.
+        # The status code of the request.
         # 
-        # *   The value OK indicates that the request was successful.
-        # *   Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+        # - A value of OK indicates that the request is successful.
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
         self.code = code
-        # The download URLs of the recording files.
+        # The download URL of the recording file.
         self.data = data
-        # The returned message.
+        # The description of the status code.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -71,13 +71,13 @@ class GetTotalPublicUrlResponseBodyData(DaraModel):
         phone_public_url: str = None,
         ring_public_url: str = None,
     ):
-        # The download URL of the recorded call.
+        # The download URL of the call recording.
         # 
-        # >  The download URL of the recorded call is valid for 30 days.
+        # > The URL is valid for 30 days.
         self.phone_public_url = phone_public_url
-        # The download URL of the recorded ringing tone.
+        # The download URL of the ringback tone recording.
         # 
-        # >  The download URL of the recorded ringing tone is valid for 30 days.
+        # > The URL is valid for 30 days.
         self.ring_public_url = ring_public_url
 
     def validate(self):

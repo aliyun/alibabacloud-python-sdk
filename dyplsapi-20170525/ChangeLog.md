@@ -1,3 +1,8 @@
+2026-12-25 Version: 2.6.1
+- Update API UpdateSubscription: add request parameters CallTimeout.
+- Update API UpdateSubscription: add request parameters Extend.
+
+
 2026-11-20 Version: 2.6.0
 - Support API CreateSecretTransferRecord.
 - Support API QuerySecretTransferDetails.

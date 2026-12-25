@@ -107,7 +107,7 @@ class QuerySecretAPhoneNoToCustResponseBodyData(DaraModel):
         self.no_type = no_type
         # A number.
         self.phone_no_a = phone_no_a
-        # Remarks (user\\"s own business notes).
+        # Remarks (user\"s own business notes).
         self.remark = remark
         # The reason for review failure.
         self.report_result = report_result

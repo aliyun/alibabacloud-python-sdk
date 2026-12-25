@@ -6489,8 +6489,12 @@ class Client(OpenApiClient):
             query['CallDisplayType'] = request.call_display_type
         if not DaraCore.is_null(request.call_restrict):
             query['CallRestrict'] = request.call_restrict
+        if not DaraCore.is_null(request.call_timeout):
+            query['CallTimeout'] = request.call_timeout
         if not DaraCore.is_null(request.expiration):
             query['Expiration'] = request.expiration
+        if not DaraCore.is_null(request.extend):
+            query['Extend'] = request.extend
         if not DaraCore.is_null(request.group_id):
             query['GroupId'] = request.group_id
         if not DaraCore.is_null(request.is_recording_enabled):
@@ -6553,8 +6557,12 @@ class Client(OpenApiClient):
             query['CallDisplayType'] = request.call_display_type
         if not DaraCore.is_null(request.call_restrict):
             query['CallRestrict'] = request.call_restrict
+        if not DaraCore.is_null(request.call_timeout):
+            query['CallTimeout'] = request.call_timeout
         if not DaraCore.is_null(request.expiration):
             query['Expiration'] = request.expiration
+        if not DaraCore.is_null(request.extend):
+            query['Extend'] = request.extend
         if not DaraCore.is_null(request.group_id):
             query['GroupId'] = request.group_id
         if not DaraCore.is_null(request.is_recording_enabled):

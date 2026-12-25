@@ -11,7 +11,9 @@ class UpdateSubscriptionRequest(DaraModel):
         asrstatus: bool = None,
         call_display_type: int = None,
         call_restrict: str = None,
+        call_timeout: int = None,
         expiration: str = None,
+        extend: str = None,
         group_id: str = None,
         is_recording_enabled: bool = None,
         operate_type: str = None,
@@ -46,6 +48,7 @@ class UpdateSubscriptionRequest(DaraModel):
         # 
         # >  This parameter is required when **OperateType** is set to **updateCallRestrict**.
         self.call_restrict = call_restrict
+        self.call_timeout = call_timeout
         # Re-sets the expiration time of the phone number binding.
         # 
         # > 
@@ -54,6 +57,7 @@ class UpdateSubscriptionRequest(DaraModel):
         # 
         # *   The expiration time must be more than 1 minute later than the time when you call this API operation.
         self.expiration = expiration
+        self.extend = extend
         # The ID of number group G in the phone number binding.
         # 
         # >  This parameter is required when **OperateType** is set to **updateAxgGroup**.
@@ -161,8 +165,14 @@ class UpdateSubscriptionRequest(DaraModel):
         if self.call_restrict is not None:
             result['CallRestrict'] = self.call_restrict
 
+        if self.call_timeout is not None:
+            result['CallTimeout'] = self.call_timeout
+
         if self.expiration is not None:
             result['Expiration'] = self.expiration
+
+        if self.extend is not None:
+            result['Extend'] = self.extend
 
         if self.group_id is not None:
             result['GroupId'] = self.group_id
@@ -222,8 +232,14 @@ class UpdateSubscriptionRequest(DaraModel):
         if m.get('CallRestrict') is not None:
             self.call_restrict = m.get('CallRestrict')
 
+        if m.get('CallTimeout') is not None:
+            self.call_timeout = m.get('CallTimeout')
+
         if m.get('Expiration') is not None:
             self.expiration = m.get('Expiration')
+
+        if m.get('Extend') is not None:
+            self.extend = m.get('Extend')
 
         if m.get('GroupId') is not None:
             self.group_id = m.get('GroupId')

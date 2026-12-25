@@ -17,11 +17,24 @@ class QuerySecretTransferDetailsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
+        # The status code of the request.
+        # 
+        # - A value of OK indicates that the request is successful.
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
         self.code = code
+        # The struct returned after a successful query.
         self.data = data
+        # The message returned in the response.
         self.message = message
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request is successful. Valid values:
+        # 
+        # - true: The request is successful. 
+        # 
+        # - false: The request fails.
         self.success = success
 
     def validate(self):
@@ -84,9 +97,13 @@ class QuerySecretTransferDetailsResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
+        # The key-value pairs of each data item.
         self.list = list
+        # The current page number.
         self.page_no = page_no
+        # The number of entries per page.
         self.page_size = page_size
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -147,13 +164,23 @@ class QuerySecretTransferDetailsResponseBodyDataList(DaraModel):
         secret_no: str = None,
         status: int = None,
     ):
+        # The city.
         self.city = city
+        # The reason for the failure.
         self.fail_reason = fail_reason
+        # The creation time of the number migration record.
         self.gmt_create = gmt_create
+        # The last modification time of the number migration record.
         self.gmt_modified = gmt_modified
+        # id
         self.id = id
+        # The ID of the migration record.
         self.record_id = record_id
+        # The privacy number.
         self.secret_no = secret_no
+        # The status of the number migration. Valid values:
+        # - **0**: The migration failed.
+        # - **1**: The migration succeeded.
         self.status = status
 
     def validate(self):

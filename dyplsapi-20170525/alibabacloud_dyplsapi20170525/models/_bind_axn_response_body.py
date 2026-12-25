@@ -13,9 +13,9 @@ class BindAxnResponseBody(DaraModel):
         request_id: str = None,
         secret_bind_dto: main_models.BindAxnResponseBodySecretBindDTO = None,
     ):
-        # The status code of the request.
-        # * A value of OK indicates that the request is successful.
-        # * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+        # The request status code. Valid values:
+        # * OK: The request is successful.
+        # * Other error codes: For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
         self.code = code
         # The description of the status code.
         self.message = message
@@ -75,7 +75,7 @@ class BindAxnResponseBodySecretBindDTO(DaraModel):
         # 
         # > The BindAxn operation does not involve extension numbers. Ignore this parameter.
         self.extension = extension
-        # The privacy number, which is Number X.
+        # The private number, which is Number X.
         self.secret_no = secret_no
         # The ID of the binding relationship.
         self.subs_id = subs_id

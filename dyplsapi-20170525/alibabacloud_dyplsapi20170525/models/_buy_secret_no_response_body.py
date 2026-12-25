@@ -13,16 +13,15 @@ class BuySecretNoResponseBody(DaraModel):
         request_id: str = None,
         secret_buy_info_dto: main_models.BuySecretNoResponseBodySecretBuyInfoDTO = None,
     ):
-        # The response code.
-        # 
-        # *   The value OK indicates that the request was successful.
-        # *   Other values indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+        # The status code of the request.
+        # * A value of OK indicates that the request is successful.
+        # * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
         self.code = code
-        # The returned message.
+        # The description of the status code.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The information returned after the operation was called.
+        # The struct returned after the operation is successfully called.
         self.secret_buy_info_dto = secret_buy_info_dto
 
     def validate(self):
@@ -70,7 +69,7 @@ class BuySecretNoResponseBodySecretBuyInfoDTO(DaraModel):
         self,
         secret_no: str = None,
     ):
-        # The private number, that is, phone number X.
+        # The private number, which is the X number.
         self.secret_no = secret_no
 
     def validate(self):

@@ -13,16 +13,16 @@ class BindAxbResponseBody(DaraModel):
         request_id: str = None,
         secret_bind_dto: main_models.BindAxbResponseBodySecretBindDTO = None,
     ):
-        # The response code.
+        # The request status code.
         # 
-        # *   The value OK indicates that the request was successful.
-        # *   Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+        # - A value of OK indicates that the request is successful.
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
         self.code = code
-        # The returned message.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The information returned after the phone numbers were bound.
+        # The struct returned after the number is successfully bound.
         self.secret_bind_dto = secret_bind_dto
 
     def validate(self):
@@ -72,13 +72,13 @@ class BindAxbResponseBodySecretBindDTO(DaraModel):
         secret_no: str = None,
         subs_id: str = None,
     ):
-        # The extension of the phone number.
-        # 
-        # >  The BindAxb operation does not involve an extension. Ignore this parameter.
+        # This parameter is not applicable to the BindAxb operation. Ignore this response parameter.
         self.extension = extension
-        # The private number, that is, phone number X.
+        # The purchased private number, which is Number X.
         self.secret_no = secret_no
-        # The binding ID.
+        # The number binding ID.
+        # 
+        # > You can use the returned **number binding ID** to call the [QuerySubscriptionDetail](https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-querysubscriptiondetail) operation to query the details of the number binding.
         self.subs_id = subs_id
 
     def validate(self):

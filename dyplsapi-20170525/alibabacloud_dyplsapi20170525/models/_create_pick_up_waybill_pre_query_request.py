@@ -25,7 +25,7 @@ class CreatePickUpWaybillPreQueryRequest(DaraModel):
         # 
         # This parameter is required.
         self.order_channels = order_channels
-        # The order number in the caller\\"s system.
+        # The order number in the caller\"s system.
         self.outer_order_code = outer_order_code
         # The estimated weight, in grams.
         # 
