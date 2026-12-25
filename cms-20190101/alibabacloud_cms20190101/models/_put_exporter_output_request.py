@@ -13,9 +13,9 @@ class PutExporterOutputRequest(DaraModel):
         dest_type: str = None,
         region_id: str = None,
     ):
-        # The data export configuration. It is a JSON object string that must contain the following fields:
+        # The data export configuration. The value is a JSON object string and must contain the following fields:
         # 
-        # - endpoint: the domain name for Simple Log Service (SLS) data.
+        # - endpoint: the domain name corresponding to the Simple Log Service (SLS) data.
         # - project: the project.
         # - logstore: the Logstore.
         # - ak: the AccessKey ID.
@@ -29,7 +29,7 @@ class PutExporterOutputRequest(DaraModel):
         # 
         # This parameter is required.
         self.dest_name = dest_name
-        # The destination service for the export.
+        # The destination service for data export.
         self.dest_type = dest_type
         self.region_id = region_id
 

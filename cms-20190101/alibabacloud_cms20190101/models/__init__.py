@@ -81,6 +81,9 @@ from ._create_monitoring_agent_process_response import CreateMonitoringAgentProc
 from ._create_site_monitor_request import CreateSiteMonitorRequest
 from ._create_site_monitor_response_body import CreateSiteMonitorResponseBody
 from ._create_site_monitor_response import CreateSiteMonitorResponse
+from ._create_user_cloud_access_request import CreateUserCloudAccessRequest
+from ._create_user_cloud_access_response_body import CreateUserCloudAccessResponseBody
+from ._create_user_cloud_access_response import CreateUserCloudAccessResponse
 from ._cursor_request import CursorRequest
 from ._cursor_shrink_request import CursorShrinkRequest
 from ._cursor_response_body import CursorResponseBody
@@ -157,9 +160,15 @@ from ._delete_monitor_group_notify_policy_response import DeleteMonitorGroupNoti
 from ._delete_monitoring_agent_process_request import DeleteMonitoringAgentProcessRequest
 from ._delete_monitoring_agent_process_response_body import DeleteMonitoringAgentProcessResponseBody
 from ._delete_monitoring_agent_process_response import DeleteMonitoringAgentProcessResponse
+from ._delete_resource_report_task_request import DeleteResourceReportTaskRequest
+from ._delete_resource_report_task_response_body import DeleteResourceReportTaskResponseBody
+from ._delete_resource_report_task_response import DeleteResourceReportTaskResponse
 from ._delete_site_monitors_request import DeleteSiteMonitorsRequest
 from ._delete_site_monitors_response_body import DeleteSiteMonitorsResponseBody
 from ._delete_site_monitors_response import DeleteSiteMonitorsResponse
+from ._delete_user_cloud_access_request import DeleteUserCloudAccessRequest
+from ._delete_user_cloud_access_response_body import DeleteUserCloudAccessResponseBody
+from ._delete_user_cloud_access_response import DeleteUserCloudAccessResponse
 from ._describe_active_metric_rule_list_request import DescribeActiveMetricRuleListRequest
 from ._describe_active_metric_rule_list_response_body import DescribeActiveMetricRuleListResponseBody
 from ._describe_active_metric_rule_list_response import DescribeActiveMetricRuleListResponse
@@ -331,6 +340,9 @@ from ._describe_site_monitor_attribute_response import DescribeSiteMonitorAttrib
 from ._describe_site_monitor_data_request import DescribeSiteMonitorDataRequest
 from ._describe_site_monitor_data_response_body import DescribeSiteMonitorDataResponseBody
 from ._describe_site_monitor_data_response import DescribeSiteMonitorDataResponse
+from ._describe_site_monitor_execution_package_request import DescribeSiteMonitorExecutionPackageRequest
+from ._describe_site_monitor_execution_package_response_body import DescribeSiteMonitorExecutionPackageResponseBody
+from ._describe_site_monitor_execution_package_response import DescribeSiteMonitorExecutionPackageResponse
 from ._describe_site_monitor_ispcity_list_request import DescribeSiteMonitorISPCityListRequest
 from ._describe_site_monitor_ispcity_list_response_body import DescribeSiteMonitorISPCityListResponseBody
 from ._describe_site_monitor_ispcity_list_response import DescribeSiteMonitorISPCityListResponse
@@ -403,6 +415,9 @@ from ._enable_metric_rules_response import EnableMetricRulesResponse
 from ._enable_site_monitors_request import EnableSiteMonitorsRequest
 from ._enable_site_monitors_response_body import EnableSiteMonitorsResponseBody
 from ._enable_site_monitors_response import EnableSiteMonitorsResponse
+from ._get_synthetic_file_upload_urlrequest import GetSyntheticFileUploadURLRequest
+from ._get_synthetic_file_upload_urlresponse_body import GetSyntheticFileUploadURLResponseBody
+from ._get_synthetic_file_upload_urlresponse import GetSyntheticFileUploadURLResponse
 from ._install_monitoring_agent_request import InstallMonitoringAgentRequest
 from ._install_monitoring_agent_response_body import InstallMonitoringAgentResponseBody
 from ._install_monitoring_agent_response import InstallMonitoringAgentResponse
@@ -439,6 +454,9 @@ from ._modify_monitor_group_instances_response import ModifyMonitorGroupInstance
 from ._modify_site_monitor_request import ModifySiteMonitorRequest
 from ._modify_site_monitor_response_body import ModifySiteMonitorResponseBody
 from ._modify_site_monitor_response import ModifySiteMonitorResponse
+from ._open_cms_service_request import OpenCmsServiceRequest
+from ._open_cms_service_response_body import OpenCmsServiceResponseBody
+from ._open_cms_service_response import OpenCmsServiceResponse
 from ._put_contact_request import PutContactRequest
 from ._put_contact_response_body import PutContactResponseBody
 from ._put_contact_response import PutContactResponse
@@ -497,6 +515,9 @@ from ._put_resource_metric_rules_response import PutResourceMetricRulesResponse
 from ._remove_tags_request import RemoveTagsRequest
 from ._remove_tags_response_body import RemoveTagsResponseBody
 from ._remove_tags_response import RemoveTagsResponse
+from ._report_synthetic_file_uploaded_request import ReportSyntheticFileUploadedRequest
+from ._report_synthetic_file_uploaded_response_body import ReportSyntheticFileUploadedResponseBody
+from ._report_synthetic_file_uploaded_response import ReportSyntheticFileUploadedResponse
 from ._send_dry_run_system_event_request import SendDryRunSystemEventRequest
 from ._send_dry_run_system_event_response_body import SendDryRunSystemEventResponseBody
 from ._send_dry_run_system_event_response import SendDryRunSystemEventResponse
@@ -583,6 +604,7 @@ from ._create_site_monitor_response_body import CreateSiteMonitorResponseBodyCre
 from ._create_site_monitor_response_body import CreateSiteMonitorResponseBodyDataAttachAlertResultContact
 from ._create_site_monitor_response_body import CreateSiteMonitorResponseBodyDataAttachAlertResult
 from ._create_site_monitor_response_body import CreateSiteMonitorResponseBodyData
+from ._create_user_cloud_access_response_body import CreateUserCloudAccessResponseBodyData
 from ._delete_metric_rule_targets_response_body import DeleteMetricRuleTargetsResponseBodyFailIdsTargetIds
 from ._delete_metric_rule_targets_response_body import DeleteMetricRuleTargetsResponseBodyFailIds
 from ._delete_metric_rule_template_response_body import DeleteMetricRuleTemplateResponseBodyResource
@@ -843,6 +865,8 @@ from ._describe_site_monitor_attribute_response_body import DescribeSiteMonitorA
 from ._describe_site_monitor_attribute_response_body import DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson
 from ._describe_site_monitor_attribute_response_body import DescribeSiteMonitorAttributeResponseBodySiteMonitorsVpcConfig
 from ._describe_site_monitor_attribute_response_body import DescribeSiteMonitorAttributeResponseBodySiteMonitors
+from ._describe_site_monitor_execution_package_response_body import DescribeSiteMonitorExecutionPackageResponseBodyDataUrls
+from ._describe_site_monitor_execution_package_response_body import DescribeSiteMonitorExecutionPackageResponseBodyData
 from ._describe_site_monitor_ispcity_list_response_body import DescribeSiteMonitorISPCityListResponseBodyIspCityListIspCityIPPool
 from ._describe_site_monitor_ispcity_list_response_body import DescribeSiteMonitorISPCityListResponseBodyIspCityListIspCity
 from ._describe_site_monitor_ispcity_list_response_body import DescribeSiteMonitorISPCityListResponseBodyIspCityList
@@ -1030,6 +1054,9 @@ __all__ = [
     CreateSiteMonitorRequest,
     CreateSiteMonitorResponseBody,
     CreateSiteMonitorResponse,
+    CreateUserCloudAccessRequest,
+    CreateUserCloudAccessResponseBody,
+    CreateUserCloudAccessResponse,
     CursorRequest,
     CursorShrinkRequest,
     CursorResponseBody,
@@ -1106,9 +1133,15 @@ __all__ = [
     DeleteMonitoringAgentProcessRequest,
     DeleteMonitoringAgentProcessResponseBody,
     DeleteMonitoringAgentProcessResponse,
+    DeleteResourceReportTaskRequest,
+    DeleteResourceReportTaskResponseBody,
+    DeleteResourceReportTaskResponse,
     DeleteSiteMonitorsRequest,
     DeleteSiteMonitorsResponseBody,
     DeleteSiteMonitorsResponse,
+    DeleteUserCloudAccessRequest,
+    DeleteUserCloudAccessResponseBody,
+    DeleteUserCloudAccessResponse,
     DescribeActiveMetricRuleListRequest,
     DescribeActiveMetricRuleListResponseBody,
     DescribeActiveMetricRuleListResponse,
@@ -1280,6 +1313,9 @@ __all__ = [
     DescribeSiteMonitorDataRequest,
     DescribeSiteMonitorDataResponseBody,
     DescribeSiteMonitorDataResponse,
+    DescribeSiteMonitorExecutionPackageRequest,
+    DescribeSiteMonitorExecutionPackageResponseBody,
+    DescribeSiteMonitorExecutionPackageResponse,
     DescribeSiteMonitorISPCityListRequest,
     DescribeSiteMonitorISPCityListResponseBody,
     DescribeSiteMonitorISPCityListResponse,
@@ -1352,6 +1388,9 @@ __all__ = [
     EnableSiteMonitorsRequest,
     EnableSiteMonitorsResponseBody,
     EnableSiteMonitorsResponse,
+    GetSyntheticFileUploadURLRequest,
+    GetSyntheticFileUploadURLResponseBody,
+    GetSyntheticFileUploadURLResponse,
     InstallMonitoringAgentRequest,
     InstallMonitoringAgentResponseBody,
     InstallMonitoringAgentResponse,
@@ -1388,6 +1427,9 @@ __all__ = [
     ModifySiteMonitorRequest,
     ModifySiteMonitorResponseBody,
     ModifySiteMonitorResponse,
+    OpenCmsServiceRequest,
+    OpenCmsServiceResponseBody,
+    OpenCmsServiceResponse,
     PutContactRequest,
     PutContactResponseBody,
     PutContactResponse,
@@ -1446,6 +1488,9 @@ __all__ = [
     RemoveTagsRequest,
     RemoveTagsResponseBody,
     RemoveTagsResponse,
+    ReportSyntheticFileUploadedRequest,
+    ReportSyntheticFileUploadedResponseBody,
+    ReportSyntheticFileUploadedResponse,
     SendDryRunSystemEventRequest,
     SendDryRunSystemEventResponseBody,
     SendDryRunSystemEventResponse,
@@ -1532,6 +1577,7 @@ __all__ = [
     CreateSiteMonitorResponseBodyDataAttachAlertResultContact,
     CreateSiteMonitorResponseBodyDataAttachAlertResult,
     CreateSiteMonitorResponseBodyData,
+    CreateUserCloudAccessResponseBodyData,
     DeleteMetricRuleTargetsResponseBodyFailIdsTargetIds,
     DeleteMetricRuleTargetsResponseBodyFailIds,
     DeleteMetricRuleTemplateResponseBodyResource,
@@ -1792,6 +1838,8 @@ __all__ = [
     DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson,
     DescribeSiteMonitorAttributeResponseBodySiteMonitorsVpcConfig,
     DescribeSiteMonitorAttributeResponseBodySiteMonitors,
+    DescribeSiteMonitorExecutionPackageResponseBodyDataUrls,
+    DescribeSiteMonitorExecutionPackageResponseBodyData,
     DescribeSiteMonitorISPCityListResponseBodyIspCityListIspCityIPPool,
     DescribeSiteMonitorISPCityListResponseBodyIspCityListIspCity,
     DescribeSiteMonitorISPCityListResponseBodyIspCityList,

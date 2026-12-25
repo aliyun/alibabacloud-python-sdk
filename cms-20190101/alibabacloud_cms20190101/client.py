@@ -2047,6 +2047,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_site_monitor_with_options_async(request, runtime)
 
+    def create_user_cloud_access_with_options(
+        self,
+        request: main_models.CreateUserCloudAccessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateUserCloudAccessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cloud_access_desc):
+            query['CloudAccessDesc'] = request.cloud_access_desc
+        if not DaraCore.is_null(request.cloud_access_key):
+            query['CloudAccessKey'] = request.cloud_access_key
+        if not DaraCore.is_null(request.cloud_access_secret):
+            query['CloudAccessSecret'] = request.cloud_access_secret
+        if not DaraCore.is_null(request.cloud_type):
+            query['CloudType'] = request.cloud_type
+        if not DaraCore.is_null(request.cloud_user_id):
+            query['CloudUserId'] = request.cloud_user_id
+        if not DaraCore.is_null(request.kms_key_region):
+            query['KmsKeyRegion'] = request.kms_key_region
+        if not DaraCore.is_null(request.kms_main_key_id):
+            query['KmsMainKeyId'] = request.kms_main_key_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateUserCloudAccess',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateUserCloudAccessResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_user_cloud_access_with_options_async(
+        self,
+        request: main_models.CreateUserCloudAccessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateUserCloudAccessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cloud_access_desc):
+            query['CloudAccessDesc'] = request.cloud_access_desc
+        if not DaraCore.is_null(request.cloud_access_key):
+            query['CloudAccessKey'] = request.cloud_access_key
+        if not DaraCore.is_null(request.cloud_access_secret):
+            query['CloudAccessSecret'] = request.cloud_access_secret
+        if not DaraCore.is_null(request.cloud_type):
+            query['CloudType'] = request.cloud_type
+        if not DaraCore.is_null(request.cloud_user_id):
+            query['CloudUserId'] = request.cloud_user_id
+        if not DaraCore.is_null(request.kms_key_region):
+            query['KmsKeyRegion'] = request.kms_key_region
+        if not DaraCore.is_null(request.kms_main_key_id):
+            query['KmsMainKeyId'] = request.kms_main_key_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateUserCloudAccess',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateUserCloudAccessResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_user_cloud_access(
+        self,
+        request: main_models.CreateUserCloudAccessRequest,
+    ) -> main_models.CreateUserCloudAccessResponse:
+        runtime = RuntimeOptions()
+        return self.create_user_cloud_access_with_options(request, runtime)
+
+    async def create_user_cloud_access_async(
+        self,
+        request: main_models.CreateUserCloudAccessRequest,
+    ) -> main_models.CreateUserCloudAccessResponse:
+        runtime = RuntimeOptions()
+        return await self.create_user_cloud_access_with_options_async(request, runtime)
+
     def cursor_with_options(
         self,
         tmp_req: main_models.CursorRequest,
@@ -3913,6 +4007,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_monitoring_agent_process_with_options_async(request, runtime)
 
+    def delete_resource_report_task_with_options(
+        self,
+        request: main_models.DeleteResourceReportTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteResourceReportTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.report_task_uuid):
+            query['ReportTaskUuid'] = request.report_task_uuid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteResourceReportTask',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteResourceReportTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_resource_report_task_with_options_async(
+        self,
+        request: main_models.DeleteResourceReportTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteResourceReportTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.report_task_uuid):
+            query['ReportTaskUuid'] = request.report_task_uuid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteResourceReportTask',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteResourceReportTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_resource_report_task(
+        self,
+        request: main_models.DeleteResourceReportTaskRequest,
+    ) -> main_models.DeleteResourceReportTaskResponse:
+        runtime = RuntimeOptions()
+        return self.delete_resource_report_task_with_options(request, runtime)
+
+    async def delete_resource_report_task_async(
+        self,
+        request: main_models.DeleteResourceReportTaskRequest,
+    ) -> main_models.DeleteResourceReportTaskResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_resource_report_task_with_options_async(request, runtime)
+
     def delete_site_monitors_with_options(
         self,
         request: main_models.DeleteSiteMonitorsRequest,
@@ -3986,6 +4150,76 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteSiteMonitorsResponse:
         runtime = RuntimeOptions()
         return await self.delete_site_monitors_with_options_async(request, runtime)
+
+    def delete_user_cloud_access_with_options(
+        self,
+        request: main_models.DeleteUserCloudAccessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteUserCloudAccessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cloud_access_id):
+            query['CloudAccessId'] = request.cloud_access_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteUserCloudAccess',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteUserCloudAccessResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_user_cloud_access_with_options_async(
+        self,
+        request: main_models.DeleteUserCloudAccessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteUserCloudAccessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cloud_access_id):
+            query['CloudAccessId'] = request.cloud_access_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteUserCloudAccess',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteUserCloudAccessResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_user_cloud_access(
+        self,
+        request: main_models.DeleteUserCloudAccessRequest,
+    ) -> main_models.DeleteUserCloudAccessResponse:
+        runtime = RuntimeOptions()
+        return self.delete_user_cloud_access_with_options(request, runtime)
+
+    async def delete_user_cloud_access_async(
+        self,
+        request: main_models.DeleteUserCloudAccessRequest,
+    ) -> main_models.DeleteUserCloudAccessResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_user_cloud_access_with_options_async(request, runtime)
 
     def describe_active_metric_rule_list_with_options(
         self,
@@ -8879,6 +9113,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_site_monitor_data_with_options_async(request, runtime)
 
+    def describe_site_monitor_execution_package_with_options(
+        self,
+        request: main_models.DescribeSiteMonitorExecutionPackageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSiteMonitorExecutionPackageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.probe_ip):
+            query['ProbeIp'] = request.probe_ip
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        if not DaraCore.is_null(request.transaction_id):
+            query['TransactionId'] = request.transaction_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSiteMonitorExecutionPackage',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSiteMonitorExecutionPackageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_site_monitor_execution_package_with_options_async(
+        self,
+        request: main_models.DescribeSiteMonitorExecutionPackageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSiteMonitorExecutionPackageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.probe_ip):
+            query['ProbeIp'] = request.probe_ip
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        if not DaraCore.is_null(request.transaction_id):
+            query['TransactionId'] = request.transaction_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSiteMonitorExecutionPackage',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSiteMonitorExecutionPackageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_site_monitor_execution_package(
+        self,
+        request: main_models.DescribeSiteMonitorExecutionPackageRequest,
+    ) -> main_models.DescribeSiteMonitorExecutionPackageResponse:
+        runtime = RuntimeOptions()
+        return self.describe_site_monitor_execution_package_with_options(request, runtime)
+
+    async def describe_site_monitor_execution_package_async(
+        self,
+        request: main_models.DescribeSiteMonitorExecutionPackageRequest,
+    ) -> main_models.DescribeSiteMonitorExecutionPackageResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_site_monitor_execution_package_with_options_async(request, runtime)
+
     def describe_site_monitor_ispcity_list_with_options(
         self,
         request: main_models.DescribeSiteMonitorISPCityListRequest,
@@ -10811,6 +11131,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.enable_site_monitors_with_options_async(request, runtime)
 
+    def get_synthetic_file_upload_urlwith_options(
+        self,
+        request: main_models.GetSyntheticFileUploadURLRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSyntheticFileUploadURLResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name):
+            query['FileName'] = request.file_name
+        if not DaraCore.is_null(request.file_type):
+            query['FileType'] = request.file_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSyntheticFileUploadURL',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSyntheticFileUploadURLResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_synthetic_file_upload_urlwith_options_async(
+        self,
+        request: main_models.GetSyntheticFileUploadURLRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSyntheticFileUploadURLResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name):
+            query['FileName'] = request.file_name
+        if not DaraCore.is_null(request.file_type):
+            query['FileType'] = request.file_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSyntheticFileUploadURL',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSyntheticFileUploadURLResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_synthetic_file_upload_url(
+        self,
+        request: main_models.GetSyntheticFileUploadURLRequest,
+    ) -> main_models.GetSyntheticFileUploadURLResponse:
+        runtime = RuntimeOptions()
+        return self.get_synthetic_file_upload_urlwith_options(request, runtime)
+
+    async def get_synthetic_file_upload_url_async(
+        self,
+        request: main_models.GetSyntheticFileUploadURLRequest,
+    ) -> main_models.GetSyntheticFileUploadURLResponse:
+        runtime = RuntimeOptions()
+        return await self.get_synthetic_file_upload_urlwith_options_async(request, runtime)
+
     def install_monitoring_agent_with_options(
         self,
         request: main_models.InstallMonitoringAgentRequest,
@@ -11854,6 +12248,66 @@ class Client(OpenApiClient):
     ) -> main_models.ModifySiteMonitorResponse:
         runtime = RuntimeOptions()
         return await self.modify_site_monitor_with_options_async(request, runtime)
+
+    def open_cms_service_with_options(
+        self,
+        request: main_models.OpenCmsServiceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OpenCmsServiceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'OpenCmsService',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OpenCmsServiceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def open_cms_service_with_options_async(
+        self,
+        request: main_models.OpenCmsServiceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OpenCmsServiceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'OpenCmsService',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OpenCmsServiceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def open_cms_service(
+        self,
+        request: main_models.OpenCmsServiceRequest,
+    ) -> main_models.OpenCmsServiceResponse:
+        runtime = RuntimeOptions()
+        return self.open_cms_service_with_options(request, runtime)
+
+    async def open_cms_service_async(
+        self,
+        request: main_models.OpenCmsServiceRequest,
+    ) -> main_models.OpenCmsServiceResponse:
+        runtime = RuntimeOptions()
+        return await self.open_cms_service_with_options_async(request, runtime)
 
     def put_contact_with_options(
         self,
@@ -13672,6 +14126,80 @@ class Client(OpenApiClient):
     ) -> main_models.RemoveTagsResponse:
         runtime = RuntimeOptions()
         return await self.remove_tags_with_options_async(request, runtime)
+
+    def report_synthetic_file_uploaded_with_options(
+        self,
+        request: main_models.ReportSyntheticFileUploadedRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ReportSyntheticFileUploadedResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name):
+            query['FileName'] = request.file_name
+        if not DaraCore.is_null(request.file_type):
+            query['FileType'] = request.file_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ReportSyntheticFileUploaded',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ReportSyntheticFileUploadedResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def report_synthetic_file_uploaded_with_options_async(
+        self,
+        request: main_models.ReportSyntheticFileUploadedRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ReportSyntheticFileUploadedResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name):
+            query['FileName'] = request.file_name
+        if not DaraCore.is_null(request.file_type):
+            query['FileType'] = request.file_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ReportSyntheticFileUploaded',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ReportSyntheticFileUploadedResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def report_synthetic_file_uploaded(
+        self,
+        request: main_models.ReportSyntheticFileUploadedRequest,
+    ) -> main_models.ReportSyntheticFileUploadedResponse:
+        runtime = RuntimeOptions()
+        return self.report_synthetic_file_uploaded_with_options(request, runtime)
+
+    async def report_synthetic_file_uploaded_async(
+        self,
+        request: main_models.ReportSyntheticFileUploadedRequest,
+    ) -> main_models.ReportSyntheticFileUploadedResponse:
+        runtime = RuntimeOptions()
+        return await self.report_synthetic_file_uploaded_with_options_async(request, runtime)
 
     def send_dry_run_system_event_with_options(
         self,
