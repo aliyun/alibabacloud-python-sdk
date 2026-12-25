@@ -18,28 +18,30 @@ class CreateMaliciousFileWhitelistConfigRequest(DaraModel):
         target_value: str = None,
     ):
         # The alert name. Valid values:
-        # - ALL: All alerts.
+        # - ALL: all alerts.
         self.event_name = event_name
         # The field used to determine the whitelist for sensitive file alerts.
         self.field = field
         # The expected field value to be whitelisted.
         self.field_value = field_value
-        # The operator used for rule evaluation. Valid values:
-        # - strEqual: String equality.
+        # The rule evaluation operator. Valid values:
+        # - strEqual: string equality.
         self.operator = operator
         # The remark.
         self.remark = remark
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The business source. Valid values:
-        # - agentless: Agentless detection.
+        # - agentless: agentless detection.
         self.source = source
-        # The target type to which the rule applies. Valid values:
-        # - ALL: All assets.
-        # - SELECTION_KEY: Assets selected by using the asset selection component.
+        # The target type for the rule to take effect. Valid values:
+        # - ALL: all assets.
+        # - SELECTION_KEY: assets selected by using the asset selection component.
         self.target_type = target_type
         # The target scope. Valid values:
-        # - ALL: All assets.
-        # - Other values: The key of the asset scope selected by using the asset selection component.
+        # - ALL: all assets.
+        # - Other values: the key of the asset scope selected by using the asset selection component.
         self.target_value = target_value
 
     def validate(self):

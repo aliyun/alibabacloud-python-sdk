@@ -8,16 +8,20 @@ class DescribeImageBaselineStrategyRequest(DaraModel):
     def __init__(
         self,
         lang: str = None,
+        resource_directory_account_id: int = None,
         source: str = None,
         strategy_id: int = None,
     ):
-        # The language of the request and response. Valid values:
+        # The language of the request and response.
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The data source. If this parameter is left empty, the image baseline policy is queried by default. Valid values:
-        # - **default**: Image
-        # - **agentless**: Agentless
+        # - **default**: image
+        # - **agentless**: agentless
         self.source = source
         # The ID of the baseline check policy.
         self.strategy_id = strategy_id
@@ -33,6 +37,9 @@ class DescribeImageBaselineStrategyRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -45,6 +52,9 @@ class DescribeImageBaselineStrategyRequest(DaraModel):
         m = m or dict()
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

@@ -12,11 +12,13 @@ class CreateOpaClusterPluginRequest(DaraModel):
         cluster_ids: List[str] = None,
         resource_directory_account_id: int = None,
     ):
-        # The IDs of the container clusters.
+        # The list of container cluster IDs.
         # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this value.
         # 
         # This parameter is required.
         self.cluster_ids = cluster_ids
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

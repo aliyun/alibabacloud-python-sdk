@@ -13,20 +13,21 @@ class ListImageRiskRequest(DaraModel):
         image_name: str = None,
         namespace: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
-        # The application name.
+        # The name of the application.
         self.app_name = app_name
-        # The ID of the container cluster to query.
-        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+        # The ID of the container cluster to query. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
         self.cluster_id = cluster_id
         # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The image name.
+        # The name of the image.
         self.image_name = image_name
-        # The image namespace.
+        # The namespace of the image.
         self.namespace = namespace
-        # The maximum number of entries per page in a paging query. Default value: 20.
+        # The maximum number of entries to return on each page in a paging query. Default value: 20.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -54,6 +55,9 @@ class ListImageRiskRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -75,6 +79,9 @@ class ListImageRiskRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

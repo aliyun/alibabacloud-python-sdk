@@ -7,8 +7,10 @@ from darabonba.model import DaraModel
 class DescribeVulDefendCountStatisticsRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         vul_type: str = None,
     ):
+        self.resource_directory_account_id = resource_directory_account_id
         # The type of vulnerability to query. Valid values:
         # 
         # - app: application vulnerability
@@ -23,6 +25,9 @@ class DescribeVulDefendCountStatisticsRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.vul_type is not None:
             result['VulType'] = self.vul_type
 
@@ -30,6 +35,9 @@ class DescribeVulDefendCountStatisticsRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('VulType') is not None:
             self.vul_type = m.get('VulType')
 

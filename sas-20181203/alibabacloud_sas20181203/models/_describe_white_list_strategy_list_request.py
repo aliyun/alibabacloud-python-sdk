@@ -8,17 +8,19 @@ class DescribeWhiteListStrategyListRequest(DaraModel):
     def __init__(
         self,
         lang: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         strategy_ids: str = None,
     ):
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
+        # Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
         # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The source IP address of the request. You do not need to specify this parameter. The system automatically obtains it.
         self.source_ip = source_ip
-        # The ID of the policy. Separate multiple IDs with commas (,).
+        # The policy IDs. Separate multiple policy IDs with commas (,).
         self.strategy_ids = strategy_ids
 
     def validate(self):
@@ -32,6 +34,9 @@ class DescribeWhiteListStrategyListRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -44,6 +49,9 @@ class DescribeWhiteListStrategyListRequest(DaraModel):
         m = m or dict()
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

@@ -10,6 +10,7 @@ class DescribeWhiteListAssetRequest(DaraModel):
         lang: str = None,
         last_max_id: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         strategy_id: int = None,
         type: int = None,
@@ -25,6 +26,7 @@ class DescribeWhiteListAssetRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
         self.source_ip = source_ip
         # The ID of the policy.
@@ -56,6 +58,9 @@ class DescribeWhiteListAssetRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -77,6 +82,9 @@ class DescribeWhiteListAssetRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

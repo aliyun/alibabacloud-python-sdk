@@ -11,19 +11,21 @@ class DescribeInstanceAntiBruteForceRulesRequest(DaraModel):
         self,
         current_page: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
         uuid_list: List[str] = None,
     ):
-        # The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+        # The page number of the returned page. Default value: **1**.
         self.current_page = current_page
-        # The number of assets to display per page in a paging query. Default value: **10000**, which indicates that up to 10,000 entries of asset information are returned per page.
+        # The Settings for the number of Asset entries to return on each page during a paged query. Default value: **10000**, which means 10,000 pieces of Asset information are displayed per page during paging.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
         # The list of server UUIDs to query.
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUIDs of servers.
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain server UUIDs.
         self.uuid_list = uuid_list
 
     def validate(self):
@@ -39,6 +41,9 @@ class DescribeInstanceAntiBruteForceRulesRequest(DaraModel):
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
@@ -58,6 +63,9 @@ class DescribeInstanceAntiBruteForceRulesRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

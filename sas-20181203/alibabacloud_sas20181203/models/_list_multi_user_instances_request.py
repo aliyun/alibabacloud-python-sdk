@@ -9,11 +9,13 @@ class ListMultiUserInstancesRequest(DaraModel):
         self,
         max_results: int = None,
         next_token: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The number of rows per page for paging. The maximum value is 100. Valid values: 10 to 100. Default value: 10.
+        # The number of entries to return per page. Maximum value: 100. Valid values: 10 to 100. Default value: 10.
         self.max_results = max_results
-        # Used for paging. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.
+        # The token for paged queries. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.
         self.next_token = next_token
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -29,6 +31,9 @@ class ListMultiUserInstancesRequest(DaraModel):
         if self.next_token is not None:
             result['NextToken'] = self.next_token
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -38,6 +43,9 @@ class ListMultiUserInstancesRequest(DaraModel):
 
         if m.get('NextToken') is not None:
             self.next_token = m.get('NextToken')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

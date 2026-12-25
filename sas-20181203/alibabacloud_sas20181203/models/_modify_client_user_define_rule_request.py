@@ -25,6 +25,7 @@ class ModifyClientUserDefineRuleRequest(DaraModel):
         proc_path: str = None,
         registry_content: str = None,
         registry_key: str = None,
+        resource_directory_account_id: int = None,
         type: int = None,
     ):
         # The operation type. Valid values:
@@ -36,7 +37,7 @@ class ModifyClientUserDefineRuleRequest(DaraModel):
         self.action_type = action_type
         # The command line.
         self.cmdline = cmdline
-        # The traffic direction for common IP rules (Type 9). in indicates the inbound direction, and out indicates the outbound direction.
+        # The traffic direction for common IP rules (Type 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.
         self.direction = direction
         # The domain name.
         self.domain = domain
@@ -46,14 +47,14 @@ class ModifyClientUserDefineRuleRequest(DaraModel):
         self.ip = ip
         # The ID of the custom rule.
         # 
-        # > You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to retrieve the value of this parameter.
+        # >You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.id = id
         # The list of process hashes.
         self.md_5list = md_5list
         # The rule name.
-        # > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message "The name of the custom rule is too long."
+        # > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) and the error message The user-defined rule name is too long.
         self.name = name
         # The new file path for file renaming.
         self.new_file_path = new_file_path
@@ -67,7 +68,7 @@ class ModifyClientUserDefineRuleRequest(DaraModel):
         # - **windows**: Windows operating system. Supported rule types are 2, 3, 4, 5, 6, 7, 8, and 9.
         # - **all**: All operating systems. Supported rule types are 1 and 10.
         self.platform = platform
-        # **[Deprecated]** The port number.
+        # The port number. **[Deprecated]**
         self.port = port
         # The port number. Valid values: 1 to 65535.
         self.port_str = port_str
@@ -77,17 +78,20 @@ class ModifyClientUserDefineRuleRequest(DaraModel):
         self.registry_content = registry_content
         # The registry key.
         self.registry_key = registry_key
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The rule type. Valid values:
         # 
-        # - **1**: Process hash.
-        # - **2**: Command line.
-        # - **3**: Process network.
-        # - **4**: File read and write.
-        # - **5**: Registry operation.
-        # - **6**: Dynamic-link library loading.
-        # - **7**: File renaming.
+        # - **1**: process hash
+        # - **2**: command line
+        # - **3**: process network
+        # - **4**: file read and write
+        # - **5**: registry operation
+        # - **6**: dynamic-link library loading
+        # - **7**: file renaming
         # 
-        # This parameter is required. If you do not specify this parameter, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message Invalid Type value.
+        # This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) and the error message Invalid Type value.
         self.type = type
 
     def validate(self):
@@ -152,6 +156,9 @@ class ModifyClientUserDefineRuleRequest(DaraModel):
         if self.registry_key is not None:
             result['RegistryKey'] = self.registry_key
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -212,6 +219,9 @@ class ModifyClientUserDefineRuleRequest(DaraModel):
 
         if m.get('RegistryKey') is not None:
             self.registry_key = m.get('RegistryKey')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

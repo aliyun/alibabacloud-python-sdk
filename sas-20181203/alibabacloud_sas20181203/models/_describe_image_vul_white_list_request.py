@@ -11,21 +11,25 @@ class DescribeImageVulWhiteListRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         source: str = None,
     ):
         # The alias of the vulnerability to query.
         self.alias_name = alias_name
-        # The page number of the current page in a paged query. Paging is used to display results.
+        # The page number of the current page returned when paging in a paged query.
         self.current_page = current_page
-        # The language type for the request and response. Default value: **zh**. Valid values:
-        # - **zh**: Chinese
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The maximum number of entries per page in a paged query. Paging is used to display results. Default value: 20.
+        # The maximum number of entries to return on each page when paging in a paged query. Default value: 20.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The source of the whitelist. Valid values:
-        # - **image**: image
-        # - **agentless**: agentless.
+        # - **image**: Image.
+        # - **agentless**: Agentless.
         self.source = source
 
     def validate(self):
@@ -48,6 +52,9 @@ class DescribeImageVulWhiteListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -66,6 +73,9 @@ class DescribeImageVulWhiteListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

@@ -11,15 +11,18 @@ class ListHoneypotNodeRequest(DaraModel):
         node_id: str = None,
         node_name: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
-        # The page number for the paging query.
+        # The page number for paging.
         self.current_page = current_page
-        # The ID of the node.
+        # The node ID.
         self.node_id = node_id
         # The name of the management node.
         self.node_name = node_name
-        # The maximum number of entries to return per page in a paging query.
+        # The maximum number of entries per page for paging.
         self.page_size = page_size
+        # The ID of the member account in the resource folder (Alibaba Cloud account). You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -41,6 +44,9 @@ class ListHoneypotNodeRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -56,6 +62,9 @@ class ListHoneypotNodeRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

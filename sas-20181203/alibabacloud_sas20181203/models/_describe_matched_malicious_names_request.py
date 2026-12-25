@@ -9,17 +9,20 @@ class DescribeMatchedMaliciousNamesRequest(DaraModel):
         self,
         lang: str = None,
         levels: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The language type for the request and response messages. Default value: **zh**. Valid values:
-        # 
-        # - **zh**: Chinese
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The risk levels of the malicious samples in images to query. You can specify multiple values. Separate multiple values with commas (,). Valid values:
-        # - **serious**: urgent
-        # - **suspicious**: suspicious
-        # - **remind**: reminder.
+        # The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:
+        # - **serious**: Urgent.
+        # - **suspicious**: Suspicious.
+        # - **remind**: Reminder.
         self.levels = levels
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -35,6 +38,9 @@ class DescribeMatchedMaliciousNamesRequest(DaraModel):
         if self.levels is not None:
             result['Levels'] = self.levels
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -44,6 +50,9 @@ class DescribeMatchedMaliciousNamesRequest(DaraModel):
 
         if m.get('Levels') is not None:
             self.levels = m.get('Levels')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

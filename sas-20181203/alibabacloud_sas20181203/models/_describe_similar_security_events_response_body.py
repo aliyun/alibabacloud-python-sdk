@@ -16,9 +16,9 @@ class DescribeSimilarSecurityEventsResponseBody(DaraModel):
     ):
         # The pagination information.
         self.page_info = page_info
-        # The ID of the request, which is used to locate and troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
-        # The information about the alert events that are triggered by the same rule or of the same alert type.
+        # The list of similar alert events.
         self.security_events_response = security_events_response
 
     def validate(self):
@@ -76,38 +76,64 @@ class DescribeSimilarSecurityEventsResponseBodySecurityEventsResponse(DaraModel)
     ):
         # The name of the alert event.
         self.event_name = event_name
-        # The type of the alert event. Valid values:
+        # The alert type. Valid values:
+        # <props="china">
+        # - Suspicious process
+        # - Web shell
+        # - Unusual logon
+        # - Suspicious event
+        # - Sensitive file tampering
+        # - Malicious process (cloud scan)
+        # - Suspicious network connection
+        # - Other
+        # - Suspicious account
+        # - Application intrusion event
+        # - Cloud service threat detection
+        # - Precision defense
+        # - Application whitelist
+        # - Persistence
+        # - Web application threat detection
+        # - Malicious script
+        # - Threat intelligence
+        # - Malicious network activity
+        # - Container cluster anomaly
+        # - Web shell (local scan)
+        # - Vulnerability exploits
+        # - Malicious process (local scan)
+        # - Trusted exception
         # 
-        # *   Suspicious Process
-        # *   Webshell
-        # *   Unusual Logon
-        # *   Malicious Software
-        # *   Sensitive File Tampering
-        # *   Unusual Network Connection
-        # *   Other
-        # *   Suspicious Account
-        # *   Cloud threat detection
-        # *   Precision defense
-        # *   Application Whitelist
-        # *   Persistence
-        # *   Web Application Threat Detection
-        # *   Malicious scripts
-        # *   Malicious Network Activity
-        # *   K8s Abnormal Behavior
-        # *   Website backdoor (local engine)
-        # *   Exploit
-        # *   Image Scan
-        # *   Trusted exception
+        # <props="intl">
+        # - Suspicious Process
+        # - Webshell
+        # - Unusual Logon
+        # - Malicious Software
+        # - Sensitive File Tampering
+        # - Suspicious Network Connection
+        # - Other
+        # - Suspicious Account
+        # - Cloud threat detection
+        # - Precision defense
+        # - Application Whitelist
+        # - Persistence
+        # - Web Application Threat Detection
+        # - Malicious scripts
+        # - Malicious Network Activity
+        # - K8s Abnormal Behavior
+        # - Website backdoor (local engine)
+        # - Vulnerability exploits
+        # - Image Scan
+        # - Trusted exception
         # 
-        # For more information about alert types, see [Overview](https://help.aliyun.com/document_detail/68388.html).
+        # 
+        # For more information about alert types, see [Security alert check items](https://help.aliyun.com/document_detail/68388.html).
         self.event_type = event_type
-        # The timestamp generated when the alert event was last detected. Unit: milliseconds.
+        # The timestamp when the alert was last triggered. Unit: milliseconds.
         self.last_time = last_time
-        # The timestamp generated when the alert event was first detected. Unit: milliseconds.
+        # The timestamp when the alert event was first triggered. Unit: milliseconds.
         self.occurrence_time = occurrence_time
         # The ID of the alert event.
         self.security_event_id = security_event_id
-        # The UUID of the server that was affected by the alert event.
+        # The UUID of the server affected by the alert event.
         self.uuid = uuid
 
     def validate(self):
@@ -168,13 +194,13 @@ class DescribeSimilarSecurityEventsResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of entries on the current page during a paged query.
         self.count = count
-        # The page number of the returned page.
+        # The current page number during a paged query.
         self.current_page = current_page
-        # The number of entries returned per page. Default value: **20**.
+        # The number of alert events to return on each page during a paged query. Default value: **20**.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of alert events returned.
         self.total_count = total_count
 
     def validate(self):

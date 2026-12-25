@@ -16,6 +16,7 @@ class ListUnknownThreatDetectProcessRequest(DaraModel):
         path: str = None,
         process_path: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         sha_256: str = None,
         tag: str = None,
         uuid: str = None,
@@ -41,6 +42,7 @@ class ListUnknownThreatDetectProcessRequest(DaraModel):
         self.process_path = process_path
         # The server name or IP address.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The SHA-256 hash of the file.
         self.sha_256 = sha_256
         # The tag.
@@ -83,6 +85,9 @@ class ListUnknownThreatDetectProcessRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.sha_256 is not None:
             result['Sha256'] = self.sha_256
 
@@ -122,6 +127,9 @@ class ListUnknownThreatDetectProcessRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Sha256') is not None:
             self.sha_256 = m.get('Sha256')

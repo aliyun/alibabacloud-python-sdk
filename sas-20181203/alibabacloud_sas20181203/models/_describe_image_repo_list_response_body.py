@@ -17,7 +17,7 @@ class DescribeImageRepoListResponseBody(DaraModel):
         page_info: main_models.DescribeImageRepoListResponseBodyPageInfo = None,
         request_id: str = None,
     ):
-        # The number of added image repositories.
+        # The number of onboarded image repositories.
         self.add_target_count = add_target_count
         # The total number of image repositories.
         self.all_target_count = all_target_count
@@ -99,11 +99,11 @@ class DescribeImageRepoListResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page in a paging query.
+        # The number of entries returned on the current page during paging in a paged query.
         self.count = count
-        # The page number of the current page in a paging query.
+        # The page number of the current page during paging in a paged query.
         self.current_page = current_page
-        # The number of statistics entries returned on each page in a paging query.
+        # The number of statistics information entries returned on each page during paging in a paged query.
         self.page_size = page_size
         # The total number of image repositories.
         self.total_count = total_count

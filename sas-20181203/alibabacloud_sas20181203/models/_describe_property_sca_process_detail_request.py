@@ -13,6 +13,7 @@ class DescribePropertyScaProcessDetailRequest(DaraModel):
         page_size: int = None,
         pid: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         uuid: str = None,
     ):
         # The type of the application process. Default value: **java**. Valid values:
@@ -33,6 +34,7 @@ class DescribePropertyScaProcessDetailRequest(DaraModel):
         self.pid = pid
         # The asset information to query. You can set this parameter to the asset name, public IP address, or private IP address. Fuzzy match is supported.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The UUID of the server.
         # >- You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         # >- Only exact match is supported.
@@ -64,6 +66,9 @@ class DescribePropertyScaProcessDetailRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid is not None:
             result['Uuid'] = self.uuid
 
@@ -88,6 +93,9 @@ class DescribePropertyScaProcessDetailRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuid') is not None:
             self.uuid = m.get('Uuid')

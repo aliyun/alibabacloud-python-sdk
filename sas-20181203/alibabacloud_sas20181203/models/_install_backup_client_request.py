@@ -10,22 +10,24 @@ class InstallBackupClientRequest(DaraModel):
     def __init__(
         self,
         policy_version: str = None,
+        resource_directory_account_id: int = None,
         uuid: str = None,
         uuid_list: List[str] = None,
     ):
         # The version of the mitigation policies. Valid values:
         # 
-        # - **1.0.0**: The version of the mitigation policies is 1.0.0.
-        # - **2.0.0**: The version of the mitigation policies is 2.0.0.
+        # - **1.0.0**: Version 1.0.0.
+        # - **2.0.0**: Version 2.0.0.
         # 
         # This parameter is required.
         self.policy_version = policy_version
-        # The UUID of the server on which you want to install the anti-ransomware client.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The UUID of the server on which to install the anti-ransomware client.
         # 
         # > > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this value. UuidList and Uuid cannot both be empty.
         self.uuid = uuid
-        # The list of UUIDs of the servers that you want to protect.
-        # > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+        # The UUIDs of the servers to be protected.
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         self.uuid_list = uuid_list
 
     def validate(self):
@@ -39,6 +41,9 @@ class InstallBackupClientRequest(DaraModel):
         if self.policy_version is not None:
             result['PolicyVersion'] = self.policy_version
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid is not None:
             result['Uuid'] = self.uuid
 
@@ -51,6 +56,9 @@ class InstallBackupClientRequest(DaraModel):
         m = m or dict()
         if m.get('PolicyVersion') is not None:
             self.policy_version = m.get('PolicyVersion')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuid') is not None:
             self.uuid = m.get('Uuid')

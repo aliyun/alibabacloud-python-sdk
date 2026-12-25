@@ -16,22 +16,23 @@ class DescribeImageListBySensitiveFileRequest(DaraModel):
         repo_instance_id: str = None,
         repo_name: str = None,
         repo_namespace: str = None,
+        resource_directory_account_id: int = None,
         risk_level: str = None,
         scan_range: List[str] = None,
         sensitive_file_key: str = None,
         status: str = None,
     ):
-        # The page number of the returned page. Pages start from 1. Default value: 1.
+        # The page number of the current page. Pages start from 1. Default value: 1.
         self.current_page = current_page
         # The image digest.
         # > Fuzzy match is supported.
         self.image_digest = image_digest
-        # The language of the request and response. Default value: **zh**. Valid values:
+        # The language type of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The maximum number of entries to return on each page during paging in a paged query. Default value: 20.
+        # During a paging query, the maximum number of entries to return on each page. Default value: 20.
         self.page_size = page_size
         # The ID of the container image instance.
         # > You can call the [ListRepository](https://help.aliyun.com/document_detail/451339.html) operation of Container Registry to obtain the container image instance ID from the **InstanceId** response parameter.
@@ -42,18 +43,19 @@ class DescribeImageListBySensitiveFileRequest(DaraModel):
         # The name of the namespace of the image repository.
         # > Fuzzy match is supported.
         self.repo_namespace = repo_namespace
+        self.resource_directory_account_id = resource_directory_account_id
         # The risk level of the file. Separate multiple risk levels with commas (,). Valid values:
         # 
-        # - **high**: High.
-        # - **medium**: Medium.
-        # - **low**: Low.
+        # - **high**: high
+        # - **medium**: medium
+        # - **low**: low
         self.risk_level = risk_level
         # The scan scope. Valid values:
         # 
-        # - **image**: Images.
-        # - **container**: Containers.
+        # - **image**: image
+        # - **container**: container
         self.scan_range = scan_range
-        # The alert type for sensitive files. Valid values:
+        # The alerting type of the sensitive file. Valid values:
         # 
         # - **npm_token**: NPM access token
         # - **ftp_cfg**: FTP configuration
@@ -72,7 +74,7 @@ class DescribeImageListBySensitiveFileRequest(DaraModel):
         # - **esmtp_cfg**: ESMTP mail server configuration
         # - **docker_registry_cfg**: Docker image repository configuration
         # - **pem**: PEM
-        # - **common_cred**: Common credential
+        # - **common_cred**: common credential
         # - **sftp_cfg**: SFTP connection configuration
         # - **grafana_token**: Grafana token
         # - **slack_token**: Slack token
@@ -86,22 +88,22 @@ class DescribeImageListBySensitiveFileRequest(DaraModel):
         # - **openssh_private_key**: OpenSSH private key
         # - **square_oauth**: Square OAuth credential
         # - **typeform_token**: Typeform token
-        # - **common_database_cfg**: Common database connection configuration
+        # - **common_database_cfg**: common database connection configuration
         # - **wordpress_database_cfg**: WordPress database configuration
         # - **googlecloud_api_key**: Google Cloud API key
         # - **vscode_sftp**: VSCode SFTP configuration
         # - **apache_htpasswd**: Apache htpasswd
         # - **planetscale_token**: PlanetScale token
         # - **contentful_preview_token**: Contentful preview token
-        # - **php_database_cfg**: PHP application database password
+        # - **php_database_cfg**: PHP application program database password
         # - **atom_remote_sync**: Atom remote synchronization configuration
         # - **aws_session_token**: AWS session token
         # - **atom_sftp_cfg**: Atom SFTP configuration
         # - **asana_client_private_key**: Asana project management platform client key
-        # - **tencentcloud_ak**: SecretId of other cloud providers
+        # - **tencentcloud_ak**: SecretId of another cloud provider
         # - **rsa_private_key**: RSA private key
         # - **github_personal_token**: GitHub personal access token
-        # - **pgp**: PGP encrypt file
+        # - **pgp**: PGP ciphertext file
         # - **stripe_skpk**: Stripe secret key
         # - **square_token**: Square access token
         # - **rails_carrierwave**: Rails Carrierwave file upload credential
@@ -117,7 +119,7 @@ class DescribeImageListBySensitiveFileRequest(DaraModel):
         # - **microsoft_sdf**: Microsoft SQL CE database
         # - **kubernetes_dashboard_cred**: Kubernetes Dashboard user credential
         # - **atlassian_token**: Atlassian token
-        # - **rdp**: Remote Desktop Protocol (RDP) connection
+        # - **rdp**: remote desktop connection RDP
         # - **mailgun_key**: Mailgun webhook signing key
         # - **mailchimp_api_key**: Mailchimp API key
         # - **netrc_cfg**: .netrc configuration file
@@ -143,10 +145,10 @@ class DescribeImageListBySensitiveFileRequest(DaraModel):
         # - **hashicorp_vault_token**: HashiCorp Vault token
         # - **pgp_private_key**: PGP private key
         # - **sshpasswd**: SSH password
-        # - **huaweicloud_ak**: Secret Access Key of other cloud providers
+        # - **huaweicloud_ak**: secret access key of another cloud provider
         # - **aws_s3cmd**: AWS S3cmd configuration
         # - **php_config**: PHP configuration
-        # - **common_private_key**: Common private key type
+        # - **common_private_key**: common private key type
         # - **microsoft_mdf**: Microsoft SQL database
         # - **mediawiki_cfg**: MediaWiki configuration
         # - **jenkins_cred**: Jenkins credential
@@ -165,14 +167,14 @@ class DescribeImageListBySensitiveFileRequest(DaraModel):
         # - **rails_app_token**: Rails app token
         # - **git_cred**: Git user credential
         # - **newrelic_api_key**: New Relic user API key
-        # - **github_hub**: Hub configuration that stores GitHub tokens
+        # - **github_hub**: hub configuration that stores GitHub tokens
         # - **rubygem**: RubyGems token
-        # > This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code -101.
+        # > This parameter is required. If it is not specified, the API returns HTTP 400 and the fault code -101.
         self.sensitive_file_key = sensitive_file_key
         # The status of the sensitive file. Valid values:
-        # - **0**: Unhandled.
-        # - **1**: Ignored.
-        # - **2**: False positive.
+        # - **0**: unhandled
+        # - **1**: ignored
+        # - **2**: false positive
         self.status = status
 
     def validate(self):
@@ -203,6 +205,9 @@ class DescribeImageListBySensitiveFileRequest(DaraModel):
 
         if self.repo_namespace is not None:
             result['RepoNamespace'] = self.repo_namespace
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.risk_level is not None:
             result['RiskLevel'] = self.risk_level
@@ -240,6 +245,9 @@ class DescribeImageListBySensitiveFileRequest(DaraModel):
 
         if m.get('RepoNamespace') is not None:
             self.repo_namespace = m.get('RepoNamespace')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevel') is not None:
             self.risk_level = m.get('RiskLevel')

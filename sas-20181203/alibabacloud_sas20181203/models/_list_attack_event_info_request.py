@@ -14,6 +14,7 @@ class ListAttackEventInfoRequest(DaraModel):
         end_time: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         src_ip: str = None,
         start_time: int = None,
     ):
@@ -50,6 +51,7 @@ class ListAttackEventInfoRequest(DaraModel):
         self.lang = lang
         # The maximum number of entries per page for a paging query.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The attack source IP addresses.
         self.src_ip = src_ip
         # The timestamp of the start time. The value is a UNIX timestamp in milliseconds. This parameter is required. If it is not provided, the API returns an HTTP 400 error.
@@ -84,6 +86,9 @@ class ListAttackEventInfoRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.src_ip is not None:
             result['SrcIp'] = self.src_ip
 
@@ -114,6 +119,9 @@ class ListAttackEventInfoRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SrcIp') is not None:
             self.src_ip = m.get('SrcIp')

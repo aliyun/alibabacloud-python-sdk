@@ -16,10 +16,11 @@ class ListAgentlessAssetRequest(DaraModel):
         instance_name: str = None,
         page_size: int = None,
         platform: str = None,
+        resource_directory_account_id: int = None,
         scan_region_id: str = None,
         target_type: int = None,
     ):
-        # The page number of the current page during paging in a paged query.
+        # The page number of the current page during paging for a paged query.
         self.current_page = current_page
         # The cloud disk type. Valid values:
         # 
@@ -33,17 +34,20 @@ class ListAgentlessAssetRequest(DaraModel):
         self.instance_ids = instance_ids
         # The name of the asset instance.
         self.instance_name = instance_name
-        # The maximum number of entries to return on each page during paging in a paged query.
+        # The maximum number of entries to return per page during paging for a paged query.
         self.page_size = page_size
         # The operating system type.
         self.platform = platform
+        self.resource_directory_account_id = resource_directory_account_id
         # The region ID.
         self.scan_region_id = scan_region_id
-        # The object type of the detection. Valid values:
+        # The object type. Valid values:
         # 
         # - **3**: user snapshot
         # 
         # - **4**: custom image
+        # 
+        # This parameter is required. If this parameter is not specified, the service returns InvalidTargetTypeParam (HTTP 400).
         self.target_type = target_type
 
     def validate(self):
@@ -75,6 +79,9 @@ class ListAgentlessAssetRequest(DaraModel):
         if self.platform is not None:
             result['Platform'] = self.platform
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.scan_region_id is not None:
             result['ScanRegionId'] = self.scan_region_id
 
@@ -105,6 +112,9 @@ class ListAgentlessAssetRequest(DaraModel):
 
         if m.get('Platform') is not None:
             self.platform = m.get('Platform')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ScanRegionId') is not None:
             self.scan_region_id = m.get('ScanRegionId')

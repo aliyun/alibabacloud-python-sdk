@@ -20,6 +20,7 @@ class ListFileProtectClientEventRequest(DaraModel):
         operation: str = None,
         page_size: int = None,
         proc_path: str = None,
+        resource_directory_account_id: int = None,
         rule_name: str = None,
         start_time: int = None,
         status: str = None,
@@ -53,6 +54,7 @@ class ListFileProtectClientEventRequest(DaraModel):
         self.page_size = page_size
         # The path of the process.
         self.proc_path = proc_path
+        self.resource_directory_account_id = resource_directory_account_id
         # The name of the configured rule.
         self.rule_name = rule_name
         # The start time. The value is a UNIX timestamp in milliseconds.
@@ -107,6 +109,9 @@ class ListFileProtectClientEventRequest(DaraModel):
         if self.proc_path is not None:
             result['ProcPath'] = self.proc_path
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_name is not None:
             result['RuleName'] = self.rule_name
 
@@ -155,6 +160,9 @@ class ListFileProtectClientEventRequest(DaraModel):
 
         if m.get('ProcPath') is not None:
             self.proc_path = m.get('ProcPath')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleName') is not None:
             self.rule_name = m.get('RuleName')

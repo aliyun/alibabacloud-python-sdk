@@ -15,6 +15,7 @@ class FindContainerNetworkConnectRequest(DaraModel):
         dst_node: main_models.FindContainerNetworkConnectRequestDstNode = None,
         end_time: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         src_node: main_models.FindContainerNetworkConnectRequestSrcNode = None,
         start_time: int = None,
     ):
@@ -40,6 +41,7 @@ class FindContainerNetworkConnectRequest(DaraModel):
         # The maximum number of entries to return on each page during paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
         # > Do not leave this parameter empty.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The source node information, which is used to filter source nodes.
         # 
         # > Both **SrcNode** and **DstNode** must be provided. If either parameter is not provided, the API returns HTTP 400 with the error code -101.
@@ -77,6 +79,9 @@ class FindContainerNetworkConnectRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.src_node is not None:
             result['SrcNode'] = self.src_node.to_map()
 
@@ -102,6 +107,9 @@ class FindContainerNetworkConnectRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SrcNode') is not None:
             temp_model = main_models.FindContainerNetworkConnectRequestSrcNode()

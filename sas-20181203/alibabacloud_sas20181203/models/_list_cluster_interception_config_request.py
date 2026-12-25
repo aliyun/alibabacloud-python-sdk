@@ -15,24 +15,26 @@ class ListClusterInterceptionConfigRequest(DaraModel):
         current_page: int = None,
         exclude_cluster_types: List[str] = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
-        # The container firewall status of the cluster. Valid values:
+        # The status of the container firewall for the cluster. Valid values:
         # - **-1**: unknown
         # - **0**: abnormal
         # - **1**: normal
-        # - **2**: normal pending confirmation
+        # - **2**: normal and pending confirmation
         self.cluster_cnnfstatus = cluster_cnnfstatus
         # The ID of the container cluster.
-        # >You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to obtain this parameter.
+        # > You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to query the value of this parameter.
         self.cluster_id = cluster_id
-        # The cluster name.
+        # The name of the cluster.
         self.cluster_name = cluster_name
-        # The page number of the page to return. Default value: 1, which indicates the first page.
+        # The number of the page to return. Default value: 1.
         self.current_page = current_page
-        # The list of excluded cluster types.
+        # The cluster types to exclude.
         self.exclude_cluster_types = exclude_cluster_types
-        # The maximum number of entries per page in a paging query. Default value: 20.
+        # The maximum number of entries to return per page during paging in a paged query. Default value: 20.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -60,6 +62,9 @@ class ListClusterInterceptionConfigRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -81,6 +86,9 @@ class ListClusterInterceptionConfigRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

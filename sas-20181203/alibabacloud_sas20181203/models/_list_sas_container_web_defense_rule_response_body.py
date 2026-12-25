@@ -16,9 +16,9 @@ class ListSasContainerWebDefenseRuleResponseBody(DaraModel):
     ):
         # The list of container file defense rules.
         self.container_web_defense_rule_list = container_web_defense_rule_list
-        # The pagination information of the query result.
+        # The pagination information of the query results.
         self.page_info = page_info
-        # The request ID. It is used to locate logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -72,11 +72,11 @@ class ListSasContainerWebDefenseRuleResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries on the current page in a paged query.
+        # The number of entries returned on the current page during paging in a paged query.
         self.count = count
-        # The page number of the current page in a paged query.
+        # The page number of the current page during paging in a paged query.
         self.current_page = current_page
-        # The maximum number of entries per page in a paged query.
+        # The maximum number of entries returned per page during paging in a paged query.
         self.page_size = page_size
         # The total number of entries returned.
         self.total_count = total_count
@@ -139,13 +139,13 @@ class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleList(Dara
         self.gmt_create = gmt_create
         # The timestamp when the alert event was last modified. Unit: milliseconds.
         self.gmt_modified = gmt_modified
-        # The rule ID.
+        # The ID of the rule.
         self.id = id
-        # The list of rule defense paths.
+        # The list of defense paths for the rule.
         self.path_conf_dtolist = path_conf_dtolist
-        # The rule name.
+        # The name of the rule.
         self.rule_name = rule_name
-        # The rule status. Valid values:
+        # The status of the rule. Valid values:
         # 
         # - **1**: Enabled.
         # - **0**: Disabled.
@@ -237,25 +237,25 @@ class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleListPathC
     ):
         # The backup path.
         self.backup_path = backup_path
-        # The action to take. Valid values:
+        # The action to perform. Valid values:
         # - **block**: Block.
         # - **audit**: Alert.
         self.defense_mode = defense_mode
         # The defense path.
         self.defense_path = defense_path
-        # The excluded file.
+        # The excluded files.
         self.exclude_file = exclude_file
-        # The excluded file path.
+        # The paths of the excluded files.
         self.exclude_file_path = exclude_file_path
-        # The excluded file type.
+        # The types of the excluded files.
         self.exclude_file_type = exclude_file_type
-        # The defense mode. Valid values:
-        # - **0**: Basic pattern (whitelist).
-        # - **1**: Advanced pattern (blacklist).
+        # The Defense mode. Valid values:
+        # - **0**: Basic pattern (whitelist). 
+        # - **1**: Complex pattern (blacklist).
         self.guard_type = guard_type
-        # The included file.
+        # The included files.
         self.include_file = include_file
-        # The type of the included file.
+        # The types of the included files.
         self.include_file_type = include_file_type
         # The list of whitelisted processes.
         self.process_path_list = process_path_list

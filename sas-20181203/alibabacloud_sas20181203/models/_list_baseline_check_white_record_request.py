@@ -15,25 +15,27 @@ class ListBaselineCheckWhiteRecordRequest(DaraModel):
         lang: str = None,
         page_size: int = None,
         record_ids: List[int] = None,
+        resource_directory_account_id: int = None,
         source: str = None,
     ):
         # The list of check item IDs.
         self.check_ids = check_ids
-        # The check item name for fuzzy match.
+        # The keyword for fuzzy matching the check item name.
         self.check_item_fuzzy = check_item_fuzzy
-        # The page number of the current page when using paging. The value starts from 1. Default value: 1.
+        # The page number of the current page returned for a paged query. Pages start from 1. Default value: 1.
         self.current_page = current_page
-        # The language type for requests and responses. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
-        # The number of entries per page when using paging.
+        # The number of entries to return on each page for a paged query.
         self.page_size = page_size
         # The list of whitelist record IDs.
         self.record_ids = record_ids
-        # The data source. If this parameter is left empty, host data is queried by default. Valid values:
-        # - **default**: host
-        # - **agentless**: agentless.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The data source. If this parameter is left empty, servers are queried by default. Valid values:
+        # - **default**: server
+        # - **agentless**: agentless
         self.source = source
 
     def validate(self):
@@ -62,6 +64,9 @@ class ListBaselineCheckWhiteRecordRequest(DaraModel):
         if self.record_ids is not None:
             result['RecordIds'] = self.record_ids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -86,6 +91,9 @@ class ListBaselineCheckWhiteRecordRequest(DaraModel):
 
         if m.get('RecordIds') is not None:
             self.record_ids = m.get('RecordIds')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

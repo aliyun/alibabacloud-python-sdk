@@ -14,12 +14,14 @@ class CreateContainerScanTaskByAppNameRequest(DaraModel):
     ):
         # The names of the container applications.
         self.app_names = app_names
-        # The cluster ID.
+        # The ID of the cluster.
         self.cluster_id = cluster_id
         # The language of the request and response. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

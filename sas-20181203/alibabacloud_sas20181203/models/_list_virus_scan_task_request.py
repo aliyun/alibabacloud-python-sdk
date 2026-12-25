@@ -16,6 +16,7 @@ class ListVirusScanTaskRequest(DaraModel):
         lang: str = None,
         machine_name: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         root_task: bool = None,
         root_task_id: str = None,
         scan_type: str = None,
@@ -24,45 +25,49 @@ class ListVirusScanTaskRequest(DaraModel):
         status_list: List[int] = None,
         task_id: str = None,
     ):
-        # The page number of the page to return. Default value: **1**.
+        # Specifies the number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # The end time of the queried task. The value is a UNIX timestamp in milliseconds.
+        # The end time of the task to query. The value is a timestamp in milliseconds.
         self.end_time = end_time
         # The public IP address.
         self.internet_ip = internet_ip
-        # The private IP address.
+        # The internal IP address.
         self.intranet_ip = intranet_ip
-        # The language of the request and response. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**.
+        # Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
         # The name of the server.
         self.machine_name = machine_name
-        # The paging Settings for the number of nodes per page in a paged query. Default value: **20**, which indicates 20 nodes per page.
+        # The Settings for paging in a paged query. Specifies the number of nodes to return on each page. Default value: **20**, which indicates that each page contains 20 nodes.
         self.page_size = page_size
-        # Specifies whether the queried task is the main virus scan task.
+        self.resource_directory_account_id = resource_directory_account_id
+        # Specifies whether the task to query is the main virus scan task.
         self.root_task = root_task
         # The ID of the root task.
-        # > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain the value of this parameter.
+        # > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
         self.root_task_id = root_task_id
-        # The scan type of the virus scan task to query. Valid values:
+        # Specifies the scan type of the virus scan task to query.
+        # Valid values:
         # 
-        # - **system**: automatic scan
+        # - **system**: automatic system scan
         # - **user**: custom scan
         self.scan_type = scan_type
-        # The start time of the queried task. The value is a UNIX timestamp in milliseconds.
+        # The start time of the task to query. The value is a timestamp in milliseconds.
         self.start_time = start_time
-        # The execution status of the virus scan task. Valid values:
+        # The execution status of the virus scan task.
+        # Valid values:
         # - **1**: scanning
         # - **2**: completed
         # - **3**: failed
         # - **4**: timed out
         self.status = status
-        # The list of statuses used to filter the query results.
+        # The list of statuses used for filtering.
         self.status_list = status_list
-        # The ID of the virus scan task to query.
-        # > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain the value of this parameter.
+        # Specifies the ID of the virus scan task to query.
+        # > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
         self.task_id = task_id
 
     def validate(self):
@@ -93,6 +98,9 @@ class ListVirusScanTaskRequest(DaraModel):
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.root_task is not None:
             result['RootTask'] = self.root_task
@@ -139,6 +147,9 @@ class ListVirusScanTaskRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RootTask') is not None:
             self.root_task = m.get('RootTask')

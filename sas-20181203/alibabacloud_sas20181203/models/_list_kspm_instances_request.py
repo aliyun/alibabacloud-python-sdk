@@ -16,6 +16,7 @@ class ListKspmInstancesRequest(DaraModel):
         logical_exp: str = None,
         page_size: int = None,
         region_id: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of asset type information for Kubernetes assets.
         self.cloud_asset_types = cloud_asset_types
@@ -39,6 +40,7 @@ class ListKspmInstancesRequest(DaraModel):
         self.page_size = page_size
         # The ID of the region where the instance resides.
         self.region_id = region_id
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.cloud_asset_types:
@@ -71,6 +73,9 @@ class ListKspmInstancesRequest(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -95,6 +100,9 @@ class ListKspmInstancesRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -11,17 +11,17 @@ class GetOpaClusterNamespaceListRequest(DaraModel):
         current_page: int = None,
         name_space_name: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
-        # The ID of the cluster that you want to query.
-        # 
-        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+        # The ID of the cluster to query. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this value.
         self.cluster_id = cluster_id
-        # The page number.
+        # The number of the current page in a paging query.
         self.current_page = current_page
-        # The name of the namespace.
+        # The namespace name.
         self.name_space_name = name_space_name
-        # The number of entries per page. Default value: **20**.
+        # The maximum number of entries to return per page in a paging query. Default value: **20**.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -43,6 +43,9 @@ class GetOpaClusterNamespaceListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -58,6 +61,9 @@ class GetOpaClusterNamespaceListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

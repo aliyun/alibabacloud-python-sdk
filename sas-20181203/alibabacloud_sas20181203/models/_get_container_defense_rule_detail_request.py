@@ -8,6 +8,7 @@ class GetContainerDefenseRuleDetailRequest(DaraModel):
     def __init__(
         self,
         lang: str = None,
+        resource_directory_account_id: int = None,
         rule_id: int = None,
     ):
         # The language of the request and response. Default value: **zh**. Valid values:
@@ -15,6 +16,7 @@ class GetContainerDefenseRuleDetailRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        self.resource_directory_account_id = resource_directory_account_id
         # The rule ID.
         # > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
         # This parameter is required. If it is not provided, the API returns HTTP 400 and the error code -101.
@@ -31,6 +33,9 @@ class GetContainerDefenseRuleDetailRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_id is not None:
             result['RuleId'] = self.rule_id
 
@@ -40,6 +45,9 @@ class GetContainerDefenseRuleDetailRequest(DaraModel):
         m = m or dict()
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleId') is not None:
             self.rule_id = m.get('RuleId')

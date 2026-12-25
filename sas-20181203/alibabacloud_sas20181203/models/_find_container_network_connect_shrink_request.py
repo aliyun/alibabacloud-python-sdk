@@ -12,6 +12,7 @@ class FindContainerNetworkConnectShrinkRequest(DaraModel):
         dst_node_shrink: str = None,
         end_time: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         src_node_shrink: str = None,
         start_time: int = None,
     ):
@@ -37,6 +38,7 @@ class FindContainerNetworkConnectShrinkRequest(DaraModel):
         # The maximum number of entries to return on each page during paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
         # > Do not leave this parameter empty.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The source node information, which is used to filter source nodes.
         # 
         # > Both **SrcNode** and **DstNode** must be provided. If either parameter is not provided, the API returns HTTP 400 with the error code -101.
@@ -71,6 +73,9 @@ class FindContainerNetworkConnectShrinkRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.src_node_shrink is not None:
             result['SrcNode'] = self.src_node_shrink
 
@@ -95,6 +100,9 @@ class FindContainerNetworkConnectShrinkRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SrcNode') is not None:
             self.src_node_shrink = m.get('SrcNode')

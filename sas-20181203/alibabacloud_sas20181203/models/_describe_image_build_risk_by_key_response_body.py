@@ -16,17 +16,17 @@ class DescribeImageBuildRiskByKeyResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code of the API call.
+        # The status code.
         self.code = code
         # The returned data.
         self.data = data
-        # The detailed information about the error code.
+        # The error message.
         self.message = message
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
-        # - **true**: The call was successful.
-        # - **false**: The call failed.
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: The API call is successful.
+        # - **false**: The API call fails.
         self.success = success
 
     def validate(self):
@@ -83,7 +83,7 @@ class DescribeImageBuildRiskByKeyResponseBodyData(DaraModel):
     ):
         # The list of build risks.
         self.list = list
-        # The paging query parameters.
+        # The parameters for the paging query.
         self.page_info = page_info
 
     def validate(self):
@@ -130,12 +130,12 @@ class DescribeImageBuildRiskByKeyResponseBodyDataPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The page number of the current page in a paged query. Default value: **1**.
+        # The page number of the current page in a paging query. Default value: **1**.
         self.current_page = current_page
-        # The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-        # > Do not leave PageSize empty.
+        # The maximum number of entries to return per page in a paging query. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.
+        # > Specify a value for this parameter.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of returned entries.
         self.total_count = total_count
 
     def validate(self):
@@ -186,7 +186,7 @@ class DescribeImageBuildRiskByKeyResponseBodyDataList(DaraModel):
     ):
         # The remediation suggestion.
         self.advice = advice
-        # The description of the build risk remediation suggestion.
+        # The description of the remediation suggestion for the build risk.
         self.description = description
         # The build command of the image layer.
         self.layer_cmd = layer_cmd
@@ -194,18 +194,18 @@ class DescribeImageBuildRiskByKeyResponseBodyDataList(DaraModel):
         self.layer_digest = layer_digest
         # The risk prompt.
         self.promt = promt
-        # The category key of the build risk rule.
+        # The key of the build risk rule category.
         self.risk_class = risk_class
-        # The category name of the build risk rule.
+        # The name of the build risk rule category.
         self.risk_class_name = risk_class_name
         # The key of the build risk rule.
         self.risk_key = risk_key
         # The name of the build risk rule.
         self.risk_key_name = risk_key_name
         # The risk level. Valid values:
-        # - **high**: high.
-        # - **medium**: medium.
-        # - **low**: low.
+        # - **high**: High.
+        # - **medium**: Medium.
+        # - **low**: Low.
         self.risk_level = risk_level
 
     def validate(self):

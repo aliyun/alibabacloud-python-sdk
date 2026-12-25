@@ -9,21 +9,21 @@ class DescribeWebLockConfigListRequest(DaraModel):
         self,
         id: int = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         uuid: str = None,
     ):
-        # The configuration ID of the protected directory.
+        # The ID of the protected directory configuration.
         self.id = id
-        # The language of the content within the request and response. Valid values:
-        # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # The language of the request and response. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The source IP address of the request.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The IP address of the access source.
         self.source_ip = source_ip
-        # The UUID of the server.
-        # 
-        # >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUID.
+        # The UUID of the server whose protection settings you want to query.
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.uuid = uuid
@@ -42,6 +42,9 @@ class DescribeWebLockConfigListRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -57,6 +60,9 @@ class DescribeWebLockConfigListRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

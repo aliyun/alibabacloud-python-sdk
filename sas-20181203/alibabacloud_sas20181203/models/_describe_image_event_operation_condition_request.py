@@ -9,14 +9,18 @@ class DescribeImageEventOperationConditionRequest(DaraModel):
         self,
         event_type: str = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The alerting type. Valid values:
         # - **sensitiveFile**: Sensitive file.
         self.event_type = event_type
         # The language of the request and response. Default value: **zh**. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
+        # The ID of the member account in the resource directory, which is an Alibaba Cloud account ID.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -32,6 +36,9 @@ class DescribeImageEventOperationConditionRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -41,6 +48,9 @@ class DescribeImageEventOperationConditionRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

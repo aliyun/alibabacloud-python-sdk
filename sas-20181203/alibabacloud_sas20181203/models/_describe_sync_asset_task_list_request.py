@@ -10,19 +10,20 @@ class DescribeSyncAssetTaskListRequest(DaraModel):
         current_page: int = None,
         end_time: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         start_time: int = None,
         task_name: str = None,
     ):
-        # The page number of the page to return. Default value: 1, which indicates that the first page is returned.
+        # Specifies the page number of the page to return. Default value: 1.
         self.current_page = current_page
-        # The end timestamp of the IDC scan task to query. Unit: milliseconds.
+        # The end timestamp of the IDC scan task to query, in milliseconds.
         self.end_time = end_time
-        # The maximum number of entries per page in a paged query. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default.
-        # > Do not leave PageSize empty.
+        # Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.
         self.page_size = page_size
-        # The start timestamp of the IDC scan task to query. Unit: milliseconds.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The start timestamp of the IDC scan task to query, in milliseconds.
         self.start_time = start_time
-        # The task name.
+        # The name of the task.
         self.task_name = task_name
 
     def validate(self):
@@ -42,6 +43,9 @@ class DescribeSyncAssetTaskListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.start_time is not None:
             result['StartTime'] = self.start_time
 
@@ -60,6 +64,9 @@ class DescribeSyncAssetTaskListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StartTime') is not None:
             self.start_time = m.get('StartTime')

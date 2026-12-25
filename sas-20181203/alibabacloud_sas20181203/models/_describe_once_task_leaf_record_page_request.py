@@ -13,19 +13,20 @@ class DescribeOnceTaskLeafRecordPageRequest(DaraModel):
         end_time: int = None,
         page_size: int = None,
         relate_info: bool = None,
+        resource_directory_account_id: int = None,
         source: str = None,
         start_time: int = None,
         status_list: List[str] = None,
         task_id: str = None,
         task_type: str = None,
     ):
-        # The page number of the current page in a paged query.
+        # The number of the current page when paging in a paged query.
         # 
         # This parameter is required.
         self.current_page = current_page
         # The timestamp of the end time.
         self.end_time = end_time
-        # The maximum number of entries per page in a paged query. Default value: 20.
+        # Specifies the maximum number of entries to return on each page when paging in a paged query. Default value: 20.
         # 
         # This parameter is required.
         self.page_size = page_size
@@ -33,17 +34,18 @@ class DescribeOnceTaskLeafRecordPageRequest(DaraModel):
         # 
         # This parameter is required.
         self.relate_info = relate_info
-        # The request source.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The source of the request.
         self.source = source
         # The timestamp of the start time.
         self.start_time = start_time
-        # The status list.
+        # The list of statuses.
         self.status_list = status_list
-        # The ID of the task to retrieve.
+        # The ID of the task to query.
         self.task_id = task_id
         # The task type. Valid values:
-        # - **IMAGE_SCAN**: image scanning.
-        # - **IMAGE_REGISTRY_PULL**: image asset synchronization.
+        # - **IMAGE_SCAN**: Image scanning.
+        # - **IMAGE_REGISTRY_PULL**: Image asset synchronization.
         # 
         # This parameter is required.
         self.task_type = task_type
@@ -67,6 +69,9 @@ class DescribeOnceTaskLeafRecordPageRequest(DaraModel):
 
         if self.relate_info is not None:
             result['RelateInfo'] = self.relate_info
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.source is not None:
             result['Source'] = self.source
@@ -98,6 +103,9 @@ class DescribeOnceTaskLeafRecordPageRequest(DaraModel):
 
         if m.get('RelateInfo') is not None:
             self.relate_info = m.get('RelateInfo')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

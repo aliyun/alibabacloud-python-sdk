@@ -11,23 +11,25 @@ class ListTargetByBatchRequest(DaraModel):
         current_page: int = None,
         operation_base: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
-        # The publish batch ID.
+        # The ID of the release batch. This parameter is required. If this parameter is not specified, the service returns a 503 ServiceUnavailable error.
         self.batch_id = batch_id
-        # The page number of the current page to display in a paged query.
+        # The page number of the current page in a paging query.
         # 
         # This parameter is required.
         self.current_page = current_page
         # The asset selection dimension. Valid values:
         # 
-        # - **0**: machine instance
-        # - **1**: machine group
-        # - **2**: VPC-connected instance ID
+        # - **0**: Machine instance.
+        # - **1**: Machine group.
+        # - **2**: VPC-connected instance ID.
         self.operation_base = operation_base
-        # The maximum number of entries to display per page in a paged query.
+        # The maximum number of entries to return on each page in a paging query.
         # 
         # This parameter is required.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -49,6 +51,9 @@ class ListTargetByBatchRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -64,6 +69,9 @@ class ListTargetByBatchRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

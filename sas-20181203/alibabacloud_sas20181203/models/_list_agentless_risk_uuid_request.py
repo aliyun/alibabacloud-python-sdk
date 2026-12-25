@@ -15,11 +15,12 @@ class ListAgentlessRiskUuidRequest(DaraModel):
         lang: str = None,
         machine_name: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk: bool = None,
         target_name: str = None,
         target_type: int = None,
     ):
-        # The page number of the current page for paging in a paged query.
+        # The page number of the current page for paging.
         self.current_page = current_page
         # The ID of the asset instance.
         self.instance_id = instance_id
@@ -31,15 +32,16 @@ class ListAgentlessRiskUuidRequest(DaraModel):
         self.intranet_ip = intranet_ip
         # The language of the report. Valid values:
         # 
-        # - `zh`: Chinese.
-        # - `en`: English.
+        # - `zh`: Chinese
+        # - `en`: English
         # 
         # If this parameter is not specified or is left empty, a Chinese report is returned by default.
         self.lang = lang
-        # The name of the instance.
+        # The instance name.
         self.machine_name = machine_name
-        # The maximum number of entries to return on each page for paging in a paged query.
+        # The maximum number of entries to return on each page for paging.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # Specifies whether a risk exists. Valid values:
         # 
         # - **true**: A risk exists.
@@ -87,6 +89,9 @@ class ListAgentlessRiskUuidRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.risk is not None:
             result['Risk'] = self.risk
 
@@ -123,6 +128,9 @@ class ListAgentlessRiskUuidRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Risk') is not None:
             self.risk = m.get('Risk')

@@ -42,31 +42,35 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
         self.image_name = image_name
         # The list of container labels.
         self.label = label
-        # Specifies whether the policy applies to malicious images from the Internet. Valid values:
+        # Specifies whether the policy supports malicious images from the Internet. Valid values:
         # 
         # - **true**: Supported.
         # - **false**: Not supported.
         self.malicious_image = malicious_image
-        # The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
+        # The list of sources included in the check. If left empty, all sources are included. Limits the ACR image sources to which the rule applies. If omitted, no filtering by source is performed.
         self.registry_scope_shrink = registry_scope_shrink
+        # The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The action to perform when the policy is matched. Valid values:
         # 
-        # - **1**: Alert.
-        # - **2**: Block.
-        # - **3**: Allow.
+        # - **1**: alert
+        # - **2**: block
+        # - **3**: allow
         self.rule_action = rule_action
         # The list of policy scopes.
         self.scopes = scopes
-        # The policy ID. You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+        # The policy ID.
+        # > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
         # 
-        # <notice>This parameter is ignored when creating a policy.</notice>
+        # >Notice: This parameter is invalid when you create a policy.</notice>
         self.strategy_id = strategy_id
         # The policy name.
         self.strategy_name = strategy_name
-        # The policy template ID. You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+        # The policy template ID.
+        # > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
         self.strategy_template_id = strategy_template_id
-        # Specifies whether the policy applies to unscanned images. Valid values:
+        # Specifies whether the policy supports unscanned images. Valid values:
         # 
         # - **true**: Supported.
         # - **false**: Not supported.
@@ -200,20 +204,21 @@ class CreateOpaStrategyNewShrinkRequestScopes(DaraModel):
         cluster_id: str = None,
         namespace_list: List[str] = None,
     ):
-        # The instance ID of the policy in the cluster.
+        # The policy instance ID in the cluster.
         # 
-        # >Notice: This parameter is not required when creating a policy.</notice>
+        # >Notice: This parameter is not required when you create a policy.</notice>
         self.ack_policy_instance_id = ack_policy_instance_id
         # Specifies whether all namespaces are included. Valid values:
         # 
-        # - **1**: Yes.
-        # - **0**: No.
+        # - **1**: yes
+        # - **0**: no
         self.all_namespace = all_namespace
-        # The ID of the cluster included in the policy. You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
+        # The ID of the cluster included in the policy.
+        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
         self.cluster_id = cluster_id
         # The list of namespaces.
         # 
-        # >Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
+        # >Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
         self.namespace_list = namespace_list
 
     def validate(self):

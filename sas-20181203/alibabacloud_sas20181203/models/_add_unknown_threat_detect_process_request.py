@@ -20,10 +20,12 @@ class AddUnknownThreatDetectProcessRequest(DaraModel):
         self.event_id_list = event_id_list
         # The handling remark.
         self.handle_remark = handle_remark
-        # The list of processes.
+        # The process list.
         self.process_list = process_list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The list of asset UUIDs to which the processes are to be added.
+        # The list of UUIDs of the assets to which the process is to be added.
         self.uuid_list = uuid_list
 
     def validate(self):

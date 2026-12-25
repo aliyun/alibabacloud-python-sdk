@@ -10,39 +10,38 @@ class ListCheckTypesRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_id: int = None,
         show_checks: bool = None,
         source: str = None,
         uuid: str = None,
     ):
-        # The page number. Default value: **1**.
+        # The number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The number of entries per page. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-        # 
-        # >  We recommend that you do not leave this parameter empty.
+        # The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned per page during paging.
+        # > Specify a value for this parameter.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The ID of the baseline.
         # 
-        # >  You can call the [DescribeCheckWarningSummary](https://help.aliyun.com/document_detail/116179.html) operation to query the IDs of baselines.
+        # > You can call the [DescribeCheckWarningSummary](https://help.aliyun.com/document_detail/116179.html) operation to obtain the baseline ID.
         self.risk_id = risk_id
-        # Whether to query the check item list. The default value is false. Valid values:
+        # Specifies whether to query the list of check items. Default value: false. Valid values:
         # 
-        # - **false**: Not Query
-        # - **true**: Query
+        # - **false**: no
+        # - **true**: yes
         self.show_checks = show_checks
-        # The data source. Default value: **default**. Valid values:
-        # 
-        # *   **agentless**: The check items of baselines for agentless detection.
-        # *   **default**: The check items of baselines for hosts.
+        # The source of the data. Valid values:
+        # - **default**: host baseline
+        # - **agentless**: agentless baseline
         self.source = source
         # The UUID of the server.
-        # 
-        # >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID.
         self.uuid = uuid
 
     def validate(self):
@@ -61,6 +60,9 @@ class ListCheckTypesRequest(DaraModel):
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.risk_id is not None:
             result['RiskId'] = self.risk_id
@@ -86,6 +88,9 @@ class ListCheckTypesRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskId') is not None:
             self.risk_id = m.get('RiskId')

@@ -16,6 +16,7 @@ class ModifyCloudVendorAccountAKRequest(DaraModel):
         extend_info: str = None,
         lang: str = None,
         regions: List[str] = None,
+        resource_directory_account_id: int = None,
         secret_id: str = None,
         secret_key: str = None,
         status: int = None,
@@ -24,13 +25,13 @@ class ModifyCloudVendorAccountAKRequest(DaraModel):
         vendor_auth_alias: str = None,
         vendor_user_name: str = None,
     ):
-        # The unique ID of the AK.
-        # >You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the value of this parameter.
+        # The unique ID of the AccessKey (AK).
+        # >You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.auth_ids = auth_ids
         # The list of codes for the modules associated with the AK. Valid values:
-        # - **HOST**: servers
+        # - **HOST**: hosts
         # - **CSPM**: cloud product configuration check
         # - **SIEM**: threat analysis and response
         # - **TRIAL**: log audit
@@ -43,24 +44,21 @@ class ModifyCloudVendorAccountAKRequest(DaraModel):
         # - **china**: China
         # - **global**: global
         # - **europe**: HUAWEI CLOUD Europe site
-        # 
-        # > This parameter is valid and required only when **Vendor** is set to **HUAWEICLOUD**, **Azure**, **AWS**, **VOLCENGINE**, **KingsoftCloud**, **UCloud**, **BaiduCloud**, or **OracleCloud**. For **KingsoftCloud** and **BaiduCloud**, the value is fixed to **china**. For **OracleCloud**, the value is fixed to **global**.
+        # > This parameter is valid and required only when **Vendor** is set to **HUAWEICLOUD**, **Azure**, **AWS**, **VOLCENGINE**, **KingsoftCloud**, **UCloud**, **BaiduCloud**, or **OracleCloud**. For **KingsoftCloud** and **BaiduCloud**, this parameter is fixed to **china**. For **OracleCloud**, this parameter is fixed to **global**.
         self.domain = domain
         # The extended information.
-        # 
         # > This parameter is used to record the extended information of different vendors.
         # Google Cloud is connected through a service account. ExtendInfo stores the JSON-formatted service key file, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. If the vendor is **OracleCloud**, this parameter contains the **fingerprint** key, which indicates the fingerprint.
         self.extend_info = extend_info
         # The language of the request and response. Default value: **zh**. Valid values:
-        # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
         # The list of regions used for AK information verification. This parameter is valid only when **Vendor** is set to **AWS** or **OracleCloud**.
-        # >You can call the [ListCloudVendorRegions](~~ListCloudVendorRegions~~) operation to obtain the value of this parameter.
+        # >You can call the [ListCloudVendorRegions](~~ListCloudVendorRegions~~) operation to obtain this parameter.
         self.regions = regions
+        self.resource_directory_account_id = resource_directory_account_id
         # The ID of the AK parameter. Valid values:
-        # 
         # - If AkType is set to primary:
         # - - **Tencent**: the AccessKey ID of the primary account
         # - - **HUAWEICLOUD**: the AccessKey ID of the primary account
@@ -76,13 +74,12 @@ class ModifyCloudVendorAccountAKRequest(DaraModel):
         # - - **AWS**: the AccessKey ID of the sub-account
         # - - **VOLCENGINE**: the AccessKey ID of the sub-account
         # - - **google**: the private_key_id
-        # - - **OracleCloud**: the OCID of the sub-user
+        # - - **OracleCloud**: the OCID of the sub-account
         # - - **BaiduCloud**: the AccessKey ID of the sub-account
         # - - **KingsoftCloud**: the AccessKey ID of the sub-account
         # - - **UCloud**: the AccessKey ID of the sub-account
         # - - **StateCloud**: the AccessKey ID of the sub-account
-        # 
-        # >If AkType is set to **primary**, this value is the SecretID of the primary account in the third-party cloud. If AkType is set to **sub**, this value is the AccessKey ID of the sub-account in the third-party cloud. For **Azure**, this parameter is not differentiated and the value is the **appId** of the authentication information. Google Cloud is connected through a service account, and AkType defaults to sub. The value is obtained from the private_key_id property of the JSON-formatted service key file. If the vendor is **OracleCloud**, this value is the OCID of the sub-user.
+        # >If AkType is set to **primary**, this value is the SecretID of the primary account for the third-party cloud. If AkType is set to **sub**, this value is the AccessKey ID of the sub-account for the third-party cloud. For **Azure**, this value is not differentiated and is the **appId** of the authentication information. Google Cloud is connected through a service account, and AkType defaults to **sub**. This value is obtained from the private_key_id property in the JSON-formatted service key file. If the vendor is **OracleCloud**, this value is the OCID of the sub-account.
         self.secret_id = secret_id
         # The secret of the AK parameter. Valid values:
         # - If AkType is set to primary:
@@ -99,28 +96,28 @@ class ModifyCloudVendorAccountAKRequest(DaraModel):
         # - - **Azure**: the client secret
         # - - **AWS**: the SecretAccessKey of the sub-account
         # - - **google**: the private_key
-        # - - **OracleCloud**: the private_key of the sub-user
+        # - - **OracleCloud**: the private_key of the sub-account
         # - - **BaiduCloud**: the SecretAccessKey of the sub-account
         # - - **KingsoftCloud**: the SecretAccessKey of the sub-account
         # - - **UCloud**: the SecretAccessKey of the sub-account
         # - - **StateCloud**: the SecretAccessKey of the sub-account
-        # >If AkType is set to **primary**, this value is the Secret Access Key of the primary account in the third-party cloud. If AkType is set to **sub**, this value is the Secret Access Key of the sub-account in the third-party cloud. For **Azure**, this parameter is not differentiated and the value is the **password** of the authentication information. Google Cloud is connected through a service account, and AkType defaults to sub. The value is obtained from the private_key property of the JSON-formatted service key file. For **OracleCloud**, the value is obtained from the content of the corresponding private key file.
+        # >If AkType is set to **primary**, this value is the Secret Access Key of the primary account for the third-party cloud. If AkType is set to **sub**, this value is the Secret Access Key of the sub-account for the third-party cloud. For **Azure**, this value is not differentiated and is the **password** of the authentication information. Google Cloud is connected through a service account, and AkType defaults to **sub**. This value is obtained from the private_key property in the JSON-formatted service key file. For **OracleCloud**, this value is obtained from the content of the corresponding private key file.
         self.secret_key = secret_key
         # The usage status of the AK. Valid values:
         # - **0**: enabled
         # - **1**: disabled
         self.status = status
         # The list of subscription IDs.
-        # > **[Deprecated]** This parameter is no longer valid.
+        # > This parameter is no longer valid.
         self.subscription_ids = subscription_ids
         # The tenant ID.
         # >This parameter is valid only when Vendor is set to **Azure** or **OracleCloud**.
         self.tenant_id = tenant_id
         # The name of the AK account.
-        # >This parameter is used to identify the account to which the third-party server assets belong.
+        # >This parameter is used to identify the account to which the third-party host assets belong.
         self.vendor_auth_alias = vendor_auth_alias
         # The account name corresponding to the SecretId.
-        # > This parameter is required when the **Vendor** to which the **SecretId** belongs is **UCloud**.
+        # > This parameter is required when the **Vendor** of the **SecretId** is **UCloud**.
         self.vendor_user_name = vendor_user_name
 
     def validate(self):
@@ -151,6 +148,9 @@ class ModifyCloudVendorAccountAKRequest(DaraModel):
 
         if self.regions is not None:
             result['Regions'] = self.regions
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.secret_id is not None:
             result['SecretId'] = self.secret_id
@@ -197,6 +197,9 @@ class ModifyCloudVendorAccountAKRequest(DaraModel):
 
         if m.get('Regions') is not None:
             self.regions = m.get('Regions')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SecretId') is not None:
             self.secret_id = m.get('SecretId')

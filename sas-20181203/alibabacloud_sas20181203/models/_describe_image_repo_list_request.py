@@ -14,11 +14,12 @@ class DescribeImageRepoListRequest(DaraModel):
         page_size: int = None,
         repo_name: str = None,
         repo_namespace: str = None,
+        resource_directory_account_id: int = None,
         selected: int = None,
         target_type: str = None,
         type: str = None,
     ):
-        # Specifies the number of the page to return. Default value: **1**, which indicates the first page.
+        # Specifies the page number of the returned results. Default value: **1**, which indicates the first page.
         self.current_page = current_page
         # The search field. Valid values:
         # 
@@ -35,16 +36,17 @@ class DescribeImageRepoListRequest(DaraModel):
         # - **count**: statistics.
         # - **other**: other.
         self.operate_type = operate_type
-        # Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-        # > Do not leave this parameter empty.
+        # Specifies the maximum number of entries to return on each page during paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+        # > Do not leave PageSize empty.
         self.page_size = page_size
         # The name of the image repository.
         self.repo_name = repo_name
         # The namespace of the container image repository.
         self.repo_namespace = repo_namespace
+        self.resource_directory_account_id = resource_directory_account_id
         # Specifies whether the item is selected. Valid values:
-        # - **0**: no.
-        # - **1**: yes.
+        # - **0**: not selected.
+        # - **1**: selected.
         self.selected = selected
         # The operation dimension for the defense switch configuration. Valid values:
         # - **image_repo**: image repository ID.
@@ -86,6 +88,9 @@ class DescribeImageRepoListRequest(DaraModel):
         if self.repo_namespace is not None:
             result['RepoNamespace'] = self.repo_namespace
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.selected is not None:
             result['Selected'] = self.selected
 
@@ -119,6 +124,9 @@ class DescribeImageRepoListRequest(DaraModel):
 
         if m.get('RepoNamespace') is not None:
             self.repo_namespace = m.get('RepoNamespace')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Selected') is not None:
             self.selected = m.get('Selected')

@@ -8,6 +8,7 @@ class GenerateClusterScannerWebhookYamlRequest(DaraModel):
     def __init__(
         self,
         cluster_id: str = None,
+        resource_directory_account_id: int = None,
         webhook_open: int = None,
     ):
         # The ID of the container cluster.
@@ -16,6 +17,7 @@ class GenerateClusterScannerWebhookYamlRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
+        self.resource_directory_account_id = resource_directory_account_id
         # Specifies whether incremental scanning is enabled. Valid values:
         # - **0**: Disabled.
         # - **1**: Enabled.
@@ -32,6 +34,9 @@ class GenerateClusterScannerWebhookYamlRequest(DaraModel):
         if self.cluster_id is not None:
             result['ClusterId'] = self.cluster_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.webhook_open is not None:
             result['WebhookOpen'] = self.webhook_open
 
@@ -41,6 +46,9 @@ class GenerateClusterScannerWebhookYamlRequest(DaraModel):
         m = m or dict()
         if m.get('ClusterId') is not None:
             self.cluster_id = m.get('ClusterId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('WebhookOpen') is not None:
             self.webhook_open = m.get('WebhookOpen')

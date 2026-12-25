@@ -10,11 +10,13 @@ class ListAssetInfoPublishRequest(DaraModel):
     def __init__(
         self,
         name: str = None,
+        resource_directory_account_id: int = None,
         uuid_list: List[str] = None,
     ):
-        # An extension field. This parameter is currently not used.
+        # The extended field. This field is currently unused.
         self.name = name
-        # The list of server UUIDs to query.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The UUIDs of the servers to query.
         # 
         # This parameter is required.
         self.uuid_list = uuid_list
@@ -30,6 +32,9 @@ class ListAssetInfoPublishRequest(DaraModel):
         if self.name is not None:
             result['Name'] = self.name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid_list is not None:
             result['UuidList'] = self.uuid_list
 
@@ -39,6 +44,9 @@ class ListAssetInfoPublishRequest(DaraModel):
         m = m or dict()
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('UuidList') is not None:
             self.uuid_list = m.get('UuidList')

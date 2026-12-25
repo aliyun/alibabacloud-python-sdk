@@ -7,15 +7,17 @@ from darabonba.model import DaraModel
 class GetAgentlessTaskCountRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         target: str = None,
         target_type: int = None,
     ):
-        # The instance ID of the asset.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The target instance.
         self.target = target
-        # Specifies the type of the object being inspected. Valid values:
+        # The detection target. Valid values:
         # 
-        # *   **3**: User Snapshot.
-        # *   **4**: User Image.
+        # - **3**: User snapshot detection.
+        # - **4**: Custom image detection.
         self.target_type = target_type
 
     def validate(self):
@@ -26,6 +28,9 @@ class GetAgentlessTaskCountRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.target is not None:
             result['Target'] = self.target
 
@@ -36,6 +41,9 @@ class GetAgentlessTaskCountRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('Target') is not None:
             self.target = m.get('Target')
 

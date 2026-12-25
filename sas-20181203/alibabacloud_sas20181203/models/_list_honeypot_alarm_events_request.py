@@ -13,6 +13,7 @@ class ListHoneypotAlarmEventsRequest(DaraModel):
         dealed: str = None,
         dst_ip: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_level_list: List[str] = None,
         src_ip: str = None,
     ):
@@ -28,6 +29,7 @@ class ListHoneypotAlarmEventsRequest(DaraModel):
         # Specifies the maximum number of entries to return on each page when paging. The default number of entries per page is 100. If the PageSize parameter is left empty, 100 entries are returned by default.
         # > Set PageSize to a value up to 100.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The list of risk levels.
         self.risk_level_list = risk_level_list
         # The source IP address.
@@ -53,6 +55,9 @@ class ListHoneypotAlarmEventsRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.risk_level_list is not None:
             result['RiskLevelList'] = self.risk_level_list
 
@@ -74,6 +79,9 @@ class ListHoneypotAlarmEventsRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevelList') is not None:
             self.risk_level_list = m.get('RiskLevelList')

@@ -10,18 +10,20 @@ class ListVirusScanMachineRequest(DaraModel):
         current_page: int = None,
         page_size: int = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         uuid: str = None,
     ):
-        # The page number of the current page in a paging query.
+        # The current page number for a paging query.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The number of entries to return on each page in a paging query.
+        # The number of entries per page for a paging query.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The asset information to query. You can set this parameter to an asset name or IP address.
+        # The asset information to query, such as the asset name or IP address.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The UUID of the asset instance.
         self.uuid = uuid
 
@@ -42,6 +44,9 @@ class ListVirusScanMachineRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid is not None:
             result['Uuid'] = self.uuid
 
@@ -57,6 +62,9 @@ class ListVirusScanMachineRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuid') is not None:
             self.uuid = m.get('Uuid')

@@ -19,7 +19,7 @@ class CreateJenkinsImageRegistryResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The ID of the request.
         self.request_id = request_id
-        # The time taken to create the repository, in seconds.
+        # The time consumed by the creation, in seconds.
         self.time_cost = time_cost
 
     def validate(self):
@@ -88,23 +88,21 @@ class CreateJenkinsImageRegistryResponseBodyData(DaraModel):
         self.black_list = black_list
         # The domain name of the repository.
         self.domain_name = domain_name
-        # The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.
+        # The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
         self.gmt_create = gmt_create
-        # The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+        # The update time. The time is in the yyyy-MM-dd HH:mm:ss format.
         self.gmt_modified = gmt_modified
         # The unique ID.
         self.id = id
         # The network type. Valid values:
-        # 
         # - **1**: Internet.
         # - **2**: VPC.
         self.net_type = net_type
         # The password.
         self.password = password
-        # The retention period of the asset in days.
+        # The retention period of the asset, in days.
         self.persistence_day = persistence_day
         # The protocol type. Valid values:
-        # 
         # - **1**: HTTP.
         # - **2**: HTTPS.
         self.protocol_type = protocol_type

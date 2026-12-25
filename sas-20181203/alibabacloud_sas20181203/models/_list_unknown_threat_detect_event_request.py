@@ -15,6 +15,7 @@ class ListUnknownThreatDetectEventRequest(DaraModel):
         parent_process_path: str = None,
         process_path: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         status: int = None,
         uuid: str = None,
     ):
@@ -38,6 +39,7 @@ class ListUnknownThreatDetectEventRequest(DaraModel):
         self.process_path = process_path
         # The keyword used to filter results by instance name or IP address.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The status of the event. Valid values:
         # 
         # - **1**: Unhandled.
@@ -79,6 +81,9 @@ class ListUnknownThreatDetectEventRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -112,6 +117,9 @@ class ListUnknownThreatDetectEventRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

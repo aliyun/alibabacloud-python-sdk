@@ -12,36 +12,40 @@ class DescribeImageListByBuildRiskRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_key: str = None,
         risk_level: str = None,
         status: int = None,
     ):
-        # The value of the condition parameter.
+        # The attribute value of the condition parameter.
         self.criteria = criteria
-        # The name of the condition parameter. Valid values:
-        # - **RepoNamespace**: namespace.
-        # - **RepoName**: repository name.
+        # The attribute name of the condition parameter. Valid values:
+        # - **RepoNamespace**: namespace
+        # - **RepoName**: repository name
         self.criteria_type = criteria_type
-        # The page number of the current page in paging query. Default value: **1**.
+        # The page number Settings for the current page during a paged query with paging. Default value: **1**.
         self.current_page = current_page
-        # The language of the content within the request and response. Valid values:
+        # The language of the request and response. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
-        # The maximum number of entries per page in paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned.
-        # > Do not leave PageSize empty.
+        # The maximum number of entries to return on each page during a paged query with paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+        # > Specify a value for this parameter.
         self.page_size = page_size
-        # The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the RiskKey.
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the risk key.
         self.risk_key = risk_key
         # The risk level. Valid values:
-        # - **high**
-        # - **medium**
-        # - **low**.
+        # - **high**: high risk
+        # - **medium**: medium risk
+        # - **low**: low risk
         self.risk_level = risk_level
         # The status of the alert event to query. Valid values:
-        # - **0**: Unhandled.
-        # - **1**: Ignored.
-        # - **2**: False positive.
+        # - **0**: unhandled
+        # - **1**: ignored
+        # - **2**: false positive
         self.status = status
 
     def validate(self):
@@ -66,6 +70,9 @@ class DescribeImageListByBuildRiskRequest(DaraModel):
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.risk_key is not None:
             result['RiskKey'] = self.risk_key
@@ -94,6 +101,9 @@ class DescribeImageListByBuildRiskRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskKey') is not None:
             self.risk_key = m.get('RiskKey')

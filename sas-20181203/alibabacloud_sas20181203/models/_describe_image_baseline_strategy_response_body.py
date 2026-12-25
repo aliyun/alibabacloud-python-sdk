@@ -68,15 +68,15 @@ class DescribeImageBaselineStrategyResponseBodyStrategy(DaraModel):
         self.selected_item_count = selected_item_count
         # The ID of the baseline check policy.
         self.strategy_id = strategy_id
-        # The policy name.
+        # The Policy Name.
         self.strategy_name = strategy_name
         # The total number of baseline check items.
         self.total_item_count = total_item_count
         # The type of the baseline check policy. Valid values:
         # 
-        # - **default**: Default policy
-        # - **full**: Full baseline item policy
-        # - **normal**: Standard baseline item policy
+        # - **default**: default policy
+        # - **full**: full baseline item policy
+        # - **normal**: standard baseline item policy
         self.type = type
 
     def validate(self):

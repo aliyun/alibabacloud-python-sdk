@@ -8,11 +8,16 @@ class DescribeUuidVulNumClassifyStatisticRequest(DaraModel):
     def __init__(
         self,
         image_vul: bool = None,
+        resource_directory_account_id: int = None,
         uuids: str = None,
     ):
-        # Specifies whether to query the statistics on image vulnerabilities. Valid values: true: The Uuids parameter specifies image IDs. false: The Uuids parameter specifies server UUIDs. Default value: false.
+        # Specifies whether to query the statistics of image vulnerabilities. Valid values:
+        # - true: The Uuids parameter specifies image IDs.
+        # - false: The Uuids parameter specifies server UUIDs.
+        # Default value: false.
         self.image_vul = image_vul
-        # The unique identifier of the asset. If ImageVul is set to false, specify the UUID of the server. If ImageVul is set to true, specify the image ID. Separate multiple values with commas (,).
+        self.resource_directory_account_id = resource_directory_account_id
+        # The unique identifier of the asset. If ImageVul is false, specify the server UUID. If ImageVul is true, specify the image ID. Separate multiple values with commas (,).
         # 
         # This parameter is required.
         self.uuids = uuids
@@ -28,6 +33,9 @@ class DescribeUuidVulNumClassifyStatisticRequest(DaraModel):
         if self.image_vul is not None:
             result['ImageVul'] = self.image_vul
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuids is not None:
             result['Uuids'] = self.uuids
 
@@ -37,6 +45,9 @@ class DescribeUuidVulNumClassifyStatisticRequest(DaraModel):
         m = m or dict()
         if m.get('ImageVul') is not None:
             self.image_vul = m.get('ImageVul')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuids') is not None:
             self.uuids = m.get('Uuids')

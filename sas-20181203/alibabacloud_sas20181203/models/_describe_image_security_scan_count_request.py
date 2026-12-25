@@ -17,6 +17,7 @@ class DescribeImageSecurityScanCountRequest(DaraModel):
         repo_id: str = None,
         repo_instance_id: str = None,
         repo_region_id: str = None,
+        resource_directory_account_id: int = None,
         scan_range: List[str] = None,
         uuids: List[str] = None,
     ):
@@ -24,10 +25,10 @@ class DescribeImageSecurityScanCountRequest(DaraModel):
         self.cluster_id = cluster_id
         # Specifies whether the event is handled. Valid values:
         # - **Y**: Handled. 
-        # - **N**: Not handled. 
+        # - **N**: Unhandled. 
         # - **A**: All.
         self.dealed = dealed
-        # The SHA256 value of the image digest.
+        # The SHA-256 value of the image digest.
         self.image_digest = image_digest
         # The image tag.
         self.image_tag = image_tag
@@ -35,13 +36,16 @@ class DescribeImageSecurityScanCountRequest(DaraModel):
         self.image_uuid = image_uuid
         # The ID of the container image repository.
         self.repo_id = repo_id
-        # The instance ID of the container image.
+        # The container image instance ID.
         # 
         # > Invoke the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
         self.repo_instance_id = repo_instance_id
         # The region ID of the container image repository.
         self.repo_region_id = repo_region_id
-        # The scan scope.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The scan range.
         self.scan_range = scan_range
         # The instance ID for image security scanning.
         self.uuids = uuids
@@ -78,6 +82,9 @@ class DescribeImageSecurityScanCountRequest(DaraModel):
         if self.repo_region_id is not None:
             result['RepoRegionId'] = self.repo_region_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.scan_range is not None:
             result['ScanRange'] = self.scan_range
 
@@ -111,6 +118,9 @@ class DescribeImageSecurityScanCountRequest(DaraModel):
 
         if m.get('RepoRegionId') is not None:
             self.repo_region_id = m.get('RepoRegionId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ScanRange') is not None:
             self.scan_range = m.get('ScanRange')

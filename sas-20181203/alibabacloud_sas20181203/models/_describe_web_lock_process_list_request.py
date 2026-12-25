@@ -10,6 +10,7 @@ class DescribeWebLockProcessListRequest(DaraModel):
         current_page: int = None,
         page_size: int = None,
         process_name: str = None,
+        resource_directory_account_id: int = None,
         status: int = None,
     ):
         # The number of the page to return. Default value: 1.
@@ -20,6 +21,7 @@ class DescribeWebLockProcessListRequest(DaraModel):
         self.page_size = page_size
         # The name of the process.
         self.process_name = process_name
+        self.resource_directory_account_id = resource_directory_account_id
         # Specifies whether the process is added to the process whitelist. Valid values:
         # 
         # *   **1**: The process is added to the process whitelist.
@@ -43,6 +45,9 @@ class DescribeWebLockProcessListRequest(DaraModel):
         if self.process_name is not None:
             result['ProcessName'] = self.process_name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -58,6 +63,9 @@ class DescribeWebLockProcessListRequest(DaraModel):
 
         if m.get('ProcessName') is not None:
             self.process_name = m.get('ProcessName')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

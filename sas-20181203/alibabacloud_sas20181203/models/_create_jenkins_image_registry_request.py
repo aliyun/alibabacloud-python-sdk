@@ -27,22 +27,20 @@ class CreateJenkinsImageRegistryRequest(DaraModel):
     ):
         # The domain name of the repository.
         self.domain_name = domain_name
-        # The additional parameters for the image repository. Parameters include:
+        # The additional parameters for the image repository. Parameters:
         # 
         # - **namespace**: The namespace.
-        # - **authToken**: The authorization token.
+        # - **authToken**: The authentication token.
         self.extra_param = extra_param
         # The network type. Valid values:
-        # 
         # - **1**: Internet.
         # - **2**: VPC.
         self.net_type = net_type
         # The password.
         self.password = password
-        # The validity period of the asset in days.
+        # The validity period of the asset, in days.
         self.persistence_day = persistence_day
         # The protocol type. Valid values:
-        # 
         # - **1**: HTTP.
         # - **2**: HTTPS.
         self.protocol_type = protocol_type
@@ -56,12 +54,14 @@ class CreateJenkinsImageRegistryRequest(DaraModel):
         # 
         # - **CI/CD**: Jenkins environment.
         self.registry_type = registry_type
-        # The version of the image repository. Default value: **-**. Valid values:
+        # The version of the image repository. Default value: -. Valid values:
         # 
         # - **-**: Default.
         # - **V1**: Version 1.0.
         # - **V2**: Version 2.0.
         self.registry_version = registry_version
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The IP address of the request source.
         self.source_ip = source_ip

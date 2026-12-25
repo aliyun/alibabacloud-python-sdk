@@ -8,6 +8,7 @@ class DescribeUniBackupPolicyDetailRequest(DaraModel):
     def __init__(
         self,
         policy_id: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The ID of the database anti-ransomware backup policy.
         # > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain the value of this parameter.
@@ -16,6 +17,7 @@ class DescribeUniBackupPolicyDetailRequest(DaraModel):
         # 
         # This parameter is required.
         self.policy_id = policy_id
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -28,12 +30,18 @@ class DescribeUniBackupPolicyDetailRequest(DaraModel):
         if self.policy_id is not None:
             result['PolicyId'] = self.policy_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('PolicyId') is not None:
             self.policy_id = m.get('PolicyId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

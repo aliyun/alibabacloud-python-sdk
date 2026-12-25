@@ -11,9 +11,11 @@ class ListInstanceRiskLevelsRequest(DaraModel):
     def __init__(
         self,
         instance_list: List[main_models.ListInstanceRiskLevelsRequestInstanceList] = None,
+        resource_directory_account_id: int = None,
     ):
-        # The instances.
+        # The instance list.
         self.instance_list = instance_list
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.instance_list:
@@ -31,6 +33,9 @@ class ListInstanceRiskLevelsRequest(DaraModel):
             for k1 in self.instance_list:
                 result['InstanceList'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -41,6 +46,9 @@ class ListInstanceRiskLevelsRequest(DaraModel):
                 temp_model = main_models.ListInstanceRiskLevelsRequestInstanceList()
                 self.instance_list.append(temp_model.from_map(k1))
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         return self
 
 class ListInstanceRiskLevelsRequestInstanceList(DaraModel):
@@ -49,9 +57,9 @@ class ListInstanceRiskLevelsRequestInstanceList(DaraModel):
         instance_id: str = None,
         uuid: str = None,
     ):
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
-        # The serial number of the instance.
+        # The UUID of the instance. You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain the UUID of the server.
         self.uuid = uuid
 
     def validate(self):

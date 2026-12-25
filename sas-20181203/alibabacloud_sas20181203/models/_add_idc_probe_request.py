@@ -38,14 +38,16 @@ class AddIdcProbeRequest(DaraModel):
         # This parameter is required.
         self.linux_port = linux_port
         # The unit of the scan interval. Valid values:
-        # - **day**: Day.
-        # - **hour**: Hour.
+        # - **day**: days
+        # - **hour**: hours
         # 
         # This parameter is required.
         self.period_unit = period_unit
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The UUIDs of the servers. Separate multiple UUIDs with commas (,).
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs.
         # 
         # This parameter is required.
         self.uuids = uuids

@@ -15,6 +15,7 @@ class IgnoreCheckItemsRequest(DaraModel):
         container_items: List[main_models.IgnoreCheckItemsRequestContainerItems] = None,
         lang: str = None,
         reason: str = None,
+        resource_directory_account_id: int = None,
         source: str = None,
         type: int = None,
         uuid_list: List[str] = None,
@@ -32,6 +33,7 @@ class IgnoreCheckItemsRequest(DaraModel):
         self.lang = lang
         # The reason why you add the risk item to the whitelist.
         self.reason = reason
+        self.resource_directory_account_id = resource_directory_account_id
         # The data source. Valid values:
         # 
         # *   **default**: host baseline
@@ -82,6 +84,9 @@ class IgnoreCheckItemsRequest(DaraModel):
         if self.reason is not None:
             result['Reason'] = self.reason
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -115,6 +120,9 @@ class IgnoreCheckItemsRequest(DaraModel):
 
         if m.get('Reason') is not None:
             self.reason = m.get('Reason')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

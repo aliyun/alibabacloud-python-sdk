@@ -10,6 +10,7 @@ class GetFileProtectClientEventDashboardRequest(DaraModel):
         current_page: str = None,
         end_time: int = None,
         page_size: str = None,
+        resource_directory_account_id: int = None,
         start_time: int = None,
     ):
         # The page number of the current page to return.
@@ -18,6 +19,7 @@ class GetFileProtectClientEventDashboardRequest(DaraModel):
         self.end_time = end_time
         # The maximum number of entries per page for a paged query.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The start timestamp of the query.
         self.start_time = start_time
 
@@ -38,6 +40,9 @@ class GetFileProtectClientEventDashboardRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.start_time is not None:
             result['StartTime'] = self.start_time
 
@@ -53,6 +58,9 @@ class GetFileProtectClientEventDashboardRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StartTime') is not None:
             self.start_time = m.get('StartTime')

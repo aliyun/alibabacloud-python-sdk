@@ -16,6 +16,8 @@ class AddSasContainerWebDefenseRuleRequest(DaraModel):
     ):
         # The list of defense paths for the rule.
         self.path_conf_dtolist = path_conf_dtolist
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The name of the rule.
         self.rule_name = rule_name
@@ -84,19 +86,19 @@ class AddSasContainerWebDefenseRuleRequestPathConfDTOList(DaraModel):
         # 
         # This parameter is required.
         self.defense_path = defense_path
-        # The excluded files.
+        # The excluded file.
         self.exclude_file = exclude_file
         # The excluded file path.
         self.exclude_file_path = exclude_file_path
         # The excluded file type.
         self.exclude_file_type = exclude_file_type
-        # Defense mode. Valid values:
+        # The Defense mode. Valid values:
         # - **0**: Basic pattern (whitelist).
         # - **1**: Complex pattern (blacklist).
         # 
         # This parameter is required.
         self.guard_type = guard_type
-        # The included files.
+        # The included file.
         self.include_file = include_file
         # The included file type.
         self.include_file_type = include_file_type

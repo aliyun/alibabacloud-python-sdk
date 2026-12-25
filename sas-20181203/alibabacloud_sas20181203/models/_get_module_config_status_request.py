@@ -10,11 +10,13 @@ class GetModuleConfigStatusRequest(DaraModel):
     def __init__(
         self,
         module_names: List[str] = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of product modules to query.
         # 
         # This parameter is required.
         self.module_names = module_names
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -27,12 +29,18 @@ class GetModuleConfigStatusRequest(DaraModel):
         if self.module_names is not None:
             result['ModuleNames'] = self.module_names
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('ModuleNames') is not None:
             self.module_names = m.get('ModuleNames')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -14,6 +14,7 @@ class DescribeImageEventOperationPageRequest(DaraModel):
         id: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         source: str = None,
     ):
         # The number of the page to return in a paged query.
@@ -34,6 +35,7 @@ class DescribeImageEventOperationPageRequest(DaraModel):
         self.lang = lang
         # The maximum number of entries to return on each page in a paged query.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The source of the alert handling rule. Valid values:
         # - **default**: image
         # - **agentless**: agentless detection.
@@ -68,6 +70,9 @@ class DescribeImageEventOperationPageRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -95,6 +100,9 @@ class DescribeImageEventOperationPageRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

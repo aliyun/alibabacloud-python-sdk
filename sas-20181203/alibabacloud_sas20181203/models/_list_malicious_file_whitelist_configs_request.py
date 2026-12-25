@@ -12,23 +12,25 @@ class ListMaliciousFileWhitelistConfigsRequest(DaraModel):
         id_list: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         source: str = None,
     ):
-        # The page number of the current page to return. Minimum value: 1. Default value: 1.
+        # The page number of the returned page. Pages start from 1. Default value: 1.
         self.current_page = current_page
-        # The alerting name. Valid values:
-        # - ALL: all Alarm Metric values.
+        # The alert name. Valid values:
+        # - ALL: all alert types
         self.event_name = event_name
-        # The event ID.
+        # The event IDs.
         # 
-        # >Notice: This field is deprecated..
+        # >Notice: **[Deprecated]**</notice>
         self.id_list = id_list
         # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
-        # The maximum number of entries to return per page in a paging query. Default value: 20.
+        # The maximum number of entries to return on each page in a paging query. Default value: 20.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The business source. This parameter can be left empty. Default value: agentless.
         self.source = source
 
@@ -55,6 +57,9 @@ class ListMaliciousFileWhitelistConfigsRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -76,6 +81,9 @@ class ListMaliciousFileWhitelistConfigsRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

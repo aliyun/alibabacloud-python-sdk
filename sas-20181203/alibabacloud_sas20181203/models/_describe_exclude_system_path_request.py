@@ -11,14 +11,15 @@ class DescribeExcludeSystemPathRequest(DaraModel):
         page_size: int = None,
         resource_directory_account_id: int = None,
     ):
-        # The page number of the page to return. Default value: 1, which indicates that the first page is returned.
+        # Specifies the number of the page to return. Default value: 1.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The maximum number of entries to return on each page when paging is used for a paged query.
+        # Specifies the maximum number of entries to return on each page during paging for a paged query.
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

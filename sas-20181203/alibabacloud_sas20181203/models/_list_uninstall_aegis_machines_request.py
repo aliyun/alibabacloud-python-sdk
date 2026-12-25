@@ -13,35 +13,37 @@ class ListUninstallAegisMachinesRequest(DaraModel):
         region_id_str: str = None,
         region_no: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         vendor: int = None,
     ):
-        # The page number of the first page to display in the query results. Default value: **1**, which indicates that the query results are displayed from page 1.
+        # The number of the page to return. Default value: **1**.
         self.current_page = current_page
         # The operating system.
-        # > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to obtain supported operating systems from the **Values** of the item whose **Name** is **osType**.
+        # > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name** to **osType** to query the supported operating systems from the **Values** field.
         self.os = os
-        # The number of entries per page in a paged query. Default value: **5**, which indicates that 5 entries are displayed per page.
+        # The Settings for paging in a paged query specify the number of backup files to return on each page. Default value: **5**, which indicates that 5 backup files are displayed on each page.
         self.page_size = page_size
         # The region where the server resides.
         # 
-        # > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to obtain supported regions from the **Values** of the item whose **Name** is **regionId**.
+        # > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name** to **regionId** to query the supported regions from the **Values** field.
         self.region_id_str = region_id_str
         # The region where the server resides.
         # 
-        # > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to obtain supported regions from the **Values** of the item whose **Name** is **regionId**.
+        # > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name** to **regionId** to query the supported regions from the **Values** field.
         self.region_no = region_no
         # The asset information to query. You can set this parameter to the asset name or public IP address.
         self.remark = remark
-        # The IP address of the access source.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The source IP address.
         self.source_ip = source_ip
         # The server vendor. Valid values:
         # 
         # - **0**: Alibaba Cloud asset
-        # - **1**: non-cloud asset
+        # - **1**: non-Alibaba Cloud asset
         # - **2**: IDC asset
-        # - **3**, **4**, **5**, **7**: third-party cloud asset
-        # - **8**: lightweight asset.
+        # - **3**, **4**, **5**, and **7**: asset from another cloud provider
+        # - **8**: lightweight asset
         self.vendor = vendor
 
     def validate(self):
@@ -70,6 +72,9 @@ class ListUninstallAegisMachinesRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -97,6 +102,9 @@ class ListUninstallAegisMachinesRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

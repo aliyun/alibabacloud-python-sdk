@@ -16,13 +16,14 @@ class ListInterceptionHistoryRequest(DaraModel):
         interception_types: List[int] = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         start_time: int = None,
     ):
         # The ID of the container cluster to query.
         self.cluster_id = cluster_id
-        # The page number of the current page in a paging query.
+        # The page number of the current page during paging in a paged query.
         self.current_page = current_page
-        # The end timestamp of the query.
+        # The end timestamp for the query.
         self.end_time = end_time
         # The alert name.
         self.history_name = history_name
@@ -33,9 +34,12 @@ class ListInterceptionHistoryRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The maximum number of entries to return on each page in a paging query.
+        # The maximum number of entries to return per page during paging in a paged query.
         self.page_size = page_size
-        # The start timestamp of the query.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The start timestamp for the query.
         self.start_time = start_time
 
     def validate(self):
@@ -67,6 +71,9 @@ class ListInterceptionHistoryRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.start_time is not None:
             result['StartTime'] = self.start_time
 
@@ -94,6 +101,9 @@ class ListInterceptionHistoryRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StartTime') is not None:
             self.start_time = m.get('StartTime')

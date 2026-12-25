@@ -11,6 +11,7 @@ class ModifyBinarySecurityPolicyRequest(DaraModel):
         name: str = None,
         policy: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
         status: str = None,
@@ -19,23 +20,26 @@ class ModifyBinarySecurityPolicyRequest(DaraModel):
         # 
         # This parameter is required.
         self.clusters = clusters
-        # The policy name.
+        # The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
         self.name = name
         # The policy content in JSON format. Valid keys:
-        # - **policyMode**: The policy type. Default value: requireAttestor.
-        # - **requiredAttestors**: The required attestors.
+        # - **policyMode**: the policy type. Default value: requireAttestor.
+        # - **requiredAttestors**: the required attestors.
         # 
         # This parameter is required.
         self.policy = policy
-        # The remarks.
+        # The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
         # Settings to enable or disable the policy. Valid values:
         # 
-        # - **enabled**: Enables the mitigation policies.
-        # - **disabled**: Disables the mitigation policies.
+        # - **enabled**: enables the mitigation policies.
+        # - **disabled**: disables the mitigation policies.
+        # 
+        # This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
         self.status = status
 
     def validate(self):
@@ -57,6 +61,9 @@ class ModifyBinarySecurityPolicyRequest(DaraModel):
 
         if self.remark is not None:
             result['Remark'] = self.remark
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
@@ -82,6 +89,9 @@ class ModifyBinarySecurityPolicyRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

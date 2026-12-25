@@ -8,11 +8,13 @@ class GetModuleConfigStatusShrinkRequest(DaraModel):
     def __init__(
         self,
         module_names_shrink: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of product modules to query.
         # 
         # This parameter is required.
         self.module_names_shrink = module_names_shrink
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -25,12 +27,18 @@ class GetModuleConfigStatusShrinkRequest(DaraModel):
         if self.module_names_shrink is not None:
             result['ModuleNames'] = self.module_names_shrink
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('ModuleNames') is not None:
             self.module_names_shrink = m.get('ModuleNames')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -22,22 +22,24 @@ class CreateBinarySecurityPolicyRequest(DaraModel):
         self.clusters = clusters
         # The policy name.
         self.name = name
-        # The policy content in JSON format. Valid keys:
+        # The content of the policy. The value is in JSON format. Valid keys:
         # - **policyMode**: the policy type. Default value: requireAttestor.
         # - **requiredAttestors**: the required attestors.
         # 
         # This parameter is required.
         self.policy = policy
-        # The remark.
+        # The remarks.
         # > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.
         self.remark = remark
+        # The ID of the member account in the resource folder (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The source IP address.
         self.source_ip = source_ip
-        # The policy status. Valid values:
-        # - **enabled**: Enables the policy.
-        # - **disabled**: Disables the policy.
+        # The status of the policy. Valid values:
+        # - **enabled**: enables the policy.
+        # - **disabled**: disables the policy.
         self.status = status
 
     def validate(self):

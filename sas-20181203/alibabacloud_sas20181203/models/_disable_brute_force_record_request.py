@@ -11,6 +11,7 @@ class DisableBruteForceRecordRequest(DaraModel):
         bound: str = None,
         id: int = None,
         port: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         uuid: str = None,
     ):
@@ -27,6 +28,7 @@ class DisableBruteForceRecordRequest(DaraModel):
         self.id = id
         # The port number.
         self.port = port
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The UUID of the server.
         # 
@@ -53,6 +55,9 @@ class DisableBruteForceRecordRequest(DaraModel):
         if self.port is not None:
             result['Port'] = self.port
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -74,6 +79,9 @@ class DisableBruteForceRecordRequest(DaraModel):
 
         if m.get('Port') is not None:
             self.port = m.get('Port')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

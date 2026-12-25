@@ -11,17 +11,20 @@ class GetOpaClusterImageListRequest(DaraModel):
         current_page: int = None,
         image_name: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
-        # The ID of the cluster to which the container belongs.
-        # 
-        # >  You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+        # The ID of the container cluster to query.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
         self.cluster_id = cluster_id
-        # The page number. Default value: **1**.
+        # The page number of the current page during paging for a paged query. Default value: **1**.
         self.current_page = current_page
-        # The name of the image.
+        # The image name.
         self.image_name = image_name
-        # The number of entries per page. Default value: **20**.
+        # The maximum number of entries to return on each page during paging for a paged query. Default value: **20**.
         self.page_size = page_size
+        # The ID of the member accounts of the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -43,6 +46,9 @@ class GetOpaClusterImageListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -58,6 +64,9 @@ class GetOpaClusterImageListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

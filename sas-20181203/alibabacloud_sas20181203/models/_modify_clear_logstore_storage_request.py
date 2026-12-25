@@ -9,16 +9,18 @@ class ModifyClearLogstoreStorageRequest(DaraModel):
         self,
         from_: str = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
         user_log_store: str = None,
         user_project: str = None,
     ):
-        # The identifier of the request source. Set the value to **sas**.
+        # The request source identifier. Set the value to **sas**.
         self.from_ = from_
-        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # Specifies the language for the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        self.resource_directory_account_id = resource_directory_account_id
         # The name of the Logstore for user log storage.
         self.user_log_store = user_log_store
         # The user project.
@@ -38,6 +40,9 @@ class ModifyClearLogstoreStorageRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.user_log_store is not None:
             result['UserLogStore'] = self.user_log_store
 
@@ -53,6 +58,9 @@ class ModifyClearLogstoreStorageRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('UserLogStore') is not None:
             self.user_log_store = m.get('UserLogStore')

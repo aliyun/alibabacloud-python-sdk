@@ -10,6 +10,7 @@ class GetServerlessAppAuthDetailRequest(DaraModel):
         app_id: str = None,
         app_region_id: str = None,
         machine_type: str = None,
+        resource_directory_account_id: int = None,
         vendor_type: str = None,
     ):
         # The SAE application ID. You can call the [ListMachineApps](~~ListMachineApps~~) operation to obtain the ID. This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.
@@ -22,6 +23,7 @@ class GetServerlessAppAuthDetailRequest(DaraModel):
         # - **RunD**
         # - **ECI**
         self.machine_type = machine_type
+        self.resource_directory_account_id = resource_directory_account_id
         # The cloud service to which the application belongs. Valid values:
         # - **ASK**
         # - **SAE**
@@ -45,6 +47,9 @@ class GetServerlessAppAuthDetailRequest(DaraModel):
         if self.machine_type is not None:
             result['MachineType'] = self.machine_type
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.vendor_type is not None:
             result['VendorType'] = self.vendor_type
 
@@ -60,6 +65,9 @@ class GetServerlessAppAuthDetailRequest(DaraModel):
 
         if m.get('MachineType') is not None:
             self.machine_type = m.get('MachineType')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('VendorType') is not None:
             self.vendor_type = m.get('VendorType')

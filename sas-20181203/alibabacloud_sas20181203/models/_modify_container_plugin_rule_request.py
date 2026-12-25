@@ -11,30 +11,32 @@ class ModifyContainerPluginRuleRequest(DaraModel):
         self,
         lang: str = None,
         mode: int = None,
+        resource_directory_account_id: int = None,
         rule_id: int = None,
         rule_name: str = None,
         rule_type: int = None,
         selected_policy: List[str] = None,
         white_images: List[str] = None,
     ):
-        # The language type for requests and responses. Default value: **zh**. Valid values:
+        # The language type of the request and response messages. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
         # The action mode of the rule. Valid values:
-        # - **1**: Alert.
-        # - **2**: Block.
+        # - **1**: alert
+        # - **2**: block
         self.mode = mode
+        self.resource_directory_account_id = resource_directory_account_id
         # The rule ID.
-        # > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to obtain this parameter.
+        # > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to query the value of this parameter.
         # 
         # This parameter is required.
         self.rule_id = rule_id
         # The rule name.
         self.rule_name = rule_name
         # The rule type. Valid values:
-        # - **0**: User-defined.
-        # - **1**: System built-in.
+        # - **0**: custom
+        # - **1**: built-in
         self.rule_type = rule_type
         # The list of rule items.
         self.selected_policy = selected_policy
@@ -54,6 +56,9 @@ class ModifyContainerPluginRuleRequest(DaraModel):
 
         if self.mode is not None:
             result['Mode'] = self.mode
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.rule_id is not None:
             result['RuleId'] = self.rule_id
@@ -79,6 +84,9 @@ class ModifyContainerPluginRuleRequest(DaraModel):
 
         if m.get('Mode') is not None:
             self.mode = m.get('Mode')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleId') is not None:
             self.rule_id = m.get('RuleId')

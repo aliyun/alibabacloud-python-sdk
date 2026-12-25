@@ -11,10 +11,12 @@ class DescribeContainerStatisticsRequest(DaraModel):
         resource_directory_account_id: int = None,
     ):
         # The ID of the container cluster to query.
-        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
+        # The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

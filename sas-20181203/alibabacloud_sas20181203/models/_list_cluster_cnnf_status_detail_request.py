@@ -10,9 +10,13 @@ class ListClusterCnnfStatusDetailRequest(DaraModel):
     def __init__(
         self,
         cluster_ids: List[str] = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of cluster IDs. Note: This parameter is actually required. If it is not provided, the API returns an HTTP 400 error (Code: -101, Message: missing clusterIds).
         self.cluster_ids = cluster_ids
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -25,12 +29,18 @@ class ListClusterCnnfStatusDetailRequest(DaraModel):
         if self.cluster_ids is not None:
             result['ClusterIds'] = self.cluster_ids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('ClusterIds') is not None:
             self.cluster_ids = m.get('ClusterIds')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

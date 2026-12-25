@@ -22,10 +22,10 @@ class CreateHoneypotPresetRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:
-        # - **portrait_option**: social tracing
-        # - **burp**: Burp countermeasure
-        # - **trojan_git**: Git countermeasure
+        # The custom parameters of the honeypot template, formatted as a JSON string. The string includes the following fields:
+        # - **portrait_option**: Social tracing
+        # - **burp**: Burp countermeasures
+        # - **trojan_git**: Git countermeasures
         # 
         # This parameter is required.
         self.meta = meta
@@ -38,6 +38,8 @@ class CreateHoneypotPresetRequest(DaraModel):
         # 
         # This parameter is required.
         self.preset_name = preset_name
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

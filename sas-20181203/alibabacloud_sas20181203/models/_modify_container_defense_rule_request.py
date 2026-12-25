@@ -11,6 +11,7 @@ class ModifyContainerDefenseRuleRequest(DaraModel):
     def __init__(
         self,
         description: str = None,
+        resource_directory_account_id: int = None,
         rule_action: int = None,
         rule_id: int = None,
         rule_name: str = None,
@@ -21,6 +22,7 @@ class ModifyContainerDefenseRuleRequest(DaraModel):
     ):
         # The description of the rule.
         self.description = description
+        self.resource_directory_account_id = resource_directory_account_id
         # The action specified in the rule. Valid values:
         # 
         # - **1**: alert
@@ -66,6 +68,9 @@ class ModifyContainerDefenseRuleRequest(DaraModel):
         if self.description is not None:
             result['Description'] = self.description
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_action is not None:
             result['RuleAction'] = self.rule_action
 
@@ -95,6 +100,9 @@ class ModifyContainerDefenseRuleRequest(DaraModel):
         m = m or dict()
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleAction') is not None:
             self.rule_action = m.get('RuleAction')

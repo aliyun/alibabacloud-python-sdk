@@ -11,7 +11,7 @@ class DeleteHoneypotPresetRequest(DaraModel):
         lang: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The unique ID of the honeypot template.
+        # The unique ID of the honeypot preset.
         # >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
         # 
         # This parameter is required.
@@ -20,6 +20,8 @@ class DeleteHoneypotPresetRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

@@ -9,12 +9,14 @@ class GetClusterSuspEventStatisticsRequest(DaraModel):
         self,
         cluster_id: str = None,
         from_: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The ID of the container cluster that you want to query.
+        # The ID of the container cluster to query.
         # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
         self.cluster_id = cluster_id
-        # The source of the request. Set this parameter to sas.
+        # The identifier of the request source. The value is fixed to sas.
         self.from_ = from_
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -30,6 +32,9 @@ class GetClusterSuspEventStatisticsRequest(DaraModel):
         if self.from_ is not None:
             result['From'] = self.from_
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -39,6 +44,9 @@ class GetClusterSuspEventStatisticsRequest(DaraModel):
 
         if m.get('From') is not None:
             self.from_ = m.get('From')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -7,11 +7,15 @@ from darabonba.model import DaraModel
 class DescribeImageRepoCriteriaRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         value: str = None,
     ):
-        # The search value for image repositories.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The search value for the image repository.
         # 
-        # > This parameter supports fuzzy match for image IDs, tags, image instance IDs, repository names, repository namespaces, repository IDs, repository regions, digests, and repository types.
+        # > This parameter supports fuzzy search for image IDs, tags, image instance IDs, image repository names, image repository namespaces, image repository IDs, image repository regions, digests, and image repository types.
         self.value = value
 
     def validate(self):
@@ -22,6 +26,9 @@ class DescribeImageRepoCriteriaRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.value is not None:
             result['Value'] = self.value
 
@@ -29,6 +36,9 @@ class DescribeImageRepoCriteriaRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('Value') is not None:
             self.value = m.get('Value')
 

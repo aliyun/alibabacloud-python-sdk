@@ -27076,6 +27076,8 @@ class Client(OpenApiClient):
             query['ImageUuid'] = request.image_uuid
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -27108,6 +27110,8 @@ class Client(OpenApiClient):
             query['ImageUuid'] = request.image_uuid
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -27160,6 +27164,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range):
             query['ScanRange'] = request.scan_range
         if not DaraCore.is_null(request.status):
@@ -27204,6 +27210,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range):
             query['ScanRange'] = request.scan_range
         if not DaraCore.is_null(request.status):
@@ -27252,6 +27260,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         if not DaraCore.is_null(request.strategy_id):
@@ -27284,6 +27294,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         if not DaraCore.is_null(request.strategy_id):
@@ -27336,6 +27348,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_key):
             query['RiskKey'] = request.risk_key
         if not DaraCore.is_null(request.status):
@@ -27374,6 +27388,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_key):
             query['RiskKey'] = request.risk_key
         if not DaraCore.is_null(request.status):
@@ -27428,6 +27444,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level):
             query['RiskLevel'] = request.risk_level
         req = open_api_util_models.OpenApiRequest(
@@ -27466,6 +27484,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level):
             query['RiskLevel'] = request.risk_level
         req = open_api_util_models.OpenApiRequest(
@@ -27510,6 +27530,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.criteria_scene):
             query['CriteriaScene'] = request.criteria_scene
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.value):
             query['Value'] = request.value
         req = open_api_util_models.OpenApiRequest(
@@ -27540,6 +27562,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.criteria_scene):
             query['CriteriaScene'] = request.criteria_scene
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.value):
             query['Value'] = request.value
         req = open_api_util_models.OpenApiRequest(
@@ -27586,6 +27610,8 @@ class Client(OpenApiClient):
             query['EventType'] = request.event_type
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -27616,6 +27642,8 @@ class Client(OpenApiClient):
             query['EventType'] = request.event_type
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -27670,6 +27698,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -27712,6 +27742,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -27830,6 +27862,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         if not DaraCore.is_null(request.status):
@@ -27866,6 +27900,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         if not DaraCore.is_null(request.status):
@@ -28076,6 +28112,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeImageInfoListResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids):
             query['Uuids'] = request.uuids
         req = open_api_util_models.OpenApiRequest(
@@ -28104,6 +28142,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeImageInfoListResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids):
             query['Uuids'] = request.uuids
         req = open_api_util_models.OpenApiRequest(
@@ -28154,6 +28194,8 @@ class Client(OpenApiClient):
             query['LogicalExp'] = request.logical_exp
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scanned):
             query['Scanned'] = request.scanned
         if not DaraCore.is_null(request.sort_field):
@@ -28194,6 +28236,8 @@ class Client(OpenApiClient):
             query['LogicalExp'] = request.logical_exp
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scanned):
             query['Scanned'] = request.scanned
         if not DaraCore.is_null(request.sort_field):
@@ -28242,6 +28286,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.digest):
             query['Digest'] = request.digest
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -28270,6 +28316,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.digest):
             query['Digest'] = request.digest
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -28402,6 +28450,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_key):
             query['RiskKey'] = request.risk_key
         if not DaraCore.is_null(request.risk_level):
@@ -28444,6 +28494,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_key):
             query['RiskKey'] = request.risk_key
         if not DaraCore.is_null(request.risk_level):
@@ -28508,6 +28560,8 @@ class Client(OpenApiClient):
             query['RepoName'] = request.repo_name
         if not DaraCore.is_null(request.repo_namespace):
             query['RepoNamespace'] = request.repo_namespace
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level):
             query['RiskLevel'] = request.risk_level
         if not DaraCore.is_null(request.scan_range_shrink):
@@ -28560,6 +28614,8 @@ class Client(OpenApiClient):
             query['RepoName'] = request.repo_name
         if not DaraCore.is_null(request.repo_namespace):
             query['RepoNamespace'] = request.repo_namespace
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level):
             query['RiskLevel'] = request.risk_level
         if not DaraCore.is_null(request.scan_range_shrink):
@@ -28640,6 +28696,8 @@ class Client(OpenApiClient):
             query['RepoName'] = request.repo_name
         if not DaraCore.is_null(request.repo_namespace):
             query['RepoNamespace'] = request.repo_namespace
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range):
             query['ScanRange'] = request.scan_range
         req = open_api_util_models.OpenApiRequest(
@@ -28700,6 +28758,8 @@ class Client(OpenApiClient):
             query['RepoName'] = request.repo_name
         if not DaraCore.is_null(request.repo_namespace):
             query['RepoNamespace'] = request.repo_namespace
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range):
             query['ScanRange'] = request.scan_range
         req = open_api_util_models.OpenApiRequest(
@@ -28742,6 +28802,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeImageRepoCriteriaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.value):
             query['Value'] = request.value
         req = open_api_util_models.OpenApiRequest(
@@ -28770,6 +28832,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeImageRepoCriteriaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.value):
             query['Value'] = request.value
         req = open_api_util_models.OpenApiRequest(
@@ -28820,6 +28884,8 @@ class Client(OpenApiClient):
             query['LogicalExp'] = request.logical_exp
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.sort_field):
             query['SortField'] = request.sort_field
         if not DaraCore.is_null(request.sort_order):
@@ -28858,6 +28924,8 @@ class Client(OpenApiClient):
             query['LogicalExp'] = request.logical_exp
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.sort_field):
             query['SortField'] = request.sort_field
         if not DaraCore.is_null(request.sort_order):
@@ -28916,6 +28984,8 @@ class Client(OpenApiClient):
             query['RepoName'] = request.repo_name
         if not DaraCore.is_null(request.repo_namespace):
             query['RepoNamespace'] = request.repo_namespace
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.selected):
             query['Selected'] = request.selected
         if not DaraCore.is_null(request.target_type):
@@ -28962,6 +29032,8 @@ class Client(OpenApiClient):
             query['RepoName'] = request.repo_name
         if not DaraCore.is_null(request.repo_namespace):
             query['RepoNamespace'] = request.repo_namespace
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.selected):
             query['Selected'] = request.selected
         if not DaraCore.is_null(request.target_type):
@@ -29164,6 +29236,8 @@ class Client(OpenApiClient):
             query['RepoInstanceId'] = request.repo_instance_id
         if not DaraCore.is_null(request.repo_region_id):
             query['RepoRegionId'] = request.repo_region_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range):
             query['ScanRange'] = request.scan_range
         if not DaraCore.is_null(request.uuids):
@@ -29210,6 +29284,8 @@ class Client(OpenApiClient):
             query['RepoInstanceId'] = request.repo_instance_id
         if not DaraCore.is_null(request.repo_region_id):
             query['RepoRegionId'] = request.repo_region_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range):
             query['ScanRange'] = request.scan_range
         if not DaraCore.is_null(request.uuids):
@@ -29266,6 +29342,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range_shrink):
             query['ScanRange'] = request.scan_range_shrink
         if not DaraCore.is_null(request.sensitive_file_key):
@@ -29308,6 +29386,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range_shrink):
             query['ScanRange'] = request.scan_range_shrink
         if not DaraCore.is_null(request.sensitive_file_key):
@@ -29368,6 +29448,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level):
             query['RiskLevel'] = request.risk_level
         if not DaraCore.is_null(request.scan_range_shrink):
@@ -29416,6 +29498,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level):
             query['RiskLevel'] = request.risk_level
         if not DaraCore.is_null(request.scan_range_shrink):
@@ -29730,6 +29814,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -29766,6 +29852,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -30030,6 +30118,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -30066,6 +30156,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -30112,6 +30204,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeInstanceRebootStatusResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids):
             query['Uuids'] = request.uuids
         req = open_api_util_models.OpenApiRequest(
@@ -30140,6 +30234,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeInstanceRebootStatusResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids):
             query['Uuids'] = request.uuids
         req = open_api_util_models.OpenApiRequest(
@@ -30264,6 +30360,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeInstanceVulStatisticsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.types):
             query['Types'] = request.types
         if not DaraCore.is_null(request.uuid):
@@ -30294,6 +30392,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeInstanceVulStatisticsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.types):
             query['Types'] = request.types
         if not DaraCore.is_null(request.uuid):
@@ -30720,6 +30820,8 @@ class Client(OpenApiClient):
             query['From'] = request.from_
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -30750,6 +30852,8 @@ class Client(OpenApiClient):
             query['From'] = request.from_
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -30790,6 +30894,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeMachineCanRebootResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         if not DaraCore.is_null(request.uuid):
@@ -30820,6 +30926,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeMachineCanRebootResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         if not DaraCore.is_null(request.uuid):
@@ -30868,6 +30976,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.levels):
             query['Levels'] = request.levels
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -30898,6 +31008,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.levels):
             query['Levels'] = request.levels
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -31138,6 +31250,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeNeedAsyncQueryResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -31166,6 +31280,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeNeedAsyncQueryResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -31210,6 +31326,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_type):
             query['BizType'] = request.biz_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -31240,6 +31358,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_type):
             query['BizType'] = request.biz_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -31296,6 +31416,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.support_operate_code_list):
@@ -31342,6 +31464,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.support_operate_code_list):
@@ -31400,6 +31524,8 @@ class Client(OpenApiClient):
             query['RegionNo'] = request.region_no
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.vendor):
@@ -31442,6 +31568,8 @@ class Client(OpenApiClient):
             query['RegionNo'] = request.region_no
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.vendor):
@@ -31596,6 +31724,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.relate_info):
             query['RelateInfo'] = request.relate_info
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         if not DaraCore.is_null(request.start_time):
@@ -31640,6 +31770,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.relate_info):
             query['RelateInfo'] = request.relate_info
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         if not DaraCore.is_null(request.start_time):
@@ -31768,6 +31900,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.plugin_name):
             query['PluginName'] = request.plugin_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -31798,6 +31932,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.plugin_name):
             query['PluginName'] = request.plugin_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -31838,6 +31974,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribePropertyCountResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         if not DaraCore.is_null(request.uuid_list):
@@ -31868,6 +32006,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribePropertyCountResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         if not DaraCore.is_null(request.uuid_list):
@@ -32024,6 +32164,8 @@ class Client(OpenApiClient):
             query['ForceFlush'] = request.force_flush
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -32058,6 +32200,8 @@ class Client(OpenApiClient):
             query['ForceFlush'] = request.force_flush
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -32218,6 +32362,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.port):
             query['Port'] = request.port
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -32252,6 +32398,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.port):
             query['Port'] = request.port
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -32418,6 +32566,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -32452,6 +32602,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -32664,6 +32816,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.search_info):
             query['SearchInfo'] = request.search_info
         if not DaraCore.is_null(request.search_item):
@@ -32704,6 +32858,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.search_info):
             query['SearchInfo'] = request.search_info
         if not DaraCore.is_null(request.search_item):
@@ -32760,6 +32916,8 @@ class Client(OpenApiClient):
             query['Pid'] = request.pid
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid):
             query['Uuid'] = request.uuid
         req = open_api_util_models.OpenApiRequest(
@@ -32800,6 +32958,8 @@ class Client(OpenApiClient):
             query['Pid'] = request.pid
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid):
             query['Uuid'] = request.uuid
         req = open_api_util_models.OpenApiRequest(
@@ -32842,6 +33002,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribePropertyScheduleConfigResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -32870,6 +33032,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribePropertyScheduleConfigResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -33194,6 +33358,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribePropertyUsageTopResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -33222,6 +33388,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribePropertyUsageTopResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -33384,6 +33552,8 @@ class Client(OpenApiClient):
             query['ForceFlush'] = request.force_flush
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.user):
             query['User'] = request.user
         req = open_api_util_models.OpenApiRequest(
@@ -33418,6 +33588,8 @@ class Client(OpenApiClient):
             query['ForceFlush'] = request.force_flush
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.user):
             query['User'] = request.user
         req = open_api_util_models.OpenApiRequest(
@@ -33464,6 +33636,8 @@ class Client(OpenApiClient):
             query['From'] = request.from_
         if not DaraCore.is_null(request.quara_file_id):
             query['QuaraFileId'] = request.quara_file_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -33494,6 +33668,8 @@ class Client(OpenApiClient):
             query['From'] = request.from_
         if not DaraCore.is_null(request.quara_file_id):
             query['QuaraFileId'] = request.quara_file_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -33772,6 +33948,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.recipients):
             query['Recipients'] = request.recipients
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -33804,6 +33982,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.recipients):
             query['Recipients'] = request.recipients
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -33852,6 +34032,8 @@ class Client(OpenApiClient):
             query['MachineRemark'] = request.machine_remark
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -33886,6 +34068,8 @@ class Client(OpenApiClient):
             query['MachineRemark'] = request.machine_remark
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -33934,6 +34118,8 @@ class Client(OpenApiClient):
             query['InstanceName'] = request.instance_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -33968,6 +34154,8 @@ class Client(OpenApiClient):
             query['InstanceName'] = request.instance_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -34854,6 +35042,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeScanTaskProgressResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.task_id):
             query['TaskId'] = request.task_id
         req = open_api_util_models.OpenApiRequest(
@@ -34882,6 +35072,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeScanTaskProgressResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.task_id):
             query['TaskId'] = request.task_id
         req = open_api_util_models.OpenApiRequest(
@@ -34926,6 +35118,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.levels):
             query['Levels'] = request.levels
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -34954,6 +35148,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.levels):
             query['Levels'] = request.levels
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -35078,6 +35274,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.type):
@@ -35110,6 +35308,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.type):
@@ -35326,6 +35526,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -35364,6 +35566,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -35408,6 +35612,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeSecurityEventOperationStatusResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.security_event_ids):
@@ -35442,6 +35648,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeSecurityEventOperationStatusResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.security_event_ids):
@@ -35492,6 +35700,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.security_event_id):
@@ -35526,6 +35736,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.security_event_id):
@@ -35650,6 +35862,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeServiceLinkedRoleStatusResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.service_linked_role):
             query['ServiceLinkedRole'] = request.service_linked_role
         req = open_api_util_models.OpenApiRequest(
@@ -35678,6 +35892,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeServiceLinkedRoleStatusResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.service_linked_role):
             query['ServiceLinkedRole'] = request.service_linked_role
         req = open_api_util_models.OpenApiRequest(
@@ -35720,6 +35936,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeSimilarEventScenariosResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.security_event_id):
@@ -35752,6 +35970,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeSimilarEventScenariosResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.security_event_id):
@@ -35804,6 +36024,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -35842,6 +36064,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -35902,6 +36126,8 @@ class Client(OpenApiClient):
             query['NextToken'] = request.next_token
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status_list):
             query['StatusList'] = request.status_list
         if not DaraCore.is_null(request.uuid):
@@ -35946,6 +36172,8 @@ class Client(OpenApiClient):
             query['NextToken'] = request.next_token
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status_list):
             query['StatusList'] = request.status_list
         if not DaraCore.is_null(request.uuid):
@@ -36730,6 +36958,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_id):
@@ -36764,6 +36994,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_id):
@@ -37254,6 +37486,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.export_id):
             query['ExportId'] = request.export_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -37282,6 +37516,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.export_id):
             query['ExportId'] = request.export_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -37334,6 +37570,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.quara_tag):
             query['QuaraTag'] = request.quara_tag
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.status):
@@ -37376,6 +37614,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.quara_tag):
             query['QuaraTag'] = request.quara_tag
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.status):
@@ -37424,6 +37664,8 @@ class Client(OpenApiClient):
             query['From'] = request.from_
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -37456,6 +37698,8 @@ class Client(OpenApiClient):
             query['From'] = request.from_
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -37952,6 +38196,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         if not DaraCore.is_null(request.task_name):
@@ -37988,6 +38234,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         if not DaraCore.is_null(request.task_name):
@@ -38038,6 +38286,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.root_task_id):
             query['RootTaskId'] = request.root_task_id
         if not DaraCore.is_null(request.start_time):
@@ -38076,6 +38326,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.root_task_id):
             query['RootTaskId'] = request.root_task_id
         if not DaraCore.is_null(request.start_time):
@@ -38198,6 +38450,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.build_task_id):
             query['BuildTaskId'] = request.build_task_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -38226,6 +38480,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.build_task_id):
             query['BuildTaskId'] = request.build_task_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -38272,6 +38528,8 @@ class Client(OpenApiClient):
             query['GroupId'] = request.group_id
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -38304,6 +38562,8 @@ class Client(OpenApiClient):
             query['GroupId'] = request.group_id
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -38350,6 +38610,8 @@ class Client(OpenApiClient):
             query['IncidentTime'] = request.incident_time
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.type):
@@ -38390,6 +38652,8 @@ class Client(OpenApiClient):
             query['IncidentTime'] = request.incident_time
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.type):
@@ -38446,6 +38710,8 @@ class Client(OpenApiClient):
             query['IncidentTime'] = request.incident_time
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.type):
@@ -38488,6 +38754,8 @@ class Client(OpenApiClient):
             query['IncidentTime'] = request.incident_time
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.type):
@@ -38546,6 +38814,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.query_type):
             query['QueryType'] = request.query_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uni_region_id):
             query['UniRegionId'] = request.uni_region_id
         req = open_api_util_models.OpenApiRequest(
@@ -38584,6 +38854,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.query_type):
             query['QueryType'] = request.query_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uni_region_id):
             query['UniRegionId'] = request.uni_region_id
         req = open_api_util_models.OpenApiRequest(
@@ -38632,6 +38904,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.policy_name):
             query['PolicyName'] = request.policy_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -38664,6 +38938,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.policy_name):
             query['PolicyName'] = request.policy_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -38706,6 +38982,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.policy_id):
             query['PolicyId'] = request.policy_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -38734,6 +39012,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.policy_id):
             query['PolicyId'] = request.policy_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -38852,6 +39132,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.policy_id):
             query['PolicyId'] = request.policy_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -38886,6 +39168,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.policy_id):
             query['PolicyId'] = request.policy_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -39068,6 +39352,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -39100,6 +39386,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -39216,6 +39504,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.image_vul):
             query['ImageVul'] = request.image_vul
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids):
             query['Uuids'] = request.uuids
         req = open_api_util_models.OpenApiRequest(
@@ -39246,6 +39536,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.image_vul):
             query['ImageVul'] = request.image_vul
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids):
             query['Uuids'] = request.uuids
         req = open_api_util_models.OpenApiRequest(
@@ -39564,6 +39856,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -39594,6 +39888,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -39638,6 +39934,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -39666,6 +39964,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -39712,6 +40012,8 @@ class Client(OpenApiClient):
             query['HoneyPotExistence'] = request.honey_pot_existence
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vpc_id):
             query['VpcId'] = request.vpc_id
         if not DaraCore.is_null(request.vpc_name):
@@ -39750,6 +40052,8 @@ class Client(OpenApiClient):
             query['HoneyPotExistence'] = request.honey_pot_existence
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vpc_id):
             query['VpcId'] = request.vpc_id
         if not DaraCore.is_null(request.vpc_name):
@@ -40096,6 +40400,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeVulDefendCountStatisticsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vul_type):
             query['VulType'] = request.vul_type
         req = open_api_util_models.OpenApiRequest(
@@ -40124,6 +40430,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeVulDefendCountStatisticsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vul_type):
             query['VulType'] = request.vul_type
         req = open_api_util_models.OpenApiRequest(
@@ -41008,6 +41316,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.export_id):
             query['ExportId'] = request.export_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -41036,6 +41346,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.export_id):
             query['ExportId'] = request.export_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -41094,6 +41406,8 @@ class Client(OpenApiClient):
             query['MachineName'] = request.machine_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_id):
             query['RiskId'] = request.risk_id
         if not DaraCore.is_null(request.source_ip):
@@ -41148,6 +41462,8 @@ class Client(OpenApiClient):
             query['MachineName'] = request.machine_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_id):
             query['RiskId'] = request.risk_id
         if not DaraCore.is_null(request.source_ip):
@@ -41206,6 +41522,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.status):
@@ -41246,6 +41564,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.status):
@@ -41296,6 +41616,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.uuid):
@@ -41330,6 +41652,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.uuid):
@@ -41602,6 +41926,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -41632,6 +41958,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -41682,6 +42010,8 @@ class Client(OpenApiClient):
             query['ProcessName'] = request.process_name
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.ts_begin):
             query['TsBegin'] = request.ts_begin
         if not DaraCore.is_null(request.ts_end):
@@ -41722,6 +42052,8 @@ class Client(OpenApiClient):
             query['ProcessName'] = request.process_name
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.ts_begin):
             query['TsBegin'] = request.ts_begin
         if not DaraCore.is_null(request.ts_end):
@@ -41910,6 +42242,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -41940,6 +42274,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -41986,6 +42322,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.process_name):
             query['ProcessName'] = request.process_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -42020,6 +42358,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.process_name):
             query['ProcessName'] = request.process_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -42066,6 +42406,8 @@ class Client(OpenApiClient):
             query['From'] = request.from_
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -42098,6 +42440,8 @@ class Client(OpenApiClient):
             query['From'] = request.from_
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -42214,6 +42558,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -42246,6 +42592,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -42294,6 +42642,8 @@ class Client(OpenApiClient):
             query['LastMaxId'] = request.last_max_id
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_id):
@@ -42332,6 +42682,8 @@ class Client(OpenApiClient):
             query['LastMaxId'] = request.last_max_id
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_id):
@@ -42380,6 +42732,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -42410,6 +42764,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -42462,6 +42818,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_id):
@@ -42502,6 +42860,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_id):
@@ -42560,6 +42920,8 @@ class Client(OpenApiClient):
             query['ProcessName'] = request.process_name
         if not DaraCore.is_null(request.process_type):
             query['ProcessType'] = request.process_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_id):
@@ -42604,6 +42966,8 @@ class Client(OpenApiClient):
             query['ProcessName'] = request.process_name
         if not DaraCore.is_null(request.process_type):
             query['ProcessType'] = request.process_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_id):
@@ -42650,6 +43014,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_ids):
@@ -42682,6 +43048,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_ids):
@@ -42732,6 +43100,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_ids):
@@ -42768,6 +43138,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_ids):
@@ -42814,6 +43186,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_id):
@@ -42848,6 +43222,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.strategy_id):
@@ -42896,6 +43272,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -42924,6 +43302,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -42972,6 +43352,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.port):
             query['Port'] = request.port
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.uuid):
@@ -43010,6 +43392,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.port):
             query['Port'] = request.port
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.uuid):
@@ -43058,6 +43442,8 @@ class Client(OpenApiClient):
             query['BlockIp'] = request.block_ip
         if not DaraCore.is_null(request.bound):
             query['Bound'] = request.bound
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         req = open_api_util_models.OpenApiRequest(
@@ -43090,6 +43476,8 @@ class Client(OpenApiClient):
             query['BlockIp'] = request.block_ip
         if not DaraCore.is_null(request.bound):
             query['Bound'] = request.bound
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         req = open_api_util_models.OpenApiRequest(
@@ -43140,6 +43528,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.port):
             query['Port'] = request.port
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.uuid):
@@ -43178,6 +43568,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.port):
             query['Port'] = request.port
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.uuid):
@@ -43226,6 +43618,8 @@ class Client(OpenApiClient):
             query['BlockIp'] = request.block_ip
         if not DaraCore.is_null(request.bound):
             query['Bound'] = request.bound
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         req = open_api_util_models.OpenApiRequest(
@@ -43258,6 +43652,8 @@ class Client(OpenApiClient):
             query['BlockIp'] = request.block_ip
         if not DaraCore.is_null(request.bound):
             query['Bound'] = request.bound
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         req = open_api_util_models.OpenApiRequest(
@@ -43304,6 +43700,8 @@ class Client(OpenApiClient):
             query['BlockIp'] = request.block_ip
         if not DaraCore.is_null(request.bound):
             query['Bound'] = request.bound
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.uuid):
@@ -43338,6 +43736,8 @@ class Client(OpenApiClient):
             query['BlockIp'] = request.block_ip
         if not DaraCore.is_null(request.bound):
             query['Bound'] = request.bound
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.uuid):
@@ -43534,6 +43934,8 @@ class Client(OpenApiClient):
             query['ExecAction'] = request.exec_action
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.strategy_id):
             query['StrategyId'] = request.strategy_id
         req = open_api_util_models.OpenApiRequest(
@@ -43566,6 +43968,8 @@ class Client(OpenApiClient):
             query['ExecAction'] = request.exec_action
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.strategy_id):
             query['StrategyId'] = request.strategy_id
         req = open_api_util_models.OpenApiRequest(
@@ -44304,6 +44708,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.src_node_shrink):
             query['SrcNode'] = request.src_node_shrink
         if not DaraCore.is_null(request.start_time):
@@ -44350,6 +44756,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.src_node_shrink):
             query['SrcNode'] = request.src_node_shrink
         if not DaraCore.is_null(request.start_time):
@@ -44394,6 +44802,8 @@ class Client(OpenApiClient):
     ) -> main_models.FinishGuidTaskResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.task_type_name):
             query['TaskTypeName'] = request.task_type_name
         req = open_api_util_models.OpenApiRequest(
@@ -44422,6 +44832,8 @@ class Client(OpenApiClient):
     ) -> main_models.FinishGuidTaskResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.task_type_name):
             query['TaskTypeName'] = request.task_type_name
         req = open_api_util_models.OpenApiRequest(
@@ -44468,6 +44880,8 @@ class Client(OpenApiClient):
             query['CheckParams'] = request.check_params
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.retention_days):
             query['RetentionDays'] = request.retention_days
         if not DaraCore.is_null(request.risk_id):
@@ -44508,6 +44922,8 @@ class Client(OpenApiClient):
             query['CheckParams'] = request.check_params
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.retention_days):
             query['RetentionDays'] = request.retention_days
         if not DaraCore.is_null(request.risk_id):
@@ -44560,6 +44976,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.webhook_open):
             query['WebhookOpen'] = request.webhook_open
         req = open_api_util_models.OpenApiRequest(
@@ -44590,6 +45008,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.webhook_open):
             query['WebhookOpen'] = request.webhook_open
         req = open_api_util_models.OpenApiRequest(
@@ -44638,6 +45058,8 @@ class Client(OpenApiClient):
             query['Domains'] = request.domains
         if not DaraCore.is_null(request.names):
             query['Names'] = request.names
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -44672,6 +45094,8 @@ class Client(OpenApiClient):
             query['Domains'] = request.domains
         if not DaraCore.is_null(request.names):
             query['Names'] = request.names
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -44740,6 +45164,8 @@ class Client(OpenApiClient):
             query['GroupId'] = request.group_id
         if not DaraCore.is_null(request.install_policy_version):
             query['InstallPolicyVersion'] = request.install_policy_version
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor):
             query['Vendor'] = request.vendor
         req = open_api_util_models.OpenApiRequest(
@@ -44794,6 +45220,8 @@ class Client(OpenApiClient):
             query['GroupId'] = request.group_id
         if not DaraCore.is_null(request.install_policy_version):
             query['InstallPolicyVersion'] = request.install_policy_version
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor):
             query['Vendor'] = request.vendor
         req = open_api_util_models.OpenApiRequest(
@@ -45074,6 +45502,8 @@ class Client(OpenApiClient):
             query['LabelList'] = request.label_list
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -45104,6 +45534,8 @@ class Client(OpenApiClient):
             query['LabelList'] = request.label_list
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -45148,6 +45580,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_type):
             query['RuleType'] = request.rule_type
         req = open_api_util_models.OpenApiRequest(
@@ -45180,6 +45614,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_type):
             query['RuleType'] = request.rule_type
         req = open_api_util_models.OpenApiRequest(
@@ -45224,6 +45660,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.value):
             query['Value'] = request.value
         req = open_api_util_models.OpenApiRequest(
@@ -45254,6 +45692,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.value):
             query['Value'] = request.value
         req = open_api_util_models.OpenApiRequest(
@@ -45296,6 +45736,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetAgentlessTaskCountResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.target):
             query['Target'] = request.target
         if not DaraCore.is_null(request.target_type):
@@ -45326,6 +45768,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetAgentlessTaskCountResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.target):
             query['Target'] = request.target
         if not DaraCore.is_null(request.target_type):
@@ -45370,6 +45814,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetAgentlessTaskCountBatchResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.target_type):
             query['TargetType'] = request.target_type
         body = {}
@@ -45402,6 +45848,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetAgentlessTaskCountBatchResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.target_type):
             query['TargetType'] = request.target_type
         body = {}
@@ -45450,6 +45898,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.asset_selection_type):
             query['AssetSelectionType'] = request.asset_selection_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -45478,6 +45928,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.asset_selection_type):
             query['AssetSelectionType'] = request.asset_selection_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -45738,6 +46190,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.business_type):
             query['BusinessType'] = request.business_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -45766,6 +46220,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.business_type):
             query['BusinessType'] = request.business_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -46018,6 +46474,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         req = open_api_util_models.OpenApiRequest(
@@ -46050,6 +46508,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         req = open_api_util_models.OpenApiRequest(
@@ -46096,6 +46556,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -46126,6 +46588,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -46172,6 +46636,8 @@ class Client(OpenApiClient):
             query['EventSource'] = request.event_source
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -46204,6 +46670,8 @@ class Client(OpenApiClient):
             query['EventSource'] = request.event_source
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -46318,6 +46786,8 @@ class Client(OpenApiClient):
             query['AttackPathSensitiveAssetConfigId'] = request.attack_path_sensitive_asset_config_id
         if not DaraCore.is_null(request.config_type):
             query['ConfigType'] = request.config_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -46348,6 +46818,8 @@ class Client(OpenApiClient):
             query['AttackPathSensitiveAssetConfigId'] = request.attack_path_sensitive_asset_config_id
         if not DaraCore.is_null(request.config_type):
             query['ConfigType'] = request.config_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -46390,6 +46862,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.attack_path_whitelist_id):
             query['AttackPathWhitelistId'] = request.attack_path_whitelist_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -46418,6 +46892,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.attack_path_whitelist_id):
             query['AttackPathWhitelistId'] = request.attack_path_whitelist_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -46884,6 +47360,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -46912,6 +47390,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -46951,12 +47431,16 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.GetCanTrySasResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         body = {}
         if not DaraCore.is_null(request.from_ecs):
             body['FromEcs'] = request.from_ecs
         if not DaraCore.is_null(request.lang):
             body['Lang'] = request.lang
         req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -46981,12 +47465,16 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.GetCanTrySasResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         body = {}
         if not DaraCore.is_null(request.from_ecs):
             body['FromEcs'] = request.from_ecs
         if not DaraCore.is_null(request.lang):
             body['Lang'] = request.lang
         req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -47988,6 +48476,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -48016,6 +48506,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -48304,6 +48796,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid):
             query['Uuid'] = request.uuid
         req = open_api_util_models.OpenApiRequest(
@@ -48334,6 +48828,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid):
             query['Uuid'] = request.uuid
         req = open_api_util_models.OpenApiRequest(
@@ -48378,6 +48874,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -48406,6 +48904,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -48448,6 +48948,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -48476,6 +48978,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -48518,6 +49022,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -48546,6 +49052,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -48660,6 +49168,8 @@ class Client(OpenApiClient):
             query['ClusterId'] = request.cluster_id
         if not DaraCore.is_null(request.from_):
             query['From'] = request.from_
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -48690,6 +49200,8 @@ class Client(OpenApiClient):
             query['ClusterId'] = request.cluster_id
         if not DaraCore.is_null(request.from_):
             query['From'] = request.from_
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -48884,6 +49396,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         req = open_api_util_models.OpenApiRequest(
@@ -48914,6 +49428,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         req = open_api_util_models.OpenApiRequest(
@@ -49252,6 +49768,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetDockerhubImageRiskRankInfoResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.types):
             query['Types'] = request.types
         req = open_api_util_models.OpenApiRequest(
@@ -49280,6 +49798,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetDockerhubImageRiskRankInfoResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.types):
             query['Types'] = request.types
         req = open_api_util_models.OpenApiRequest(
@@ -49322,6 +49842,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetDockerhubImageRiskStatisticResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.types):
             query['Types'] = request.types
         req = open_api_util_models.OpenApiRequest(
@@ -49350,6 +49872,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetDockerhubImageRiskStatisticResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.types):
             query['Types'] = request.types
         req = open_api_util_models.OpenApiRequest(
@@ -49604,6 +50128,8 @@ class Client(OpenApiClient):
             query['FileHash'] = request.file_hash
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_type):
             query['SourceType'] = request.source_type
         req = open_api_util_models.OpenApiRequest(
@@ -49640,6 +50166,8 @@ class Client(OpenApiClient):
             query['FileHash'] = request.file_hash
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_type):
             query['SourceType'] = request.source_type
         req = open_api_util_models.OpenApiRequest(
@@ -49684,6 +50212,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.hash_key_list):
             query['HashKeyList'] = request.hash_key_list
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.type):
@@ -49716,6 +50246,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.hash_key_list):
             query['HashKeyList'] = request.hash_key_list
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.type):
@@ -49832,6 +50364,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         req = open_api_util_models.OpenApiRequest(
@@ -49866,6 +50400,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         req = open_api_util_models.OpenApiRequest(
@@ -49910,6 +50446,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -49938,6 +50476,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50110,6 +50650,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50138,6 +50680,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50178,6 +50722,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetFileProtectEventCountResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -50206,6 +50752,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetFileProtectEventCountResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -50250,6 +50798,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50278,6 +50828,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50390,6 +50942,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.function_name):
             query['FunctionName'] = request.function_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50418,6 +50972,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.function_name):
             query['FunctionName'] = request.function_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50460,6 +51016,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50488,6 +51046,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50536,6 +51096,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level_list):
             query['RiskLevelList'] = request.risk_level_list
         if not DaraCore.is_null(request.src_ip):
@@ -50578,6 +51140,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level_list):
             query['RiskLevelList'] = request.risk_level_list
         if not DaraCore.is_null(request.src_ip):
@@ -50630,6 +51194,8 @@ class Client(OpenApiClient):
             query['EndTimeStamp'] = request.end_time_stamp
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level_list):
             query['RiskLevelList'] = request.risk_level_list
         if not DaraCore.is_null(request.src_ip):
@@ -50666,6 +51232,8 @@ class Client(OpenApiClient):
             query['EndTimeStamp'] = request.end_time_stamp
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level_list):
             query['RiskLevelList'] = request.risk_level_list
         if not DaraCore.is_null(request.src_ip):
@@ -50716,6 +51284,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50746,6 +51316,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50800,6 +51372,8 @@ class Client(OpenApiClient):
             query['NodeId'] = request.node_id
         if not DaraCore.is_null(request.period):
             query['Period'] = request.period
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         req = open_api_util_models.OpenApiRequest(
@@ -50842,6 +51416,8 @@ class Client(OpenApiClient):
             query['NodeId'] = request.node_id
         if not DaraCore.is_null(request.period):
             query['Period'] = request.period
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         req = open_api_util_models.OpenApiRequest(
@@ -50888,6 +51464,8 @@ class Client(OpenApiClient):
             query['HoneypotPresetId'] = request.honeypot_preset_id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50918,6 +51496,8 @@ class Client(OpenApiClient):
             query['HoneypotPresetId'] = request.honeypot_preset_id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50962,6 +51542,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.probe_id):
             query['ProbeId'] = request.probe_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -50992,6 +51574,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.probe_id):
             query['ProbeId'] = request.probe_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -51034,6 +51618,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -51062,6 +51648,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -51106,6 +51694,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -51136,6 +51726,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -51178,6 +51770,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.past_day):
             query['PastDay'] = request.past_day
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -51206,6 +51800,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.past_day):
             query['PastDay'] = request.past_day
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -51466,6 +52062,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         req = open_api_util_models.OpenApiRequest(
@@ -51496,6 +52094,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         req = open_api_util_models.OpenApiRequest(
@@ -51542,6 +52142,8 @@ class Client(OpenApiClient):
             query['ClusterId'] = request.cluster_id
         if not DaraCore.is_null(request.exclude_cluster_types):
             query['ExcludeClusterTypes'] = request.exclude_cluster_types
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -51572,6 +52174,8 @@ class Client(OpenApiClient):
             query['ClusterId'] = request.cluster_id
         if not DaraCore.is_null(request.exclude_cluster_types):
             query['ExcludeClusterTypes'] = request.exclude_cluster_types
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -51612,6 +52216,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetInterceptionTargetDetailResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.target_id):
             query['TargetId'] = request.target_id
         req = open_api_util_models.OpenApiRequest(
@@ -51640,6 +52246,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetInterceptionTargetDetailResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.target_id):
             query['TargetId'] = request.target_id
         req = open_api_util_models.OpenApiRequest(
@@ -51682,6 +52290,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetLastOnceTaskInfoResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         if not DaraCore.is_null(request.task_name):
@@ -51714,6 +52324,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetLastOnceTaskInfoResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         if not DaraCore.is_null(request.task_name):
@@ -51760,6 +52372,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetLocalDefaultRegionResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor):
             query['Vendor'] = request.vendor
         req = open_api_util_models.OpenApiRequest(
@@ -51788,6 +52402,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetLocalDefaultRegionResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor):
             query['Vendor'] = request.vendor
         req = open_api_util_models.OpenApiRequest(
@@ -51906,6 +52522,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.config_id):
             query['ConfigId'] = request.config_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -51934,6 +52552,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.config_id):
             query['ConfigId'] = request.config_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52054,6 +52674,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.module_names_shrink):
             query['ModuleNames'] = request.module_names_shrink
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52086,6 +52708,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.module_names_shrink):
             query['ModuleNames'] = request.module_names_shrink
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52130,6 +52754,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.module_code):
             query['ModuleCode'] = request.module_code
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52160,6 +52786,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.module_code):
             query['ModuleCode'] = request.module_code
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52204,6 +52832,8 @@ class Client(OpenApiClient):
             query['EventId'] = request.event_id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52234,6 +52864,8 @@ class Client(OpenApiClient):
             query['EventId'] = request.event_id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52434,6 +53066,8 @@ class Client(OpenApiClient):
             query['ImageName'] = request.image_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52468,6 +53102,8 @@ class Client(OpenApiClient):
             query['ImageName'] = request.image_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52514,6 +53150,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.tag_name):
             query['TagName'] = request.tag_name
         req = open_api_util_models.OpenApiRequest(
@@ -52548,6 +53186,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.tag_name):
             query['TagName'] = request.tag_name
         req = open_api_util_models.OpenApiRequest(
@@ -52598,6 +53238,8 @@ class Client(OpenApiClient):
             query['NameSpaceName'] = request.name_space_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52632,6 +53274,8 @@ class Client(OpenApiClient):
             query['NameSpaceName'] = request.name_space_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52674,6 +53318,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_ids):
             query['ClusterIds'] = request.cluster_ids
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52702,6 +53348,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_ids):
             query['ClusterIds'] = request.cluster_ids
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52742,6 +53390,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetOpaStrategyDetailNewResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.strategy_id):
             query['StrategyId'] = request.strategy_id
         req = open_api_util_models.OpenApiRequest(
@@ -52770,6 +53420,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetOpaStrategyDetailNewResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.strategy_id):
             query['StrategyId'] = request.strategy_id
         req = open_api_util_models.OpenApiRequest(
@@ -52884,6 +53536,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.bucket_name_list):
             query['BucketNameList'] = request.bucket_name_list
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -52914,6 +53568,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.bucket_name_list):
             query['BucketNameList'] = request.bucket_name_list
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -52960,6 +53616,8 @@ class Client(OpenApiClient):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52990,6 +53648,8 @@ class Client(OpenApiClient):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -53030,6 +53690,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetPropertyScheduleConfigResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         if not DaraCore.is_null(request.uuid):
@@ -53060,6 +53722,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetPropertyScheduleConfigResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         if not DaraCore.is_null(request.uuid):
@@ -53458,6 +54122,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetSasContainerWebDefenseRuleResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         req = open_api_util_models.OpenApiRequest(
@@ -53486,6 +54152,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetSasContainerWebDefenseRuleResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         req = open_api_util_models.OpenApiRequest(
@@ -53528,6 +54196,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetSasContainerWebDefenseRuleApplicationResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         req = open_api_util_models.OpenApiRequest(
@@ -53556,6 +54226,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetSasContainerWebDefenseRuleApplicationResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         req = open_api_util_models.OpenApiRequest(
@@ -53598,6 +54270,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetSasContainerWebDefenseRuleCriteriaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.value):
             query['Value'] = request.value
         req = open_api_util_models.OpenApiRequest(
@@ -53626,6 +54300,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetSasContainerWebDefenseRuleCriteriaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.value):
             query['Value'] = request.value
         req = open_api_util_models.OpenApiRequest(
@@ -53748,6 +54424,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -53778,6 +54456,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -53826,6 +54506,8 @@ class Client(OpenApiClient):
             query['AppRegionId'] = request.app_region_id
         if not DaraCore.is_null(request.machine_type):
             query['MachineType'] = request.machine_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor_type):
             query['VendorType'] = request.vendor_type
         req = open_api_util_models.OpenApiRequest(
@@ -53860,6 +54542,8 @@ class Client(OpenApiClient):
             query['AppRegionId'] = request.app_region_id
         if not DaraCore.is_null(request.machine_type):
             query['MachineType'] = request.machine_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor_type):
             query['VendorType'] = request.vendor_type
         req = open_api_util_models.OpenApiRequest(
@@ -53906,6 +54590,8 @@ class Client(OpenApiClient):
             query['AppRegionId'] = request.app_region_id
         if not DaraCore.is_null(request.machine_type):
             query['MachineType'] = request.machine_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor_type):
             query['VendorType'] = request.vendor_type
         req = open_api_util_models.OpenApiRequest(
@@ -53938,6 +54624,8 @@ class Client(OpenApiClient):
             query['AppRegionId'] = request.app_region_id
         if not DaraCore.is_null(request.machine_type):
             query['MachineType'] = request.machine_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor_type):
             query['VendorType'] = request.vendor_type
         req = open_api_util_models.OpenApiRequest(
@@ -54054,6 +54742,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetStrategyTemplateDetailResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.strategy_id):
             query['StrategyId'] = request.strategy_id
         req = open_api_util_models.OpenApiRequest(
@@ -54082,6 +54772,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetStrategyTemplateDetailResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.strategy_id):
             query['StrategyId'] = request.strategy_id
         req = open_api_util_models.OpenApiRequest(
@@ -54274,6 +54966,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -54304,6 +54998,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -54546,6 +55242,8 @@ class Client(OpenApiClient):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.modules):
             query['Modules'] = request.modules
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -54578,6 +55276,8 @@ class Client(OpenApiClient):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.modules):
             query['Modules'] = request.modules
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -54690,6 +55390,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetVirusScanConfigResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.task_type):
             query['TaskType'] = request.task_type
         req = open_api_util_models.OpenApiRequest(
@@ -54718,6 +55420,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetVirusScanConfigResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.task_type):
             query['TaskType'] = request.task_type
         req = open_api_util_models.OpenApiRequest(
@@ -54912,6 +55616,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetVulWhitelistResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vul_whitelist_id):
             query['VulWhitelistId'] = request.vul_whitelist_id
         req = open_api_util_models.OpenApiRequest(
@@ -54940,6 +55646,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetVulWhitelistResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vul_whitelist_id):
             query['VulWhitelistId'] = request.vul_whitelist_id
         req = open_api_util_models.OpenApiRequest(
@@ -54990,6 +55698,8 @@ class Client(OpenApiClient):
             query['IsImmediate'] = request.is_immediate
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -55026,6 +55736,8 @@ class Client(OpenApiClient):
             query['IsImmediate'] = request.is_immediate
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -55072,6 +55784,8 @@ class Client(OpenApiClient):
             query['FileIdList'] = request.file_id_list
         if not DaraCore.is_null(request.operation):
             query['Operation'] = request.operation
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -55102,6 +55816,8 @@ class Client(OpenApiClient):
             query['FileIdList'] = request.file_id_list
         if not DaraCore.is_null(request.operation):
             query['Operation'] = request.operation
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -55152,6 +55868,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_condition_list):
             query['RuleConditionList'] = request.rule_condition_list
         if not DaraCore.is_null(request.status):
@@ -55192,6 +55910,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_condition_list):
             query['RuleConditionList'] = request.rule_condition_list
         if not DaraCore.is_null(request.status):
@@ -55340,6 +56060,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.operation):
             query['Operation'] = request.operation
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range):
             query['ScanRange'] = request.scan_range
         if not DaraCore.is_null(request.scenario):
@@ -55376,6 +56098,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.operation):
             query['Operation'] = request.operation
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range):
             query['ScanRange'] = request.scan_range
         if not DaraCore.is_null(request.scenario):
@@ -55522,6 +56246,8 @@ class Client(OpenApiClient):
             query['EventIdList'] = request.event_id_list
         if not DaraCore.is_null(request.handle_remark):
             query['HandleRemark'] = request.handle_remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -55554,6 +56280,8 @@ class Client(OpenApiClient):
             query['EventIdList'] = request.event_id_list
         if not DaraCore.is_null(request.handle_remark):
             query['HandleRemark'] = request.handle_remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -55606,6 +56334,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.reason):
             query['Reason'] = request.reason
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         if not DaraCore.is_null(request.type):
@@ -55648,6 +56378,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.reason):
             query['Reason'] = request.reason
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         if not DaraCore.is_null(request.type):
@@ -55790,6 +56522,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.ignore_action):
             query['IgnoreAction'] = request.ignore_action
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_result_ids):
             query['ScanResultIds'] = request.scan_result_ids
         req = open_api_util_models.OpenApiRequest(
@@ -55820,6 +56554,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.ignore_action):
             query['IgnoreAction'] = request.ignore_action
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_result_ids):
             query['ScanResultIds'] = request.scan_result_ids
         req = open_api_util_models.OpenApiRequest(
@@ -56026,6 +56762,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.uuids):
             request.uuids_shrink = Utils.array_to_string_with_specified_style(tmp_req.uuids, 'Uuids', 'json')
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids_shrink):
             query['Uuids'] = request.uuids_shrink
         req = open_api_util_models.OpenApiRequest(
@@ -56058,6 +56796,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.uuids):
             request.uuids_shrink = Utils.array_to_string_with_specified_style(tmp_req.uuids, 'Uuids', 'json')
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids_shrink):
             query['Uuids'] = request.uuids_shrink
         req = open_api_util_models.OpenApiRequest(
@@ -56102,6 +56842,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.policy_version):
             query['PolicyVersion'] = request.policy_version
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid):
             query['Uuid'] = request.uuid
         if not DaraCore.is_null(request.uuid_list):
@@ -56134,6 +56876,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.policy_version):
             query['PolicyVersion'] = request.policy_version
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid):
             query['Uuid'] = request.uuid
         if not DaraCore.is_null(request.uuid_list):
@@ -56186,6 +56930,8 @@ class Client(OpenApiClient):
             query['ArgusVersion'] = request.argus_version
         if not DaraCore.is_null(request.instance_id_list):
             query['InstanceIdList'] = request.instance_id_list
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid_list):
             query['UuidList'] = request.uuid_list
         req = open_api_util_models.OpenApiRequest(
@@ -56222,6 +56968,8 @@ class Client(OpenApiClient):
             query['ArgusVersion'] = request.argus_version
         if not DaraCore.is_null(request.instance_id_list):
             query['InstanceIdList'] = request.instance_id_list
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid_list):
             query['UuidList'] = request.uuid_list
         req = open_api_util_models.OpenApiRequest(
@@ -56344,6 +57092,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.type):
@@ -56378,6 +57128,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.type):
@@ -56426,6 +57178,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.policy_id):
             query['PolicyId'] = request.policy_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -56454,6 +57208,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.policy_id):
             query['PolicyId'] = request.policy_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -56496,6 +57252,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.process_paths):
             query['ProcessPaths'] = request.process_paths
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids):
             query['Uuids'] = request.uuids
         req = open_api_util_models.OpenApiRequest(
@@ -56526,6 +57284,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.process_paths):
             query['ProcessPaths'] = request.process_paths
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids):
             query['Uuids'] = request.uuids
         req = open_api_util_models.OpenApiRequest(
@@ -56646,6 +57406,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_type):
             query['RuleType'] = request.rule_type
         req = open_api_util_models.OpenApiRequest(
@@ -56682,6 +57444,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_type):
             query['RuleType'] = request.rule_type
         req = open_api_util_models.OpenApiRequest(
@@ -56728,6 +57492,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.uuids):
             request.uuids_shrink = Utils.array_to_string_with_specified_style(tmp_req.uuids, 'Uuids', 'json')
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids_shrink):
             query['Uuids'] = request.uuids_shrink
         req = open_api_util_models.OpenApiRequest(
@@ -56760,6 +57526,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.uuids):
             request.uuids_shrink = Utils.array_to_string_with_specified_style(tmp_req.uuids, 'Uuids', 'json')
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuids_shrink):
             query['Uuids'] = request.uuids_shrink
         req = open_api_util_models.OpenApiRequest(
@@ -56816,6 +57584,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.platform):
             query['Platform'] = request.platform
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_region_id):
             query['ScanRegionId'] = request.scan_region_id
         if not DaraCore.is_null(request.target_type):
@@ -56860,6 +57630,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.platform):
             query['Platform'] = request.platform
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_region_id):
             query['ScanRegionId'] = request.scan_region_id
         if not DaraCore.is_null(request.target_type):
@@ -56924,6 +57696,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range):
             query['ScanRange'] = request.scan_range
         if not DaraCore.is_null(request.uuid):
@@ -56974,6 +57748,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scan_range):
             query['ScanRange'] = request.scan_range
         if not DaraCore.is_null(request.uuid):
@@ -57096,6 +57872,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scenario):
             query['Scenario'] = request.scenario
         req = open_api_util_models.OpenApiRequest(
@@ -57132,6 +57910,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.scenario):
             query['Scenario'] = request.scenario
         req = open_api_util_models.OpenApiRequest(
@@ -57190,6 +57970,8 @@ class Client(OpenApiClient):
             query['MachineName'] = request.machine_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk):
             query['Risk'] = request.risk
         if not DaraCore.is_null(request.target_name):
@@ -57238,6 +58020,8 @@ class Client(OpenApiClient):
             query['MachineName'] = request.machine_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk):
             query['Risk'] = request.risk
         if not DaraCore.is_null(request.target_name):
@@ -57302,6 +58086,8 @@ class Client(OpenApiClient):
             query['MachineName'] = request.machine_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.root_task):
             query['RootTask'] = request.root_task
         if not DaraCore.is_null(request.root_task_id):
@@ -57364,6 +58150,8 @@ class Client(OpenApiClient):
             query['MachineName'] = request.machine_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.root_task):
             query['RootTask'] = request.root_task
         if not DaraCore.is_null(request.root_task_id):
@@ -57592,6 +58380,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.name):
             query['Name'] = request.name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid_list):
             query['UuidList'] = request.uuid_list
         req = open_api_util_models.OpenApiRequest(
@@ -57622,6 +58412,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.name):
             query['Name'] = request.name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid_list):
             query['UuidList'] = request.uuid_list
         req = open_api_util_models.OpenApiRequest(
@@ -57998,6 +58790,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.src_ip):
             query['SrcIp'] = request.src_ip
         if not DaraCore.is_null(request.start_time):
@@ -58042,6 +58836,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.src_ip):
             query['SrcIp'] = request.src_ip
         if not DaraCore.is_null(request.start_time):
@@ -58100,6 +58896,8 @@ class Client(OpenApiClient):
             query['PathNameDesc'] = request.path_name_desc
         if not DaraCore.is_null(request.path_type):
             query['PathType'] = request.path_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level_list):
             query['RiskLevelList'] = request.risk_level_list
         if not DaraCore.is_null(request.start_time):
@@ -58144,6 +58942,8 @@ class Client(OpenApiClient):
             query['PathNameDesc'] = request.path_name_desc
         if not DaraCore.is_null(request.path_type):
             query['PathType'] = request.path_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level_list):
             query['RiskLevelList'] = request.risk_level_list
         if not DaraCore.is_null(request.start_time):
@@ -58198,6 +58998,8 @@ class Client(OpenApiClient):
             query['PathNameDesc'] = request.path_name_desc
         if not DaraCore.is_null(request.path_type):
             query['PathType'] = request.path_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.whitelist_name):
             query['WhitelistName'] = request.whitelist_name
         req = open_api_util_models.OpenApiRequest(
@@ -58236,6 +59038,8 @@ class Client(OpenApiClient):
             query['PathNameDesc'] = request.path_name_desc
         if not DaraCore.is_null(request.path_type):
             query['PathType'] = request.path_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.whitelist_name):
             query['WhitelistName'] = request.whitelist_name
         req = open_api_util_models.OpenApiRequest(
@@ -58384,6 +59188,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_name):
             query['RuleName'] = request.rule_name
         req = open_api_util_models.OpenApiRequest(
@@ -58416,6 +59222,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_name):
             query['RuleName'] = request.rule_name
         req = open_api_util_models.OpenApiRequest(
@@ -58460,6 +59268,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -58488,6 +59298,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -58530,6 +59342,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -58558,6 +59372,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -58608,6 +59424,8 @@ class Client(OpenApiClient):
             query['MachineRemark'] = request.machine_remark
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status_list):
             query['StatusList'] = request.status_list
         req = open_api_util_models.OpenApiRequest(
@@ -58646,6 +59464,8 @@ class Client(OpenApiClient):
             query['MachineRemark'] = request.machine_remark
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status_list):
             query['StatusList'] = request.status_list
         req = open_api_util_models.OpenApiRequest(
@@ -58706,6 +59526,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.record_ids_shrink):
             query['RecordIds'] = request.record_ids_shrink
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -58752,6 +59574,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.record_ids_shrink):
             query['RecordIds'] = request.record_ids_shrink
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -59846,6 +60670,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_id):
             query['RiskId'] = request.risk_id
         if not DaraCore.is_null(request.show_checks):
@@ -59886,6 +60712,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_id):
             query['RiskId'] = request.risk_id
         if not DaraCore.is_null(request.show_checks):
@@ -60154,6 +60982,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_category):
             query['RuleCategory'] = request.rule_category
         if not DaraCore.is_null(request.type):
@@ -60190,6 +61020,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_category):
             query['RuleCategory'] = request.rule_category
         if not DaraCore.is_null(request.type):
@@ -60506,6 +61338,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor):
             query['Vendor'] = request.vendor
         req = open_api_util_models.OpenApiRequest(
@@ -60536,6 +61370,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor):
             query['Vendor'] = request.vendor
         req = open_api_util_models.OpenApiRequest(
@@ -60588,6 +61424,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_levels):
             query['RiskLevels'] = request.risk_levels
         if not DaraCore.is_null(request.sort_type):
@@ -60630,6 +61468,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_levels):
             query['RiskLevels'] = request.risk_levels
         if not DaraCore.is_null(request.sort_type):
@@ -60678,6 +61518,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_ids):
             query['ClusterIds'] = request.cluster_ids
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -60706,6 +61548,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_ids):
             query['ClusterIds'] = request.cluster_ids
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -60758,6 +61602,8 @@ class Client(OpenApiClient):
             query['ExcludeClusterTypes'] = request.exclude_cluster_types
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -60796,6 +61642,8 @@ class Client(OpenApiClient):
             query['ExcludeClusterTypes'] = request.exclude_cluster_types
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -60842,6 +61690,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.plugin_name):
             query['PluginName'] = request.plugin_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -60874,6 +61724,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.plugin_name):
             query['PluginName'] = request.plugin_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -60920,6 +61772,8 @@ class Client(OpenApiClient):
             query['HashKey'] = request.hash_key
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -60954,6 +61808,8 @@ class Client(OpenApiClient):
             query['HashKey'] = request.hash_key
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         req = open_api_util_models.OpenApiRequest(
@@ -61006,6 +61862,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_type):
             query['RuleType'] = request.rule_type
         req = open_api_util_models.OpenApiRequest(
@@ -61044,6 +61902,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_type):
             query['RuleType'] = request.rule_type
         req = open_api_util_models.OpenApiRequest(
@@ -61164,6 +62024,8 @@ class Client(OpenApiClient):
             query['Label'] = request.label
         if not DaraCore.is_null(request.namespace):
             query['Namespace'] = request.namespace
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.strategy_name):
             query['StrategyName'] = request.strategy_name
         req = open_api_util_models.OpenApiRequest(
@@ -61200,6 +62062,8 @@ class Client(OpenApiClient):
             query['Label'] = request.label
         if not DaraCore.is_null(request.namespace):
             query['Namespace'] = request.namespace
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.strategy_name):
             query['StrategyName'] = request.strategy_name
         req = open_api_util_models.OpenApiRequest(
@@ -61440,6 +62304,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.query):
             query['Query'] = request.query
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -61468,6 +62334,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.query):
             query['Query'] = request.query
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -61920,6 +62788,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.platform):
             query['Platform'] = request.platform
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_action):
             query['RuleAction'] = request.rule_action
         if not DaraCore.is_null(request.rule_name):
@@ -61960,6 +62830,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.platform):
             query['Platform'] = request.platform
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_action):
             query['RuleAction'] = request.rule_action
         if not DaraCore.is_null(request.rule_name):
@@ -62082,6 +62954,8 @@ class Client(OpenApiClient):
             query['Operation'] = request.operation
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_name):
             query['RuleName'] = request.rule_name
         if not DaraCore.is_null(request.start_time):
@@ -62134,6 +63008,8 @@ class Client(OpenApiClient):
             query['Operation'] = request.operation
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_name):
             query['RuleName'] = request.rule_name
         if not DaraCore.is_null(request.start_time):
@@ -62186,6 +63062,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.switch_id):
             query['SwitchId'] = request.switch_id
         req = open_api_util_models.OpenApiRequest(
@@ -62218,6 +63096,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.switch_id):
             query['SwitchId'] = request.switch_id
         req = open_api_util_models.OpenApiRequest(
@@ -62268,6 +63148,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.platform):
             query['Platform'] = request.platform
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_action):
             query['RuleAction'] = request.rule_action
         if not DaraCore.is_null(request.rule_name):
@@ -62306,6 +63188,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.platform):
             query['Platform'] = request.platform
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_action):
             query['RuleAction'] = request.rule_action
         if not DaraCore.is_null(request.rule_name):
@@ -62358,6 +63242,8 @@ class Client(OpenApiClient):
             query['NextToken'] = request.next_token
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.use_next_token):
             query['UseNextToken'] = request.use_next_token
         req = open_api_util_models.OpenApiRequest(
@@ -62394,6 +63280,8 @@ class Client(OpenApiClient):
             query['NextToken'] = request.next_token
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.use_next_token):
             query['UseNextToken'] = request.use_next_token
         req = open_api_util_models.OpenApiRequest(
@@ -62448,6 +63336,8 @@ class Client(OpenApiClient):
             query['NodeName'] = request.node_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -62486,6 +63376,8 @@ class Client(OpenApiClient):
             query['NodeName'] = request.node_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -62600,6 +63492,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.src_ip):
             query['SrcIp'] = request.src_ip
         if not DaraCore.is_null(request.start_time_stamp):
@@ -62638,6 +63532,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.src_ip):
             query['SrcIp'] = request.src_ip
         if not DaraCore.is_null(request.start_time_stamp):
@@ -62690,6 +63586,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level_list):
             query['RiskLevelList'] = request.risk_level_list
         if not DaraCore.is_null(request.src_ip):
@@ -62730,6 +63628,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level_list):
             query['RiskLevelList'] = request.risk_level_list
         if not DaraCore.is_null(request.src_ip):
@@ -62786,6 +63686,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.request_id):
             query['RequestId'] = request.request_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.security_event_id):
             query['SecurityEventId'] = request.security_event_id
         req = open_api_util_models.OpenApiRequest(
@@ -62824,6 +63726,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.request_id):
             query['RequestId'] = request.request_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.security_event_id):
             query['SecurityEventId'] = request.security_event_id
         req = open_api_util_models.OpenApiRequest(
@@ -62940,6 +63844,8 @@ class Client(OpenApiClient):
             query['NodeName'] = request.node_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -62974,6 +63880,8 @@ class Client(OpenApiClient):
             query['NodeName'] = request.node_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63028,6 +63936,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.preset_name):
             query['PresetName'] = request.preset_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63068,6 +63978,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.preset_name):
             query['PresetName'] = request.preset_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63120,6 +64032,8 @@ class Client(OpenApiClient):
             query['ProbeStatus'] = request.probe_status
         if not DaraCore.is_null(request.probe_type):
             query['ProbeType'] = request.probe_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63158,6 +64072,8 @@ class Client(OpenApiClient):
             query['ProbeStatus'] = request.probe_status
         if not DaraCore.is_null(request.probe_type):
             query['ProbeType'] = request.probe_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63204,6 +64120,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.probe_type):
             query['ProbeType'] = request.probe_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63236,6 +64154,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.probe_type):
             query['ProbeType'] = request.probe_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63278,6 +64198,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63306,6 +64228,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63348,6 +64272,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.registry_id):
             query['RegistryId'] = request.registry_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63376,6 +64302,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.registry_id):
             query['RegistryId'] = request.registry_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63418,6 +64346,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63446,6 +64376,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63498,6 +64430,8 @@ class Client(OpenApiClient):
             query['Namespace'] = request.namespace
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63536,6 +64470,8 @@ class Client(OpenApiClient):
             query['Namespace'] = request.namespace
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63672,6 +64608,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.instance_list):
             query['InstanceList'] = request.instance_list
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63700,6 +64638,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.instance_list):
             query['InstanceList'] = request.instance_list
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63742,6 +64682,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.instance_list):
             query['InstanceList'] = request.instance_list
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63770,6 +64712,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.instance_list):
             query['InstanceList'] = request.instance_list
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63824,6 +64768,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         req = open_api_util_models.OpenApiRequest(
@@ -63866,6 +64812,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
         req = open_api_util_models.OpenApiRequest(
@@ -63918,6 +64866,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -63954,6 +64904,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -64004,6 +64956,8 @@ class Client(OpenApiClient):
             query['Namespace'] = request.namespace
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.tag_list):
             query['TagList'] = request.tag_list
         if not DaraCore.is_null(request.target_name):
@@ -64046,6 +65000,8 @@ class Client(OpenApiClient):
             query['Namespace'] = request.namespace
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.tag_list):
             query['TagList'] = request.tag_list
         if not DaraCore.is_null(request.target_name):
@@ -64102,6 +65058,8 @@ class Client(OpenApiClient):
             query['ClusterId'] = request.cluster_id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -64138,6 +65096,8 @@ class Client(OpenApiClient):
             query['ClusterId'] = request.cluster_id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -64190,6 +65150,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -64228,6 +65190,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -64446,6 +65410,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -64484,6 +65450,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -64530,6 +65498,8 @@ class Client(OpenApiClient):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -64560,6 +65530,8 @@ class Client(OpenApiClient):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -64624,6 +65596,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.parent_event_id):
             query['ParentEventId'] = request.parent_event_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level):
             query['RiskLevel'] = request.risk_level
         if not DaraCore.is_null(request.source):
@@ -64684,6 +65658,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.parent_event_id):
             query['ParentEventId'] = request.parent_event_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.risk_level):
             query['RiskLevel'] = request.risk_level
         if not DaraCore.is_null(request.source):
@@ -64742,6 +65718,8 @@ class Client(OpenApiClient):
             query['Label'] = request.label
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.strategy_name):
             query['StrategyName'] = request.strategy_name
         req = open_api_util_models.OpenApiRequest(
@@ -64778,6 +65756,8 @@ class Client(OpenApiClient):
             query['Label'] = request.label
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.strategy_name):
             query['StrategyName'] = request.strategy_name
         req = open_api_util_models.OpenApiRequest(
@@ -65172,6 +66152,8 @@ class Client(OpenApiClient):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -65204,6 +66186,8 @@ class Client(OpenApiClient):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
@@ -65260,6 +66244,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         if not DaraCore.is_null(request.status):
@@ -65304,6 +66290,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source):
             query['Source'] = request.source
         if not DaraCore.is_null(request.status):
@@ -65582,6 +66570,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.pod_name):
             query['PodName'] = request.pod_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -65620,6 +66610,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.pod_name):
             query['PodName'] = request.pod_name
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -65732,6 +66724,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.registry_type):
             query['RegistryType'] = request.registry_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -65760,6 +66754,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.registry_type):
             query['RegistryType'] = request.registry_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -65802,6 +66798,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -65830,6 +66828,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -65876,6 +66876,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.upgrade_version):
             query['UpgradeVersion'] = request.upgrade_version
         req = open_api_util_models.OpenApiRequest(
@@ -65910,6 +66912,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.upgrade_version):
             query['UpgradeVersion'] = request.upgrade_version
         req = open_api_util_models.OpenApiRequest(
@@ -66118,6 +67122,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -66146,6 +67152,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -66194,6 +67202,8 @@ class Client(OpenApiClient):
             query['LogicalExp'] = request.logical_exp
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -66228,6 +67238,8 @@ class Client(OpenApiClient):
             query['LogicalExp'] = request.logical_exp
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -66274,6 +67286,8 @@ class Client(OpenApiClient):
             query['PathName'] = request.path_name
         if not DaraCore.is_null(request.path_type):
             query['PathType'] = request.path_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.support_type):
             query['SupportType'] = request.support_type
         req = open_api_util_models.OpenApiRequest(
@@ -66308,6 +67322,8 @@ class Client(OpenApiClient):
             query['PathName'] = request.path_name
         if not DaraCore.is_null(request.path_type):
             query['PathType'] = request.path_type
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.support_type):
             query['SupportType'] = request.support_type
         req = open_api_util_models.OpenApiRequest(
@@ -66566,6 +67582,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_name):
             query['RuleName'] = request.rule_name
         if not DaraCore.is_null(request.rule_types):
@@ -66608,6 +67626,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_name):
             query['RuleName'] = request.rule_name
         if not DaraCore.is_null(request.rule_types):
@@ -66728,6 +67748,8 @@ class Client(OpenApiClient):
             query['OperationBase'] = request.operation_base
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -66762,6 +67784,8 @@ class Client(OpenApiClient):
             query['OperationBase'] = request.operation_base
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -66802,6 +67826,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListUnfinishedOnceTaskResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.target):
             query['Target'] = request.target
         if not DaraCore.is_null(request.task_type):
@@ -66832,6 +67858,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListUnfinishedOnceTaskResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.target):
             query['Target'] = request.target
         if not DaraCore.is_null(request.task_type):
@@ -66884,6 +67912,8 @@ class Client(OpenApiClient):
             query['MachineRemark'] = request.machine_remark
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.state):
             query['State'] = request.state
         req = open_api_util_models.OpenApiRequest(
@@ -66920,6 +67950,8 @@ class Client(OpenApiClient):
             query['MachineRemark'] = request.machine_remark
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.state):
             query['State'] = request.state
         req = open_api_util_models.OpenApiRequest(
@@ -66974,6 +68006,8 @@ class Client(OpenApiClient):
             query['RegionNo'] = request.region_no
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.vendor):
@@ -67016,6 +68050,8 @@ class Client(OpenApiClient):
             query['RegionNo'] = request.region_no
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.source_ip):
             query['SourceIp'] = request.source_ip
         if not DaraCore.is_null(request.vendor):
@@ -67076,6 +68112,8 @@ class Client(OpenApiClient):
             query['ProcessPath'] = request.process_path
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         if not DaraCore.is_null(request.uuid):
@@ -67122,6 +68160,8 @@ class Client(OpenApiClient):
             query['ProcessPath'] = request.process_path
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         if not DaraCore.is_null(request.uuid):
@@ -67174,6 +68214,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         if not DaraCore.is_null(request.study_mode):
@@ -67218,6 +68260,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         if not DaraCore.is_null(request.study_mode):
@@ -67286,6 +68330,8 @@ class Client(OpenApiClient):
             query['ProcessPath'] = request.process_path
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.sha_256):
             query['Sha256'] = request.sha_256
         if not DaraCore.is_null(request.tag):
@@ -67336,6 +68382,8 @@ class Client(OpenApiClient):
             query['ProcessPath'] = request.process_path
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.sha_256):
             query['Sha256'] = request.sha_256
         if not DaraCore.is_null(request.tag):
@@ -67390,6 +68438,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.study_mode):
             query['StudyMode'] = request.study_mode
         req = open_api_util_models.OpenApiRequest(
@@ -67426,6 +68476,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.study_mode):
             query['StudyMode'] = request.study_mode
         req = open_api_util_models.OpenApiRequest(
@@ -67556,6 +68608,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.k_8s_region_id):
             query['K8sRegionId'] = request.k_8s_region_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -67584,6 +68638,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.k_8s_region_id):
             query['K8sRegionId'] = request.k_8s_region_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -67718,6 +68774,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         if not DaraCore.is_null(request.web_path):
@@ -67752,6 +68810,8 @@ class Client(OpenApiClient):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         if not DaraCore.is_null(request.web_path):
@@ -67802,6 +68862,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid):
             query['Uuid'] = request.uuid
         req = open_api_util_models.OpenApiRequest(
@@ -67836,6 +68898,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid):
             query['Uuid'] = request.uuid
         req = open_api_util_models.OpenApiRequest(
@@ -67886,6 +68950,8 @@ class Client(OpenApiClient):
             query['OperateTaskId'] = request.operate_task_id
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid):
             query['Uuid'] = request.uuid
         req = open_api_util_models.OpenApiRequest(
@@ -67922,6 +68988,8 @@ class Client(OpenApiClient):
             query['OperateTaskId'] = request.operate_task_id
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.uuid):
             query['Uuid'] = request.uuid
         req = open_api_util_models.OpenApiRequest(
@@ -67978,6 +69046,8 @@ class Client(OpenApiClient):
             query['MachineName'] = request.machine_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.root_task):
             query['RootTask'] = request.root_task
         if not DaraCore.is_null(request.root_task_id):
@@ -68032,6 +69102,8 @@ class Client(OpenApiClient):
             query['MachineName'] = request.machine_name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.root_task):
             query['RootTask'] = request.root_task
         if not DaraCore.is_null(request.root_task_id):
@@ -68094,6 +69166,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -68130,6 +69204,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -68174,6 +69250,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.config_key):
             query['ConfigKey'] = request.config_key
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -68202,6 +69280,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.config_key):
             query['ConfigKey'] = request.config_key
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -68244,6 +69324,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.account_ids):
             query['AccountIds'] = request.account_ids
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -68272,6 +69354,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.account_ids):
             query['AccountIds'] = request.account_ids
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -68318,6 +69402,8 @@ class Client(OpenApiClient):
             query['IdList'] = request.id_list
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -68352,6 +69438,8 @@ class Client(OpenApiClient):
             query['IdList'] = request.id_list
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -68410,6 +69498,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.protocol_type_shrink):
             query['ProtocolType'] = request.protocol_type_shrink
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -68460,6 +69550,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.protocol_type_shrink):
             query['ProtocolType'] = request.protocol_type_shrink
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -68580,6 +69672,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.asset_clean_configs):
             query['AssetCleanConfigs'] = request.asset_clean_configs
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -68608,6 +69702,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.asset_clean_configs):
             query['AssetCleanConfigs'] = request.asset_clean_configs
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -68810,6 +69906,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -68850,6 +69948,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -68978,6 +70078,8 @@ class Client(OpenApiClient):
             query['PolicyRegionId'] = request.policy_region_id
         if not DaraCore.is_null(request.policy_version):
             query['PolicyVersion'] = request.policy_version
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.select_type):
             query['SelectType'] = request.select_type
         if not DaraCore.is_null(request.server_type):
@@ -69024,6 +70126,8 @@ class Client(OpenApiClient):
             query['PolicyRegionId'] = request.policy_region_id
         if not DaraCore.is_null(request.policy_version):
             query['PolicyVersion'] = request.policy_version
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.select_type):
             query['SelectType'] = request.select_type
         if not DaraCore.is_null(request.server_type):
@@ -69074,6 +70178,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.policy_version):
             query['PolicyVersion'] = request.policy_version
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -69106,6 +70212,8 @@ class Client(OpenApiClient):
             query['Id'] = request.id
         if not DaraCore.is_null(request.policy_version):
             query['PolicyVersion'] = request.policy_version
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -69156,6 +70264,8 @@ class Client(OpenApiClient):
             query['Policy'] = request.policy
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -69196,6 +70306,8 @@ class Client(OpenApiClient):
             query['Policy'] = request.policy
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.source_ip):
@@ -69352,6 +70464,8 @@ class Client(OpenApiClient):
             query['From'] = request.from_
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.user_log_store):
             query['UserLogStore'] = request.user_log_store
         if not DaraCore.is_null(request.user_project):
@@ -69386,6 +70500,8 @@ class Client(OpenApiClient):
             query['From'] = request.from_
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.user_log_store):
             query['UserLogStore'] = request.user_log_store
         if not DaraCore.is_null(request.user_project):
@@ -69638,6 +70754,8 @@ class Client(OpenApiClient):
             query['RegistryContent'] = request.registry_content
         if not DaraCore.is_null(request.registry_key):
             query['RegistryKey'] = request.registry_key
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -69702,6 +70820,8 @@ class Client(OpenApiClient):
             query['RegistryContent'] = request.registry_content
         if not DaraCore.is_null(request.registry_key):
             query['RegistryKey'] = request.registry_key
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -69758,6 +70878,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.regions):
             query['Regions'] = request.regions
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.secret_id):
             query['SecretId'] = request.secret_id
         if not DaraCore.is_null(request.secret_key):
@@ -69812,6 +70934,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.regions):
             query['Regions'] = request.regions
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.secret_id):
             query['SecretId'] = request.secret_id
         if not DaraCore.is_null(request.secret_key):
@@ -69872,6 +70996,8 @@ class Client(OpenApiClient):
             query['AuthInfo'] = request.auth_info
         if not DaraCore.is_null(request.delete_trail):
             query['DeleteTrail'] = request.delete_trail
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor):
             query['Vendor'] = request.vendor
         req = open_api_util_models.OpenApiRequest(
@@ -69906,6 +71032,8 @@ class Client(OpenApiClient):
             query['AuthInfo'] = request.auth_info
         if not DaraCore.is_null(request.delete_trail):
             query['DeleteTrail'] = request.delete_trail
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.vendor):
             query['Vendor'] = request.vendor
         req = open_api_util_models.OpenApiRequest(
@@ -69950,6 +71078,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_ids):
             query['ClusterIds'] = request.cluster_ids
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.user_confirm):
             query['UserConfirm'] = request.user_confirm
         req = open_api_util_models.OpenApiRequest(
@@ -69980,6 +71110,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_ids):
             query['ClusterIds'] = request.cluster_ids
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.user_confirm):
             query['UserConfirm'] = request.user_confirm
         req = open_api_util_models.OpenApiRequest(
@@ -70098,6 +71230,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_action):
             query['RuleAction'] = request.rule_action
         if not DaraCore.is_null(request.rule_id):
@@ -70144,6 +71278,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_action):
             query['RuleAction'] = request.rule_action
         if not DaraCore.is_null(request.rule_id):
@@ -70198,6 +71334,8 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyContainerDefenseRuleSwitchResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_ids):
             query['RuleIds'] = request.rule_ids
         if not DaraCore.is_null(request.rule_switch):
@@ -70228,6 +71366,8 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyContainerDefenseRuleSwitchResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_ids):
             query['RuleIds'] = request.rule_ids
         if not DaraCore.is_null(request.rule_switch):
@@ -70276,6 +71416,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.mode):
             query['Mode'] = request.mode
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         if not DaraCore.is_null(request.rule_name):
@@ -70316,6 +71458,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.mode):
             query['Mode'] = request.mode
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         if not DaraCore.is_null(request.rule_name):
@@ -70372,6 +71516,8 @@ class Client(OpenApiClient):
             query['ClusterId'] = request.cluster_id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -70404,6 +71550,8 @@ class Client(OpenApiClient):
             query['ClusterId'] = request.cluster_id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -70540,6 +71688,8 @@ class Client(OpenApiClient):
             query['Bound'] = request.bound
         if not DaraCore.is_null(request.expire_time):
             query['ExpireTime'] = request.expire_time
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.uuids):
@@ -70576,6 +71726,8 @@ class Client(OpenApiClient):
             query['Bound'] = request.bound
         if not DaraCore.is_null(request.expire_time):
             query['ExpireTime'] = request.expire_time
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.uuids):
@@ -70728,6 +71880,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.ids):
             query['Ids'] = request.ids
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -70758,6 +71912,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.ids):
             query['Ids'] = request.ids
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -70892,6 +72048,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.data):
             query['Data'] = request.data
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -70920,6 +72078,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.data):
             query['Data'] = request.data
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -71038,6 +72198,8 @@ class Client(OpenApiClient):
             query['ClusterName'] = request.cluster_name
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -71068,6 +72230,8 @@ class Client(OpenApiClient):
             query['ClusterName'] = request.cluster_name
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -71112,6 +72276,8 @@ class Client(OpenApiClient):
             query['ClusterName'] = request.cluster_name
         if not DaraCore.is_null(request.policy_info):
             query['PolicyInfo'] = request.policy_info
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -71142,6 +72308,8 @@ class Client(OpenApiClient):
             query['ClusterName'] = request.cluster_name
         if not DaraCore.is_null(request.policy_info):
             query['PolicyInfo'] = request.policy_info
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -71194,6 +72362,8 @@ class Client(OpenApiClient):
             query['LinuxPort'] = request.linux_port
         if not DaraCore.is_null(request.period_unit):
             query['PeriodUnit'] = request.period_unit
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         if not DaraCore.is_null(request.uuids):
@@ -71238,6 +72408,8 @@ class Client(OpenApiClient):
             query['LinuxPort'] = request.linux_port
         if not DaraCore.is_null(request.period_unit):
             query['PeriodUnit'] = request.period_unit
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.status):
             query['Status'] = request.status
         if not DaraCore.is_null(request.uuids):

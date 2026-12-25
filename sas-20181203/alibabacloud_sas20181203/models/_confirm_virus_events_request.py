@@ -18,17 +18,19 @@ class ConfirmVirusEventsRequest(DaraModel):
         # 
         # This parameter is required.
         self.operation_all = operation_all
-        # The method to handle the alert event. Valid values:
+        # The handling method for the alert event. Valid values:
         # 
-        # - **default**: deep scan and removal
-        # - **ignore**: ignore
-        # - **advance_mark_mis_info**: add to whitelist
-        # - **manual_handled**: manually handled
+        # - **default**: Deep scan and removal.
+        # - **ignore**: Ignore.
+        # - **advance_mark_mis_info**: Add to the whitelist.
+        # - **manual_handled**: Manually handled.
         # 
         # This parameter is required.
         self.operation_code = operation_code
-        # The scope of the trojan scan alert handling. This parameter is required when OperationAll is set to 0. This parameter is ignored when OperationAll is set to 1.
+        # The handling scope of virus defense alerts. This parameter is required when OperationAll is set to 0 and ignored when OperationAll is set to 1.
         self.operation_range = operation_range
+        # The ID of the member account in the resource folder (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

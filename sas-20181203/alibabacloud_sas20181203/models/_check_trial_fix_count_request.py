@@ -15,7 +15,7 @@ class CheckTrialFixCountRequest(DaraModel):
         uuids: List[str] = None,
         vul_names: List[str] = None,
     ):
-        # The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:
+        # The information about the vulnerability to be handled. This parameter is in JSON format and includes the following fields:
         # 
         # - **name**: The name of the vulnerability.
         # - **uuid**: The UUID of the server where the vulnerability exists.
@@ -26,6 +26,8 @@ class CheckTrialFixCountRequest(DaraModel):
         # 
         # > Pass this parameter by using Info or by using a combination of VulNames and Uuids.
         self.info = info
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The type of the vulnerability to be fixed. Valid values:
         # 
@@ -37,7 +39,7 @@ class CheckTrialFixCountRequest(DaraModel):
         self.type = type
         # The list of server UUIDs.
         self.uuids = uuids
-        # The list of vulnerability names.
+        # The collection of vulnerability names.
         self.vul_names = vul_names
 
     def validate(self):

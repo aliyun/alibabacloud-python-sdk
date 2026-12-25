@@ -13,6 +13,7 @@ class DescribeOfflineMachinesRequest(DaraModel):
         region_id_str: str = None,
         region_no: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         vendor: int = None,
     ):
@@ -33,6 +34,7 @@ class DescribeOfflineMachinesRequest(DaraModel):
         self.region_no = region_no
         # The asset information to query. You can set this parameter to the asset name or public IP address.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The IP address of the access source.
         self.source_ip = source_ip
         # The server vendor. Valid values:
@@ -70,6 +72,9 @@ class DescribeOfflineMachinesRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -97,6 +102,9 @@ class DescribeOfflineMachinesRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

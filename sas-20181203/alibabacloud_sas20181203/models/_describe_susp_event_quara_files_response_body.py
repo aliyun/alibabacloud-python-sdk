@@ -19,9 +19,9 @@ class DescribeSuspEventQuaraFilesResponseBody(DaraModel):
     ):
         # The number of quarantined files on the current page.
         self.count = count
-        # The page number of the returned file list.
+        # The current page number of the returned file list.
         self.current_page = current_page
-        # The maximum number of quarantined files returned on each page.
+        # The maximum number of quarantined files returned per page.
         self.page_size = page_size
         # The list of quarantined files.
         self.quara_files = quara_files
@@ -115,13 +115,13 @@ class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles(DaraModel):
         self.id = id
         # The instance ID of the asset.
         self.instance_id = instance_id
-        # The name of the server where the quarantined file is located.
+        # The name of the server where the quarantined file resides.
         self.instance_name = instance_name
-        # The public IP address of the server where the quarantined file is located.
+        # The public IP address of the server where the quarantined file resides.
         self.internet_ip = internet_ip
-        # The private IP address of the server where the quarantined file is located.
+        # The private IP address of the server where the quarantined file resides.
         self.intranet_ip = intranet_ip
-        # The public IP address of the server where the quarantined file is located.
+        # The public IP address of the server where the quarantined file resides.
         self.ip = ip
         # The download URL of the quarantined file.
         self.link = link

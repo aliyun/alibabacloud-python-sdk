@@ -11,9 +11,11 @@ class DescribeHcExportInfoRequest(DaraModel):
         resource_directory_account_id: int = None,
     ):
         # The ID of the export task.
-        # > The **ExportWarning** operation is deprecated. Call the [ExportRecord](~~ExportRecord~~) operation, set **ExportType** to **exportHcWarning** (system baseline risk list) to initiate an export, and use the returned **Id** as the value for this parameter.
-        # This parameter is required. If it is not provided, the API returns HTTP 400 with error code -101.
+        # > The **ExportWarning** operation is deprecated. Call the [ExportRecord](~~ExportRecord~~) operation, set **ExportType** to **exportHcWarning** (system baseline risk list) to initiate the export, and use the returned **Id** as the value for this parameter.
+        # This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
         self.export_id = export_id
+        # The ID of the member accounts of the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

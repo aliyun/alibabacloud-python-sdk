@@ -10,6 +10,7 @@ class DescribeSyncAssetTaskLogDetailRequest(DaraModel):
         current_page: int = None,
         end_time: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         root_task_id: str = None,
         start_time: int = None,
         task_name: str = None,
@@ -20,6 +21,7 @@ class DescribeSyncAssetTaskLogDetailRequest(DaraModel):
         self.end_time = end_time
         # Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The ID of the IDC scan task to query. You can call the [DescribeSyncAssetTaskList](https://help.aliyun.com/document_detail/141932.html) operation to obtain the ID of the abnormal task. This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
         self.root_task_id = root_task_id
         # The timestamp of the start time.
@@ -44,6 +46,9 @@ class DescribeSyncAssetTaskLogDetailRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.root_task_id is not None:
             result['RootTaskId'] = self.root_task_id
 
@@ -65,6 +70,9 @@ class DescribeSyncAssetTaskLogDetailRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RootTaskId') is not None:
             self.root_task_id = m.get('RootTaskId')

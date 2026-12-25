@@ -11,6 +11,7 @@ class ListUnknownThreatDetectStrategyRequest(DaraModel):
         id: str = None,
         name: str = None,
         page_size: str = None,
+        resource_directory_account_id: int = None,
         study_mode: str = None,
     ):
         # The page number of the current page when using paged query. This is used for paging.
@@ -25,6 +26,7 @@ class ListUnknownThreatDetectStrategyRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The whitelist mode. Valid values:
         # 
         # - **hash**: process hash
@@ -51,6 +53,9 @@ class ListUnknownThreatDetectStrategyRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.study_mode is not None:
             result['StudyMode'] = self.study_mode
 
@@ -69,6 +74,9 @@ class ListUnknownThreatDetectStrategyRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StudyMode') is not None:
             self.study_mode = m.get('StudyMode')

@@ -9,20 +9,19 @@ class DescribeStrategyExecDetailRequest(DaraModel):
         self,
         current_page: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         strategy_id: int = None,
     ):
-        # The number of the page to return. Default value: **1**.
+        # The number of the page to return. Default value: **1**, which indicates that the first page is returned.
         self.current_page = current_page
-        # The number of entries to return on each page. Default value: 10. If you leave this parameter empty, 10 entries are returned on each page.
-        # 
-        # >  We recommend that you do not leave this parameter empty.
+        # Specifies the number of baseline check results to return on each page when you configure the Settings for a paged query. Default value: **10**, which indicates that 10 baseline check results are returned on each page.
         self.page_size = page_size
-        # The source IP address of the request.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The source IP address.
         self.source_ip = source_ip
         # The ID of the baseline check policy.
-        # 
-        # >  You can call the [DescribeStrategy](~~DescribeStrategy~~) operation to query the IDs of baseline check policies.
+        # > Call the [DescribeStrategy](~~DescribeStrategy~~) operation to query this parameter.
         # 
         # This parameter is required.
         self.strategy_id = strategy_id
@@ -41,6 +40,9 @@ class DescribeStrategyExecDetailRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -56,6 +58,9 @@ class DescribeStrategyExecDetailRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

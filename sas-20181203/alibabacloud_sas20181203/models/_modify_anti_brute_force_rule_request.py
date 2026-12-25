@@ -16,29 +16,30 @@ class ModifyAntiBruteForceRuleRequest(DaraModel):
         id: int = None,
         name: str = None,
         protocol_type: main_models.ModifyAntiBruteForceRuleRequestProtocolType = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
         span: int = None,
         uuid_list: List[str] = None,
     ):
-        # Specifies whether the defense rule against brute-force attacks is set as the default policy in Settings. Valid values:
+        # Specifies whether the added defense rule against brute-force attacks is set as the default policy Settings. Valid values:
         # 
-        # - **true**: The rule is set as the default policy.
+        # - **true**: Sets the rule as the default policy.
         # 
-        # - **false**: The rule is not set as the default policy.
+        # - **false**: Does not set the rule as the default policy.
         self.default_rule = default_rule
-        # The threshold for the number of logon failures. Valid values:
+        # The threshold for the number of account logon failures. Valid values:
         # 
-        # - **2**: 2 times
-        # - **3**: 3 times
-        # - **4**: 4 times
-        # - **5**: 5 times
-        # - **10**: 10 times
-        # - **50**: 50 times
-        # - **80**: 80 times
-        # - **100**: 100 times.
+        # - **2**: 2
+        # - **3**: 3
+        # - **4**: 4
+        # - **5**: 5
+        # - **10**: 10
+        # - **50**: 50
+        # - **80**: 80
+        # - **100**: 100
         self.fail_count = fail_count
-        # The duration for which logon is prohibited, in minutes. Valid values:
+        # The duration for which account logon is prohibited, in minutes. Valid values:
         # 
         # - **5**: 5 minutes
         # - **15**: 15 minutes
@@ -49,7 +50,7 @@ class ModifyAntiBruteForceRuleRequest(DaraModel):
         # - **720**: 12 hours
         # - **1440**: 24 hours
         # - **10080**: 7 days
-        # - **52560000**: permanent (100 years).
+        # - **52560000**: Permanent (100 years)
         self.forbidden_time = forbidden_time
         # The ID of the defense rule against brute-force attacks.
         # 
@@ -57,18 +58,19 @@ class ModifyAntiBruteForceRuleRequest(DaraModel):
         self.id = id
         # The name of the defense rule against brute-force attacks.
         self.name = name
-        # The protocol types that the defense rule against brute-force attacks supports for interception.
+        # The protocol types supported for interception by the defense rule against brute-force attacks.
         self.protocol_type = protocol_type
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
-        # The threshold for the period of time during which logon failures are counted, in minutes. Valid values:
+        # The time threshold for account logon failures, in minutes. Valid values:
         # 
         # - **1**: 1 minute
         # - **2**: 2 minutes
         # - **5**: 5 minutes
         # - **10**: 10 minutes
-        # - **15**: 15 minutes.
+        # - **15**: 15 minutes
         self.span = span
         # The list of servers to which the defense rule against brute-force attacks applies.
         self.uuid_list = uuid_list
@@ -99,6 +101,9 @@ class ModifyAntiBruteForceRuleRequest(DaraModel):
 
         if self.protocol_type is not None:
             result['ProtocolType'] = self.protocol_type.to_map()
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
@@ -135,6 +140,9 @@ class ModifyAntiBruteForceRuleRequest(DaraModel):
             temp_model = main_models.ModifyAntiBruteForceRuleRequestProtocolType()
             self.protocol_type = temp_model.from_map(m.get('ProtocolType'))
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')
 
@@ -156,17 +164,17 @@ class ModifyAntiBruteForceRuleRequestProtocolType(DaraModel):
         sql_server: str = None,
         ssh: str = None,
     ):
-        # Specifies whether to enable RDP interception. This is enabled by default. Valid values:
-        #   - **on**: enabled
-        #   - **off**: disabled.
+        # Specifies whether to modify the Remote Desktop Protocol (RDP) interception method. Default value: on. Valid values:
+        #   - **on**: Enable
+        #   - **off**: Disable
         self.rdp = rdp
-        # Specifies whether to enable SqlServer interception. This is disabled by default. Valid values:
-        #   - **on**: enabled
-        #   - **off**: disabled.
+        # Specifies whether to modify the SQL Server interception method. Default value: off. Valid values:
+        #   - **on**: Enable
+        #   - **off**: Disable
         self.sql_server = sql_server
-        # Specifies whether to enable SSH interception. This is enabled by default. Valid values:
-        #   - **on**: enabled
-        #   - **off**: disabled.
+        # Specifies whether to modify the SSH interception method. Default value: on. Valid values:
+        #   - **on**: Enable
+        #   - **off**: Disable
         self.ssh = ssh
 
     def validate(self):

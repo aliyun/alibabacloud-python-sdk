@@ -9,15 +9,19 @@ class ModifyHybridProxyPolicyRequest(DaraModel):
         self,
         cluster_name: str = None,
         policy_info: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The name of the proxy cluster.
         # 
         # This parameter is required.
         self.cluster_name = cluster_name
-        # The policy of the proxy cluster.
+        # Specifies the policy information of the proxy cluster. The value must be a JSON string.
         # 
         # This parameter is required.
         self.policy_info = policy_info
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -33,6 +37,9 @@ class ModifyHybridProxyPolicyRequest(DaraModel):
         if self.policy_info is not None:
             result['PolicyInfo'] = self.policy_info
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -42,6 +49,9 @@ class ModifyHybridProxyPolicyRequest(DaraModel):
 
         if m.get('PolicyInfo') is not None:
             self.policy_info = m.get('PolicyInfo')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

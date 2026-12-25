@@ -9,6 +9,7 @@ class EnableCustomInstanceBlockRecordRequest(DaraModel):
         self,
         block_ip: str = None,
         bound: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         uuid: str = None,
     ):
@@ -20,6 +21,7 @@ class EnableCustomInstanceBlockRecordRequest(DaraModel):
         # - **in**: Inbound.
         # - **out**: Outbound.
         self.bound = bound
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The UUID of the server.
         # 
@@ -40,6 +42,9 @@ class EnableCustomInstanceBlockRecordRequest(DaraModel):
         if self.bound is not None:
             result['Bound'] = self.bound
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -55,6 +60,9 @@ class EnableCustomInstanceBlockRecordRequest(DaraModel):
 
         if m.get('Bound') is not None:
             self.bound = m.get('Bound')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

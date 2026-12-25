@@ -10,6 +10,7 @@ class DescribeTotalStatisticsRequest(DaraModel):
         from_: str = None,
         group_id: int = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The source of the data request. Default value: **aqs**. Valid values:
         # - **sas**: The data request source is Security Center.
@@ -20,6 +21,7 @@ class DescribeTotalStatisticsRequest(DaraModel):
         self.group_id = group_id
         # The name or public IP address of the asset.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -38,6 +40,9 @@ class DescribeTotalStatisticsRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -50,6 +55,9 @@ class DescribeTotalStatisticsRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -9,19 +9,21 @@ class GetAppNetworkRequest(DaraModel):
         self,
         cluster_id: str = None,
         end_time: int = None,
+        resource_directory_account_id: int = None,
         start_time: int = None,
     ):
         # The ID of the container cluster to query.
         # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
         # This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
         self.cluster_id = cluster_id
-        # The timestamp of the end time. Unit: milliseconds.
+        # The end timestamp. Unit: milliseconds.
         # 
-        # > Both **StartTime** and **EndTime** are required. **StartTime** must be earlier than **EndTime**, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+        # > Both **StartTime** and **EndTime** are required, and **StartTime** must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
         self.end_time = end_time
-        # The timestamp of the start time. Unit: milliseconds.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The start timestamp. Unit: milliseconds.
         # 
-        # > Both **StartTime** and **EndTime** are required. **StartTime** must be earlier than **EndTime**, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+        # > Both **StartTime** and **EndTime** are required, and **StartTime** must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
         self.start_time = start_time
 
     def validate(self):
@@ -38,6 +40,9 @@ class GetAppNetworkRequest(DaraModel):
         if self.end_time is not None:
             result['EndTime'] = self.end_time
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.start_time is not None:
             result['StartTime'] = self.start_time
 
@@ -50,6 +55,9 @@ class GetAppNetworkRequest(DaraModel):
 
         if m.get('EndTime') is not None:
             self.end_time = m.get('EndTime')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StartTime') is not None:
             self.start_time = m.get('StartTime')

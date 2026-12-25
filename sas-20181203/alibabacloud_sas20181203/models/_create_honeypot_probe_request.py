@@ -57,6 +57,8 @@ class CreateHoneypotProbeRequest(DaraModel):
         self.probe_version = probe_version
         # The proxy IP address.
         self.proxy_ip = proxy_ip
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The UUID of the instance.
         # > This parameter is required when **ProbeType** is set to **host_probe**.

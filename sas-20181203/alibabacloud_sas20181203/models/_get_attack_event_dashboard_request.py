@@ -9,6 +9,7 @@ class GetAttackEventDashboardRequest(DaraModel):
         self,
         end_time: int = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
         start_time: int = None,
     ):
         # The timestamp of the end time.
@@ -18,6 +19,9 @@ class GetAttackEventDashboardRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The timestamp of the start time.
         self.start_time = start_time
 
@@ -35,6 +39,9 @@ class GetAttackEventDashboardRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.start_time is not None:
             result['StartTime'] = self.start_time
 
@@ -47,6 +54,9 @@ class GetAttackEventDashboardRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StartTime') is not None:
             self.start_time = m.get('StartTime')

@@ -21,6 +21,8 @@ class CreateFileDetectUploadUrlRequest(DaraModel):
         # The unique identifier of the file. You can specify up to 100 elements in the list.
         # > **HashKeyList** and **HashKeyContextList** cannot be empty at the same time.
         self.hash_key_list = hash_key_list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The file type. Valid values:
         # - **0**: Uncertain file type.
@@ -82,7 +84,7 @@ class CreateFileDetectUploadUrlRequestHashKeyContextList(DaraModel):
     ):
         # The file size. If the file size exceeds the limit, the upload parameters are not returned. Unit: bytes.
         self.file_size = file_size
-        # The file hash value.
+        # The file hash.
         self.hash_key = hash_key
 
     def validate(self):

@@ -17,20 +17,22 @@ class CreateHoneypotProbeBindRequest(DaraModel):
         resource_directory_account_id: int = None,
         service_ip_list: List[str] = None,
     ):
-        # The list of port bindings.
+        # The list of bound ports.
         self.bind_port_list = bind_port_list
-        # The ID of the honeypot.
-        # > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value of this parameter.
+        # The honeypot ID.
+        # > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
         # This parameter is required. If you do not specify this parameter, the API returns InternalError(400).
         self.honeypot_id = honeypot_id
         # The language of the request and response. Default value: **zh**. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The ID of the probe.
-        # > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value of this parameter.
+        # The probe ID.
+        # > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
         # This parameter is required. If you do not specify this parameter, the API returns InvalidParam(400).
         self.probe_id = probe_id
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The list of listening IP addresses.
         self.service_ip_list = service_ip_list

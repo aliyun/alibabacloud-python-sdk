@@ -9,18 +9,20 @@ class ListOssBucketRequest(DaraModel):
         self,
         bucket_name: str = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
         source: str = None,
     ):
-        # The bucket name.
+        # The name of the bucket.
         self.bucket_name = bucket_name
-        # The language type for requests and responses. Default value: **zh**. Valid values:
+        # Specifies the language type for requests and response messages. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
+        self.resource_directory_account_id = resource_directory_account_id
         # The business source. Valid values:
-        # - **OSS**: OSS
-        # - **NAS**: NAS
+        # - **OSS**: OSS.
+        # - **NAS**: NAS.
         self.source = source
 
     def validate(self):
@@ -37,6 +39,9 @@ class ListOssBucketRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -49,6 +54,9 @@ class ListOssBucketRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

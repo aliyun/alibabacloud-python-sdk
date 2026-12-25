@@ -10,6 +10,7 @@ class DescribePropertyCronItemRequest(DaraModel):
         current_page: int = None,
         force_flush: bool = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         source: str = None,
     ):
         # The number of the page to return. Default value: **1**.
@@ -21,6 +22,7 @@ class DescribePropertyCronItemRequest(DaraModel):
         self.force_flush = force_flush
         # The number of entries to return on each page.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The path to the scheduled task.
         self.source = source
 
@@ -41,6 +43,9 @@ class DescribePropertyCronItemRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -56,6 +61,9 @@ class DescribePropertyCronItemRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

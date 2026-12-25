@@ -10,26 +10,28 @@ class DescribeImageFixTaskRequest(DaraModel):
         current_page: int = None,
         end_time: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         start_time: int = None,
         status: str = None,
     ):
-        # The page number of the results to return. Default value: **1**, which indicates that the results start from page 1.
+        # The page number of the returned results. Default value: **1**.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The end timestamp of the repair task that you want to query. Unit: milliseconds.
+        # The end timestamp of the repair tasks to query, in milliseconds.
         self.end_time = end_time
-        # The number of entries per page in a paginated query. Default value: **20**, which indicates that up to 20 entries are returned per page.
+        # The page size Settings in a paged query specify the number of repair nodes to return on each page during paging. Default value: **20**, which indicates that 20 repair nodes are displayed on each page.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The start timestamp of the repair task that you want to query. Unit: milliseconds.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The start timestamp of the repair tasks to query, in milliseconds.
         self.start_time = start_time
-        # The status of the image repair task that you want to query. Valid values:
+        # The status of the image repair tasks to query. Valid values:
         # 
-        # - **1**: Repairing
-        # - **2**: Repaired
-        # - **3**: Repair failed
+        # - **1**: Repairing.
+        # - **2**: Succeeded.
+        # - **3**: Failed.
         self.status = status
 
     def validate(self):
@@ -49,6 +51,9 @@ class DescribeImageFixTaskRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.start_time is not None:
             result['StartTime'] = self.start_time
 
@@ -67,6 +72,9 @@ class DescribeImageFixTaskRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StartTime') is not None:
             self.start_time = m.get('StartTime')

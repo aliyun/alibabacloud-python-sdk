@@ -12,9 +12,11 @@ class DeleteContainerDefenseRuleRequest(DaraModel):
         resource_directory_account_id: int = None,
         rule_ids: List[int] = None,
     ):
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The IDs of the rules to delete.
-        # > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to query this parameter.
+        # > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
         self.rule_ids = rule_ids
 
     def validate(self):

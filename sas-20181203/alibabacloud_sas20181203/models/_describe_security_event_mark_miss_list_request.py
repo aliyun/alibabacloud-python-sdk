@@ -11,6 +11,7 @@ class DescribeSecurityEventMarkMissListRequest(DaraModel):
         event_name: str = None,
         page_size: int = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
@@ -20,12 +21,15 @@ class DescribeSecurityEventMarkMissListRequest(DaraModel):
         self.current_page = current_page
         # The name of the alert event (subtype).
         self.event_name = event_name
-        # The number of whitelist rules to return on each page during paging. Default value: **20**, which indicates that 20 whitelist rules are returned on each page.
+        # The number of whitelist rules to return on each page in a paging query. Default value: **20**.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The asset search criterion. You can specify the IP address, public IP address, private IP address, or name of an asset for fuzzy matching.
+        # The asset search criterion. You can enter the IP address, public IP address, internal IP address, or asset name for fuzzy matching.
         self.remark = remark
+        # The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+        # >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter value.
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The IP address of the access source.
         self.source_ip = source_ip
@@ -50,6 +54,9 @@ class DescribeSecurityEventMarkMissListRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -71,6 +78,9 @@ class DescribeSecurityEventMarkMissListRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

@@ -8,16 +8,22 @@ class ListCloudVendorRegionsRequest(DaraModel):
     def __init__(
         self,
         lang: str = None,
+        resource_directory_account_id: int = None,
         vendor: str = None,
     ):
-        # The language of the content in the request and response messages. Default value: **zh**. Valid values:
+        # Specifies the language type for requests and responses. Default value: **zh**. Valid values:
         # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # The service provider of cloud assets. Valid values:
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The cloud asset provider. Valid values:
         # 
-        # *   **Tencent**, **HUAWEICLOUD**, **Azure**, and **AWS**: other service providers of cloud assets.
+        # - **Tencent**, **HUAWEICLOUD**, **Azure**, and **AWS**: other cloud assets.
+        # 
+        # This parameter is required. If it is not provided, the service returns HTTP 400, error code -101, and the error message "illegal parameter, param is vendor".
         self.vendor = vendor
 
     def validate(self):
@@ -31,6 +37,9 @@ class ListCloudVendorRegionsRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.vendor is not None:
             result['Vendor'] = self.vendor
 
@@ -40,6 +49,9 @@ class ListCloudVendorRegionsRequest(DaraModel):
         m = m or dict()
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Vendor') is not None:
             self.vendor = m.get('Vendor')

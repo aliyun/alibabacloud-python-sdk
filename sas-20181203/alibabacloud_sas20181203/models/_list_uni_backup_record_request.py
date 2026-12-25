@@ -11,18 +11,20 @@ class ListUniBackupRecordRequest(DaraModel):
         current_page: int = None,
         machine_remark: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         state: str = None,
     ):
         # The region where the anti-ransomware backup service is deployed.
         # 
         # This parameter is required.
         self.backup_region_id = backup_region_id
-        # The Settings of the paging page number for the paged query. Default value: **1**.
+        # The Settings for the page number of the current page during paging in a paged query. Default value: **1**.
         self.current_page = current_page
-        # The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.
+        # The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.
         self.machine_remark = machine_remark
-        # The maximum number of entries to return on each page for the paged query. This paging parameter defines the page size.
+        # The maximum number of entries to return per page during paging in a paged query.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The backup status. Valid values:
         # - **completed**: Successful.
         # - **error**: Failed.
@@ -49,6 +51,9 @@ class ListUniBackupRecordRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.state is not None:
             result['State'] = self.state
 
@@ -67,6 +72,9 @@ class ListUniBackupRecordRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('State') is not None:
             self.state = m.get('State')

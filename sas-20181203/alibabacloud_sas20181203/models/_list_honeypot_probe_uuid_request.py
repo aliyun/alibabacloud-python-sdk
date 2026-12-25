@@ -10,21 +10,25 @@ class ListHoneypotProbeUuidRequest(DaraModel):
         control_node_id: str = None,
         lang: str = None,
         probe_type: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The ID of the management node.
-        # > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to retrieve this value.
+        # > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
         self.control_node_id = control_node_id
         # The language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
         # The probe type. Valid values:
         # 
-        # - **host_probe**: host probe.
+        # - **host_probe**: host probe
         # 
-        # - **vpc_black_hole_probe**: VPC blackhole probe.
+        # - **vpc_black_hole_probe**: VPC blackhole probe
+        # 
+        # This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400).
         self.probe_type = probe_type
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -43,6 +47,9 @@ class ListHoneypotProbeUuidRequest(DaraModel):
         if self.probe_type is not None:
             result['ProbeType'] = self.probe_type
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -55,6 +62,9 @@ class ListHoneypotProbeUuidRequest(DaraModel):
 
         if m.get('ProbeType') is not None:
             self.probe_type = m.get('ProbeType')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

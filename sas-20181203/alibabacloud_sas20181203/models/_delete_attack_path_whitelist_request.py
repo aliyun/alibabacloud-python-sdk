@@ -15,6 +15,8 @@ class DeleteAttackPathWhitelistRequest(DaraModel):
         # 
         # This parameter is required.
         self.attack_path_whitelist_id = attack_path_whitelist_id
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

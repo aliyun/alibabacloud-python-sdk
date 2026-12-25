@@ -18,6 +18,7 @@ class ListFileProtectEventRequest(DaraModel):
         intranet_ip: str = None,
         operation: str = None,
         page_size: str = None,
+        resource_directory_account_id: int = None,
         rule_name: str = None,
         start_time: int = None,
         status: str = None,
@@ -25,9 +26,9 @@ class ListFileProtectEventRequest(DaraModel):
     ):
         # The list of alert notification levels.
         self.alert_levels = alert_levels
-        # The number of the page to return in a paged query.
+        # The page number of the current page in a paged query.
         self.current_page = current_page
-        # The timestamp of the end time.
+        # The end timestamp.
         self.end_time = end_time
         # The ID of the asset instance.
         self.instance_id = instance_id
@@ -39,17 +40,18 @@ class ListFileProtectEventRequest(DaraModel):
         self.intranet_ip = intranet_ip
         # The type of operation performed on the file. Valid values:
         # 
-        # - **DELETE**: Delete the file.
-        # - **WRITE**: Write to the file.
-        # - **READ**: Read the file.
-        # - **RENAME**: Rename the file.
-        # - **CHOWN**: Change the file owner and associated group.
+        # - **DELETE**: Deletes a file.
+        # - **WRITE**: Writes to a file.
+        # - **READ**: Reads a file.
+        # - **RENAME**: Renames a file.
+        # - **CHOWN**: Changes the owner and group of a file.
         self.operation = operation
         # The maximum number of entries to return on each page in a paged query.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The rule name.
         self.rule_name = rule_name
-        # The timestamp of the start time.
+        # The start timestamp.
         self.start_time = start_time
         # The event status. Valid values:
         # 
@@ -59,7 +61,7 @@ class ListFileProtectEventRequest(DaraModel):
         # - 3: Ignored.
         self.status = status
         # The UUID of the server to query.
-        # >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         self.uuid = uuid
 
     def validate(self):
@@ -96,6 +98,9 @@ class ListFileProtectEventRequest(DaraModel):
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.rule_name is not None:
             result['RuleName'] = self.rule_name
@@ -139,6 +144,9 @@ class ListFileProtectEventRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleName') is not None:
             self.rule_name = m.get('RuleName')

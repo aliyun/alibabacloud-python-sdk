@@ -72,13 +72,13 @@ class DescribeSecurityEventMarkMissListResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of whitelist rules on the current page.
+        # The number of whitelist rules returned on the current page.
         self.count = count
-        # The page number of the current page during paging.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The number of whitelist rules to return on each page during paging. Default value: **20**, which indicates that 20 whitelist rules are returned on each page.
+        # The number of whitelist rules to return on each page in a paging query. Default value: **20**.
         self.page_size = page_size
-        # The total number of whitelist rules returned.
+        # The total number of returned whitelist rules.
         self.total_count = total_count
 
     def validate(self):
@@ -138,15 +138,15 @@ class DescribeSecurityEventMarkMissListResponseBodyList(DaraModel):
         operate: str = None,
         uuid: str = None,
     ):
-        # The ID of the user.
+        # The user ID.
         self.ali_uid = ali_uid
         # The name of the alert event (subtype).
         self.event_name = event_name
         # The name of the alert event (parent type).
         self.event_name_original = event_name_original
-        # The alerting event type (child class).
+        # The alert event type (subtype).
         self.event_type = event_type
-        # The alerting event type (parent type).
+        # The alert event type (parent type).
         self.event_type_original = event_type_original
         # The whitelist field.
         self.field = field
@@ -166,8 +166,8 @@ class DescribeSecurityEventMarkMissListResponseBodyList(DaraModel):
         self.intranet_ip = intranet_ip
         # The operator. Valid values:
         # 
-        # - **contains**: includes
-        # - **notContains**: does not include
+        # - **contains**: contains
+        # - **notContains**: does not contain
         # - **strEqual**: equals
         # - **strNotEqual**: does not equal
         # - **regex**: regular expression

@@ -9,11 +9,13 @@ class DescribeWebLockFileChangeStatisticsRequest(DaraModel):
         self,
         current_page: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
-        # The page number of the current page in a paged query.
+        # The page number of the current page for a paging query.
         self.current_page = current_page
-        # The maximum number of entries per page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
+        # Specifies the maximum number of entries to return per page for a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -29,6 +31,9 @@ class DescribeWebLockFileChangeStatisticsRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -38,6 +43,9 @@ class DescribeWebLockFileChangeStatisticsRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

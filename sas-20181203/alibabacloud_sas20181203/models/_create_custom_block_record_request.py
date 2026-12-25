@@ -14,25 +14,25 @@ class CreateCustomBlockRecordRequest(DaraModel):
         resource_owner_id: int = None,
         uuids: str = None,
     ):
-        # The IP address to block. Traffic from this IP address to the server is blocked.
+        # The single IP address to block. Traffic from this IP address to the server is blocked.
         # 
         # This parameter is required.
         self.block_ip = block_ip
-        # The direction of traffic to block between the custom IP address and the server.
-        # 
-        # Valid values:
-        # - **in**: inbound
-        # - **out**: outbound
+        # The direction of traffic to block between the custom IP address and the server. Valid values:
+        # - **in**: inbound traffic.
+        # - **out**: outbound traffic.
         # 
         # This parameter is required.
         self.bound = bound
-        # The expiration time of the policy. This value is a UNIX timestamp in milliseconds.
+        # The expiration time of the policy. The value is a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.expire_time = expire_time
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The UUIDs of the asset instances. Separate multiple UUIDs with commas (,). You can call DescribeCloudCenterInstances to obtain the UUIDs of asset instances.
+        # The list of UUIDs of the asset instances. Separate multiple UUIDs with commas (,). You can call the DescribeCloudCenterInstances operation to obtain the UUIDs of the asset instances.
         # 
         # This parameter is required.
         self.uuids = uuids

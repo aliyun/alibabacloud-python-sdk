@@ -14,6 +14,7 @@ class ListClusterCheckResultRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_levels: List[str] = None,
         sort_type: str = None,
         statuses: List[str] = None,
@@ -24,7 +25,7 @@ class ListClusterCheckResultRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # Specifies the page number of the current page during paging in a paged query. Default value: **1**.
+        # Specifies the current page number for paging in a paged query. Default value: **1**.
         self.current_page = current_page
         # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese.
@@ -32,8 +33,10 @@ class ListClusterCheckResultRequest(DaraModel):
         # 
         # This parameter is required.
         self.lang = lang
-        # The Settings for paging specify the number of records to return on each page in a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
+        # The Settings for paging. Specifies the record count to return on each page in a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The list of risk levels.
         self.risk_levels = risk_levels
         # The custom sort type. Valid values:
@@ -67,6 +70,9 @@ class ListClusterCheckResultRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.risk_levels is not None:
             result['RiskLevels'] = self.risk_levels
 
@@ -94,6 +100,9 @@ class ListClusterCheckResultRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevels') is not None:
             self.risk_levels = m.get('RiskLevels')

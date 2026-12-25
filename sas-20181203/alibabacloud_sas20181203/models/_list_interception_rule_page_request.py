@@ -12,14 +12,15 @@ class ListInterceptionRulePageRequest(DaraModel):
         criteria_type: str = None,
         current_page: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
         # The ID of the container cluster to query.
         # 
-        # This parameter must be the ID of an ACK cluster that has the container firewall feature enabled. Call DescribeClusterInfoList with Type set to interceptionSwitch, or call ListClusterInterceptionConfig to query available clusters.
+        # This parameter must be the ID of an ACK cluster that has the container firewall feature enabled. You can call the DescribeClusterInfoList operation with Type set to interceptionSwitch, or call the ListClusterInterceptionConfig operation to query available clusters.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The query condition.
+        # The search criteria.
         self.criteria = criteria
         # The type of the search condition. Valid values:
         # - **ID** 
@@ -30,14 +31,15 @@ class ListInterceptionRulePageRequest(DaraModel):
         # - **RULE_SWITCH**
         # - **INTERCEPTOR_TYPE**
         self.criteria_type = criteria_type
-        # The page number of the current page when using paging.
+        # The number of the current page for paging in a paged query.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The number of entries per page when using paging.
+        # The number of entries to return on each page for paging in a paged query.
         # 
         # This parameter is required.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -62,6 +64,9 @@ class ListInterceptionRulePageRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -80,6 +85,9 @@ class ListInterceptionRulePageRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

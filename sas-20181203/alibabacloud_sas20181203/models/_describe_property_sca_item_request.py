@@ -12,55 +12,51 @@ class DescribePropertyScaItemRequest(DaraModel):
         force_flush: bool = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         search_info: str = None,
         search_item: str = None,
     ):
-        # The type of the asset fingerprint that you want to query. Default value: **sca**. Valid values:
+        # The type of Asset Fingerprints to query. Default value: **sca**. Valid values:
         # 
-        # *   **sca**: middleware
-        # *   **sca_database**: database
-        # *   **sca_web**: web service
+        # - **sca**: middleware
+        # - **sca_database**: database
+        # - **sca_web**: web service
         # 
-        # > If you do not specify this parameter, the default value **sca** is used, which indicates that middleware fingerprints are queried.
+        # > If you do not specify the Settings for this parameter, the default value **sca** is used, which indicates that middleware Asset Fingerprints information is queried.
         self.biz = biz
         # The number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # Specifies whether to forcefully refresh the data that you want to query. Valid values:
-        # 
-        # *   **true**: yes
-        # *   **false**: no
+        # Specifies whether to forcibly refresh the data to be queried. Valid values:
+        # - **true**: Forcibly refreshes the data.
+        # - **false**: Does not forcibly refresh the data.
         self.force_flush = force_flush
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The number of entries to return on each page.
-        # 
-        # > We recommend that you do not leave this parameter empty.
+        # The maximum number of entries to return on each page during paging in a paged query.
+        # > Do not leave PageSize empty.
         self.page_size = page_size
-        # The search keyword. You must specify this parameter based on the value of the **SearchItem** parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The content to query. The content you need to enter varies based on the value of **SearchItem**:
+        # - If **SearchItem** is set to **name**, enter the name of the asset fingerprint.
+        # - If **SearchItem** is set to **type**, select the type of the asset fingerprint to query. Valid values:   
+        #     - **system_service**: system service
+        #     - **software_library**: software library
+        #     - **docker_component**: container component
+        #     - **database**: database
+        #     - **web_container**: web container
+        #     - **jar**: JAR package
+        #     - **web_framework**: web framework  
         # 
-        # *   If the **SearchItem** parameter is set to **name**, you must enter the name of an asset fingerprint.
-        # 
-        # *   If the **SearchItem** parameter is set to **type**, you must enter the type of an asset fingerprint. Valid values:
-        # 
-        #     *   **system_service**: system service
-        #     *   **software_library**: software library
-        #     *   **docker_component**: container component
-        #     *   **database**: database
-        #     *   **web_container**: web container
-        #     *   **jar**: JAR package
-        #     *   **web_framework**: web framework
-        # 
-        # > You must specify both the **SearchItem** and **SearchInfo** parameters before you can query the asset fingerprints based on the specified name or type.
+        # > The **SearchItem** and **SearchInfo** parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.
         self.search_info = search_info
         # The type of the search condition. Valid values:
+        # - **name**: the name of the middleware, database, or web service.
+        # - **type**: the type of the middleware, database, or web service.
         # 
-        # *   **name**: the name of a database, middleware, or web service
-        # *   **type**: the type of a database, middleware, or web service
-        # 
-        # > You must specify both the **SearchItem** and **SearchInfo** parameters before you can query the asset fingerprints based on the specified name or type.
+        # > The **SearchItem** and **SearchInfo** parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.
         self.search_item = search_item
 
     def validate(self):
@@ -86,6 +82,9 @@ class DescribePropertyScaItemRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.search_info is not None:
             result['SearchInfo'] = self.search_info
 
@@ -110,6 +109,9 @@ class DescribePropertyScaItemRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SearchInfo') is not None:
             self.search_info = m.get('SearchInfo')

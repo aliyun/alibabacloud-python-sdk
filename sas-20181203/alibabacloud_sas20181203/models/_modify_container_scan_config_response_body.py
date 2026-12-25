@@ -13,8 +13,8 @@ class ModifyContainerScanConfigResponseBody(DaraModel):
     ):
         # The processing result.
         # 
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # - **true**: The processing succeeded.
+        # - **false**: The processing failed.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code

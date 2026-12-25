@@ -12,6 +12,7 @@ class DescribeWhiteListEffectiveAssetsRequest(DaraModel):
         need_statistics: int = None,
         page_size: int = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         strategy_id: int = None,
     ):
@@ -33,6 +34,7 @@ class DescribeWhiteListEffectiveAssetsRequest(DaraModel):
         self.page_size = page_size
         # The condition that is used to query assets. You can enter an IP address, a public IP address, an private IP address, or an asset name for fuzzy match.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
         self.source_ip = source_ip
         # The ID of the policy.
@@ -63,6 +65,9 @@ class DescribeWhiteListEffectiveAssetsRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -87,6 +92,9 @@ class DescribeWhiteListEffectiveAssetsRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

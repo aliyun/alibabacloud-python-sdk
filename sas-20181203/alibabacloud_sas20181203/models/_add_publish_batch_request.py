@@ -13,22 +13,24 @@ class AddPublishBatchRequest(DaraModel):
         resource_directory_account_id: int = None,
         upgrade_version: str = None,
     ):
-        # The name of the release batch.
+        # The name of the rollout batch.
         # 
         # This parameter is required.
         self.batch_name = batch_name
-        # The interval between release batches.
+        # The interval between rollout batches.
         # 
         # This parameter is required.
         self.interval = interval
-        # The asset selection dimension. Valid values:
+        # The dimension for asset selection. Valid values:
         # 
-        # - **0**: server instance
+        # - **0**: instance
         # - **1**: server group
         # - **2**: VPC-connected instance ID
         self.operation_base = operation_base
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # Specifies the target upgrade version.
+        # The target version to upgrade to.
         # 
         # This parameter is required.
         self.upgrade_version = upgrade_version

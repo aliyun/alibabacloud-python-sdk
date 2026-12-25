@@ -14,32 +14,34 @@ class ListOssBucketScanInfoRequest(DaraModel):
         has_risk: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         source: str = None,
         status: int = None,
     ):
         # The bucket name.
         self.bucket_name = bucket_name
-        # The page number of the current page in a paged query.
+        # The page number of the current page in a paging query.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The bucket name for fuzzy match.
+        # The bucket name for fuzzy matching.
         self.fuzz_bucket_name = fuzz_bucket_name
-        # The NAS file system name for fuzzy match.
+        # The NAS file system name for fuzzy matching.
         self.fuzz_file_system_name = fuzz_file_system_name
         # Specifies whether risky files are detected. Valid values:
         # 
         # - **0**: No risks detected.
-        # - **1**: Risky files exist.
+        # - **1**: Risky files detected.
         self.has_risk = has_risk
-        # The language type of the request and response. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The maximum number of entries to return on each page in a paged query.
+        # The maximum number of entries to return per page in a paging query.
         # 
         # This parameter is required.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The business source. Valid values:
         # - **OSS**: OSS
         # - **NAS**: NAS
@@ -81,6 +83,9 @@ class ListOssBucketScanInfoRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -111,6 +116,9 @@ class ListOssBucketScanInfoRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

@@ -12,11 +12,33 @@ class AddCloudVendorTrialConfigRequest(DaraModel):
         resource_directory_account_id: int = None,
         vendor: str = None,
     ):
+        # The unique ID of the AccessKey.
+        # > You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the AuthId.
+        # > -
+        # 
         # This parameter is required.
         self.auth_id = auth_id
+        # The multi-cloud configuration information:
+        # - *AWS*: Specify the sqsQueueName and sqsRegion parameters.
+        # - *Tencent Cloud*: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.
+        # 
         # This parameter is required.
         self.auth_info = auth_info
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
+        # The cloud asset vendor. Valid values:
+        # 
+        # - **Tencent**: Tencent Cloud
+        # - **HUAWEICLOUD**: HUAWEI CLOUD
+        # - **Azure**: Azure
+        # - **AWS**: AWS
+        # - **VOLCENGINE**: Volcengine
+        # - **google**: Google Cloud
+        # - **CHAITIN**: Chaitin Tech
+        # - **FORTINET**: Fortinet
+        # - **THREATBOOK**: ThreatBook
+        # 
         # This parameter is required.
         self.vendor = vendor
 

@@ -9,27 +9,29 @@ class FixCheckWarningsRequest(DaraModel):
         self,
         check_params: str = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
         retention_days: int = None,
         risk_id: int = None,
         snapshot_name: str = None,
         source_ip: str = None,
         uuids: str = None,
     ):
-        # The parameters of the baseline check items to be fixed. Parameter description:
+        # The parameters of the baseline check items to be fixed. The parameters are described as follows:
         # - **checkId**: The ID of the check item.
-        # - **rules**: The fix rules. This parameter is an array.
+        # - **rules**: The fix rules. Format: array.
         #     - **value**: Specifies whether the fix method is selected. Valid values: **0** (not selected) and **1** (selected).
         #     - **ruleId**: The ID of the fix method.
-        #     - **paramList**: The list of fix methods. This parameter is an array.  
-        #                 • **paramName**: The name of the fix method.  
-        #                 • **value**: The specific value of the fix method.
+        #     - **paramList**: The list of fix methods. Format: array.  
+        #         - **paramName**: The name of the fix method.  
+        #         - **value**: The specific value of the fix method.
         # 
         # This parameter is required.
         self.check_params = check_params
         # The language of the request and response. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
+        self.resource_directory_account_id = resource_directory_account_id
         # The retention period of the snapshot created when the baseline fix operation is performed. Valid values: 1 to 365. Unit: days.
         self.retention_days = retention_days
         # The ID of the risk item.
@@ -57,6 +59,9 @@ class FixCheckWarningsRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.retention_days is not None:
             result['RetentionDays'] = self.retention_days
 
@@ -81,6 +86,9 @@ class FixCheckWarningsRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RetentionDays') is not None:
             self.retention_days = m.get('RetentionDays')

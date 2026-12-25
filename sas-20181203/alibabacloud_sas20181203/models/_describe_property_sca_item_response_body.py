@@ -16,9 +16,9 @@ class DescribePropertyScaItemResponseBody(DaraModel):
     ):
         # The pagination information.
         self.page_info = page_info
-        # An array that consists of the information about middleware fingerprints.
+        # The middleware Asset Fingerprints entries.
         self.property_items = property_items
-        # The ID of the request, which is used to locate and troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -72,17 +72,16 @@ class DescribePropertyScaItemResponseBodyPropertyItems(DaraModel):
         name: str = None,
         type_display: str = None,
     ):
-        # The type of the middleware, database, or web service. Valid values:
-        # 
-        # *   **system_service**: system service
-        # *   **software_library**: software library
-        # *   **docker_component**: container component
-        # *   **database**: database
-        # *   **web_container**: web container
-        # *   **jar**: JAR package
-        # *   **web_framework**: web framework
+        # The type of the middleware, database, or web service. Valid values:  
+        # - **system_service**: system service
+        # - **software_library**: software library
+        # - **docker_component**: container component
+        # - **database**: database
+        # - **web_container**: web container
+        # - **jar**: JAR package
+        # - **web_framework**: web framework
         self.biz_type = biz_type
-        # The number of servers on which the middleware is run.
+        # The number of servers associated with the middleware.
         self.count = count
         # The name of the middleware.
         self.name = name
@@ -135,13 +134,13 @@ class DescribePropertyScaItemResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of middleware Asset Fingerprints entries returned on the current page.
         self.count = count
-        # The page number of the returned page.
+        # The current page number during paging in a paged query.
         self.current_page = current_page
-        # The number of entries returned per page.
+        # The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of middleware Asset Fingerprints entries returned.
         self.total_count = total_count
 
     def validate(self):

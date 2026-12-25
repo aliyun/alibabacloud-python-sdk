@@ -11,15 +11,17 @@ class HandleMaliciousFilesRequest(DaraModel):
         self,
         file_id_list: List[int] = None,
         operation: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of IDs of the files to be processed.
         # > You can call the [ListAgentlessMaliciousFiles](~~ListAgentlessMaliciousFiles~~) operation to obtain the IDs.
         # > -
         self.file_id_list = file_id_list
         # The type of the operation. Valid values:
-        # - addWhitelist: Adds the security alerts to the whitelist.
-        # - offWhitelist: Removes the security alerts from the whitelist.
+        # - addWhitelist: Adds the alerts to the whitelist.
+        # - offWhitelist: Removes the alerts from the whitelist.
         self.operation = operation
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -35,6 +37,9 @@ class HandleMaliciousFilesRequest(DaraModel):
         if self.operation is not None:
             result['Operation'] = self.operation
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -44,6 +49,9 @@ class HandleMaliciousFilesRequest(DaraModel):
 
         if m.get('Operation') is not None:
             self.operation = m.get('Operation')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

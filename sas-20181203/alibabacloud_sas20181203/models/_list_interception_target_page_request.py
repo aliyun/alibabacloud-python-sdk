@@ -14,22 +14,24 @@ class ListInterceptionTargetPageRequest(DaraModel):
         image_list: List[str] = None,
         namespace: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         tag_list: List[str] = None,
         target_name: str = None,
         target_type: str = None,
     ):
         # The application name of the network object.
         self.app_name = app_name
-        # The number of the page to return. Default value: **1**.
+        # Specifies the page number from which to display the query results. Default value: **1**.
         self.current_page = current_page
-        # The list of images included in the network object.
+        # The list of images contained in the network object.
         self.image_list = image_list
-        # The namespace to which the network object belongs.
+        # The namespace of the network object.
         self.namespace = namespace
-        # The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+        # Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
         # > Do not leave this parameter empty.
         self.page_size = page_size
-        # The list of tags included in the network object.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The list of tags contained in the network object.
         self.tag_list = tag_list
         # The name of the network object.
         self.target_name = target_name
@@ -60,6 +62,9 @@ class ListInterceptionTargetPageRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.tag_list is not None:
             result['TagList'] = self.tag_list
 
@@ -87,6 +92,9 @@ class ListInterceptionTargetPageRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TagList') is not None:
             self.tag_list = m.get('TagList')

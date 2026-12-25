@@ -18,7 +18,7 @@ class ListAutoTagRulesResponseBody(DaraModel):
         self.auto_tag_rule_list = auto_tag_rule_list
         # The pagination information.
         self.page_info = page_info
-        # The ID of the request, which is used to locate and troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -72,11 +72,11 @@ class ListAutoTagRulesResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page during paging.
+        # The number of entries returned on the current page during paging in a paged query.
         self.count = count
-        # The current page number during paging.
+        # The page number of the current page during paging in a paged query.
         self.current_page = current_page
-        # The maximum number of entries returned per page during paging.
+        # The maximum number of entries returned per page during paging in a paged query.
         self.page_size = page_size
         # The total number of entries returned.
         self.total_count = total_count
@@ -148,7 +148,7 @@ class ListAutoTagRulesResponseBodyAutoTagRuleList(DaraModel):
         self.rule_name = rule_name
         # The tag content.
         self.tag_context = tag_context
-        # The type of the tag. Valid values:
+        # The tag type. Valid values:
         # - **group**: Group.
         # - **tag**: Tag.
         self.tag_type = tag_type

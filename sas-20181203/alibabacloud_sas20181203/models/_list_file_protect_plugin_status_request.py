@@ -9,13 +9,15 @@ class ListFileProtectPluginStatusRequest(DaraModel):
         self,
         current_page: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         switch_id: str = None,
     ):
-        # The page number.
+        # The page number of the current page.
         self.current_page = current_page
-        # The number of entries per page.
+        # The maximum number of entries to return on each page in a paging query.
         self.page_size = page_size
-        # The ID of the core file monitoring rule.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The ID of the switch associated with the rule.
         self.switch_id = switch_id
 
     def validate(self):
@@ -32,6 +34,9 @@ class ListFileProtectPluginStatusRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.switch_id is not None:
             result['SwitchId'] = self.switch_id
 
@@ -44,6 +49,9 @@ class ListFileProtectPluginStatusRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SwitchId') is not None:
             self.switch_id = m.get('SwitchId')

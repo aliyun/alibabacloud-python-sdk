@@ -14,11 +14,11 @@ class DescribeUniBackupDatabaseResponseBody(DaraModel):
         page_info: main_models.DescribeUniBackupDatabaseResponseBodyPageInfo = None,
         request_id: str = None,
     ):
-        # The list of database details.
+        # The list of databases.
         self.database_list = database_list
         # The pagination information.
         self.page_info = page_info
-        # The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -72,13 +72,13 @@ class DescribeUniBackupDatabaseResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of databases on the current page.
+        # The number of databases returned on the current page.
         self.count = count
-        # The page number of the current page in a paging query.
+        # The current page number in a paging query.
         self.current_page = current_page
-        # The number of databases per page in a paging query.
+        # The number of databases returned per page in a paging query.
         self.page_size = page_size
-        # The total number of databases.
+        # The total number of databases returned.
         self.total_count = total_count
 
     def validate(self):
@@ -134,37 +134,37 @@ class DescribeUniBackupDatabaseResponseBodyDatabaseList(DaraModel):
         status: str = None,
     ):
         # The status of the database client agent. Valid values:
-        # - **UNKNOWN**: unknown.
-        # - **INSTALLED**: installed.
-        # - **INSTALL_FAILED**: installation failed.
-        # - **UNINSTALL_FAILED**: uninstallation failed.
+        # - **UNKNOWN**: unknown
+        # - **INSTALLED**: installed
+        # - **INSTALL_FAILED**: installation failed
+        # - **UNINSTALL_FAILED**: uninstallation failed
         self.agent_status = agent_status
-        # The method used to create the database. Valid values:
-        # - **HBR**: Cloud Backup.
-        # - **AEGIS**: Security Center.
+        # The product that created the database. Valid values:
+        # - **HBR**: Cloud Backup
+        # - **AEGIS**: Security Center
         self.created_by_product = created_by_product
-        # The name of the database.
+        # The database name.
         self.database_name = database_name
-        # The type of the database. Valid values:
+        # The database type. Valid values:
         # 
         # - **MYSQL**
         # - **MSSQL**
-        # - **Oracle**.
+        # - **Oracle**
         self.database_type = database_type
-        # The version of the database.
+        # The database version.
         self.database_version = database_version
         # The instance ID of the server.
         self.instance_id = instance_id
         # The name of the instance to which the database belongs.
         self.instance_name = instance_name
-        # The unique identifier of the database backup client on the server.
+        # The UUID of the database backup client on the server.
         self.instance_uuid = instance_uuid
         # The ID of the anti-ransomware backup policy for the database.
         self.policy_id = policy_id
-        # The instance status of the ECS instance. Valid values:
+        # The ECS instance status. Valid values:
         # 
-        # - **Stopped**: stopped.
-        # - **Running**: running.
+        # - **Stopped**: stopped
+        # - **Running**: running
         self.status = status
 
     def validate(self):

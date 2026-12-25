@@ -9,15 +9,19 @@ class DescribeLogstoreStorageRequest(DaraModel):
         self,
         from_: str = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The identifier of the request source. Set this parameter to **sas**.
+        # The source identifier of the request. The value is fixed to **sas**.
         # 
         # This parameter is required.
         self.from_ = from_
-        # The language type of the request and response messages. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -33,6 +37,9 @@ class DescribeLogstoreStorageRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -42,6 +49,9 @@ class DescribeLogstoreStorageRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

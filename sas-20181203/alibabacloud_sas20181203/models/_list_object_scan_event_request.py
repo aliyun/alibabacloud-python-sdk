@@ -19,6 +19,7 @@ class ListObjectScanEventRequest(DaraModel):
         oss_key: str = None,
         page_size: int = None,
         parent_event_id: int = None,
+        resource_directory_account_id: int = None,
         risk_level: str = None,
         source: str = None,
         status: int = None,
@@ -66,6 +67,7 @@ class ListObjectScanEventRequest(DaraModel):
         # 1. Call this operation first and check the **HasSubEvent** response parameter. If the value is **true**, the corresponding **EventId** is the event ID of the alert for the compressed package itself.
         # 2. Call this operation again and pass the **EventId** value to **ParentEventId** to view the alert events for the subfiles in the compressed package.
         self.parent_event_id = parent_event_id
+        self.resource_directory_account_id = resource_directory_account_id
         # The risk level. Valid values:
         # 
         # - **high**: high risk
@@ -135,6 +137,9 @@ class ListObjectScanEventRequest(DaraModel):
         if self.parent_event_id is not None:
             result['ParentEventId'] = self.parent_event_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.risk_level is not None:
             result['RiskLevel'] = self.risk_level
 
@@ -189,6 +194,9 @@ class ListObjectScanEventRequest(DaraModel):
 
         if m.get('ParentEventId') is not None:
             self.parent_event_id = m.get('ParentEventId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevel') is not None:
             self.risk_level = m.get('RiskLevel')

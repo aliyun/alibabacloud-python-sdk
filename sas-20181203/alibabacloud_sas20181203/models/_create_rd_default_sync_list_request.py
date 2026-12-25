@@ -10,10 +10,12 @@ class CreateRdDefaultSyncListRequest(DaraModel):
         folder_ids: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The IDs of the folders in the resource directory.
+        # The list of folder IDs in the resource directory.
         # 
-        # > You can call the [GetRdTree](~~GetRdTree~~) operation to obtain the folder IDs. Separate multiple folder IDs with commas (,). If you do not specify this parameter, the existing configuration list is cleared.
+        # > You can call [GetRdTree](~~GetRdTree~~) to obtain folder IDs. Separate multiple folder IDs with commas (,). If you do not specify this parameter, the existing configuration list is cleared.
         self.folder_ids = folder_ids
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

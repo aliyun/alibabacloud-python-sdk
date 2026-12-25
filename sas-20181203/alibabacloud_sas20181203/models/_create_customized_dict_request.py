@@ -12,7 +12,7 @@ class CreateCustomizedDictRequest(DaraModel):
         resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
-        # Specifies the language for requests and responses. Default value: **zh**. Valid values:
+        # Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
@@ -20,6 +20,8 @@ class CreateCustomizedDictRequest(DaraModel):
         # - true: Overwrites the existing dictionary.
         # - false: Does not overwrite the existing dictionary.
         self.override = override
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip

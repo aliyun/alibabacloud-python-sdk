@@ -14,7 +14,7 @@ class ListAttackPathWhitelistResponseBody(DaraModel):
         page_info: main_models.ListAttackPathWhitelistResponseBodyPageInfo = None,
         request_id: str = None,
     ):
-        # The list of attack path whitelists.
+        # The attack path whitelists.
         self.attack_path_whitelist_list = attack_path_whitelist_list
         # The page information during paging in a paged query.
         self.page_info = page_info
@@ -74,9 +74,9 @@ class ListAttackPathWhitelistResponseBodyPageInfo(DaraModel):
     ):
         # The number of entries displayed on the current page during paging in a paged query.
         self.count = count
-        # The current page number during paging in a paged query.
+        # The page number of the current page during paging in a paged query.
         self.current_page = current_page
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
         # The total number of entries.
         self.total_count = total_count
@@ -134,15 +134,15 @@ class ListAttackPathWhitelistResponseBodyAttackPathWhitelistList(DaraModel):
         self.attack_path_whitelist_id = attack_path_whitelist_id
         # The timestamp of the last modification. Unit: milliseconds.
         self.last_modified_timestamp = last_modified_timestamp
-        # The name of the path.
+        # The path name.
         self.path_name = path_name
-        # The type of the path.
+        # The path type.
         self.path_type = path_type
         # The remark.
         self.remark = remark
-        # The name of the whitelist.
+        # The whitelist name.
         self.whitelist_name = whitelist_name
-        # The type of the whitelist.
+        # The whitelist type.
         self.whitelist_type = whitelist_type
 
     def validate(self):

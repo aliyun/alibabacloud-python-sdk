@@ -14,11 +14,8 @@ class DescribePropertyUserItemResponseBody(DaraModel):
         property_items: List[main_models.DescribePropertyUserItemResponseBodyPropertyItems] = None,
         request_id: str = None,
     ):
-        # The pagination information.
         self.page_info = page_info
-        # The account information.
         self.property_items = property_items
-        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -70,9 +67,7 @@ class DescribePropertyUserItemResponseBodyPropertyItems(DaraModel):
         count: int = None,
         user: str = None,
     ):
-        # The number of servers associated with the account.
         self.count = count
-        # The name of the account.
         self.user = user
 
     def validate(self):
@@ -109,13 +104,9 @@ class DescribePropertyUserItemResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page for a paging query.
         self.count = count
-        # The page number of the current page returned for a paging query.
         self.current_page = current_page
-        # The maximum number of entries returned per page for a paging query.
         self.page_size = page_size
-        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

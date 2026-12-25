@@ -10,14 +10,18 @@ class DescribeUniBackupPoliciesRequest(DaraModel):
         current_page: int = None,
         page_size: int = None,
         policy_name: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+        # The number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-        # > Set PageSize to a non-empty value.
+        # The maximum number of entries to return on each page during paging. In a paged query, the default value is 20. If this parameter is left empty, 20 entries are returned by default.
+        # > Specify a value for this parameter.
         self.page_size = page_size
-        # The name of the anti-ransomware backup policy for databases.
+        # The name of the database anti-ransomware backup policy.
         self.policy_name = policy_name
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -36,6 +40,9 @@ class DescribeUniBackupPoliciesRequest(DaraModel):
         if self.policy_name is not None:
             result['PolicyName'] = self.policy_name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -48,6 +55,9 @@ class DescribeUniBackupPoliciesRequest(DaraModel):
 
         if m.get('PolicyName') is not None:
             self.policy_name = m.get('PolicyName')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

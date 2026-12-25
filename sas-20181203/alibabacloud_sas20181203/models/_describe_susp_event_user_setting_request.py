@@ -9,12 +9,14 @@ class DescribeSuspEventUserSettingRequest(DaraModel):
         self,
         from_: str = None,
         id: int = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
         # The ID of the request source. Set the value to **sas**.
         self.from_ = from_
         # The ID. You do not need to specify this parameter.
         self.id = id
+        self.resource_directory_account_id = resource_directory_account_id
         # The IP address of the request. You do not need to specify this parameter.
         self.source_ip = source_ip
 
@@ -32,6 +34,9 @@ class DescribeSuspEventUserSettingRequest(DaraModel):
         if self.id is not None:
             result['Id'] = self.id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -44,6 +49,9 @@ class DescribeSuspEventUserSettingRequest(DaraModel):
 
         if m.get('Id') is not None:
             self.id = m.get('Id')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

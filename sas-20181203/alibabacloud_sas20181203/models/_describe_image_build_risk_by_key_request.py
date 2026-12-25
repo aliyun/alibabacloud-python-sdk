@@ -11,27 +11,31 @@ class DescribeImageBuildRiskByKeyRequest(DaraModel):
         image_uuid: str = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_key: str = None,
         status: int = None,
     ):
-        # The page number of the current page in a paged query. Default value: **1**.
+        # The page number of the current page in a paging query. Default value: **1**.
         self.current_page = current_page
         # The UUID of the image.
         self.image_uuid = image_uuid
-        # The language of the content in the request and response. Valid values:
-        # - **zh**: Chinese
+        # The language of the request and response. Valid values:
+        # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-        # > Do not leave PageSize empty.
+        # The maximum number of entries to return per page in a paging query. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.
+        # > Specify a value for this parameter.
         self.page_size = page_size
+        # The ID of the member account in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The key of the build risk rule.
-        # >You can call the [DescribeImageBuildRiskList](~~DescribeImageBuildRiskList~~) operation to obtain this parameter.
+        # > You can obtain this parameter by calling the [DescribeImageBuildRiskList](~~DescribeImageBuildRiskList~~) operation.
         self.risk_key = risk_key
-        # The status of the alert event to query. Valid values:
-        # - **0**: unhandled.
-        # - **1**: ignored.
-        # - **2**: false positive.
+        # The status of the alert events to query. Valid values:
+        # - **0**: Unhandled.
+        # - **1**: Ignored.
+        # - **2**: False positive.
         self.status = status
 
     def validate(self):
@@ -54,6 +58,9 @@ class DescribeImageBuildRiskByKeyRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.risk_key is not None:
             result['RiskKey'] = self.risk_key
 
@@ -75,6 +82,9 @@ class DescribeImageBuildRiskByKeyRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskKey') is not None:
             self.risk_key = m.get('RiskKey')

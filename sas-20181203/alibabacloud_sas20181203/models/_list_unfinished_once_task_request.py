@@ -7,19 +7,19 @@ from darabonba.model import DaraModel
 class ListUnfinishedOnceTaskRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         target: str = None,
         task_type: str = None,
     ):
-        # The value of the target object.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The value of the target object. This parameter is required for all task types. If this parameter is not provided, the service returns HTTP 400 with the error code -101 (ILLEGAL_PARAM). The semantic meaning of the value depends on the task type:
         # 
-        # - If TaskType is set to IMAGE_SCAN, you must provide the image digest.
-        # - If TaskType is set to ASSETS_COLLECTION, you must provide the machine UUID.
-        # 
-        # If this parameter is not provided in the preceding scenarios, the service returns an HTTP 400 error with the error code -101.
+        # - If TaskType is IMAGE_SCAN, provide the image digest.
+        # - If TaskType is ASSETS_COLLECTION, provide the machine UUID.
         self.target = target
         # The task type. Valid values:
-        # - **ASSETS_COLLECTION**: Asset collection task.
-        # - **IMAGE_SCAN**: Image scan task.
+        # - **ASSETS_COLLECTION**: asset collection task
+        # - **IMAGE_SCAN**: image scan task
         # 
         # This parameter is required.
         self.task_type = task_type
@@ -32,6 +32,9 @@ class ListUnfinishedOnceTaskRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.target is not None:
             result['Target'] = self.target
 
@@ -42,6 +45,9 @@ class ListUnfinishedOnceTaskRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('Target') is not None:
             self.target = m.get('Target')
 

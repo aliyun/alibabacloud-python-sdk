@@ -10,11 +10,13 @@ class ChangeUserLangRequest(DaraModel):
         resource_directory_account_id: int = None,
         user_lang: str = None,
     ):
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # Sets the language. Valid values:
         # 
-        # - zh: Chinese.
-        # - en: English.
+        # - zh: Chinese
+        # - en: English
         self.user_lang = user_lang
 
     def validate(self):

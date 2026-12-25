@@ -14,6 +14,7 @@ class ListAgentlessTaskShrinkRequest(DaraModel):
         lang: str = None,
         machine_name: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         root_task: bool = None,
         root_task_id: str = None,
         start_time: int = None,
@@ -24,9 +25,9 @@ class ListAgentlessTaskShrinkRequest(DaraModel):
         task_id_list_shrink: str = None,
         uuid: str = None,
     ):
-        # The page number of the current page in a paging query.
+        # The page number of the current page returned for a paging query.
         self.current_page = current_page
-        # The timestamp of the end time.
+        # The end timestamp.
         self.end_time = end_time
         # The public IP address of the asset to query.
         self.internet_ip = internet_ip
@@ -39,34 +40,35 @@ class ListAgentlessTaskShrinkRequest(DaraModel):
         self.lang = lang
         # The name of the instance.
         self.machine_name = machine_name
-        # The maximum number of entries to return per page in a paging query.
+        # The maximum number of entries per page returned for a paging query.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # Specifies whether to query the root task list. Valid values:
         # 
-        # - **true**: Queries root tasks.
-        # - **false**: Queries subtasks.
+        # - **true**: root task
+        # - **false**: subtask
         self.root_task = root_task
         # The ID of the root task.
         self.root_task_id = root_task_id
-        # The timestamp of the start time.
+        # The start timestamp.
         self.start_time = start_time
-        # The status of the detection task. Valid values:
+        # The scan status. Valid values:
         # 
-        # - **1**: running
+        # - **1**: scanning
         # - **2**: completed
         # - **3**: failed
         # - **4**: timed out
         self.status = status
         # The name of the scan target.
         self.target_name = target_name
-        # The object type of the scan. Valid values:
+        # The object type of the scan target. Valid values:
         # 
         # - **1**: snapshot 
         # - **2**: image
         self.target_type = target_type
-        # The ID of the root task. Specify this parameter when you query the list of subtasks under a root task.
+        # The ID of the root task. Specify this parameter to query the subtasks of a root task.
         self.task_id = task_id
-        # The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask and cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.
+        # The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask, and you cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.
         self.task_id_list_shrink = task_id_list_shrink
         # The UUID of the server to query.
         self.uuid = uuid
@@ -99,6 +101,9 @@ class ListAgentlessTaskShrinkRequest(DaraModel):
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.root_task is not None:
             result['RootTask'] = self.root_task
@@ -151,6 +156,9 @@ class ListAgentlessTaskShrinkRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RootTask') is not None:
             self.root_task = m.get('RootTask')

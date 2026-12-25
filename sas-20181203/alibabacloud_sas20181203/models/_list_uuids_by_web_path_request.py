@@ -9,21 +9,23 @@ class ListUuidsByWebPathRequest(DaraModel):
         self,
         current_page: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         type: str = None,
         web_path: str = None,
     ):
-        # The page number of the current page to display in a paging query.
+        # The page number of the current page in a paging query.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The maximum number of entries to display on each page in a paging query.
+        # The maximum number of entries to return on each page in a paging query.
         # 
         # This parameter is required.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The type of the web path. Valid values:
         # 
-        # - **def**: automatically identified by the system
-        # - **customize**: manually added.
+        # - **def**: Automatically identified by the system.
+        # - **customize**: Manually added.
         self.type = type
         # The web path.
         self.web_path = web_path
@@ -42,6 +44,9 @@ class ListUuidsByWebPathRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -57,6 +62,9 @@ class ListUuidsByWebPathRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

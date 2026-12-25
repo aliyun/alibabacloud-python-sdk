@@ -71,20 +71,21 @@ class GenerateK8sAccessInfoResponseBodyData(DaraModel):
         install_policy_version: str = None,
         installation_id: int = None,
     ):
-        # The Alibaba Cloud user ID.
+        # The AliUid of the user.
         self.ali_uid = ali_uid
-        # The SLS Logstore for the audit log.
+        # The Simple Log Service Logstore for audit logs.
         self.audit_log_store = audit_log_store
-        # The SLS project for the audit log.
+        # The Simple Log Service project for audit logs.
         self.audit_project = audit_project
-        # The ID of the region where the server is located.
+        # The region ID of the server.
         self.audit_region_id = audit_region_id
         # The ID of the cluster.
         self.cluster_id = cluster_id
         # The name of the cluster.
         self.cluster_name = cluster_name
-        # The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:
+        # The CPU architecture, which can be ARM or x86 architecture. Examples:
         # - arm64
+        # 
         # - x86
         self.cpu_arch = cpu_arch
         # The normalized deployment JSON snapshot, which includes the template version, profile, and declarative node selection expression.
@@ -97,11 +98,11 @@ class GenerateK8sAccessInfoResponseBodyData(DaraModel):
         # - **ASSIGN_SELECTED_GROUP**: Uses the selected group.
         # - **KEEP_EXISTING_DEFAULT_FOR_NEW**: Retains the existing group or uses the default group.
         self.group_policy = group_policy
-        # The key used for server installation.
+        # The installation key for the server.
         self.install_key = install_key
-        # The installation policy version. If omitted, historical records retain the v1 semantics.
+        # The version of the installation policy. If this parameter is omitted, historical records maintain the v1 semantics.
         self.install_policy_version = install_policy_version
-        # The independent multi-cloud installation record ID. This ID does not replace the ClusterId.
+        # The ID of the independent multi-cloud installation record. This ID does not replace the ClusterId.
         self.installation_id = installation_id
 
     def validate(self):

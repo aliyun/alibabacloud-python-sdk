@@ -72,11 +72,11 @@ class ListInterceptionHistoryResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page in a paging query.
+        # The number of entries returned on the current page during paging in a paged query.
         self.count = count
-        # The page number of the current page in a paging query.
+        # The page number of the current page during paging in a paged query.
         self.current_page = current_page
-        # The maximum number of entries to return on each page in a paging query.
+        # The maximum number of entries to return per page during paging in a paged query.
         self.page_size = page_size
         # The total number of entries returned.
         self.total_count = total_count
@@ -170,14 +170,14 @@ class ListInterceptionHistoryResponseBodyInterceptionHistoryList(DaraModel):
         # The alert name.
         # >Notice: The actual data type of this field is String.</notice>
         self.interception_name = interception_name
-        # The action type. Valid values:
+        # The processing type. Valid values:
         # 
         # - **0**: Monitor
         # - **1**: Block
         # - **2**: Alert
         # - **3**: Allow
         self.interception_type = interception_type
-        # The timestamp of the last occurrence on the current day.
+        # The timestamp of the latest occurrence on the current day.
         self.last_time = last_time
         # The name of the destination application.
         self.real_dst_app_name = real_dst_app_name
@@ -187,7 +187,7 @@ class ListInterceptionHistoryResponseBodyInterceptionHistoryList(DaraModel):
         self.real_dst_namespace = real_dst_namespace
         # The destination pod.
         self.real_dst_pod_name = real_dst_pod_name
-        # The actual action type that is triggered. Valid values:
+        # The actual processing type that is matched. Valid values:
         # 
         # - **0**: Monitor
         # - **1**: Block

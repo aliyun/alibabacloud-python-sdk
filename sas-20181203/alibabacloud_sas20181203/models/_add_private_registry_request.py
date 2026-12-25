@@ -26,7 +26,8 @@ class AddPrivateRegistryRequest(DaraModel):
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # The additional parameters of the image repository. This parameter is required when **quay** is used. The parameters include:
+        # The additional parameters for the image repository. This parameter is required when you use **quay**. The parameters include:
+        # 
         # - **namespace**: The namespace.
         # - **authToken**: The authorization token.
         self.extra_param = extra_param
@@ -50,7 +51,7 @@ class AddPrivateRegistryRequest(DaraModel):
         self.protocol_type = protocol_type
         # The IP address of the repository.
         # 
-        # Enter a valid IPv4 address that can be used to connect to the image repository. If you want to specify a domain name for the image repository, use the DomainName parameter.
+        # Enter a valid IPv4 address that can be used to connect to the image repository. For the domain name of the image repository, specify the DomainName parameter.
         # 
         # This parameter is required.
         self.registry_host_ip = registry_host_ip
@@ -60,17 +61,20 @@ class AddPrivateRegistryRequest(DaraModel):
         # This parameter is required.
         self.registry_region_id = registry_region_id
         # The type of the private image repository. Valid values:
-        # - **harbor**: harbor environment.
-        # - **quay**: quay environment.
+        # - **harbor**: Harbor environment.
+        # - **quay**: Quay environment.
         # 
         # This parameter is required.
         self.registry_type = registry_type
         # The version of the image repository. Valid values:
+        # 
         # - **V1**: Version 1.0.
         # - **V2**: Version 2.0.
         # 
         # This parameter is required.
         self.registry_version = registry_version
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The number of images scanned per hour.
         self.trans_per_hour = trans_per_hour

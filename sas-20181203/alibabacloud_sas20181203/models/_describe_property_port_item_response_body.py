@@ -14,11 +14,8 @@ class DescribePropertyPortItemResponseBody(DaraModel):
         property_items: List[main_models.DescribePropertyPortItemResponseBodyPropertyItems] = None,
         request_id: str = None,
     ):
-        # The pagination information.
         self.page_info = page_info
-        # The port information.
         self.property_items = property_items
-        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -71,11 +68,8 @@ class DescribePropertyPortItemResponseBodyPropertyItems(DaraModel):
         port: str = None,
         proto: str = None,
     ):
-        # The number of servers associated with the port.
         self.count = count
-        # The listening port number.
         self.port = port
-        # The network protocol associated with the port.
         self.proto = proto
 
     def validate(self):
@@ -118,13 +112,9 @@ class DescribePropertyPortItemResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries on the current page in a paged query.
         self.count = count
-        # The page number of the current page to display in a paged query.
         self.current_page = current_page
-        # The maximum number of entries to display on each page in a paged query.
         self.page_size = page_size
-        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

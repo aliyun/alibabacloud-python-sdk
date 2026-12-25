@@ -11,9 +11,11 @@ class ListInstanceRiskNumRequest(DaraModel):
     def __init__(
         self,
         instance_list: List[main_models.ListInstanceRiskNumRequestInstanceList] = None,
+        resource_directory_account_id: int = None,
     ):
         # The instance list.
         self.instance_list = instance_list
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.instance_list:
@@ -31,6 +33,9 @@ class ListInstanceRiskNumRequest(DaraModel):
             for k1 in self.instance_list:
                 result['InstanceList'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -40,6 +45,9 @@ class ListInstanceRiskNumRequest(DaraModel):
             for k1 in m.get('InstanceList'):
                 temp_model = main_models.ListInstanceRiskNumRequestInstanceList()
                 self.instance_list.append(temp_model.from_map(k1))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

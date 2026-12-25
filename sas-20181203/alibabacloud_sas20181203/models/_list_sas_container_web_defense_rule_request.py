@@ -11,23 +11,25 @@ class ListSasContainerWebDefenseRuleRequest(DaraModel):
         current_page: int = None,
         logical_exp: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
-        # The conditions for searching assets. This parameter is in JSON format and contains the following fields:
-        # - **name**: The search item.
-        # - **value**: The value of the search item.
-        # - **logicalExp**: The logical relationship among multiple search item values. Valid values:
-        #     - **OR**: The search item values are evaluated by using the OR operator.
-        #     - **AND**: The search item values are evaluated by using the AND operator.
+        # Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:
+        # - **name**: The search field.
+        # - **value**: The value of the search field.
+        # - **logicalExp**: The logical relationship between multiple values of the search field. Valid values:
+        #     - **OR**: The values have an **OR** relationship.
+        #     - **AND**: The values have an **AND** relationship.
         self.criteria = criteria
-        # The page number of the current page in a paged query. Minimum value: 1. Default value: 1.
+        # The page number of the current page during paging in a paged query. Pages start from 1. Default value: 1.
         self.current_page = current_page
-        # The logical relationship among multiple search conditions. Valid values:
+        # Sets the logical relationship between multiple search conditions. Valid values:
         # 
-        # - **OR**: The search conditions are evaluated by using the OR operator.
-        # - **AND**: The search conditions are evaluated by using the AND operator.
+        # - **OR**: The search conditions have an **OR** relationship.
+        # - **AND**: The search conditions have an **AND** relationship.
         self.logical_exp = logical_exp
-        # The number of entries per page in a paged query. Default value: **20**, which indicates that 20 entries are displayed per page.
+        # Settings for paging in a paged query. The number of assets displayed on each page. Default value: **20**, which indicates that 20 assets are displayed on each page.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -49,6 +51,9 @@ class ListSasContainerWebDefenseRuleRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -64,6 +69,9 @@ class ListSasContainerWebDefenseRuleRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

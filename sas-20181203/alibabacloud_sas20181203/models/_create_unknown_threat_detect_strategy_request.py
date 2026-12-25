@@ -16,12 +16,14 @@ class CreateUnknownThreatDetectStrategyRequest(DaraModel):
     ):
         # The asset selection identifier.
         self.asset_selection_type = asset_selection_type
-        # The number of days to learn after the model is initially created.
+        # The number of days to continue learning after the model is initially created.
         self.duration_days_after_init = duration_days_after_init
         # The number of days without new processes before the model stops.
         self.duration_days_after_stop = duration_days_after_stop
-        # The policy name.
+        # The Policy Name.
         self.name = name
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The whitelist mode. Valid values:
         # 

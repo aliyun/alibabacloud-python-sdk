@@ -17,13 +17,15 @@ class VerifyCheckResultRequest(DaraModel):
     ):
         # The list of check item IDs.
         self.check_ids = check_ids
-        # Specifies whether to forcibly execute the specified check item. Default value: false.
+        # Specifies whether to forcibly execute the specified check items. Default value: false.
         # 
-        # - true: Forcibly executes the specified check item. Forcible execution means that the check item is initiated directly without being subject to frequency or quantity limits, which may result in repeated executions of the same check within a short period of time.
-        # - false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period of time.
+        # - true: Forcibly executes the specified check items. Forcible execution bypasses frequency and quantity limits and directly initiates the check items, which may cause repeated executions within a short period.
+        # - false (default): Does not forcibly execute the specified check items. This ensures that the same check item is executed only once within a short period.
         self.force = force
-        # The list of instance IDs for the assets of the check items.
+        # The list of instance IDs of the assets for the check items.
         self.instance_ids = instance_ids
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source of the task. Valid values:
         # 

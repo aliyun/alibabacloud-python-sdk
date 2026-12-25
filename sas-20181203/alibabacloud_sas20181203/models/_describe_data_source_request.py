@@ -12,15 +12,15 @@ class DescribeDataSourceRequest(DaraModel):
         resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
-        # The type of data source to retrieve. This parameter is currently fixed to DingTalk.
+        # The type of the data source. Set the value to DingTalk.
         self.config_type = config_type
-        # The language type for the request and response messages. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
         self.resource_directory_account_id = resource_directory_account_id
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
 
     def validate(self):

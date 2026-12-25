@@ -11,6 +11,7 @@ class ListAegisContainerPluginRuleRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         rule_type: int = None,
     ):
         # The query conditions. Format:
@@ -22,16 +23,16 @@ class ListAegisContainerPluginRuleRequest(DaraModel):
         #   }
         # ]
         # ```
-        # **- name**: the name of the condition. Valid values:
-        # - **ruleName**: the name of the rule
+        # **- name**: The condition name. Supported conditions:
+        # - **ruleName**: The rule name.
         # 
-        # **- value**: the value of the condition
+        # **- value**: The condition value.
         self.criteria = criteria
         # The page number of the current page in a paging query.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # Specifies the language type for requests and responses. Default value: **zh**. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
@@ -39,9 +40,10 @@ class ListAegisContainerPluginRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The type of the rule. Valid values:
-        # - **0**: custom rule
-        # - **1**: built-in rule
+        self.resource_directory_account_id = resource_directory_account_id
+        # The rule type. Valid values:
+        # - **0**: custom
+        # - **1**: built-in
         self.rule_type = rule_type
 
     def validate(self):
@@ -64,6 +66,9 @@ class ListAegisContainerPluginRuleRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_type is not None:
             result['RuleType'] = self.rule_type
 
@@ -82,6 +87,9 @@ class ListAegisContainerPluginRuleRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleType') is not None:
             self.rule_type = m.get('RuleType')

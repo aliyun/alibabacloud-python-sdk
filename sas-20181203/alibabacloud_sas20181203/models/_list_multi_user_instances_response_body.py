@@ -100,52 +100,52 @@ class ListMultiUserInstancesResponseBodySaleInstanceList(DaraModel):
     ):
         # The UID of the member accounts.
         self.ali_uid = ali_uid
-        # The usage of the anti-ransomware capacity for the member accounts.
+        # The anti-ransomware capacity usage of the member accounts.
         self.anti_ransomware_capacity = anti_ransomware_capacity
-        # The usage of the cloud platform configuration check scan quota for the member accounts.
+        # The cloud platform configuration check scan usage of the member accounts.
         self.cspm_capacity = cspm_capacity
         # The authorized instance capacity for cloud platform configuration checks.
         self.cspm_instance_capacity = cspm_instance_capacity
-        # The usage of the honeypot authorization quota for the member accounts.
+        # The cloud honeypot authorization usage of the member accounts.
         self.honeypot_capacity = honeypot_capacity
-        # The usage of the image scan authorization quota for the member accounts.
+        # The image scan authorization usage of the member accounts.
         self.image_scan_capacity = image_scan_capacity
-        # The Security Center instance ID purchased by the member accounts.
+        # The instance ID of the Security Center purchased by the member accounts.
         self.instance_id = instance_id
         # The purchase type of the instance. Valid values:
         # - **0**: Self-purchased.
         # - **1**: Allocated.
         self.instance_purchase_type = instance_purchase_type
-        # The usage of the application protection quota for the member accounts.
+        # The application protection usage of the member accounts.
         self.rasp_capacity = rasp_capacity
-        # The usage of the malicious file detection SDK authorization quota for the member accounts.
+        # The malicious file detection SDK authorization usage of the member accounts.
         self.sdk_capacity = sdk_capacity
-        # The usage of the log storage capacity for the member accounts.
+        # The log storage capacity usage of the member accounts.
         self.sls_capacity = sls_capacity
         # The instance status of the member accounts. Valid values:
         # - **1**: Valid.
         # - **2**: Invalid.
         self.status = status
-        # The usage of the threat analysis capacity for the member accounts.
+        # The threat analysis capacity usage of the member accounts.
         self.threat_analysis_capacity = threat_analysis_capacity
-        # The usage of the log ingestion traffic for Cloud Threat Detection and Response (CTDR) for the member accounts.
+        # The Cloud Threat Detection and Response (CTDR) log ingestion traffic usage of the member accounts.
         self.threat_analysis_flow = threat_analysis_flow
         # The user type. Valid values:
-        # - **1**: Administrator.
-        # - **2**: Regular user.
+        # - **Administrator user**: 1.
+        # - **Regular user**: 2.
         self.user_type = user_type
-        # The Security Center edition of the member accounts. Valid values:  
-        # - **1**: Free Edition. 
+        # The Security Center edition of the member accounts. Valid values:
+        # - **1**: Free Edition.
         # - **3**: Enterprise Edition.
         # - **5**: Premium Edition.
-        # - **6**: Anti-virus Edition.    
-        # - **7**: Ultimate Edition.   
-        # - **8**: Multi-edition.   
+        # - **6**: Anti-virus Edition.
+        # - **7**: Ultimate Edition.
+        # - **8**: Multi-edition.
         # - **10**: Value-added services only.
         self.version = version
-        # The statistics information of authorization usage for the member accounts.
+        # The authorization usage statistics information of the member accounts.
         self.version_summary = version_summary
-        # The usage of the web tamper-proofing authorization quota for the member accounts.
+        # The web tamper proofing authorization usage of the member accounts.
         self.web_lock_capacity = web_lock_capacity
 
     def validate(self):
@@ -317,9 +317,9 @@ class ListMultiUserInstancesResponseBodySaleInstanceListWebLockCapacity(DaraMode
         count: int = None,
         used: int = None,
     ):
-        # The allocated web tamper-proofing authorization quota.
+        # The allocated number of web tamper proofing authorizations.
         self.count = count
-        # The used web tamper-proofing authorization quota.
+        # The used number of web tamper proofing authorizations.
         self.used = used
 
     def validate(self):
@@ -357,21 +357,21 @@ class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummary(DaraModel
         version: int = None,
     ):
         # The authorization type consumed during binding. Valid values:
-        # - **ASSET**: Consumes the authorized instance quota.
+        # - **ASSET**: Consumes the authorized server quota.
         # - **CORE**: Consumes the authorized core quota.
-        # - **ASSET_AND_CORE**: Consumes both the authorized instance quota and the authorized core quota.
+        # - **ASSET_AND_CORE**: Consumes both the authorized server and core quotas.
         self.auth_bind_type = auth_bind_type
-        # The usage of the core authorization quota for the member accounts.
+        # The authorization usage of the authorized cores for the member accounts.
         self.core_count = core_count
-        # The usage of the authorization quota for the member accounts.
+        # The authorization usage of the authorized servers for the member accounts.
         self.ecs_count = ecs_count
-        # The Security Center edition of the member accounts. Valid values:  
-        # - **1**: Free Edition. 
+        # The Security Center edition of the member accounts. Valid values:
+        # - **1**: Free Edition.
         # - **3**: Enterprise Edition.
         # - **5**: Premium Edition.
-        # - **6**: Anti-virus Edition.    
-        # - **7**: Ultimate Edition.   
-        # - **8**: Multi-edition.   
+        # - **6**: Anti-virus Edition.
+        # - **7**: Ultimate Edition.
+        # - **8**: Multi-edition.
         # - **10**: Value-added services only.
         self.version = version
 
@@ -425,11 +425,11 @@ class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcsCount(D
         count: int = None,
         used: int = None,
     ):
-        # The allocated purchased instance quota.
+        # The allocated number of purchased authorized servers.
         self.assigned = assigned
-        # The allocated authorized instance quota.
+        # The allocated number of authorized servers.
         self.count = count
-        # The used authorized instance quota.
+        # The used number of authorized servers.
         self.used = used
 
     def validate(self):
@@ -471,11 +471,11 @@ class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCoreCount(
         count: int = None,
         used: int = None,
     ):
-        # The assigned authorized core quota.
+        # The allocated number of authorized cores.
         self.assigned = assigned
-        # The allocated authorized core quota.
+        # The allocated number of authorized cores.
         self.count = count
-        # The used authorized core quota.
+        # The used number of authorized cores.
         self.used = used
 
     def validate(self):
@@ -516,9 +516,9 @@ class ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlow(DaraM
         count: int = None,
         used: int = None,
     ):
-        # The allocated log ingestion traffic for CTDR. Unit: GB/day.
+        # The allocated log ingestion traffic for CTDR. Unit: GB per day.
         self.count = count
-        # The used log ingestion traffic for CTDR. Unit: GB/day.
+        # The used log ingestion traffic for CTDR. Unit: GB per day.
         self.used = used
 
     def validate(self):
@@ -627,9 +627,9 @@ class ListMultiUserInstancesResponseBodySaleInstanceListSdkCapacity(DaraModel):
         count: int = None,
         used: int = None,
     ):
-        # The allocated malicious file detection SDK authorization quota.
+        # The allocated number of malicious file detection SDK authorizations.
         self.count = count
-        # The used malicious file detection SDK authorization quota.
+        # The used number of malicious file detection SDK authorizations.
         self.used = used
 
     def validate(self):
@@ -664,9 +664,9 @@ class ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity(DaraModel):
         count: int = None,
         used: int = None,
     ):
-        # The allocated application protection quota. Unit: quotas per month.
+        # The allocated number of application protection instances. Unit: instances per month.
         self.count = count
-        # The used application protection quota. Unit: quotas per month.
+        # The used number of application protection instances. Unit: instances per month.
         self.used = used
 
     def validate(self):
@@ -701,9 +701,9 @@ class ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity(DaraMo
         count: int = None,
         used: int = None,
     ):
-        # The allocated image scan authorization quota.
+        # The allocated number of image scan authorizations.
         self.count = count
-        # The used image scan authorization quota.
+        # The used number of image scan authorizations.
         self.used = used
 
     def validate(self):
@@ -738,9 +738,9 @@ class ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity(DaraMod
         count: int = None,
         used: int = None,
     ):
-        # The allocated honeypot authorization quota.
+        # The allocated number of cloud honeypot authorizations.
         self.count = count
-        # The used honeypot authorization quota.
+        # The used number of cloud honeypot authorizations.
         self.used = used
 
     def validate(self):
@@ -775,9 +775,9 @@ class ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapacity(Dar
         count: int = None,
         used: int = None,
     ):
-        # The authorized number of instances for cloud platform configuration checks.
+        # The number of authorized instances for cloud platform configuration checks.
         self.count = count
-        # The used number of authorized instances for cloud platform configuration checks.
+        # The number of used authorized instances for cloud platform configuration checks.
         self.used = used
 
     def validate(self):
@@ -812,9 +812,9 @@ class ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity(DaraModel):
         count: int = None,
         used: int = None,
     ):
-        # The allocated cloud platform configuration check scan quota. Unit: scans per month.
+        # The allocated number of cloud platform configuration check scans. Unit: scans per month.
         self.count = count
-        # The used cloud platform configuration check scan quota. Unit: scans per month.
+        # The used number of cloud platform configuration check scans. Unit: scans per month.
         self.used = used
 
     def validate(self):
@@ -889,13 +889,13 @@ class ListMultiUserInstancesResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The current page number in a paging query.
+        # The current page number for paged query and paging.
         self.current_page = current_page
         # The number of entries returned per batch.
         self.max_results = max_results
-        # The NextToken value returned when the NextToken pagination method is used.
+        # The NextToken value returned for pagination.
         self.next_token = next_token
-        # The maximum number of entries per page in a paging query.
+        # The maximum number of entries per page for paged query and paging.
         self.page_size = page_size
         # The total number of entries.
         self.total_count = total_count
@@ -974,11 +974,11 @@ class ListMultiUserInstancesResponseBodyDaInstance(DaraModel):
         self.cspm_capacity = cspm_capacity
         # The authorized instance capacity for cloud platform configuration checks.
         self.cspm_instance_capacity = cspm_instance_capacity
-        # The usage and allocation of cloud honeypot authorizations for the administrator account.
+        # The usage and allocation of honeypot authorizations for the administrator account.
         self.honeypot_capacity = honeypot_capacity
         # The usage and allocation of image scan authorizations for the administrator account.
         self.image_scan_capacity = image_scan_capacity
-        # The Security Center instance ID purchased by the administrator account.
+        # The instance ID of the Security Center purchased by the administrator account.
         self.instance_id = instance_id
         # The purchase type of the instance. Valid values:
         # - **0**: Self-purchased.
@@ -994,13 +994,13 @@ class ListMultiUserInstancesResponseBodyDaInstance(DaraModel):
         # - **1**: Valid.
         # - **2**: Invalid.
         self.status = status
-        # The usage and allocation of the threat analysis capacity for the administrator account.
+        # The usage and allocation of threat analysis capacity for the administrator account.
         self.threat_analysis_capacity = threat_analysis_capacity
-        # The usage and allocation of Cloud Threat Detection and Response log ingestion traffic for the administrator account.
+        # The usage and allocation of threat analysis and response log ingestion traffic for the administrator account.
         self.threat_analysis_flow = threat_analysis_flow
         # The user type. Valid values:
-        # - **1**: Administrator.
-        # - **2**: Regular user.
+        # - **Administrator user**: 1.
+        # - **Regular user**: 2.
         self.user_type = user_type
         # The purchased Security Center edition. Valid values:  
         # - **1**: Free Edition. 
@@ -1013,7 +1013,7 @@ class ListMultiUserInstancesResponseBodyDaInstance(DaraModel):
         self.version = version
         # The authorization usage statistics information for the administrator account.
         self.version_summary = version_summary
-        # The usage and allocation of web tamper-proofing authorizations for the administrator account.
+        # The usage and allocation of tamper-proofing authorizations for the administrator account.
         self.web_lock_capacity = web_lock_capacity
 
     def validate(self):
@@ -1186,11 +1186,11 @@ class ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity(DaraModel):
         count: int = None,
         used: int = None,
     ):
-        # The number of assigned web tamper-proofing authorizations.
+        # The number of allocated tamper-proofing authorizations.
         self.assigned = assigned
-        # The number of purchased web tamper-proofing authorizations.
+        # The number of purchased tamper-proofing authorizations.
         self.count = count
-        # The number of used web tamper-proofing authorizations.
+        # The number of used tamper-proofing authorizations.
         self.used = used
 
     def validate(self):
@@ -1240,7 +1240,7 @@ class ListMultiUserInstancesResponseBodyDaInstanceVersionSummary(DaraModel):
         self.auth_bind_type = auth_bind_type
         # The usage and allocation of core authorizations for the administrator account.
         self.core_count = core_count
-        # The usage and allocation of instance authorizations for the administrator account.
+        # The usage and allocation of ECS instance authorizations for the administrator account.
         self.ecs_count = ecs_count
         # The purchased Security Center edition. Valid values:  
         # - **1**: Free Edition. 
@@ -1302,11 +1302,11 @@ class ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryEcsCount(DaraMod
         count: int = None,
         used: int = None,
     ):
-        # The allocated purchased instance quota.
+        # The allocated number of purchased authorized servers.
         self.assigned = assigned
-        # The number of purchased instance authorizations.
+        # The number of purchased ECS instance authorizations.
         self.count = count
-        # The number of used instance authorizations.
+        # The number of used ECS instance authorizations.
         self.used = used
 
     def validate(self):
@@ -1348,11 +1348,11 @@ class ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount(DaraMo
         count: int = None,
         used: int = None,
     ):
-        # The assigned authorized core quota.
+        # The allocated number of authorized cores.
         self.assigned = assigned
         # The number of purchased core authorizations.
         self.count = count
-        # The used authorized core quota.
+        # The used number of authorized cores.
         self.used = used
 
     def validate(self):
@@ -1394,11 +1394,11 @@ class ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow(DaraModel):
         count: int = None,
         used: int = None,
     ):
-        # The assigned Cloud Threat Detection and Response log ingestion traffic. Unit: GB/day.
+        # The allocated threat analysis and response log ingestion traffic. Unit: GB per day.
         self.assigned = assigned
-        # The purchased Cloud Threat Detection and Response log ingestion traffic. Unit: GB/day.
+        # The purchased threat analysis and response log ingestion traffic. Unit: GB per day.
         self.count = count
-        # The used log ingestion traffic for CTDR. Unit: GB/day.
+        # The used log ingestion traffic for CTDR. Unit: GB per day.
         self.used = used
 
     def validate(self):
@@ -1440,7 +1440,7 @@ class ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisCapacity(DaraMod
         count: int = None,
         used: int = None,
     ):
-        # The assigned threat analysis capacity. Unit: GB.
+        # The allocated threat analysis capacity. Unit: GB.
         self.assigned = assigned
         # The purchased threat analysis capacity. Unit: GB.
         self.count = count
@@ -1532,11 +1532,11 @@ class ListMultiUserInstancesResponseBodyDaInstanceSdkCapacity(DaraModel):
         count: int = None,
         used: int = None,
     ):
-        # The number of assigned malicious file detection SDK authorizations.
+        # The number of allocated malicious file detection SDK authorizations.
         self.assigned = assigned
         # The number of purchased malicious file detection SDK authorizations.
         self.count = count
-        # The used malicious file detection SDK authorization quota.
+        # The used number of malicious file detection SDK authorizations.
         self.used = used
 
     def validate(self):
@@ -1578,11 +1578,11 @@ class ListMultiUserInstancesResponseBodyDaInstanceRaspCapacity(DaraModel):
         count: int = None,
         used: int = None,
     ):
-        # The allocated application protection quota. Unit: quotas per month.
+        # The allocated number of application protection instances. Unit: instances per month.
         self.assigned = assigned
-        # The purchased application protection quota. Unit: quotas per month.
+        # The purchased number of application protection instances. Unit: instances per month.
         self.count = count
-        # The used application protection quota. Unit: quotas per month.
+        # The used number of application protection instances. Unit: instances per month.
         self.used = used
 
     def validate(self):
@@ -1624,7 +1624,7 @@ class ListMultiUserInstancesResponseBodyDaInstanceImageScanCapacity(DaraModel):
         count: int = None,
         used: int = None,
     ):
-        # The number of assigned image scan authorizations.
+        # The number of allocated image scan authorizations.
         self.assigned = assigned
         # The number of purchased image scan authorizations.
         self.count = count
@@ -1670,11 +1670,11 @@ class ListMultiUserInstancesResponseBodyDaInstanceHoneypotCapacity(DaraModel):
         count: int = None,
         used: int = None,
     ):
-        # The number of assigned cloud honeypot authorizations.
+        # The number of allocated honeypot authorizations.
         self.assigned = assigned
-        # The number of purchased cloud honeypot authorizations.
+        # The number of purchased honeypot authorizations.
         self.count = count
-        # The used honeypot authorization quota.
+        # The used number of cloud honeypot authorizations.
         self.used = used
 
     def validate(self):
@@ -1716,11 +1716,11 @@ class ListMultiUserInstancesResponseBodyDaInstanceCspmInstanceCapacity(DaraModel
         count: int = None,
         used: int = None,
     ):
-        # The number of assigned cloud platform configuration check instance authorizations.
+        # The number of allocated Cloud Security Posture Management (CSPM) instance authorizations.
         self.assigned = assigned
-        # The number of purchased cloud platform configuration check instance authorizations.
+        # The number of purchased Cloud Security Posture Management (CSPM) instance authorizations.
         self.count = count
-        # The used number of authorized instances for cloud platform configuration checks.
+        # The number of used authorized instances for cloud platform configuration checks.
         self.used = used
 
     def validate(self):
@@ -1762,11 +1762,11 @@ class ListMultiUserInstancesResponseBodyDaInstanceCspmCapacity(DaraModel):
         count: int = None,
         used: int = None,
     ):
-        # The number of assigned cloud platform configuration check scans. Unit: scans/month.
+        # The number of allocated Cloud Security Posture Management (CSPM) scans. Unit: scans per month.
         self.assigned = assigned
-        # The purchased cloud platform configuration check scan quota. Unit: scans per month.
+        # The purchased number of cloud platform configuration check scans. Unit: scans per month.
         self.count = count
-        # The used cloud platform configuration check scan quota. Unit: scans per month.
+        # The used number of cloud platform configuration check scans. Unit: scans per month.
         self.used = used
 
     def validate(self):

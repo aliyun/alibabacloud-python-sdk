@@ -13,20 +13,22 @@ class ListPodRiskRequest(DaraModel):
         namespace: str = None,
         page_size: int = None,
         pod_name: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The application name.
+        # The name of the application.
         self.app_name = app_name
         # The ID of the container cluster to query.
         # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
         self.cluster_id = cluster_id
-        # The page number of the current page when paging is used.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The Kubernetes cluster namespace.
+        # The namespace of the Kubernetes cluster.
         self.namespace = namespace
-        # The number of entries per page when paging is used. Default value: 20.
+        # The number of entries per page in a paging query. Default value: 20.
         self.page_size = page_size
-        # The pod name.
+        # The name of the pod.
         self.pod_name = pod_name
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -54,6 +56,9 @@ class ListPodRiskRequest(DaraModel):
         if self.pod_name is not None:
             result['PodName'] = self.pod_name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -75,6 +80,9 @@ class ListPodRiskRequest(DaraModel):
 
         if m.get('PodName') is not None:
             self.pod_name = m.get('PodName')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

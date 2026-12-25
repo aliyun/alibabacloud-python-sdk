@@ -11,21 +11,23 @@ class ListVulAutoRepairConfigRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         type: str = None,
     ):
         # The alias of the vulnerability.
         self.alias_name = alias_name
-        # The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+        # The page number of the returned page. Default value: **1**.
         self.current_page = current_page
         # The language of the request and response. Default value: **zh**. Valid values:
-        # - **zh**: Chinese
+        # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The number of entries per page in a paged query. Default value: **10**, which indicates that 10 auto-fix vulnerability configurations are displayed per page.
+        # The settings for the number of automatically fixable vulnerability configurations to return on each page in a paged query. Default value: **10**, which indicates that 10 automatically fixable vulnerability configurations are displayed on each page.
         self.page_size = page_size
-        # The type of the vulnerability. Valid values:
+        self.resource_directory_account_id = resource_directory_account_id
+        # The vulnerability type. Valid values:
         # 
-        # - **cve**: Linux software vulnerability
+        # - **cve**: Linux software vulnerability.
         # - **sys**: Windows system vulnerability.
         self.type = type
 
@@ -49,6 +51,9 @@ class ListVulAutoRepairConfigRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -67,6 +72,9 @@ class ListVulAutoRepairConfigRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

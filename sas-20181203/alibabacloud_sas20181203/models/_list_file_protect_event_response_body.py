@@ -16,9 +16,9 @@ class ListFileProtectEventResponseBody(DaraModel):
     ):
         # The list of events.
         self.event_list = event_list
-        # The pagination information of the query result.
+        # The pagination information of the query results.
         self.page_info = page_info
-        # The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -71,9 +71,9 @@ class ListFileProtectEventResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of the page to return in a paged query.
+        # The page number of the current page in a paged query.
         self.current_page = current_page
-        # The maximum number of entries returned per page in a paged query.
+        # The maximum number of entries returned on each page in a paged query.
         self.page_size = page_size
         # The total number of entries.
         self.total_count = total_count
@@ -144,9 +144,9 @@ class ListFileProtectEventResponseBodyEventList(DaraModel):
         self.alert_level = alert_level
         # The command line of the event.
         self.cmd_line = cmd_line
-        # The file path on which the process operated.
+        # The path of the file on which the process performed the operation.
         self.file_path = file_path
-        # The time when the event was handled. This value is a UNIX timestamp in milliseconds.
+        # The time when the event was handled. The value is a UNIX timestamp in milliseconds.
         self.handle_time = handle_time
         # The event ID.
         self.id = id
@@ -154,9 +154,9 @@ class ListFileProtectEventResponseBodyEventList(DaraModel):
         self.instance_name = instance_name
         # The public IP address of the server.
         self.internet_ip = internet_ip
-        # The private IP address of the asset.
+        # The private IP address of the current asset.
         self.intranet_ip = intranet_ip
-        # The most recent time when the event occurred. This value is a UNIX timestamp in milliseconds.
+        # The time when the event last occurred. The value is a UNIX timestamp in milliseconds.
         self.latest_time = latest_time
         # The operation performed by the process on the file.
         self.operation = operation
@@ -167,11 +167,11 @@ class ListFileProtectEventResponseBodyEventList(DaraModel):
         self.platform = platform
         # The process path.
         self.proc_path = proc_path
-        # The process permission.
+        # The process permissions.
         self.proc_permission = proc_permission
         # The process ID of the event.
         self.process_id = process_id
-        # The remarks.
+        # The remark.
         self.remark = remark
         # The rule name.
         self.rule_name = rule_name

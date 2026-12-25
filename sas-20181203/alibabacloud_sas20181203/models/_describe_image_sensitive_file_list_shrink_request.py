@@ -15,6 +15,7 @@ class DescribeImageSensitiveFileListShrinkRequest(DaraModel):
         image_uuid: str = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_level: str = None,
         scan_range_shrink: str = None,
         sensitive_key_list: List[str] = None,
@@ -150,6 +151,7 @@ class DescribeImageSensitiveFileListShrinkRequest(DaraModel):
         self.lang = lang
         # The maximum number of entries to return on each page in a paging query. Default value: 20.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The risk level. Valid values:
         # 
         # - **high**: high
@@ -192,6 +194,9 @@ class DescribeImageSensitiveFileListShrinkRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.risk_level is not None:
             result['RiskLevel'] = self.risk_level
 
@@ -222,6 +227,9 @@ class DescribeImageSensitiveFileListShrinkRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevel') is not None:
             self.risk_level = m.get('RiskLevel')

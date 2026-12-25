@@ -11,25 +11,27 @@ class ListCriteriaStrategyRequest(DaraModel):
         image_name: str = None,
         label: str = None,
         namespace: str = None,
+        resource_directory_account_id: int = None,
         strategy_name: str = None,
     ):
         # The cluster ID.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this value.
         # 
-        # >  You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+        # You must specify at least one of the following parameters: ClusterId, StrategyName, Namespace, ImageName, and Label. If none of these parameters are specified, the service returns HTTP 400 with the error code -101 and the error message "Param Not Null or Empty".
         self.cluster_id = cluster_id
         # The name of the image.
-        # 
-        # >  You can call the [GetOpaClusterImageList](~~GetOpaClusterImageList~~) operation to query the names of images.
+        # > You can call the [GetOpaClusterImageList](~~GetOpaClusterImageList~~) operation to query this value.
         self.image_name = image_name
-        # The tag that is added to the container.
-        # 
-        # >  You can call the [GetOpaClusterLabelList](~~GetOpaClusterLabelList~~) operation to query the tags that are added to containers.
+        # The container label.
+        # > You can call the [GetOpaClusterLabelList](~~GetOpaClusterLabelList~~) operation to query this value.
         self.label = label
         # The namespace of the cluster.
-        # 
-        # >  You can call the [GetOpaClusterNamespaceList](~~GetOpaClusterNamespaceList~~) operation to query the namespaces of clusters.
+        # > You can call the [GetOpaClusterNamespaceList](~~GetOpaClusterNamespaceList~~) operation to query this value.
         self.namespace = namespace
-        # The name of the rule.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The name of the container proactive defense rule.
         self.strategy_name = strategy_name
 
     def validate(self):
@@ -52,6 +54,9 @@ class ListCriteriaStrategyRequest(DaraModel):
         if self.namespace is not None:
             result['Namespace'] = self.namespace
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.strategy_name is not None:
             result['StrategyName'] = self.strategy_name
 
@@ -70,6 +75,9 @@ class ListCriteriaStrategyRequest(DaraModel):
 
         if m.get('Namespace') is not None:
             self.namespace = m.get('Namespace')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StrategyName') is not None:
             self.strategy_name = m.get('StrategyName')

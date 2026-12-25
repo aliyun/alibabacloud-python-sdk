@@ -13,35 +13,33 @@ class ModifyIdcProbeRequest(DaraModel):
         ip_segments: str = None,
         linux_port: str = None,
         period_unit: str = None,
+        resource_directory_account_id: int = None,
         status: int = None,
         uuids: str = None,
         win_port: str = None,
     ):
-        # The name of the data center.
+        # The name of the IDC data center.
         self.idc_name = idc_name
-        # The region ID of the data center.
+        # The region.
         self.idc_region = idc_region
         # The scan interval.
         self.interval_period = interval_period
-        # The settings of the CIDR block.
+        # The CIDR block settings.
         self.ip_segments = ip_segments
         # The Linux port.
         self.linux_port = linux_port
         # The unit of the scan interval. Valid values:
-        # 
-        # - **day**
-        # 
-        # - **hour**
+        # - **day**: days.
+        # - **hour**: hours.
         self.period_unit = period_unit
+        self.resource_directory_account_id = resource_directory_account_id
         # The usage status. Valid values:
         # 
         # - **0**: enabled.
-        # 
         # - **1**: disabled.
         self.status = status
-        # The UUID of the server. Separate multiple UUIDs with commas (,).
-        # 
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUID.
+        # The UUIDs of the servers. Separate multiple UUIDs with commas.
+        # > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.uuids = uuids
@@ -74,6 +72,9 @@ class ModifyIdcProbeRequest(DaraModel):
         if self.period_unit is not None:
             result['PeriodUnit'] = self.period_unit
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -104,6 +105,9 @@ class ModifyIdcProbeRequest(DaraModel):
 
         if m.get('PeriodUnit') is not None:
             self.period_unit = m.get('PeriodUnit')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

@@ -13,34 +13,38 @@ class GetHoneypotAttackStatisticsRequest(DaraModel):
         end_time_stamp: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_level_list: List[str] = None,
         src_ip: str = None,
         start_time_stamp: int = None,
         statistics_type: str = None,
     ):
-        # The number of the page to return. Pages start from page **1**. Default value: **1**.
+        # The page number of the returned page. Pages start from page **1**. Default value: **1**.
         self.current_page = current_page
-        # The end time in the timestamp format.
+        # The end time. The value is a UNIX timestamp.
         self.end_time_stamp = end_time_stamp
-        # The language of the request and response messages. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave the paging parameter empty.
+        # The maximum number of entries to return on each page during paging. In a paged query, the default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default. We recommend that you specify a value for the PageSize parameter.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The list of risk levels.
         self.risk_level_list = risk_level_list
-        # The IP address of the attack source.
+        # The source IP address of the attack.
         # 
         # This parameter is required.
         self.src_ip = src_ip
-        # The start time in the timestamp format.
+        # The start time. The value is a UNIX timestamp.
         self.start_time_stamp = start_time_stamp
         # The type of statistics information for the attack source. Valid values:
         # 
-        # - **TOP_ATTACKED_AGENT**: The top 5 most attacked probes.
-        # - **TOP_ATTACKED_IP**: The top 5 most attacked IP addresses.
+        # - **TOP_ATTACKED_AGENT**: The top 5 probes by number of attacks.
+        # - **TOP_ATTACKED_IP**: The top 5 IP addresses by number of attacks.
         # - **ATTACK_EVENT_TYPE**: The intrusion event type.
         # - **ATTACK_HONEYPOT_TYPE**: The type of the compromised honeypot.
         # 
@@ -66,6 +70,9 @@ class GetHoneypotAttackStatisticsRequest(DaraModel):
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.risk_level_list is not None:
             result['RiskLevelList'] = self.risk_level_list
@@ -94,6 +101,9 @@ class GetHoneypotAttackStatisticsRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevelList') is not None:
             self.risk_level_list = m.get('RiskLevelList')

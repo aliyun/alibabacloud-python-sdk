@@ -10,12 +10,12 @@ class DescribeMachineCanRebootResponseBody(DaraModel):
         can_reboot: bool = None,
         request_id: str = None,
     ):
-        # Indicates whether the server can be restarted. Valid values:
+        # Indicates whether the machine can be restarted. Valid values:
         # 
-        # - **true**: The server can be restarted.
-        # - **false**: The server cannot be restarted.
+        # - **true**: The machine can be restarted.
+        # - **false**: The machine cannot be restarted.
         self.can_reboot = can_reboot
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

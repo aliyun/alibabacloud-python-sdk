@@ -8,6 +8,7 @@ class ModifyDingTalkStatusRequest(DaraModel):
     def __init__(
         self,
         ids: str = None,
+        resource_directory_account_id: int = None,
         status: int = None,
     ):
         # The notification IDs of DingTalk chatbots. Separate multiple IDs with commas (,).
@@ -16,6 +17,7 @@ class ModifyDingTalkStatusRequest(DaraModel):
         # 
         # This parameter is required.
         self.ids = ids
+        self.resource_directory_account_id = resource_directory_account_id
         # The notification status of a DingTalk chatbot. Valid values:
         # 
         # *   **0**: disabled
@@ -35,6 +37,9 @@ class ModifyDingTalkStatusRequest(DaraModel):
         if self.ids is not None:
             result['Ids'] = self.ids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -44,6 +49,9 @@ class ModifyDingTalkStatusRequest(DaraModel):
         m = m or dict()
         if m.get('Ids') is not None:
             self.ids = m.get('Ids')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

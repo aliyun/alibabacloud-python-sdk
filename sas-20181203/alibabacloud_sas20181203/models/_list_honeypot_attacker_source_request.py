@@ -13,26 +13,30 @@ class ListHoneypotAttackerSourceRequest(DaraModel):
         end_time_stamp: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_level_list: List[str] = None,
         src_ip: str = None,
         start_time_stamp: int = None,
     ):
-        # The page number of the current page in a paging query.
+        # The page number of the current page for paging in a paged query.
         self.current_page = current_page
-        # The end time. The value is a UNIX timestamp.
+        # The end time in timestamp format.
         self.end_time_stamp = end_time_stamp
         # The language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The maximum number of entries to return on each page in a paging query.
+        # The maximum number of entries to return on each page for paging in a paged query.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The list of risk levels.
         self.risk_level_list = risk_level_list
         # The source IP address of the attack.
         self.src_ip = src_ip
-        # The start time. The value is a UNIX timestamp.
+        # The start time in timestamp format.
         self.start_time_stamp = start_time_stamp
 
     def validate(self):
@@ -54,6 +58,9 @@ class ListHoneypotAttackerSourceRequest(DaraModel):
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.risk_level_list is not None:
             result['RiskLevelList'] = self.risk_level_list
@@ -79,6 +86,9 @@ class ListHoneypotAttackerSourceRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevelList') is not None:
             self.risk_level_list = m.get('RiskLevelList')

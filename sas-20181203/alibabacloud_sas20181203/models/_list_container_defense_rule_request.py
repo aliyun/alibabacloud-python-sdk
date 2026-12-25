@@ -15,23 +15,28 @@ class ListContainerDefenseRuleRequest(DaraModel):
         is_default_rule: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         rule_type: int = None,
     ):
         # The list of conditions.
         self.conditions = conditions
-        # The page number of the page to return. Default value: **1**.
+        # Specifies the page number of the returned results. Default value: **1**.
         self.current_page = current_page
-        # Specifies whether the rule is a default system rule. >Notice: This parameter is deprecated.
+        # Specifies whether the rule is a default system rule. <notice>**[Deprecated]**</notice>
         self.is_default_rule = is_default_rule
         # The language of the request and response. Default value: **zh**. Valid values:
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.
+        # Specifies the maximum number of entries to return on each page during a paged query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default for paging.
+        # > Specify a value for PageSize.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The rule type. Valid values:
-        # - 1: system rule
-        # - 2: user rule
+        # - 1: System rule.
+        # - 2: User rule.
         self.rule_type = rule_type
 
     def validate(self):
@@ -62,6 +67,9 @@ class ListContainerDefenseRuleRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_type is not None:
             result['RuleType'] = self.rule_type
 
@@ -87,6 +95,9 @@ class ListContainerDefenseRuleRequest(DaraModel):
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('RuleType') is not None:
             self.rule_type = m.get('RuleType')
 
@@ -98,9 +109,9 @@ class ListContainerDefenseRuleRequestConditions(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The condition type. The following types are supported:
+        # The condition type. Valid values:
         # 
-        # - **ruleName**: rule name
+        # - **ruleName**: The rule name.
         self.type = type
         # The condition value.
         self.value = value

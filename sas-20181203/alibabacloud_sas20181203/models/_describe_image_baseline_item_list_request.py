@@ -15,6 +15,7 @@ class DescribeImageBaselineItemListRequest(DaraModel):
         image_uuid: str = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         scan_range: List[str] = None,
         status: str = None,
         uuids: List[str] = None,
@@ -35,6 +36,7 @@ class DescribeImageBaselineItemListRequest(DaraModel):
         self.lang = lang
         # The number of entries per page in a paged query.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The scan scope collection.
         self.scan_range = scan_range
         # The fix status of the baseline risk. Valid values:
@@ -72,6 +74,9 @@ class DescribeImageBaselineItemListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.scan_range is not None:
             result['ScanRange'] = self.scan_range
 
@@ -102,6 +107,9 @@ class DescribeImageBaselineItemListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ScanRange') is not None:
             self.scan_range = m.get('ScanRange')

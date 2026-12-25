@@ -15,6 +15,7 @@ class ListHoneypotRequest(DaraModel):
         node_id: str = None,
         node_name: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
         # The page number of the current page when paging is used.
         self.current_page = current_page
@@ -28,6 +29,7 @@ class ListHoneypotRequest(DaraModel):
         self.node_name = node_name
         # The maximum number of entries to return on each page when paging is used.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -55,6 +57,9 @@ class ListHoneypotRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -76,6 +81,9 @@ class ListHoneypotRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -11,6 +11,7 @@ class DescribeImageRepoDetailListRequest(DaraModel):
         current_page: int = None,
         logical_exp: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         sort_field: str = None,
         sort_order: str = None,
     ):
@@ -31,6 +32,7 @@ class DescribeImageRepoDetailListRequest(DaraModel):
         # The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.
         # > Specify a value for this parameter.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.
         self.sort_field = sort_field
         # The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.
@@ -56,6 +58,9 @@ class DescribeImageRepoDetailListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.sort_field is not None:
             result['SortField'] = self.sort_field
 
@@ -77,6 +82,9 @@ class DescribeImageRepoDetailListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SortField') is not None:
             self.sort_field = m.get('SortField')

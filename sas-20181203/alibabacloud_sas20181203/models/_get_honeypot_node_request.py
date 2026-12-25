@@ -9,6 +9,7 @@ class GetHoneypotNodeRequest(DaraModel):
         self,
         lang: str = None,
         node_id: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
@@ -18,6 +19,7 @@ class GetHoneypotNodeRequest(DaraModel):
         # 
         # This parameter is required.
         self.node_id = node_id
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -33,6 +35,9 @@ class GetHoneypotNodeRequest(DaraModel):
         if self.node_id is not None:
             result['NodeId'] = self.node_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -42,6 +47,9 @@ class GetHoneypotNodeRequest(DaraModel):
 
         if m.get('NodeId') is not None:
             self.node_id = m.get('NodeId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

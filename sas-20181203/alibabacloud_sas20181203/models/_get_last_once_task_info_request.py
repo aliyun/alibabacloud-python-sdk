@@ -7,37 +7,39 @@ from darabonba.model import DaraModel
 class GetLastOnceTaskInfoRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         source: str = None,
         task_name: str = None,
         task_type: str = None,
     ):
-        # The source from which the task was added.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The source from which the task is added.
         self.source = source
-        # The task name. Valid values:
-        # - **CLIENT_PROBLEM_CHECK**: client problem troubleshooting task
-        # - **CLIENT_DEV_OPS**: cloud O&M task
-        # - **ASSET_SECURITY_CHECK**: asset collection task
-        # - **ASSETS_COLLECTION**: Asset Fingerprints collection task
-        # - **IMAGE_SCAN**: container image scan task
-        # - **AI_SECURITY_CHECK**: AI asset synchronization task
-        # - **IDC_PROBE_SCAN**: IDC probe scan task
-        # - **ATTACK_SURFACE_SCAN**: attack surface boundary asset scan task
-        # - **ASSET_EXPOSURE_SCAN**: asset exposure scan task
-        # - **VUL_CHECK_TASK**: vulnerability scanning task
+        # The node name. Valid values:
+        # - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
+        # - **CLIENT_DEV_OPS**: cloud O&M node
+        # - **ASSET_SECURITY_CHECK**: asset collection node
+        # - **ASSETS_COLLECTION**: Asset Fingerprints collection node
+        # - **IMAGE_SCAN**: container image scan node
+        # - **AI_SECURITY_CHECK**: AI asset synchronization node
+        # - **IDC_PROBE_SCAN**: IDC probe scan node
+        # - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
+        # - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
+        # - **VUL_CHECK_TASK**: vulnerability scanning node
         # 
         # This parameter is required.
         self.task_name = task_name
-        # The task type. Valid values:
-        # - **CLIENT_PROBLEM_CHECK**: client problem troubleshooting task
-        # - **CLIENT_DEV_OPS**: cloud O&M task
-        # - **ASSET_SECURITY_CHECK**: asset collection task
-        # - **ASSETS_COLLECTION**: Asset Fingerprints collection task
-        # - **IMAGE_SCAN**: container image scan task
-        # - **AI_SECURITY_CHECK**: AI asset synchronization task
-        # - **IDC_PROBE_SCAN**: IDC probe scan task
-        # - **ATTACK_SURFACE_SCAN**: attack surface boundary asset scan task
-        # - **ASSET_EXPOSURE_SCAN**: asset exposure scan task
-        # - **VUL_CHECK_TASK**: vulnerability scanning task
+        # The node type. Valid values:
+        # - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
+        # - **CLIENT_DEV_OPS**: cloud O&M node
+        # - **ASSET_SECURITY_CHECK**: asset collection node
+        # - **ASSETS_COLLECTION**: Asset Fingerprints collection node
+        # - **IMAGE_SCAN**: container image scan node
+        # - **AI_SECURITY_CHECK**: AI asset synchronization node
+        # - **IDC_PROBE_SCAN**: IDC probe scan node
+        # - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
+        # - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
+        # - **VUL_CHECK_TASK**: vulnerability scanning node
         # 
         # This parameter is required.
         self.task_type = task_type
@@ -50,6 +52,9 @@ class GetLastOnceTaskInfoRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -63,6 +68,9 @@ class GetLastOnceTaskInfoRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('Source') is not None:
             self.source = m.get('Source')
 

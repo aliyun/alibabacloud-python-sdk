@@ -11,9 +11,13 @@ class ModifyAssetCleanConfigRequest(DaraModel):
     def __init__(
         self,
         asset_clean_configs: List[main_models.ModifyAssetCleanConfigRequestAssetCleanConfigs] = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of asset cleanup configurations.
         self.asset_clean_configs = asset_clean_configs
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.asset_clean_configs:
@@ -31,6 +35,9 @@ class ModifyAssetCleanConfigRequest(DaraModel):
             for k1 in self.asset_clean_configs:
                 result['AssetCleanConfigs'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -41,6 +48,9 @@ class ModifyAssetCleanConfigRequest(DaraModel):
                 temp_model = main_models.ModifyAssetCleanConfigRequestAssetCleanConfigs()
                 self.asset_clean_configs.append(temp_model.from_map(k1))
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         return self
 
 class ModifyAssetCleanConfigRequestAssetCleanConfigs(DaraModel):
@@ -50,16 +60,16 @@ class ModifyAssetCleanConfigRequestAssetCleanConfigs(DaraModel):
         status: int = None,
         type: int = None,
     ):
-        # The number of offline days after which non-Alibaba Cloud hosts are automatically cleaned up. Valid values: integers from 1 to 30.
+        # The number of offline days after which servers outside Alibaba Cloud are automatically cleaned up. Valid values: integers from 1 to 30.
         self.clean_days = clean_days
-        # Specifies whether to enable automatic cleanup of offline non-Alibaba Cloud hosts. Valid values:
+        # Specifies whether to enable automatic cleanup of offline servers outside Alibaba Cloud. Valid values:
         # 
-        # - **0**: Disabled.
-        # - **1**: Enabled.
+        # - **0**: no
+        # - **1**: yes
         self.status = status
-        # The type of host to clean up. Valid values:
+        # The type of server to clean up. Valid values:
         # 
-        # - **1**: non-Alibaba Cloud host.
+        # · **1**: servers outside Alibaba Cloud
         self.type = type
 
     def validate(self):

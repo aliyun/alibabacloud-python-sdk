@@ -10,8 +10,10 @@ class AddVpcHoneyPotRequest(DaraModel):
         resource_directory_account_id: int = None,
         vpc_id: str = None,
     ):
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The ID of the VPC where the cloud honeypot is created.
+        # The ID of the VPC where you want to create the cloud honeypot.
         # > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID from the InstanceId response parameter.
         # 
         # This parameter is required.

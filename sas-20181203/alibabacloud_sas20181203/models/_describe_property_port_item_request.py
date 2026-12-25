@@ -11,15 +11,13 @@ class DescribePropertyPortItemRequest(DaraModel):
         force_flush: bool = None,
         page_size: int = None,
         port: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The page number of the current page to display in a paged query.
         self.current_page = current_page
-        # Specifies whether to forcibly refresh the data to be queried.
         self.force_flush = force_flush
-        # The maximum number of entries to display on each page in a paged query.
         self.page_size = page_size
-        # The port number.
         self.port = port
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -41,6 +39,9 @@ class DescribePropertyPortItemRequest(DaraModel):
         if self.port is not None:
             result['Port'] = self.port
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -56,6 +57,9 @@ class DescribePropertyPortItemRequest(DaraModel):
 
         if m.get('Port') is not None:
             self.port = m.get('Port')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

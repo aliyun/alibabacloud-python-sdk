@@ -13,17 +13,21 @@ class ListOpaClusterStrategyNewRequest(DaraModel):
         image_name: List[str] = None,
         label: List[str] = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         strategy_name: List[str] = None,
     ):
-        # The page number of the current page in a paged query.
+        # The page number during paging in a paged query.
         self.current_page = current_page
         # The list of image names.
         self.image_name = image_name
         # The list of labels.
         self.label = label
-        # The number of entries per page in a paged query.
+        # The number of entries to display on the current page during paging in a paged query.
         self.page_size = page_size
-        # The policy name.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The Policy Name.
         self.strategy_name = strategy_name
 
     def validate(self):
@@ -46,6 +50,9 @@ class ListOpaClusterStrategyNewRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.strategy_name is not None:
             result['StrategyName'] = self.strategy_name
 
@@ -64,6 +71,9 @@ class ListOpaClusterStrategyNewRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StrategyName') is not None:
             self.strategy_name = m.get('StrategyName')

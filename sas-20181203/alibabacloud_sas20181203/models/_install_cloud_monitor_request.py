@@ -13,6 +13,7 @@ class InstallCloudMonitorRequest(DaraModel):
         agent_secret_key: str = None,
         argus_version: str = None,
         instance_id_list: List[str] = None,
+        resource_directory_account_id: int = None,
         uuid_list: List[str] = None,
     ):
         # The AccessKey ID required to install the CloudMonitor agent. You can call the [DescribeMonitoringAgentAccessKey](https://help.aliyun.com/document_detail/114948.html) operation to obtain this parameter.
@@ -28,6 +29,7 @@ class InstallCloudMonitorRequest(DaraModel):
         self.argus_version = argus_version
         # The list of instance IDs of the servers on which you want to install the CloudMonitor agent. Separate multiple IDs with commas (,).
         self.instance_id_list = instance_id_list
+        self.resource_directory_account_id = resource_directory_account_id
         # The list of UUIDs of the servers on which you want to install the CloudMonitor agent. Separate multiple UUIDs with commas (,).
         self.uuid_list = uuid_list
 
@@ -51,6 +53,9 @@ class InstallCloudMonitorRequest(DaraModel):
         if self.instance_id_list is not None:
             result['InstanceIdList'] = self.instance_id_list
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid_list is not None:
             result['UuidList'] = self.uuid_list
 
@@ -69,6 +74,9 @@ class InstallCloudMonitorRequest(DaraModel):
 
         if m.get('InstanceIdList') is not None:
             self.instance_id_list = m.get('InstanceIdList')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('UuidList') is not None:
             self.uuid_list = m.get('UuidList')

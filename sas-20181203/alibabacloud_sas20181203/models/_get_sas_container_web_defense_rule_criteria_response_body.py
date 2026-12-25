@@ -15,7 +15,7 @@ class GetSasContainerWebDefenseRuleCriteriaResponseBody(DaraModel):
     ):
         # The list of query criteria.
         self.criteria_list = criteria_list
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -59,14 +59,14 @@ class GetSasContainerWebDefenseRuleCriteriaResponseBodyCriteriaList(DaraModel):
         type: str = None,
         values: str = None,
     ):
-        # The name of the query criterion.
+        # The name of the query condition.
         self.name = name
-        # The type of the query criterion. Valid values:
-        # - **input**: Input type. You must manually enter the query content when using this query criterion.
-        # - **select**: Selection type. You must select a value from the options list (the **Values** field) when using this query criterion.
+        # The type of the query condition. Valid values:
+        # - **input**: Input type. Indicates that you must manually enter the query content when using this query condition.
+        # - **select**: Selection type. Indicates that you must select an option from the list of options (the **Values** parameter) when using this query condition.
         self.type = type
-        # The available options when **Type** (the type of the query criterion) is set to **select** (selection type).
-        # > When **Type** (the type of the query criterion) is set to **input** (input type), this parameter returns an empty value.
+        # The values of the options when **Type** is set to **select**.
+        # > If **Type** is set to **input**, this parameter is empty.
         self.values = values
 
     def validate(self):

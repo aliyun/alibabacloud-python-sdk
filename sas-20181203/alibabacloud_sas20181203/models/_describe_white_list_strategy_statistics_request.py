@@ -10,6 +10,7 @@ class DescribeWhiteListStrategyStatisticsRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         strategy_ids: str = None,
     ):
@@ -24,6 +25,7 @@ class DescribeWhiteListStrategyStatisticsRequest(DaraModel):
         # 
         # > Specify a value for the PageSize parameter.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
         self.source_ip = source_ip
         # The IDs of the policies.
@@ -47,6 +49,9 @@ class DescribeWhiteListStrategyStatisticsRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -65,6 +70,9 @@ class DescribeWhiteListStrategyStatisticsRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

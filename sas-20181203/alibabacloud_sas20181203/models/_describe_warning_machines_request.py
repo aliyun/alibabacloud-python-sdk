@@ -16,6 +16,7 @@ class DescribeWarningMachinesRequest(DaraModel):
         lang: str = None,
         machine_name: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_id: int = None,
         source_ip: str = None,
         strategy_id: int = None,
@@ -58,6 +59,7 @@ class DescribeWarningMachinesRequest(DaraModel):
         self.machine_name = machine_name
         # The number of entries per page. Default value: **10**, which indicates that 10 entries of server information are displayed on each page. A maximum of 100 entries can be returned per page.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The ID of the risk item.
         # 
         # > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to query the IDs of risk items.
@@ -111,6 +113,9 @@ class DescribeWarningMachinesRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.risk_id is not None:
             result['RiskId'] = self.risk_id
 
@@ -156,6 +161,9 @@ class DescribeWarningMachinesRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskId') is not None:
             self.risk_id = m.get('RiskId')

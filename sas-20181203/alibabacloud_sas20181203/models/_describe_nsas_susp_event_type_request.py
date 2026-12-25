@@ -16,6 +16,7 @@ class DescribeNsasSuspEventTypeRequest(DaraModel):
         multi_account_action_type: int = None,
         name: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         support_operate_code_list: List[str] = None,
         uuids: str = None,
@@ -41,6 +42,7 @@ class DescribeNsasSuspEventTypeRequest(DaraModel):
         self.name = name
         # The name of the server.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The IP address of the access source.
         self.source_ip = source_ip
         # The list of operation types supported by the alert.
@@ -78,6 +80,9 @@ class DescribeNsasSuspEventTypeRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -111,6 +116,9 @@ class DescribeNsasSuspEventTypeRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

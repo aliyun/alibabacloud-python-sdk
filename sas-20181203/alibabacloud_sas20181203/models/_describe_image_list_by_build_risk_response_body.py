@@ -16,15 +16,15 @@ class DescribeImageListByBuildRiskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code.
+        # The status code.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
-        # The detailed information about the error code.
+        # The error message.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
+        # The status of the API call result. Valid values:
         # - **true**: The call was successful.
         # - **false**: The call failed.
         self.success = success
@@ -130,12 +130,12 @@ class DescribeImageListByBuildRiskResponseBodyDataPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The page number of the current page in paging query. Default value: **1**.
+        # The page number Settings for the current page during a paged query with paging. Default value: **1**.
         self.current_page = current_page
-        # The maximum number of entries per page in paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned.
-        # > Do not leave PageSize empty.
+        # The maximum number of entries to return on each page during a paged query with paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+        # > Specify a value for this parameter.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of returned entries.
         self.total_count = total_count
 
     def validate(self):
@@ -191,7 +191,7 @@ class DescribeImageListByBuildRiskResponseBodyDataList(DaraModel):
         self.first_scan_time = first_scan_time
         # The instance ID of the image repository.
         self.instance_id = instance_id
-        # The timestamp of the most recent scan. Unit: milliseconds.
+        # The timestamp of the latest scan. Unit: milliseconds.
         self.last_scan_time = last_scan_time
         # The region ID.
         self.region_id = region_id
@@ -200,15 +200,14 @@ class DescribeImageListByBuildRiskResponseBodyDataList(DaraModel):
         # The namespace of the image repository.
         self.repo_namespace = repo_namespace
         # The risk level. Valid values:
-        # 
-        # - **high**
-        # - **medium**
-        # - **low**.
+        # - **high**: high risk
+        # - **medium**: medium risk
+        # - **low**: low risk
         self.risk_level = risk_level
         # The status of the alert event to query. Valid values:
-        # - **0**: Unhandled.
-        # - **1**: Ignored.
-        # - **2**: False positive.
+        # - **0**: unhandled
+        # - **1**: ignored
+        # - **2**: false positive
         self.status = status
         # The tag of the image.
         self.tag = tag

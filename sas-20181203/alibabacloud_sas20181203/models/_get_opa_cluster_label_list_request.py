@@ -10,19 +10,19 @@ class GetOpaClusterLabelListRequest(DaraModel):
         cluster_id: str = None,
         current_page: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         tag_name: str = None,
     ):
-        # The ID of the cluster to which the container belongs.
-        # 
-        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to query the IDs of clusters.
+        # The ID of the container cluster to query.
+        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
         self.cluster_id = cluster_id
-        # The page number.
+        # The number of the current page when paging.
         self.current_page = current_page
-        # The number of entries per page. Default value: 200. If you leave the PageSize parameter empty, 200 entries are returned by default. Maximum value: 200.
-        # 
-        # > We recommend that you do not leave this parameter empty.
+        # The maximum number of entries to return on each page when paging. Default value: 200. Maximum value: 200. If this parameter is left empty, 200 entries are returned by default.
+        # > Specify a value for the PageSize parameter.
         self.page_size = page_size
-        # The name of the tag.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The tag name.
         self.tag_name = tag_name
 
     def validate(self):
@@ -42,6 +42,9 @@ class GetOpaClusterLabelListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.tag_name is not None:
             result['TagName'] = self.tag_name
 
@@ -57,6 +60,9 @@ class GetOpaClusterLabelListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TagName') is not None:
             self.tag_name = m.get('TagName')

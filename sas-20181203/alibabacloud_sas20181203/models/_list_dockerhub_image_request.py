@@ -8,11 +8,15 @@ class ListDockerhubImageRequest(DaraModel):
     def __init__(
         self,
         query: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The image query condition. The format is `[namespace/]repoName[:version]`. The query conditions in `[]` are optional.
+        # The image query condition. Supports queries in the `[namespace/]repoName[:version]` format. The query conditions in `[]` are optional.
         # 
         # This parameter is required.
         self.query = query
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -25,12 +29,18 @@ class ListDockerhubImageRequest(DaraModel):
         if self.query is not None:
             result['Query'] = self.query
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('Query') is not None:
             self.query = m.get('Query')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -113,7 +113,7 @@ class GetFileProtectClientEventResponseBodyData(DaraModel):
         self.process_id = process_id
         # The remarks.
         self.remark = remark
-        # The action of the interception rule.
+        # The action of the blocking rule.
         self.rule_action = rule_action
         # The name of the rule.
         self.rule_name = rule_name

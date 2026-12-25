@@ -12,6 +12,7 @@ class ModifyAccessKeyLeakDealRequest(DaraModel):
         id: int = None,
         id_list: List[int] = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         type: str = None,
     ):
         # The ID of the AccessKey leak record.
@@ -21,6 +22,7 @@ class ModifyAccessKeyLeakDealRequest(DaraModel):
         self.id_list = id_list
         # The remarks for handling the AccessKey leak record.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The method used to process AccessKey leak information. Valid values:
         # - **manual**: Manual processing.
         # - **disable**: Disable.
@@ -46,6 +48,9 @@ class ModifyAccessKeyLeakDealRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -61,6 +66,9 @@ class ModifyAccessKeyLeakDealRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

@@ -11,6 +11,7 @@ class ListGroupsRequest(DaraModel):
         lang: str = None,
         next_token: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         use_next_token: bool = None,
     ):
         # The page number of the returned page. Pages start from 1. Default value: 1.
@@ -20,10 +21,11 @@ class ListGroupsRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The pagination token for the next query. If this parameter is empty, no subsequent queries are available. If a value is returned, it is used as the token to start the next query.
+        # The token for the next query. If NextToken is empty, no more results are available. If NextToken is returned, the value is the token for the next query.
         self.next_token = next_token
-        # The maximum number of entries to return on each page for paging in a paged query. Default value: 20. Maximum value: 2000.
+        # The maximum number of entries to return on each page during paging for a paged query. Default value: 20. Maximum value: 2000.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # Specifies whether to use the NextToken method to retrieve the vulnerability list. If this parameter is used, TotalCount is not returned. Valid values:
         # 
         # - **true**: Use the NextToken method.
@@ -50,6 +52,9 @@ class ListGroupsRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.use_next_token is not None:
             result['UseNextToken'] = self.use_next_token
 
@@ -68,6 +73,9 @@ class ListGroupsRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('UseNextToken') is not None:
             self.use_next_token = m.get('UseNextToken')

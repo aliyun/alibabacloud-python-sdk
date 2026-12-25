@@ -13,25 +13,27 @@ class ListSystemAggregationRulesRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         rule_name: str = None,
         rule_types: List[int] = None,
         system_type: int = None,
     ):
         # The ID of the rule aggregation.
         self.aggregation_ids = aggregation_ids
-        # The page number of the current page for a paged query. This parameter is used for paging.
+        # The page number of the current page for a paging query.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # Specifies the language type for requests and responses. Default value: **zh**. Valid values:
-        # - **zh**: Chinese
-        # - **en**: English
+        # Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # The maximum number of entries to return on each page for a paged query. This parameter is used for paging.
+        # The maximum number of entries returned per page for a paging query.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The name of the rule.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The rule name.
         self.rule_name = rule_name
         # The list of rule types.
         self.rule_types = rule_types
@@ -62,6 +64,9 @@ class ListSystemAggregationRulesRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_name is not None:
             result['RuleName'] = self.rule_name
 
@@ -86,6 +91,9 @@ class ListSystemAggregationRulesRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleName') is not None:
             self.rule_name = m.get('RuleName')

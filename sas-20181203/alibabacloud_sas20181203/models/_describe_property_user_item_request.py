@@ -10,17 +10,13 @@ class DescribePropertyUserItemRequest(DaraModel):
         current_page: int = None,
         force_flush: bool = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         user: str = None,
     ):
-        # The page number of the current page returned for a paging query.
         self.current_page = current_page
-        # Specifies whether to forcibly refresh the data to be queried. Valid values:
-        # - **true**: Forces a refresh.
-        # - **false**: Does not force a refresh.
         self.force_flush = force_flush
-        # The maximum number of entries returned per page for a paging query.
         self.page_size = page_size
-        # The account information of Asset Fingerprints.
+        self.resource_directory_account_id = resource_directory_account_id
         self.user = user
 
     def validate(self):
@@ -40,6 +36,9 @@ class DescribePropertyUserItemRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.user is not None:
             result['User'] = self.user
 
@@ -55,6 +54,9 @@ class DescribePropertyUserItemRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('User') is not None:
             self.user = m.get('User')

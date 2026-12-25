@@ -14,36 +14,37 @@ class ModifyBackupPolicyRequest(DaraModel):
         policy: Dict[str, Any] = None,
         policy_region_id: str = None,
         policy_version: str = None,
+        resource_directory_account_id: int = None,
         select_type: str = None,
         server_type: str = None,
         uuid_list: List[str] = None,
     ):
-        # The ID of the anti-ransomware policy that you want to modify.
+        # The ID of the anti-ransomware policy to modify.
         # 
         # This parameter is required.
         self.id = id
-        # The name of the anti-ransomware policy that you want to modify.
+        # The name of the anti-ransomware policy to modify.
         # 
         # This parameter is required.
         self.name = name
-        # The content of the policy that you want to modify. The value is a JSON string that contains the following fields:
+        # The content of the policy to modify. The value is a JSON string that contains the following fields:
         # 
-        # - **Source**: the server directories to be protected. To protect all directories, set this field to [].
-        # - **Include**: the types of files to be protected. Examples: "\*.jpg" and "\*.doc".
-        # - **Exclude**: the custom directories to be excluded. To exclude the "/home/user" directory, call the DescribeExcludeSystemPath operation to obtain all directories and then add the directories to be excluded. Example: exclude the "/home/user" directory.
-        # - **Schedule**: the start time and interval of the data backup task. Specify a time during off-peak hours and avoid exact hours.
+        # - **Source**: the server directories to protect. To protect all directories, set this field to [].
+        # - **Include**: the file types to protect. Examples: "\*.jpg" and "\*.doc".
+        # - **Exclude**: the custom directories to exclude. To exclude a directory such as "/home/user", call the DescribeExcludeSystemPath operation to query all directories and then add the directory to exclude.
+        # - **Schedule**: the start time and interval for the data backup task. We recommend that you specify a time during off-peak hours and avoid the top of the hour.
         # 
         #     - Example 1: I|1583216092|P21D indicates that the start time is 2020-03-03 14:14:52 and the interval is 3 weeks.
         # 
         #     - Example 2: I|1583216092|PT24H indicates that the start time is 2020-03-03 14:14:52 and the interval is 24 hours.
         # 
         # - **Retention**: the retention period of backup data. Unit: days. A value of 7 indicates 1 week, 365 indicates 1 year, and -1 indicates permanent retention.
-        # - **SpeedLimiter**: the bandwidth limit for the backup network. Example: 12:15:15360|6:12:5120 indicates a limit of 15 MB from 12:00 to 15:00 and 5 MB from 06:00 to 12:00.
-        # If the cloud server is connected to the internal network, do not limit the backup network bandwidth. To remove the bandwidth limit, set this parameter to an empty string ("").
+        # - **SpeedLimiter**: the network bandwidth limit for backup. Example: 12:15:15360|6:12:5120 indicates a limit of 15 MB from 12:00 to 15:00 and 5 MB from 06:00 to 12:00.
+        # If the cloud server is connected to the internal network, we recommend that you do not limit the backup network bandwidth. To remove the network bandwidth limit, set this parameter to an empty string ("").
         # 
         # This parameter is required.
         self.policy = policy
-        # The region where the server to which the policy applies resides.
+        # The region where the server protected by the policy resides.
         # 
         # You can call the [DescribeSupportRegion](~~DescribeSupportRegion~~) operation to query the regions supported by the anti-ransomware feature.
         self.policy_region_id = policy_region_id
@@ -52,16 +53,17 @@ class ModifyBackupPolicyRequest(DaraModel):
         # - **1.0.0**
         # - **2.0.0**
         self.policy_version = policy_version
+        self.resource_directory_account_id = resource_directory_account_id
         # The method to cover assets. Valid values:
         # - **ALL_MACHINE**: all assets
-        # > To cover all assets of this type, set this parameter to **ALL_MACHINE**. In this case, **UuidList** does not take effect. Only one policy that covers all assets can exist for the same server type.
+        # > If you want to cover all assets of this type, set this parameter to **ALL_MACHINE**. In this case, **UuidList** is invalid. Only one policy that covers all assets can exist for the same server type.
         self.select_type = select_type
         # The server type. Valid values:
-        # - **ALIYUN**: Alibaba Cloud server
-        # - **OUT_CLOUD**: third-party server
-        # - **TRIPARTITE**: simple application server
+        # - **ALIYUN**: Alibaba Cloud servers
+        # - **OUT_CLOUD**: servers outside Alibaba Cloud
+        # - **TRIPARTITE**: Simple Application Server instances
         self.server_type = server_type
-        # The list of UUIDs of the servers protected by the policy.
+        # The UUIDs of the servers protected by the policy.
         self.uuid_list = uuid_list
 
     def validate(self):
@@ -86,6 +88,9 @@ class ModifyBackupPolicyRequest(DaraModel):
 
         if self.policy_version is not None:
             result['PolicyVersion'] = self.policy_version
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.select_type is not None:
             result['SelectType'] = self.select_type
@@ -114,6 +119,9 @@ class ModifyBackupPolicyRequest(DaraModel):
 
         if m.get('PolicyVersion') is not None:
             self.policy_version = m.get('PolicyVersion')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SelectType') is not None:
             self.select_type = m.get('SelectType')

@@ -7,9 +7,13 @@ from darabonba.model import DaraModel
 class GetFileProtectEventCountRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         status: int = None,
     ):
-        # The event filter status. Valid values:
+        # The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The status used to filter events. Valid values:
         # 
         # - 0: Unhandled.
         # 
@@ -24,6 +28,9 @@ class GetFileProtectEventCountRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -31,6 +38,9 @@ class GetFileProtectEventCountRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('Status') is not None:
             self.status = m.get('Status')
 

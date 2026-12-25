@@ -11,12 +11,14 @@ class HandleUnknownThreatDetectEventRequest(DaraModel):
         self,
         event_id_list: List[str] = None,
         handle_remark: str = None,
+        resource_directory_account_id: int = None,
         status: int = None,
     ):
         # The list of event IDs.
         self.event_id_list = event_id_list
         # The handling remarks.
         self.handle_remark = handle_remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The event handling status. Valid values:
         # 
         # - **1**: Unhandled.
@@ -38,6 +40,9 @@ class HandleUnknownThreatDetectEventRequest(DaraModel):
         if self.handle_remark is not None:
             result['HandleRemark'] = self.handle_remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -50,6 +55,9 @@ class HandleUnknownThreatDetectEventRequest(DaraModel):
 
         if m.get('HandleRemark') is not None:
             self.handle_remark = m.get('HandleRemark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

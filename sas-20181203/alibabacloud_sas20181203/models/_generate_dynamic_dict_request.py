@@ -10,6 +10,7 @@ class GenerateDynamicDictRequest(DaraModel):
         arg_keywords: str = None,
         domains: str = None,
         names: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
         # The keyword of the dictionary.
@@ -18,6 +19,7 @@ class GenerateDynamicDictRequest(DaraModel):
         self.domains = domains
         # The company name for custom weak passwords.
         self.names = names
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address of the request.
         self.source_ip = source_ip
 
@@ -38,6 +40,9 @@ class GenerateDynamicDictRequest(DaraModel):
         if self.names is not None:
             result['Names'] = self.names
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -53,6 +58,9 @@ class GenerateDynamicDictRequest(DaraModel):
 
         if m.get('Names') is not None:
             self.names = m.get('Names')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

@@ -11,19 +11,21 @@ class DescribeUniRecoverableListRequest(DaraModel):
         database: str = None,
         page_size: int = None,
         policy_id: int = None,
+        resource_directory_account_id: int = None,
     ):
         # The number of the page to return. Default value: **1**.
         self.current_page = current_page
         # The name of the database.
         self.database = database
-        # The maximum number of entries to return per page in a paged query. The default value for paging is 20. If this parameter is left empty, 20 entries are returned.
+        # The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging.
         # > Specify a value for PageSize.
         self.page_size = page_size
         # The ID of the anti-ransomware backup policy for the database.
-        # >You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
+        # > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to query the value of this parameter.
         # 
         # This parameter is required.
         self.policy_id = policy_id
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -45,6 +47,9 @@ class DescribeUniRecoverableListRequest(DaraModel):
         if self.policy_id is not None:
             result['PolicyId'] = self.policy_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -60,6 +65,9 @@ class DescribeUniRecoverableListRequest(DaraModel):
 
         if m.get('PolicyId') is not None:
             self.policy_id = m.get('PolicyId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

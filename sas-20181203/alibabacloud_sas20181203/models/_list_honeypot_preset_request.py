@@ -14,6 +14,7 @@ class ListHoneypotPresetRequest(DaraModel):
         node_name: str = None,
         page_size: int = None,
         preset_name: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The page number of the page to return. Default value: **1**.
         self.current_page = current_page
@@ -32,6 +33,7 @@ class ListHoneypotPresetRequest(DaraModel):
         self.page_size = page_size
         # The custom name of the honeypot template.
         self.preset_name = preset_name
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -62,6 +64,9 @@ class ListHoneypotPresetRequest(DaraModel):
         if self.preset_name is not None:
             result['PresetName'] = self.preset_name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -86,6 +91,9 @@ class ListHoneypotPresetRequest(DaraModel):
 
         if m.get('PresetName') is not None:
             self.preset_name = m.get('PresetName')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

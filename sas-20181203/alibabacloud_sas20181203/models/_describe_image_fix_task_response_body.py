@@ -18,7 +18,7 @@ class DescribeImageFixTaskResponseBody(DaraModel):
         self.build_tasks = build_tasks
         # The pagination information.
         self.page_info = page_info
-        # The request ID, which is a unique identifier that Alibaba Cloud generates for the request. You can use the ID to troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -74,9 +74,9 @@ class DescribeImageFixTaskResponseBodyPageInfo(DaraModel):
     ):
         # The number of image repair tasks on the current page.
         self.count = count
-        # The page number of the results returned. Default value: **1**, which indicates that the results start from page 1.
+        # The page number of the returned results. Default value: **1**.
         self.current_page = current_page
-        # The number of entries per page in a paginated query. Default value: **20**, which indicates that up to 20 entries are returned per page.
+        # The number of repair nodes returned on each page in a paged query. Default value: **20**, which indicates that 20 repair nodes are displayed on each page during paging.
         self.page_size = page_size
         # The total number of image repair tasks.
         self.total_count = total_count
@@ -138,9 +138,9 @@ class DescribeImageFixTaskResponseBodyBuildTasks(DaraModel):
     ):
         # The ID of the image repair task.
         self.build_task_id = build_task_id
-        # The timestamp when the repair task started. Unit: milliseconds.
+        # The start timestamp of the repair task, in milliseconds.
         self.finish_time = finish_time
-        # The timestamp when the repair task ended. Unit: milliseconds.
+        # The end timestamp of the repair task, in milliseconds.
         self.fix_time = fix_time
         # The tag of the repaired image.
         self.new_tag = new_tag
@@ -158,13 +158,13 @@ class DescribeImageFixTaskResponseBodyBuildTasks(DaraModel):
         self.repo_namespace = repo_namespace
         # The status of the image repair task. Valid values:
         # 
-        # - **1**: Repairing
-        # - **2**: Repaired
-        # - **3**: Repair failed
+        # - **1**: Repairing.
+        # - **2**: Succeeded.
+        # - **3**: Failed.
         self.status = status
         # The type of the image repair task. The value is fixed as IMAGE_REPAIR, which indicates image repair.
         self.task_type = task_type
-        # The name of the vulnerability that was repaired.
+        # The name of the repaired vulnerability.
         self.vul_alias = vul_alias
 
     def validate(self):

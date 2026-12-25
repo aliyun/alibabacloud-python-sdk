@@ -17,29 +17,31 @@ class CreateRestoreJobRequest(DaraModel):
         uuid: str = None,
         vault_id: str = None,
     ):
-        # The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.
+        # The directories included in the recovered files. These directories are specified when the anti-ransomware protection policy is created and are the directories to be protected.
         # 
         # This parameter is required.
         self.includes = includes
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The hash value of the snapshot.
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+        # >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.snapshot_hash = snapshot_hash
         # The ID of the snapshot to be restored.
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+        # >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.snapshot_id = snapshot_id
         # The restoration version of the server data, which is the backup version.
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+        # >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.snapshot_version = snapshot_version
-        # The data source type. Valid values:
-        # * **ECS_FILE**: Backup snapshots of ECS files.
-        # * **File**: Backup snapshots of on-premises servers.
+        # The type of the data source. Valid values:
+        # * **ECS_FILE**: backup snapshots of ECS files
+        # * **File**: backup snapshots of local servers
         self.source_type = source_type
         # The restoration path.
         # 
@@ -50,7 +52,7 @@ class CreateRestoreJobRequest(DaraModel):
         # This parameter is required.
         self.uuid = uuid
         # The ID of the backup vault for the restoration task.
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+        # >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.vault_id = vault_id

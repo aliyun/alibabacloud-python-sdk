@@ -12,6 +12,7 @@ class DescribeWebLockFileEventsRequest(DaraModel):
         page_size: int = None,
         process_name: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         ts_begin: int = None,
         ts_end: int = None,
     ):
@@ -30,6 +31,7 @@ class DescribeWebLockFileEventsRequest(DaraModel):
         # 
         # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the names of assets.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The beginning of the time range to query. The value is a UNIX timestamp.
         self.ts_begin = ts_begin
         # The end of the time range to query. The value is a UNIX timestamp.
@@ -58,6 +60,9 @@ class DescribeWebLockFileEventsRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.ts_begin is not None:
             result['TsBegin'] = self.ts_begin
 
@@ -82,6 +87,9 @@ class DescribeWebLockFileEventsRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TsBegin') is not None:
             self.ts_begin = m.get('TsBegin')

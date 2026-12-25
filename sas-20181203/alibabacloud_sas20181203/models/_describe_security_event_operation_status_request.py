@@ -9,23 +9,24 @@ from darabonba.model import DaraModel
 class DescribeSecurityEventOperationStatusRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         security_event_ids: List[str] = None,
         source_ip: str = None,
         task_id: int = None,
     ):
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The IDs of the alert events.
-        # 
-        # >  You must specify at least one of the TaskId and SecurityEventIds parameters.
+        # The list of security alert event IDs.
+        # > Both TaskId and SecurityEventIds.N are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).
         # 
         # This parameter is required.
         self.security_event_ids = security_event_ids
-        # The source IP address of the request.
+        # The IP address of the access source.
         self.source_ip = source_ip
-        # The ID of the task that handles the alert events.
+        # The ID of the task that handles the security alert event. You can obtain the value by calling the [HandleSecurityEvents](~~HandleSecurityEvents~~) operation. The TaskId returned in the response is the value of this parameter.
         # 
-        # >  You must specify at least one of the TaskId and SecurityEventIds parameters.
+        # > Both TaskId and SecurityEventIds are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).
         # 
         # This parameter is required.
         self.task_id = task_id
@@ -38,6 +39,9 @@ class DescribeSecurityEventOperationStatusRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -54,6 +58,9 @@ class DescribeSecurityEventOperationStatusRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')
 

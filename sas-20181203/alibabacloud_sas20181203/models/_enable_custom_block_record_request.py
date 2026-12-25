@@ -9,6 +9,7 @@ class EnableCustomBlockRecordRequest(DaraModel):
         self,
         block_ip: str = None,
         bound: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
     ):
         # The IP address blocked to prevent brute-force attacks.
@@ -21,6 +22,7 @@ class EnableCustomBlockRecordRequest(DaraModel):
         # 
         # This parameter is required.
         self.bound = bound
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
 
     def validate(self):
@@ -37,6 +39,9 @@ class EnableCustomBlockRecordRequest(DaraModel):
         if self.bound is not None:
             result['Bound'] = self.bound
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -49,6 +54,9 @@ class EnableCustomBlockRecordRequest(DaraModel):
 
         if m.get('Bound') is not None:
             self.bound = m.get('Bound')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

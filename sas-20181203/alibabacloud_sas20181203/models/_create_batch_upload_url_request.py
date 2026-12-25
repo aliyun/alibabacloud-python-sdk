@@ -17,10 +17,12 @@ class CreateBatchUploadUrlRequest(DaraModel):
         # 
         # This parameter is required.
         self.md_5list = md_5list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The file type. Valid values:
         # 
-        # - **0**: Unknown file type.
+        # - **0**: unknown file type
         # 
         # This parameter is required.
         self.type = type

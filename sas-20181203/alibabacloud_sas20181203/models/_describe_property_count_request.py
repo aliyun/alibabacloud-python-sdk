@@ -7,24 +7,26 @@ from darabonba.model import DaraModel
 class DescribePropertyCountRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         type: str = None,
         uuid_list: str = None,
     ):
-        # The type of the asset fingerprints. Separate multiple types with commas (,). Valid values:
+        self.resource_directory_account_id = resource_directory_account_id
+        # The fingerprint type. Separate multiple values with commas. Valid values:
         # 
-        # *   **port**: port
-        # *   **process**: process
-        # *   **software**: software
-        # *   **user**: account
-        # *   **cron**: scheduled task
-        # *   **sca**: middleware
-        # *   **web**: website
-        # *   **database**: database
-        # *   **lkm**: kernel module
-        # *   **autorun**: startup item
-        # *   **web_server**: web service
+        # - **port**: Port.
+        # - **process**: Process.
+        # - **software**: Software.
+        # - **user**: Account.
+        # - **cron**: Scheduled task.
+        # - **sca**: Middleware.
+        # - **web**: Website.
+        # - **database**: Database.
+        # - **lkm**: Kernel module.
+        # - **autorun**: Startup item.
+        # - **web_server**: Web service.
         self.type = type
-        # The UUIDs of the assets. Separate multiple UUIDs with commas (,).
+        # The UUIDs of the assets to query. Separate multiple UUIDs with commas.
         self.uuid_list = uuid_list
 
     def validate(self):
@@ -35,6 +37,9 @@ class DescribePropertyCountRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -45,6 +50,9 @@ class DescribePropertyCountRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('Type') is not None:
             self.type = m.get('Type')
 

@@ -16,7 +16,7 @@ class DescribePropertyProcItemResponseBody(DaraModel):
     ):
         # The pagination information.
         self.page_info = page_info
-        # An array that consists of the processes returned.
+        # The process information.
         self.property_items = property_items
         # The ID of the request.
         self.request_id = request_id
@@ -70,9 +70,9 @@ class DescribePropertyProcItemResponseBodyPropertyItems(DaraModel):
         count: int = None,
         name: str = None,
     ):
-        # The number of servers on which the process runs.
+        # The number of servers that run the process.
         self.count = count
-        # The name of the process.
+        # The process name.
         self.name = name
 
     def validate(self):
@@ -109,13 +109,13 @@ class DescribePropertyProcItemResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of entries returned on the current page for a paging query.
         self.count = count
-        # The page number of the returned page.
+        # The current page number for a paging query.
         self.current_page = current_page
-        # The number of entries returned per page.
+        # The maximum number of entries to return per page for a paging query.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

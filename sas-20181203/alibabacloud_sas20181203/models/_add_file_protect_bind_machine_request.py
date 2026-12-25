@@ -20,6 +20,8 @@ class AddFileProtectBindMachineRequest(DaraModel):
         self.block_uuids = block_uuids
         # The list of servers for which the file protection feature is disabled.
         self.none_uuids = none_uuids
+        # The ID of member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

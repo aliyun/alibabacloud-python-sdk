@@ -13,7 +13,7 @@ class HandleMaliciousFilesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to determine the cause of the failure.
+        # The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
         self.code = code
         # The HTTP status code returned for the request.
         self.http_status_code = http_status_code

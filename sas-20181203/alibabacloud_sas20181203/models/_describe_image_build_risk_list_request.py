@@ -12,32 +12,31 @@ class DescribeImageBuildRiskListRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_level: str = None,
     ):
-        # The **rule name** or **category name** of the build risk. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the value. Valid values:
+        # The **rule name** or **category name** of the build risk. You can obtain the value by calling the [DescribeImageBuildRiskList](~~~~) operation. This parameter is optional.
         # - If **CriteriaType** is set to **RiskKeyName**, the value is the **rule name** of the build risk.
         # - If **CriteriaType** is set to **RiskClassName**, the value is the **category name** of the build risk.
         self.criteria = criteria
         # The query type of the build risk. Valid values:
-        # - **RiskKeyName**: build risk rule name.
-        # - **RiskClassName**: build risk category name.
+        # - **RiskKeyName**: the rule name of the build risk.
+        # - **RiskClassName**: the category name of the build risk.
         self.criteria_type = criteria_type
-        # The page number of the current page when paging is used. Default value: **1**.
+        # The page number of the current page in paging. Default value: **1**.
         self.current_page = current_page
-        # The language of the content in the request and response. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The maximum number of entries per page when paging is used. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-        # > Do not leave PageSize empty.
+        # The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+        # > Specify a value for PageSize.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The risk level. Valid values:
-        # 
-        # - **high**: High.
-        # 
-        # - **medium**: Medium.
-        # 
-        # - **low**: Low.
+        # - **high**: High risk.
+        # - **medium**: Medium risk.
+        # - **low**: Low risk.
         self.risk_level = risk_level
 
     def validate(self):
@@ -63,6 +62,9 @@ class DescribeImageBuildRiskListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.risk_level is not None:
             result['RiskLevel'] = self.risk_level
 
@@ -84,6 +86,9 @@ class DescribeImageBuildRiskListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevel') is not None:
             self.risk_level = m.get('RiskLevel')

@@ -30,14 +30,14 @@ class AddClientUserDefineRuleRequest(DaraModel):
     ):
         # The action type. Valid values:
         # 
-        # - **0**: Whitelist
-        # - **1**: Blacklist
+        # - **0**: Add to whitelist
+        # - **1**: Add to blacklist
         # 
         # This parameter is required.
         self.action_type = action_type
         # The command line.
         self.cmdline = cmdline
-        # The traffic direction for common IP rules (Type is 9). in indicates inbound traffic, and out indicates outbound traffic.
+        # The traffic direction for standard IP rules (Type 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.
         self.direction = direction
         # The domain name.
         self.domain = domain
@@ -51,7 +51,7 @@ class AddClientUserDefineRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The new file path after the file is renamed.
+        # The new file path for file renaming.
         self.new_file_path = new_file_path
         # The parent command line.
         self.parent_cmdline = parent_cmdline
@@ -62,7 +62,7 @@ class AddClientUserDefineRuleRequest(DaraModel):
         # - **windows**: Windows operating system. Supported rule types are 2, 3, 4, 5, 6, 7, 8, and 9.
         # - **all**: All operating systems. Supported rule types are 1 and 10.
         self.platform = platform
-        # The port number. **[Deprecated]**
+        # **[Deprecated]** The port number.
         self.port = port
         # The port number. Valid values: **1** to **65535**.
         self.port_str = port_str
@@ -72,24 +72,26 @@ class AddClientUserDefineRuleRequest(DaraModel):
         self.registry_content = registry_content
         # The registry key.
         self.registry_key = registry_key
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:
+        # Specifies whether machines are automatically added to the rule. Default value: add. Valid values:
         # 
         # - **add**: Added by default.
         # - **del**: Not added by default.
         self.target_default = target_default
-        # The type of the rule. Valid values:
+        # The rule type. Valid values:
         # 
-        # - **1**: Process hash
-        # - **2**: Command line
-        # - **3**: Process network
-        # - **4**: File read and write
-        # - **5**: Registry operation
-        # - **6**: Dynamic-link library loading
-        # - **7**: File renaming
-        # - **8**: Network domain name
-        # - **9**: Network IP address
-        # - **10**: File path
+        # - **1**: Process hash.
+        # - **2**: Command line.
+        # - **3**: Process network.
+        # - **4**: File read and write.
+        # - **5**: Registry operation.
+        # - **6**: Dynamic-link library loading.
+        # - **7**: File renaming.
+        # - **8**: Network domain name.
+        # - **9**: Network IP address.
+        # - **10**: File path.
         # 
         # This parameter is required.
         self.type = type

@@ -13,6 +13,7 @@ class DescribeImageSensitiveFileByKeyRequest(DaraModel):
         image_uuid: str = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         scan_range: List[str] = None,
         sensitive_file_key: str = None,
     ):
@@ -29,6 +30,7 @@ class DescribeImageSensitiveFileByKeyRequest(DaraModel):
         self.lang = lang
         # The maximum number of entries to return on each page during paging in a paged query. Default value: **20**.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The scan scope. Valid values:
         # - **image**: image
         # - **container**: container
@@ -168,6 +170,9 @@ class DescribeImageSensitiveFileByKeyRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.scan_range is not None:
             result['ScanRange'] = self.scan_range
 
@@ -189,6 +194,9 @@ class DescribeImageSensitiveFileByKeyRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ScanRange') is not None:
             self.scan_range = m.get('ScanRange')

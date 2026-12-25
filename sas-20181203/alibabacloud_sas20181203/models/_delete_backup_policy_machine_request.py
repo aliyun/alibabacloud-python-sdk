@@ -16,25 +16,27 @@ class DeleteBackupPolicyMachineRequest(DaraModel):
         uuid_list: List[str] = None,
     ):
         # The ID of the anti-ransomware backup policy.
-        # > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+        # > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain the value of this parameter.
         # 
         # This parameter is required.
         self.policy_id = policy_id
         # The version of the policy. Valid values:
         # - **1.0.0**
         # - **2.0.0**
-        # > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+        # > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain the value of this parameter.
         # 
         # This parameter is required.
         self.policy_version = policy_version
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The UUID of the server protected by the anti-ransomware backup policy.
         # 
-        # > Either UuidList or UUID must be specified.
+        # > `UuidList` and `UUID` cannot both be empty.
         self.uuid = uuid
-        # The list of UUIDs of the servers protected by the anti-ransomware backup policy.
+        # The UUIDs of the servers protected by the anti-ransomware backup policy.
         # 
-        # > Either UuidList or UUID must be specified.
+        # > `UuidList` and `UUID` cannot both be empty.
         self.uuid_list = uuid_list
 
     def validate(self):

@@ -25,6 +25,7 @@ class DescribeImageListWithBaselineNameRequest(DaraModel):
         repo_instance_id: str = None,
         repo_name: str = None,
         repo_namespace: str = None,
+        resource_directory_account_id: int = None,
         scan_range: List[str] = None,
     ):
         # The name of the image baseline check result.
@@ -43,7 +44,7 @@ class DescribeImageListWithBaselineNameRequest(DaraModel):
         # The query type for the baseline. Valid values:
         # 
         # - **BaselineNameAlias**: baseline name
-        # - **BaselineClassAlias**: baseline classification
+        # - **BaselineClassAlias**: baseline category
         self.criteria_type = criteria_type
         # The page number of the page to return. Default value: **1**.
         self.current_page = current_page
@@ -58,7 +59,7 @@ class DescribeImageListWithBaselineNameRequest(DaraModel):
         self.lang = lang
         # The namespace.
         self.namespace = namespace
-        # The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page during paging.
+        # The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page for paging.
         self.page_size = page_size
         # The pod.
         self.pod = pod
@@ -68,7 +69,8 @@ class DescribeImageListWithBaselineNameRequest(DaraModel):
         self.repo_name = repo_name
         # The namespace of the image repository.
         self.repo_namespace = repo_namespace
-        # The collection of scan ranges.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The scan scopes.
         self.scan_range = scan_range
 
     def validate(self):
@@ -127,6 +129,9 @@ class DescribeImageListWithBaselineNameRequest(DaraModel):
         if self.repo_namespace is not None:
             result['RepoNamespace'] = self.repo_namespace
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.scan_range is not None:
             result['ScanRange'] = self.scan_range
 
@@ -181,6 +186,9 @@ class DescribeImageListWithBaselineNameRequest(DaraModel):
 
         if m.get('RepoNamespace') is not None:
             self.repo_namespace = m.get('RepoNamespace')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ScanRange') is not None:
             self.scan_range = m.get('ScanRange')

@@ -10,6 +10,7 @@ class ListOssScanConfigRequest(DaraModel):
         current_page: int = None,
         name: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         source: str = None,
     ):
         # The current page number for the paging query.
@@ -18,6 +19,7 @@ class ListOssScanConfigRequest(DaraModel):
         self.name = name
         # The number of entries per page for the paging query.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The business source. Valid values:
         # - **OSS**: OSS.
         # - **NAS**: NAS.
@@ -40,6 +42,9 @@ class ListOssScanConfigRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -55,6 +60,9 @@ class ListOssScanConfigRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

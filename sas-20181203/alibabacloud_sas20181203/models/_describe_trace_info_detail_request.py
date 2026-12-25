@@ -10,6 +10,7 @@ class DescribeTraceInfoDetailRequest(DaraModel):
         from_: str = None,
         incident_time: int = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         type: str = None,
         uuid: str = None,
@@ -25,6 +26,7 @@ class DescribeTraceInfoDetailRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
         self.source_ip = source_ip
         # The type of the vertex. For alerts, the value is fixed as **SAS_INCIDENT**.
@@ -57,6 +59,9 @@ class DescribeTraceInfoDetailRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -81,6 +86,9 @@ class DescribeTraceInfoDetailRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

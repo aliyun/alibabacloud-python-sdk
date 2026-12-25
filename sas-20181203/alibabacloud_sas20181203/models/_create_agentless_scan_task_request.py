@@ -29,22 +29,24 @@ class CreateAgentlessScanTaskRequest(DaraModel):
         self.auto_delete_days = auto_delete_days
         # The idempotency key.
         self.client_token = client_token
-        # The source of the API call. This parameter is used to collect statistics on the number of scan tasks and the amount of scanned data by source. If this parameter is not specified, it is left empty.
+        # The source of the API call, which is used to collect statistics on the number of scan tasks and the amount of scanned data by source. If this parameter is not specified, it is left empty.
         self.from_ = from_
         # The region ID. This parameter is usually automatically populated by the gateway.
         self.region_id = region_id
         # Specifies whether to enable the cost-saving mode. Valid values:
         # 
-        # - **true**: Enable.
-        # - **false**: Disable.
+        # - **true**: Enables the cost-saving mode.
+        # - **false**: Disables the cost-saving mode.
         self.release_after_scan = release_after_scan
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The region ID of the resource to be detected, such as cn-hangzhou.
+        # The region ID of the resource to be scanned, such as cn-hangzhou.
         self.resource_region_id = resource_region_id
-        # Specifies whether to detect data cloud disks. Valid values:
+        # Specifies whether to scan data cloud disks. Valid values:
         # 
-        # - **true**: Yes.
-        # - **false**: No.
+        # - **true**: Scans data cloud disks.
+        # - **false**: Does not scan data cloud disks.
         self.scan_data_disk = scan_data_disk
         # The target type. Valid values:
         # 
@@ -57,7 +59,7 @@ class CreateAgentlessScanTaskRequest(DaraModel):
         self.target_type = target_type
         # The list of targets for image security remediation. Each target specifies the source image, the region, the name of the remediated image, and the identifiers of the vulnerabilities to be remediated.
         self.targets = targets
-        # The UUIDs of the assets to be detected.
+        # Specifies the UUIDs of the assets to be scanned.
         # 
         # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
         self.uuid_list = uuid_list
@@ -173,7 +175,7 @@ class CreateAgentlessScanTaskRequestTargets(DaraModel):
         self.output_image_name = output_image_name
         # The region ID of the source image to be remediated, such as cn-hangzhou.
         self.region_id = region_id
-        # The list of vulnerability identifiers to be remediated in this task. You must specify at least one vulnerability identifier. The identifiers cannot be empty or duplicate.
+        # The list of vulnerability identifiers to be remediated in this task. You must specify at least one vulnerability identifier, and the identifiers cannot be empty or duplicate.
         self.vulnerability_ids = vulnerability_ids
 
     def validate(self):

@@ -10,6 +10,7 @@ class DescribeVpcHoneyPotListRequest(DaraModel):
         current_page: int = None,
         honey_pot_existence: bool = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         vpc_id: str = None,
         vpc_name: str = None,
         vpc_region_id: str = None,
@@ -23,6 +24,7 @@ class DescribeVpcHoneyPotListRequest(DaraModel):
         # Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
         # > Specify a value for PageSize.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The ID of the VPC where the honeypot instance resides.
         # > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID.
         self.vpc_id = vpc_id
@@ -50,6 +52,9 @@ class DescribeVpcHoneyPotListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.vpc_id is not None:
             result['VpcId'] = self.vpc_id
 
@@ -71,6 +76,9 @@ class DescribeVpcHoneyPotListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('VpcId') is not None:
             self.vpc_id = m.get('VpcId')

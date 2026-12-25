@@ -20,13 +20,13 @@ class DescribeImageEventOperationConditionResponseBody(DaraModel):
         self.code = code
         # The returned data.
         self.data = data
-        # The returned message.
+        # The message returned by the request.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values:
-        # - **true**: The call is successful.
-        # - **false**: The call fails.
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):
@@ -87,7 +87,7 @@ class DescribeImageEventOperationConditionResponseBodyData(DaraModel):
         self.event_type = event_type
         # The list of operations.
         self.operations = operations
-        # The rule scope.
+        # The rule scopes.
         self.scenarios = scenarios
 
     def validate(self):
@@ -198,7 +198,7 @@ class DescribeImageEventOperationConditionResponseBodyDataOperationsConditions(D
         self.condition_key = condition_key
         # The condition name.
         self.condition_name = condition_name
-        # The match type.
+        # The match types.
         self.supported_mis_type = supported_mis_type
 
     def validate(self):
