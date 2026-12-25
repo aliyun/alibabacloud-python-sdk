@@ -59,21 +59,19 @@ class CreateApplicationShrinkRequest(DaraModel):
     ):
         # The ID of the associated existing model operator instance. This parameter takes effect only when ApplicationType is set to polarclaw.
         self.aidbcluster_id = aidbcluster_id
-        # The AgenticDB branch specifications.
+        # The specifications of the AgenticDB branch.
         self.agentic_dbbranch_spec_shrink = agentic_dbbranch_spec_shrink
-        # The AgenticDB cluster ID.
+        # The ID of the AgenticDB cluster.
         self.agentic_dbcluster_id = agentic_dbcluster_id
-        # The application type. Valid values:
-        # 
-        # - supabase: Create a managed Supabase application.
-        # - raycluster: Create a managed Ray Cluster application.
-        # - polarclaw: Create a managed PolarClaw application.
-        # - mem0: Create a memory service application. The ApplicationId of this type of application can be used for CreateApplicationPrompt. When creating the application, you must also configure the VPC, security group, and model or instance parameters as required.
+        # The type of the application. Valid values:
+        # - supabase: Specify this value to create a managed Supabase application.
+        # - raycluster: Specify this value to create a managed Ray Cluster application.
+        # - polarclaw: Specify this value to create a managed PolarClaw application.
+        # - mem0: Creates a memory service application. The ApplicationId of this application type can be used in CreateApplicationPrompt. When you create this application, you must also configure the VPC, security group, and model or instance parameters as required.
         # 
         # This parameter is required.
         self.application_type = application_type
         # The CPU architecture. Valid values:
-        # 
         # - x86
         # 
         # This parameter is required.
@@ -82,48 +80,48 @@ class CreateApplicationShrinkRequest(DaraModel):
         self.auth_provider = auth_provider
         # The authentication provider configuration.
         self.auth_provider_config = auth_provider_config
-        # Specifies whether an EIP is automatically created and attached.
+        # Specifies whether an elastic IP address (EIP) is automatically created and attached.
         self.auto_allocate_public_eip = auto_allocate_public_eip
-        # Specifies whether to automatically create a PolarLakebase cold storage instance. Valid values:
-        # * false (default): Do not automatically create.
-        # * true: Automatically create.
+        # Specifies whether to enable automatic creation of a Polarlakebase Cold Storage Edition instance. Valid values:
+        # * false: The instance is not automatically created. This is the default value.
+        # * true: The instance is automatically created.
         self.auto_create_polar_fs = auto_create_polar_fs
         # Specifies whether to enable auto-renewal.
         self.auto_renew = auto_renew
-        # Specifies whether to automatically use a coupon. Valid values:
-        # - true (default): Use a coupon.
-        # - false: Do not use a coupon.
+        # Specifies whether to automatically use coupons. Valid values:
+        # - true: Uses coupons. This is the default value.
+        # - false: Does not use coupons.
         self.auto_use_coupon = auto_use_coupon
         # The list of custom application subcomponents.
         self.components_shrink = components_shrink
-        # The ID of the PolarDB instance that the application depends on.
+        # The ID of the PolarDB instance on which the application depends.
         self.dbcluster_id = dbcluster_id
         # The description or remark of the application.
         self.description = description
-        # The expected list of DNAT entries for NAT mapping. Specify this parameter together with VpcNatGatewayId. This parameter can be left empty, which indicates that no DNAT entries are created.
+        # The expected list of DNAT entries for NAT mapping. This parameter must be specified together with VpcNatGatewayId. It can be left empty, which indicates that no DNAT entries are created.
         self.dnat_entries_shrink = dnat_entries_shrink
-        # The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. Specify this parameter together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.
+        # The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. This parameter must be specified together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.
         self.dnat_ip_address = dnat_ip_address
-        # Specifies whether to perform a dry run. Default value: `false`. If you set this parameter to `true`, only parameter and resource validation is performed, and no resources are actually created.
+        # Specifies whether to perform a dry run. Default value: `false`. If you set this parameter to `true`, the system only checks the parameters and resources without actually creating the resources.
         self.dry_run = dry_run
         # The list of custom service endpoints. By default, a VPC endpoint is created.
         self.endpoints_shrink = endpoints_shrink
-        # The required parameters for the knowledge application.
+        # The specification for knowledge applications. This parameter is required.
         self.knowledge_application_spec_shrink = knowledge_application_spec_shrink
-        # The required parameters for the mem0 application.
+        # The specification for mem0 applications. This parameter is required.
         self.mem_application_spec_shrink = mem_application_spec_shrink
-        # The API of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+        # The model API. This parameter takes effect only when ApplicationType is set to polarclaw.
         self.model_api = model_api
-        # The API key of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+        # The model API key. This parameter takes effect only when ApplicationType is set to polarclaw.
         self.model_api_key = model_api_key
-        # The base URL of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+        # The model endpoint. This parameter takes effect only when ApplicationType is set to polarclaw.
         self.model_base_url = model_base_url
-        # The source of the model. Valid values:
-        # - bailian: Model Studio models.
-        # - custom: Custom models.
-        # - maas: PolarDB model operator.
+        # The model source. Valid values:
+        # * bailian: Model Studio models.
+        # * custom: Custom models.
+        # * maas: PolarDB model operators.
         self.model_from = model_from
-        # The name of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+        # The model name. This parameter takes effect only when ApplicationType is set to polarclaw.
         self.model_name = model_name
         # The list of parameters.
         self.parameters_shrink = parameters_shrink
@@ -131,9 +129,9 @@ class CreateApplicationShrinkRequest(DaraModel):
         self.pay_type = pay_type
         # The subscription period unit.
         self.period = period
-        # The instance ID of the PolarLakebase cold storage or high-performance instance. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.
+        # The instance ID of the Polarlakebase Cold Storage Edition or High-performance Edition. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.
         # 
-        # This parameter is supported only for the following applications:
+        # Currently, this parameter is supported only for the following applications:
         # - supabase
         # - raycluster
         self.polar_fsinstance_id = polar_fsinstance_id
@@ -141,9 +139,9 @@ class CreateApplicationShrinkRequest(DaraModel):
         self.promotion_code = promotion_code
         # The region ID. Default value: the region of the instance.
         self.region_id = region_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The ID of the security group.
+        # The security group ID.
         self.security_group_id = security_group_id
         # The name of the IP address whitelist group. Default value: `default`.
         self.security_iparray_name = security_iparray_name
@@ -151,23 +149,23 @@ class CreateApplicationShrinkRequest(DaraModel):
         self.security_iplist = security_iplist
         # The type of the IP address.
         self.security_iptype = security_iptype
-        # Specifies whether to apply for the use of model space. This parameter takes effect only for Mem0 applications. The final admission is determined by the server.
+        # Specifies whether to apply for access to the model space. This parameter currently takes effect only for Mem0. The final admission is determined by the server.
         self.should_use_model_space = should_use_model_space
-        # The skill template ID.
+        # The ID of the skill template.
         self.skill_template_id = skill_template_id
-        # The list of application storages.
+        # The list of storage resources for the application.
         self.storages_shrink = storages_shrink
         # The tag.
         self.tag = tag
         # The target version.
         self.target_version = target_version
-        # The subscription period.
+        # The subscription duration.
         self.used_time = used_time
-        # The vSwitch ID. Default value: the vSwitch in the primary zone of the instance.
+        # The vSwitch ID. Default value: the current vSwitch in the primary zone of the instance.
         self.v_switch_id = v_switch_id
-        # The VPC ID.
+        # The ID of the virtual private cloud (VPC).
         self.vpc_id = vpc_id
-        # The NAT gateway ID of the customer-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, use the private network type (intranet), and be in the active state.
+        # The VPC NAT gateway ID of the customer-managed NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The gateway must be in the same VPC as the application, use the private network type, and be active.
         self.vpc_nat_gateway_id = vpc_nat_gateway_id
         # The zone ID. Default value: the primary zone of the instance.
         self.zone_id = zone_id

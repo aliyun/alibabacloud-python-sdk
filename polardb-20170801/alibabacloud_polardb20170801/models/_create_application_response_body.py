@@ -13,6 +13,7 @@ class CreateApplicationResponseBody(DaraModel):
         application_id: str = None,
         components: List[main_models.CreateApplicationResponseBodyComponents] = None,
         description: str = None,
+        model_space_name: str = None,
         order_id: str = None,
         request_id: str = None,
         resource_available: bool = None,
@@ -25,15 +26,17 @@ class CreateApplicationResponseBody(DaraModel):
         self.components = components
         # The application description.
         self.description = description
+        # The name of the model space. This parameter is returned when the model space is formally created and used.
+        self.model_space_name = model_space_name
         # The generated order ID.
         self.order_id = order_id
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the resources are sufficient. This parameter is returned only when `DryRun` is set to `true`.
+        # Indicates whether the resources are sufficient. This parameter is returned only when DryRun is set to true.
         self.resource_available = resource_available
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # Indicates whether the model space is used. This parameter is returned when DryRun is set to true.
+        # Indicates whether the model space is used. This parameter is returned during a dry run.
         self.use_model_space = use_model_space
 
     def validate(self):
@@ -57,6 +60,9 @@ class CreateApplicationResponseBody(DaraModel):
 
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.model_space_name is not None:
+            result['ModelSpaceName'] = self.model_space_name
 
         if self.order_id is not None:
             result['OrderId'] = self.order_id
@@ -88,6 +94,9 @@ class CreateApplicationResponseBody(DaraModel):
 
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('ModelSpaceName') is not None:
+            self.model_space_name = m.get('ModelSpaceName')
 
         if m.get('OrderId') is not None:
             self.order_id = m.get('OrderId')

@@ -59,21 +59,19 @@ class CreateApplicationRequest(DaraModel):
     ):
         # The ID of the associated existing model operator instance. This parameter takes effect only when ApplicationType is set to polarclaw.
         self.aidbcluster_id = aidbcluster_id
-        # The AgenticDB branch specifications.
+        # The specifications of the AgenticDB branch.
         self.agentic_dbbranch_spec = agentic_dbbranch_spec
-        # The AgenticDB cluster ID.
+        # The ID of the AgenticDB cluster.
         self.agentic_dbcluster_id = agentic_dbcluster_id
-        # The application type. Valid values:
-        # 
-        # - supabase: Create a managed Supabase application.
-        # - raycluster: Create a managed Ray Cluster application.
-        # - polarclaw: Create a managed PolarClaw application.
-        # - mem0: Create a memory service application. The ApplicationId of this type of application can be used for CreateApplicationPrompt. When creating the application, you must also configure the VPC, security group, and model or instance parameters as required.
+        # The type of the application. Valid values:
+        # - supabase: Specify this value to create a managed Supabase application.
+        # - raycluster: Specify this value to create a managed Ray Cluster application.
+        # - polarclaw: Specify this value to create a managed PolarClaw application.
+        # - mem0: Creates a memory service application. The ApplicationId of this application type can be used in CreateApplicationPrompt. When you create this application, you must also configure the VPC, security group, and model or instance parameters as required.
         # 
         # This parameter is required.
         self.application_type = application_type
         # The CPU architecture. Valid values:
-        # 
         # - x86
         # 
         # This parameter is required.
@@ -82,48 +80,48 @@ class CreateApplicationRequest(DaraModel):
         self.auth_provider = auth_provider
         # The authentication provider configuration.
         self.auth_provider_config = auth_provider_config
-        # Specifies whether an EIP is automatically created and attached.
+        # Specifies whether an elastic IP address (EIP) is automatically created and attached.
         self.auto_allocate_public_eip = auto_allocate_public_eip
-        # Specifies whether to automatically create a PolarLakebase cold storage instance. Valid values:
-        # * false (default): Do not automatically create.
-        # * true: Automatically create.
+        # Specifies whether to enable automatic creation of a Polarlakebase Cold Storage Edition instance. Valid values:
+        # * false: The instance is not automatically created. This is the default value.
+        # * true: The instance is automatically created.
         self.auto_create_polar_fs = auto_create_polar_fs
         # Specifies whether to enable auto-renewal.
         self.auto_renew = auto_renew
-        # Specifies whether to automatically use a coupon. Valid values:
-        # - true (default): Use a coupon.
-        # - false: Do not use a coupon.
+        # Specifies whether to automatically use coupons. Valid values:
+        # - true: Uses coupons. This is the default value.
+        # - false: Does not use coupons.
         self.auto_use_coupon = auto_use_coupon
         # The list of custom application subcomponents.
         self.components = components
-        # The ID of the PolarDB instance that the application depends on.
+        # The ID of the PolarDB instance on which the application depends.
         self.dbcluster_id = dbcluster_id
         # The description or remark of the application.
         self.description = description
-        # The expected list of DNAT entries for NAT mapping. Specify this parameter together with VpcNatGatewayId. This parameter can be left empty, which indicates that no DNAT entries are created.
+        # The expected list of DNAT entries for NAT mapping. This parameter must be specified together with VpcNatGatewayId. It can be left empty, which indicates that no DNAT entries are created.
         self.dnat_entries = dnat_entries
-        # The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. Specify this parameter together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.
+        # The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. This parameter must be specified together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.
         self.dnat_ip_address = dnat_ip_address
-        # Specifies whether to perform a dry run. Default value: `false`. If you set this parameter to `true`, only parameter and resource validation is performed, and no resources are actually created.
+        # Specifies whether to perform a dry run. Default value: `false`. If you set this parameter to `true`, the system only checks the parameters and resources without actually creating the resources.
         self.dry_run = dry_run
         # The list of custom service endpoints. By default, a VPC endpoint is created.
         self.endpoints = endpoints
-        # The required parameters for the knowledge application.
+        # The specification for knowledge applications. This parameter is required.
         self.knowledge_application_spec = knowledge_application_spec
-        # The required parameters for the mem0 application.
+        # The specification for mem0 applications. This parameter is required.
         self.mem_application_spec = mem_application_spec
-        # The API of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+        # The model API. This parameter takes effect only when ApplicationType is set to polarclaw.
         self.model_api = model_api
-        # The API key of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+        # The model API key. This parameter takes effect only when ApplicationType is set to polarclaw.
         self.model_api_key = model_api_key
-        # The base URL of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+        # The model endpoint. This parameter takes effect only when ApplicationType is set to polarclaw.
         self.model_base_url = model_base_url
-        # The source of the model. Valid values:
-        # - bailian: Model Studio models.
-        # - custom: Custom models.
-        # - maas: PolarDB model operator.
+        # The model source. Valid values:
+        # * bailian: Model Studio models.
+        # * custom: Custom models.
+        # * maas: PolarDB model operators.
         self.model_from = model_from
-        # The name of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+        # The model name. This parameter takes effect only when ApplicationType is set to polarclaw.
         self.model_name = model_name
         # The list of parameters.
         self.parameters = parameters
@@ -131,9 +129,9 @@ class CreateApplicationRequest(DaraModel):
         self.pay_type = pay_type
         # The subscription period unit.
         self.period = period
-        # The instance ID of the PolarLakebase cold storage or high-performance instance. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.
+        # The instance ID of the Polarlakebase Cold Storage Edition or High-performance Edition. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.
         # 
-        # This parameter is supported only for the following applications:
+        # Currently, this parameter is supported only for the following applications:
         # - supabase
         # - raycluster
         self.polar_fsinstance_id = polar_fsinstance_id
@@ -141,9 +139,9 @@ class CreateApplicationRequest(DaraModel):
         self.promotion_code = promotion_code
         # The region ID. Default value: the region of the instance.
         self.region_id = region_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The ID of the security group.
+        # The security group ID.
         self.security_group_id = security_group_id
         # The name of the IP address whitelist group. Default value: `default`.
         self.security_iparray_name = security_iparray_name
@@ -151,23 +149,23 @@ class CreateApplicationRequest(DaraModel):
         self.security_iplist = security_iplist
         # The type of the IP address.
         self.security_iptype = security_iptype
-        # Specifies whether to apply for the use of model space. This parameter takes effect only for Mem0 applications. The final admission is determined by the server.
+        # Specifies whether to apply for access to the model space. This parameter currently takes effect only for Mem0. The final admission is determined by the server.
         self.should_use_model_space = should_use_model_space
-        # The skill template ID.
+        # The ID of the skill template.
         self.skill_template_id = skill_template_id
-        # The list of application storages.
+        # The list of storage resources for the application.
         self.storages = storages
         # The tag.
         self.tag = tag
         # The target version.
         self.target_version = target_version
-        # The subscription period.
+        # The subscription duration.
         self.used_time = used_time
-        # The vSwitch ID. Default value: the vSwitch in the primary zone of the instance.
+        # The vSwitch ID. Default value: the current vSwitch in the primary zone of the instance.
         self.v_switch_id = v_switch_id
-        # The VPC ID.
+        # The ID of the virtual private cloud (VPC).
         self.vpc_id = vpc_id
-        # The NAT gateway ID of the customer-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, use the private network type (intranet), and be in the active state.
+        # The VPC NAT gateway ID of the customer-managed NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The gateway must be in the same VPC as the application, use the private network type, and be active.
         self.vpc_nat_gateway_id = vpc_nat_gateway_id
         # The zone ID. Default value: the primary zone of the instance.
         self.zone_id = zone_id
@@ -573,21 +571,21 @@ class CreateApplicationRequestStorages(DaraModel):
         storage_performance_level: str = None,
         storage_type: str = None,
     ):
-        # The mount path in the container.
+        # The mount path inside the container.
         self.container_mount_path = container_mount_path
-        # The storage endpoint ID.
+        # The ID of the storage endpoint.
         self.endpoint_id = endpoint_id
-        # The storage mount path.
+        # The mount path of the storage.
         self.mount_path = mount_path
         # The storage capacity.
         self.storage_capacity = storage_capacity
-        # The storage access endpoint.
+        # The access endpoint of the storage.
         self.storage_endpoint = storage_endpoint
-        # The storage instance ID.
+        # The ID of the storage instance.
         self.storage_instance_id = storage_instance_id
         # The storage performance level.
         self.storage_performance_level = storage_performance_level
-        # The storage type.
+        # The type of the storage.
         self.storage_type = storage_type
 
     def validate(self):
@@ -658,9 +656,9 @@ class CreateApplicationRequestParameters(DaraModel):
         parameter_name: str = None,
         parameter_value: str = None,
     ):
-        # The parameter name.
+        # The name of the parameter.
         self.parameter_name = parameter_name
-        # The parameter value.
+        # The value of the parameter.
         self.parameter_value = parameter_value
 
     def validate(self):
@@ -712,7 +710,7 @@ class CreateApplicationRequestMemApplicationSpec(DaraModel):
         visual_llm_modalities: List[str] = None,
         visual_llm_model: str = None,
     ):
-        # The name of the database.
+        # The database name.
         self.db_name = db_name
         # The password.
         self.db_password = db_password
@@ -724,7 +722,7 @@ class CreateApplicationRequestMemApplicationSpec(DaraModel):
         self.embedder_model_dimension = embedder_model_dimension
         # The graph LLM model.
         self.graph_llm_model = graph_llm_model
-        # The name of the LLM model, such as qwen3-max. This parameter is required for mem0 applications.
+        # The name of the large language model (LLM), such as qwen3-max. This parameter is required for mem0 applications.
         self.llm_model = llm_model
         # The memory type, such as multimodal.
         self.memory_type = memory_type
@@ -736,17 +734,17 @@ class CreateApplicationRequestMemApplicationSpec(DaraModel):
         self.polar_aillm_instance_id = polar_aillm_instance_id
         # The instance ID of the PolarAI reranker model.
         self.polar_aireranker_instance_id = polar_aireranker_instance_id
-        # The name of the project, which corresponds to the schema used to store project data in the database.
+        # The project name, which corresponds to the database schema that stores project data.
         self.project_name = project_name
         # The name of the reranker model, such as qwen3-rerank. This parameter is required for mem0 applications.
         self.reranker_model = reranker_model
-        # The number of table shards.
+        # The number of shards.
         self.shard = shard
         # The name of the visual embedder model.
         self.visual_embedder_model = visual_embedder_model
-        # The vector dimensions of the visual embedder model.
+        # The vector dimensions of the visual embedder.
         self.visual_embedder_model_dimension = visual_embedder_model_dimension
-        # The list of visual LLM modalities, such as image.
+        # The list of modalities supported by the visual LLM, such as image.
         self.visual_llm_modalities = visual_llm_modalities
         # The name of the visual LLM model.
         self.visual_llm_model = visual_llm_model
@@ -890,11 +888,11 @@ class CreateApplicationRequestKnowledgeApplicationSpec(DaraModel):
         polar_aireranker_instance_id: str = None,
         polar_aivl_instance_id: str = None,
     ):
-        # The password for the dashboard.
+        # The dashboard password.
         self.dashboard_password = dashboard_password
         # The password.
         self.db_password = db_password
-        # The name of the LLM model, such as qwen3-max. This parameter is required for knowledge applications.
+        # The name of the large language model (LLM), such as qwen3-max. This parameter is required for knowledge applications.
         self.llm_model = llm_model
         # The instance ID of the PolarAI embedding model.
         self.polar_aiembedder_instance_id = polar_aiembedder_instance_id
@@ -969,7 +967,7 @@ class CreateApplicationRequestEndpoints(DaraModel):
     ):
         # The description of the service endpoint.
         self.description = description
-        # The service endpoint type. Set the value to Primary.
+        # The type of the service endpoint. Set the value to Primary.
         self.endpoint_type = endpoint_type
 
     def validate(self):
@@ -1004,7 +1002,7 @@ class CreateApplicationRequestDnatEntries(DaraModel):
         front_port: int = None,
         port_name: str = None,
     ):
-        # The frontend port. This parameter is optional. By default, the system automatically assigns a port and avoids ports already occupied by the gateway. You can query the assigned port by calling the DescribeApplicationAttribute operation.
+        # The frontend port. This parameter is optional. By default, the control plane automatically assigns a port, avoiding ports already occupied by the gateway. You can query the assignment result by calling the DescribeApplicationAttribute operation.
         self.front_port = front_port
         # The port name. Valid values: webui, hermesagent, dashboard, and ssh.
         self.port_name = port_name
@@ -1051,36 +1049,31 @@ class CreateApplicationRequestComponents(DaraModel):
     ):
         # The specifications of the application subcomponent.
         self.component_class = component_class
-        # The maximum number of application subcomponents of the same specifications. Default value: the value of ComponentReplica.
-        # 
-        # This parameter is supported only for raycluster.
+        # The maximum number of replicas for the application subcomponent of the same specifications. Default value: the value of ComponentReplica.
+        # - This parameter is supported only for raycluster.
         self.component_max_replica = component_max_replica
         # The number of replicas for the application subcomponent. Default value: 1.
         self.component_replica = component_replica
         # The type of the application subcomponent.
-        # 
         # Valid values for supabase:
-        # 
         # - gateway
         # - backend
-        # 
         # Valid values for raycluster:
-        # 
         # - head
         # - worker
         # - gpuworker
         self.component_type = component_type
-        # The maximum number of instances for component scaling.
+        # The upper limit for component scaling.
         self.scale_max = scale_max
-        # The minimum number of instances for component scaling.
+        # The lower limit for component scaling.
         self.scale_min = scale_min
-        # The security groups of the application subcomponent. Separate multiple security group IDs with commas (,).
+        # The security groups for the application subcomponent. Separate multiple security group IDs with commas (,).
         self.security_groups = security_groups
         # The name of the IP address whitelist group for the application subcomponent. Default value: default.
         self.security_iparray_name = security_iparray_name
-        # The IP addresses in the whitelist of the application subcomponent. Separate multiple IP addresses with commas (,).
+        # The IP addresses in the whitelist for the application subcomponent. Separate multiple IP addresses with commas (,).
         self.security_iplist = security_iplist
-        # The type of the IP addresses in the whitelist of the application subcomponent. Default value: ipv4.
+        # The type of the IP addresses in the whitelist for the application subcomponent. Default value: ipv4.
         self.security_iptype = security_iptype
 
     def validate(self):
@@ -1167,17 +1160,17 @@ class CreateApplicationRequestAgenticDBBranchSpec(DaraModel):
         project_id: str = None,
         tenant_id: str = None,
     ):
-        # The AgenticDB branch ID.
+        # The ID of the AgenticDB branch.
         self.branch_id = branch_id
-        # The AgenticDB cluster ID.
+        # The ID of the AgenticDB cluster.
         self.dbcluster_id = dbcluster_id
-        # The source application ID.
+        # The ID of the source application.
         self.fork_from_application_id = fork_from_application_id
         # Specifies whether to create the application based on a specified AgenticDB branch.
         self.fork_from_branch = fork_from_branch
-        # The AgenticDB project ID.
+        # The ID of the AgenticDB project.
         self.project_id = project_id
-        # The AgenticDB tenant ID.
+        # The ID of the AgenticDB tenant.
         self.tenant_id = tenant_id
 
     def validate(self):
