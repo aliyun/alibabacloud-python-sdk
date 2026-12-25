@@ -1,3 +1,6 @@
+2026-12-25 Version: 2.0.1
+- Generated python 2018-05-11 for sgw.
+
 2026-12-25 Version: 2.0.0
 - Support API DescribeGatewaySMBClients.
 - Support API DescribeGatewaySMBSecurityStrategy.
