@@ -13,7 +13,7 @@ class ValidateResponseRuleResponseBody(DaraModel):
         data: main_models.ValidateResponseRuleResponseBodyData = None,
         request_id: str = None,
     ):
-        # The simulation statistics and itemized results.
+        # The simulation statistics and individual results.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -67,11 +67,11 @@ class ValidateResponseRuleResponseBodyData(DaraModel):
         sources: List[main_models.ValidateResponseRuleResponseBodyDataSources] = None,
         unknown_count: int = None,
     ):
-        # The hash of the rule configuration before temporary adjustments. This field can be empty when simulating a new rule.
+        # The hash of the rule configuration before temporary adjustments. This parameter can be empty when you simulate a new rule.
         self.base_content_hash = base_content_hash
-        # The time when the source snapshot was read. The value is a UNIX timestamp in milliseconds.
+        # The time when the source snapshot is read. The value is a UNIX timestamp in milliseconds.
         self.captured_at = captured_at
-        # The hash of the rule configuration used for this simulation.
+        # The hash of the rule configuration used in this simulation.
         self.content_hash = content_hash
         # The simulation coverage.
         # 
@@ -80,15 +80,15 @@ class ValidateResponseRuleResponseBodyData(DaraModel):
         self.coverage = coverage
         # The simulation engine. backend indicates the server-side rule engine.
         self.engine = engine
-        # Specifies whether any samples were excluded from the simulation due to quantity limits.
+        # Specifies whether any samples are excluded from the simulation due to quantity limits.
         # 
         # - **true**: Yes.
         # - **false**: No.
         self.has_more = has_more
         # The sample field parsing mode.
         # 
-        # - **PRESERVE_EXPLICIT_KEYS**: Retain the original field names.
-        # - **LEGACY_JSONPATH**: Parse fields by using JSONPath.
+        # - **PRESERVE_EXPLICIT_KEYS**: Retains the original field names.
+        # - **LEGACY_JSONPATH**: Parses fields by using JSONPath.
         self.input_normalization_mode = input_normalization_mode
         # The result type. The value is fixed as SIMULATION, which indicates simulation.
         self.kind = kind
@@ -96,13 +96,13 @@ class ValidateResponseRuleResponseBodyData(DaraModel):
         self.matched_count = matched_count
         # The number of unmatched samples.
         self.not_matched_count = not_matched_count
-        # The itemized simulation results. An UNKNOWN record is also returned for sources with no available samples.
+        # The individual simulation results. An UNKNOWN record is also returned for sources without available samples.
         self.results = results
-        # The ID of the saved rule. This field can be empty when simulating a new rule.
+        # The ID of the saved rule. This parameter can be empty when you simulate a new rule.
         self.rule_id = rule_id
         # The number of samples involved in the simulation.
         self.sample_count = sample_count
-        # The list of normalized samples. This field is returned only when ReturnSamples is set to true.
+        # The list of normalized samples. This parameter is returned only when ReturnSamples is set to true.
         self.samples = samples
         # The sample source.
         # 
@@ -111,7 +111,7 @@ class ValidateResponseRuleResponseBodyData(DaraModel):
         self.source_state = source_state
         # The list of results for retrieving samples by source ID.
         self.sources = sources
-        # The number of unknown results, including sources that failed to provide samples.
+        # The number of results that cannot be determined, including sources that failed to provide samples.
         self.unknown_count = unknown_count
 
     def validate(self):
@@ -257,11 +257,11 @@ class ValidateResponseRuleResponseBodyDataSources(DaraModel):
     ):
         # The reason code for sample retrieval.
         # 
-        # - **PRODUCTION_INPUT_PREPARATION**: The sample is prepared in the same way as during rule execution.
+        # - **PRODUCTION_INPUT_PREPARATION**: Prepares samples in the same way as during rule execution.
         # - **BOUNDED_SAMPLE_LIMIT**: The maximum number of samples is reached.
         # - **SOURCE_UNAVAILABLE**: The source is unavailable.
         self.reason_code = reason_code
-        # The number of samples provided by this source.
+        # The number of samples provided by the source.
         self.record_count = record_count
         # The alert ID or event ID.
         self.source_id = source_id
@@ -327,12 +327,12 @@ class ValidateResponseRuleResponseBodyDataResults(DaraModel):
         # 
         # - **DRAFT_NOT_SAVED**: The rule is not saved.
         # - **RULE_DISABLED**: The rule is disabled.
-        # - **WATCH_ONLY**: The rule is in monitor mode.
-        # - **EXECUTION_NOT_VERIFIED**: The rule is matched, but the action execution is not verified.
+        # - **WATCH_ONLY**: The rule is in the monitor pattern.
+        # - **EXECUTION_NOT_VERIFIED**: Matched, but the action execution is not authenticated.
         # - **CONDITION_NOT_MATCHED**: The condition is not matched.
         # - **CONDITION_UNKNOWN**: It cannot be determined whether the condition is met.
         self.eligibility = eligibility
-        # The list of action types configured for the rule. This field may also be returned when the condition is not matched.
+        # The list of action types configured in the rule. This parameter may also be returned when the rule is not matched.
         self.intended_actions = intended_actions
         # The reason code for the simulation.
         # 
@@ -353,7 +353,7 @@ class ValidateResponseRuleResponseBodyDataResults(DaraModel):
         self.result = result
         # The sample index, starting from 0. The value is -1 when the source has no available samples.
         self.sample_index = sample_index
-        # The source index in Sources, starting from 0. This field is returned only when simulating by source ID.
+        # The source index in Sources, starting from 0. This parameter is returned only when you simulate by source ID.
         self.source_index = source_index
 
     def validate(self):

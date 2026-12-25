@@ -16,21 +16,21 @@ class ListIncidentInvestigationsRequest(DaraModel):
         region_id: str = None,
         role_for: int = None,
     ):
-        # The unique identifier of the incident. You can obtain the value from the response of ListIncidents.
+        # The unique identifier of the incident. You can obtain this value from the response of the ListIncidents operation.
         self.incident_uuid = incident_uuid
-        # The language of the response message. Valid values: zh: Chinese. en: English. Explicitly specify this parameter.
+        # The language of the returned message. Valid values: zh: Chinese. en: English. Explicitly specify this parameter.
         self.lang = lang
-        # The reserved maximum number of entries to return for a single query. The current query returns a maximum of 100 entries. You can omit this parameter.
+        # The reserved maximum number of records to return in a single query. The current query returns a maximum of 100 records. You can omit this parameter.
         self.max_results = max_results
         # The reserved pagination token. The current query does not support using this token to retrieve the next page. You can omit this parameter.
         self.next_token = next_token
         # The reserved page number parameter. Default value: 1. The current query does not paginate by page number. You can omit this parameter.
         self.page_number = page_number
-        # The reserved number of entries per page. Default value: 100. Maximum value: 100. The current query does not adjust the number of returned entries based on this parameter. You can omit this parameter.
+        # The reserved number of records per page. Default value: 100. Maximum value: 100. The current query does not adjust the number of returned records based on this parameter. You can omit this parameter.
         self.page_size = page_size
         # The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.
         self.region_id = region_id
-        # The UID of the member accounts specified when the administrator switches to the member accounts perspective.
+        # The UID of the member accounts specified when the administrator switches to the member accounts view.
         self.role_for = role_for
 
     def validate(self):

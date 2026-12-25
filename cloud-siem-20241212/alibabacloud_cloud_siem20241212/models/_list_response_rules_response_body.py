@@ -28,7 +28,7 @@ class ListResponseRulesResponseBody(DaraModel):
         self.page_number = page_number
         # The number of entries to return on each page.
         self.page_size = page_size
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
         # The list of automatic response rules.
         self.response_rules = response_rules
@@ -121,15 +121,16 @@ class ListResponseRulesResponseBodyResponseRules(DaraModel):
         self.content_hash = content_hash
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The action configuration of the automatic response rule.
+        # The configuration of the action executed by the automated response rule. For changeOwner, the owner is the numeric user ID of the RAM user. For addEventTag and deleteEventTag, the eventTag is a JSON array string.
         self.response_action_config = response_action_config
-        # The action type of the automatic response rule. Valid values:
-        # - doPlaybook: Execute a playbook.
-        # - changeEventStatus: Update the event status.
-        # - changeThreatLevel: Update the event threat level.
-        # - addEventTag: Add an event tag.
-        # - deleteEventTag: Delete an event tag.
-        # - alertWhitelist: Add an alert to the whitelist.
+        # The action type of the automated response rule. Valid values:
+        # - doPlaybook: Executes a playbook.
+        # - changeEventStatus: Updates the event status.
+        # - changeThreatLevel: Updates the threat level of the event.
+        # - addEventTag: Adds an event tag.
+        # - deleteEventTag: Deletes an event tag.
+        # - alertWhitelist: Adds an alert to the whitelist.
+        # - changeOwner: Changes the event owner.
         self.response_action_type = response_action_type
         # The trigger condition configuration of the rule.
         self.response_execution_condition = response_execution_condition

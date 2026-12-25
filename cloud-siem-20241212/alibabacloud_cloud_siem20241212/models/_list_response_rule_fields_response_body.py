@@ -17,9 +17,9 @@ class ListResponseRuleFieldsResponseBody(DaraModel):
     ):
         # The list of response rule fields.
         self.list_response_rule_fields = list_response_rule_fields
-        # The maximum number of entries to return in this request.
+        # The maximum number of entries to return for this request.
         self.max_results = max_results
-        # The pagination token for the next query. You do not need to specify this parameter for the first query or if no more results exist. If a next query exists, set this parameter to the NextToken value returned by the previous API call.
+        # The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -80,9 +80,9 @@ class ListResponseRuleFieldsResponseBodyListResponseRuleFields(DaraModel):
         right_value: List[main_models.ListResponseRuleFieldsResponseBodyListResponseRuleFieldsRightValue] = None,
         support_operators: List[main_models.ListResponseRuleFieldsResponseBodyListResponseRuleFieldsSupportOperators] = None,
     ):
-        # The data type of the automated response rule condition field.
+        # The data type of the condition field for the automated response rule.
         self.data_type = data_type
-        # The whitelisted field.
+        # The allowlisted field.
         self.field = field
         # The name of the rule field.
         self.field_name = field_name
@@ -90,7 +90,7 @@ class ListResponseRuleFieldsResponseBodyListResponseRuleFields(DaraModel):
         self.field_normalization = field_normalization
         # The list of optional enumeration values for the field. This parameter is not returned if no enumeration values exist.
         self.right_value = right_value
-        # The English descriptions of the operators.
+        # The English description of the operators.
         self.support_operators = support_operators
 
     def validate(self):
@@ -169,20 +169,20 @@ class ListResponseRuleFieldsResponseBodyListResponseRuleFieldsSupportOperators(D
         operator_name: str = None,
         support_data_type: str = None,
     ):
-        # Indicates whether a right-side value is required. Valid values:
+        # Specifies whether a right value is required. Valid values:
         # - true: Required.
         # - false: Not required.
         self.has_right_value = has_right_value
         # The position of the operator in the operator list.
         self.index = index
-        # The aggregation method for the dispatch rule condition. Valid values:
+        # The aggregation method for the dispatch rule condition.
         # 
-        # - `=`: Equal to.
-        # - `<>`: Not equal to.
-        # - `in`: Contains.
-        # - `not in`: Does not contain.
-        # - `REGEXP`: Matches the regular expression.
-        # - `NOT REGEXP`: Does not match the regular expression.
+        # - `=`: Equal to
+        # - `<>`: Not equal to
+        # - `in`: Contains
+        # - `not in`: Does not contain
+        # - `REGEXP`: Matches the regular expression
+        # - `NOT REGEXP`: Does not match the regular expression
         self.operator = operator
         # The display name of the operator.
         self.operator_name = operator_name
@@ -239,7 +239,7 @@ class ListResponseRuleFieldsResponseBodyListResponseRuleFieldsRightValue(DaraMod
         value: str = None,
         value_name: str = None,
     ):
-        # The right-side value.
+        # The right value.
         self.value = value
         # The display name of the enumeration value.
         self.value_name = value_name

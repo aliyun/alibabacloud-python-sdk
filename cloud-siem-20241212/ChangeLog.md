@@ -1,3 +1,7 @@
+2026-12-25 Version: 2.12.1
+- Update API ListResponseRuleFields: add request parameters ResponseTriggerType.
+
+
 2026-12-23 Version: 2.12.0
 - Support API GetGlobalConfig.
 - Support API GetRemoteConfig.

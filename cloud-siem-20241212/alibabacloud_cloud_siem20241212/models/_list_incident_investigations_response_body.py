@@ -17,9 +17,9 @@ class ListIncidentInvestigationsResponseBody(DaraModel):
     ):
         # The list of AI investigation records for the current incident.
         self.incident_investigations = incident_investigations
-        # The reserved field for the number of entries per page. The current operation does not paginate based on this field, and the returned value may be empty.
+        # The reserved field for the number of records per page. The current operation does not paginate based on this field, and the return value may be empty.
         self.max_results = max_results
-        # The reserved token for the next page. The current operation does not support pagination based on this token, and the returned value may be empty.
+        # The reserved token for the next page. The current operation does not support pagination based on this token, and the return value may be empty.
         self.next_token = next_token
         # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
@@ -95,7 +95,7 @@ class ListIncidentInvestigationsResponseBodyIncidentInvestigations(DaraModel):
         self.incident_investigation_id = incident_investigation_id
         # The start time of the AI investigation. The value is a UNIX timestamp in seconds. If the execution start time is not recorded, the creation time of the investigation record is used. If neither is available, the value is empty.
         self.incident_investigation_start_time = incident_investigation_start_time
-        # The evaluation category of the investigation report. Valid values: real_attack: real attack. blocked: blocked risk. false_positive: suspected false positive. insufficient_information_to_evaluate: insufficient information to evaluate.
+        # The evaluation category of the investigation report. Valid values: real_attack: Real attack. blocked: Risk blocked. false_positive: Suspected false positive. insufficient_information_to_evaluate: Insufficient information to evaluate.
         self.incident_investigation_status = incident_investigation_status
         # The summary of the investigation report, which outlines the incident clues and analysis results.
         self.incident_investigation_summary = incident_investigation_summary

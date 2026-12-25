@@ -52,7 +52,7 @@ class GetGlobalConfigResponseBodyGlobalConfig(DaraModel):
     ):
         # The name of the configuration item queried in this request.
         self.global_config_name = global_config_name
-        # The value of the configuration item. The observability configuration is returned as a JSON object string. This value may be empty if the configuration item has no corresponding value.
+        # The value of the configuration item. The observability configuration is returned as a JSON object string. This value may be empty if the configuration item does not have a corresponding value.
         self.global_config_value = global_config_value
 
     def validate(self):

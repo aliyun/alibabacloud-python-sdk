@@ -13,13 +13,13 @@ class UpdateTagsResponseBody(DaraModel):
         request_id: str = None,
         tag: main_models.UpdateTagsResponseBodyTag = None,
     ):
-        # The reserved field for the number of entries per page. Pagination is not required for tag updates, so this field may be empty.
+        # The reserved field for the number of entries per page. Pagination is not required for updating tags, so this field may be empty.
         self.max_results = max_results
-        # The reserved token for the next page. Pagination is not required for tag updates, so this field may be empty.
+        # The reserved token for the next page. Pagination is not required for updating tags, so this field may be empty.
         self.next_token = next_token
         # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
-        # The response object for the tag update. This operation does not return the updated tag list. Call ListTags to query the tags.
+        # The response object for the tag update. The current API operation does not return the updated tag list. Use ListTags to query the tags.
         self.tag = tag
 
     def validate(self):
@@ -67,7 +67,7 @@ class UpdateTagsResponseBodyTag(DaraModel):
         self,
         tag: str = None,
     ):
-        # The reserved field for the tag name. This field may be empty if the update is successful.
+        # The reserved field for the tag name. This field may be empty if the current update is successful.
         self.tag = tag
 
     def validate(self):

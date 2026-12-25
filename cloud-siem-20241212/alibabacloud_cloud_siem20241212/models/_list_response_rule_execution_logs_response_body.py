@@ -31,9 +31,9 @@ class ListResponseRuleExecutionLogsResponseBody(DaraModel):
         self.request_id = request_id
         # The execution logs on the current page.
         self.response_rule_execution_logs = response_rule_execution_logs
-        # The statistics of all records that meet the query conditions, including all pages.
+        # The statistics of all entries that meet the query conditions, including all pages.
         self.summary = summary
-        # The total number of records that meet the query conditions.
+        # The total number of entries that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -122,11 +122,11 @@ class ListResponseRuleExecutionLogsResponseBodySummary(DaraModel):
         self.execute_count = execute_count
         # The number of matches.
         self.matched = matched
-        # The number of mismatches, excluding records with evaluation errors and unknown results.
+        # The number of mismatches, excluding records with evaluation errors or unknown results.
         self.not_matched = not_matched
         # The total number of evaluations.
         self.total = total
-        # The number of evaluations in the observation pattern.
+        # The number of evaluations in the monitor pattern.
         self.watch_count = watch_count
 
     def validate(self):
@@ -206,7 +206,7 @@ class ListResponseRuleExecutionLogsResponseBodyResponseRuleExecutionLogs(DaraMod
         # - **EXECUTE**: Formal execution.
         # - **WATCH**: Records only the evaluation results without executing actions.
         self.execution_mode = execution_mode
-        # The summary of action configurations planned to be executed when matched, with a maximum of 10 items. This list is empty when not matched.
+        # The summary of action configurations planned to be executed when matched. A maximum of 10 items are included. This list is empty when not matched.
         self.intended_action_details = intended_action_details
         # The list of action types planned to be executed when matched. This list is empty when not matched.
         self.intended_actions = intended_actions

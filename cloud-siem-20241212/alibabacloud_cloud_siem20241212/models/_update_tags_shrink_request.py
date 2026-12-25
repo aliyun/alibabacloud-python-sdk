@@ -17,23 +17,23 @@ class UpdateTagsShrinkRequest(DaraModel):
         target_type: str = None,
         target_uuid: str = None,
     ):
-        # The language of the returned message. Set the value to zh for Chinese or en for English. Explicitly specify this parameter.
+        # The language of the returned message. Valid values: zh: Chinese. en: English. Specify this parameter explicitly.
         self.lang = lang
-        # The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside China.
+        # The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.
         self.region_id = region_id
         # The remark for this tag update.
         self.remark = remark
-        # The UID of the member accounts specified when the administrator switches to the member accounts perspective.
+        # The UID of the member accounts specified when an administrator switches to the member accounts perspective.
         self.role_for = role_for
-        # The operation perspective. A value of 0 indicates the current account, and a value of 1 indicates all accounts in the enterprise.
+        # The operation perspective. Valid values: 0: the current account. 1: all accounts in the enterprise.
         self.role_type = role_type
         # The list of custom tags to be retained after the update. The service removes leading and trailing spaces, empty tags, and duplicates. Passing an empty list clears the custom tags of the target.
         self.tags_shrink = tags_shrink
         # The association information of the target. When updating entity tags, pass a JSON object string containing incident_uuid to specify the incident to which the entity belongs. If the associated incident is missing, the entity tags are not updated.
         self.target_relation = target_relation
-        # The object type associated with the label. alert indicates alerting, incident indicates an event, and entity indicates an entity.
+        # The object type associated with the label. Valid values: alert: alerting. incident: event. entity: entity.
         self.target_type = target_type
-        # The UUID of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.
+        # The unique identifier of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.
         self.target_uuid = target_uuid
 
     def validate(self):

@@ -28,13 +28,13 @@ class UpdateResponseRuleRequest(DaraModel):
         self.lang = lang
         # The maximum number of data records to return in the current request.
         self.max_results = max_results
-        # The token that indicates the position from which to start reading. An empty value indicates that the reading starts from the beginning.
+        # The position from which to start reading. An empty value indicates that the reading starts from the beginning.
         self.next_token = next_token
         # The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: The assets are located in the Chinese mainland.
-        # - ap-southeast-1: The assets are located outside the Chinese mainland.
+        # - ap-southeast-1: The assets are located outside China.
         self.region_id = region_id
-        # The action configuration of the automated response rule.
+        # The action configuration of the automated response rule. For changeOwner, the owner is the numeric user ID of the RAM user. For addEventTag and deleteEventTag, the eventTag is a JSON array string.
         self.response_action_config = response_action_config
         # The action type of the automated response rule. Valid values:
         # - doPlaybook: Executes a playbook.
@@ -43,10 +43,11 @@ class UpdateResponseRuleRequest(DaraModel):
         # - addEventTag: Adds an event tag.
         # - deleteEventTag: Deletes an event tag.
         # - alertWhitelist: Adds an alert to the whitelist.
+        # - changeOwner: Changes the owner of the event.
         self.response_action_type = response_action_type
         # The trigger condition configuration of the rule.
         self.response_execution_condition = response_execution_condition
-        # The execution mode of the response rule. EXECUTE indicates that the rule is executed. WATCH indicates that only matching results are recorded and no actions are executed. If this parameter is not specified, the original execution mode is retained. Disable the rule before you modify the rule content.
+        # The execution mode of the response rule. EXECUTE indicates formal execution. WATCH indicates that only matching results are recorded and no actions are executed. If this parameter is not specified, the original execution mode is retained. You must disable the rule before modifying its content.
         self.response_execution_mode = response_execution_mode
         # The ID of the automated response rule.
         self.response_rule_id = response_rule_id
@@ -54,7 +55,7 @@ class UpdateResponseRuleRequest(DaraModel):
         self.response_rule_name = response_rule_name
         # The execution priority of the automated response rule.
         self.response_rule_priority = response_rule_priority
-        # The remarks for the response rule.
+        # The remark of the response rule.
         self.response_rule_remark = response_rule_remark
         # The status of the automated response rule. Valid values:
         # - 0: Disabled.
@@ -63,7 +64,7 @@ class UpdateResponseRuleRequest(DaraModel):
         # The trigger type of the automated response rule. Valid values:
         # - event: An event occurs.
         # - event_update: An event is updated.
-        # - alert: An alert is triggered.
+        # - alert: An alert occurs.
         self.response_trigger_type = response_trigger_type
 
     def validate(self):

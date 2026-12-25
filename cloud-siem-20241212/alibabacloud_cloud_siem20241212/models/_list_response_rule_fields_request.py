@@ -11,23 +11,31 @@ class ListResponseRuleFieldsRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
         region_id: str = None,
+        response_trigger_type: str = None,
         role_for: int = None,
         role_type: int = None,
     ):
-        # The language of the response. Valid values:
+        # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
-        # > This parameter is required. If you do not specify this parameter, the API returns a 400 error.
+        # Note: This parameter is actually required. If it is not provided, the API returns a 400 error.
         self.lang = lang
-        # The maximum number of entries to return in this request.
+        # The maximum number of entries to return for this request.
         self.max_results = max_results
-        # The pagination token that marks the current position for reading. Leave this parameter empty to read from the beginning.
+        # The token that specifies the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
         self.next_token = next_token
-        # The region in which the data management center of the threat analysis feature resides. Specify this parameter based on the region where your assets reside. Valid values:
-        # - cn-hangzhou: Your assets reside in the Chinese mainland.
-        # - ap-southeast-1: Your assets reside outside China.
+        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: The assets are located in the Chinese mainland.
+        # - ap-southeast-1: The assets are located outside the Chinese mainland.
         self.region_id = region_id
-        # The ID of the member to which the administrator switches the view.
+        # The trigger type of the response rule. If this parameter is not specified, common fields are returned.
+        # 
+        # - **alert**: An alert is triggered.
+        # - **event**: An event occurs.
+        # - **event_update**: An alert is associated when an event is updated.
+        # - **incident_info_changed**: Event information is changed. The event fields and the change fields of the event severity, status, and AI analysis conclusion are returned.
+        self.response_trigger_type = response_trigger_type
+        # The ID of the user whose view the administrator switches to.
         self.role_for = role_for
         # The view type. Valid values:
         # 
@@ -55,6 +63,9 @@ class ListResponseRuleFieldsRequest(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.response_trigger_type is not None:
+            result['ResponseTriggerType'] = self.response_trigger_type
+
         if self.role_for is not None:
             result['RoleFor'] = self.role_for
 
@@ -76,6 +87,9 @@ class ListResponseRuleFieldsRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('ResponseTriggerType') is not None:
+            self.response_trigger_type = m.get('ResponseTriggerType')
 
         if m.get('RoleFor') is not None:
             self.role_for = m.get('RoleFor')

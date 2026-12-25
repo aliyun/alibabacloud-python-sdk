@@ -48,13 +48,14 @@ class ListResponseRulesRequest(DaraModel):
         # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
         # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
-        # The action type of the automatic response rule. Valid values:
-        # - doPlaybook: Execute a playbook.
-        # - changeEventStatus: Update the event status.
-        # - changeThreatLevel: Update the event threat level.
-        # - addEventTag: Add an event tag.
-        # - deleteEventTag: Delete an event tag.
-        # - alertWhitelist: Add an alert to the whitelist.
+        # The action type of the automated response rule. Valid values:
+        # - doPlaybook: Executes a playbook.
+        # - changeEventStatus: Updates the event status.
+        # - changeThreatLevel: Updates the threat level of the event.
+        # - addEventTag: Adds an event tag.
+        # - deleteEventTag: Deletes an event tag.
+        # - alertWhitelist: Adds an alert to the whitelist.
+        # - changeOwner: Changes the event owner.
         self.response_action_type = response_action_type
         # Filters response rules by execution mode. EXECUTE indicates formal execution and includes legacy rules that do not have an execution mode configured. WATCH indicates observation only. If this parameter is not specified, response rules are not filtered by execution mode.
         self.response_execution_mode = response_execution_mode

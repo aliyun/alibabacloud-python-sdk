@@ -53,9 +53,9 @@ class GetRemoteConfigResponseBodyRemoteConfig(DaraModel):
     ):
         # The resource query conditions specified in the request, in the format of a JSON object string.
         self.remote_config_parameter = remote_config_parameter
-        # The JSON string of the query results. The content depends on the resource type. For example, when querying oss_buckets, an array of bucket names is returned.
+        # The JSON string of the query result. The content depends on the resource type. For example, when you query oss_buckets, an array of bucket names is returned.
         self.remote_config_result = remote_config_result
-        # The resource type queried in this request.
+        # The type of resource queried in this request.
         self.remote_config_type = remote_config_type
 
     def validate(self):

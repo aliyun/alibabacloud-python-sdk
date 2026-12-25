@@ -16,11 +16,11 @@ class GetGlobalConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.global_config_name = global_config_name
-        # The language of the returned message. Set this parameter to zh for Chinese or en for English. Explicitly specify this parameter.
+        # The language of the returned message. Set the value to zh for Chinese and en for English. Explicitly specify this parameter.
         self.lang = lang
-        # The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Set this parameter to cn-hangzhou for the Chinese mainland or ap-southeast-1 for regions outside the Chinese mainland.
+        # The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.
         self.region_id = region_id
-        # The UID of the member accounts specified when the administrator switches to the member accounts perspective.
+        # The UID of the member accounts specified when the administrator switches to the member accounts view.
         self.role_for = role_for
 
     def validate(self):

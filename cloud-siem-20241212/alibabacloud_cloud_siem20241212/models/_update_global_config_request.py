@@ -17,11 +17,11 @@ class UpdateGlobalConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.global_config_name = global_config_name
-        # The configuration value corresponding to the configuration item. When you update observability_config, pass a complete JSON object string that includes the global switch observabilityEnabled, the health observability switch healthObservabilityEnabled, the metering observability switch meteringObservabilityEnabled, the retention period observabilityTtl, and the storage region observabilityRegionId. The retention period must be at least 7 days. You can use observabilityLang to specify the data language.
+        # The configuration value that corresponds to the configuration item. When you update observability_config, pass a complete JSON object string that includes the master switch observabilityEnabled, the health observability switch healthObservabilityEnabled, the metering observability switch meteringObservabilityEnabled, the retention period observabilityTtl, and the storage region observabilityRegionId. The retention period must be at least 7 days. You can use observabilityLang to specify the data language.
         self.global_config_value = global_config_value
-        # The language of the returned messages. Set the value to zh for Chinese or en for English. Explicitly specifying this parameter is recommended.
+        # The language of the returned message. Set this parameter to zh for Chinese or en for English. Explicitly specify this parameter.
         self.lang = lang
-        # The region where the data management center of Cloud Threat Detection and Response is located. Set the value to cn-hangzhou for the Chinese mainland or ap-southeast-1 for regions outside the Chinese mainland.
+        # The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Set this parameter to cn-hangzhou for the Chinese mainland or ap-southeast-1 for regions outside China.
         self.region_id = region_id
         # The UID of the member accounts specified when the administrator switches to the member accounts view.
         self.role_for = role_for

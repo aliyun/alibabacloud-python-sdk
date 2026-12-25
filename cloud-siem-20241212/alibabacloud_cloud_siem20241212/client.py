@@ -8594,6 +8594,8 @@ class Client(OpenApiClient):
             body['NextToken'] = request.next_token
         if not DaraCore.is_null(request.region_id):
             body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.response_trigger_type):
+            body['ResponseTriggerType'] = request.response_trigger_type
         if not DaraCore.is_null(request.role_for):
             body['RoleFor'] = request.role_for
         if not DaraCore.is_null(request.role_type):
@@ -8632,6 +8634,8 @@ class Client(OpenApiClient):
             body['NextToken'] = request.next_token
         if not DaraCore.is_null(request.region_id):
             body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.response_trigger_type):
+            body['ResponseTriggerType'] = request.response_trigger_type
         if not DaraCore.is_null(request.role_for):
             body['RoleFor'] = request.role_for
         if not DaraCore.is_null(request.role_type):

@@ -26,15 +26,15 @@ class CreateResponseRuleRequest(DaraModel):
         # - **zh** (default): Chinese.
         # - **en**: English.
         self.lang = lang
-        # The maximum number of data records to return in the current request.
+        # The maximum number of entries to return in the current request.
         self.max_results = max_results
-        # The token that marks the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
+        # The pagination token that specifies the position from which to start reading data. If this parameter is left empty, the reading starts from the beginning.
         self.next_token = next_token
-        # The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
-        # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
-        # - ap-southeast-1: Assets are located outside China.
+        # The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:
+        # - cn-hangzhou: Assets are deployed in the Chinese mainland and Hong Kong (China).
+        # - ap-southeast-1: Assets are deployed outside China.
         self.region_id = region_id
-        # The action configuration of the automated response rule.
+        # The action configuration of the automated response rule. For the changeOwner action, the owner is the numeric user ID of the RAM user. For the addEventTag and deleteEventTag actions, the eventTag is a JSON array string.
         self.response_action_config = response_action_config
         # The action type of the automated response rule. Valid values:
         # - doPlaybook: Executes a playbook.
@@ -43,16 +43,19 @@ class CreateResponseRuleRequest(DaraModel):
         # - addEventTag: Adds an event tag.
         # - deleteEventTag: Deletes an event tag.
         # - alertWhitelist: Adds an alert to the whitelist.
+        # - changeOwner: Changes the owner of the event.
         self.response_action_type = response_action_type
         # The trigger condition configuration of the rule.
         self.response_execution_condition = response_execution_condition
-        # The execution mode of the response rule. EXECUTE (default) indicates formal execution, where the configured action is performed when a match occurs after the rule is enabled. WATCH indicates observation only, where match results are recorded without performing any action.
+        # The execution mode of the response rule. Valid values:
+        # - EXECUTE (default): Formal execution. After the rule is enabled, the configured actions are executed when the rule is matched.
+        # - WATCH: Observation only. Matching results are recorded, but no actions are executed.
         self.response_execution_mode = response_execution_mode
         # The name of the automated response rule.
         self.response_rule_name = response_rule_name
         # The execution priority of the automated response rule.
         self.response_rule_priority = response_rule_priority
-        # The remarks of the response rule.
+        # The remark of the response rule.
         self.response_rule_remark = response_rule_remark
         # The trigger type of the automated response rule. Valid values:
         # - event: An event occurs.
