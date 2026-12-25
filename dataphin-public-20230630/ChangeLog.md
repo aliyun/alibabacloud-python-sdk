@@ -1,3 +1,20 @@
+2026-12-25 Version: 2.18.0
+- Support API GetAtomicIndex.
+- Support API GetAtomicIndexVersion.
+- Support API GetBizCondition.
+- Support API GetBizConditionVersion.
+- Support API GetDerivedIndex.
+- Support API GetDerivedIndexVersion.
+- Support API GetDimTable.
+- Support API GetFactTable.
+- Support API GetHomoAtomicIndex.
+- Support API GetHomoBizCondition.
+- Support API GetObjectVersions.
+- Support API ListAtomicIndex.
+- Support API ListBizCondition.
+- Support API ListDerivedIndex.
+
+
 2026-12-24 Version: 2.17.0
 - Support API DeleteResourceWithEnv.
 - Support API GetFileStorageCredentialWithEnv.
