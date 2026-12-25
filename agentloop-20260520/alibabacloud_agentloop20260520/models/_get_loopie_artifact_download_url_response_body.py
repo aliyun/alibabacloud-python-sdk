@@ -11,8 +11,11 @@ class GetLoopieArtifactDownloadUrlResponseBody(DaraModel):
         request_id: str = None,
         url: str = None,
     ):
+        # The expiration time of the download URL. The value is a UNIX timestamp in seconds.
         self.expire = expire
+        # The unique identifier of the request, which is used for troubleshooting.
         self.request_id = request_id
+        # The signed temporary download URL. Use the URL within its validity period and keep it secure to prevent leakage.
         self.url = url
 
     def validate(self):

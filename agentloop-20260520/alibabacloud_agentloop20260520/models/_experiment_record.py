@@ -16,6 +16,7 @@ class ExperimentRecord(DaraModel):
         data_source_type: str = None,
         dataset_id: str = None,
         dataset_project: str = None,
+        dataset_version: str = None,
         error_message: str = None,
         evaluation_task_id: str = None,
         evaluators: List[main_models.Evaluator] = None,
@@ -46,6 +47,8 @@ class ExperimentRecord(DaraModel):
         self.dataset_id = dataset_id
         # The Simple Log Service (SLS) project where the dataset is located.
         self.dataset_project = dataset_project
+        # The dataset historical version number.
+        self.dataset_version = dataset_version
         # The error message.
         self.error_message = error_message
         # The ID of the associated evaluation task.
@@ -113,6 +116,9 @@ class ExperimentRecord(DaraModel):
 
         if self.dataset_project is not None:
             result['datasetProject'] = self.dataset_project
+
+        if self.dataset_version is not None:
+            result['datasetVersion'] = self.dataset_version
 
         if self.error_message is not None:
             result['errorMessage'] = self.error_message
@@ -190,6 +196,9 @@ class ExperimentRecord(DaraModel):
 
         if m.get('datasetProject') is not None:
             self.dataset_project = m.get('datasetProject')
+
+        if m.get('datasetVersion') is not None:
+            self.dataset_version = m.get('datasetVersion')
 
         if m.get('errorMessage') is not None:
             self.error_message = m.get('errorMessage')

@@ -1,3 +1,9 @@
+2026-12-25 Version: 2.12.2
+- Update API CreateExperimentPlan: add request parameters body.datasetVersion.
+- Update API GetExperimentPlan: add response parameters Body.datasetVersion.
+- Update API UpdateExperimentPlan: add request parameters body.datasetVersion.
+
+
 2026-12-23 Version: 2.12.1
 - Update API GetDataset: add response parameters Body.attribution.
 

@@ -1366,6 +1366,8 @@ class Client(OpenApiClient):
             body['config'] = request.config
         if not DaraCore.is_null(request.dataset_id):
             body['datasetId'] = request.dataset_id
+        if not DaraCore.is_null(request.dataset_version):
+            body['datasetVersion'] = request.dataset_version
         if not DaraCore.is_null(request.description):
             body['description'] = request.description
         if not DaraCore.is_null(request.evaluators):
@@ -1417,6 +1419,8 @@ class Client(OpenApiClient):
             body['config'] = request.config
         if not DaraCore.is_null(request.dataset_id):
             body['datasetId'] = request.dataset_id
+        if not DaraCore.is_null(request.dataset_version):
+            body['datasetVersion'] = request.dataset_version
         if not DaraCore.is_null(request.description):
             body['description'] = request.description
         if not DaraCore.is_null(request.evaluators):
@@ -9717,6 +9721,8 @@ class Client(OpenApiClient):
             body['datasetId'] = request.dataset_id
         if not DaraCore.is_null(request.dataset_project):
             body['datasetProject'] = request.dataset_project
+        if not DaraCore.is_null(request.dataset_version):
+            body['datasetVersion'] = request.dataset_version
         if not DaraCore.is_null(request.description):
             body['description'] = request.description
         if not DaraCore.is_null(request.evaluators):
@@ -9771,6 +9777,8 @@ class Client(OpenApiClient):
             body['datasetId'] = request.dataset_id
         if not DaraCore.is_null(request.dataset_project):
             body['datasetProject'] = request.dataset_project
+        if not DaraCore.is_null(request.dataset_version):
+            body['datasetVersion'] = request.dataset_version
         if not DaraCore.is_null(request.description):
             body['description'] = request.description
         if not DaraCore.is_null(request.evaluators):

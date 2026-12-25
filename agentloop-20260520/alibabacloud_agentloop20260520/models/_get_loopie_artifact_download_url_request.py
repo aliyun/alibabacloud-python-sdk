@@ -10,8 +10,12 @@ class GetLoopieArtifactDownloadUrlRequest(DaraModel):
         artifact_path: str = None,
         name: str = None,
     ):
+        # The path of the artifact file. Specify a file under threads/{threadId}/ or upload/. The maximum length of the path is 1,024 bytes.
+        # 
         # This parameter is required.
         self.artifact_path = artifact_path
+        # The service name of the Loopie assistant. Set this parameter to agentloop_bot.
+        # 
         # This parameter is required.
         self.name = name
 

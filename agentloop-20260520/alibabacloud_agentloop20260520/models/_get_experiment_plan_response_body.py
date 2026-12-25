@@ -13,6 +13,7 @@ class GetExperimentPlanResponseBody(DaraModel):
         config: Dict[str, Any] = None,
         created_at: int = None,
         dataset_id: str = None,
+        dataset_version: str = None,
         description: str = None,
         evaluators: List[main_models.Evaluator] = None,
         experiment_type: str = None,
@@ -33,6 +34,8 @@ class GetExperimentPlanResponseBody(DaraModel):
         self.created_at = created_at
         # The ID of the associated dataset.
         self.dataset_id = dataset_id
+        # The historical version number of the dataset.
+        self.dataset_version = dataset_version
         # The description.
         self.description = description
         # The list of evaluators.
@@ -83,6 +86,9 @@ class GetExperimentPlanResponseBody(DaraModel):
 
         if self.dataset_id is not None:
             result['datasetId'] = self.dataset_id
+
+        if self.dataset_version is not None:
+            result['datasetVersion'] = self.dataset_version
 
         if self.description is not None:
             result['description'] = self.description
@@ -139,6 +145,9 @@ class GetExperimentPlanResponseBody(DaraModel):
 
         if m.get('datasetId') is not None:
             self.dataset_id = m.get('datasetId')
+
+        if m.get('datasetVersion') is not None:
+            self.dataset_version = m.get('datasetVersion')
 
         if m.get('description') is not None:
             self.description = m.get('description')

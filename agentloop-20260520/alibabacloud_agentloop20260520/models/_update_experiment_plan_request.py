@@ -13,6 +13,7 @@ class UpdateExperimentPlanRequest(DaraModel):
         config: Dict[str, Any] = None,
         dataset_id: str = None,
         dataset_project: str = None,
+        dataset_version: str = None,
         description: str = None,
         evaluators: List[main_models.Evaluator] = None,
         experiment_type: str = None,
@@ -29,6 +30,8 @@ class UpdateExperimentPlanRequest(DaraModel):
         self.dataset_id = dataset_id
         # Optional.
         self.dataset_project = dataset_project
+        # Optional. If omitted, the original value is retained. If an empty string or an explicit null is specified, the system reverts to the current real-time data.
+        self.dataset_version = dataset_version
         # The description.
         self.description = description
         # The list of evaluators. If omitted, the list is not modified. If an empty array is passed, the list is cleared.
@@ -71,6 +74,9 @@ class UpdateExperimentPlanRequest(DaraModel):
 
         if self.dataset_project is not None:
             result['datasetProject'] = self.dataset_project
+
+        if self.dataset_version is not None:
+            result['datasetVersion'] = self.dataset_version
 
         if self.description is not None:
             result['description'] = self.description
@@ -115,6 +121,9 @@ class UpdateExperimentPlanRequest(DaraModel):
 
         if m.get('datasetProject') is not None:
             self.dataset_project = m.get('datasetProject')
+
+        if m.get('datasetVersion') is not None:
+            self.dataset_version = m.get('datasetVersion')
 
         if m.get('description') is not None:
             self.description = m.get('description')
