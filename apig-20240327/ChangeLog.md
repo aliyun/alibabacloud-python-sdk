@@ -1,3 +1,9 @@
+2026-12-25 Version: 11.17.2
+- Update API GetGateway: add response parameters Body.data.gatewayOperation.
+- Update API ListConsumers: add request parameters descriptionLike.
+- Update API ListModelCards: add request parameters gatewayId.
+
+
 2026-12-25 Version: 11.17.1
 - Generated python 2024-03-27 for APIG.
 

@@ -11,11 +11,11 @@ class DataPricingPerMillionTokensValue(DaraModel):
         output: float = None,
         cached_input: float = None,
     ):
-        # The input pricing for cache misses.
+        # The input (cache miss).
         self.input = input
-        # The output pricing.
+        # The output.
         self.output = output
-        # The input pricing for cache hits.
+        # The input (cache hit).
         self.cached_input = cached_input
 
     def validate(self):

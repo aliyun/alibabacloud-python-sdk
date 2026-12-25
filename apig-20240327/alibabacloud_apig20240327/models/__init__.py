@@ -1299,6 +1299,7 @@ from ._get_domain_response_body import GetDomainResponseBodyData
 from ._get_environment_response_body import GetEnvironmentResponseBodyDataStatisticsInfo
 from ._get_environment_response_body import GetEnvironmentResponseBodyData
 from ._get_gateway_response_body import GetGatewayResponseBodyDataEnvironments
+from ._get_gateway_response_body import GetGatewayResponseBodyDataGatewayOperation
 from ._get_gateway_response_body import GetGatewayResponseBodyDataLoadBalancersPorts
 from ._get_gateway_response_body import GetGatewayResponseBodyDataLoadBalancers
 from ._get_gateway_response_body import GetGatewayResponseBodyDataMaintenancePeriod
@@ -3003,6 +3004,7 @@ __all__ = [
     GetEnvironmentResponseBodyDataStatisticsInfo,
     GetEnvironmentResponseBodyData,
     GetGatewayResponseBodyDataEnvironments,
+    GetGatewayResponseBodyDataGatewayOperation,
     GetGatewayResponseBodyDataLoadBalancersPorts,
     GetGatewayResponseBodyDataLoadBalancers,
     GetGatewayResponseBodyDataMaintenancePeriod,

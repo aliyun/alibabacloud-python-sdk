@@ -7,6 +7,7 @@ from darabonba.model import DaraModel
 class ListConsumersRequest(DaraModel):
     def __init__(
         self,
+        description_like: str = None,
         expire_status: str = None,
         gateway_type: str = None,
         include_expiration_summary: bool = None,
@@ -15,13 +16,15 @@ class ListConsumersRequest(DaraModel):
         page_size: int = None,
         status: str = None,
     ):
-        # The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If this parameter is not specified, all statuses are included, and the result is intersected with the name and display status filters.
+        # Searches for continuous text in the consumer description. Leading and trailing spaces and letter cases are ignored. If this parameter is not specified or is empty, the description is not filtered. This condition is intersected with the name, display status, and expiration status filters.
+        self.description_like = description_like
+        # The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If you do not specify this parameter, all consumers are queried. This condition is intersected with the name, description, and display status filters.
         self.expire_status = expire_status
-        # The gateway type filter. Currently, **AI** and **API** gateway types are supported.
+        # The gateway type filter. Valid values: **AI** and **API**.
         self.gateway_type = gateway_type
-        # Specifies whether to return the total count of expiration reminders. Default value: false. The statistical scope is limited only by the current account and gatewayType.
+        # Specifies whether to return the total count of expiration reminders. Default value: false. The statistics scope is limited only by the current account and the gatewayType parameter.
         self.include_expiration_summary = include_expiration_summary
-        # The keyword used to perform a fuzzy search by API name.
+        # Performs a fuzzy search by name.
         self.name_like = name_like
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
@@ -29,9 +32,9 @@ class ListConsumersRequest(DaraModel):
         self.page_size = page_size
         # The display status filter. Valid values:
         # - Enabled: Enabled and not expired.
-        # - Disabled: Disabled, regardless of whether it has expired.
+        # - Disabled: Disabled regardless of expiration.
         # - Expired: Enabled and expired.
-        # If this parameter is not specified, all statuses are included, and the result is intersected with other filter conditions.
+        # If you do not specify this parameter, all consumers are queried. This condition is intersected with other filter conditions.
         self.status = status
 
     def validate(self):
@@ -42,6 +45,9 @@ class ListConsumersRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.description_like is not None:
+            result['descriptionLike'] = self.description_like
+
         if self.expire_status is not None:
             result['expireStatus'] = self.expire_status
 
@@ -67,6 +73,9 @@ class ListConsumersRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('descriptionLike') is not None:
+            self.description_like = m.get('descriptionLike')
+
         if m.get('expireStatus') is not None:
             self.expire_status = m.get('expireStatus')
 

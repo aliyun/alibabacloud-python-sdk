@@ -76,6 +76,7 @@ class GetGatewayResponseBodyData(DaraModel):
         gateway_edition: str = None,
         gateway_id: str = None,
         gateway_mode: str = None,
+        gateway_operation: main_models.GetGatewayResponseBodyDataGatewayOperation = None,
         gateway_type: str = None,
         isp: str = None,
         load_balancers: List[main_models.GetGatewayResponseBodyDataLoadBalancers] = None,
@@ -103,11 +104,11 @@ class GetGatewayResponseBodyData(DaraModel):
         zones: List[main_models.GetGatewayResponseBodyDataZones] = None,
     ):
         # The billing method. Valid values:
-        # - POSTPAY: pay-as-you-go.
-        # - PREPAY: subscription.
+        # - POSTPAY: pay-as-you-go
+        # - PREPAY: subscription
         self.charge_type = charge_type
         # The source from which the gateway was created. Valid values:
-        # - Console: Alibaba Cloud Management Console.
+        # - Console: Alibaba Cloud Management Console
         self.create_from = create_from
         # The creation timestamp. Unit: milliseconds.
         self.create_timestamp = create_timestamp
@@ -117,21 +118,25 @@ class GetGatewayResponseBodyData(DaraModel):
         self.environments = environments
         # The expiration timestamp for subscription resources. Unit: milliseconds.
         self.expire_timestamp = expire_timestamp
-        # The gateway instance edition. Valid values:
-        # - Professional: Professional instance.
-        # - Serverless: Serverless instance.
+        # The gateway instance edition:
+        # 
+        # - Regular instance: Professional
+        # 
+        # - Serverless: Serverless
         self.gateway_edition = gateway_edition
         # The ID of the gateway.
         self.gateway_id = gateway_id
-        # The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is supported only for AI + MultiTenantServerless.
+        # The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is only allowed for AI + MultiTenantServerless.
         self.gateway_mode = gateway_mode
+        # The gateway operation status.
+        self.gateway_operation = gateway_operation
         # The gateway type. Valid values:
-        # - API: API gateway.
-        # - AI: AI gateway.
+        # - API: API gateway
+        # - AI: AI gateway
         self.gateway_type = gateway_type
-        # The network ISP type.
+        # The ISP type.
         self.isp = isp
-        # The list of ingress addresses for the gateway.
+        # The list of ingress addresses of the gateway.
         self.load_balancers = load_balancers
         # The O&M window.
         self.maintenance_period = maintenance_period
@@ -143,7 +148,7 @@ class GetGatewayResponseBodyData(DaraModel):
         self.name = name
         # The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This parameter is returned only when a private endpoint is configured for the gateway.
         self.network_access_config = network_access_config
-        # Indicates whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored to their original state.
+        # Indicates whether new network access changes can be submitted for the current region and instance. If this parameter is not specified or is set to false, new operations are not allowed. Accepted operations can still be queried and restored based on the original identity.
         self.network_access_mutation_enabled = network_access_mutation_enabled
         # The summary of the current or most recent network access change. This parameter is not returned if no changes have been performed.
         self.network_access_operation = network_access_operation
@@ -156,7 +161,7 @@ class GetGatewayResponseBodyData(DaraModel):
         # The security group of the gateway.
         self.security_group = security_group
         # The gateway specifications. Valid values:
-        # - apigw.small.x1: Small specifications.
+        # - apigw.small.x1: small specifications
         self.spec = spec
         # The status of the gateway. Valid values:
         # - Running: The gateway is running.
@@ -169,7 +174,7 @@ class GetGatewayResponseBodyData(DaraModel):
         # - Deleting: The gateway is being released.
         # - DeleteFailed: The gateway failed to be released.
         self.status = status
-        # The list of default access domain name information for the gateway. This parameter is not returned if no default domain name information is available.
+        # The list of default access domain name information of the gateway. This parameter is not returned if no default domain name information is available.
         self.sub_domain_infos = sub_domain_infos
         # The resource tags.
         self.tags = tags
@@ -193,6 +198,8 @@ class GetGatewayResponseBodyData(DaraModel):
             for v1 in self.environments:
                  if v1:
                     v1.validate()
+        if self.gateway_operation:
+            self.gateway_operation.validate()
         if self.load_balancers:
             for v1 in self.load_balancers:
                  if v1:
@@ -257,6 +264,9 @@ class GetGatewayResponseBodyData(DaraModel):
 
         if self.gateway_mode is not None:
             result['gatewayMode'] = self.gateway_mode
+
+        if self.gateway_operation is not None:
+            result['gatewayOperation'] = self.gateway_operation.to_map()
 
         if self.gateway_type is not None:
             result['gatewayType'] = self.gateway_type
@@ -374,6 +384,10 @@ class GetGatewayResponseBodyData(DaraModel):
 
         if m.get('gatewayMode') is not None:
             self.gateway_mode = m.get('gatewayMode')
+
+        if m.get('gatewayOperation') is not None:
+            temp_model = main_models.GetGatewayResponseBodyDataGatewayOperation()
+            self.gateway_operation = temp_model.from_map(m.get('gatewayOperation'))
 
         if m.get('gatewayType') is not None:
             self.gateway_type = m.get('gatewayType')
@@ -562,7 +576,7 @@ class GetGatewayResponseBodyDataVpc(DaraModel):
         name: str = None,
         vpc_id: str = None,
     ):
-        # The VPC name.
+        # The VPC gateway name.
         self.name = name
         # The VPC ID.
         self.vpc_id = vpc_id
@@ -721,7 +735,7 @@ class GetGatewayResponseBodyDataPrivateLink(DaraModel):
     ):
         # The connection status between the private endpoint and the endpoint service. A value of Connected indicates that the endpoint is connected.
         self.connection_status = connection_status
-        # The access domain name of the private endpoint, which can be used to access the gateway from within the user VPC.
+        # The access domain name of the private endpoint, which can be used to access the gateway from the user VPC.
         self.endpoint_domain = endpoint_domain
         # The ID of the private endpoint.
         self.endpoint_id = endpoint_id
@@ -731,11 +745,11 @@ class GetGatewayResponseBodyDataPrivateLink(DaraModel):
         self.endpoint_status = endpoint_status
         # The error code of the most recent fault that occurred during the creation or delete procedure of the private network access. This parameter is not returned if no error message is available.
         self.last_error_code = last_error_code
-        # The description of the most recent fault that occurred during the creation or delete procedure of the private network access. You can use this description along with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
+        # The description of the most recent fault that occurred during the creation or delete procedure of the private network access. You can use this description together with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
         self.last_error_message = last_error_message
         # The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format. This parameter is not returned if the status has not been obtained.
         self.observed_at = observed_at
-        # Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no charge prompt. Actual charges are subject to the bill.
+        # Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no charge prompt. The actual charges are subject to the bill.
         self.resource_may_be_charged = resource_may_be_charged
         # The current processing stage of the private endpoint. A value of Ready indicates that the private endpoint is ready.
         self.stage = stage
@@ -876,8 +890,8 @@ class GetGatewayResponseBodyDataNetworkAccessConfig(DaraModel):
         # The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.
         self.endpoint_security_group_id = endpoint_security_group_id
         # The access endpoint type of the gateway. Valid values:
-        # - Intranet: private endpoint only.
-        # - InternetAndIntranet: public and private endpoints.
+        # - Intranet: private endpoint only
+        # - InternetAndIntranet: public and private endpoints
         self.type = type
 
     def validate(self):
@@ -965,7 +979,7 @@ class GetGatewayResponseBodyDataLoadBalancers(DaraModel):
         # - ipv6: IPv6.
         self.address_ip_version = address_ip_version
         # The load balancing address type. Valid values:
-        # - Internet: Public network.
+        # - Internet: Internet.
         # - Intranet: Private network.
         self.address_type = address_type
         # Indicates whether the ingress address is the default ingress address of the gateway.
@@ -976,12 +990,12 @@ class GetGatewayResponseBodyDataLoadBalancers(DaraModel):
         self.ipv_6addresses = ipv_6addresses
         # The load balancing ID.
         self.load_balancer_id = load_balancer_id
-        # The load balancing provisioning pattern for the gateway. Valid values:
-        # - Managed: Managed by the cloud-native API gateway.
+        # The load balancing provision mode of the gateway. Valid values:
+        # - Managed: Managed by Cloud-native API Gateway.
         self.mode = mode
         # The list of listener ports.
         self.ports = ports
-        # The load balancing status. Valid values:
+        # The status of the load balancing. Valid values:
         # - Ready: Active.
         # - NotCreate: Not associated with an instance.
         self.status = status
@@ -1114,6 +1128,34 @@ class GetGatewayResponseBodyDataLoadBalancersPorts(DaraModel):
 
         if m.get('protocol') is not None:
             self.protocol = m.get('protocol')
+
+        return self
+
+class GetGatewayResponseBodyDataGatewayOperation(DaraModel):
+    def __init__(
+        self,
+        enterprise_upgrading: bool = None,
+    ):
+        # Indicates whether the Standard Edition AI gateway is being upgraded to the Enterprise Edition.
+        self.enterprise_upgrading = enterprise_upgrading
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.enterprise_upgrading is not None:
+            result['enterpriseUpgrading'] = self.enterprise_upgrading
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('enterpriseUpgrading') is not None:
+            self.enterprise_upgrading = m.get('enterpriseUpgrading')
 
         return self
 

@@ -68,7 +68,7 @@ class CreateAndAttachPolicyResponseBodyData(DaraModel):
         attachment: main_models.Attachment = None,
         policy_id: str = None,
     ):
-        # The attachment information.
+        # The attachment relationship information.
         self.attachment = attachment
         # The ID of the newly created policy.
         self.policy_id = policy_id

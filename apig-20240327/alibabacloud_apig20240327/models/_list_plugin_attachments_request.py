@@ -17,7 +17,7 @@ class ListPluginAttachmentsRequest(DaraModel):
         plugin_id: str = None,
         with_parent_resource: bool = None,
     ):
-        # The ID of the attached resource.
+        # The ID of the mount resource.
         self.attach_resource_id = attach_resource_id
         # The type of the plugin mount point. This parameter is not enabled.
         self.attach_resource_type = attach_resource_type
@@ -33,7 +33,7 @@ class ListPluginAttachmentsRequest(DaraModel):
         self.page_size = page_size
         # The plugin ID.
         self.plugin_id = plugin_id
-        # Specifies whether to return parent resource mounts. <notice>If you set this parameter to true, you must specify a single value for attachResourceTypes. Valid values: GatewayRoute and Operation.</notice>
+        # Specifies whether to return parent resource mounts.>Notice: When this parameter is set to true, it must be used together with a single value of attachResourceTypes. Valid values: GatewayRoute and Operation.</notice>
         self.with_parent_resource = with_parent_resource
 
     def validate(self):

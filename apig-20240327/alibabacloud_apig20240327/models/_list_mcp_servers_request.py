@@ -15,15 +15,15 @@ class ListMcpServersRequest(DaraModel):
         page_size: int = None,
         type: str = None,
     ):
-        # The creation source type.
+        # The creation source types.
         self.create_from_types = create_from_types
-        # The deployment status of the MCP server.
+        # The deployment statuses of the MCP servers.
         self.deploy_statuses = deploy_statuses
         # The gateway ID.
         # 
         # This parameter is required.
         self.gateway_id = gateway_id
-        # The keyword used to perform a fuzzy search for MCP servers by name.
+        # The keyword used to perform a fuzzy search for MCP servers by API name.
         self.name_like = name_like
         # The page number. Pages start from 1. Default value: 1.
         # 

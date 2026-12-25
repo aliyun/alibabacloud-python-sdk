@@ -34,7 +34,7 @@ class GetConsumerAuthorizationRuleResponseBody(DaraModel):
         self.deploy_status = deploy_status
         # The environment context.
         self.environment_info = environment_info
-        # The expiration mode. Valid values: LongTerm, ShortTerm.
+        # The expiration mode. Valid values: LongTerm and ShortTerm.
         self.expire_mode = expire_mode
         # The expiration status.
         self.expire_status = expire_status

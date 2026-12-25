@@ -144,7 +144,7 @@ class ImportHttpApiResponseBodyDataDryRunInfo(DaraModel):
         self.success_operations = success_operations
         # The list of successfully imported routes.
         self.success_routes = success_routes
-        # The warning messages. If the warning messages are not empty, some operations or data structures may fail to be imported.
+        # The warning messages. If the warning messages are not empty, some operations or data structures may fail to import.
         self.warning_messages = warning_messages
 
     def validate(self):

@@ -14311,6 +14311,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListConsumersResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.description_like):
+            query['descriptionLike'] = request.description_like
         if not DaraCore.is_null(request.expire_status):
             query['expireStatus'] = request.expire_status
         if not DaraCore.is_null(request.gateway_type):
@@ -14353,6 +14355,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListConsumersResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.description_like):
+            query['descriptionLike'] = request.description_like
         if not DaraCore.is_null(request.expire_status):
             query['expireStatus'] = request.expire_status
         if not DaraCore.is_null(request.gateway_type):
@@ -16897,6 +16901,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListModelCardsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.gateway_id):
+            query['gatewayId'] = request.gateway_id
         if not DaraCore.is_null(request.provider):
             query['provider'] = request.provider
         req = open_api_util_models.OpenApiRequest(
@@ -16927,6 +16933,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListModelCardsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.gateway_id):
+            query['gatewayId'] = request.gateway_id
         if not DaraCore.is_null(request.provider):
             query['provider'] = request.provider
         req = open_api_util_models.OpenApiRequest(

@@ -15,7 +15,7 @@ class UpdateNetworkAccessResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The change result of the multi-tenant gateway. A successful request only indicates that the request is accepted or the original operation is returned. Check whether the summary status is Succeeded to confirm completion. The original response is retained for common gateways.
+        # The change result of the multi-tenant gateway. A successful request only indicates that the request is accepted or the original operation is returned. Check whether the status in the summary is Succeeded to confirm completion. The original response is retained for common gateways.
         self.data = data
         # The response message.
         self.message = message

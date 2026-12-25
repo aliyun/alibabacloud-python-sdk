@@ -72,7 +72,7 @@ class ListMcpServersResponseBodyData(DaraModel):
         page_size: int = None,
         total_size: int = None,
     ):
-        # The list of MCP servers.
+        # The MCP server list information.
         self.items = items
         # The page number.
         self.page_number = page_number
@@ -159,15 +159,14 @@ class ListMcpServersResponseBodyDataItems(DaraModel):
         self.assembled_sources = assembled_sources
         # The backend service of the route.
         self.backend = backend
-        # The creation source type.
-        # 
-        # ApiGatewayHttpToMCP: HTTP-to-MCP hosted by the gateway
-        # ApiGatewayMcpHosting: Direct MCP proxy hosted by the gateway
-        # ApiGatewayAssembly: MCP assembly by the gateway
-        # NacosHttpToMCP: HTTP-to-MCP synchronized from Nacos and hosted by the gateway
-        # NacosMcpHosting: Direct MCP proxy synchronized from Nacos and hosted by the gateway
+        # The creation source type. Valid values:
+        # - ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.
+        # - ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.
+        # - ApiGatewayAssembly: Gateway MCP assembly.
+        # - NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.
+        # - NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.
         self.create_from_type = create_from_type
-        # The deployment status of the API in the current environment.
+        # The publish status of the API in the current environment.
         self.deploy_status = deploy_status
         # The description.
         self.description = description
@@ -189,15 +188,15 @@ class ListMcpServersResponseBodyDataItems(DaraModel):
         self.mcp_server_config = mcp_server_config
         # MCP Server ID
         self.mcp_server_id = mcp_server_id
-        # The MCP server access path provided by the gateway.
+        # The access path of the MCP server provided by the gateway.
         self.mcp_server_path = mcp_server_path
-        # Specifies whether MCP observability is enabled. Default value: false.
+        # Specifies whether to enable MCP observability. Default value: false.
         self.mcp_statistics_enable = mcp_statistics_enable
-        # The Nacos-synchronized and hosted MCP information.
+        # The Nacos-synchronized hosted MCP information.
         self.nacos_mcp_sync_info = nacos_mcp_sync_info
-        # The MCP server name.
+        # The name of the MCP server.
         self.name = name
-        # The protocol.
+        # The service protocol.
         self.protocol = protocol
         # The route ID associated with the MCP server.
         self.route_id = route_id
@@ -431,7 +430,7 @@ class ListMcpServersResponseBodyDataItemsAssembledSources(DaraModel):
     ):
         # MCP Server ID
         self.mcp_server_id = mcp_server_id
-        # The MCP server name.
+        # The name of the MCP server.
         self.mcp_server_name = mcp_server_name
         # The list of MCP tools.
         self.tools = tools

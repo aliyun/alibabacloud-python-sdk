@@ -140,7 +140,7 @@ class ListPluginAttachmentsResponseBodyDataItems(DaraModel):
         plugin_id: str = None,
         resource_infos: List[main_models.ResourceInfo] = None,
     ):
-        # The type of the resource to which the plugin is attached. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.
+        # The mount resource type of the plugin. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.
         self.attach_resource_type = attach_resource_type
         # Indicates whether the plugin is enabled.
         self.enable = enable
@@ -148,7 +148,7 @@ class ListPluginAttachmentsResponseBodyDataItems(DaraModel):
         self.environment_info = environment_info
         # The parent resource information.
         self.parent_resource_info = parent_resource_info
-        # The plugin attachment ID.
+        # The plugin mount ID.
         self.plugin_attachment_id = plugin_attachment_id
         # The plugin type information.
         self.plugin_class_info = plugin_class_info
@@ -156,7 +156,7 @@ class ListPluginAttachmentsResponseBodyDataItems(DaraModel):
         self.plugin_config = plugin_config
         # The plugin ID.
         self.plugin_id = plugin_id
-        # The attached resource information.
+        # The mount resource information.
         self.resource_infos = resource_infos
 
     def validate(self):

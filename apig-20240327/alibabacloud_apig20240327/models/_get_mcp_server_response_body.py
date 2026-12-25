@@ -98,12 +98,12 @@ class GetMcpServerResponseBodyData(DaraModel):
         self.assembled_sources = assembled_sources
         # The backend service of the route.
         self.backend = backend
-        # The creation source type. Valid values:
-        # - ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.
-        # - ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.
-        # - ApiGatewayAssembly: Gateway MCP assembly.
-        # - NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.
-        # - NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.
+        # The creation source type.
+        # ApiGatewayHttpToMCP Gateway-hosted HTTP-to-MCP
+        # ApiGatewayMcpHosting Gateway-hosted direct MCP proxy
+        # ApiGatewayAssembly Gateway MCP assembly
+        # NacosHttpToMCP Gateway-hosted Nacos-synchronized HTTP-to-MCP
+        # NacosMcpHosting Gateway-hosted Nacos-synchronized direct MCP proxy.
         self.create_from_type = create_from_type
         # The publish status of the API in the current environment.
         self.deploy_status = deploy_status
@@ -117,17 +117,17 @@ class GetMcpServerResponseBodyData(DaraModel):
         self.environment_id = environment_id
         # The exposed URI path. This parameter is required when protocol is set to SSE or StreamableHTTP and type is set to RealMCP.
         self.exposed_uri_path = exposed_uri_path
-        # The instance ID of the gateway.
+        # The gateway instance ID.
         self.gateway_id = gateway_id
         # The canary release route configurations.
         self.gray_mcp_server_configs = gray_mcp_server_configs
         # The MCP service instructions.
         self.instructions = instructions
-        # The match rules for the route.
+        # The match rules of the route.
         self.match = match
         # The HTTP-to-MCP configuration.
         self.mcp_server_config = mcp_server_config
-        # The attachment ID of the MCP server plug-in configuration.
+        # The mount ID of the MCP server plugin configuration.
         self.mcp_server_config_plugin_attachment_id = mcp_server_config_plugin_attachment_id
         # MCP Server ID
         self.mcp_server_id = mcp_server_id
@@ -135,11 +135,11 @@ class GetMcpServerResponseBodyData(DaraModel):
         self.mcp_server_path = mcp_server_path
         # Specifies whether MCP observability is enabled. Default value: false.
         self.mcp_statistics_enable = mcp_statistics_enable
-        # The information about the Nacos-synchronized managed MCP.
+        # The Nacos-synchronized managed MCP information.
         self.nacos_mcp_sync_info = nacos_mcp_sync_info
         # The name of the MCP server.
         self.name = name
-        # The service protocol.
+        # The protocol.
         self.protocol = protocol
         # The ID of the route.
         self.route_id = route_id
@@ -492,7 +492,7 @@ class GetMcpServerResponseBodyDataGrayMcpServerConfigsBackendConfigServices(Dara
     ):
         # The service port.
         self.port = port
-        # The service protocol.
+        # The protocol.
         self.protocol = protocol
         # The ID of the service.
         self.service_id = service_id

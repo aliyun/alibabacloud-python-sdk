@@ -19,7 +19,7 @@ class GetModelConcurrencyLimitResponseBody(DaraModel):
         self.code = code
         # The saved quotas, versions, and rule IDs for the current model.
         self.data = data
-        # The cause of the error. This field may be omitted if the request is successful.
+        # The cause of the error. This field can be omitted if the request is successful.
         self.message = message
         # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
@@ -78,7 +78,7 @@ class GetModelConcurrencyLimitResponseBodyData(DaraModel):
         model_id: str = None,
         revision: int = None,
     ):
-        # The most recent configuration version successfully delivered to the control plane.
+        # The configuration version that was most recently delivered to the control plane successfully.
         self.applied_revision = applied_revision
         # The mapping from consumer group IDs to model throttling rule IDs.
         self.consumer_group_rule_ids = consumer_group_rule_ids
@@ -92,11 +92,11 @@ class GetModelConcurrencyLimitResponseBodyData(DaraModel):
         self.gateway_id = gateway_id
         # The maximum number of concurrent requests shared by all consumers for this model within the instance.
         self.global_concurrency = global_concurrency
-        # The rule ID for the global model quota, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.
+        # The rule ID for the global quota of the model, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.
         self.global_rule_id = global_rule_id
-        # The physical model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
+        # The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
         self.model_id = model_id
-        # The saved version shared by the model TPM, RPM, and concurrency configurations. Pass this value as expectedRevision in subsequent modifications.
+        # The saved version shared by the TPM, RPM, and concurrency configurations of the model. Pass this value as expectedRevision for subsequent modifications.
         self.revision = revision
 
     def validate(self):

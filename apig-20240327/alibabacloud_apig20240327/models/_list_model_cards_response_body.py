@@ -85,19 +85,19 @@ class ListModelCardsResponseBodyData(DaraModel):
     ):
         # The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
         self.available_paths = available_paths
-        # The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
+        # The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.
         self.features = features
         # The metadata container of the model card. The API definition in this document declares only the description member.
         self.meta = meta
         # The model name.
         self.model_name = model_name
-        # The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
+        # The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.
         self.pricing = pricing
-        # The default credits pricing per million tokens, grouped by CNY and USD. The pricing for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is specified. Unquoted items are omitted, and 0 indicates free of charge.
+        # The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free of charge.
         self.pricing_per_million_tokens = pricing_per_million_tokens
         # The model provider identifier corresponding to the model card.
         self.provider = provider
-        # The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
+        # The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
         self.snapshots = snapshots
         # The source identifier of the model card. The set of valid values is not declared in the API definition.
         self.source = source

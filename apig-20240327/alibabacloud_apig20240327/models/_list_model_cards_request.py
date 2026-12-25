@@ -7,9 +7,12 @@ from darabonba.model import DaraModel
 class ListModelCardsRequest(DaraModel):
     def __init__(
         self,
+        gateway_id: str = None,
         provider: str = None,
     ):
-        # The model provider identifier, used to filter model cards by model provider.
+        # The ID of the target gateway.
+        self.gateway_id = gateway_id
+        # The model provider identifier used to filter model cards by provider.
         self.provider = provider
 
     def validate(self):
@@ -20,6 +23,9 @@ class ListModelCardsRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.gateway_id is not None:
+            result['gatewayId'] = self.gateway_id
+
         if self.provider is not None:
             result['provider'] = self.provider
 
@@ -27,6 +33,9 @@ class ListModelCardsRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('gatewayId') is not None:
+            self.gateway_id = m.get('gatewayId')
+
         if m.get('provider') is not None:
             self.provider = m.get('provider')
 

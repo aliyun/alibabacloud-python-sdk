@@ -25,17 +25,17 @@ class QueryConsumerAuthorizationRulesRequest(DaraModel):
     ):
         # The API name.
         self.api_name_like = api_name_like
-        # The consumer group ID. If specified, the authorization rules of the consumer group are queried. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
+        # The consumer group ID. If specified, the authorization rules of this consumer group are queried. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
         self.consumer_group_id = consumer_group_id
         # The consumer group name for fuzzy match.
         self.consumer_group_name_like = consumer_group_name_like
-        # The consumer ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
+        # The consumer ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
         self.consumer_id = consumer_id
         # The consumer name.
         self.consumer_name_like = consumer_name_like
         # The environment ID.
         self.environment_id = environment_id
-        # Gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway; when provided together with environmentId, both must belong to the same gateway.
+        # The gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
         self.gateway_id = gateway_id
         # Specifies whether to group by API.
         self.group_by_api = group_by_api
@@ -43,11 +43,11 @@ class QueryConsumerAuthorizationRulesRequest(DaraModel):
         self.page_number = page_number
         # The page size.
         self.page_size = page_size
-        # The parent resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
+        # The parent resource ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
         self.parent_resource_id = parent_resource_id
-        # The type of the authorized principal. Valid values: Consumer, ConsumerGroup.
+        # The principal type. Valid values: Consumer and ConsumerGroup.
         self.principal_type = principal_type
-        # The resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
+        # The resource ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
         self.resource_id = resource_id
         # The resource type.
         self.resource_type = resource_type
