@@ -31,39 +31,39 @@ class IncidentEventForView(DaraModel):
         user_id: str = None,
         workspace: str = None,
     ):
-        # The UNIX timestamp of the automatic recovery.
+        # The automatic recovery timestamp.
         self.auto_recover_time = auto_recover_time
-        # The details of the event.
+        # The detailed content of the event.
         self.content = content
         # The number of times the event was triggered.
         self.count = count
         # The dimension information of the event.
         self.dimension = dimension
-        # The information about the associated resource.
+        # The associated resource information.
         self.event_resource = event_resource
-        # The criteria for grouping.
+        # The grouping criteria.
         self.group_by = group_by
-        # The unique ID of the event.
+        # The unique identifier of the event.
         self.incident_event_uuid = incident_event_uuid
-        # The unique ID of the incident to which the event belongs.
+        # The unique identifier of the incident to which the event belongs.
         self.incident_uuid = incident_uuid
-        # The key-value pairs of custom tags.
+        # The custom label key-value pairs.
         self.labels = labels
-        # The UNIX timestamp of the last occurrence.
+        # The timestamp when the event was last triggered.
         self.last_time = last_time
-        # The UNIX timestamp of the recovery.
+        # The recovery timestamp.
         self.recover_time = recover_time
         # The list of search index fields.
         self.search_index = search_index
         # The severity level of the event.
         self.severity = severity
-        # The statistics on the number of events for each severity level.
+        # The statistics on the number of events at each severity level.
         self.severity_count_map = severity_count_map
         # The current status code of the event.
         self.state = state
         # The text index field.
         self.text_index = text_index
-        # The UNIX timestamp when the event occurred.
+        # The timestamp when the event occurred.
         self.time = time
         # The title of the event.
         self.title = title

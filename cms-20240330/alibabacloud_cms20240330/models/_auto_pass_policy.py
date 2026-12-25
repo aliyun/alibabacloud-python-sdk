@@ -13,11 +13,11 @@ class AutoPassPolicy(DaraModel):
         full_command: str = None,
         version: str = None,
     ):
-        # 选中的命令前缀，数组必须且只能包含一个前缀；与 fullCommand 二选一。
+        # The selected command prefix. The array must contain exactly one prefix. You must specify either this parameter or fullCommand.
         self.command_prefix = command_prefix
-        # 精确匹配的完整命令，必须为非空命令；与 commandPrefix 二选一。
+        # The full command for exact matching. The command must not be empty. You must specify either this parameter or commandPrefix.
         self.full_command = full_command
-        # 有效规则必须提供版本，当前为 v1.0.0。
+        # The version required for a valid rule. The current version is v1.0.0.
         self.version = version
 
     def validate(self):

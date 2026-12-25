@@ -1,3 +1,21 @@
+2026-12-25 Version: 10.18.0
+- Support API CreateDigitalEmployee.
+- Support API CreateEscalationPolicy.
+- Support API CreateSiteMonitor.
+- Support API CreateSubscriptionAndNotifyStrategy.
+- Support API DeleteSiteMonitor.
+- Support API DisableSiteMonitor.
+- Support API EnableSiteMonitor.
+- Support API GetDigitalEmployee.
+- Support API ListEventMetaCacheKeys.
+- Support API SyncNotifyTargetFromV1.
+- Support API UpdateDigitalEmployee.
+- Support API UpdateEscalationPolicy.
+- Support API UpdateSiteMonitor.
+- Support API UpdateSubscriptionAndNotifyStrategy.
+- Support API VerifyItsmOperator.
+
+
 2026-12-25 Version: 10.17.0
 - Support API ApplyAlertRuleTemplate.
 - Support API CountAlertHistoriesByTime.

@@ -28,24 +28,43 @@ class ListAlertRulesRequest(DaraModel):
         status: str = None,
         workspace: str = None,
     ):
+        # The UUID of the alert rule.
         self.alert_rule_id = alert_rule_id
+        # The business source, which indicates the monitoring type.
         self.biz_source = biz_source
+        # The data source type of the alert rule used for filtering. Examples: CMS_BASIC_DS (CloudMonitor basic monitoring data source) and PROMETHEUS_DS (Prometheus data source).
         self.datasource_type = datasource_type
+        # The keyword contained in the display name of the alert rule.
         self.display_name_key_word = display_name_key_word
+        # Specifies whether the alert rule is enabled.
         self.enabled = enabled
+        # The labels used to filter alert rules.
         self.label_filter = label_filter
+        # The maximum number of entries to return.
         self.max_results = max_results
+        # The pagination token.
         self.next_token = next_token
+        # The notification recipients used to filter alert rules.
         self.notification_filter = notification_filter
+        # The ID of the associated notification policy used to filter alert rules. This matches the ID of the first notification policy in the send.notifyStrategies configuration of the alert rule.
         self.notify_strategy_id = notify_strategy_id
+        # Specifies whether to filter by the global scope of monitored resources. A value of true indicates that the alert rule applies to all resources of the specified type in the account and region. A value of false indicates that the alert rule does not apply to all resources. If observeResourceInstanceId is specified, the API queries rules with a non-global scope, and this parameter is overridden to false even if true is passed.
         self.observe_resource_global_scope = observe_resource_global_scope
+        # The monitored resource instance or observation group ID used to filter alert rules. Only non-global rules are returned, and the resource ID list of the rule must contain this ID. For observation groups synchronized from CloudMonitor 1.0, the original group ID is also matched.
         self.observe_resource_instance_id = observe_resource_instance_id
+        # The monitored resource or entity type associated with the alert rule used for filtering. Examples: acs.ecs.instance (ECS instance) and apm.service (APM service).
         self.observe_resource_type = observe_resource_type
+        # The page number. Pages start from page 1.
         self.page_number = page_number
+        # The number of entries per page. Default value: 10.
         self.page_size = page_size
+        # The tenant partition key used to filter alert rules. The partition key is the QwenCloud UID, which is different from the workspace identifier.
         self.partition_key = partition_key
+        # The alert severity levels configured for the rule used for filtering. Separate multiple levels with commas (,). The values are case-insensitive, and rules matching any specified level are returned. Valid values: CRITICAL, ERROR, WARNING, and INFO. If this parameter is not specified or is left empty, rules are not filtered by severity level. Unrecognized levels return a parameter error.
         self.severity_levels = severity_levels
+        # The status used to filter alert rules.
         self.status = status
+        # The workspace used to filter alert rules.
         self.workspace = workspace
 
     def validate(self):

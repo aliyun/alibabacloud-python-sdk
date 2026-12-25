@@ -94,7 +94,7 @@ class CreateChatResponseBodyMessages(DaraModel):
         self.parent_call_id = parent_call_id
         # The role of the message.
         self.role = role
-        # The event sequence number. The value increments to ensure the order of events.
+        # The event sequence number. It increments to ensure the order of events.
         self.seq = seq
         # The UNIX timestamp in seconds.
         self.timestamp = timestamp
