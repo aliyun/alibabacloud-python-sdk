@@ -73,6 +73,7 @@ class ListPrivateAccessApplicationsResponseBodyApplications(DaraModel):
         connector_ids: List[str] = None,
         create_time: str = None,
         description: str = None,
+        download_control_policy_ids: List[str] = None,
         health_check_config: main_models.HealthCheckConfig = None,
         health_check_mode: str = None,
         l_7proxy_domain_automatic: str = None,
@@ -91,17 +92,17 @@ class ListPrivateAccessApplicationsResponseBodyApplications(DaraModel):
         self.addresses = addresses
         # The ID of the private access application.
         self.application_id = application_id
-        # Specifies whether the application is automatically created. Valid values:
-        # * 0: Manual creation.
-        # * 1: Automatic creation.
+        # Specifies whether the application is created by automatic creation. Valid values:
+        # * 0: The application is manually created.
+        # * 1: The application is automatically created.
         self.auto_generated = auto_generated
         # The browser access mode. Valid values:
-        # - **Enabled**: enabled.
-        # - **Disabled**: disabled.
+        # - **Enabled**: Enabled.
+        # - **Disabled**: Disabled.
         self.browser_access_status = browser_access_status
         # The configuration mode. Valid values:
-        # * Empty string: default mode.
-        # * Precise: precise mode.
+        # * Empty string: The default mode.
+        # * Precise: The precise mode.
         self.config_mode = config_mode
         # The IDs of the connectors.
         self.connector_ids = connector_ids
@@ -109,11 +110,13 @@ class ListPrivateAccessApplicationsResponseBodyApplications(DaraModel):
         self.create_time = create_time
         # The description of the private access application.
         self.description = description
-        # The health check configuration. This parameter contains valid configurations only when the health check mode is set to Continuous.
+        # The list of download control policy IDs associated with the application.
+        self.download_control_policy_ids = download_control_policy_ids
+        # The health check configuration. This parameter contains valid configurations only when the health check mode is Continuous.
         self.health_check_config = health_check_config
         # The health check mode. Valid values:
-        # * OnAccess: check upon access.
-        # * Continuous: continuous check.
+        # * OnAccess: checks upon access.
+        # * Continuous: continuous checks.
         self.health_check_mode = health_check_mode
         # The mapped proxy domain name for the browser access mode.
         self.l_7proxy_domain_automatic = l_7proxy_domain_automatic
@@ -123,7 +126,7 @@ class ListPrivateAccessApplicationsResponseBodyApplications(DaraModel):
         self.name = name
         # The IDs of the private access policies.
         self.policy_ids = policy_ids
-        # The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.
+        # The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicates.
         self.port_ranges = port_ranges
         # The application portal display flag.
         self.portal_display = portal_display
@@ -133,8 +136,8 @@ class ListPrivateAccessApplicationsResponseBodyApplications(DaraModel):
         # - **UDP**
         self.protocol = protocol
         # The status of the private access application. Valid values:
-        # - **Enabled**: enabled
-        # - **Disabled**: disabled
+        # - **Enabled**: Enabled.
+        # - **Disabled**: Disabled.
         self.status = status
         # The IDs of the private access tags.
         self.tag_ids = tag_ids
@@ -186,6 +189,9 @@ class ListPrivateAccessApplicationsResponseBodyApplications(DaraModel):
 
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.download_control_policy_ids is not None:
+            result['DownloadControlPolicyIds'] = self.download_control_policy_ids
 
         if self.health_check_config is not None:
             result['HealthCheckConfig'] = self.health_check_config.to_map()
@@ -255,6 +261,9 @@ class ListPrivateAccessApplicationsResponseBodyApplications(DaraModel):
 
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('DownloadControlPolicyIds') is not None:
+            self.download_control_policy_ids = m.get('DownloadControlPolicyIds')
 
         if m.get('HealthCheckConfig') is not None:
             temp_model = main_models.HealthCheckConfig()

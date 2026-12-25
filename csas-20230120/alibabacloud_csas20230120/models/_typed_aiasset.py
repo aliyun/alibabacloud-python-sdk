@@ -44,71 +44,38 @@ class TypedAIAsset(DaraModel):
         vendor: int = None,
         version: str = None,
     ):
-        # The MCP access type. Valid values: local_process for local processes, remote_service for remote services, and unknown for undetermined.
         self.access_type = access_type
-        # The database primary key of the agent instance associated with the leaf asset, returned as a decimal string. This value can be 0 when not associated, and can also be 0 in the agent\"s own details. This field is not returned in aggregation lists.
         self.agent_id = agent_id
-        # The configuration path where the LLM, MCP, or tool declaration is located. This is not a skill package identifier. This field may be returned in instance details but is not returned in aggregated lists.
         self.config_path = config_path
-        # The description text collected for the MCP, tool, or skill. This field is not returned if missing, and aggregated lists only return descriptions that are consistent within the group.
         self.description = description
-        # The configured service endpoint for the LLM model service or remote MCP. This field may be absent for local stdio MCP and does not indicate a successful connection or actual invocation.
         self.endpoint = endpoint
-        # The classification of the LLM service endpoint. Valid values: official for official services, third_party for third-party services, and unknown for undetermined. This classification does not represent a security detection conclusion.
         self.endpoint_type = endpoint_type
-        # The time when the asset instance was first observed. The value is a database datetime string that may include six decimal places for seconds. The returned value does not include a unified time zone indicator. This field is not returned in aggregated lists.
         self.first_seen = first_seen
-        # The installation form of the agent, such as desktop_app, ide_extension, cli, or sdk. This does not refer to endpoint operating systems like Windows or macOS. The specific value depends on the instance identification result.
         self.form = form
-        # The database primary key of the table where the asset instance is located, returned as a decimal string to prevent precision loss for large integers. This is not the asset aggregation key AssetKey, and this instance field is not returned in aggregation lists.
         self.id = id
-        # The collected product identity clues, grouped by identifier type. These are used to assist identification and do not authenticate signatures, publishers, or file contents for security.
         self.identity_identifiers = identity_identifiers
-        # The installation path of the agent instance. This field is used only for instance details, is not returned in aggregation lists, and is not applicable to other asset types.
         self.install_path = install_path
-        # The instance identity installed or declared within the endpoint, calculated by the script based on asset type, ownership, and location. The identity scope must still include the tenant and endpoint, and it cannot serve as a globally unique ID across endpoints. This field is not returned in aggregation lists.
         self.instance_local_id = instance_local_id
-        # The latest successful inspection time of the current skill content. This field is empty or not returned when there are no saved successful inspection records. The value is a database datetime string without a unified time zone indicator. This field is not returned in aggregated lists.
         self.last_check_time = last_check_time
-        # The database ID of the latest inspection task associated with the current skill content, returned as a decimal numeric string. This can be 0 if no task is associated. The presence of a task ID does not indicate that the inspection is complete. This field is not returned in aggregated lists.
         self.last_detect_task_id = last_detect_task_id
-        # The time when the asset instance was most recently observed. The value is a database datetime string that may include six decimal places for seconds. This is not the page query time. This field is not returned in aggregated lists.
         self.last_seen = last_seen
-        # The array of static identification evidence tags matched by the agent, which may include model_call, tool_call, autonomous_execution, state_management, and agent_declaration. This does not indicate actual execution or security certification.
         self.matched_rules = matched_rules
-        # The database primary key of the MCP instance associated with the tool, returned as a decimal string. This value can be 0 when not associated with an MCP, and is not applicable to other asset types. This field is not returned in aggregation lists.
         self.mcp_id = mcp_id
-        # The agent product code. Refer to the identification rule product catalog for specific values. This field is not returned when not applicable, unidentified, or when aggregation properties are inconsistent.
         self.product_code = product_code
-        # The provider identifier matched by the service endpoint and provider directory. This may not be returned if no match is found and is not the product code of the associated agent.
         self.provider_id = provider_id
-        # The provider display name of the tool, which is generated from the associated MCP, agent, or declaration source. This is not a proof of security or trust.
         self.provider_name = provider_name
-        # The Chinese display name of the service provider. The directory name is preferred, but a name parsed from the service endpoint may be used if no match is found. The presence of this field does not indicate that the service provider is identified.
         self.provider_name_cn = provider_name_cn
-        # The English display name of the service provider. The directory name is preferred, but a name parsed from the service endpoint may be used if no match is found. The presence of this field does not indicate that the service provider is identified.
         self.provider_name_en = provider_name_en
-        # The declared provider type of the tool. Valid values: mcp, agent, software, file, or unknown. This describes the declaration source and does not represent the actual caller, authorization status, or vendor identity.
         self.provider_type = provider_type
-        # The static identification evidence for the agent, listing source locations and evidence text grouped by identification tags. This is not a runtime audit record, and instance-level evidence is not returned in aggregation lists.
         self.recognition_evidence = recognition_evidence
-        # The product recognition status of the agent: identified means recognized, unidentified means pending recognition, and conflict means recognition conflict. This does not indicate whether the asset is secure.
         self.recognition_status = recognition_status
-        # The saved counts of high, medium, and low risk items for the current skill content. This field may be empty or not returned when there are no detection results. The absence of this field cannot be interpreted as a zero risk count or a secure status.
         self.risk_info = risk_info
-        # The saved final risk level of the current skill content. This field is not returned when there is no detection conclusion. The value high is provided only as a format example and does not serve as a new enumeration constraint.
         self.risk_level = risk_level
-        # The scan batch identifier when this instance was last actually observed. This is not a database primary key or asset content hash. This field is not returned in aggregation lists.
         self.scan_id = scan_id
-        # The source channel classification of the skill. The default value for current collection and storage is unknown. The unknown value cannot be inferred as an official or community source.
         self.source_type = source_type
-        # The SHA-256 hash of the complete skill package bytes, formatted as a 64-character lowercase hexadecimal string without the sha256: prefix. The current script uses the skill-canonical-zip-v1 specification for compression. This is not equivalent to the installation instance ID and does not indicate that the package has been inspected or is secure.
         self.standard_sha_256 = standard_sha_256
-        # The transport protocol declared in the MCP configuration. The collected value is preserved as-is, such as stdio, sse, or streamable_http. This cannot be used to determine whether the service is running or has been invoked.
         self.transport = transport
-        # The vendor code for skill collection and storage. The current default value is 1000. This cannot be used to infer a specific vendor or security status.
         self.vendor = vendor
-        # The collected installation version of the agent. This field is not returned if not collected. In aggregation lists, it is only returned when all instances in the group have the same non-empty version.
         self.version = version
 
     def validate(self):
@@ -338,11 +305,8 @@ class TypedAIAssetRiskInfo(DaraModel):
         low_risk_cnt: int = None,
         medium_risk_cnt: int = None,
     ):
-        # The number of high-risk items in the current saved detection results. This is interpreted as an actual count only when detection results are available.
         self.high_risk_cnt = high_risk_cnt
-        # The number of low-risk items in the current saved detection results. A value of zero indicates no low-risk items in the results, but does not indicate overall security.
         self.low_risk_cnt = low_risk_cnt
-        # The number of medium-risk items in the current saved detection results. A value of zero indicates no medium-risk items in the results, but does not indicate the absence of other risks.
         self.medium_risk_cnt = medium_risk_cnt
 
     def validate(self):
@@ -386,15 +350,10 @@ class TypedAIAssetRecognitionEvidence(DaraModel):
         state_management: List[main_models.TypedAIAssetRecognitionEvidenceStateManagement] = None,
         tool_call: List[main_models.TypedAIAssetRecognitionEvidenceToolCall] = None,
     ):
-        # The array of evidence for explicit declarations of agent roles, capabilities, or usage methods. The declaration content itself does not constitute security certification.
         self.agent_declaration = agent_declaration
-        # The array of static evidence related to autonomous task execution or agent loops. This does not indicate that actual execution was observed during this scan.
         self.autonomous_execution = autonomous_execution
-        # The array of static evidence related to model clients, requests, or configurations. This does not indicate that model requests were actually sent.
         self.model_call = model_call
-        # The array of static evidence related to sessions, memory, or state management. This does not prove actual data persistence or runtime behavior.
         self.state_management = state_management
-        # The array of static evidence related to tool declarations or code to invoke tools. This does not indicate that the tool was actually executed.
         self.tool_call = tool_call
 
     def validate(self):
@@ -491,9 +450,7 @@ class TypedAIAssetRecognitionEvidenceToolCall(DaraModel):
         content: str = None,
         source_path: str = None,
     ):
-        # The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.
         self.content = content
-        # The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.
         self.source_path = source_path
 
     def validate(self):
@@ -528,9 +485,7 @@ class TypedAIAssetRecognitionEvidenceStateManagement(DaraModel):
         content: str = None,
         source_path: str = None,
     ):
-        # The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.
         self.content = content
-        # The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.
         self.source_path = source_path
 
     def validate(self):
@@ -565,9 +520,7 @@ class TypedAIAssetRecognitionEvidenceModelCall(DaraModel):
         content: str = None,
         source_path: str = None,
     ):
-        # The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.
         self.content = content
-        # The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.
         self.source_path = source_path
 
     def validate(self):
@@ -602,9 +555,7 @@ class TypedAIAssetRecognitionEvidenceAutonomousExecution(DaraModel):
         content: str = None,
         source_path: str = None,
     ):
-        # The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.
         self.content = content
-        # The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.
         self.source_path = source_path
 
     def validate(self):
@@ -639,9 +590,7 @@ class TypedAIAssetRecognitionEvidenceAgentDeclaration(DaraModel):
         content: str = None,
         source_path: str = None,
     ):
-        # The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.
         self.content = content
-        # The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.
         self.source_path = source_path
 
     def validate(self):
@@ -683,23 +632,14 @@ class TypedAIAssetIdentityIdentifiers(DaraModel):
         windows_appx_identity: List[main_models.TypedAIAssetIdentityIdentifiersWindowsAppxIdentity] = None,
         windows_package_family_name: List[str] = None,
     ):
-        # The array of application names declared in the desktop application manifest.
         self.desktop_manifest_name = desktop_manifest_name
-        # The array of plugin IDs declared in the JetBrains plugin manifest.
         self.jetbrains_plugin_id = jetbrains_plugin_id
-        # The array of macOS application bundle identifiers. This describes the collected product identity clues and does not indicate that the signature has been verified.
         self.macos_bundle_id = macos_bundle_id
-        # The array of npm package names. Scoped packages retain the @scope/name format.
         self.npm_package = npm_package
-        # The array of product name and company name combinations in Windows PE version resources. This is not a file hash or a verified signature identity.
         self.pe_product_identity = pe_product_identity
-        # The array of Python package distribution names. This is used for product identity recognition and is not a list of imported module names.
         self.pypi_package = pypi_package
-        # The array of VS Code extension identifiers, typically the publisher name and extension name connected by a dot.
         self.vscode_extension_id = vscode_extension_id
-        # The array of Windows AppX/MSIX manifest identities, where each item provides both the package name and publisher. This does not indicate that the publisher signature is verified.
         self.windows_appx_identity = windows_appx_identity
-        # The array of Windows app package family names, which includes the package name and publisher ID suffix. This is not the application installation path.
         self.windows_package_family_name = windows_package_family_name
 
     def validate(self):
@@ -793,9 +733,7 @@ class TypedAIAssetIdentityIdentifiersWindowsAppxIdentity(DaraModel):
         name: str = None,
         publisher: str = None,
     ):
-        # The original package name of the Windows AppX/MSIX manifest Identity.Name.
         self.name = name
-        # The publisher string of the Windows AppX/MSIX manifest Identity.Publisher. This is not equivalent to the signature verification result.
         self.publisher = publisher
 
     def validate(self):
@@ -830,9 +768,7 @@ class TypedAIAssetIdentityIdentifiersPeProductIdentity(DaraModel):
         company_name: str = None,
         product_name: str = None,
     ):
-        # The CompanyName field of the Windows PE version resource. This is not a certified vendor identity.
         self.company_name = company_name
-        # The ProductName field of the Windows PE version resource.
         self.product_name = product_name
 
     def validate(self):

@@ -12,16 +12,9 @@ class ProcessItem(DaraModel):
         directory: str = None,
         process: str = None,
     ):
-        # The bundle identifier of the application to which the process belongs. For example, com.apple.Terminal is the bundle identifier of the macOS Terminal application.
         self.bundle_id = bundle_id
-        # The operating system type of the user terminal device to which the process belongs. Valid values:
-        # - windows: Windows.
-        # - macOS: macOS.
-        # - linux: Linux.
         self.dev_type = dev_type
-        # The process directory path.
         self.directory = directory
-        # The process name.
         self.process = process
 
     def validate(self):

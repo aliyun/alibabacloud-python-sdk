@@ -1,3 +1,9 @@
+2026-12-25 Version: 1.26.4
+- Update API GetPrivateAccessApplication: add response parameters Body.Application.DownloadControlPolicyIds.
+- Update API ListPrivateAccessApplications: add response parameters Body.Applications.$.DownloadControlPolicyIds.
+- Update API ListPrivateAccessTags: add response parameters Body.Tags.$.DownloadControlPolicyIds.
+
+
 2026-12-11 Version: 1.26.3
 - Update API GetDeviceOnlineHeatmap: add response parameters Body.DeviceOnlineDetails.
 

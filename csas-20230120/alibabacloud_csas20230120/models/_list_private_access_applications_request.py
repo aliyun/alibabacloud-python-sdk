@@ -29,21 +29,21 @@ class ListPrivateAccessApplicationsRequest(DaraModel):
         self.address = address
         # The IDs of the private access applications. You can specify up to 100 application IDs.
         self.application_ids = application_ids
-        # The ID of the connector. You can obtain the value from the [ListConnectors](~~ListConnectors~~) operation, which queries connectors.
+        # The ID of the connector. You can obtain the value from the [ListConnectors](~~ListConnectors~~) operation.
         self.connector_id = connector_id
-        # The page number for a paging query. Valid values: 1 to 10000.
+        # The page number of the current page for paging in a paged query. Valid values: 1 to 10000.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # Filters applications by health check status. Valid values:
-        # * normal: The success rate of the most recent check is greater than or equal to 95%.
-        # * partialError: The success rate of the most recent check is greater than 0 and less than 95%.
-        # * error: The success rate of the most recent check is 0.
+        # Filters the applications by health check status. Valid values:
+        # * normal: The success rate of the last check is greater than or equal to 95%.
+        # * partialError: The success rate of the last check is greater than 0 and less than 95%.
+        # * error: The success rate of the last check is 0.
         # * uncompleted: No check results are available.
         self.health_check_status = health_check_status
         # The name of the private access application. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-).
         self.name = name
-        # The Settings for the number of entries per page in a paging query. Valid values: 1 to 1000.
+        # The settings for the number of entries to return on each page for paging in a paged query. Valid values: 1 to 1000.
         # 
         # This parameter is required.
         self.page_size = page_size
@@ -52,8 +52,8 @@ class ListPrivateAccessApplicationsRequest(DaraModel):
         # - [CreatePrivateAccessPolicy](~~CreatePrivateAccessPolicy~~): Creates a private access policy.
         self.policy_id = policy_id
         # The status of the private access application. Valid values:
-        # - **Enabled**: enabled
-        # - **Disabled**: disabled
+        # - **Enabled**: Enabled.
+        # - **Disabled**: Disabled.
         self.status = status
         # The ID of the private access tag. You can obtain the value from the following operations:
         # - [ListPrivateAccessTags](~~ListPrivateAccessTags~~): Queries private access tags.

@@ -10,8 +10,8 @@ class GetUserDeviceRequest(DaraModel):
         device_tag: str = None,
     ):
         # The ID of the terminal device. Valid values:
-        # - [GetUserDevice](~~GetUserDevice~~): Queries the details of user terminal devices.
-        # - [ListUserDevices](~~ListUserDevices~~): Queries multiple user terminal devices.
+        # - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user terminal device.
+        # - [ListUserDevices](~~ListUserDevices~~): Queries user terminal devices in batches.
         # 
         # This parameter is required.
         self.device_tag = device_tag

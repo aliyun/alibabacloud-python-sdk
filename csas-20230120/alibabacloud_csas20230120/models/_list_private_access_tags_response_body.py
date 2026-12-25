@@ -14,11 +14,11 @@ class ListPrivateAccessTagsResponseBody(DaraModel):
         tags: List[main_models.ListPrivateAccessTagsResponseBodyTags] = None,
         total_num: int = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The internal access tags.
+        # The list of private access tags.
         self.tags = tags
-        # The total number of internal access tags.
+        # The total number of private access tags.
         self.total_num = total_num
 
     def validate(self):
@@ -67,27 +67,29 @@ class ListPrivateAccessTagsResponseBodyTags(DaraModel):
         application_ids: List[str] = None,
         create_time: str = None,
         description: str = None,
+        download_control_policy_ids: List[str] = None,
         name: str = None,
         policy_ids: List[str] = None,
         tag_id: str = None,
         tag_type: str = None,
     ):
-        # The IDs of the internal access applications.
+        # The IDs of the private access applications.
         self.application_ids = application_ids
-        # The time when the internal access tag was created.
+        # The time when the private access tag was created.
         self.create_time = create_time
-        # The description of the internal access tag.
+        # The description of the private access tag.
         self.description = description
-        # The name of the internal access tag.
+        # The list of download control policy IDs associated with the label.
+        self.download_control_policy_ids = download_control_policy_ids
+        # The name of the private access tag.
         self.name = name
-        # The IDs of the internal access policies.
+        # The IDs of the private access policies.
         self.policy_ids = policy_ids
-        # The ID of the internal access tag.
+        # The ID of the private access tag.
         self.tag_id = tag_id
-        # The type of the internal access tag. Valid values:
-        # 
-        # *   **Default**
-        # *   **Custom**
+        # The type of the private access tag. Valid values:
+        # - **Default**: Default.
+        # - **Custom**: Custom.
         self.tag_type = tag_type
 
     def validate(self):
@@ -106,6 +108,9 @@ class ListPrivateAccessTagsResponseBodyTags(DaraModel):
 
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.download_control_policy_ids is not None:
+            result['DownloadControlPolicyIds'] = self.download_control_policy_ids
 
         if self.name is not None:
             result['Name'] = self.name
@@ -131,6 +136,9 @@ class ListPrivateAccessTagsResponseBodyTags(DaraModel):
 
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('DownloadControlPolicyIds') is not None:
+            self.download_control_policy_ids = m.get('DownloadControlPolicyIds')
 
         if m.get('Name') is not None:
             self.name = m.get('Name')

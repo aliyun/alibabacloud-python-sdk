@@ -8,6 +8,13 @@ from ._auth_report_interval import AuthReportInterval
 from ._common_config import CommonConfig
 from ._device_group_dynamic_rule import DeviceGroupDynamicRule
 from ._disposal_content import DisposalContent
+from ._download_control_file_type import DownloadControlFileType
+from ._download_control_file_type_group import DownloadControlFileTypeGroup
+from ._download_control_hint_config import DownloadControlHintConfig
+from ._download_control_hint_text import DownloadControlHintText
+from ._download_control_match_expression import DownloadControlMatchExpression
+from ._download_control_match_expression_condition import DownloadControlMatchExpressionCondition
+from ._download_control_policy import DownloadControlPolicy
 from ._execute_period import ExecutePeriod
 from ._health_check_config import HealthCheckConfig
 from ._idp_attr_map_config import IdpAttrMapConfig
@@ -1184,6 +1191,13 @@ __all__ = [
     CommonConfig,
     DeviceGroupDynamicRule,
     DisposalContent,
+    DownloadControlFileType,
+    DownloadControlFileTypeGroup,
+    DownloadControlHintConfig,
+    DownloadControlHintText,
+    DownloadControlMatchExpression,
+    DownloadControlMatchExpressionCondition,
+    DownloadControlPolicy,
     ExecutePeriod,
     HealthCheckConfig,
     IdpAttrMapConfig,

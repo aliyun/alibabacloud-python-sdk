@@ -18,7 +18,7 @@ class ListUserDevicesResponseBody(DaraModel):
         self.devices = devices
         # The ID of the request.
         self.request_id = request_id
-        # The total number of terminal devices.
+        # The total number of endpoints.
         self.total_num = total_num
 
     def validate(self):
@@ -148,7 +148,7 @@ class ListUserDevicesResponseBodyDevices(DaraModel):
         self.create_time = create_time
         # The department to which the user belongs.
         self.department = department
-        # The ownership of the terminal device. Valid values:
+        # The ownership of the endpoint device. Valid values:
         # - **Personal**: Personal device.
         # - **Company**: Corporate device.
         self.device_belong = device_belong
@@ -164,19 +164,19 @@ class ListUserDevicesResponseBodyDevices(DaraModel):
         self.device_status = device_status
         # The ID of the endpoint device.
         self.device_tag = device_tag
-        # The terminal device operating system type. Valid values:
+        # The operating system type of the endpoint device. Valid values:
         # - **Windows**: Windows.
         # - **macOS**: macOS.
         # - **Linux**: Linux.
         # - **Android**: Android.
         # - **iOS**: iOS.
-        # - **Windows_Wuying**: Wuying cloud desktop.
+        # - **Windows_Wuying**: WUYING Workspace.
         self.device_type = device_type
         # The operating system version of the endpoint device.
         self.device_version = device_version
         # The disk model of the endpoint device.
         self.disk = disk
-        # The disk encryption status of the user endpoint device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.
+        # The disk encryption status of the user endpoint device. Valid values: Unsupported (not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
         self.disk_encrypt_status = disk_encrypt_status
         # The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
         self.disk_encrypt_status_reason = disk_encrypt_status_reason
@@ -199,11 +199,11 @@ class ListUserDevicesResponseBodyDevices(DaraModel):
         # - **Disabled**: Disabled.
         # - **Unprovisioned**: Unprovisioned.
         self.ia_status = ia_status
-        # The internal IP address of the terminal device.
+        # The internal IP address of the endpoint device.
         self.inner_ip = inner_ip
-        # Indicates whether the device is joined to an AD domain.
+        # Indicates whether the device is added to an Active Directory (AD) domain.
         self.join_ad_domain = join_ad_domain
-        # The MAC address of the terminal device.
+        # The MAC address of the endpoint device.
         self.mac = mac
         # The IDs of the matched device groups.
         self.match_device_group_ids = match_device_group_ids
@@ -214,7 +214,7 @@ class ListUserDevicesResponseBodyDevices(DaraModel):
         # - **Disabled**: Disabled.
         # - **Unprovisioned**: Unprovisioned.
         self.nac_status = nac_status
-        # The list of network interfaces.
+        # The list of network interface cards (NICs) on the endpoint.
         self.net_interface_info = net_interface_info
         # The internal network access status. Valid values:
         # - **Enabled**: Enabled.
@@ -230,8 +230,8 @@ class ListUserDevicesResponseBodyDevices(DaraModel):
         # The user ID.
         self.sase_user_id = sase_user_id
         # Specifies whether sharing is enabled for the device. Valid values:
-        # - **true**: Sharing is enabled.
-        # - **false**: Sharing is disabled.
+        # - **true**: Enabled.
+        # - **false**: Disabled.
         self.sharing_status = sharing_status
         # The serial number of the baseboard.
         self.sn_base_board = sn_base_board
@@ -243,13 +243,13 @@ class ListUserDevicesResponseBodyDevices(DaraModel):
         self.sn_processor = sn_processor
         # The system serial number.
         self.sn_system = sn_system
-        # The logon IP address of the terminal device.
+        # The logon IP address of the endpoint.
         self.src_ip = src_ip
-        # The last online time of the terminal device, in the YYYY-MM-DD HH:mm:ss format.
+        # The last time the endpoint was online, in the YYYY-MM-DD HH:mm:ss format.
         self.update_time = update_time
         # The username.
         self.username = username
-        # The name of the office area.
+        # The name of the office zone.
         self.workshop = workshop
 
     def validate(self):
@@ -586,9 +586,9 @@ class ListUserDevicesResponseBodyDevicesNetInterfaceInfo(DaraModel):
         mac: str = None,
         name: str = None,
     ):
-        # The MAC address of the network interface.
+        # The MAC address of the NIC.
         self.mac = mac
-        # The name of the network interface.
+        # The name of the NIC. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.
         self.name = name
 
     def validate(self):
