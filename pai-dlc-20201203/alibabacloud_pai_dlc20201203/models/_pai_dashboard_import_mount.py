@@ -16,21 +16,13 @@ class PaiDashboardImportMount(DaraModel):
         source_sub_path: str = None,
         uri: str = None,
     ):
-        # The dataset ID of the current workspace.
         self.data_source_id = data_source_id
-        # The storage type.
         self.data_source_type = data_source_type
-        # The dataset version.
         self.data_source_version = data_source_version
-        # The container mount identifier.
         self.id = id
-        # The read-only container path assigned by the platform.
         self.mount_path = mount_path
-        # The RAM role ARN used for OSS mounting.
         self.role_arn = role_arn
-        # The subdirectory relative to the dataset root directory.
         self.source_sub_path = source_sub_path
-        # The direct mount URI of the read-only import directory.
         self.uri = uri
 
     def validate(self):

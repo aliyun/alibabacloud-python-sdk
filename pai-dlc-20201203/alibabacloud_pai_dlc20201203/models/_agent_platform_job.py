@@ -23,29 +23,17 @@ class AgentPlatformJob(DaraModel):
         tags: List[str] = None,
         template: str = None,
     ):
-        # The AP task ID.
         self.agent_job_id = agent_job_id
-        # The current task attempt number.
         self.attempt = attempt
-        # The creation time in UTC RFC3339 format.
         self.created_at = created_at
-        # The execution duration of the current attempt in milliseconds. This value is returned only when the task is in a terminal state and both the completion time and duration are valid. Otherwise, the value is null.
         self.duration_ms = duration_ms
-        # The completion time in UTC RFC3339 format. Null if the task is not in a terminal state or the completion time is invalid.
         self.finished_at = finished_at
-        # The AP task instance ID.
         self.instance_id = instance_id
-        # The ID of the DLC job to which the task belongs.
         self.job_id = job_id
-        # The sandbox ID of the current attempt. Null if no matching information is available.
         self.sandbox_id = sandbox_id
-        # The sandbox resource summary of the current attempt. Null if no matching information is available.
         self.sandbox_info = sandbox_info
-        # The AP task status.
         self.status = status
-        # The AP task labels, returned in their original content and order. If missing, null, or an empty array, an empty array [] is returned.
         self.tags = tags
-        # The AP template name.
         self.template = template
 
     def validate(self):

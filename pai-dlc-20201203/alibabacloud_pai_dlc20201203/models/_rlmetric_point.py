@@ -13,15 +13,15 @@ class RLMetricPoint(DaraModel):
         step: int = None,
         value: float = None,
     ):
-        # The source event time in UTC RFC3339 format with second precision. Aggregation buckets use the time of the last valid source point, which does not indicate when the extreme value occurred.
+        # UTC RFC3339，秒精度；聚合桶使用最后一个有效源点的时间，不表示极值发生时间
         self.gmt_time = gmt_time
-        # The number of valid source points after deduplication and the exclusion of non-finite values. The value is a positive integer. This field is returned only for aggregation buckets.
+        # 去重且排除非有限值后的有效源点数，正整数；仅聚合桶返回
         self.sample_count = sample_count
-        # The minimum step of valid points within the bucket, inclusive. This field is returned only for aggregation buckets.
+        # 桶内有效点的最小步数，包含；仅聚合桶返回
         self.start_step = start_step
-        # The non-negative framework step, where 0 is valid. Aggregation buckets use the step of the last valid source point.
+        # 非负框架步数，0 有效；聚合桶使用最后一个有效源点的步数
         self.step = step
-        # The raw finite value or bucket aggregation result. Non-finite points are omitted, and missing intervals are not padded with points or filled with zeros.
+        # 原始有限数值或桶聚合结果。非有限点省略；缺失区间不补点或填 0
         self.value = value
 
     def validate(self):

@@ -15,19 +15,12 @@ class AccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The denied RAM action.
         self.auth_action = auth_action
-        # The display name of the authentication principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The Alibaba Cloud account ID of the authentication principal.
         self.auth_principal_owner_id = auth_principal_owner_id
-        # The authentication principal type.
         self.auth_principal_type = auth_principal_type
-        # The encoded diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The permission denial type.
         self.no_permission_type = no_permission_type
-        # The hit policy type.
         self.policy_type = policy_type
 
     def validate(self):

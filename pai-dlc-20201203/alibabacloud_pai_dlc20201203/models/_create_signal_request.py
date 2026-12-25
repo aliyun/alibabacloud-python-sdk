@@ -13,7 +13,7 @@ class CreateSignalRequest(DaraModel):
     ):
         # The signal code.
         self.signal = signal
-        # The target scope for sending the signal.
+        # The signal delivery scope.
         self.target = target
 
     def validate(self):

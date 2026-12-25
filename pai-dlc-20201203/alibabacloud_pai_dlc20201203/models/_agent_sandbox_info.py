@@ -12,13 +12,9 @@ class AgentSandboxInfo(DaraModel):
         disk_total: int = None,
         memory_mb: int = None,
     ):
-        # The number of CPU cores. This value is null if not collected.
         self.cpucount = cpucount
-        # The collection time in UTC RFC3339 format.
         self.collected_at = collected_at
-        # The total disk capacity in bytes. This value is null if not collected.
         self.disk_total = disk_total
-        # The memory size in MB. This value is null if not collected.
         self.memory_mb = memory_mb
 
     def validate(self):

@@ -10,11 +10,11 @@ class RLJobDatasetConfig(DaraModel):
         name: str = None,
         path: str = None,
     ):
-        # The name of the dataset, which must be unique within the Datasets list.
+        # 数据集名称，在 Datasets 列表内唯一
         # 
         # This parameter is required.
         self.name = name
-        # The absolute path of the dataset in the worker container. The path can point to a directory or a file, and can be located in a DataSources mount directory or preset in the image.
+        # 工作容器内的数据集绝对路径；可指向目录或文件，可位于 DataSources 挂载目录内，也可由镜像预置
         # 
         # This parameter is required.
         self.path = path

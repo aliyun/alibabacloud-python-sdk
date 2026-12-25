@@ -11,11 +11,11 @@ class PaiDashboardPodResources(DaraModel):
         gpu: int = None,
         memory_gi_b: int = None,
     ):
-        # The number of vCPUs for a Dashboard pod.
+        # Dashboard Pod 的 vCPU 数量
         self.cpu = cpu
-        # The number of GPUs for a Dashboard pod. A value of 0 indicates that no GPU is requested.
+        # Dashboard Pod 的 GPU 卡数，0 表示不申请 GPU
         self.gpu = gpu
-        # The memory in GiB for a Dashboard pod.
+        # Dashboard Pod 的内存（GiB）
         self.memory_gi_b = memory_gi_b
 
     def validate(self):

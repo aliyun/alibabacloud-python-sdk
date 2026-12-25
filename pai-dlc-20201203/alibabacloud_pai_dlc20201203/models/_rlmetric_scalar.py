@@ -12,13 +12,13 @@ class RLMetricScalar(DaraModel):
         step: int = None,
         value: float = None,
     ):
-        # The source event time of this scalar in UTC RFC3339 format with second precision.
+        # 该标量的源事件时间，UTC RFC3339，秒精度
         self.gmt_time = gmt_time
-        # The exact and case-sensitive native metric key.
+        # 精确且区分大小写的原生指标键
         self.metric_name = metric_name
-        # The highest observed step for this metric within the effective log window, where 0 is valid. Steps for sparse metrics may vary.
+        # 该指标在生效日志窗口内最高已观测步数，0 有效；稀疏指标的步数可以不同
         self.step = step
-        # The latest observed value. Null or non-finite values are null, without falling back to earlier finite values or defaulting to 0. The status is Available for complete reads, and a null value itself does not generate a reason code. The status remains Partial when the query is restricted or the record is corrupted.
+        # 最新已观测值；空值或非有限值为 null，不回退到较早有限值，也不填 0。完整读取时为 Available，空值本身不产生原因码；查询受限或记录损坏时仍为 Partial
         self.value = value
 
     def validate(self):

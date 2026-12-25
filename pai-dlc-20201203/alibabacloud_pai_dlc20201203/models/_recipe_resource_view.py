@@ -14,11 +14,11 @@ class RecipeResourceView(DaraModel):
         resource_type: str = None,
         specs: List[main_models.RecipeSpec] = None,
     ):
-        # The resource pool row ID.
+        # 资源池行 ID
         self.resource_id = resource_id
-        # The resource pool type. Valid values: train and eval.
+        # 资源池类型，取值：train / eval
         self.resource_type = resource_type
-        # The list of resource specifications. It uses the CustomJob resource shape (isomorphic to the open_struct_RecipeSpec input parameter) and returns the stored values.
+        # 资源规格列表，采用 CustomJob 资源形状（与入参 open_struct_RecipeSpec 同构），回显存储值
         self.specs = specs
 
     def validate(self):

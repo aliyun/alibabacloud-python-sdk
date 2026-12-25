@@ -1,3 +1,6 @@
+2026-12-25 Version: 1.14.5
+- Generated python 2020-12-03 for pai-dlc.
+
 2026-12-18 Version: 1.14.4
 - Update API CreateJob: add request parameters body.ProfileSpec.
 - Update API GetJob: add response parameters Body.GPUProfilingInjected.

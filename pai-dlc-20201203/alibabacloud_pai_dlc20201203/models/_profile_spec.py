@@ -13,9 +13,9 @@ class ProfileSpec(DaraModel):
         modules: List[main_models.ProfileSpecModules] = None,
         window_seconds: int = None,
     ):
-        # The collection modules. Default value: cpu-stack and gpu-kernel. Module names are case-sensitive and must be unique within the same request. If gpu-kernel is not specified, CMS adds the default gpu-kernel configuration.
+        # 采集模块。省略时使用 cpu-stack 和 gpu-kernel。模块名称区分大小写，同一请求中不能重复。未指定 gpu-kernel 时，CMS 补齐默认的 gpu-kernel 配置。
         self.modules = modules
-        # The continuous capture window, in seconds. Valid values: 5 to 300. Default value: 30.
+        # Continuous 的采集窗口，单位为秒，范围为 5–300。省略时使用 30 秒。
         self.window_seconds = window_seconds
 
     def validate(self):
@@ -58,11 +58,11 @@ class ProfileSpecModules(DaraModel):
         name: str = None,
         params: List[main_models.ProfileSpecModulesParams] = None,
     ):
-        # The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
+        # 支持 gpucuda-metric、cpu-stack 和 gpu-kernel。GpuKernel 是 gpu-kernel 的别名。
         # 
         # This parameter is required.
         self.name = name
-        # The parameters for the gpu-kernel module.
+        # gpu-kernel 支持配置模块参数。
         self.params = params
 
     def validate(self):
@@ -105,11 +105,11 @@ class ProfileSpecModulesParams(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The name of the module parameter. Parameter names must be unique within the same module.
+        # 模块参数名称。同一模块内名称不能重复。
         # 
         # This parameter is required.
         self.key = key
-        # The value of the module parameter, specified as a string based on the parameter name. For backend, valid values are NonCupti and CuptiCoolBPF. Default value: NonCupti. For cudaGraphEnabled, valid values are true and false. Default value: false. If this parameter is set to true, you must specify CuptiCoolBPF for backend. For samplingFrequency, valid values are integers from 1 to 1000, and the Hz suffix is supported. Default value: 100. For samplingProbability, valid values are integers from 0 to 100. Default value: 10. This parameter is used only for the NonCupti backend.
+        # 按参数名传字符串。backend 支持 NonCupti 和 CuptiCoolBPF，默认 NonCupti。cudaGraphEnabled 支持 true 和 false，默认 false，为 true 时须指定 CuptiCoolBPF。samplingFrequency 支持 1–1000 Hz 的整数，可带 Hz 后缀，默认 100。samplingProbability 支持 0–100 的整数，默认 10，仅 NonCupti 后端使用。
         # 
         # This parameter is required.
         self.value = value

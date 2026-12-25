@@ -13,11 +13,8 @@ class PaiDashboardImportMountSummary(DaraModel):
         status: str = None,
         types: List[str] = None,
     ):
-        # The read-only mount count.
         self.count = count
-        # The publish status of the import configuration.
         self.status = status
-        # The mounted storage types.
         self.types = types
 
     def validate(self):

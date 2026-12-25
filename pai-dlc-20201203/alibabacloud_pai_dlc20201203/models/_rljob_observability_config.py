@@ -10,9 +10,9 @@ class RLJobObservabilityConfig(DaraModel):
         ray_dashboard_enabled: bool = None,
         xfuse_enabled: bool = None,
     ):
-        # Specifies whether to enable the Ray Dashboard entry point. The default value is true for the Ray backend and false for the Monarch backend. Monarch does not accept true.
+        # 是否开启 Ray Dashboard 入口。Ray 后端缺省 true，Monarch 后端缺省 false；Monarch 不接受 true
         self.ray_dashboard_enabled = ray_dashboard_enabled
-        # Specifies whether training observability data collection is enabled. Default value: true.
+        # 是否启用训练观测数据采集，默认 true。
         self.xfuse_enabled = xfuse_enabled
 
     def validate(self):

@@ -14,15 +14,15 @@ class UntagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag_key: List[str] = None,
     ):
-        # Specifies whether to remove all tags from the instance. Valid values:
+        # Specifies whether to disassociate all tags from the instance. Valid values:
         # 
-        # - true: Removes all tags from the instance.
+        # - true: Disassociates all tags from the instance.
         # 
-        # - false: Does not remove all tags from the instance.
+        # - false: Does not disassociate all tags from the instance.
         # 
         # Default value: false.
         self.all = all
-        # The IDs of the resources. You can specify up to 50 IDs.
+        # The resource IDs. A maximum of 50 items are supported.
         # 
         # This parameter is required.
         self.resource_id = resource_id
@@ -30,7 +30,7 @@ class UntagResourcesRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tag keys. You can specify up to 20 tag keys.
+        # The tag keys. A maximum of 20 items are supported.
         self.tag_key = tag_key
 
     def validate(self):

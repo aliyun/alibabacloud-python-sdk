@@ -51,6 +51,7 @@ class JobItem(DaraModel):
         resource_type: str = None,
         restart_times: str = None,
         retry_count: int = None,
+        running_duration: float = None,
         scheduling_strategy: str = None,
         settings: main_models.JobSettings = None,
         status: str = None,
@@ -167,6 +168,8 @@ class JobItem(DaraModel):
         self.restart_times = restart_times
         # The number of retries configured for the job.
         self.retry_count = retry_count
+        # 按作业状态历史累计运行（Running）和扩缩容（Scaling）时长，单位为秒，可包含小数。排队和环境准备时间不计入。0 表示累计时长为零，-1 表示无法计算或已关闭计算。
+        self.running_duration = running_duration
         # The scheduling strategy for the job.
         self.scheduling_strategy = scheduling_strategy
         # The additional job parameters.
@@ -382,6 +385,9 @@ class JobItem(DaraModel):
         if self.retry_count is not None:
             result['RetryCount'] = self.retry_count
 
+        if self.running_duration is not None:
+            result['RunningDuration'] = self.running_duration
+
         if self.scheduling_strategy is not None:
             result['SchedulingStrategy'] = self.scheduling_strategy
 
@@ -591,6 +597,9 @@ class JobItem(DaraModel):
 
         if m.get('RetryCount') is not None:
             self.retry_count = m.get('RetryCount')
+
+        if m.get('RunningDuration') is not None:
+            self.running_duration = m.get('RunningDuration')
 
         if m.get('SchedulingStrategy') is not None:
             self.scheduling_strategy = m.get('SchedulingStrategy')

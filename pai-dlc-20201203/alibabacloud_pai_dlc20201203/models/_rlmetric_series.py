@@ -15,13 +15,13 @@ class RLMetricSeries(DaraModel):
         metric_name: str = None,
         points: List[main_models.RLMetricPoint] = None,
     ):
-        # The effective aggregation policy, returned even if no downsampling is applied.
+        # 生效聚合策略，即使未降采样也返回
         self.aggregation = aggregation
-        # Specifies whether equal-width step bucketing is applied to meet the maximum number of points.
+        # 是否为满足点数上限进行了等宽步数分桶
         self.downsampled = downsampled
-        # The exact metric key for the current query.
+        # 本次查询的精确指标键
         self.metric_name = metric_name
-        # The finite data points or aggregation buckets sorted by step in ascending order. For the same step, the latest source event is used. Returns [] instead of null when no finite points are available.
+        # 按步数升序排列的有限数据点或聚合桶，同一步数取最新源事件。没有有限点时返回 []，不返回 null
         self.points = points
 
     def validate(self):

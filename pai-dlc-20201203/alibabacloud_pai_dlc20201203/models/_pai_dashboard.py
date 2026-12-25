@@ -10,6 +10,8 @@ from darabonba.model import DaraModel
 class PaiDashboard(DaraModel):
     def __init__(
         self,
+        creation_time: str = None,
+        creator_id: str = None,
         dashboard_id: str = None,
         display_name: str = None,
         enable_public_ingest: bool = None,
@@ -19,6 +21,7 @@ class PaiDashboard(DaraModel):
         import_mount_summary: main_models.PaiDashboardImportMountSummary = None,
         import_mounts: List[main_models.PaiDashboardImportMount] = None,
         import_status: str = None,
+        modified_time: str = None,
         nas_data_source_id: str = None,
         nas_path: str = None,
         nas_uri: str = None,
@@ -48,79 +51,84 @@ class PaiDashboard(DaraModel):
         web_url: str = None,
         workspace_id: str = None,
     ):
-        # The ID of the managed Dashboard instance.
+        # 实例创建时间，采用 RFC 3339 格式
+        self.creation_time = creation_time
+        # 实例创建人的用户 ID
+        self.creator_id = creator_id
+        # 托管 Dashboard 实例 ID
         self.dashboard_id = dashboard_id
-        # The user-specified name of the instance.
+        # 用户指定的实例名称
         self.display_name = display_name
-        # Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.
+        # 是否申请开启公网写入；不等同于公网入口已就绪
         self.enable_public_ingest = enable_public_ingest
-        # The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.
+        # 实例操作或资源准备失败的原因，有失败时返回
         self.failure_reason = failure_reason
-        # The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.
+        # 仅 GetPaiDashboard 返回白名单明细。空数组关闭路径导入。
         self.import_allowlist = import_allowlist
-        # The reason why the import configuration is incomplete or rolled back.
         self.import_failure_reason = import_failure_reason
-        # The import mount summary, including the count, storage type, and publish status.
+        # 包含数量、存储类型和发布状态。
         self.import_mount_summary = import_mount_summary
-        # The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.
+        # 仅 GetPaiDashboard 返回挂载明细。
         self.import_mounts = import_mounts
-        # The import configuration status. A value of Published indicates that the configuration has been published to the workload.
+        # Published 表示配置已向工作负载发布。
         self.import_status = import_status
-        # The ID of the NAS data source used for persistence in the workspace.
+        # 列表中的实例记录更新时间，采用 RFC 3339 格式
+        self.modified_time = modified_time
+        # 工作空间内用于持久化的 NAS 数据源 ID
         self.nas_data_source_id = nas_data_source_id
-        # The absolute subdirectory in NAS dedicated to the instance.
+        # NAS 内专供该实例使用的绝对子目录
         self.nas_path = nas_path
-        # The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.
+        # 主目录使用 URI 直挂时，由 GetPaiDashboard 返回。
         self.nas_uri = nas_uri
-        # The resource configuration for a single pod.
+        # 单个 Pod 的资源配置
         self.pod_resources = pod_resources
-        # The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.
+        # Dashboard 的 Quota 队列优先级，取值 1–9。未设置的实例使用 9。
         self.priority = priority
-        # The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.
+        # 当前实例用户 VPC 网卡 IP，可随 Pod 重建变化
         self.private_ip = private_ip
-        # The ID of the elastic IP address (EIP) in NAT mode.
+        # NAT 模式下的弹性公网 IP ID
         self.public_eip_id = public_eip_id
-        # The ID of the configured NAT gateway or public NLB.
+        # 配置的 NAT 网关或公网 NLB ID
         self.public_gateway_id = public_gateway_id
-        # The public network access method, which can be NAT or NLB. Default value: NLB.
+        # 公网接入方式 NAT 或 NLB，未配置时默认为 NLB
         self.public_gateway_type = public_gateway_type
-        # The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.
+        # 已验证的公网转发地址：NAT 公网 IP 或 NLB 域名，供排查使用
         self.public_ingest_endpoint = public_ingest_endpoint
-        # The effective public network access port, including the automatically allocated port.
+        # 已生效的实际公网访问端口，包含自动分配结果
         self.public_ingest_port = public_ingest_port
-        # The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.
+        # 公网写入状态的补充说明，可用于定位未就绪原因
         self.public_ingest_reason = public_ingest_reason
-        # The public network write status. Valid values: Disabled, Pending, Invalid, and Ready.
+        # 公网写入状态：Disabled、Pending、Invalid 或 Ready
         self.public_ingest_status = public_ingest_status
-        # The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.
+        # 仅当公网监听、证书、来源限制和路由均就绪时返回完整 HTTPS 地址
         self.public_ingest_url = public_ingest_url
-        # The requested public port in the configuration. A value of 0 indicates automatic allocation.
+        # 配置中要求的公网端口，0 表示自动分配
         self.public_port = public_port
-        # The ID of the quota used by the instance.
+        # 实例使用的 quota ID
         self.quota_id = quota_id
-        # The configuration version of the instance. Obtain the latest value from the details before writing.
+        # 实例配置版本，写入前从详情获取最新值
         self.revision = revision
-        # The listening port of the Dashboard SDK container. Default value: 8197.
+        # Dashboard SDK 容器监听端口，默认 8197
         self.sdk_port = sdk_port
-        # The SDK service name. Default value: Dashboard SDK.
+        # SDK 服务名称，默认 Dashboard SDK
         self.sdk_service_name = sdk_service_name
-        # The ID of the security group used by the instance.
+        # 实例使用的安全组 ID
         self.security_group_id = security_group_id
-        # The current lifecycle status of the instance.
+        # 实例当前的生命周期状态
         self.status = status
-        # The ID of the vSwitch used by the instance.
+        # 实例使用的交换机 ID
         self.v_switch_id = v_switch_id
-        # The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
+        # 实例运行且私网 DNS 就绪时返回，供用户 VPC 内的 SDK 写入数据。
         self.vpc_domain_ingest_url = vpc_domain_ingest_url
-        # The ID of the virtual private cloud (VPC) to which the instance belongs.
+        # 实例所属专有网络 ID
         self.vpc_id = vpc_id
-        # The full HTTPS URL for VPC SDK write access.
+        # VPC SDK 写入的完整 HTTPS 地址
         self.vpc_ingest_url = vpc_ingest_url
-        # The backend port of the PAI web proxy, which is not exposed to training clients.
+        # PAI 网页代理的后端端口，不对训练客户端暴露
         self.web_port = web_port
-        # The web URL that requires PAI logon and workspace authorization.
+        # 需要 PAI 登录和工作空间授权的网页地址
         self.web_url = web_url
-        # The ID of the workspace to which the instance belongs.
+        # 实例所属工作空间 ID
         self.workspace_id = workspace_id
 
     def validate(self):
@@ -138,6 +146,12 @@ class PaiDashboard(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.creation_time is not None:
+            result['CreationTime'] = self.creation_time
+
+        if self.creator_id is not None:
+            result['CreatorId'] = self.creator_id
+
         if self.dashboard_id is not None:
             result['DashboardId'] = self.dashboard_id
 
@@ -166,6 +180,9 @@ class PaiDashboard(DaraModel):
 
         if self.import_status is not None:
             result['ImportStatus'] = self.import_status
+
+        if self.modified_time is not None:
+            result['ModifiedTime'] = self.modified_time
 
         if self.nas_data_source_id is not None:
             result['NasDataSourceId'] = self.nas_data_source_id
@@ -255,6 +272,12 @@ class PaiDashboard(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('CreationTime') is not None:
+            self.creation_time = m.get('CreationTime')
+
+        if m.get('CreatorId') is not None:
+            self.creator_id = m.get('CreatorId')
+
         if m.get('DashboardId') is not None:
             self.dashboard_id = m.get('DashboardId')
 
@@ -285,6 +308,9 @@ class PaiDashboard(DaraModel):
 
         if m.get('ImportStatus') is not None:
             self.import_status = m.get('ImportStatus')
+
+        if m.get('ModifiedTime') is not None:
+            self.modified_time = m.get('ModifiedTime')
 
         if m.get('NasDataSourceId') is not None:
             self.nas_data_source_id = m.get('NasDataSourceId')

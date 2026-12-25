@@ -28,39 +28,39 @@ class RLJobItem(DaraModel):
         user_id: str = None,
         workspace_id: str = None,
     ):
-        # The algorithm.
+        # 算法
         self.algorithm = algorithm
-        # The display name.
+        # 显示名
         self.display_name = display_name
-        # The creation time in UTC RFC 3339 format.
+        # 创建时间（UTC RFC 3339）
         self.gmt_create_time = gmt_create_time
-        # The completion time in UTC RFC 3339 format. Consistent with DLC GetJob, the job end time is used first. If missing, the stop time is used. If both are missing, this field is not returned. The same value rule is used for sorting.
+        # 结束时间（UTC RFC 3339）。与 DLC GetJob 一致：优先使用作业结束时间，缺失时使用停止时间；两者均缺失时不返回。排序使用同一取值规则。
         self.gmt_finish_time = gmt_finish_time
-        # The execution start time in UTC RFC 3339 format.
+        # 开始运行时间（UTC RFC 3339）
         self.gmt_running_time = gmt_running_time
-        # The RLJob ID. This field is required and always returned.
+        # RLJob ID（必填，恒返回）
         self.job_id = job_id
-        # The job type. Valid value: Train.
+        # 作业类型：Train
         self.job_type = job_type
-        # The model names and container paths associated with the job.
+        # 作业关联的模型名称与容器内路径。
         self.models = models
-        # The reason code. This is an independent field and must not be parsed from the ReasonMessage text.
+        # 原因码；独立字段，不得从 ReasonMessage 文本解析
         self.reason_code = reason_code
-        # The reason description.
+        # 原因描述
         self.reason_message = reason_message
-        # The job-level resource group or quota ID persisted in the current job record. This is consistent with DLC GetJob and GetRLJob, and is not the original request value. It is returned from the job record even if the execution snapshot is unreadable.
+        # 当前作业记录中持久化的作业级资源组/配额 ID，与 DLC GetJob 和 GetRLJob 一致，不是原始请求值。即使执行快照不可读，也从作业记录返回。
         self.resource_id = resource_id
-        # The job configuration summary. Uses a supported subset of DLC JobSettings fields. The list returns only the current job tags in Settings.Tags. For the complete configuration, call GetRLJob.
+        # 采用已支持的 DLC JobSettings 字段子集。列表仅返回 Settings.Tags 中的当前作业标签；完整配置请使用 GetRLJob。
         self.settings = settings
-        # The job status. Uses the same vocabulary as DLC ValidJobStatus: Creating, Queuing, Running, Stopping, Succeeded, Failed, or Stopped.
+        # 作业状态；与 DLC ValidJobStatus 同词表：Creating / Queuing / Running / Stopping / Succeeded / Failed / Stopped
         self.status = status
-        # The substatus. Valid values include Evaluating, WritingResults, EarlyStopped, Validating, Deleting, and Archived.
+        # 子状态，例如 Evaluating / WritingResults / EarlyStopped / Validating / Deleting / Archived
         self.sub_status = sub_status
-        # The training and sampling execution mode that takes effect for the job. Valid values: ColocateSync and DisaggregateAsync.
+        # 作业生效的训练与采样执行模式，ColocateSync 或 DisaggregateAsync。
         self.trainer_mode = trainer_mode
-        # The ID of the user who submitted the job. This is consistent with the UserId in DLC.
+        # 提交作业的用户 ID，与 DLC 的 UserId 含义一致。
         self.user_id = user_id
-        # The workspace ID.
+        # 工作空间 ID
         self.workspace_id = workspace_id
 
     def validate(self):
