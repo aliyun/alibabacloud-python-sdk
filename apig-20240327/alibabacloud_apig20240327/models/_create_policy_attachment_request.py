@@ -22,12 +22,8 @@ class CreatePolicyAttachmentRequest(DaraModel):
         # This parameter is required.
         self.attach_resource_type = attach_resource_type
         # The environment ID.
-        # 
-        # This parameter is required.
         self.environment_id = environment_id
         # The gateway instance ID.
-        # 
-        # This parameter is required.
         self.gateway_id = gateway_id
         # The policy ID.
         # 

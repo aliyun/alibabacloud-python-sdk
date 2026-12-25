@@ -17,11 +17,12 @@ class UpdateAndAttachPolicyRequest(DaraModel):
         gateway_id: str = None,
         name: str = None,
     ):
-        # The IDs of the attachment points.
+        # The list of attachment target IDs.
         # 
         # This parameter is required.
         self.attach_resource_ids = attach_resource_ids
-        # The types of attachment points supported by the policy. Valid values:
+        # The type of attachment target supported by the policy. Valid values:
+        # 
         # - HttpApi: HTTP API.
         # - Operation: Operation of an HTTP API.
         # - GatewayRoute: Gateway route.
@@ -38,9 +39,9 @@ class UpdateAndAttachPolicyRequest(DaraModel):
         self.config = config
         # The description of the policy.
         self.description = description
-        # The ID of the environment to which the attachment point belongs.
+        # The ID of the environment to which the attachment target belongs.
         self.environment_id = environment_id
-        # The ID of the gateway to which the attachment point belongs.
+        # The ID of the gateway to which the attachment target belongs.
         self.gateway_id = gateway_id
         # The name of the policy.
         self.name = name

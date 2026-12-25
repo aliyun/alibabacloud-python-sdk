@@ -1,3 +1,6 @@
+2026-12-25 Version: 11.17.1
+- Generated python 2024-03-27 for APIG.
+
 2026-12-23 Version: 11.17.0
 - Support API ChangeGatewayChargeType.
 
