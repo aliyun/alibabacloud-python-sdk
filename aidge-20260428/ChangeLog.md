@@ -1,3 +1,8 @@
+2026-12-25 Version: 7.0.1
+- Update API ProductVideoGeneration: add request parameters audio_mode.
+- Update API ProductVideoGeneration: add request parameters model.
+
+
 2026-12-25 Version: 7.0.0
 - Support API ImageTranslationGenerativeAsync.
 - Support API ListingImagesGeneration.

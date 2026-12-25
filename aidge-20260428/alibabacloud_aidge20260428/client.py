@@ -4172,8 +4172,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.aspect_ratio):
             query['aspect_ratio'] = request.aspect_ratio
+        if not DaraCore.is_null(request.audio_mode):
+            query['audio_mode'] = request.audio_mode
         if not DaraCore.is_null(request.duration):
             query['duration'] = request.duration
+        if not DaraCore.is_null(request.model):
+            query['model'] = request.model
         if not DaraCore.is_null(request.product_images_shrink):
             query['product_images'] = request.product_images_shrink
         if not DaraCore.is_null(request.product_title):
@@ -4214,8 +4218,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.aspect_ratio):
             query['aspect_ratio'] = request.aspect_ratio
+        if not DaraCore.is_null(request.audio_mode):
+            query['audio_mode'] = request.audio_mode
         if not DaraCore.is_null(request.duration):
             query['duration'] = request.duration
+        if not DaraCore.is_null(request.model):
+            query['model'] = request.model
         if not DaraCore.is_null(request.product_images_shrink):
             query['product_images'] = request.product_images_shrink
         if not DaraCore.is_null(request.product_title):

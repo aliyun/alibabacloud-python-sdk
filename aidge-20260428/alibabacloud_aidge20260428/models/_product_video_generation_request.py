@@ -10,14 +10,18 @@ class ProductVideoGenerationRequest(DaraModel):
     def __init__(
         self,
         aspect_ratio: str = None,
+        audio_mode: str = None,
         duration: int = None,
+        model: str = None,
         product_images: List[str] = None,
         product_title: str = None,
         resolution: str = None,
         script: str = None,
     ):
         self.aspect_ratio = aspect_ratio
+        self.audio_mode = audio_mode
         self.duration = duration
+        self.model = model
         # This parameter is required.
         self.product_images = product_images
         # This parameter is required.
@@ -36,8 +40,14 @@ class ProductVideoGenerationRequest(DaraModel):
         if self.aspect_ratio is not None:
             result['aspect_ratio'] = self.aspect_ratio
 
+        if self.audio_mode is not None:
+            result['audio_mode'] = self.audio_mode
+
         if self.duration is not None:
             result['duration'] = self.duration
+
+        if self.model is not None:
+            result['model'] = self.model
 
         if self.product_images is not None:
             result['product_images'] = self.product_images
@@ -58,8 +68,14 @@ class ProductVideoGenerationRequest(DaraModel):
         if m.get('aspect_ratio') is not None:
             self.aspect_ratio = m.get('aspect_ratio')
 
+        if m.get('audio_mode') is not None:
+            self.audio_mode = m.get('audio_mode')
+
         if m.get('duration') is not None:
             self.duration = m.get('duration')
+
+        if m.get('model') is not None:
+            self.model = m.get('model')
 
         if m.get('product_images') is not None:
             self.product_images = m.get('product_images')
