@@ -23,6 +23,9 @@ from ._delete_data_masking_rule_request import DeleteDataMaskingRuleRequest
 from ._delete_data_masking_rule_shrink_request import DeleteDataMaskingRuleShrinkRequest
 from ._delete_data_masking_rule_response_body import DeleteDataMaskingRuleResponseBody
 from ._delete_data_masking_rule_response import DeleteDataMaskingRuleResponse
+from ._detect_oss_object_request import DetectOssObjectRequest
+from ._detect_oss_object_response_body import DetectOssObjectResponseBody
+from ._detect_oss_object_response import DetectOssObjectResponse
 from ._get_data_masking_account_count_request import GetDataMaskingAccountCountRequest
 from ._get_data_masking_account_count_response_body import GetDataMaskingAccountCountResponseBody
 from ._get_data_masking_account_count_response import GetDataMaskingAccountCountResponse
@@ -95,6 +98,8 @@ from ._create_data_masking_rule_request import CreateDataMaskingRuleRequestSubRu
 from ._create_data_masking_rule_request import CreateDataMaskingRuleRequestUserList
 from ._create_revisions_request import CreateRevisionsRequestRevisionList
 from ._delete_data_masking_rule_request import DeleteDataMaskingRuleRequestSubRuleList
+from ._detect_oss_object_response_body import DetectOssObjectResponseBodyResultSensitiveData
+from ._detect_oss_object_response_body import DetectOssObjectResponseBodyResult
 from ._get_data_masking_account_count_response_body import GetDataMaskingAccountCountResponseBodyAccountCount
 from ._get_data_masking_column_count_response_body import GetDataMaskingColumnCountResponseBodyColumnCount
 from ._list_audit_risk_rules_response_body import ListAuditRiskRulesResponseBodyItems
@@ -141,6 +146,9 @@ __all__ = [
     DeleteDataMaskingRuleShrinkRequest,
     DeleteDataMaskingRuleResponseBody,
     DeleteDataMaskingRuleResponse,
+    DetectOssObjectRequest,
+    DetectOssObjectResponseBody,
+    DetectOssObjectResponse,
     GetDataMaskingAccountCountRequest,
     GetDataMaskingAccountCountResponseBody,
     GetDataMaskingAccountCountResponse,
@@ -213,6 +221,8 @@ __all__ = [
     CreateDataMaskingRuleRequestUserList,
     CreateRevisionsRequestRevisionList,
     DeleteDataMaskingRuleRequestSubRuleList,
+    DetectOssObjectResponseBodyResultSensitiveData,
+    DetectOssObjectResponseBodyResult,
     GetDataMaskingAccountCountResponseBodyAccountCount,
     GetDataMaskingColumnCountResponseBodyColumnCount,
     ListAuditRiskRulesResponseBodyItems,

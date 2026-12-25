@@ -1,3 +1,7 @@
+2026-12-25 Version: 1.4.0
+- Support API DetectOssObject.
+
+
 2026-12-21 Version: 1.3.0
 - Support API CreateDataAsset.
 - Update API CreateAuditRule: add request parameters AggConfig.

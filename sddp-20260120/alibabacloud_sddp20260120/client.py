@@ -663,6 +663,96 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_data_masking_rule_with_options_async(request, runtime)
 
+    def detect_oss_object_with_options(
+        self,
+        request: main_models.DetectOssObjectRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DetectOssObjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bucket_name):
+            query['BucketName'] = request.bucket_name
+        if not DaraCore.is_null(request.bucket_region_id):
+            query['BucketRegionId'] = request.bucket_region_id
+        if not DaraCore.is_null(request.lang):
+            query['Lang'] = request.lang
+        if not DaraCore.is_null(request.object_key):
+            query['ObjectKey'] = request.object_key
+        if not DaraCore.is_null(request.result_id):
+            query['ResultId'] = request.result_id
+        if not DaraCore.is_null(request.template_id):
+            query['TemplateId'] = request.template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DetectOssObject',
+            version = '2026-01-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DetectOssObjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def detect_oss_object_with_options_async(
+        self,
+        request: main_models.DetectOssObjectRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DetectOssObjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bucket_name):
+            query['BucketName'] = request.bucket_name
+        if not DaraCore.is_null(request.bucket_region_id):
+            query['BucketRegionId'] = request.bucket_region_id
+        if not DaraCore.is_null(request.lang):
+            query['Lang'] = request.lang
+        if not DaraCore.is_null(request.object_key):
+            query['ObjectKey'] = request.object_key
+        if not DaraCore.is_null(request.result_id):
+            query['ResultId'] = request.result_id
+        if not DaraCore.is_null(request.template_id):
+            query['TemplateId'] = request.template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DetectOssObject',
+            version = '2026-01-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DetectOssObjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def detect_oss_object(
+        self,
+        request: main_models.DetectOssObjectRequest,
+    ) -> main_models.DetectOssObjectResponse:
+        runtime = RuntimeOptions()
+        return self.detect_oss_object_with_options(request, runtime)
+
+    async def detect_oss_object_async(
+        self,
+        request: main_models.DetectOssObjectRequest,
+    ) -> main_models.DetectOssObjectResponse:
+        runtime = RuntimeOptions()
+        return await self.detect_oss_object_with_options_async(request, runtime)
+
     def get_data_masking_account_count_with_options(
         self,
         request: main_models.GetDataMaskingAccountCountRequest,
