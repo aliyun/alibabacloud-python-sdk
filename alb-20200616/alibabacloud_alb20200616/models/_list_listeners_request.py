@@ -21,17 +21,17 @@ class ListListenersRequest(DaraModel):
         self.listener_ids = listener_ids
         # The listener protocol used for filtering. Valid values:
         # 
-        # - **HTTP**: The protocol type is HTTP.
-        # - **HTTPS**: The protocol type is HTTPS.
-        # - **QUIC**: The protocol type is QUIC.
+        # - **HTTP**: The Protocol Type is HTTP.
+        # - **HTTPS**: The Protocol Type is HTTPS.
+        # - **QUIC**: The Protocol Type is QUIC.
         self.listener_protocol = listener_protocol
         # The Application Load Balancing instance IDs. You can specify up to 20 instance IDs.
         self.load_balancer_ids = load_balancer_ids
-        # The maximum number of entries to return in a single call. This parameter is optional. Valid values: **1** to **100**. Default value: **20**.
+        # The maximum number of entries to return for a single request. This parameter is optional. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
-        # The token that indicates whether a subsequent query is available. Valid values:
-        # - Leave this parameter empty for the first query or when no subsequent query is required.
-        # - For a subsequent query, set this parameter to the **NextToken** value returned by the previous API call.
+        # The token for the next query. Valid values:
+        # - For the first query and when there is no next query, you do not need to specify this parameter.
+        # - If there is a next query, set the value to the **NextToken** value returned by the previous API call.
         self.next_token = next_token
         # The tags.
         self.tag = tag
@@ -100,9 +100,9 @@ class ListListenersRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+        # The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         self.key = key
-        # The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+        # The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         self.value = value
 
     def validate(self):

@@ -339,6 +339,7 @@ from ._create_rules_request import CreateRulesRequestRules
 from ._create_rules_response_body import CreateRulesResponseBodyRuleIds
 from ._create_security_policy_request import CreateSecurityPolicyRequestTag
 from ._create_server_group_request import CreateServerGroupRequestConnectionDrainConfig
+from ._create_server_group_request import CreateServerGroupRequestConnectionSettings
 from ._create_server_group_request import CreateServerGroupRequestHealthCheckConfig
 from ._create_server_group_request import CreateServerGroupRequestSlowStartConfig
 from ._create_server_group_request import CreateServerGroupRequestStickySessionConfig
@@ -448,6 +449,7 @@ from ._list_server_group_servers_request import ListServerGroupServersRequestTag
 from ._list_server_group_servers_response_body import ListServerGroupServersResponseBodyServers
 from ._list_server_groups_request import ListServerGroupsRequestTag
 from ._list_server_groups_response_body import ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig
+from ._list_server_groups_response_body import ListServerGroupsResponseBodyServerGroupsConnectionSettings
 from ._list_server_groups_response_body import ListServerGroupsResponseBodyServerGroupsHealthCheckConfig
 from ._list_server_groups_response_body import ListServerGroupsResponseBodyServerGroupsSlowStartConfig
 from ._list_server_groups_response_body import ListServerGroupsResponseBodyServerGroupsStickySessionConfig
@@ -532,6 +534,7 @@ from ._update_rules_attribute_request import UpdateRulesAttributeRequestRulesRul
 from ._update_rules_attribute_request import UpdateRulesAttributeRequestRulesRuleConditions
 from ._update_rules_attribute_request import UpdateRulesAttributeRequestRules
 from ._update_server_group_attribute_request import UpdateServerGroupAttributeRequestConnectionDrainConfig
+from ._update_server_group_attribute_request import UpdateServerGroupAttributeRequestConnectionSettings
 from ._update_server_group_attribute_request import UpdateServerGroupAttributeRequestHealthCheckConfig
 from ._update_server_group_attribute_request import UpdateServerGroupAttributeRequestSlowStartConfig
 from ._update_server_group_attribute_request import UpdateServerGroupAttributeRequestStickySessionConfig
@@ -876,6 +879,7 @@ __all__ = [
     CreateRulesResponseBodyRuleIds,
     CreateSecurityPolicyRequestTag,
     CreateServerGroupRequestConnectionDrainConfig,
+    CreateServerGroupRequestConnectionSettings,
     CreateServerGroupRequestHealthCheckConfig,
     CreateServerGroupRequestSlowStartConfig,
     CreateServerGroupRequestStickySessionConfig,
@@ -985,6 +989,7 @@ __all__ = [
     ListServerGroupServersResponseBodyServers,
     ListServerGroupsRequestTag,
     ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig,
+    ListServerGroupsResponseBodyServerGroupsConnectionSettings,
     ListServerGroupsResponseBodyServerGroupsHealthCheckConfig,
     ListServerGroupsResponseBodyServerGroupsSlowStartConfig,
     ListServerGroupsResponseBodyServerGroupsStickySessionConfig,
@@ -1069,6 +1074,7 @@ __all__ = [
     UpdateRulesAttributeRequestRulesRuleConditions,
     UpdateRulesAttributeRequestRules,
     UpdateServerGroupAttributeRequestConnectionDrainConfig,
+    UpdateServerGroupAttributeRequestConnectionSettings,
     UpdateServerGroupAttributeRequestHealthCheckConfig,
     UpdateServerGroupAttributeRequestSlowStartConfig,
     UpdateServerGroupAttributeRequestStickySessionConfig,

@@ -14,6 +14,7 @@ class UpdateListenerAttributeRequest(DaraModel):
         ca_enabled: bool = None,
         certificates: List[main_models.UpdateListenerAttributeRequestCertificates] = None,
         client_token: str = None,
+        connect_timeout: int = None,
         default_actions: List[main_models.UpdateListenerAttributeRequestDefaultActions] = None,
         dry_run: bool = None,
         gzip_enabled: bool = None,
@@ -40,13 +41,13 @@ class UpdateListenerAttributeRequest(DaraModel):
         # 
         # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
+        # The connection timeout period. Unit: seconds. Valid values: 5 to 120. This is the connection timeout period between the Application Load Balancer (ALB) and backend servers. If the timeout period is exceeded, an HTTP 502 error code is recorded and the system retries the next backend server. Set this value greater than the health check timeout period.
+        self.connect_timeout = connect_timeout
         # The list of default rule actions.
         self.default_actions = default_actions
         # Specifies whether to perform a dry run. Valid values:
-        # 
-        # - **true**: performs a dry run without updating the listener configurations. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # 
-        # - **false** (default): performs a dry run and sends the request. If the request passes the dry run, an `HTTP 2xx` status code is returned and the operation is performed.
+        # - **true**: sends a check request and does not update the listener configuration. The check items include whether required parameters are specified, the request format, and service limits. If the request fails the check, the corresponding error is returned. If the request passes the check, the `DryRunOperation` error code is returned.
+        # - **false** (default): sends a normal request. If the request passes the check, an `HTTP 2xx` status code is returned and the operation is performed.
         self.dry_run = dry_run
         # Specifies whether to enable Gzip compression to compress specific file types. Valid values:
         # 
@@ -123,6 +124,9 @@ class UpdateListenerAttributeRequest(DaraModel):
         if self.client_token is not None:
             result['ClientToken'] = self.client_token
 
+        if self.connect_timeout is not None:
+            result['ConnectTimeout'] = self.connect_timeout
+
         result['DefaultActions'] = []
         if self.default_actions is not None:
             for k1 in self.default_actions:
@@ -179,6 +183,9 @@ class UpdateListenerAttributeRequest(DaraModel):
 
         if m.get('ClientToken') is not None:
             self.client_token = m.get('ClientToken')
+
+        if m.get('ConnectTimeout') is not None:
+            self.connect_timeout = m.get('ConnectTimeout')
 
         self.default_actions = []
         if m.get('DefaultActions') is not None:

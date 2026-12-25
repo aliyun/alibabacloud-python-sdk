@@ -951,6 +951,8 @@ class Client(OpenApiClient):
             query['Certificates'] = request.certificates
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.connect_timeout):
+            query['ConnectTimeout'] = request.connect_timeout
         if not DaraCore.is_null(request.default_actions):
             query['DefaultActions'] = request.default_actions
         if not DaraCore.is_null(request.dry_run):
@@ -1013,6 +1015,8 @@ class Client(OpenApiClient):
             query['Certificates'] = request.certificates
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.connect_timeout):
+            query['ConnectTimeout'] = request.connect_timeout
         if not DaraCore.is_null(request.default_actions):
             query['DefaultActions'] = request.default_actions
         if not DaraCore.is_null(request.dry_run):
@@ -1497,6 +1501,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.connection_drain_config):
             query['ConnectionDrainConfig'] = request.connection_drain_config
+        if not DaraCore.is_null(request.connection_settings):
+            query['ConnectionSettings'] = request.connection_settings
         if not DaraCore.is_null(request.cross_zone_enabled):
             query['CrossZoneEnabled'] = request.cross_zone_enabled
         if not DaraCore.is_null(request.dry_run):
@@ -1561,6 +1567,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.connection_drain_config):
             query['ConnectionDrainConfig'] = request.connection_drain_config
+        if not DaraCore.is_null(request.connection_settings):
+            query['ConnectionSettings'] = request.connection_settings
         if not DaraCore.is_null(request.cross_zone_enabled):
             query['CrossZoneEnabled'] = request.cross_zone_enabled
         if not DaraCore.is_null(request.dry_run):
@@ -6493,6 +6501,8 @@ class Client(OpenApiClient):
             query['Certificates'] = request.certificates
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.connect_timeout):
+            query['ConnectTimeout'] = request.connect_timeout
         if not DaraCore.is_null(request.default_actions):
             query['DefaultActions'] = request.default_actions
         if not DaraCore.is_null(request.dry_run):
@@ -6549,6 +6559,8 @@ class Client(OpenApiClient):
             query['Certificates'] = request.certificates
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.connect_timeout):
+            query['ConnectTimeout'] = request.connect_timeout
         if not DaraCore.is_null(request.default_actions):
             query['DefaultActions'] = request.default_actions
         if not DaraCore.is_null(request.dry_run):
@@ -7315,6 +7327,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.connection_drain_config):
             query['ConnectionDrainConfig'] = request.connection_drain_config
+        if not DaraCore.is_null(request.connection_settings):
+            query['ConnectionSettings'] = request.connection_settings
         if not DaraCore.is_null(request.cross_zone_enabled):
             query['CrossZoneEnabled'] = request.cross_zone_enabled
         if not DaraCore.is_null(request.dry_run):
@@ -7371,6 +7385,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.connection_drain_config):
             query['ConnectionDrainConfig'] = request.connection_drain_config
+        if not DaraCore.is_null(request.connection_settings):
+            query['ConnectionSettings'] = request.connection_settings
         if not DaraCore.is_null(request.cross_zone_enabled):
             query['CrossZoneEnabled'] = request.cross_zone_enabled
         if not DaraCore.is_null(request.dry_run):

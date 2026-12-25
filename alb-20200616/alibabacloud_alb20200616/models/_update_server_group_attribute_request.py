@@ -12,6 +12,7 @@ class UpdateServerGroupAttributeRequest(DaraModel):
         self,
         client_token: str = None,
         connection_drain_config: main_models.UpdateServerGroupAttributeRequestConnectionDrainConfig = None,
+        connection_settings: List[main_models.UpdateServerGroupAttributeRequestConnectionSettings] = None,
         cross_zone_enabled: bool = None,
         dry_run: bool = None,
         health_check_config: main_models.UpdateServerGroupAttributeRequestHealthCheckConfig = None,
@@ -39,6 +40,8 @@ class UpdateServerGroupAttributeRequest(DaraModel):
         # > - Basic Edition instances do not support connection draining. Only Standard Edition and WAF-enhanced Edition instances support it.
         # > - Server groups of the server type and IP type support connection draining. Function Compute types do not support it.
         self.connection_drain_config = connection_drain_config
+        # The server group connection settings.
+        self.connection_settings = connection_settings
         # Specifies whether to enable cross-AZ load balancing for the server group. Valid values:
         # 
         # - **true**: enables cross-AZ load balancing (default).
@@ -100,6 +103,10 @@ class UpdateServerGroupAttributeRequest(DaraModel):
     def validate(self):
         if self.connection_drain_config:
             self.connection_drain_config.validate()
+        if self.connection_settings:
+            for v1 in self.connection_settings:
+                 if v1:
+                    v1.validate()
         if self.health_check_config:
             self.health_check_config.validate()
         if self.slow_start_config:
@@ -119,6 +126,11 @@ class UpdateServerGroupAttributeRequest(DaraModel):
 
         if self.connection_drain_config is not None:
             result['ConnectionDrainConfig'] = self.connection_drain_config.to_map()
+
+        result['ConnectionSettings'] = []
+        if self.connection_settings is not None:
+            for k1 in self.connection_settings:
+                result['ConnectionSettings'].append(k1.to_map() if k1 else None)
 
         if self.cross_zone_enabled is not None:
             result['CrossZoneEnabled'] = self.cross_zone_enabled
@@ -169,6 +181,12 @@ class UpdateServerGroupAttributeRequest(DaraModel):
         if m.get('ConnectionDrainConfig') is not None:
             temp_model = main_models.UpdateServerGroupAttributeRequestConnectionDrainConfig()
             self.connection_drain_config = temp_model.from_map(m.get('ConnectionDrainConfig'))
+
+        self.connection_settings = []
+        if m.get('ConnectionSettings') is not None:
+            for k1 in m.get('ConnectionSettings'):
+                temp_model = main_models.UpdateServerGroupAttributeRequestConnectionSettings()
+                self.connection_settings.append(temp_model.from_map(k1))
 
         if m.get('CrossZoneEnabled') is not None:
             self.cross_zone_enabled = m.get('CrossZoneEnabled')
@@ -556,6 +574,47 @@ class UpdateServerGroupAttributeRequestHealthCheckConfig(DaraModel):
 
         if m.get('UnhealthyThreshold') is not None:
             self.unhealthy_threshold = m.get('UnhealthyThreshold')
+
+        return self
+
+class UpdateServerGroupAttributeRequestConnectionSettings(DaraModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        # The name of the supported setting. Maximum length: 256 characters. Valid values: 
+        # - **RequestTimeout**: The request timeout period. This specifies the timeout period for Application Load Balancer (ALB) to read a response from the backend server. This timeout period applies only between two consecutive read operations, not the entire response transmission procedure. If the backend server does not respond within the timeout period, the load balancer stops waiting and returns an HTTP 504 error code to the client.
+        # 
+        # > You can apply for a quota increase to extend the request timeout period to a maximum of 3,600 seconds.
+        self.key = key
+        # The value of the setting. Maximum length: 1,024 characters. Valid values: 
+        # - **RequestTimeout**: 1 to 600. Unit: seconds. Default value: the request timeout period at the listener level.
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.key is not None:
+            result['Key'] = self.key
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Key') is not None:
+            self.key = m.get('Key')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
 
         return self
 

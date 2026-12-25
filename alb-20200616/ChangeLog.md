@@ -1,3 +1,12 @@
+2026-12-25 Version: 1.4.1
+- Update API CreateListener: add request parameters ConnectTimeout.
+- Update API CreateServerGroup: add request parameters ConnectionSettings.
+- Update API ListListeners: add response parameters Body.Listeners.$.ConnectTimeout.
+- Update API ListServerGroups: add response parameters Body.ServerGroups.$.ConnectionSettings.
+- Update API UpdateListenerAttribute: add request parameters ConnectTimeout.
+- Update API UpdateServerGroupAttribute: add request parameters ConnectionSettings.
+
+
 2026-12-04 Version: 1.4.0
 - Support API UpdateAddressIpVersion.
 - Update API UpdateServerGroupAttribute: add request parameters Ipv6Enabled.

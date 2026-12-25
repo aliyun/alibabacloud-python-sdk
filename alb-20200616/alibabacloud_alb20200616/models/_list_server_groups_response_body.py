@@ -86,6 +86,7 @@ class ListServerGroupsResponseBodyServerGroups(DaraModel):
         self,
         config_managed_enabled: bool = None,
         connection_drain_config: main_models.ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig = None,
+        connection_settings: List[main_models.ListServerGroupsResponseBodyServerGroupsConnectionSettings] = None,
         create_time: str = None,
         cross_zone_enabled: bool = None,
         health_check_config: main_models.ListServerGroupsResponseBodyServerGroupsHealthCheckConfig = None,
@@ -119,6 +120,8 @@ class ListServerGroupsResponseBodyServerGroups(DaraModel):
         # > - Graceful connection break is not supported by Basic Edition instances. Only Standard Edition and WAF Enhanced Edition instances support this feature.
         # > - Graceful connection break is supported by server groups of the server type and IP type, but not by server groups of the Function Compute type.
         self.connection_drain_config = connection_drain_config
+        # The connection settings of the server group.
+        self.connection_settings = connection_settings
         # The time when the resource was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
         # Specifies whether to enable cross-zone load balancing for the server group. Valid values:
@@ -203,6 +206,10 @@ class ListServerGroupsResponseBodyServerGroups(DaraModel):
     def validate(self):
         if self.connection_drain_config:
             self.connection_drain_config.validate()
+        if self.connection_settings:
+            for v1 in self.connection_settings:
+                 if v1:
+                    v1.validate()
         if self.health_check_config:
             self.health_check_config.validate()
         if self.slow_start_config:
@@ -226,6 +233,11 @@ class ListServerGroupsResponseBodyServerGroups(DaraModel):
 
         if self.connection_drain_config is not None:
             result['ConnectionDrainConfig'] = self.connection_drain_config.to_map()
+
+        result['ConnectionSettings'] = []
+        if self.connection_settings is not None:
+            for k1 in self.connection_settings:
+                result['ConnectionSettings'].append(k1.to_map() if k1 else None)
 
         if self.create_time is not None:
             result['CreateTime'] = self.create_time
@@ -302,6 +314,12 @@ class ListServerGroupsResponseBodyServerGroups(DaraModel):
         if m.get('ConnectionDrainConfig') is not None:
             temp_model = main_models.ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig()
             self.connection_drain_config = temp_model.from_map(m.get('ConnectionDrainConfig'))
+
+        self.connection_settings = []
+        if m.get('ConnectionSettings') is not None:
+            for k1 in m.get('ConnectionSettings'):
+                temp_model = main_models.ListServerGroupsResponseBodyServerGroupsConnectionSettings()
+                self.connection_settings.append(temp_model.from_map(k1))
 
         if m.get('CreateTime') is not None:
             self.create_time = m.get('CreateTime')
@@ -716,6 +734,47 @@ class ListServerGroupsResponseBodyServerGroupsHealthCheckConfig(DaraModel):
 
         if m.get('UnhealthyThreshold') is not None:
             self.unhealthy_threshold = m.get('UnhealthyThreshold')
+
+        return self
+
+class ListServerGroupsResponseBodyServerGroupsConnectionSettings(DaraModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        # The name of the supported setting. Maximum length: 256 characters. Valid values: 
+        # - **RequestTimeout**: The request timeout period. This specifies the timeout period for Application Load Balancer (ALB) to read a response from the backend server. This timeout period applies only between two consecutive read operations, not the entire response transmission procedure. If the backend server does not respond within the timeout period, load balancing stops waiting and returns an HTTP 504 error code to the client.
+        # 
+        # > You can apply to increase the quota to extend the maximum request timeout period to 3,600 seconds.
+        self.key = key
+        # The value of the setting. Maximum length: 1,024 characters. Valid values: 
+        # - **RequestTimeout**: 1 to 600. Unit: seconds. Default value: the request timeout period configured at the listener level.
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.key is not None:
+            result['Key'] = self.key
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Key') is not None:
+            self.key = m.get('Key')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
 
         return self
 

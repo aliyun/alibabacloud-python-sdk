@@ -12,6 +12,7 @@ class CreateServerGroupRequest(DaraModel):
         self,
         client_token: str = None,
         connection_drain_config: main_models.CreateServerGroupRequestConnectionDrainConfig = None,
+        connection_settings: List[main_models.CreateServerGroupRequestConnectionSettings] = None,
         cross_zone_enabled: bool = None,
         dry_run: bool = None,
         health_check_config: main_models.CreateServerGroupRequestHealthCheckConfig = None,
@@ -44,6 +45,8 @@ class CreateServerGroupRequest(DaraModel):
         # > - Basic Edition instances do not support graceful connection break. Only Standard Edition and WAF-enhanced Edition instances support this feature.
         # > - Server type and IP type server groups support graceful connection break. Function Compute type server groups do not support this feature.
         self.connection_drain_config = connection_drain_config
+        # The connection settings of the server group.
+        self.connection_settings = connection_settings
         # Specifies whether to enable cross-zone load balancing for the server group. Valid values:
         # 
         # - **true**: enables cross-zone load balancing (default).
@@ -55,10 +58,9 @@ class CreateServerGroupRequest(DaraModel):
         # > - Server type and IP type server groups support disabling cross-zone load balancing. Function Compute type server groups do not support this feature.
         # > - Session persistence cannot be enabled when cross-zone load balancing is disabled.
         self.cross_zone_enabled = cross_zone_enabled
-        # Specifies whether to only precheck the request. Valid values:
-        # 
-        # - **true**: prechecks the request without creating the server group. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
-        # - **false** (default): sends the normal request. After the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
+        # Specifies whether to only precheck this request. Valid values:
+        # - **true**: Sends a check request without creating the server group. Check items include required parameters, request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+        # - **false** (default): Sends a normal request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
         # The health check configuration.
         # 
@@ -141,6 +143,10 @@ class CreateServerGroupRequest(DaraModel):
     def validate(self):
         if self.connection_drain_config:
             self.connection_drain_config.validate()
+        if self.connection_settings:
+            for v1 in self.connection_settings:
+                 if v1:
+                    v1.validate()
         if self.health_check_config:
             self.health_check_config.validate()
         if self.slow_start_config:
@@ -164,6 +170,11 @@ class CreateServerGroupRequest(DaraModel):
 
         if self.connection_drain_config is not None:
             result['ConnectionDrainConfig'] = self.connection_drain_config.to_map()
+
+        result['ConnectionSettings'] = []
+        if self.connection_settings is not None:
+            for k1 in self.connection_settings:
+                result['ConnectionSettings'].append(k1.to_map() if k1 else None)
 
         if self.cross_zone_enabled is not None:
             result['CrossZoneEnabled'] = self.cross_zone_enabled
@@ -228,6 +239,12 @@ class CreateServerGroupRequest(DaraModel):
         if m.get('ConnectionDrainConfig') is not None:
             temp_model = main_models.CreateServerGroupRequestConnectionDrainConfig()
             self.connection_drain_config = temp_model.from_map(m.get('ConnectionDrainConfig'))
+
+        self.connection_settings = []
+        if m.get('ConnectionSettings') is not None:
+            for k1 in m.get('ConnectionSettings'):
+                temp_model = main_models.CreateServerGroupRequestConnectionSettings()
+                self.connection_settings.append(temp_model.from_map(k1))
 
         if m.get('CrossZoneEnabled') is not None:
             self.cross_zone_enabled = m.get('CrossZoneEnabled')
@@ -679,6 +696,47 @@ class CreateServerGroupRequestHealthCheckConfig(DaraModel):
 
         if m.get('UnhealthyThreshold') is not None:
             self.unhealthy_threshold = m.get('UnhealthyThreshold')
+
+        return self
+
+class CreateServerGroupRequestConnectionSettings(DaraModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        # The name of the supported setting. Maximum length: 256 characters. Valid values: 
+        # - **RequestTimeout**: The request timeout period. This specifies the timeout period for ALB to read a response from the backend server. This timeout period applies only between two consecutive read operations, not the entire response transmission process. If the backend server does not respond within the timeout period, the load balancer stops waiting and returns an HTTP 504 error code to the client.
+        # 
+        # > You can apply for a quota increase to extend the maximum request timeout period to 3,600 seconds.
+        self.key = key
+        # The value of the setting. Maximum length: 1,024 characters. Valid values: 
+        # - **RequestTimeout**: 1 to 600. Unit: seconds. Default value: the request timeout period configured at the listener level.
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.key is not None:
+            result['Key'] = self.key
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Key') is not None:
+            self.key = m.get('Key')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
 
         return self
 
