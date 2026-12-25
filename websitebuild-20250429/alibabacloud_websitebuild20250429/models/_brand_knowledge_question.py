@@ -12,13 +12,9 @@ class BrandKnowledgeQuestion(DaraModel):
         question_type: str = None,
         topic: str = None,
     ):
-        # The full question used for monitoring.
         self.prompt = prompt
-        # The purpose of the monitoring issue.
         self.purpose = purpose
-        # The optional GEO question type. This field is empty if it is not recorded in history.
         self.question_type = question_type
-        # The topic of the monitoring issue.
         self.topic = topic
 
     def validate(self):

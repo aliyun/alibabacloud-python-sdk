@@ -12,11 +12,8 @@ class BrandKnowledgeConflict(DaraModel):
         b: main_models.BrandKnowledgeClaim = None,
         topic: str = None,
     ):
-        # The statement in the first material.
         self.a = a
-        # The statement in the second material.
         self.b = b
-        # The conflicting item.
         self.topic = topic
 
     def validate(self):

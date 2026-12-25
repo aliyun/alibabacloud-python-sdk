@@ -16,15 +16,10 @@ class BrandKnowledgeChunkPage(DaraModel):
         total_item_num: int = None,
         total_page_num: int = None,
     ):
-        # The current page number, starting from 1.
         self.current_page_num = current_page_num
-        # The list of records on the current page.
         self.data = data
-        # The maximum number of records returned per page.
         self.page_size = page_size
-        # The total number of matching records.
         self.total_item_num = total_item_num
-        # The total number of pages for matching records.
         self.total_page_num = total_page_num
 
     def validate(self):

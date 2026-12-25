@@ -10,9 +10,7 @@ class MarketingChannelDistribution(DaraModel):
         article_count: int = None,
         channel: str = None,
     ):
-        # The number of articles in the channel.
         self.article_count = article_count
-        # The content distribution channel.
         self.channel = channel
 
     def validate(self):

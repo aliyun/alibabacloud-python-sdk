@@ -16,15 +16,10 @@ class BrandKnowledgeIntakePreview(DaraModel):
         source_url: str = None,
         title: str = None,
     ):
-        # The extracted or parsed body text.
         self.content = content
-        # The brand or collection target profile.
         self.description = description
-        # The list of web pages discovered or processed.
         self.pages = pages
-        # The source web address of the data.
         self.source_url = source_url
-        # The web page or content title.
         self.title = title
 
     def validate(self):

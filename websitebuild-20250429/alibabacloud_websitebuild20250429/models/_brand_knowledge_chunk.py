@@ -12,13 +12,9 @@ class BrandKnowledgeChunk(DaraModel):
         hierarchical_title: str = None,
         page_number: int = None,
     ):
-        # The knowledge base chunk ID.
         self.chunk_id = chunk_id
-        # The extracted or parsed content.
         self.content = content
-        # The hierarchical title of the chunk in the original document.
         self.hierarchical_title = hierarchical_title
-        # The page number of the chunk in the source document.
         self.page_number = page_number
 
     def validate(self):

@@ -11,11 +11,8 @@ class MarketingEndedPlan(DaraModel):
         plan_id: str = None,
         project_id: str = None,
     ):
-        # The end date of the plan, in yyyy-MM-dd format.
         self.end_date = end_date
-        # The creation plan ID.
         self.plan_id = plan_id
-        # The GEO project ID.
         self.project_id = project_id
 
     def validate(self):

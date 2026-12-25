@@ -1,3 +1,23 @@
+2026-12-25 Version: 2.45.2
+- Update API CreateAIStaffConversation: add request parameters KnowledgeBaseId.
+- Update API CreateAppChat: add request parameters MetaData.
+- Update API CreateDistribution: add request parameters ClientToken.
+- Update API CreateDistribution: add request parameters ExpectedWebsiteDraftVersion.
+- Update API CreateDistribution: add request parameters TakeOverWebsite.
+- Update API CreateDistribution: add response parameters Body.Module.Drafts.$.DraftVersion.
+- Update API RetryChannelPublish: add request parameters ExpectedWebsiteDraftVersion.
+- Update API RetryChannelPublish: add request parameters WebsiteId.
+- Update API RewriteChannelTitle: add request parameters ExpectedWebsiteDraftVersion.
+- Update API RewriteChannelTitle: add request parameters WebsiteId.
+- Update API RewriteChannelTitle: add response parameters Body.Module.DraftVersion.
+- Update API SaveChannelDraft: add request parameters ClearCoverImages.
+- Update API SaveChannelDraft: add request parameters ExpectedWebsiteDraftVersion.
+- Update API SaveChannelDraft: add request parameters WebsiteId.
+- Update API TranslateChannelDraft: add request parameters ExpectedWebsiteDraftVersion.
+- Update API TranslateChannelDraft: add request parameters WebsiteId.
+- Update API TranslateChannelDraft: add response parameters Body.Module.DraftVersion.
+
+
 2026-12-19 Version: 2.45.1
 - Update API PushResourceMeasure: add request parameters UsageKey.
 - Update API QueryInspirationConsumeRecords: add response parameters Body.Module.Data.$.AttributionType.

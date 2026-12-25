@@ -10,9 +10,7 @@ class BrandKnowledgeProfileFaq(DaraModel):
         answer: str = None,
         question: str = None,
     ):
-        # The answer to the FAQ question.
         self.answer = answer
-        # The text of the FAQ question.
         self.question = question
 
     def validate(self):

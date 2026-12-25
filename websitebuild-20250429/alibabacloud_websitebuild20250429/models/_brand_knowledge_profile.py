@@ -25,33 +25,19 @@ class BrandKnowledgeProfile(DaraModel):
         target_audience: str = None,
         writing_tone: str = None,
     ):
-        # The differentiated advantages of the brand.
         self.advantages = advantages
-        # The confirmed competitors.
         self.competitors = competitors
-        # The target customer description.
         self.customers = customers
-        # The list of brand FAQs with answers.
         self.faqs = faqs
-        # The profile gaps and obvious conflicts.
         self.gaps = gaps
-        # The confirmed brand aliases.
         self.identifier_list = identifier_list
-        # The brand identity description.
         self.identity = identity
-        # The list of core brand keywords.
         self.keywords = keywords
-        # The products and services description.
         self.offerings = offerings
-        # The brand perception based on the profile.
         self.perception = perception
-        # The one-sentence brand positioning.
         self.positioning = positioning
-        # The main brand products and services.
         self.products = products
-        # The target audience of the brand.
         self.target_audience = target_audience
-        # The writing tone for content creation.
         self.writing_tone = writing_tone
 
     def validate(self):

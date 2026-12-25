@@ -12,13 +12,9 @@ class MarketingGenerationDay(DaraModel):
         image_tasks: int = None,
         video_tasks: int = None,
     ):
-        # The number of article generation tasks on the day.
         self.article_tasks = article_tasks
-        # The statistical date. Format: yyyy-MM-dd.
         self.date = date
-        # The number of image generation tasks on the day.
         self.image_tasks = image_tasks
-        # The number of video generation tasks on the day.
         self.video_tasks = video_tasks
 
     def validate(self):

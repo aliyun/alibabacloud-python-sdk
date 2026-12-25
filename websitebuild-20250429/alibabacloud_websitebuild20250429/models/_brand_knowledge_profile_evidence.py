@@ -12,13 +12,9 @@ class BrandKnowledgeProfileEvidence(DaraModel):
         page_id: str = None,
         url: str = None,
     ):
-        # The excerpt from the original text used to support brand analysis.
         self.excerpt = excerpt
-        # The brand profile field corresponding to the evidence.
         self.field = field
-        # The ID of the web page in the collection batch.
         self.page_id = page_id
-        # The original web address.
         self.url = url
 
     def validate(self):

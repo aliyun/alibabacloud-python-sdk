@@ -19,6 +19,7 @@ class ContentPlanTopic(DaraModel):
         needs_attention: bool = None,
         origin_type: str = None,
         plan_id: str = None,
+        planned_website_id: str = None,
         project_id: str = None,
         rationale: str = None,
         recommended_channels: List[str] = None,
@@ -29,55 +30,35 @@ class ContentPlanTopic(DaraModel):
         title: str = None,
         topic_id: str = None,
         website_draft_id: str = None,
+        website_draft_version: int = None,
         website_id: str = None,
         website_status: str = None,
         writing_direction: str = None,
     ):
-        # The session ID for article generation.
         self.article_conversation_id = article_conversation_id
-        # The ID of the generated article.
         self.article_id = article_id
-        # The status of the associated article. Valid values: DRAFT, PUBLISHED, and PUBLISH_FAILED. This field is empty if no article is generated.
         self.article_status = article_status
-        # The delivery mode inherited from the plan. Valid values: SOCIAL, WEBSITE, and BOTH. Historical and unplanned manual entries default to SOCIAL.
         self.delivery_mode = delivery_mode
-        # The GEO diagnostic references.
         self.diagnosis_references = diagnosis_references
-        # The content direction.
         self.direction = direction
-        # The reason for execution failure.
         self.fail_reason = fail_reason
-        # Specifies whether user action is still required. Ignored or successful channels are not counted as pending tasks.
         self.needs_attention = needs_attention
-        # The origin type. Valid values: PLAN for full-term plans and MANUAL for manual scheduling.
         self.origin_type = origin_type
-        # The content plan ID.
         self.plan_id = plan_id
-        # The workspace ID, which refers to the appWorkspaceId for GEO workspaces of the brand marketing type.
+        self.planned_website_id = planned_website_id
         self.project_id = project_id
-        # The topic rationale.
         self.rationale = rationale
-        # The recommended publishing channels.
         self.recommended_channels = recommended_channels
-        # The scheduled publish date in the yyyy-MM-dd format.
         self.scheduled_at = scheduled_at
-        # The reason for skipping.
         self.skip_reason = skip_reason
-        # The social media delivery status. Valid values: PENDING, RUNNING, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists. Platform drafts are not considered successful.
         self.social_status = social_status
-        # The topic status.
         self.status = status
-        # The content title.
         self.title = title
-        # The topic ID.
         self.topic_id = topic_id
-        # The channel draft ID bound to the website delivery. This field is empty if no draft is created or no record exists.
         self.website_draft_id = website_draft_id
-        # The website target ID for the entry. If delivery exists, the bound website is used. If no article is generated, the plan configuration is inherited.
+        self.website_draft_version = website_draft_version
         self.website_id = website_id
-        # The website delivery status. Valid values: PENDING, RUNNING, UNKNOWN, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists.
         self.website_status = website_status
-        # The writing direction, which describes only the structure and perspective.
         self.writing_direction = writing_direction
 
     def validate(self):
@@ -118,6 +99,9 @@ class ContentPlanTopic(DaraModel):
         if self.plan_id is not None:
             result['PlanId'] = self.plan_id
 
+        if self.planned_website_id is not None:
+            result['PlannedWebsiteId'] = self.planned_website_id
+
         if self.project_id is not None:
             result['ProjectId'] = self.project_id
 
@@ -147,6 +131,9 @@ class ContentPlanTopic(DaraModel):
 
         if self.website_draft_id is not None:
             result['WebsiteDraftId'] = self.website_draft_id
+
+        if self.website_draft_version is not None:
+            result['WebsiteDraftVersion'] = self.website_draft_version
 
         if self.website_id is not None:
             result['WebsiteId'] = self.website_id
@@ -191,6 +178,9 @@ class ContentPlanTopic(DaraModel):
         if m.get('PlanId') is not None:
             self.plan_id = m.get('PlanId')
 
+        if m.get('PlannedWebsiteId') is not None:
+            self.planned_website_id = m.get('PlannedWebsiteId')
+
         if m.get('ProjectId') is not None:
             self.project_id = m.get('ProjectId')
 
@@ -220,6 +210,9 @@ class ContentPlanTopic(DaraModel):
 
         if m.get('WebsiteDraftId') is not None:
             self.website_draft_id = m.get('WebsiteDraftId')
+
+        if m.get('WebsiteDraftVersion') is not None:
+            self.website_draft_version = m.get('WebsiteDraftVersion')
 
         if m.get('WebsiteId') is not None:
             self.website_id = m.get('WebsiteId')

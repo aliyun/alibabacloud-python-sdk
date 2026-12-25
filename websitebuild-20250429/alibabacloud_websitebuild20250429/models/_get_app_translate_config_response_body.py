@@ -26,14 +26,14 @@ class GetAppTranslateConfigResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
-        # The app name.
+        # The application name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** error message.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # The returned error parameters.
+        # The error arguments returned.
         self.error_args = error_args
         # The response data.
         self.module = module
@@ -244,13 +244,13 @@ class GetAppTranslateConfigResponseBodyModuleLanguages(DaraModel):
         self.aliases = aliases
         # The standard BCP-47 language code.
         self.code = code
-        # The English name.
+        # The English name of the language.
         self.english_name = english_name
         # Indicates whether the language is commonly used.
         self.is_common = is_common
-        # The native name.
+        # The native name of the language.
         self.native_name = native_name
-        # The Chinese name.
+        # The Chinese name of the language.
         self.zh_name = zh_name
 
     def validate(self):
@@ -315,7 +315,7 @@ class GetAppTranslateConfigResponseBodyModuleBilling(DaraModel):
         self.max_language_count = max_language_count
         # The billing mode. Valid values: None, PerLanguageInspiration, and PerToken.
         self.mode = mode
-        # Specifies whether actual fees are charged for newly enabled and unlocked languages in the current request.
+        # Specifies whether actual charges apply to newly enabled and unlocked languages in this request.
         self.should_charge = should_charge
         # The list of unlocked or exempted language codes.
         self.unlocked_languages = unlocked_languages

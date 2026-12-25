@@ -21,31 +21,18 @@ class BrandKnowledgeMaterial(DaraModel):
         version: int = None,
         website_id: str = None,
     ):
-        # The document ID of the current available version.
         self.current_document_id = current_document_id
-        # Specifies whether the material is enabled for retrieval.
         self.enabled = enabled
-        # The error message displayed when a single page fails to be imported.
         self.import_error_message = import_error_message
-        # The import status of the web material.
         self.import_status = import_status
-        # The ID of the brand knowledge base.
         self.knowledge_base_id = knowledge_base_id
-        # The ID of the brand material.
         self.material_id = material_id
-        # The name of the material.
         self.name = name
-        # The document ID of the new version being processed.
         self.pending_document_id = pending_document_id
-        # The source type of the material.
         self.source_type = source_type
-        # The source web address of the material.
         self.source_url = source_url
-        # The business status of the material.
         self.status = status
-        # The version number of the record, which is used to detect concurrent modifications.
         self.version = version
-        # The ID of the Wanxiaozhi site.
         self.website_id = website_id
 
     def validate(self):

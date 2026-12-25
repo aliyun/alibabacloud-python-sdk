@@ -21,17 +21,17 @@ class UpdateAppTranslateConfigShrinkRequest(DaraModel):
         self.biz_id = biz_id
         # The display mode of the frontend switcher. Valid values: floating (default), selector, and preset.
         self.display_mode = display_mode
-        # Specifies whether to enable the translation feature.
+        # Specifies whether the translation feature is enabled.
         # 
         # This parameter is required.
         self.enabled = enabled
-        # Specifies whether to skip real-time translation when a crawler user agent is matched. Default value: false.
+        # Specifies whether to skip real-time translation when a crawler user agent is detected. Default value: false.
         self.skip_bot_translate = skip_bot_translate
         # The standard code of the website source language, such as zh-CN. This parameter is required when translation is enabled.
         self.source_language = source_language
         # The list of standard codes for enabled target languages. This parameter is required when translation is enabled and must contain at least one item.
         self.target_languages_shrink = target_languages_shrink
-        # The target DOM CSS selector when DisplayMode is set to selector.
+        # The target DOM CSS selector when displayMode is set to selector.
         self.target_selector = target_selector
 
     def validate(self):

@@ -141,6 +141,7 @@ class RewriteChannelTitleResponseBodyModule(DaraModel):
         channel_type: str = None,
         cover_images: List[main_models.RewriteChannelTitleResponseBodyModuleCoverImages] = None,
         draft_id: str = None,
+        draft_version: int = None,
         external_id: str = None,
         external_url: str = None,
         fail_reason: str = None,
@@ -168,6 +169,8 @@ class RewriteChannelTitleResponseBodyModule(DaraModel):
         self.cover_images = cover_images
         # The channel draft ID.
         self.draft_id = draft_id
+        # The version of the current website draft. This value is empty or 0 for legacy batches.
+        self.draft_version = draft_version
         # The ID returned by the platform.
         self.external_id = external_id
         # The redirect URL of the platform.
@@ -224,6 +227,9 @@ class RewriteChannelTitleResponseBodyModule(DaraModel):
         if self.draft_id is not None:
             result['DraftId'] = self.draft_id
 
+        if self.draft_version is not None:
+            result['DraftVersion'] = self.draft_version
+
         if self.external_id is not None:
             result['ExternalId'] = self.external_id
 
@@ -278,6 +284,9 @@ class RewriteChannelTitleResponseBodyModule(DaraModel):
 
         if m.get('DraftId') is not None:
             self.draft_id = m.get('DraftId')
+
+        if m.get('DraftVersion') is not None:
+            self.draft_version = m.get('DraftVersion')
 
         if m.get('ExternalId') is not None:
             self.external_id = m.get('ExternalId')

@@ -205,6 +205,7 @@ class CreateDistributionResponseBodyModuleDrafts(DaraModel):
         channel_type: str = None,
         cover_images: List[main_models.CreateDistributionResponseBodyModuleDraftsCoverImages] = None,
         draft_id: str = None,
+        draft_version: int = None,
         external_id: str = None,
         external_url: str = None,
         fail_reason: str = None,
@@ -232,6 +233,8 @@ class CreateDistributionResponseBodyModuleDrafts(DaraModel):
         self.cover_images = cover_images
         # The channel draft ID.
         self.draft_id = draft_id
+        # The current website draft version. This value is empty or 0 for old batches.
+        self.draft_version = draft_version
         # The ID returned by the platform.
         self.external_id = external_id
         # The redirect URL of the platform.
@@ -288,6 +291,9 @@ class CreateDistributionResponseBodyModuleDrafts(DaraModel):
         if self.draft_id is not None:
             result['DraftId'] = self.draft_id
 
+        if self.draft_version is not None:
+            result['DraftVersion'] = self.draft_version
+
         if self.external_id is not None:
             result['ExternalId'] = self.external_id
 
@@ -342,6 +348,9 @@ class CreateDistributionResponseBodyModuleDrafts(DaraModel):
 
         if m.get('DraftId') is not None:
             self.draft_id = m.get('DraftId')
+
+        if m.get('DraftVersion') is not None:
+            self.draft_version = m.get('DraftVersion')
 
         if m.get('ExternalId') is not None:
             self.external_id = m.get('ExternalId')

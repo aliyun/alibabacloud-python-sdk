@@ -12,13 +12,9 @@ class BrandKnowledgeClaim(DaraModel):
         source_id: str = None,
         source_title: str = None,
     ):
-        # The claim in the material.
         self.claim = claim
-        # The source text excerpt.
         self.excerpt = excerpt
-        # The source material ID.
         self.source_id = source_id
-        # The source material name.
         self.source_title = source_title
 
     def validate(self):

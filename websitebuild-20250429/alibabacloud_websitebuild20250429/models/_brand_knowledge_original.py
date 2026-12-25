@@ -10,9 +10,7 @@ class BrandKnowledgeOriginal(DaraModel):
         download_url: str = None,
         expires_at: int = None,
     ):
-        # The temporary download URL used to access the original document.
         self.download_url = download_url
-        # The expiration time of the temporary link, represented as a UNIX timestamp in milliseconds.
         self.expires_at = expires_at
 
     def validate(self):

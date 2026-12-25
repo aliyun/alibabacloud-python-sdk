@@ -11,6 +11,7 @@ class CreateAppChatRequest(DaraModel):
         chat_id: str = None,
         conversation_id: str = None,
         messages: str = None,
+        meta_data: str = None,
         site_id: str = None,
     ):
         # The bot ID.
@@ -21,6 +22,8 @@ class CreateAppChatRequest(DaraModel):
         self.conversation_id = conversation_id
         # The list of conversation messages in JSON array format.
         self.messages = messages
+        # The JSON object string for the article writing source. Only Wxz3Article supports knowledgeBaseId, projectId, and siteId, which must be consistent with the source in the user message.
+        self.meta_data = meta_data
         # The site ID.
         self.site_id = site_id
 
@@ -44,6 +47,9 @@ class CreateAppChatRequest(DaraModel):
         if self.messages is not None:
             result['Messages'] = self.messages
 
+        if self.meta_data is not None:
+            result['MetaData'] = self.meta_data
+
         if self.site_id is not None:
             result['SiteId'] = self.site_id
 
@@ -62,6 +68,9 @@ class CreateAppChatRequest(DaraModel):
 
         if m.get('Messages') is not None:
             self.messages = m.get('Messages')
+
+        if m.get('MetaData') is not None:
+            self.meta_data = m.get('MetaData')
 
         if m.get('SiteId') is not None:
             self.site_id = m.get('SiteId')

@@ -13,9 +13,7 @@ class BrandKnowledgeGaps(DaraModel):
         conflicts: List[main_models.BrandKnowledgeConflict] = None,
         missing: List[main_models.BrandKnowledgeMissing] = None,
     ):
-        # The material conflicts.
         self.conflicts = conflicts
-        # The missing materials.
         self.missing = missing
 
     def validate(self):

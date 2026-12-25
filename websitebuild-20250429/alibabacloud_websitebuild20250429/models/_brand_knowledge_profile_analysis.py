@@ -29,41 +29,23 @@ class BrandKnowledgeProfileAnalysis(DaraModel):
         unread_page_ids: List[str] = None,
         writing_tone: str = None,
     ):
-        # The differentiating advantages of the brand.
         self.advantages = advantages
-        # The knowledge base version at the start of the analysis.
         self.base_version = base_version
-        # The profile of the brand or collected object.
         self.description = description
-        # The list of source evidence used to support the analysis results.
         self.evidence = evidence
-        # The materials not read during this analysis and the corresponding reasons.
         self.excluded_materials = excluded_materials
-        # The list of brand FAQs with answers.
         self.faqs = faqs
-        # The independent brand impression, saved after a successful analysis.
         self.impression = impression
-        # The list of core brand keywords.
         self.keywords = keywords
-        # The brand name.
         self.name = name
-        # The one-sentence positioning statement of the brand.
         self.positioning = positioning
-        # The main products and services of the brand.
         self.products = products
-        # The list of suggested questions for GEO monitoring.
         self.questions = questions
-        # The list of web page IDs successfully read during the analysis.
         self.read_page_ids = read_page_ids
-        # The list of source document IDs used for the analysis.
         self.source_document_ids = source_document_ids
-        # The target audience of the brand.
         self.target_audience = target_audience
-        # The brand analysis batch ID.
         self.task_id = task_id
-        # The list of web page IDs from which the main content was not read during the analysis.
         self.unread_page_ids = unread_page_ids
-        # The writing tone used for content creation.
         self.writing_tone = writing_tone
 
     def validate(self):

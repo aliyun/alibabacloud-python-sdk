@@ -12,13 +12,9 @@ class BrandKnowledgeSource(DaraModel):
         document_id: str = None,
         source_url: str = None,
     ):
-        # The extracted or parsed content.
         self.content = content
-        # The content hash of the material body.
         self.content_hash = content_hash
-        # The knowledge base document ID.
         self.document_id = document_id
-        # The source web address of the material.
         self.source_url = source_url
 
     def validate(self):

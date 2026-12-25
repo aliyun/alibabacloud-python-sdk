@@ -13,11 +13,8 @@ class BrandKnowledgeCompetitor(DaraModel):
         name: str = None,
         url: str = None,
     ):
-        # The competitor aliases.
         self.identifier_list = identifier_list
-        # The competitor name.
         self.name = name
-        # The competitor official website.
         self.url = url
 
     def validate(self):

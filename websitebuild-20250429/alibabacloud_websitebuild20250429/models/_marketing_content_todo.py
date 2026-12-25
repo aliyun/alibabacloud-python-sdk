@@ -18,25 +18,15 @@ class MarketingContentTodo(DaraModel):
         topic_id: str = None,
         website_status: str = None,
     ):
-        # The article ID.
         self.article_id = article_id
-        # The article creation session ID.
         self.conversation_id = conversation_id
-        # The content creation plan ID.
         self.plan_id = plan_id
-        # The GEO project ID.
         self.project_id = project_id
-        # The reason for adding the entry to the to-do list.
         self.reason = reason
-        # The scheduled publication date of the entry in yyyy-MM-dd format.
         self.scheduled_at = scheduled_at
-        # The distribution status of the social media channel.
         self.social_status = social_status
-        # The web page or content title.
         self.title = title
-        # The calendar topic ID.
         self.topic_id = topic_id
-        # The distribution status of the official website channel.
         self.website_status = website_status
 
     def validate(self):

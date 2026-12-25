@@ -10,9 +10,7 @@ class BrandKnowledgePageLink(DaraModel):
         title: str = None,
         url: str = None,
     ):
-        # The web page or content title.
         self.title = title
-        # The original web address.
         self.url = url
 
     def validate(self):

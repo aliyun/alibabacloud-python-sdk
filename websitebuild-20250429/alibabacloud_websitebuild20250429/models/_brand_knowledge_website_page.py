@@ -19,27 +19,16 @@ class BrandKnowledgeWebsitePage(DaraModel):
         title: str = None,
         url: str = None,
     ):
-        # The time when the web page was captured.
         self.captured_at = captured_at
-        # The description displayed when a failure occurs.
         self.error_message = error_message
-        # The ID of the existing material with the same URL in the same knowledge base.
         self.existing_material_id = existing_material_id
-        # The final web page address obtained after following redirects.
         self.final_url = final_url
-        # The business error code when a single-page import fails.
         self.import_error_code = import_error_code
-        # The description displayed when a single-page import fails.
         self.import_error_message = import_error_message
-        # The import status of the web page material.
         self.import_status = import_status
-        # The ID of the web page in the collection batch.
         self.page_id = page_id
-        # The fetch result of the web page.
         self.status = status
-        # The title of the web page or content.
         self.title = title
-        # The original web page address.
         self.url = url
 
     def validate(self):

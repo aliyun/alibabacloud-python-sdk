@@ -10,9 +10,7 @@ class BrandKnowledgeMissing(DaraModel):
         missing: str = None,
         suggest_material: str = None,
     ):
-        # The content not covered in the materials.
         self.missing = missing
-        # The suggested supplementary materials.
         self.suggest_material = suggest_material
 
     def validate(self):

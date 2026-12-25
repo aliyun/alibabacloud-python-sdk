@@ -27,37 +27,21 @@ class ContentPlanGenerationTask(DaraModel):
         task_type: str = None,
         updated_at: int = None,
     ):
-        # The analysis conclusions, returned only after the analysis task succeeds.
         self.analysis = analysis
-        # The ID of the analysis task on which the scheduling task is based.
         self.analysis_task_id = analysis_task_id
-        # The current configuration version of the workspace when the analysis is initiated.
         self.config_revision = config_revision
-        # The ID of the GEO diagnostic task used by the analysis node.
         self.diagnosis_task_id = diagnosis_task_id
-        # The error code for the failure.
         self.error_code = error_code
-        # The error message for the failure.
         self.error_message = error_message
-        # The ID of the content plan generated after the scheduling task succeeds.
         self.plan_id = plan_id
-        # The task progress, ranging from 0 to 10000.
         self.progress = progress
-        # The ID of the workspace, which refers to the GEO workspace for brand marketing, namely the appWorkspaceId.
         self.project_id = project_id
-        # The workspace configuration version on which the diagnostic report is based. The analysis, scheduling, and article generation processes always read this version.
         self.report_config_revision = report_config_revision
-        # Indicates whether the diagnostic report is generated based on an outdated configuration. If the value is true, the frontend should prompt the user.
         self.stale_config = stale_config
-        # The task status.
         self.status = status
-        # The submission time, in milliseconds.
         self.submitted_at = submitted_at
-        # The ID of the generation task.
         self.task_id = task_id
-        # The task type. Valid values: ANALYSIS and SCHEDULE.
         self.task_type = task_type
-        # The last update time, in milliseconds.
         self.updated_at = updated_at
 
     def validate(self):
@@ -179,11 +163,8 @@ class ContentPlanGenerationTaskAnalysis(DaraModel):
         reference_writing_notes: List[str] = None,
         summary: str = None,
     ):
-        # The analysis modules.
         self.modules = modules
-        # The reference article writing guidelines, which include only structure and perspective, excluding third-party facts.
         self.reference_writing_notes = reference_writing_notes
-        # The analysis summary.
         self.summary = summary
 
     def validate(self):
@@ -233,11 +214,8 @@ class ContentPlanGenerationTaskAnalysisModules(DaraModel):
         key_questions: List[str] = None,
         title: str = None,
     ):
-        # The module content.
         self.content = content
-        # The key questions.
         self.key_questions = key_questions
-        # The module title.
         self.title = title
 
     def validate(self):

@@ -33,49 +33,27 @@ class MarketingOverview(DaraModel):
         window_end: int = None,
         window_start: int = None,
     ):
-        # The number of articles distributed, aggregated by channel.
         self.channel_distribution = channel_distribution
-        # The number of items for which content generation failed.
         self.content_generation_failed_count = content_generation_failed_count
-        # The number of content to-do items.
         self.content_todo_count = content_todo_count
-        # The number of distributed articles.
         self.distributed_articles = distributed_articles
-        # The number of ended creation plans.
         self.ended_plan_count = ended_plan_count
-        # The list of ended creation plans.
         self.ended_plans = ended_plans
-        # The number of tasks for which articles have been generated.
         self.generated_article_tasks = generated_article_tasks
-        # The number of tasks for which images have been generated.
         self.generated_image_tasks = generated_image_tasks
-        # The number of tasks for which videos have been generated.
         self.generated_video_tasks = generated_video_tasks
-        # The daily content generation trend.
         self.generation_trend = generation_trend
-        # The list of recently completed single diagnoses.
         self.latest_single_diagnoses = latest_single_diagnoses
-        # The number of items pending distribution.
         self.pending_distribution_count = pending_distribution_count
-        # The number of pending plan drafts.
         self.pending_plan_drafts = pending_plan_drafts
-        # The cumulative number of completed single GEO diagnostic nodes, which is not limited by the 30-day window and excludes project monitoring.
         self.single_diagnosis_count = single_diagnosis_count
-        # The IANA time zone used for the statistical window.
         self.timezone = timezone
-        # The number of records that are missing an available generation time.
         self.unknown_generated_time_count = unknown_generated_time_count
-        # The number of records that are missing an available publish time.
         self.unknown_published_time_count = unknown_published_time_count
-        # The list of unread diagnoses.
         self.unread_diagnoses = unread_diagnoses
-        # The number of unread diagnosis records.
         self.unread_diagnosis_count = unread_diagnosis_count
-        # The number of items for which publishing to the official website failed.
         self.website_publish_failed_count = website_publish_failed_count
-        # The end time of the statistical window, as a Unix timestamp in milliseconds.
         self.window_end = window_end
-        # The start time of the statistical window, as a Unix timestamp in milliseconds.
         self.window_start = window_start
 
     def validate(self):

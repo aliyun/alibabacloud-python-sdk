@@ -7,8 +7,11 @@ from darabonba.model import DaraModel
 class CreateAIStaffConversationRequest(DaraModel):
     def __init__(
         self,
+        knowledge_base_id: str = None,
         text: str = None,
     ):
+        # Optional. If you specify an independent brand knowledge base ID, an empty article session is created after ownership verification, and no site is created. If omitted, the original process applies.
+        self.knowledge_base_id = knowledge_base_id
         # The text of the user question. The first 100 characters are truncated and used as the session title.
         self.text = text
 
@@ -20,6 +23,9 @@ class CreateAIStaffConversationRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.knowledge_base_id is not None:
+            result['KnowledgeBaseId'] = self.knowledge_base_id
+
         if self.text is not None:
             result['Text'] = self.text
 
@@ -27,6 +33,9 @@ class CreateAIStaffConversationRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('KnowledgeBaseId') is not None:
+            self.knowledge_base_id = m.get('KnowledgeBaseId')
+
         if m.get('Text') is not None:
             self.text = m.get('Text')
 

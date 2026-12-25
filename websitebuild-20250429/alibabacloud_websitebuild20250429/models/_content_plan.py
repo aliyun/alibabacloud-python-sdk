@@ -30,45 +30,25 @@ class ContentPlan(DaraModel):
         website_id: str = None,
         weekdays: List[int] = None,
     ):
-        # The additional requirements provided by the user.
         self.additional_requirements = additional_requirements
-        # The ID of the analysis task used for scheduling.
         self.analysis_task_id = analysis_task_id
-        # The current configuration version of the business workspace when the analysis is initiated.
         self.config_revision = config_revision
-        # The delivery mode. Valid values: SOCIAL, WEBSITE, and BOTH. Historical plans use SOCIAL.
         self.delivery_mode = delivery_mode
-        # The completion time of the GEO diagnosis, in milliseconds.
         self.diagnosis_completed_at = diagnosis_completed_at
-        # The GEO diagnosis node ID.
         self.diagnosis_task_id = diagnosis_task_id
-        # The GEO diagnosis type.
         self.diagnosis_type = diagnosis_type
-        # The end date of the plan in yyyy-MM-dd format.
         self.end_date = end_date
-        # The generation task ID.
         self.generation_task_id = generation_task_id
-        # The content plan ID.
         self.plan_id = plan_id
-        # The business workspace ID, which is the appWorkspaceId for GEO business workspaces of the brand marketing type.
         self.project_id = project_id
-        # The number of scheduled articles, which corresponds to the number of matched generation days.
         self.publish_frequency = publish_frequency
-        # The business workspace configuration version used for the diagnostic report. Article generation always reads this version.
         self.report_config_revision = report_config_revision
-        # The start date of the plan in yyyy-MM-dd format.
         self.start_date = start_date
-        # The status of the plan. Valid values: ACTIVE, SUPERSEDED, COMPLETED, and FAILED.
         self.status = status
-        # The overall strategy summary of the plan.
         self.summary = summary
-        # The ID of the new plan that supersedes the current plan.
         self.superseded_by = superseded_by
-        # The IANA time zone used for scheduling.
         self.timezone = timezone
-        # The ID of the website where the entire plan is published.
         self.website_id = website_id
-        # The weekly generation days, where ISO weekday 1 represents Monday and 7 represents Sunday.
         self.weekdays = weekdays
 
     def validate(self):

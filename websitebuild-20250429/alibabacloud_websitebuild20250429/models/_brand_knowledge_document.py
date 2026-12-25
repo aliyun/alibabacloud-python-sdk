@@ -33,51 +33,28 @@ class BrandKnowledgeDocument(DaraModel):
         summary_status: str = None,
         updated_at: int = None,
     ):
-        # Specifies whether the content is sufficient to be included as a candidate for plan summaries.
         self.content_sufficient = content_sufficient
-        # The MIME type of the file.
         self.content_type = content_type
-        # The creation time in UNIX milliseconds.
         self.created_at = created_at
-        # Specifies whether deletion is currently allowed.
         self.deletable = deletable
-        # The display title.
         self.display_title = display_title
-        # The document category.
         self.doc_category = doc_category
-        # The brand knowledge document ID.
         self.document_id = document_id
-        # Specifies whether the brand material corresponding to the document is enabled for retrieval.
         self.enabled = enabled
-        # The stable error code for main processing failures.
         self.error_code = error_code
-        # The desensitized error message for main processing failures.
         self.error_message = error_message
-        # The file size in bytes.
         self.file_size = file_size
-        # The summary keywords.
         self.key_topics = key_topics
-        # The ID of the brand knowledge base to which the document belongs.
         self.knowledge_base_id = knowledge_base_id
-        # The brand material ID.
         self.material_id = material_id
-        # The one-line summary, which is used only to construct retrieval queries and cannot be used as factual evidence.
         self.one_line_summary = one_line_summary
-        # The original file name.
         self.original_name = original_name
-        # The workspace ID, which is the GEO workspace for brand marketing, namely appWorkspaceId.
         self.project_id = project_id
-        # The time when the document is ready for citation, in UNIX milliseconds.
         self.ready_at = ready_at
-        # The document processing status.
         self.status = status
-        # The text displayed on the status page.
         self.status_message = status_message
-        # The stable error code for summary failures.
         self.summary_error_code = summary_error_code
-        # The summary status.
         self.summary_status = summary_status
-        # The last update time in UNIX milliseconds.
         self.updated_at = updated_at
 
     def validate(self):

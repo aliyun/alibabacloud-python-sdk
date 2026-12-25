@@ -14,17 +14,11 @@ class MarketingDiagnosisSummary(DaraModel):
         target_url: str = None,
         task_id: str = None,
     ):
-        # The brand mention rate, as a percentage from 0 to 100, where 25 indicates 25%. This field is empty when the value is missing.
         self.brand_mention_rate = brand_mention_rate
-        # The brand name used for analysis or diagnosis.
         self.brand_name = brand_name
-        # The diagnosis completion time, as a UNIX timestamp in milliseconds.
         self.completed_at = completed_at
-        # The ID of the diagnosis record.
         self.diagnosis_id = diagnosis_id
-        # The web address of the diagnosis target.
         self.target_url = target_url
-        # The task ID used to query the processing progress.
         self.task_id = task_id
 
     def validate(self):

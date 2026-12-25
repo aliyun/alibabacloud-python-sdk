@@ -145,7 +145,7 @@ class CreateAIStaffConversationResponseBodyModule(DaraModel):
         self.conversation_id = conversation_id
         # The section ID of the check item.
         self.section_id = section_id
-        # The site ID. You can obtain this ID by calling the [ListSites](~~ListSites~~) operation.
+        # The site ID.
         self.site_id = site_id
         # The current viewpoint, which is equivalent to the news title.
         self.title = title

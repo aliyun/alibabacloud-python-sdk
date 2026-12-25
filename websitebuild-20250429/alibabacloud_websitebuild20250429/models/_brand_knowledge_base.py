@@ -21,25 +21,15 @@ class BrandKnowledgeBase(DaraModel):
         updated_at: int = None,
         version: int = None,
     ):
-        # The creation time, represented as a UNIX timestamp in milliseconds.
         self.created_at = created_at
-        # The profile of the brand or collection object.
         self.description = description
-        # The ID of the brand knowledge base.
         self.knowledge_base_id = knowledge_base_id
-        # The brand name.
         self.name = name
-        # The URL of the official brand website.
         self.official_site_url = official_site_url
-        # The structured brand profile.
         self.profile = profile
-        # The list of suggested questions for GEO monitoring.
         self.questions = questions
-        # The status of the brand knowledge base.
         self.status = status
-        # The last update time, represented as a UNIX timestamp in milliseconds.
         self.updated_at = updated_at
-        # The record version number used to detect concurrent modifications.
         self.version = version
 
     def validate(self):

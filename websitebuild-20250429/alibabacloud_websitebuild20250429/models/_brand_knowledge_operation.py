@@ -11,11 +11,8 @@ class BrandKnowledgeOperation(DaraModel):
         status: str = None,
         task_id: str = None,
     ):
-        # The knowledge base document ID.
         self.document_id = document_id
-        # The processing status after the material operation.
         self.status = status
-        # The task ID used to query the processing progress.
         self.task_id = task_id
 
     def validate(self):

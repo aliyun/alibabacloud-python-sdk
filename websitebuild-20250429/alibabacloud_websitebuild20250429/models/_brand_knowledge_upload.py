@@ -16,17 +16,11 @@ class BrandKnowledgeUpload(DaraModel):
         method: str = None,
         upload_url: str = None,
     ):
-        # The knowledge base document ID.
         self.document_id = document_id
-        # The expiration time of the temporary URL, in UNIX milliseconds.
         self.expires_at = expires_at
-        # The fields to be submitted as-is during form upload.
         self.form_fields = form_fields
-        # The HTTP request headers included in the upload request.
         self.headers = headers
-        # The HTTP method used for uploading original documents.
         self.method = method
-        # The temporary destination URL for uploading original documents.
         self.upload_url = upload_url
 
     def validate(self):

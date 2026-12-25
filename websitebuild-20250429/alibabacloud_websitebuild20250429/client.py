@@ -1466,6 +1466,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateAIStaffConversationResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.knowledge_base_id):
+            body['KnowledgeBaseId'] = request.knowledge_base_id
         if not DaraCore.is_null(request.text):
             body['Text'] = request.text
         req = open_api_util_models.OpenApiRequest(
@@ -1494,6 +1496,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateAIStaffConversationResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.knowledge_base_id):
+            body['KnowledgeBaseId'] = request.knowledge_base_id
         if not DaraCore.is_null(request.text):
             body['Text'] = request.text
         req = open_api_util_models.OpenApiRequest(
@@ -1700,6 +1704,8 @@ class Client(OpenApiClient):
             body['ConversationId'] = request.conversation_id
         if not DaraCore.is_null(request.messages):
             body['Messages'] = request.messages
+        if not DaraCore.is_null(request.meta_data):
+            body['MetaData'] = request.meta_data
         if not DaraCore.is_null(request.site_id):
             body['SiteId'] = request.site_id
         req = open_api_util_models.OpenApiRequest(
@@ -1745,6 +1751,8 @@ class Client(OpenApiClient):
             body['ConversationId'] = request.conversation_id
         if not DaraCore.is_null(request.messages):
             body['Messages'] = request.messages
+        if not DaraCore.is_null(request.meta_data):
+            body['MetaData'] = request.meta_data
         if not DaraCore.is_null(request.site_id):
             body['SiteId'] = request.site_id
         req = open_api_util_models.OpenApiRequest(
@@ -1790,6 +1798,8 @@ class Client(OpenApiClient):
             body['ConversationId'] = request.conversation_id
         if not DaraCore.is_null(request.messages):
             body['Messages'] = request.messages
+        if not DaraCore.is_null(request.meta_data):
+            body['MetaData'] = request.meta_data
         if not DaraCore.is_null(request.site_id):
             body['SiteId'] = request.site_id
         req = open_api_util_models.OpenApiRequest(
@@ -1826,6 +1836,8 @@ class Client(OpenApiClient):
             body['ConversationId'] = request.conversation_id
         if not DaraCore.is_null(request.messages):
             body['Messages'] = request.messages
+        if not DaraCore.is_null(request.meta_data):
+            body['MetaData'] = request.meta_data
         if not DaraCore.is_null(request.site_id):
             body['SiteId'] = request.site_id
         req = open_api_util_models.OpenApiRequest(
@@ -2656,6 +2668,12 @@ class Client(OpenApiClient):
             query['ArticleId'] = request.article_id
         if not DaraCore.is_null(request.channels_shrink):
             query['Channels'] = request.channels_shrink
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.expected_website_draft_version):
+            query['ExpectedWebsiteDraftVersion'] = request.expected_website_draft_version
+        if not DaraCore.is_null(request.take_over_website):
+            query['TakeOverWebsite'] = request.take_over_website
         if not DaraCore.is_null(request.website_id):
             query['WebsiteId'] = request.website_id
         req = open_api_util_models.OpenApiRequest(
@@ -2692,6 +2710,12 @@ class Client(OpenApiClient):
             query['ArticleId'] = request.article_id
         if not DaraCore.is_null(request.channels_shrink):
             query['Channels'] = request.channels_shrink
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.expected_website_draft_version):
+            query['ExpectedWebsiteDraftVersion'] = request.expected_website_draft_version
+        if not DaraCore.is_null(request.take_over_website):
+            query['TakeOverWebsite'] = request.take_over_website
         if not DaraCore.is_null(request.website_id):
             query['WebsiteId'] = request.website_id
         req = open_api_util_models.OpenApiRequest(
@@ -14536,6 +14560,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.draft_id):
             query['DraftId'] = request.draft_id
+        if not DaraCore.is_null(request.expected_website_draft_version):
+            query['ExpectedWebsiteDraftVersion'] = request.expected_website_draft_version
+        if not DaraCore.is_null(request.website_id):
+            query['WebsiteId'] = request.website_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -14564,6 +14592,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.draft_id):
             query['DraftId'] = request.draft_id
+        if not DaraCore.is_null(request.expected_website_draft_version):
+            query['ExpectedWebsiteDraftVersion'] = request.expected_website_draft_version
+        if not DaraCore.is_null(request.website_id):
+            query['WebsiteId'] = request.website_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -14680,8 +14712,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.draft_id):
             query['DraftId'] = request.draft_id
+        if not DaraCore.is_null(request.expected_website_draft_version):
+            query['ExpectedWebsiteDraftVersion'] = request.expected_website_draft_version
         if not DaraCore.is_null(request.user_requirement):
             query['UserRequirement'] = request.user_requirement
+        if not DaraCore.is_null(request.website_id):
+            query['WebsiteId'] = request.website_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -14710,8 +14746,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.draft_id):
             query['DraftId'] = request.draft_id
+        if not DaraCore.is_null(request.expected_website_draft_version):
+            query['ExpectedWebsiteDraftVersion'] = request.expected_website_draft_version
         if not DaraCore.is_null(request.user_requirement):
             query['UserRequirement'] = request.user_requirement
+        if not DaraCore.is_null(request.website_id):
+            query['WebsiteId'] = request.website_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -15266,10 +15306,16 @@ class Client(OpenApiClient):
             query['AdaptedTitle'] = request.adapted_title
         if not DaraCore.is_null(request.channel_account_name):
             query['ChannelAccountName'] = request.channel_account_name
+        if not DaraCore.is_null(request.clear_cover_images):
+            query['ClearCoverImages'] = request.clear_cover_images
         if not DaraCore.is_null(request.cover_images_shrink):
             query['CoverImages'] = request.cover_images_shrink
         if not DaraCore.is_null(request.draft_id):
             query['DraftId'] = request.draft_id
+        if not DaraCore.is_null(request.expected_website_draft_version):
+            query['ExpectedWebsiteDraftVersion'] = request.expected_website_draft_version
+        if not DaraCore.is_null(request.website_id):
+            query['WebsiteId'] = request.website_id
         if not DaraCore.is_null(request.website_nav_name):
             query['WebsiteNavName'] = request.website_nav_name
         req = open_api_util_models.OpenApiRequest(
@@ -15308,10 +15354,16 @@ class Client(OpenApiClient):
             query['AdaptedTitle'] = request.adapted_title
         if not DaraCore.is_null(request.channel_account_name):
             query['ChannelAccountName'] = request.channel_account_name
+        if not DaraCore.is_null(request.clear_cover_images):
+            query['ClearCoverImages'] = request.clear_cover_images
         if not DaraCore.is_null(request.cover_images_shrink):
             query['CoverImages'] = request.cover_images_shrink
         if not DaraCore.is_null(request.draft_id):
             query['DraftId'] = request.draft_id
+        if not DaraCore.is_null(request.expected_website_draft_version):
+            query['ExpectedWebsiteDraftVersion'] = request.expected_website_draft_version
+        if not DaraCore.is_null(request.website_id):
+            query['WebsiteId'] = request.website_id
         if not DaraCore.is_null(request.website_nav_name):
             query['WebsiteNavName'] = request.website_nav_name
         req = open_api_util_models.OpenApiRequest(
@@ -16178,6 +16230,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.draft_id):
             query['DraftId'] = request.draft_id
+        if not DaraCore.is_null(request.expected_website_draft_version):
+            query['ExpectedWebsiteDraftVersion'] = request.expected_website_draft_version
+        if not DaraCore.is_null(request.website_id):
+            query['WebsiteId'] = request.website_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -16206,6 +16262,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.draft_id):
             query['DraftId'] = request.draft_id
+        if not DaraCore.is_null(request.expected_website_draft_version):
+            query['ExpectedWebsiteDraftVersion'] = request.expected_website_draft_version
+        if not DaraCore.is_null(request.website_id):
+            query['WebsiteId'] = request.website_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
