@@ -1,3 +1,50 @@
+2026-12-25 Version: 12.2.4
+- Update API CreateLoadBalancerHTTPListener: add request parameters AclIds.
+- Update API CreateLoadBalancerHTTPListener: add request parameters AclStatus.
+- Update API CreateLoadBalancerHTTPListener: add request parameters AclType.
+- Update API CreateLoadBalancerHTTPSListener: add request parameters AclIds.
+- Update API CreateLoadBalancerHTTPSListener: add request parameters AclStatus.
+- Update API CreateLoadBalancerHTTPSListener: add request parameters AclType.
+- Update API CreateLoadBalancerTCPListener: add request parameters AclIds.
+- Update API CreateLoadBalancerTCPListener: add request parameters AclStatus.
+- Update API CreateLoadBalancerTCPListener: add request parameters AclType.
+- Update API CreateLoadBalancerUDPListener: add request parameters AclIds.
+- Update API CreateLoadBalancerUDPListener: add request parameters AclStatus.
+- Update API CreateLoadBalancerUDPListener: add request parameters AclType.
+- Update API DescribeLoadBalancerHTTPListenerAttribute: add response parameters Body.AclIds.
+- Update API DescribeLoadBalancerHTTPListenerAttribute: add response parameters Body.AclOpStatus.
+- Update API DescribeLoadBalancerHTTPListenerAttribute: add response parameters Body.AclStatus.
+- Update API DescribeLoadBalancerHTTPListenerAttribute: add response parameters Body.AclType.
+- Update API DescribeLoadBalancerHTTPSListenerAttribute: add response parameters Body.AclIds.
+- Update API DescribeLoadBalancerHTTPSListenerAttribute: add response parameters Body.AclOpStatus.
+- Update API DescribeLoadBalancerHTTPSListenerAttribute: add response parameters Body.AclStatus.
+- Update API DescribeLoadBalancerHTTPSListenerAttribute: add response parameters Body.AclType.
+- Update API DescribeLoadBalancerListeners: add response parameters Body.Listeners.$.AclIds.
+- Update API DescribeLoadBalancerListeners: add response parameters Body.Listeners.$.AclOpStatus.
+- Update API DescribeLoadBalancerListeners: add response parameters Body.Listeners.$.AclStatus.
+- Update API DescribeLoadBalancerListeners: add response parameters Body.Listeners.$.AclType.
+- Update API DescribeLoadBalancerTCPListenerAttribute: add response parameters Body.AclIds.
+- Update API DescribeLoadBalancerTCPListenerAttribute: add response parameters Body.AclOpStatus.
+- Update API DescribeLoadBalancerTCPListenerAttribute: add response parameters Body.AclStatus.
+- Update API DescribeLoadBalancerTCPListenerAttribute: add response parameters Body.AclType.
+- Update API DescribeLoadBalancerUDPListenerAttribute: add response parameters Body.AclIds.
+- Update API DescribeLoadBalancerUDPListenerAttribute: add response parameters Body.AclOpStatus.
+- Update API DescribeLoadBalancerUDPListenerAttribute: add response parameters Body.AclStatus.
+- Update API DescribeLoadBalancerUDPListenerAttribute: add response parameters Body.AclType.
+- Update API SetLoadBalancerHTTPListenerAttribute: add request parameters AclIds.
+- Update API SetLoadBalancerHTTPListenerAttribute: add request parameters AclStatus.
+- Update API SetLoadBalancerHTTPListenerAttribute: add request parameters AclType.
+- Update API SetLoadBalancerHTTPSListenerAttribute: add request parameters AclIds.
+- Update API SetLoadBalancerHTTPSListenerAttribute: add request parameters AclStatus.
+- Update API SetLoadBalancerHTTPSListenerAttribute: add request parameters AclType.
+- Update API SetLoadBalancerTCPListenerAttribute: add request parameters AclIds.
+- Update API SetLoadBalancerTCPListenerAttribute: add request parameters AclStatus.
+- Update API SetLoadBalancerTCPListenerAttribute: add request parameters AclType.
+- Update API SetLoadBalancerUDPListenerAttribute: add request parameters AclIds.
+- Update API SetLoadBalancerUDPListenerAttribute: add request parameters AclStatus.
+- Update API SetLoadBalancerUDPListenerAttribute: add request parameters AclType.
+
+
 2026-12-24 Version: 12.2.3
 - Update API RunInstances: add request parameters AutoInstallSAS.
 

@@ -14,7 +14,7 @@ class DescribeLoadBalancerUDPListenerAttributeRequest(DaraModel):
         # 
         # This parameter is required.
         self.listener_port = listener_port
-        # The ID of the load balancer.
+        # The ID of the load balancing instance.
         # 
         # This parameter is required.
         self.load_balancer_id = load_balancer_id

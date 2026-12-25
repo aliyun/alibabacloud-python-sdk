@@ -2,11 +2,16 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from darabonba.model import DaraModel
 
 class CreateLoadBalancerHTTPListenerRequest(DaraModel):
     def __init__(
         self,
+        acl_ids: List[str] = None,
+        acl_status: str = None,
+        acl_type: str = None,
         backend_server_port: int = None,
         description: str = None,
         forward_port: int = None,
@@ -28,127 +33,103 @@ class CreateLoadBalancerHTTPListenerRequest(DaraModel):
         unhealthy_threshold: int = None,
         xforwarded_for: str = None,
     ):
-        # The port used by the backend server of the ELB instance. Valid values: **1** to **65535**.
+        # The list of access control policy group IDs to be associated. This parameter is required when `AclStatus` is set to `on`. You must specify 1 to 3 different policy group IDs.
+        self.acl_ids = acl_ids
+        # Specifies whether to enable access control. `on`: enables access control. You must also specify `AclType` and `AclIds`. `off` (default): disables access control.
+        self.acl_status = acl_status
+        # The access control type. `white`: whitelist. Only requests from sources that match the entries in the specified ACLs are allowed. `black`: blacklist. Requests from sources that match the entries in the specified ACLs are denied. This parameter is required when `AclStatus` is set to `on`.
+        self.acl_type = acl_type
+        # The port used by the backend server of the load balancing instance. Valid values: **1** to **65535**.
         self.backend_server_port = backend_server_port
-        # The name of the listener. The value must be **1** to **80** characters in length.
-        # 
-        # > The value cannot start with `http://` or `https://`.
+        # The name of the listener. The name must be **1** to **80** characters in length.
+        # > The name cannot start with `http://` or `https://`.
         self.description = description
-        # The listener port that is used to redirect HTTP requests to HTTPS.
+        # The forwarding port for HTTP-to-HTTPS listeners.
         self.forward_port = forward_port
-        # Specifies whether to enable the health check feature. Valid values:
-        # 
-        # - **on**
-        # 
-        # - **off** (default)
+        # Specifies whether to enable health checks. Valid values:
+        # - **on**: enables health checks.
+        # - **off**: disables health checks.
         # 
         # This parameter is required.
         self.health_check = health_check
-        # The backend port that is used for health checks. Valid values: **1** to **65535**.
+        # The port of the backend server used for health checks. Valid values: **1** to **65535**.
         # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.health_check_connect_port = health_check_connect_port
-        # The domain name that you want to use for health checks.
+        # The domain name used for health checks.
         # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.health_check_domain = health_check_domain
-        # The HTTP status code for a successful health check. Valid values:
+        # The HTTP status codes that indicate a successful health check. Valid values:
         # 
-        # - **http_2xx** (default)
+        # - **http_2xx** (default).
+        # - **http_3xx**.
+        # - **http_4xx**.
+        # - **http_5xx**.
         # 
-        # - **http_3xx**
-        # 
-        # - **http_4xx**
-        # 
-        # - **http_5xx**
-        # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.health_check_http_code = health_check_http_code
-        # The interval at which health checks are performed. Valid values: **1** to **50**. Default value: **2**. Unit: seconds.
+        # The interval between two consecutive health checks. Valid values: **1** to **50**. Default value: **2**. Unit: seconds.
         # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.health_check_interval = health_check_interval
-        # The HTTP request method for health checks. Valid values:
+        # The health check method for HTTP listeners. Valid values:
         # 
-        # - **head** (default)
+        # - **head** (default).
+        # - **get**.
         # 
-        # - **get**
-        # 
-        # > This parameter takes effect only if the HealthCheck parameter is set to on.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.health_check_method = health_check_method
-        # The timeout period of a health check response. If a backend server does not respond within the specified timeout period, the server fails the health check.
-        # 
+        # The timeout period for a health check response. If a backend ENS instance does not respond within the specified timeout period, the health check fails.
         # - Default value: 5.
-        # 
         # - Valid values: **1** to **300**.
-        # 
         # - Unit: seconds.
-        # 
-        # >
-        # 
-        # - This parameter takes effect only if the HealthCheck parameter is set to on.
-        # 
-        # - If the value of HealthCheckTimeout is smaller than the value of HealthCheckInterval, the timeout period specified by HealthCheckTimeout becomes invalid, and the value of HealthCheckInterval is used as the timeout period.
+        # > - This parameter takes effect only when HealthCheck is set to on.
+        # > - If the value of HealthCheckTimeout is less than the value of HealthCheckInterval, HealthCheckTimeout is invalid and the timeout period is the value of HealthCheckInterval.
         self.health_check_timeout = health_check_timeout
         # The URI used for health checks. The URI must be **1** to **80** characters in length.
-        # 
-        # >
-        # 
-        # - A URL must start with a forward slash (`/`) but cannot contain only forward slashes (`/`).
-        # 
-        # - This parameter takes effect only if the HealthCheck parameter is set to on.
+        # > - The URI cannot be only `/`, but must start with `/`.
+        # > - This parameter takes effect only when HealthCheck is set to on.
         self.health_check_uri = health_check_uri
-        # The number of consecutive successful health checks that must occur before an unhealthy and inaccessible backend server is declared healthy and accessible. Valid values: **2** to **10**. Default value: **3**.
-        # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # The number of consecutive successful health checks required to change the health check status of a backend server from fail (unreachable) to success (reachable). Valid values: **2** to **10**. Default value: **3**.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.healthy_threshold = healthy_threshold
-        # The timeout period for idle connections. Default value: 15. Valid values: **1** to **60**. Unit: seconds.
+        # The idle connection timeout period. Default value: 15. Valid values: **1** to **60**. Unit: seconds.
         # 
-        # > If no request is received within the specified timeout period, ELB closes the connection. When a request is received, ELB creates a new connection.
+        # > If no access request is received within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.
         self.idle_timeout = idle_timeout
-        # Specifies whether to enable redirection from HTTP to HTTPS. Valid values:
+        # Specifies whether to enable HTTP-to-HTTPS forwarding. Valid values:
         # 
-        # - **on**
-        # 
-        # - **off** (default)
+        # - **on**: enables HTTP-to-HTTPS forwarding.
+        # - **off** (default): disables HTTP-to-HTTPS forwarding.
         self.listener_forward = listener_forward
-        # The listener port that is used by Edge Load Balancer (ELB) to receive requests and forward the requests to backend servers. Valid values: **1** to **65535**.
-        # 
-        # > We recommend that you use port 80 for HTTP.
+        # The listening port that receives requests and forwards them to backend servers. Valid values: **1** to **65535**.
+        # > Port 80 is recommended for HTTP.
         # 
         # This parameter is required.
         self.listener_port = listener_port
-        # The ID of the Edge Load Balancer (ELB) instance.
+        # The ID of the load balancing instance.
         # 
         # This parameter is required.
         self.load_balancer_id = load_balancer_id
-        # The timeout period of a request. Default value: 60. Valid values: **1** to **180**. Unit: seconds.
+        # The request timeout period. Default value: 60. Valid values: **1** to **180**. Unit: seconds.
         # 
-        # > If no response is received from the backend server within the specified timeout period, ALB returns an HTTP 504 error code to the client.
+        # > If there is no response from the backend server within the timeout period, load balancing stops waiting and returns an HTTP 504 error code to the client.
         self.request_timeout = request_timeout
         # The scheduling algorithm. Valid values:
-        # 
-        # - **wrr** (default): Backend servers with higher weights receive more requests than backend servers with lower weights.
-        # 
-        # - **wlc**: Requests are distributed based on the weights and number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections receives more requests.
-        # 
-        # - **rr**: Requests are distributed to backend servers in sequence.
-        # 
-        # - **sch**: consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
-        # 
-        # - **qch**: consistent hashing based on QUIC connection IDs (CIDs). Requests that contain the same QUIC CID are distributed to the same backend server.
-        # 
-        # - **iqch**: consistent hashing based on three specific bytes of iQUIC CIDs. Requests with the same second, third, and fourth bytes are distributed to the same backend server.
+        # - **wrr** (default): Backend servers with higher weights receive more requests.
+        # - **wlc**: Requests are distributed based on the weights and actual loads (connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.
+        # - **rr**: Requests are evenly distributed to backend servers in sequence.
+        # - **sch**: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
+        # - **qch**: Consistent hashing based on QUIC Connection IDs. Requests with the same QUIC Connection ID are distributed to the same backend server.
+        # - **iqch**: Consistent hashing based on specific three bytes of the iQUIC CID. Requests with the same 2nd to 4th bytes are distributed to the same backend server.
         self.scheduler = scheduler
-        # The number of consecutive failed health checks that must occur before a healthy and accessible backend server is declared unhealthy and inaccessible. Valid values: **2** to **10**. Default value: **3**.
-        # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # The number of consecutive failed health checks required to change the health check status of a backend server from success (reachable) to fail (unreachable). Valid values: **2** to **10**. Default value: **3**.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.unhealthy_threshold = unhealthy_threshold
-        # Specifies whether to use the X-Forwarded-For header to obtain the real IP address of the client. Valid values:
-        # 
-        # - **on**
-        # 
-        # - **off** (default)
+        # Specifies whether to use the X-Forwarded-For header to retrieve the originating IP address of the client. Valid values:
+        # - **on**: enables the feature.
+        # - **off** (default): disables the feature.
         self.xforwarded_for = xforwarded_for
 
     def validate(self):
@@ -159,6 +140,15 @@ class CreateLoadBalancerHTTPListenerRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.acl_ids is not None:
+            result['AclIds'] = self.acl_ids
+
+        if self.acl_status is not None:
+            result['AclStatus'] = self.acl_status
+
+        if self.acl_type is not None:
+            result['AclType'] = self.acl_type
+
         if self.backend_server_port is not None:
             result['BackendServerPort'] = self.backend_server_port
 
@@ -223,6 +213,15 @@ class CreateLoadBalancerHTTPListenerRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AclIds') is not None:
+            self.acl_ids = m.get('AclIds')
+
+        if m.get('AclStatus') is not None:
+            self.acl_status = m.get('AclStatus')
+
+        if m.get('AclType') is not None:
+            self.acl_type = m.get('AclType')
+
         if m.get('BackendServerPort') is not None:
             self.backend_server_port = m.get('BackendServerPort')
 

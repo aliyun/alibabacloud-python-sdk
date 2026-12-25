@@ -2,11 +2,16 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from darabonba.model import DaraModel
 
 class CreateLoadBalancerUDPListenerRequest(DaraModel):
     def __init__(
         self,
+        acl_ids: List[str] = None,
+        acl_status: str = None,
+        acl_type: str = None,
         backend_server_port: int = None,
         description: str = None,
         eip_transmit: str = None,
@@ -22,6 +27,9 @@ class CreateLoadBalancerUDPListenerRequest(DaraModel):
         scheduler: str = None,
         unhealthy_threshold: int = None,
     ):
+        self.acl_ids = acl_ids
+        self.acl_status = acl_status
+        self.acl_type = acl_type
         # The port used by the backend servers. Valid values: **1** to **65535**.
         self.backend_server_port = backend_server_port
         # The name of the listener. The name must be **1** to **80** characters long.
@@ -93,6 +101,15 @@ class CreateLoadBalancerUDPListenerRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.acl_ids is not None:
+            result['AclIds'] = self.acl_ids
+
+        if self.acl_status is not None:
+            result['AclStatus'] = self.acl_status
+
+        if self.acl_type is not None:
+            result['AclType'] = self.acl_type
+
         if self.backend_server_port is not None:
             result['BackendServerPort'] = self.backend_server_port
 
@@ -139,6 +156,15 @@ class CreateLoadBalancerUDPListenerRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AclIds') is not None:
+            self.acl_ids = m.get('AclIds')
+
+        if m.get('AclStatus') is not None:
+            self.acl_status = m.get('AclStatus')
+
+        if m.get('AclType') is not None:
+            self.acl_type = m.get('AclType')
+
         if m.get('BackendServerPort') is not None:
             self.backend_server_port = m.get('BackendServerPort')
 

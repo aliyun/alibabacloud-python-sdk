@@ -3705,11 +3705,21 @@ class Client(OpenApiClient):
 
     def create_load_balancer_httplistener_with_options(
         self,
-        request: main_models.CreateLoadBalancerHTTPListenerRequest,
+        tmp_req: main_models.CreateLoadBalancerHTTPListenerRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateLoadBalancerHTTPListenerResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateLoadBalancerHTTPListenerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.description):
@@ -3771,11 +3781,21 @@ class Client(OpenApiClient):
 
     async def create_load_balancer_httplistener_with_options_async(
         self,
-        request: main_models.CreateLoadBalancerHTTPListenerRequest,
+        tmp_req: main_models.CreateLoadBalancerHTTPListenerRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateLoadBalancerHTTPListenerResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateLoadBalancerHTTPListenerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.description):
@@ -3851,11 +3871,21 @@ class Client(OpenApiClient):
 
     def create_load_balancer_httpslistener_with_options(
         self,
-        request: main_models.CreateLoadBalancerHTTPSListenerRequest,
+        tmp_req: main_models.CreateLoadBalancerHTTPSListenerRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateLoadBalancerHTTPSListenerResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateLoadBalancerHTTPSListenerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.cookie):
@@ -3923,11 +3953,21 @@ class Client(OpenApiClient):
 
     async def create_load_balancer_httpslistener_with_options_async(
         self,
-        request: main_models.CreateLoadBalancerHTTPSListenerRequest,
+        tmp_req: main_models.CreateLoadBalancerHTTPSListenerRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateLoadBalancerHTTPSListenerResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateLoadBalancerHTTPSListenerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.cookie):
@@ -4009,11 +4049,21 @@ class Client(OpenApiClient):
 
     def create_load_balancer_tcplistener_with_options(
         self,
-        request: main_models.CreateLoadBalancerTCPListenerRequest,
+        tmp_req: main_models.CreateLoadBalancerTCPListenerRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateLoadBalancerTCPListenerResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateLoadBalancerTCPListenerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.description):
@@ -4069,11 +4119,21 @@ class Client(OpenApiClient):
 
     async def create_load_balancer_tcplistener_with_options_async(
         self,
-        request: main_models.CreateLoadBalancerTCPListenerRequest,
+        tmp_req: main_models.CreateLoadBalancerTCPListenerRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateLoadBalancerTCPListenerResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateLoadBalancerTCPListenerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.description):
@@ -4143,11 +4203,21 @@ class Client(OpenApiClient):
 
     def create_load_balancer_udplistener_with_options(
         self,
-        request: main_models.CreateLoadBalancerUDPListenerRequest,
+        tmp_req: main_models.CreateLoadBalancerUDPListenerRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateLoadBalancerUDPListenerResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateLoadBalancerUDPListenerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.description):
@@ -4197,11 +4267,21 @@ class Client(OpenApiClient):
 
     async def create_load_balancer_udplistener_with_options_async(
         self,
-        request: main_models.CreateLoadBalancerUDPListenerRequest,
+        tmp_req: main_models.CreateLoadBalancerUDPListenerRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateLoadBalancerUDPListenerResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateLoadBalancerUDPListenerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.description):
@@ -25327,11 +25407,21 @@ class Client(OpenApiClient):
 
     def set_load_balancer_httplistener_attribute_with_options(
         self,
-        request: main_models.SetLoadBalancerHTTPListenerAttributeRequest,
+        tmp_req: main_models.SetLoadBalancerHTTPListenerAttributeRequest,
         runtime: RuntimeOptions,
     ) -> main_models.SetLoadBalancerHTTPListenerAttributeResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.SetLoadBalancerHTTPListenerAttributeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
         if not DaraCore.is_null(request.health_check):
@@ -25387,11 +25477,21 @@ class Client(OpenApiClient):
 
     async def set_load_balancer_httplistener_attribute_with_options_async(
         self,
-        request: main_models.SetLoadBalancerHTTPListenerAttributeRequest,
+        tmp_req: main_models.SetLoadBalancerHTTPListenerAttributeRequest,
         runtime: RuntimeOptions,
     ) -> main_models.SetLoadBalancerHTTPListenerAttributeResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.SetLoadBalancerHTTPListenerAttributeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
         if not DaraCore.is_null(request.health_check):
@@ -25461,11 +25561,21 @@ class Client(OpenApiClient):
 
     def set_load_balancer_httpslistener_attribute_with_options(
         self,
-        request: main_models.SetLoadBalancerHTTPSListenerAttributeRequest,
+        tmp_req: main_models.SetLoadBalancerHTTPSListenerAttributeRequest,
         runtime: RuntimeOptions,
     ) -> main_models.SetLoadBalancerHTTPSListenerAttributeResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.SetLoadBalancerHTTPSListenerAttributeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
         if not DaraCore.is_null(request.health_check):
@@ -25521,11 +25631,21 @@ class Client(OpenApiClient):
 
     async def set_load_balancer_httpslistener_attribute_with_options_async(
         self,
-        request: main_models.SetLoadBalancerHTTPSListenerAttributeRequest,
+        tmp_req: main_models.SetLoadBalancerHTTPSListenerAttributeRequest,
         runtime: RuntimeOptions,
     ) -> main_models.SetLoadBalancerHTTPSListenerAttributeResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.SetLoadBalancerHTTPSListenerAttributeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
         if not DaraCore.is_null(request.health_check):
@@ -25669,11 +25789,21 @@ class Client(OpenApiClient):
 
     def set_load_balancer_tcplistener_attribute_with_options(
         self,
-        request: main_models.SetLoadBalancerTCPListenerAttributeRequest,
+        tmp_req: main_models.SetLoadBalancerTCPListenerAttributeRequest,
         runtime: RuntimeOptions,
     ) -> main_models.SetLoadBalancerTCPListenerAttributeResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.SetLoadBalancerTCPListenerAttributeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.description):
@@ -25729,11 +25859,21 @@ class Client(OpenApiClient):
 
     async def set_load_balancer_tcplistener_attribute_with_options_async(
         self,
-        request: main_models.SetLoadBalancerTCPListenerAttributeRequest,
+        tmp_req: main_models.SetLoadBalancerTCPListenerAttributeRequest,
         runtime: RuntimeOptions,
     ) -> main_models.SetLoadBalancerTCPListenerAttributeResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.SetLoadBalancerTCPListenerAttributeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.description):
@@ -25803,11 +25943,21 @@ class Client(OpenApiClient):
 
     def set_load_balancer_udplistener_attribute_with_options(
         self,
-        request: main_models.SetLoadBalancerUDPListenerAttributeRequest,
+        tmp_req: main_models.SetLoadBalancerUDPListenerAttributeRequest,
         runtime: RuntimeOptions,
     ) -> main_models.SetLoadBalancerUDPListenerAttributeResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.SetLoadBalancerUDPListenerAttributeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.description):
@@ -25857,11 +26007,21 @@ class Client(OpenApiClient):
 
     async def set_load_balancer_udplistener_attribute_with_options_async(
         self,
-        request: main_models.SetLoadBalancerUDPListenerAttributeRequest,
+        tmp_req: main_models.SetLoadBalancerUDPListenerAttributeRequest,
         runtime: RuntimeOptions,
     ) -> main_models.SetLoadBalancerUDPListenerAttributeResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.SetLoadBalancerUDPListenerAttributeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acl_ids):
+            request.acl_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.acl_ids, 'AclIds', 'json')
         query = {}
+        if not DaraCore.is_null(request.acl_ids_shrink):
+            query['AclIds'] = request.acl_ids_shrink
+        if not DaraCore.is_null(request.acl_status):
+            query['AclStatus'] = request.acl_status
+        if not DaraCore.is_null(request.acl_type):
+            query['AclType'] = request.acl_type
         if not DaraCore.is_null(request.backend_server_port):
             query['BackendServerPort'] = request.backend_server_port
         if not DaraCore.is_null(request.description):

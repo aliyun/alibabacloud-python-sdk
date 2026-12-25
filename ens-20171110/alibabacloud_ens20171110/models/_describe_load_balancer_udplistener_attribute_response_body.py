@@ -2,11 +2,17 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from darabonba.model import DaraModel
 
 class DescribeLoadBalancerUDPListenerAttributeResponseBody(DaraModel):
     def __init__(
         self,
+        acl_ids: List[str] = None,
+        acl_op_status: str = None,
+        acl_status: str = None,
+        acl_type: str = None,
         backend_server_port: int = None,
         bandwidth: int = None,
         description: str = None,
@@ -25,87 +31,74 @@ class DescribeLoadBalancerUDPListenerAttributeResponseBody(DaraModel):
         status: str = None,
         unhealthy_threshold: int = None,
     ):
-        # The port used by the backend servers. Valid values: **1** to **65535**.
+        # The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with `lbacl-`.
+        self.acl_ids = acl_ids
+        # The synchronization status of the ACL entries associated with the listener. `success`: synchronized. `pending`: pending synchronization. `failed`: synchronization failed. This field does not indicate the result of starting or stopping the listener, or enabling or disabling access control.
+        self.acl_op_status = acl_op_status
+        # Specifies whether access control is enabled for the listener. `on`: enabled. `off`: disabled.
+        self.acl_status = acl_status
+        # The access control type. `white`: whitelist, which allows only access from sources that match the ACL entries. `black`: blacklist, which denies access from sources that match the ACL entries. This parameter is empty if access control is not configured.
+        self.acl_type = acl_type
+        # The port used by the backend server of the load balancing instance. Valid values: **1** to **65535**.
         self.backend_server_port = backend_server_port
-        # The peak bandwidth of the load balancer. A value of -1 indicates that no rate limit is applied.
+        # The peak bandwidth of the load balancing instance. Default value: -1, which indicates that no bandwidth limit is applied.
         self.bandwidth = bandwidth
-        # The listener name.
+        # The name of the listener.
         self.description = description
-        # Specifies whether to enable EIP passthrough. Valid values:
+        # Specifies whether to enable EIP pass-through. Valid values:
         # 
-        # - **on**: Enabled.
-        # 
-        # - **off** (default): Disabled.
+        # - **on**: enabled.
+        # - **off** (default): disabled.
         self.eip_transmit = eip_transmit
         # The connection timeout period. Valid values: **10** to **900**. Unit: seconds.
         self.established_timeout = established_timeout
-        # Specifies whether to enable health checks. Valid values:
+        # Specifies whether to enable the health check. Valid values:
         # 
-        # - **on**: Enabled.
-        # 
-        # - **off**: Disabled.
+        # - **on**: enabled.
+        # - **off**: disabled.
         self.health_check = health_check
-        # The port used for health checks. Valid values: **1** to **65535**. If you do not specify this parameter, the value of `BackendServerPort` is used.
+        # The port used for health checks. Valid values: **1** to **65535**. If this parameter is not specified in Settings, the backend service port (BackendServerPort) is used.
         self.health_check_connect_port = health_check_connect_port
-        # The timeout period for a health check response. If a backend ENS instance does not respond within the specified timeout period, the health check fails.
-        # 
+        # The timeout period for a health check response. If a backend server does not respond within the specified timeout period, the health check fails.
         # - Default value: 5.
-        # 
         # - Valid values: **1** to **300**.
-        # 
         # - Unit: seconds.
-        # 
-        # > * This parameter takes effect only when `HealthCheck` is set to `on`.
-        # >
-        # > * If the value of `HealthCheckConnectTimeout` is less than the value of `HealthCheckInterval`, the value of `HealthCheckInterval` is used as the timeout period.
+        # > - This parameter takes effect only when HealthCheck is set to on.
+        # > - If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout is ignored and the timeout period is the value of HealthCheckInterval.
         self.health_check_connect_timeout = health_check_connect_timeout
-        # The response string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.
+        # The response string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.
         self.health_check_exp = health_check_exp
-        # The interval between health checks. Valid values: **1** to **50**. Unit: seconds.
-        # 
-        # > This parameter takes effect only when `HealthCheck` is set to `on`.
+        # The interval between two consecutive health checks. Valid values: **1** to **50**. Unit: seconds.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.health_check_interval = health_check_interval
-        # The request string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.
+        # The request string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.
         self.health_check_req = health_check_req
-        # The number of consecutive successful health checks that must occur before a backend server can be declared healthy. Valid values: **2** to **10**.
-        # 
-        # > This parameter takes effect only when `HealthCheck` is set to `on`.
+        # The number of consecutive successful health checks that must occur before the health check status of a backend server changes from fail to success. Valid values: **2** to **10**.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.healthy_threshold = healthy_threshold
         # The listener port.
         self.listener_port = listener_port
         # The request ID.
         self.request_id = request_id
         # The scheduling algorithm. Valid values:
-        # 
-        # - **wrr** (Weighted Round Robin): Backend servers with higher weights receive a larger proportion of requests.
-        # 
-        # - **wlc** (Weighted Least Connections): Requests are distributed based on both the weight and the current connection count of each backend server. If backend servers have the same weight, the server with the fewest connections receives more new requests.
-        # 
-        # - **rr** (Round Robin): Requests are distributed to backend servers sequentially.
-        # 
-        # - **sch** (Source IP Hash): Routes requests from the same source IP address to the same backend server by using a consistent hash of the source IP address.
-        # 
-        # - **tch** (4-tuple Hash): Routes packets from the same flow to the same backend server by using a consistent hash of the 4-tuple (source IP address, destination IP address, source port, and destination port).
-        # 
-        # - **qch** (QUIC Connection ID Hash): Uses a consistent hashing algorithm on the QUIC Connection ID to ensure that requests with the same connection ID are always routed to the same backend server.
-        # 
-        # - **iqch** (iQUIC CID Hash): Uses a consistent hashing algorithm on bytes 2, 3, and 4 of the iQUIC CID. Requests where these three bytes are the same are routed to the same backend server.
+        # - **wrr**: Backend servers with higher weights receive more requests.
+        # - **wlc**: Requests are distributed based on the weights and actual loads (connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.
+        # - **rr**: Requests are evenly and sequentially distributed to backend servers.
+        # - **sch**: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
+        # - **tch**: Consistent hashing based on a 4-tuple (source IP address, destination IP address, source port, and destination port). Requests from the same stream are distributed to the same backend server.
+        # - **qch**: Consistent hashing based on QUIC connection IDs. Requests with the same QUIC connection ID are distributed to the same backend server.
+        # - **iqch**: Consistent hashing based on specific three bytes of the iQUIC connection ID. Requests with the same second to fourth bytes are distributed to the same backend server.
         self.scheduler = scheduler
         # The status of the listener. Valid values:
         # 
         # - **Running**: The listener is running.
-        # 
         # - **Stopped**: The listener is stopped.
-        # 
         # - **Starting**: The listener is starting.
-        # 
         # - **Configuring**: The listener is being configured.
-        # 
         # - **Stopping**: The listener is being stopped.
         self.status = status
-        # The number of consecutive failed health checks that must occur before a backend server can be declared unhealthy. Valid values: **2** to **10**.
-        # 
-        # > This parameter takes effect only when `HealthCheck` is set to `on`.
+        # The number of consecutive failed health checks that must occur before the health check status of a backend server changes from success to fail. Valid values: **2** to **10**.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.unhealthy_threshold = unhealthy_threshold
 
     def validate(self):
@@ -116,6 +109,18 @@ class DescribeLoadBalancerUDPListenerAttributeResponseBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.acl_ids is not None:
+            result['AclIds'] = self.acl_ids
+
+        if self.acl_op_status is not None:
+            result['AclOpStatus'] = self.acl_op_status
+
+        if self.acl_status is not None:
+            result['AclStatus'] = self.acl_status
+
+        if self.acl_type is not None:
+            result['AclType'] = self.acl_type
+
         if self.backend_server_port is not None:
             result['BackendServerPort'] = self.backend_server_port
 
@@ -171,6 +176,18 @@ class DescribeLoadBalancerUDPListenerAttributeResponseBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AclIds') is not None:
+            self.acl_ids = m.get('AclIds')
+
+        if m.get('AclOpStatus') is not None:
+            self.acl_op_status = m.get('AclOpStatus')
+
+        if m.get('AclStatus') is not None:
+            self.acl_status = m.get('AclStatus')
+
+        if m.get('AclType') is not None:
+            self.acl_type = m.get('AclType')
+
         if m.get('BackendServerPort') is not None:
             self.backend_server_port = m.get('BackendServerPort')
 

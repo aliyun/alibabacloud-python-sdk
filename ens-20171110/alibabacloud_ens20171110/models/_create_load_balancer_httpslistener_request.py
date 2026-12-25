@@ -2,11 +2,16 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from darabonba.model import DaraModel
 
 class CreateLoadBalancerHTTPSListenerRequest(DaraModel):
     def __init__(
         self,
+        acl_ids: List[str] = None,
+        acl_status: str = None,
+        acl_type: str = None,
         backend_server_port: int = None,
         cookie: str = None,
         cookie_timeout: int = None,
@@ -31,137 +36,112 @@ class CreateLoadBalancerHTTPSListenerRequest(DaraModel):
         sticky_session_type: str = None,
         unhealthy_threshold: int = None,
     ):
-        # The backend port that is used by the ELB instance. Valid values: **1** to **65535**.
+        # The IDs of the access control policy groups to be associated. This parameter is required when AclStatus is set to on. You must specify 1 to 3 different policy group IDs.
+        self.acl_ids = acl_ids
+        # Specifies whether to enable access control. Valid values: on: enables access control. You must also specify AclType and AclIds. off: disables access control. This is the default value.
+        self.acl_status = acl_status
+        # The type of access control. Valid values: white: whitelist. Only requests from sources that match the entries in the policy group are allowed. black: blacklist. Requests from sources that match the entries in the policy group are denied. This parameter is required when AclStatus is set to on.
+        self.acl_type = acl_type
+        # The backend port used by the load balancing instance. Valid values: **1** to **65535**.
         self.backend_server_port = backend_server_port
-        # The cookie that is configured on the server. The cookie must be **1** to **200** characters in length and contain only ASCII characters and digits.
-        # 
-        # > This parameter is required if you set StickySession to on and StickySessionType to server.
+        # The cookie configured on the server. The cookie must be **1** to **200** characters in length and can contain only ASCII letters and digits.
+        # > This parameter is required when StickySession is set to on and StickySessionType is set to server.
         self.cookie = cookie
-        # The timeout period of a cookie. Valid values: **1** to **86400**. Unit: seconds.
-        # 
-        # > This parameter is required if you set StickySession to on and StickySessionType to insert.
+        # The timeout period of the cookie. Valid values: **1** to **86400**. Unit: seconds.
+        # > This parameter is required when StickySession is set to on and StickySessionType is set to insert.
         self.cookie_timeout = cookie_timeout
         # The description of the listener. The description must be **1** to **80** characters in length.
-        # 
-        # > The value cannot start with `http://` or `https://`.
+        # > The description cannot start with `http://` or `https://`.
         self.description = description
-        # The listener port that is used to redirect HTTP requests to HTTPS.
+        # The redirection port used to forward HTTP requests to HTTPS.
         self.forward_port = forward_port
-        # Indicates whether the health check feature is enabled. Valid values:
-        # 
-        # - **on**
-        # 
-        # - **off**
+        # Specifies whether to enable the health check. Valid values:
+        # - **on**: enables the health check.
+        # - **off**: disables the health check.
         # 
         # This parameter is required.
         self.health_check = health_check
-        # The port that is used for health checks. Valid values: **1** to **65535**. If you leave this parameter empty, the port specified by BackendServerPort is used for health checks.
-        # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # The port used for the health check. Valid values: **1** to **65535**. If you do not set this parameter, the backend service port (BackendServerPort) is used.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.health_check_connect_port = health_check_connect_port
-        # The domain name that you want to use for health checks.
-        # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # The domain name used for the health check.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.health_check_domain = health_check_domain
-        # The HTTP status code for a successful health check. Valid values:
+        # The HTTP status codes that indicate a successful health check. Valid values:
         # 
-        # - **http_2xx** (default)
+        # - **http_2xx** (default).
+        # - **http_3xx**.
+        # - **http_4xx**.
+        # - **http_5xx**.
         # 
-        # - **http_3xx**
-        # 
-        # - **http_4xx**
-        # 
-        # - **http_5xx**
-        # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.health_check_http_code = health_check_http_code
-        # The interval at which health checks are performed. Valid values: **1** to **50**. Default value: **2**. Unit: seconds.
-        # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # The interval between two consecutive health checks. Valid values: **1** to **50**. Default value: **2**. Unit: seconds.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.health_check_interval = health_check_interval
-        # The HTTP request method for health checks. Valid values:
+        # The health check method used for HTTP health checks. Valid values:
         # 
-        # - **head** (default): requests the head of the page.
+        # - **head**: requests only the header of the page. This is the default value.
+        # - **get**: requests the specified page information and returns the entity body.
         # 
-        # - **get**: requests the specified part of the page and returns the entity body.
-        # 
-        # > This parameter takes effect only if the HealthCheck parameter is set to on.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.health_check_method = health_check_method
-        # The timeout period of a health check response. If a backend server does not respond within the specified timeout period, the server fails to pass the health check.
-        # 
-        # - Default value: 5.
-        # 
+        # The timeout period for receiving a response from a health check. If a backend ENS instance does not respond within the specified timeout period, the health check fails.
+        # - Default value: 5 seconds.
         # - Valid values: **1** to **300**.
-        # 
         # - Unit: seconds.
-        # 
-        # >
-        # 
-        # - This parameter takes effect only if the HealthCheck parameter is set to on.
-        # 
-        # - If the value of HealthCheckTimeout is smaller than the value of HealthCheckInterval, the timeout period specified by HealthCheckTimeout becomes invalid, and the value of HealthCheckInterval is used as the timeout period.
+        # > - This parameter takes effect only when HealthCheck is set to on.
+        # > - If the value of HealthCheckTimeout is less than the value of HealthCheckInterval, HealthCheckTimeout is invalid and the timeout period is the value of HealthCheckInterval.
         self.health_check_timeout = health_check_timeout
-        # The URI used for health checks. The URI must be **1** to **80** characters in length.
-        # 
-        # > A URL must start with a forward slash (`/`) but cannot contain only forward slashes (`/`).
+        # The URI used for the health check. The URI must be **1** to **80** characters in length.
+        # > The URI cannot be only `/`, but must start with `/`.
         self.health_check_uri = health_check_uri
-        # The number of consecutive successful health checks that must occur before an unhealthy and inaccessible backend server is declared healthy and accessible. Valid values: **2** to **10**. Default value: **3**.
-        # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # The number of consecutive successful health checks required to change the health check status of a backend server from fail (unreachable) to success (reachable). Valid values: **2** to **10**. Default value: **3**.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.healthy_threshold = healthy_threshold
-        # The timeout period for idle connections. Default value: 15. Valid values: **1** to **60**. Unit: seconds.
-        # 
-        # > If no request is received within the specified timeout period, ELB closes the connection. When another request is received, ELB establishes a new connection.
+        # The idle connection timeout period. Default value: 15 seconds. Valid values: **1** to **60**. Unit: seconds.
+        # > If there is no access request within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.
         self.idle_timeout = idle_timeout
-        # Specifies whether to enable redirection from HTTP to HTTPS. Valid values:
+        # Specifies whether to enable HTTP-to-HTTPS forwarding. Valid values:
         # 
-        # - **on**
-        # 
-        # - **off** (default)
+        # - **on**: enables HTTP-to-HTTPS forwarding.
+        # - **off**: disables HTTP-to-HTTPS forwarding. This is the default value.
         self.listener_forward = listener_forward
-        # The listening port that is used by Edge Load Balancer (ELB) to receive requests and forward the requests to backend servers. Valid values: **1** to **65535**.
-        # 
-        # > We recommend that you use port 443 for HTTPS.
+        # The listening port that receives requests and forwards them to backend servers. Valid values: **1** to **65535**.
+        # > Port 443 is recommended for HTTPS.
         # 
         # This parameter is required.
         self.listener_port = listener_port
-        # The ID of the Edge Load Balancer (ELB) instance.
+        # The ID of the load balancing instance.
         # 
         # This parameter is required.
         self.load_balancer_id = load_balancer_id
-        # The timeout period of requests. Default value: 60. Valid values: **1** to **180**. Unit: seconds.
-        # 
-        # > If no response is received from the backend server within the specified timeout period, ELB returns an HTTP 504 error code to the client.
+        # The request timeout period. Default value: 60 seconds. Valid values: **1** to **180**. Unit: seconds.
+        # > If there is no response from the backend server within the timeout period, load balancing stops waiting and returns an HTTP 504 error code to the client.
         self.request_timeout = request_timeout
         # The scheduling algorithm. Valid values:
-        # 
-        # - **wrr** (default): Backend servers with higher weights receive more requests than backend servers with lower weights.
-        # 
-        # - **wlc**: Requests are distributed based on the weight and load of each backend server. The load refers to the number of connections on a backend server. If two backend servers have the same weight, the backend server that has fewer connections receives more requests.
-        # 
-        # - **rr**: Requests are distributed to backend servers in sequence.
-        # 
-        # - **sch**: consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
-        # 
-        # - **qch**: consistent hashing based on QUIC connection IDs (CIDs). Requests that contain the same QUIC CID are distributed to the same backend server.
-        # 
-        # - **iqch**: consistent hashing based on three specific bytes of iQUIC CIDs. Requests with the same second, third, and fourth bytes are distributed to the same backend server.
+        # - **wrr** (default): Backend servers with higher weights receive more requests.
+        # - **wlc**: Requests are distributed based on the weights and actual loads (connections) of backend servers. If weights are the same, backend servers with fewer connections receive more requests.
+        # - **rr**: Requests are evenly and sequentially distributed to backend servers.
+        # - **sch**: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
+        # - **qch**: Consistent hashing based on QUIC Connection IDs. Requests with the same QUIC Connection ID are distributed to the same backend server.
+        # - **iqch**: Consistent hashing based on specific three bytes of the iQUIC CID. Requests with the same second to fourth bytes are distributed to the same backend server.
         self.scheduler = scheduler
         # The ID of the server certificate.
         # 
+        # The certificate must be uploaded to a service that supports certificate management to obtain the ID. You can upload the server certificate by calling UploadServerCertificate in the load balancing (SLB) console, or upload the certificate in Certificate Management Service (CAS) to obtain the CertId. ENS does not provide certificate management operations.
+        # 
         # This parameter is required.
         self.server_certificate_id = server_certificate_id
-        # The method that is used to handle cookies. Valid values:
+        # The method used to handle cookies. Valid values:
         # 
-        # - **insert**: inserts a cookie. ELB inserts a session cookie (SERVERID) into the first HTTP or HTTPS response that is sent to a client. Subsequent requests to ELB carry this cookie, and ELB determines the destination servers of the requests based on the cookies.
+        # - **insert**: inserts a cookie. When a client accesses load balancing for the first time, load balancing inserts a cookie (SERVERID) into the HTTP or HTTPS response. When the client accesses load balancing again with this cookie, load balancing forwards the request to the previously recorded backend server.
+        # - **server**: rewrites a cookie. When load balancing detects a user-defined cookie, it rewrites the original cookie. When the client accesses load balancing again with the new cookie, load balancing forwards the request to the previously recorded backend server.
         # 
-        # - **server**: rewrites the original cookie. SLB rewrites the custom cookies in requests from a client. Subsequent requests from the client that carry the new cookie are forwarded to the same backend server as the first request.
-        # 
-        # > This parameter is required when the StickySession parameter is set to on.
+        # > This parameter is required when StickySession is set to on.
         self.sticky_session_type = sticky_session_type
-        # The number of consecutive failed health checks that must occur before a healthy and accessible backend server is declared unhealthy and inaccessible. Valid values: **2** to **10**. Default value: **3**.
-        # 
-        # > This parameter takes effect only if you set HealthCheck to on.
+        # The number of consecutive failed health checks required to change the health check status of a backend server from success (reachable) to fail (unreachable). Valid values: **2** to **10**. Default value: **3**.
+        # > This parameter takes effect only when HealthCheck is set to on.
         self.unhealthy_threshold = unhealthy_threshold
 
     def validate(self):
@@ -172,6 +152,15 @@ class CreateLoadBalancerHTTPSListenerRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.acl_ids is not None:
+            result['AclIds'] = self.acl_ids
+
+        if self.acl_status is not None:
+            result['AclStatus'] = self.acl_status
+
+        if self.acl_type is not None:
+            result['AclType'] = self.acl_type
+
         if self.backend_server_port is not None:
             result['BackendServerPort'] = self.backend_server_port
 
@@ -245,6 +234,15 @@ class CreateLoadBalancerHTTPSListenerRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AclIds') is not None:
+            self.acl_ids = m.get('AclIds')
+
+        if m.get('AclStatus') is not None:
+            self.acl_status = m.get('AclStatus')
+
+        if m.get('AclType') is not None:
+            self.acl_type = m.get('AclType')
+
         if m.get('BackendServerPort') is not None:
             self.backend_server_port = m.get('BackendServerPort')
 

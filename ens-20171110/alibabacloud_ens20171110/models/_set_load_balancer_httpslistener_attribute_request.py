@@ -2,11 +2,16 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from darabonba.model import DaraModel
 
 class SetLoadBalancerHTTPSListenerAttributeRequest(DaraModel):
     def __init__(
         self,
+        acl_ids: List[str] = None,
+        acl_status: str = None,
+        acl_type: str = None,
         description: str = None,
         health_check: str = None,
         health_check_connect_port: int = None,
@@ -25,6 +30,12 @@ class SetLoadBalancerHTTPSListenerAttributeRequest(DaraModel):
         server_certificate_id: str = None,
         unhealthy_threshold: int = None,
     ):
+        # The complete list of access control policy group IDs to associate. Specify this parameter only when `AclStatus` is set to `on`. You must specify 1 to 3 different policy group IDs. This list completely replaces the original associations rather than appending to them.
+        self.acl_ids = acl_ids
+        # The access control switch. Valid values: `on`: enables or updates access control. You must also specify `AclType` and `AclIds`. `off`: disables access control and dissociates all policy groups. Do not specify `AclType` or `AclIds`. If none of the three parameters are specified, the original access control configuration remains unchanged.
+        self.acl_status = acl_status
+        # The access control type. Valid values: `white`: whitelist. Only access from sources that match the policy group entries is allowed. `black`: blacklist. Access from sources that match the policy group entries is denied. This parameter is required and can only be specified when `AclStatus` is set to `on`.
+        self.acl_type = acl_type
         # The name of the listener. The name must be **1** to **80** characters in length.
         # 
         # > It cannot start with `http://` or `https://`.
@@ -110,6 +121,15 @@ class SetLoadBalancerHTTPSListenerAttributeRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.acl_ids is not None:
+            result['AclIds'] = self.acl_ids
+
+        if self.acl_status is not None:
+            result['AclStatus'] = self.acl_status
+
+        if self.acl_type is not None:
+            result['AclType'] = self.acl_type
+
         if self.description is not None:
             result['Description'] = self.description
 
@@ -165,6 +185,15 @@ class SetLoadBalancerHTTPSListenerAttributeRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AclIds') is not None:
+            self.acl_ids = m.get('AclIds')
+
+        if m.get('AclStatus') is not None:
+            self.acl_status = m.get('AclStatus')
+
+        if m.get('AclType') is not None:
+            self.acl_type = m.get('AclType')
+
         if m.get('Description') is not None:
             self.description = m.get('Description')
 

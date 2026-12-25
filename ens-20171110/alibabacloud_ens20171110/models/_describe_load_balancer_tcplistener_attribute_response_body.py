@@ -2,11 +2,17 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from darabonba.model import DaraModel
 
 class DescribeLoadBalancerTCPListenerAttributeResponseBody(DaraModel):
     def __init__(
         self,
+        acl_ids: List[str] = None,
+        acl_op_status: str = None,
+        acl_status: str = None,
+        acl_type: str = None,
         backend_server_port: int = None,
         bandwidth: int = None,
         description: str = None,
@@ -28,6 +34,14 @@ class DescribeLoadBalancerTCPListenerAttributeResponseBody(DaraModel):
         status: str = None,
         unhealthy_threshold: int = None,
     ):
+        # The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with `lbacl-`.
+        self.acl_ids = acl_ids
+        # The synchronization status of the ACL entries associated with the listener. Valid values: `success`: synchronized; `pending`: pending synchronization; `failed`: synchronization failed. This field does not indicate the result of starting or stopping the listener, or enabling or disabling access control.
+        self.acl_op_status = acl_op_status
+        # Specifies whether access control is enabled for the listener. Valid values: `on`: enabled; `off`: disabled.
+        self.acl_status = acl_status
+        # The access control type. Valid values: `white`: whitelist, which allows only access from sources that match the policy group entries; `black`: blacklist, which denies access from sources that match the policy group entries. This field is empty if not configured.
+        self.acl_type = acl_type
         # The port used by the backend server of the load balancing instance. Valid values: **1** to **65535**.
         self.backend_server_port = backend_server_port
         # The peak bandwidth of the load balancing instance. Default value: -1, which indicates that no bandwidth throttling is applied.
@@ -119,6 +133,18 @@ class DescribeLoadBalancerTCPListenerAttributeResponseBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.acl_ids is not None:
+            result['AclIds'] = self.acl_ids
+
+        if self.acl_op_status is not None:
+            result['AclOpStatus'] = self.acl_op_status
+
+        if self.acl_status is not None:
+            result['AclStatus'] = self.acl_status
+
+        if self.acl_type is not None:
+            result['AclType'] = self.acl_type
+
         if self.backend_server_port is not None:
             result['BackendServerPort'] = self.backend_server_port
 
@@ -183,6 +209,18 @@ class DescribeLoadBalancerTCPListenerAttributeResponseBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AclIds') is not None:
+            self.acl_ids = m.get('AclIds')
+
+        if m.get('AclOpStatus') is not None:
+            self.acl_op_status = m.get('AclOpStatus')
+
+        if m.get('AclStatus') is not None:
+            self.acl_status = m.get('AclStatus')
+
+        if m.get('AclType') is not None:
+            self.acl_type = m.get('AclType')
+
         if m.get('BackendServerPort') is not None:
             self.backend_server_port = m.get('BackendServerPort')
 

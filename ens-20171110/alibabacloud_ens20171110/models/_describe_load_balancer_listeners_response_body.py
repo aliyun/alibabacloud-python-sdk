@@ -110,6 +110,10 @@ class DescribeLoadBalancerListenersResponseBodyListeners(DaraModel):
 class DescribeLoadBalancerListenersResponseBodyListenersListener(DaraModel):
     def __init__(
         self,
+        acl_ids: main_models.DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds = None,
+        acl_op_status: str = None,
+        acl_status: str = None,
+        acl_type: str = None,
         backend_server_port: int = None,
         create_time: str = None,
         description: str = None,
@@ -120,6 +124,10 @@ class DescribeLoadBalancerListenersResponseBodyListenersListener(DaraModel):
         protocol: str = None,
         status: str = None,
     ):
+        self.acl_ids = acl_ids
+        self.acl_op_status = acl_op_status
+        self.acl_status = acl_status
+        self.acl_type = acl_type
         self.backend_server_port = backend_server_port
         self.create_time = create_time
         self.description = description
@@ -131,13 +139,26 @@ class DescribeLoadBalancerListenersResponseBodyListenersListener(DaraModel):
         self.status = status
 
     def validate(self):
-        pass
+        if self.acl_ids:
+            self.acl_ids.validate()
 
     def to_map(self):
         result = dict()
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.acl_ids is not None:
+            result['AclIds'] = self.acl_ids.to_map()
+
+        if self.acl_op_status is not None:
+            result['AclOpStatus'] = self.acl_op_status
+
+        if self.acl_status is not None:
+            result['AclStatus'] = self.acl_status
+
+        if self.acl_type is not None:
+            result['AclType'] = self.acl_type
+
         if self.backend_server_port is not None:
             result['BackendServerPort'] = self.backend_server_port
 
@@ -169,6 +190,19 @@ class DescribeLoadBalancerListenersResponseBodyListenersListener(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AclIds') is not None:
+            temp_model = main_models.DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds()
+            self.acl_ids = temp_model.from_map(m.get('AclIds'))
+
+        if m.get('AclOpStatus') is not None:
+            self.acl_op_status = m.get('AclOpStatus')
+
+        if m.get('AclStatus') is not None:
+            self.acl_status = m.get('AclStatus')
+
+        if m.get('AclType') is not None:
+            self.acl_type = m.get('AclType')
+
         if m.get('BackendServerPort') is not None:
             self.backend_server_port = m.get('BackendServerPort')
 
@@ -195,6 +229,33 @@ class DescribeLoadBalancerListenersResponseBodyListenersListener(DaraModel):
 
         if m.get('Status') is not None:
             self.status = m.get('Status')
+
+        return self
+
+class DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds(DaraModel):
+    def __init__(
+        self,
+        acl_id: List[str] = None,
+    ):
+        self.acl_id = acl_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.acl_id is not None:
+            result['AclId'] = self.acl_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AclId') is not None:
+            self.acl_id = m.get('AclId')
 
         return self
 
