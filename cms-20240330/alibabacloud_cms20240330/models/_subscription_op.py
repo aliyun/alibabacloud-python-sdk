@@ -12,11 +12,10 @@ class SubscriptionOp(DaraModel):
         payload: main_models.SubscriptionForModify = None,
         uuid: str = None,
     ):
-        # The operation type.
         self.op = op
-        # Required for create and update operations.
+        # create/update 必填
         self.payload = payload
-        # Required for update and remove operations.
+        # update/remove 必填
         self.uuid = uuid
 
     def validate(self):

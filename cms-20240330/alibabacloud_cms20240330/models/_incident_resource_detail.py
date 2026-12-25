@@ -13,11 +13,8 @@ class IncidentResourceDetail(DaraModel):
         resource_id: Dict[str, Any] = None,
         type: str = None,
     ):
-        # An additional resource identifier.
         self.extra_id = extra_id
-        # The resource ID object.
         self.resource_id = resource_id
-        # The resource type. This indicates the cloud product to which the resource belongs.
         self.type = type
 
     def validate(self):

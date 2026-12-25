@@ -13,15 +13,15 @@ class CustomExtractionStrategy(DaraModel):
         strategy_type: str = None,
         update_prompt: str = None,
     ):
-        # Description
+        # The description.
         self.description = description
-        # Extraction prompt
+        # The extraction prompt.
         self.extraction_prompt = extraction_prompt
-        # Policy Name
+        # The policy name.
         self.strategy_name = strategy_name
-        # Policy type. Supports "Episodic", "Summary", and "Fact".
+        # The policy type. Valid values: Episodic, Summary, and Fact.
         self.strategy_type = strategy_type
-        # Update prompt
+        # The update prompt.
         self.update_prompt = update_prompt
 
     def validate(self):

@@ -13,15 +13,10 @@ class DataStorageItem(DaraModel):
         store_name: str = None,
         store_type: str = None,
     ):
-        # The category of the stored data. For example, trace indicates Tracing Analysis data, and metric indicates metric data.
         self.data_type = data_type
-        # The name of the Simple Log Service (SLS) project to which the data belongs.
         self.project = project
-        # The ID of the region where the storage project is located.
         self.region_id = region_id
-        # The name of the store, which represents the name of a Logstore or Metricstore. The storage type is specified by storeType.
         self.store_name = store_name
-        # The storage type. For example, logStore indicates a Logstore, and metricStore indicates a Metricstore.
         self.store_type = store_type
 
     def validate(self):

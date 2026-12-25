@@ -12,13 +12,13 @@ class ObserveGroupRuleCount(DaraModel):
         rule_id: str = None,
         total_count: int = None,
     ):
-        # The number of deduplicated primary entities.
+        # 去重后的主实体数量。
         self.main_count = main_count
-        # The number of deduplicated associated child entities.
+        # 去重后的关联子实体数量。
         self.related_count = related_count
-        # The stable ID of the managed rule.
+        # 纳管规则稳定 ID。
         self.rule_id = rule_id
-        # The total number of deduplicated entities.
+        # 去重后的实体总数。
         self.total_count = total_count
 
     def validate(self):

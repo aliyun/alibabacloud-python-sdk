@@ -15,13 +15,9 @@ class AlertRuleAlertMetricInput(DaraModel):
         metric_id: str = None,
         param_values: List[main_models.AlertRuleAlertMetricInputParamValue] = None,
     ):
-        # The list of filter conditions entered by the user. You can call ListAlertMetrics to query the parameters and filter conditions supported by the metric.
         self.filter_values = filter_values
-        # The key of the metric group selected by the user.
         self.group_id = group_id
-        # The key of the predefined metric selected by the user.
         self.metric_id = metric_id
-        # The list of input parameters. You can call ListAlertMetrics to query the parameters and filter conditions supported by the metric.
         self.param_values = param_values
 
     def validate(self):

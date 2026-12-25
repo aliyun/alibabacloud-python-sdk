@@ -20,23 +20,14 @@ class IncidentEscalationStageStruct(DaraModel):
         time_zone: str = None,
         wait_to_next_stage_time: int = None,
     ):
-        # The list of contacts.
         self.contact = contact
-        # The number of notifications sent per cycle.
         self.cycle_notify_count = cycle_notify_count
-        # The notification interval.
         self.cycle_notify_time = cycle_notify_time
-        # The description.
         self.description = description
-        # The effective time.
         self.effect_time = effect_time
-        # The name.
         self.name = name
-        # The stage index.
         self.stage_index = stage_index
-        # The time zone.
         self.time_zone = time_zone
-        # The waiting time before the next stage begins.
         self.wait_to_next_stage_time = wait_to_next_stage_time
 
     def validate(self):

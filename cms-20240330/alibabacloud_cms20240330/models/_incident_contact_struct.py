@@ -13,11 +13,8 @@ class IncidentContactStruct(DaraModel):
         contact_id: str = None,
         contact_type: str = None,
     ):
-        # The channel list.
         self.channel = channel
-        # The contact ID.
         self.contact_id = contact_id
-        # The contact type.
         self.contact_type = contact_type
 
     def validate(self):

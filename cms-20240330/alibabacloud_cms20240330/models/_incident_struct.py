@@ -21,25 +21,15 @@ class IncidentStruct(DaraModel):
         title: str = None,
         user_id: str = None,
     ):
-        # The content of the event.
         self.content = content
-        # The list of escalation policies.
         self.escalations = escalations
-        # The unique ID of the event.
         self.incident_id = incident_id
-        # The associated incident plan.
         self.incident_plan = incident_plan
-        # The details of the associated resource.
         self.resource = resource
-        # The severity level of the event.
         self.severity = severity
-        # The current status.
         self.status = status
-        # The timestamp.
         self.time = time
-        # The title of the event.
         self.title = title
-        # The user ID.
         self.user_id = user_id
 
     def validate(self):

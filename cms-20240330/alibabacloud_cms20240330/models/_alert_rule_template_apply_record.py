@@ -17,23 +17,14 @@ class AlertRuleTemplateApplyRecord(DaraModel):
         template_uuid: str = None,
         user_id: str = None,
     ):
-        # The effective configuration for the rule application.
         self.apply_config = apply_config
-        # The time when the record was created.
         self.gmt_create = gmt_create
-        # The time when the record was updated.
         self.gmt_modified = gmt_modified
-        # The record ID.
         self.id = id
-        # The region ID.
         self.region_id = region_id
-        # The rule ID.
         self.rule_id = rule_id
-        # The status.
         self.status = status
-        # The UUID of the alert rule template.
         self.template_uuid = template_uuid
-        # The user ID.
         self.user_id = user_id
 
     def validate(self):

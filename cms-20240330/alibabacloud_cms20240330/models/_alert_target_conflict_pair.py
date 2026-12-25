@@ -15,15 +15,15 @@ class AlertTargetConflictPair(DaraModel):
         pair: str = None,
         right_candidate_ref: str = None,
     ):
-        # The conflict category. SOURCE_SOURCE_DIFFERENCE indicates differences between sources. SOURCE_TARGET_DIFFERENCE indicates differences between the source and OBS. SAME_SOURCE_DIFFERENCE indicates differences between candidates from the same source.
+        # SOURCE_SOURCE_DIFFERENCE：来源之间不同；SOURCE_TARGET_DIFFERENCE：来源与 OBS 不同；SAME_SOURCE_DIFFERENCE：同源候选不同。
         self.conflict_kind = conflict_kind
-        # The names or paths of the difference fields saved during detection. New detections retain the original text of dynamic keys without masking.
+        # 检测时保存的差异字段名或路径；新检测保留动态键原文，不脱敏。
         self.difference_fields = difference_fields
-        # The CandidateRef in the Candidates array.
+        # 对应 Candidates 数组中的 CandidateRef。
         self.left_candidate_ref = left_candidate_ref
-        # The opaque identifier of the saved comparison pair, which can be used as the Pair parameter in detail requests. It is valid only within the current result version and ObjectKey.
+        # 保存的比较对不透明标识，可作为详情请求 Pair；仅在本结果版本和 ObjectKey 内有效。
         self.pair = pair
-        # The CandidateRef in the Candidates array.
+        # 对应 Candidates 数组中的 CandidateRef。
         self.right_candidate_ref = right_candidate_ref
 
     def validate(self):

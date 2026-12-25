@@ -16,19 +16,12 @@ class IncidentNoteStruct(DaraModel):
         time: int = None,
         type: str = None,
     ):
-        # The content.
         self.content = content
-        # The content format.
         self.format = format
-        # The event ID.
         self.incident_id = incident_id
-        # The record ID.
         self.note_id = note_id
-        # The operator.
         self.operator = operator
-        # The time.
         self.time = time
-        # The type.
         self.type = type
 
     def validate(self):
@@ -97,13 +90,9 @@ class IncidentNoteStructOperator(DaraModel):
         name: str = None,
         user_id: int = None,
     ):
-        # The contact.
         self.contact = contact
-        # The contact ID.
         self.contact_id = contact_id
-        # The name.
         self.name = name
-        # The user ID.
         self.user_id = user_id
 
     def validate(self):

@@ -10,9 +10,7 @@ class IncidentPlanCorporationStruct(DaraModel):
         channel: str = None,
         robot_id: str = None,
     ):
-        # The channel name.
         self.channel = channel
-        # The unique ID of the robot.
         self.robot_id = robot_id
 
     def validate(self):

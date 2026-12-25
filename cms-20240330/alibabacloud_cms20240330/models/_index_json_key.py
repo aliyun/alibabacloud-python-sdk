@@ -10,11 +10,10 @@ class IndexJsonKey(DaraModel):
         chn: bool = None,
         type: str = None,
     ):
-        # Specifies whether the field contains Chinese characters.
+        # Specifies whether Chinese characters are included.
         # 
-        # - `true`: The field contains Chinese characters.
-        # 
-        # - `false`: The field does not contain Chinese characters.
+        # - true: Chinese characters are included.
+        # - false: Chinese characters are not included.
         self.chn = chn
         # The field type.
         self.type = type

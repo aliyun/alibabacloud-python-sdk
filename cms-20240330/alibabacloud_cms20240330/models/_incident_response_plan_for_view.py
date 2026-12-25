@@ -32,23 +32,23 @@ class IncidentResponsePlanForView(DaraModel):
         self.create_time = create_time
         # The description of the response plan.
         self.description = description
-        # Indicates whether the response plan is enabled.
+        # Specifies whether the response plan is enabled.
         self.enabled = enabled
-        # A list of the IDs of associated escalation policies.
+        # The list of associated escalation policy IDs.
         self.escalation_id = escalation_id
-        # The response pattern.
+        # The response mode.
         self.mode = mode
         # The name of the response plan.
         self.name = name
-        # The push notification settings.
+        # The push settings.
         self.pushing_setting = pushing_setting
-        # The settings for repeated notifications.
+        # The recurring notification settings.
         self.repeat_notify_setting = repeat_notify_setting
         # The source.
         self.source = source
         # The source type of the synchronization policy.
         self.sync_from_type = sync_from_type
-        # The type of the response plan.
+        # The response plan type.
         self.type = type
         # The time when the plan was last updated.
         self.update_time = update_time

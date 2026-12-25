@@ -22,27 +22,27 @@ class AlertTargetConflictDetail(DaraModel):
         prediction: main_models.AlertTargetConflictPrediction = None,
         view: str = None,
     ):
-        # The candidates saved during detection. Business identifiers and names from new detections are returned as-is without masking, preserving multi-values and origins from the same source.
+        # 所有检测时保存的候选；新检测的业务标识与名称原样返回，不脱敏，保留同源多值与原点。
         self.candidates = candidates
-        # The non-mutually exclusive labels for differences between sources, between source and target, and among candidates from the same source.
+        # 来源间、来源与目标、同源候选差异的非互斥标签。
         self.conflict_kinds = conflict_kinds
-        # The source labels for CMS, ARMS, and OBS involved in the conflict.
+        # 参与冲突的 CMS、ARMS、OBS 来源标签。
         self.conflict_sources = conflict_sources
-        # The difference field names or paths saved during detection. The original text of dynamic keys in new detections is preserved without masking.
+        # 检测时保存的差异字段名或路径；新检测保留动态键原文，不脱敏。
         self.difference_fields = difference_fields
-        # The field rows for this details page. Field values and paths in new detections are not masked, preserving original values and types. The page size and cursor are located at the top level of the response as MaxResults and NextToken. TotalCount is the total number of field rows for the selected comparison pair and view.
+        # 本次详情页的字段行；新检测的字段值与路径不脱敏，保留原值及类型；页大小及游标在响应顶层 MaxResults、NextToken，TotalCount 是所选比较对和视图的字段行总数。
         self.field_rows = field_rows
-        # The stable and opaque target identity key in the current successful result.
+        # 当前成功结果中的稳定不透明目标身份键。
         self.object_key = object_key
-        # The object type. Valid values: CONTACT, CONTACT_GROUP, ALERT_ROBOT, and WEBHOOK.
+        # CONTACT、CONTACT_GROUP、ALERT_ROBOT 或 WEBHOOK。
         self.object_type = object_type
-        # The last complete observation time for this identity in ISO 8601 format with time zone. This is not the current configuration time.
+        # ISO 8601 格式，包含时区；本身份最后完整观察时间，不是当前配置时间。
         self.observed_at = observed_at
-        # The saved comparison pairs selected by Pair or left and right CandidateRef. References from other objects or versions cannot be selected.
+        # 通过 Pair 或左右 CandidateRef 选择已保存比较对，不能选择其他对象或版本中的引用。
         self.pairs = pairs
-        # The prediction saved during the detection phase. It is not recalculated during details queries.
+        # 检测阶段保存的预判，不在详情查询时重新计算。
         self.prediction = prediction
-        # The field view. Valid values: DIFFERENCES for difference fields only, and COMPARED_FIELDS for all compared whitelist fields. Business values in these fields are not masked in new detections. The RAW view is not added or supported.
+        # DIFFERENCES 仅差异字段；COMPARED_FIELDS 全部比较白名单字段；新检测不屏蔽这些字段中的业务值，不新增或支持 RAW 视图。
         self.view = view
 
     def validate(self):

@@ -13,18 +13,15 @@ class AlertTargetConflictPrediction(DaraModel):
         selected_source: str = None,
         state: str = None,
     ):
-        # The predicted action. Valid values: CREATE_OBS, UPDATE_OBS, KEEP_OBS, and REQUIRES_REVIEW. This parameter is returned only when the prediction is available.
+        # CREATE_OBS、UPDATE_OBS、KEEP_OBS 或 REQUIRES_REVIEW；仅在预判可用时返回。
         self.action = action
-        # The predicted reason, such as TARGET_ABSENT, CONTENT_EQUAL, SOURCE_NEWER, TYPE_IMMUTABLE, or SAME_SOURCE_TIME_AMBIGUOUS. This is a security rule code.
+        # 例如 TARGET_ABSENT、CONTENT_EQUAL、SOURCE_NEWER、TYPE_IMMUTABLE、SAME_SOURCE_TIME_AMBIGUOUS；是安全规则码。
         self.reason = reason
-        # The security reference of the selected candidate. This parameter is empty when no candidate is selected.
+        # 选定候选的安全引用，未能选定时为空。
         self.selected_candidate_ref = selected_candidate_ref
-        # The selected source. This parameter is returned only when the algorithm can definitively select a complete source. The priority of CMS is higher than that of ARMS. A lower-priority source is not used as a fallback when the selection is unresolved.
+        # 仅算法确实可选定完整来源时返回，优先级 CMS 高于 ARMS；未决时不以低优先来源兜底。
         self.selected_source = selected_source
-        # The prediction state. Valid values:
-        # - AVAILABLE: Predictable.
-        # - UNAVAILABLE: Unresolved due to identical source content or sequence order, and no candidate is selected.
-        # - NOT_ENABLED: The capability is not enabled.
+        # AVAILABLE：可预判；UNAVAILABLE：同源内容或时间等未决，不任选候选；NOT_ENABLED：能力未启用。
         self.state = state
 
     def validate(self):

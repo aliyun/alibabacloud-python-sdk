@@ -16,21 +16,21 @@ class ObserveGroupRelatedEntityType(DaraModel):
         type: str = None,
         version: str = None,
     ):
-        # The Chinese name of the entity.
+        # 实体中文名称。
         self.cn_name = cn_name
-        # The association direction, which is currently fixed as outgoing, indicating that associated entities are searched along the direct outgoing edges of the primary entity.
+        # 关联方向，当前固定为 outgoing，表示沿主实体的直接出边查找关联实体。
         self.direction = direction
-        # The entity domain.
+        # 实体域。
         self.domain = domain
-        # The English name of the entity.
+        # 实体英文名称。
         self.en_name = en_name
-        # The CommonSchema group to which the entity belongs.
+        # 实体所属 CommonSchema group。
         self.entity_group = entity_group
-        # The direct outgoing edge relationship, such as use, run_on, calls, or contains.
+        # 直接出边关系，use / run_on / calls / contains。
         self.relation = relation
-        # The associated entity type.
+        # 关联实体类型。
         self.type = type
-        # The effective CommonSchema version.
+        # 生效 CommonSchema 版本。
         self.version = version
 
     def validate(self):

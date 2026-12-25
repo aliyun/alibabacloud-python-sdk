@@ -14,17 +14,17 @@ class ObserveGroupEntitySummary(DaraModel):
         main_count: int = None,
         related_count: int = None,
     ):
-        # The entity category.
+        # 实体分类。
         self.entity_category = entity_category
-        # The total count of entities of this type.
+        # 该类型实体总数。
         self.entity_count = entity_count
-        # The entity domain.
+        # 实体域。
         self.entity_domain = entity_domain
-        # The entity type.
+        # 实体类型。
         self.entity_type = entity_type
-        # The count of primary entities of this type.
+        # 该类型主实体数量。
         self.main_count = main_count
-        # The count of associated child entities of this type.
+        # 该类型关联子实体数量。
         self.related_count = related_count
 
     def validate(self):

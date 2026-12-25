@@ -15,13 +15,9 @@ class MetricSetNamedQueryEntry(DaraModel):
         metric_set: str = None,
         name: str = None,
     ):
-        # The optional label filter conditions, which are independent for each query.
         self.label_filters = label_filters
-        # The metric name.
         self.metric = metric
-        # The metric set name.
         self.metric_set = metric_set
-        # The query name, such as $A or $B, referenced by the condition trigger.
         self.name = name
 
     def validate(self):

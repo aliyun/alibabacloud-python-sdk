@@ -20,29 +20,29 @@ class AlertTargetConflictQualityIssue(DaraModel):
         origin_kind: str = None,
         source: str = None,
     ):
-        # The security candidate reference where the configuration quality issue occurs.
+        # 发生配置质量问题的安全候选引用。
         self.candidate_ref = candidate_ref
-        # The secure opaque reference to the associated field, which can be empty.
+        # 关联字段的安全不透明引用，可为空。
         self.field_ref = field_ref
-        # The business identifier saved and returned as-is by the new detection without masking.
+        # 新检测原样保存并返回业务标识，不脱敏。
         self.identifier = identifier
-        # The security configuration quality rule code, which does not include the original configuration or parsing exceptions.
+        # 安全配置质量规则码，不包含原始配置或解析异常。
         self.issue_code = issue_code
-        # The opaque quality prompt key bound to the current version.
+        # 绑定当前版本的不透明质量提示键。
         self.issue_key = issue_key
-        # The general security description, which does not include URLs, dynamic sensitive keys, credentials, or original configurations.
+        # 安全通用说明，不包含 URL、动态敏感键、凭证或原始配置。
         self.message = message
-        # The object name saved and returned as-is by the new detection without masking and displayed in plain text.
+        # 新检测原样保存并返回对象名称，不脱敏；按纯文本展示。
         self.name = name
-        # The opaque key associated with the target identity, which does not prove that this object simultaneously has content conflicts.
+        # 关联目标身份的不透明键，不证明本对象同时有内容冲突。
         self.object_key = object_key
-        # The object type. Valid values: CONTACT, CONTACT_GROUP, ALERT_ROBOT, and WEBHOOK.
+        # CONTACT、CONTACT_GROUP、ALERT_ROBOT 或 WEBHOOK。
         self.object_type = object_type
-        # The complete observation time when this prompt is generated, in ISO 8601 format including the time zone.
+        # ISO 8601 格式，包含时区；生成本提示的完整观察时间。
         self.observed_at = observed_at
-        # The security origin type that distinguishes independent objects from contact derivatives.
+        # 区分独立对象和联系人派生产物的安全原点类型。
         self.origin_kind = origin_kind
-        # The CMS or ARMS source read in the current round or its derivatives, which does not drive OBS-only quality scans.
+        # 本轮读取的 CMS/ARMS 来源或其派生产物；不驱动 OBS-only 质量扫描。
         self.source = source
 
     def validate(self):

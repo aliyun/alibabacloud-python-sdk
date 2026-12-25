@@ -12,15 +12,13 @@ class ObserveGroupPromInstance(DaraModel):
         region: str = None,
         time: str = None,
     ):
-        # The ID of the Prometheus instance, such as rw-xxxxxxxxxx.
+        # Prometheus 实例 ID，如 rw-xxxxxxxxxx。
         self.id = id
-        # The source of the instance. Valid values:
-        # - system: The system automatically identifies the instance based on the workspace or UModel.
-        # - custom: The user manually selects the instance in the console.
+        # 实例来源：system 表示系统根据 workspace/UModel 自动识别，custom 表示用户在控制台手动选择。
         self.kind = kind
-        # The region where the Prometheus instance resides. If left empty, the backend automatically populates it with the region of the workspace to which the observation group belongs.
+        # Prometheus 实例所在地域。为空时后端按观测分组所属 workspace 地域补齐。
         self.region = region
-        # The time when the record is written or selected, in the yyyy-MM-dd HH:mm:ss format.
+        # 记录写入或选择时间，格式 yyyy-MM-dd HH:mm:ss。
         self.time = time
 
     def validate(self):

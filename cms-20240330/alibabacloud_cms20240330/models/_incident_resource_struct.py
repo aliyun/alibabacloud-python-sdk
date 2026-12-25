@@ -16,19 +16,12 @@ class IncidentResourceStruct(DaraModel):
         time: int = None,
         user_id: int = None,
     ):
-        # The description.
         self.description = description
-        # The incident ID.
         self.incident_id = incident_id
-        # The unique ID of the resource in the incident.
         self.incident_resource_id = incident_resource_id
-        # The incident resource details object.
         self.resource = resource
-        # The source.
         self.source = source
-        # The timestamp.
         self.time = time
-        # The user ID.
         self.user_id = user_id
 
     def validate(self):

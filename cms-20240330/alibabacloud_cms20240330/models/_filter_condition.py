@@ -11,11 +11,8 @@ class FilterCondition(DaraModel):
         op: str = None,
         value: str = None,
     ):
-        # The field name.
         self.field = field
-        # The operator.
         self.op = op
-        # The comparison value.
         self.value = value
 
     def validate(self):

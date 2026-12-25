@@ -18,25 +18,15 @@ class SlsMultiConditionCaseConfig(DaraModel):
         raw_condition: str = None,
         severity: str = None,
     ):
-        # The match expression (corresponds to V1 condition, preserved as-is without structured parsing).
         self.condition = condition
-        # The count match expression (corresponds to V1 countCondition, preserved as-is without structured parsing).
         self.count_condition = count_condition
-        # **[Deprecated]** The write path is disabled. Use countCondition instead.
         self.count_operator = count_operator
-        # **[Deprecated]** The write path is disabled. Use countCondition instead.
         self.count_threshold = count_threshold
-        # **[Deprecated]** The write path is disabled. Use condition instead.
         self.match_field = match_field
-        # **[Deprecated]** The write path is disabled. Use condition instead.
         self.match_operator = match_operator
-        # **[Deprecated]** The write path is disabled. Use condition instead.
         self.match_value = match_value
-        # The detection operator (aligned with V1 caseList.type): HAS_DATA / HAS_DATA_COUNT / HAS_DATA_MATCH / HAS_DATA_MATCH_COUNT.
         self.operator = operator
-        # **[Deprecated]** The write path is disabled. Use condition instead.
         self.raw_condition = raw_condition
-        # The severity level (corresponds to V1 level).
         self.severity = severity
 
     def validate(self):

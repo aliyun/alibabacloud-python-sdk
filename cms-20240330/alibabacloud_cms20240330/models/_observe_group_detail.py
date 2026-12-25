@@ -18,6 +18,7 @@ class ObserveGroupDetail(DaraModel):
         extra_info: str = None,
         favorited: bool = None,
         group_id: str = None,
+        group_kind: str = None,
         group_name: str = None,
         group_type: str = None,
         modify_time: str = None,
@@ -47,6 +48,8 @@ class ObserveGroupDetail(DaraModel):
         # 当前用户是否已关注该分组。
         self.favorited = favorited
         self.group_id = group_id
+        # og 为旧版观测分组（默认）；wog 为仅在所属 workspace Entity Store 内生效的观测分组。创建后不可变。
+        self.group_kind = group_kind
         # 观测分组名称（同 workspace 下唯一）。
         self.group_name = group_name
         # 观测分组类型。
@@ -129,6 +132,9 @@ class ObserveGroupDetail(DaraModel):
         if self.group_id is not None:
             result['groupId'] = self.group_id
 
+        if self.group_kind is not None:
+            result['groupKind'] = self.group_kind
+
         if self.group_name is not None:
             result['groupName'] = self.group_name
 
@@ -207,6 +213,9 @@ class ObserveGroupDetail(DaraModel):
 
         if m.get('groupId') is not None:
             self.group_id = m.get('groupId')
+
+        if m.get('groupKind') is not None:
+            self.group_kind = m.get('groupKind')
 
         if m.get('groupName') is not None:
             self.group_name = m.get('groupName')

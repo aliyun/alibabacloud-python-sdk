@@ -25,33 +25,19 @@ class IncidentPlanStruct(DaraModel):
         user_id: int = None,
         workspace: str = None,
     ):
-        # The wait time for automatic recovery.
         self.auto_recover_seconds = auto_recover_seconds
-        # The timeout period for closing the incident.
         self.close_expire = close_expire
-        # The list of teams or roles involved in the collaboration.
         self.corporation = corporation
-        # The plan description.
         self.description = description
-        # The list of escalation policy IDs.
         self.escalation_id = escalation_id
-        # The creation time.
         self.gmt_create = gmt_create
-        # The last modification time.
         self.gmt_modified = gmt_modified
-        # The grouping field path.
         self.group_by = group_by
-        # The incident plan ID.
         self.incident_plan_id = incident_plan_id
-        # The plan name.
         self.name = name
-        # The list of resource field mapping paths.
         self.resource_filed = resource_filed
-        # The status.
         self.status = status
-        # The user ID.
         self.user_id = user_id
-        # The workspace name.
         self.workspace = workspace
 
     def validate(self):

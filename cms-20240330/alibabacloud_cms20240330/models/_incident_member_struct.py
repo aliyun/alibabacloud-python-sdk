@@ -20,23 +20,14 @@ class IncidentMemberStruct(DaraModel):
         time: int = None,
         user_id: int = None,
     ):
-        # The acknowledgment information struct.
         self.acknowledge = acknowledge
-        # The contact ID.
         self.contact_id = contact_id
-        # The contact list.
         self.contacts = contacts
-        # The escalation stage information.
         self.escalation = escalation
-        # The incident ID.
         self.incident_id = incident_id
-        # The incident member ID.
         self.incident_member_id = incident_member_id
-        # The scheduling group.
         self.schedule_group = schedule_group
-        # The time.
         self.time = time
-        # The user ID.
         self.user_id = user_id
 
     def validate(self):
@@ -130,9 +121,7 @@ class IncidentMemberStructScheduleGroup(DaraModel):
         contact_id: str = None,
         name: str = None,
     ):
-        # The contact ID.
         self.contact_id = contact_id
-        # The name.
         self.name = name
 
     def validate(self):
@@ -170,15 +159,10 @@ class IncidentMemberStructEscalation(DaraModel):
         stage_index: str = None,
         title: str = None,
     ):
-        # The description.
         self.description = description
-        # The incident escalation ID.
         self.incident_escalation_id = incident_escalation_id
-        # The name.
         self.name = name
-        # The escalation stage index.
         self.stage_index = stage_index
-        # The title.
         self.title = title
 
     def validate(self):
@@ -231,9 +215,7 @@ class IncidentMemberStructContacts(DaraModel):
         channel: str = None,
         contact_mask: str = None,
     ):
-        # The channel.
         self.channel = channel
-        # The contact ID (masked).
         self.contact_mask = contact_mask
 
     def validate(self):
@@ -268,9 +250,7 @@ class IncidentMemberStructAcknowledge(DaraModel):
         break_level: str = None,
         verify_time: int = None,
     ):
-        # The acknowledgment level.
         self.break_level = break_level
-        # The verification time.
         self.verify_time = verify_time
 
     def validate(self):

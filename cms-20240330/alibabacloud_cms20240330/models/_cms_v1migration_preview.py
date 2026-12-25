@@ -20,23 +20,23 @@ class CmsV1MigrationPreview(DaraModel):
         source_type: str = None,
         target_group_name: str = None,
     ):
-        # The itemized check results for name and resource support.
+        # 名称和资源支持等分项检查结果。
         self.checks = checks
-        # The name of the source application group.
+        # 源应用分组名称。
         self.group_name = group_name
-        # Indicates whether the dry run is passed.
+        # 是否通过预检。
         self.migratable = migratable
-        # The ID of the target observation group.
+        # 目标观测分组 ID。
         self.observe_group_id = observe_group_id
-        # The ID of the source CloudMonitor 1.0 application group.
+        # 源云监控 1.0 应用分组 ID。
         self.origin_group_id = origin_group_id
-        # The reason for the dry run failure.
+        # 预检失败原因。
         self.reason = reason
-        # Indicates whether the source 1.0 group is persistently read-only.
+        # 源 1.0 分组是否已持久只读。
         self.source_read_only = source_read_only
-        # The type of the source application group. custom indicates a custom group, tag indicates a tag-based group, and regMgr indicates a resource group-based group.
+        # 来源应用分组类型。custom 为自定义分组，tag 为标签分组，regMgr 为资源组分组。
         self.source_type = source_type
-        # The name of the target observation group.
+        # 目标观测分组名称。
         self.target_group_name = target_group_name
 
     def validate(self):

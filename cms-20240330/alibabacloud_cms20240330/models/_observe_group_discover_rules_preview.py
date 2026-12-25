@@ -22,27 +22,27 @@ class ObserveGroupDiscoverRulesPreview(DaraModel):
         rule_counts: List[main_models.ObserveGroupRuleCount] = None,
         total_count: int = None,
     ):
-        # The global association catalog version used for this preview.
+        # 本次预览使用的全局关联目录版本。
         self.catalog_revision = catalog_revision
-        # The number of entities returned on this page.
+        # 本页返回实体数量。
         self.count = count
-        # The primary entities, associated sub-entities, and total count by entity type.
+        # 按实体类型统计的主实体、关联子实体及总数。
         self.entity_summaries = entity_summaries
-        # The total count after filtering by entity role, type, and keyword.
+        # 经实体角色、类型与关键词过滤后的总数。
         self.filtered_count = filtered_count
-        # The list of matched entities on this page.
+        # 本页匹配实体列表。
         self.instances = instances
-        # The deduplicated count of primary entities.
+        # 去重后的主实体数量。
         self.main_count = main_count
-        # The maximum number of entities returned on this page.
+        # 本页最多返回实体数量。
         self.max_results = max_results
-        # The next page token, which is empty if there is no next page.
+        # 下一页令牌，空表示无下一页。
         self.next_token = next_token
-        # The deduplicated count of associated sub-entities.
+        # 去重后的关联子实体数量。
         self.related_count = related_count
-        # The primary entities, associated sub-entities, and total count by rule.
+        # 按规则分别统计的主实体、关联子实体及总数。
         self.rule_counts = rule_counts
-        # The deduplicated total count of entities.
+        # 去重后的实体总数。
         self.total_count = total_count
 
     def validate(self):

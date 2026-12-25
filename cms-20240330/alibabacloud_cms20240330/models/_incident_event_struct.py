@@ -24,33 +24,19 @@ class IncidentEventStruct(DaraModel):
         title: str = None,
         user_id: str = None,
     ):
-        # The automatic recovery time.
         self.auto_recover_time = auto_recover_time
-        # The content.
         self.content = content
-        # The count.
         self.count = count
-        # The dimension.
         self.dimension = dimension
-        # The dimension used for grouping.
         self.group_by = group_by
-        # The incident event ID.
         self.incident_event_id = incident_event_id
-        # The incident ID.
         self.incident_id = incident_id
-        # The last time.
         self.last_time = last_time
-        # The manual recovery time.
         self.recover_time = recover_time
-        # The resource information associated with the event.
         self.resource = resource
-        # The status.
         self.status = status
-        # The time.
         self.time = time
-        # The title.
         self.title = title
-        # The user ID.
         self.user_id = user_id
 
     def validate(self):

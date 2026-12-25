@@ -17,23 +17,14 @@ class IncidentTimeline(DaraModel):
         type: str = None,
         user_id: str = None,
     ):
-        # The child type.
         self.child_type = child_type
-        # The content.
         self.content = content
-        # The ID of the event.
         self.incident_id = incident_id
-        # The unique ID of the timeline node.
         self.incident_timeline_id = incident_timeline_id
-        # The timestamp.
         self.time = time
-        # The ID of the timeline.
         self.timeline_id = timeline_id
-        # The timeline title.
         self.title = title
-        # The type.
         self.type = type
-        # The user ID.
         self.user_id = user_id
 
     def validate(self):

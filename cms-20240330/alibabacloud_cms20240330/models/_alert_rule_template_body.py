@@ -15,19 +15,19 @@ class AlertRuleTemplateBody(DaraModel):
         status: int = None,
         template_name: str = None,
     ):
-        # The template description.
+        # 模板描述
         self.description = description
-        # The business-level key-value labels. This is a JSON object string, such as {"env":"prod"}. The default value is an empty object. An empty string is equivalent to not passing this parameter.
+        # 业务级 key-value 标签，JSON 对象字符串，如 {"env":"prod"}，缺省为空对象；空串等价于不传
         self.labels = labels
-        # The rule configurations. This is a v2 wire JSON object string, and the top level must include datasourceConfig.
+        # 规则配置，v2 wire JSON 对象字符串，顶层必须包含 datasourceConfig
         self.rule_configs = rule_configs
-        # The scenario labels. This is a JSON array string, such as ["Runbook"]. The default value is an empty array. An empty string is equivalent to not passing this parameter.
+        # 场景标签，JSON 数组字符串，如 ["Runbook"]，缺省为空数组；空串等价于不传
         self.scenes = scenes
-        # The schema version of the template. The default value is v2. v1 is rejected by the backend.
+        # 模板 schema 版本，缺省为 v2；v1 已被后端拒绝
         self.schema_version = schema_version
-        # The enabling status of the template. Valid values: 1: Enabled. 0: Disabled. Default value: 1.
+        # 模板启用状态：1 启用，0 禁用；缺省为 1
         self.status = status
-        # The template name.
+        # 模板名称
         self.template_name = template_name
 
     def validate(self):

@@ -17,17 +17,17 @@ class AlertTargetConflictFieldRow(DaraModel):
         path_segments: List[str] = None,
         right: main_models.AlertTargetConflictFieldValue = None,
     ):
-        # Indicates whether the actual content differs based on the comparison at the time of detection. For legacy results, this field may still be true even if the masked values on both sides are identical.
+        # 按检测时的真实内容比较；旧结果即使两侧遮罩值相同，本字段仍可能为 true。
         self.different = different
-        # The opaque reference used to locate the saved field row. It is separate from the original field path text in pathSegments and is not a business value.
+        # 用于定位保存字段行的不透明引用；与 pathSegments 中的字段路径原文分开，不是业务值。
         self.field_ref = field_ref
-        # The field label saved during detection. New detections are not masked and are used for plain text rendering.
+        # 检测时保存的字段标签；新检测不脱敏，供纯文本渲染。
         self.label = label
-        # The saved existence, display value, and legacy-compatible masking flag of the left candidate field. New detections retain the original value and type, and the masked flag is fixed to false.
+        # 保存的左侧候选字段存在性、显示值和历史兼容遮罩标志；新检测保留原值及类型，masked 固定为 false。
         self.left = left
-        # The field path segments saved during detection, which include static field names and original dynamic keys. New detections are not masked or replaced with secure aliases.
+        # 检测时保存的字段路径段，包含静态字段名与动态键原文；新检测不脱敏，不替换为安全别名。
         self.path_segments = path_segments
-        # The saved existence, display value, and legacy-compatible masking flag of the right candidate field. New detections retain the original value and type, and the masked flag is fixed to false.
+        # 保存的右侧候选字段存在性、显示值和历史兼容遮罩标志；新检测保留原值及类型，masked 固定为 false。
         self.right = right
 
     def validate(self):

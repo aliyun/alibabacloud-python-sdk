@@ -12,13 +12,13 @@ class AlertTargetConflictCountsByType(DaraModel):
         contact_group: int = None,
         webhook: int = None,
     ):
-        # The number of conflicting objects of the ALERT_ROBOT type.
+        # ALERT_ROBOT 类型的冲突对象数。
         self.alert_robot = alert_robot
-        # The number of conflicting objects of the CONTACT type.
+        # CONTACT 类型的冲突对象数。
         self.contact = contact
-        # The number of conflicting objects of the CONTACT_GROUP type.
+        # CONTACT_GROUP 类型的冲突对象数。
         self.contact_group = contact_group
-        # The number of conflicting objects of the WEBHOOK type.
+        # WEBHOOK 类型的冲突对象数。
         self.webhook = webhook
 
     def validate(self):

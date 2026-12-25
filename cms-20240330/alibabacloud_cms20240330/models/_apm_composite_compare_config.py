@@ -13,21 +13,13 @@ class ApmCompositeCompareConfig(DaraModel):
         yoy_time_unit: str = None,
         yoy_time_value: int = None,
     ):
-        # The aggregate functions.
-        # 
         # This parameter is required.
         self.aggregate = aggregate
-        # The comparison operator.
-        # 
         # This parameter is required.
         self.operator = operator
-        # The threshold.
-        # 
         # This parameter is required.
         self.threshold = threshold
-        # The year-over-year time unit. This parameter takes effect only when operator is set to YOY_UP or YOY_DOWN.
         self.yoy_time_unit = yoy_time_unit
-        # The year-over-year time value. This parameter takes effect only when operator is set to YOY_UP or YOY_DOWN.
         self.yoy_time_value = yoy_time_value
 
     def validate(self):

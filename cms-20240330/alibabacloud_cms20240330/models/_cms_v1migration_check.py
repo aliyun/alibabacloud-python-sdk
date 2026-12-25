@@ -10,9 +10,9 @@ class CmsV1MigrationCheck(DaraModel):
         code: str = None,
         message: str = None,
     ):
-        # The check result code, where NAME_ indicates a naming issue and UNSUPPORTED_ indicates an unsupported resource.
+        # 检查结果码，NAME_ 表示名称问题，UNSUPPORTED_ 表示资源不支持。
         self.code = code
-        # The check result description.
+        # 检查结果说明。
         self.message = message
 
     def validate(self):

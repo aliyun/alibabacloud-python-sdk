@@ -13,7 +13,7 @@ class NotifyChannel(DaraModel):
         enabled_sub_channels: List[str] = None,
         receivers: List[str] = None,
     ):
-        # The type of the notification channel.
+        # The notification channel type.
         self.channel_type = channel_type
         # The list of enabled sub-channels.
         self.enabled_sub_channels = enabled_sub_channels

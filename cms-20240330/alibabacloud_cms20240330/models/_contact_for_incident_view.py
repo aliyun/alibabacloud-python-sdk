@@ -10,9 +10,9 @@ class ContactForIncidentView(DaraModel):
         contact_id: str = None,
         name: str = None,
     ):
-        # The contact ID.
+        # The ID of the contact.
         self.contact_id = contact_id
-        # The contact name.
+        # The name of the contact.
         self.name = name
 
     def validate(self):
