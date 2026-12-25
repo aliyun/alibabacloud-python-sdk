@@ -67,14 +67,16 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate(DaraModel):
         permission_entity_external_id: str = None,
         permission_entity_id: str = None,
         permission_entity_type: str = None,
+        role_max_session_duration_seconds: int = None,
         status: str = None,
+        sts_token_default_duration_seconds: int = None,
         update_time: int = None,
     ):
-        # Specifies whether users are allowed to apply.
+        # Specifies whether users are allowed to apply for the permission template.
         self.allow_request = allow_request
         # The applicable scope of the permission template.
         self.applicable_scope = applicable_scope
-        # The approval exemption switch for the template. Valid values: enabled and disabled. Default value: disabled.
+        # The approval exemption status for the template. Valid values: enabled and disabled. Default value: disabled.
         self.approval_exempt_status = approval_exempt_status
         # The ID of the cloud account.
         self.cloud_account_id = cloud_account_id
@@ -82,17 +84,24 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate(DaraModel):
         self.cloud_permission_template_creator = cloud_permission_template_creator
         # The unique identifier of the permission template.
         self.cloud_permission_template_id = cloud_permission_template_id
-        # The initialization result. This field is returned only when the status is init_failed.
+        # The initialization result. This parameter is returned only when the status is init_failed.
         self.cloud_permission_template_init_result = cloud_permission_template_init_result
         # The name of the permission template.
         self.cloud_permission_template_name = cloud_permission_template_name
-        # The ID of the application to which the exclusive template belongs. This field is empty for shared templates.
+        # The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.
         self.cloud_permission_template_owner_id = cloud_permission_template_owner_id
-        # The owner type of the exclusive template. Valid values: application (M2M application) and user (human user). This field is empty for shared templates.
+        # The owner type of the exclusive template. Valid values:
+        # - application: M2M application.
+        # - user: Human user.
+        # This parameter is empty for shared templates.
         self.cloud_permission_template_owner_type = cloud_permission_template_owner_type
-        # The sharing mode of the permission template. Valid values: shared and exclusive.
+        # The sharing mode of the permission template. Valid values:
+        # - shared: Shared.
+        # - exclusive: Exclusive.
         self.cloud_permission_template_sharing_mode = cloud_permission_template_sharing_mode
-        # The usage type of the permission template. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
+        # The usage type of the permission template. Valid values:
+        # - user: Privilege escalation for human users.
+        # - application: Privilege escalation for M2M applications.
         self.cloud_permission_template_usage_type = cloud_permission_template_usage_type
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
@@ -104,10 +113,14 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate(DaraModel):
         self.permission_entity_external_id = permission_entity_external_id
         # The ID of the associated CloudAccountRole.
         self.permission_entity_id = permission_entity_id
-        # The type of the permission entity. Fixed value: cloud_account_role.
+        # The type of the permission entity. Valid value: cloud_account_role.
         self.permission_entity_type = permission_entity_type
+        # The maximum session duration of the role, in seconds. For human users, it specifies the upper limit for the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit for the STS role session duration. This parameter may not be returned if it is not configured.
+        self.role_max_session_duration_seconds = role_max_session_duration_seconds
         # The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
         self.status = status
+        # The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+        self.sts_token_default_duration_seconds = sts_token_default_duration_seconds
         # The last update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
@@ -178,8 +191,14 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate(DaraModel):
         if self.permission_entity_type is not None:
             result['PermissionEntityType'] = self.permission_entity_type
 
+        if self.role_max_session_duration_seconds is not None:
+            result['RoleMaxSessionDurationSeconds'] = self.role_max_session_duration_seconds
+
         if self.status is not None:
             result['Status'] = self.status
+
+        if self.sts_token_default_duration_seconds is not None:
+            result['StsTokenDefaultDurationSeconds'] = self.sts_token_default_duration_seconds
 
         if self.update_time is not None:
             result['UpdateTime'] = self.update_time
@@ -245,8 +264,14 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate(DaraModel):
         if m.get('PermissionEntityType') is not None:
             self.permission_entity_type = m.get('PermissionEntityType')
 
+        if m.get('RoleMaxSessionDurationSeconds') is not None:
+            self.role_max_session_duration_seconds = m.get('RoleMaxSessionDurationSeconds')
+
         if m.get('Status') is not None:
             self.status = m.get('Status')
+
+        if m.get('StsTokenDefaultDurationSeconds') is not None:
+            self.sts_token_default_duration_seconds = m.get('StsTokenDefaultDurationSeconds')
 
         if m.get('UpdateTime') is not None:
             self.update_time = m.get('UpdateTime')
@@ -260,9 +285,9 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissi
         error_message: str = None,
         result: str = None,
     ):
-        # The error code returned when initialization fails.
+        # The error code returned when the initialization fails.
         self.error_code = error_code
-        # The error message returned when initialization fails.
+        # The error message returned when the initialization fails.
         self.error_message = error_message
         # The initialization result. Valid values: success and failed.
         self.result = result
@@ -310,7 +335,9 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissi
         self.creator_id = creator_id
         # The name of the creator.
         self.creator_name = creator_name
-        # The type of the creator. Valid values: idaas_admin and idaas_user.
+        # The type of the creator. Valid values:
+        # - idaas_admin: Created by an administrator.
+        # - idaas_user: Created by a user.
         self.creator_type = creator_type
 
     def validate(self):
@@ -353,13 +380,13 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableSco
         scope_type: str = None,
         user_ids: List[str] = None,
     ):
-        # The list of specified group IDs. This field has a value only when ScopeType is set to custom.
+        # The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.
         self.group_ids = group_ids
-        # The list of specified organizational unit IDs. This field has a value only when ScopeType is set to custom.
+        # The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.
         self.organizational_unit_ids = organizational_unit_ids
         # The type of the applicable scope. Valid values: global and custom.
         self.scope_type = scope_type
-        # The list of specified user IDs. This field has a value only when ScopeType is set to custom.
+        # The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.
         self.user_ids = user_ids
 
     def validate(self):

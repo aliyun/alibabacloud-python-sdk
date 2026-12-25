@@ -18,29 +18,29 @@ class ListCloudPermissionTemplatesRequest(DaraModel):
         next_token: str = None,
         status: str = None,
     ):
-        # The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+        # The approval exemption status. Valid values: enabled and disabled. If this parameter is not specified, this condition is not applied and is intersected with other conditions.
         self.approval_exempt_status = approval_exempt_status
         # The ID of the cloud account.
         # 
         # This parameter is required.
         self.cloud_account_id = cloud_account_id
-        # Filters the results by template name prefix.
+        # The prefix of the template name used for matching.
         self.cloud_permission_template_name_prefix = cloud_permission_template_name_prefix
-        # Filters the results by permission template sharing mode. Valid values: shared and exclusive. If you do not specify this parameter, no filtering is applied.
+        # The sharing mode of the permission template used for filtering. Valid values: shared and exclusive. If this parameter is not specified, no filtering is applied.
         self.cloud_permission_template_sharing_mode = cloud_permission_template_sharing_mode
-        # Filters the results by permission template usage type. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
+        # The usage type of the permission template used for filtering. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
         self.cloud_permission_template_usage_type = cloud_permission_template_usage_type
-        # Filters the results by creator type. Valid values: idaas_admin and idaas_user.
+        # The creator type used for filtering. Valid values: idaas_admin and idaas_user.
         self.creator_type = creator_type
         # The ID of the IDaaS EIAM instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The maximum number of entries to return per page in paging. Default value: 20. Maximum value: 100.
+        # The maximum number of entries to return on each page in a paged query. This parameter is used for paging. Default value: 20. Maximum value: 100.
         self.max_results = max_results
-        # The query token. The value is the NextToken parameter value returned by the previous API call.
+        # The pagination token. Set this parameter to the value of NextToken returned from the previous API call.
         self.next_token = next_token
-        # The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+        # The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is not specified, this condition is not applied and is intersected with other conditions.
         self.status = status
 
     def validate(self):

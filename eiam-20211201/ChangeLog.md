@@ -1,3 +1,14 @@
+2026-12-25 Version: 3.2.6
+- Update API CreateCloudPermissionTemplate: add request parameters RoleMaxSessionDurationSeconds.
+- Update API CreateCloudPermissionTemplate: add request parameters StsTokenDefaultDurationSeconds.
+- Update API GetCloudPermissionTemplate: add response parameters Body.CloudPermissionTemplate.RoleMaxSessionDurationSeconds.
+- Update API GetCloudPermissionTemplate: add response parameters Body.CloudPermissionTemplate.StsTokenDefaultDurationSeconds.
+- Update API ListCloudPermissionTemplates: add response parameters Body.CloudPermissionTemplates.$.RoleMaxSessionDurationSeconds.
+- Update API ListCloudPermissionTemplates: add response parameters Body.CloudPermissionTemplates.$.StsTokenDefaultDurationSeconds.
+- Update API UpdateCloudPermissionTemplate: add request parameters RoleMaxSessionDurationSeconds.
+- Update API UpdateCloudPermissionTemplate: add request parameters StsTokenDefaultDurationSeconds.
+
+
 2026-12-24 Version: 3.2.5
 - Update API ListCloudAccountRoles: add request parameters CloudAccountRoleHealth.
 - Update API ListCloudAccountRoles: add request parameters CloudAccountRoleNameStartsWith.

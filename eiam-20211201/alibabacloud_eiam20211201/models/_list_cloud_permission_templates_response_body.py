@@ -16,11 +16,11 @@ class ListCloudPermissionTemplatesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of permission templates.
+        # The list of cloud permission templates.
         self.cloud_permission_templates = cloud_permission_templates
-        # The maximum number of entries per page for a paged query.
+        # The maximum number of entries per page in a paged query.
         self.max_results = max_results
-        # The pagination token returned by the current request for the next paged query.
+        # The pagination token returned by the current call for the next paged query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -100,16 +100,18 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
         permission_entity_external_id: str = None,
         permission_entity_id: str = None,
         permission_entity_type: str = None,
+        role_max_session_duration_seconds: int = None,
         status: str = None,
+        sts_token_default_duration_seconds: int = None,
         update_time: int = None,
     ):
         # Specifies whether users are allowed to apply for the template.
         self.allow_request = allow_request
         # The applicable scope of the permission template.
         self.applicable_scope = applicable_scope
-        # The approval exemption status of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
+        # The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
         self.approval_exempt_status = approval_exempt_status
-        # The ID of the cloud account to which the template belongs.
+        # The ID of the associated cloud account.
         self.cloud_account_id = cloud_account_id
         # The creator information of the permission template.
         self.cloud_permission_template_creator = cloud_permission_template_creator
@@ -137,11 +139,15 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
         self.permission_entity_external_id = permission_entity_external_id
         # The ID of the associated CloudAccountRole.
         self.permission_entity_id = permission_entity_id
-        # The type of the permission entity. Valid value: cloud_account_role.
+        # The type of the permission entity. Fixed value: cloud_account_role.
         self.permission_entity_type = permission_entity_type
+        # The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.
+        self.role_max_session_duration_seconds = role_max_session_duration_seconds
         # The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
         self.status = status
-        # The last update time in UNIX timestamp format, in milliseconds.
+        # The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+        self.sts_token_default_duration_seconds = sts_token_default_duration_seconds
+        # The last update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):
@@ -211,8 +217,14 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
         if self.permission_entity_type is not None:
             result['PermissionEntityType'] = self.permission_entity_type
 
+        if self.role_max_session_duration_seconds is not None:
+            result['RoleMaxSessionDurationSeconds'] = self.role_max_session_duration_seconds
+
         if self.status is not None:
             result['Status'] = self.status
+
+        if self.sts_token_default_duration_seconds is not None:
+            result['StsTokenDefaultDurationSeconds'] = self.sts_token_default_duration_seconds
 
         if self.update_time is not None:
             result['UpdateTime'] = self.update_time
@@ -278,8 +290,14 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
         if m.get('PermissionEntityType') is not None:
             self.permission_entity_type = m.get('PermissionEntityType')
 
+        if m.get('RoleMaxSessionDurationSeconds') is not None:
+            self.role_max_session_duration_seconds = m.get('RoleMaxSessionDurationSeconds')
+
         if m.get('Status') is not None:
             self.status = m.get('Status')
+
+        if m.get('StsTokenDefaultDurationSeconds') is not None:
+            self.sts_token_default_duration_seconds = m.get('StsTokenDefaultDurationSeconds')
 
         if m.get('UpdateTime') is not None:
             self.update_time = m.get('UpdateTime')
@@ -293,9 +311,9 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermi
         error_message: str = None,
         result: str = None,
     ):
-        # The error code returned when the initialization fails.
+        # The error code returned when initialization fails.
         self.error_code = error_code
-        # The error message returned when the initialization fails.
+        # The error message returned when initialization fails.
         self.error_message = error_message
         # The initialization result. Valid values: success and failed.
         self.result = result

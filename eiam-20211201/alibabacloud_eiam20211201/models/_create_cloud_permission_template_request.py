@@ -20,14 +20,16 @@ class CreateCloudPermissionTemplateRequest(DaraModel):
         cloud_permission_template_usage_type: str = None,
         description: str = None,
         instance_id: str = None,
+        role_max_session_duration_seconds: int = None,
+        sts_token_default_duration_seconds: int = None,
     ):
-        # Specifies whether users can apply for the template. Default value: true.
+        # Specifies whether users are allowed to apply for the permission template. Default value: true.
         self.allow_request = allow_request
         # The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.
         self.applicable_scope = applicable_scope
-        # The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
+        # The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
         self.approval_exempt_status = approval_exempt_status
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         # The cloud account ID.
         # 
@@ -47,6 +49,10 @@ class CreateCloudPermissionTemplateRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.
+        self.role_max_session_duration_seconds = role_max_session_duration_seconds
+        # The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.
+        self.sts_token_default_duration_seconds = sts_token_default_duration_seconds
 
     def validate(self):
         if self.applicable_scope:
@@ -93,6 +99,12 @@ class CreateCloudPermissionTemplateRequest(DaraModel):
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
+        if self.role_max_session_duration_seconds is not None:
+            result['RoleMaxSessionDurationSeconds'] = self.role_max_session_duration_seconds
+
+        if self.sts_token_default_duration_seconds is not None:
+            result['StsTokenDefaultDurationSeconds'] = self.sts_token_default_duration_seconds
+
         return result
 
     def from_map(self, m: dict = None):
@@ -130,6 +142,12 @@ class CreateCloudPermissionTemplateRequest(DaraModel):
 
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')
+
+        if m.get('RoleMaxSessionDurationSeconds') is not None:
+            self.role_max_session_duration_seconds = m.get('RoleMaxSessionDurationSeconds')
+
+        if m.get('StsTokenDefaultDurationSeconds') is not None:
+            self.sts_token_default_duration_seconds = m.get('StsTokenDefaultDurationSeconds')
 
         return self
 

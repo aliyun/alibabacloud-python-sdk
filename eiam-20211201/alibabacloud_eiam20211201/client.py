@@ -2741,6 +2741,10 @@ class Client(OpenApiClient):
             query['Description'] = request.description
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.role_max_session_duration_seconds):
+            query['RoleMaxSessionDurationSeconds'] = request.role_max_session_duration_seconds
+        if not DaraCore.is_null(request.sts_token_default_duration_seconds):
+            query['StsTokenDefaultDurationSeconds'] = request.sts_token_default_duration_seconds
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -2787,6 +2791,10 @@ class Client(OpenApiClient):
             query['Description'] = request.description
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.role_max_session_duration_seconds):
+            query['RoleMaxSessionDurationSeconds'] = request.role_max_session_duration_seconds
+        if not DaraCore.is_null(request.sts_token_default_duration_seconds):
+            query['StsTokenDefaultDurationSeconds'] = request.sts_token_default_duration_seconds
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -28257,6 +28265,10 @@ class Client(OpenApiClient):
             query['Description'] = request.description
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.role_max_session_duration_seconds):
+            query['RoleMaxSessionDurationSeconds'] = request.role_max_session_duration_seconds
+        if not DaraCore.is_null(request.sts_token_default_duration_seconds):
+            query['StsTokenDefaultDurationSeconds'] = request.sts_token_default_duration_seconds
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -28303,6 +28315,10 @@ class Client(OpenApiClient):
             query['Description'] = request.description
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.role_max_session_duration_seconds):
+            query['RoleMaxSessionDurationSeconds'] = request.role_max_session_duration_seconds
+        if not DaraCore.is_null(request.sts_token_default_duration_seconds):
+            query['StsTokenDefaultDurationSeconds'] = request.sts_token_default_duration_seconds
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
