@@ -1,3 +1,16 @@
+2026-12-25 Version: 1.2.0
+- Support API AddPoolEndpointServiceWhitelistUids.
+- Support API CreateEndpoint.
+- Support API CreatePool.
+- Support API DeleteEndpoint.
+- Support API DeletePool.
+- Support API GetEndpoint.
+- Support API GetObservabilityConfig.
+- Support API GetPool.
+- Support API ListPools.
+- Support API UpdatePool.
+
+
 2026-12-21 Version: 1.1.7
 - Update API ListKVCacheStoreAttachInfo: add request parameters InstanceId.
 
