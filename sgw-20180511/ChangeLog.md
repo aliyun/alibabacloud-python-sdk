@@ -1,3 +1,94 @@
+2026-12-25 Version: 2.0.0
+- Support API DescribeGatewaySMBClients.
+- Support API DescribeGatewaySMBSecurityStrategy.
+- Support API ListAlertEvents.
+- Support API SetGatewaySMBSecurityStrategy.
+- Delete API ActivateAllInOneGateway.
+- Delete API ActivateGateway.
+- Delete API AddTagsToGateway.
+- Delete API CheckActivationKey.
+- Delete API CheckBlockVolumeName.
+- Delete API CheckGatewayEssdSupport.
+- Delete API CheckMnsService.
+- Delete API CheckRole.
+- Delete API CheckSlrRole.
+- Delete API CheckUpgradeVersion.
+- Delete API CreateCache.
+- Delete API CreateElasticGatewayPrivateZone.
+- Delete API DeleteCSGClients.
+- Delete API DeleteElasticGatewayPrivateZone.
+- Delete API DeployCSGClients.
+- Delete API DeployCacheDisk.
+- Delete API DescribeBlockVolumeSnapshots.
+- Delete API DescribeCSGClientTasks.
+- Delete API DescribeCSGClients.
+- Delete API DescribeDashboard.
+- Delete API DescribeExpireCaches.
+- Delete API DescribeGatewayActions.
+- Delete API DescribeGatewayAuthInfo.
+- Delete API DescribeGatewayAutoPlans.
+- Delete API DescribeGatewayAutoUpgradeConfiguration.
+- Delete API DescribeGatewayBucketCaches.
+- Delete API DescribeGatewayCapacityLimit.
+- Delete API DescribeGatewayCredential.
+- Delete API DescribeGatewayInfo.
+- Delete API DescribeGatewayLDAPInfo.
+- Delete API DescribeGatewayLogs.
+- Delete API DescribeGatewayStatistics.
+- Delete API DescribeGatewayStock.
+- Delete API DescribeGatewaysForCms.
+- Delete API DescribeGatewaysTags.
+- Delete API DescribeKmsKey.
+- Delete API DescribeMqttConfig.
+- Delete API DescribeOssBucketInfo.
+- Delete API DescribeOssBuckets.
+- Delete API DescribePayAsYouGoPrice.
+- Delete API DescribeSharesBucketInfoForExpressSync.
+- Delete API DescribeSubscriptionPrice.
+- Delete API DescribeUserBusinessStatus.
+- Delete API DescribeVSwitches.
+- Delete API DescribeVpcs.
+- Delete API DescribeZones.
+- Delete API DisableGatewayNFSVersion.
+- Delete API EnableGatewayIpv6.
+- Delete API GenerateGatewayToken.
+- Delete API GenerateMqttToken.
+- Delete API GenerateStsToken.
+- Delete API HandleGatewayAutoPlan.
+- Delete API ModifyGatewayBlockVolume.
+- Delete API ModifyGatewayFileShare.
+- Delete API OperateGateway.
+- Delete API ReleaseService.
+- Delete API RemoveTagsFromGateway.
+- Delete API ReportBlockVolumes.
+- Delete API ReportFileShares.
+- Delete API ReportGatewayInfo.
+- Delete API ReportGatewayUsage.
+- Delete API ResetGatewayPassword.
+- Delete API SetGatewayAutoUpgradeConfiguration.
+- Delete API SetGatewayLDAPInfo.
+- Delete API SwitchCSGClientsReverseSyncConfiguration.
+- Delete API SwitchGatewayExpirationPolicy.
+- Delete API SwitchToSubscription.
+- Delete API UploadCSGClientLog.
+- Delete API ValidateExpressSyncConfig.
+- Delete API ValidateGatewayName.
+- Update API CreateGateway: add request parameters Category.
+- Update API CreateGatewayBlockVolume: add request parameters OssBucketRegionId.
+- Update API CreateGatewayFileShare: add request parameters BindIPAddr.
+- Update API CreateGatewayFileShare: add request parameters BucketInfos.
+- Update API CreateGatewayFileShare: add request parameters BucketStub.
+- Update API CreateGatewayFileShare: add request parameters OssBucketRegionId.
+- Update API DescribeGateway: add response parameters Body.SecondaryVSwitchId.
+- Update API DescribeGatewayBlockVolumes: add response parameters Body.BlockVolumes.$.OssBucketRegionId.
+- Update API DescribeGatewayFileShares: add response parameters Body.FileShares.$.BindIPAddr.
+- Update API DescribeGatewayFileShares: add response parameters Body.FileShares.$.OssBucketRegionId.
+- Update API DescribeGateways: add request parameters ResourceRegionId.
+- Update API DescribeGateways: add response parameters Body.Gateways.$.SecondaryVSwitchId.
+- Update API UpdateGatewayFileShare: add request parameters ServerSideAlgorithm.
+- Update API UploadGatewayLog: add request parameters SecurityToken.
+
+
 2024-03-14 Version: 1.0.1
 - Update API CreateGateway: add param SecondaryVSwitchId.
 - Update API CreateGateway: add param UntrustedEnvId.

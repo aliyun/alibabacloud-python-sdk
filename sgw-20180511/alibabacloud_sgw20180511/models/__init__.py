@@ -1,0 +1,487 @@
+# -*- coding: utf-8 -*-
+# This file is auto-generated, don't edit it. Thanks.
+from __future__ import annotations
+
+from ._add_shares_to_express_sync_request import AddSharesToExpressSyncRequest
+from ._add_shares_to_express_sync_response_body import AddSharesToExpressSyncResponseBody
+from ._add_shares_to_express_sync_response import AddSharesToExpressSyncResponse
+from ._create_express_sync_request import CreateExpressSyncRequest
+from ._create_express_sync_response_body import CreateExpressSyncResponseBody
+from ._create_express_sync_response import CreateExpressSyncResponse
+from ._create_gateway_request import CreateGatewayRequest
+from ._create_gateway_response_body import CreateGatewayResponseBody
+from ._create_gateway_response import CreateGatewayResponse
+from ._create_gateway_block_volume_request import CreateGatewayBlockVolumeRequest
+from ._create_gateway_block_volume_response_body import CreateGatewayBlockVolumeResponseBody
+from ._create_gateway_block_volume_response import CreateGatewayBlockVolumeResponse
+from ._create_gateway_cache_disk_request import CreateGatewayCacheDiskRequest
+from ._create_gateway_cache_disk_response_body import CreateGatewayCacheDiskResponseBody
+from ._create_gateway_cache_disk_response import CreateGatewayCacheDiskResponse
+from ._create_gateway_file_share_request import CreateGatewayFileShareRequest
+from ._create_gateway_file_share_shrink_request import CreateGatewayFileShareShrinkRequest
+from ._create_gateway_file_share_response_body import CreateGatewayFileShareResponseBody
+from ._create_gateway_file_share_response import CreateGatewayFileShareResponse
+from ._create_gateway_logging_request import CreateGatewayLoggingRequest
+from ._create_gateway_logging_response_body import CreateGatewayLoggingResponseBody
+from ._create_gateway_logging_response import CreateGatewayLoggingResponse
+from ._create_gateway_smbuser_request import CreateGatewaySMBUserRequest
+from ._create_gateway_smbuser_response_body import CreateGatewaySMBUserResponseBody
+from ._create_gateway_smbuser_response import CreateGatewaySMBUserResponse
+from ._create_storage_bundle_request import CreateStorageBundleRequest
+from ._create_storage_bundle_response_body import CreateStorageBundleResponseBody
+from ._create_storage_bundle_response import CreateStorageBundleResponse
+from ._delete_express_sync_request import DeleteExpressSyncRequest
+from ._delete_express_sync_response_body import DeleteExpressSyncResponseBody
+from ._delete_express_sync_response import DeleteExpressSyncResponse
+from ._delete_gateway_request import DeleteGatewayRequest
+from ._delete_gateway_response_body import DeleteGatewayResponseBody
+from ._delete_gateway_response import DeleteGatewayResponse
+from ._delete_gateway_block_volumes_request import DeleteGatewayBlockVolumesRequest
+from ._delete_gateway_block_volumes_response_body import DeleteGatewayBlockVolumesResponseBody
+from ._delete_gateway_block_volumes_response import DeleteGatewayBlockVolumesResponse
+from ._delete_gateway_cache_disk_request import DeleteGatewayCacheDiskRequest
+from ._delete_gateway_cache_disk_response_body import DeleteGatewayCacheDiskResponseBody
+from ._delete_gateway_cache_disk_response import DeleteGatewayCacheDiskResponse
+from ._delete_gateway_file_shares_request import DeleteGatewayFileSharesRequest
+from ._delete_gateway_file_shares_response_body import DeleteGatewayFileSharesResponseBody
+from ._delete_gateway_file_shares_response import DeleteGatewayFileSharesResponse
+from ._delete_gateway_logging_request import DeleteGatewayLoggingRequest
+from ._delete_gateway_logging_response_body import DeleteGatewayLoggingResponseBody
+from ._delete_gateway_logging_response import DeleteGatewayLoggingResponse
+from ._delete_gateway_smbuser_request import DeleteGatewaySMBUserRequest
+from ._delete_gateway_smbuser_response_body import DeleteGatewaySMBUserResponseBody
+from ._delete_gateway_smbuser_response import DeleteGatewaySMBUserResponse
+from ._delete_storage_bundle_request import DeleteStorageBundleRequest
+from ._delete_storage_bundle_response_body import DeleteStorageBundleResponseBody
+from ._delete_storage_bundle_response import DeleteStorageBundleResponse
+from ._deploy_gateway_request import DeployGatewayRequest
+from ._deploy_gateway_response_body import DeployGatewayResponseBody
+from ._deploy_gateway_response import DeployGatewayResponse
+from ._describe_account_config_request import DescribeAccountConfigRequest
+from ._describe_account_config_response_body import DescribeAccountConfigResponseBody
+from ._describe_account_config_response import DescribeAccountConfigResponse
+from ._describe_express_sync_shares_request import DescribeExpressSyncSharesRequest
+from ._describe_express_sync_shares_response_body import DescribeExpressSyncSharesResponseBody
+from ._describe_express_sync_shares_response import DescribeExpressSyncSharesResponse
+from ._describe_express_syncs_request import DescribeExpressSyncsRequest
+from ._describe_express_syncs_response_body import DescribeExpressSyncsResponseBody
+from ._describe_express_syncs_response import DescribeExpressSyncsResponse
+from ._describe_gateway_request import DescribeGatewayRequest
+from ._describe_gateway_response_body import DescribeGatewayResponseBody
+from ._describe_gateway_response import DescribeGatewayResponse
+from ._describe_gateway_adinfo_request import DescribeGatewayADInfoRequest
+from ._describe_gateway_adinfo_response_body import DescribeGatewayADInfoResponseBody
+from ._describe_gateway_adinfo_response import DescribeGatewayADInfoResponse
+from ._describe_gateway_block_volumes_request import DescribeGatewayBlockVolumesRequest
+from ._describe_gateway_block_volumes_response_body import DescribeGatewayBlockVolumesResponseBody
+from ._describe_gateway_block_volumes_response import DescribeGatewayBlockVolumesResponse
+from ._describe_gateway_caches_request import DescribeGatewayCachesRequest
+from ._describe_gateway_caches_response_body import DescribeGatewayCachesResponseBody
+from ._describe_gateway_caches_response import DescribeGatewayCachesResponse
+from ._describe_gateway_categories_request import DescribeGatewayCategoriesRequest
+from ._describe_gateway_categories_response_body import DescribeGatewayCategoriesResponseBody
+from ._describe_gateway_categories_response import DescribeGatewayCategoriesResponse
+from ._describe_gateway_classes_request import DescribeGatewayClassesRequest
+from ._describe_gateway_classes_response_body import DescribeGatewayClassesResponseBody
+from ._describe_gateway_classes_response import DescribeGatewayClassesResponse
+from ._describe_gateway_dnsrequest import DescribeGatewayDNSRequest
+from ._describe_gateway_dnsresponse_body import DescribeGatewayDNSResponseBody
+from ._describe_gateway_dnsresponse import DescribeGatewayDNSResponse
+from ._describe_gateway_file_shares_request import DescribeGatewayFileSharesRequest
+from ._describe_gateway_file_shares_response_body import DescribeGatewayFileSharesResponseBody
+from ._describe_gateway_file_shares_response import DescribeGatewayFileSharesResponse
+from ._describe_gateway_file_status_request import DescribeGatewayFileStatusRequest
+from ._describe_gateway_file_status_response_body import DescribeGatewayFileStatusResponseBody
+from ._describe_gateway_file_status_response import DescribeGatewayFileStatusResponse
+from ._describe_gateway_images_request import DescribeGatewayImagesRequest
+from ._describe_gateway_images_response_body import DescribeGatewayImagesResponseBody
+from ._describe_gateway_images_response import DescribeGatewayImagesResponse
+from ._describe_gateway_locations_request import DescribeGatewayLocationsRequest
+from ._describe_gateway_locations_response_body import DescribeGatewayLocationsResponseBody
+from ._describe_gateway_locations_response import DescribeGatewayLocationsResponse
+from ._describe_gateway_logging_request import DescribeGatewayLoggingRequest
+from ._describe_gateway_logging_response_body import DescribeGatewayLoggingResponseBody
+from ._describe_gateway_logging_response import DescribeGatewayLoggingResponse
+from ._describe_gateway_modification_classes_request import DescribeGatewayModificationClassesRequest
+from ._describe_gateway_modification_classes_response_body import DescribeGatewayModificationClassesResponseBody
+from ._describe_gateway_modification_classes_response import DescribeGatewayModificationClassesResponse
+from ._describe_gateway_nfsclients_request import DescribeGatewayNFSClientsRequest
+from ._describe_gateway_nfsclients_response_body import DescribeGatewayNFSClientsResponseBody
+from ._describe_gateway_nfsclients_response import DescribeGatewayNFSClientsResponse
+from ._describe_gateway_smbclients_request import DescribeGatewaySMBClientsRequest
+from ._describe_gateway_smbclients_response_body import DescribeGatewaySMBClientsResponseBody
+from ._describe_gateway_smbclients_response import DescribeGatewaySMBClientsResponse
+from ._describe_gateway_smbsecurity_strategy_request import DescribeGatewaySMBSecurityStrategyRequest
+from ._describe_gateway_smbsecurity_strategy_response_body import DescribeGatewaySMBSecurityStrategyResponseBody
+from ._describe_gateway_smbsecurity_strategy_response import DescribeGatewaySMBSecurityStrategyResponse
+from ._describe_gateway_smbusers_request import DescribeGatewaySMBUsersRequest
+from ._describe_gateway_smbusers_response_body import DescribeGatewaySMBUsersResponseBody
+from ._describe_gateway_smbusers_response import DescribeGatewaySMBUsersResponse
+from ._describe_gateway_types_request import DescribeGatewayTypesRequest
+from ._describe_gateway_types_response_body import DescribeGatewayTypesResponseBody
+from ._describe_gateway_types_response import DescribeGatewayTypesResponse
+from ._describe_gateways_request import DescribeGatewaysRequest
+from ._describe_gateways_response_body import DescribeGatewaysResponseBody
+from ._describe_gateways_response import DescribeGatewaysResponse
+from ._describe_regions_request import DescribeRegionsRequest
+from ._describe_regions_response_body import DescribeRegionsResponseBody
+from ._describe_regions_response import DescribeRegionsResponse
+from ._describe_storage_bundle_request import DescribeStorageBundleRequest
+from ._describe_storage_bundle_response_body import DescribeStorageBundleResponseBody
+from ._describe_storage_bundle_response import DescribeStorageBundleResponse
+from ._describe_storage_bundles_request import DescribeStorageBundlesRequest
+from ._describe_storage_bundles_response_body import DescribeStorageBundlesResponseBody
+from ._describe_storage_bundles_response import DescribeStorageBundlesResponse
+from ._describe_tasks_request import DescribeTasksRequest
+from ._describe_tasks_response_body import DescribeTasksResponseBody
+from ._describe_tasks_response import DescribeTasksResponse
+from ._disable_gateway_logging_request import DisableGatewayLoggingRequest
+from ._disable_gateway_logging_response_body import DisableGatewayLoggingResponseBody
+from ._disable_gateway_logging_response import DisableGatewayLoggingResponse
+from ._enable_gateway_logging_request import EnableGatewayLoggingRequest
+from ._enable_gateway_logging_response_body import EnableGatewayLoggingResponseBody
+from ._enable_gateway_logging_response import EnableGatewayLoggingResponse
+from ._expand_cache_disk_request import ExpandCacheDiskRequest
+from ._expand_cache_disk_response_body import ExpandCacheDiskResponseBody
+from ._expand_cache_disk_response import ExpandCacheDiskResponse
+from ._expand_gateway_file_share_request import ExpandGatewayFileShareRequest
+from ._expand_gateway_file_share_response_body import ExpandGatewayFileShareResponseBody
+from ._expand_gateway_file_share_response import ExpandGatewayFileShareResponse
+from ._expand_gateway_network_bandwidth_request import ExpandGatewayNetworkBandwidthRequest
+from ._expand_gateway_network_bandwidth_response_body import ExpandGatewayNetworkBandwidthResponseBody
+from ._expand_gateway_network_bandwidth_response import ExpandGatewayNetworkBandwidthResponse
+from ._list_alert_events_request import ListAlertEventsRequest
+from ._list_alert_events_response_body import ListAlertEventsResponseBody
+from ._list_alert_events_response import ListAlertEventsResponse
+from ._list_tag_resources_request import ListTagResourcesRequest
+from ._list_tag_resources_response_body import ListTagResourcesResponseBody
+from ._list_tag_resources_response import ListTagResourcesResponse
+from ._modify_gateway_request import ModifyGatewayRequest
+from ._modify_gateway_response_body import ModifyGatewayResponseBody
+from ._modify_gateway_response import ModifyGatewayResponse
+from ._modify_gateway_class_request import ModifyGatewayClassRequest
+from ._modify_gateway_class_response_body import ModifyGatewayClassResponseBody
+from ._modify_gateway_class_response import ModifyGatewayClassResponse
+from ._modify_gateway_file_share_watermark_request import ModifyGatewayFileShareWatermarkRequest
+from ._modify_gateway_file_share_watermark_response_body import ModifyGatewayFileShareWatermarkResponseBody
+from ._modify_gateway_file_share_watermark_response import ModifyGatewayFileShareWatermarkResponse
+from ._modify_storage_bundle_request import ModifyStorageBundleRequest
+from ._modify_storage_bundle_response_body import ModifyStorageBundleResponseBody
+from ._modify_storage_bundle_response import ModifyStorageBundleResponse
+from ._open_sgw_service_response_body import OpenSgwServiceResponseBody
+from ._open_sgw_service_response import OpenSgwServiceResponse
+from ._remove_shares_from_express_sync_request import RemoveSharesFromExpressSyncRequest
+from ._remove_shares_from_express_sync_response_body import RemoveSharesFromExpressSyncResponseBody
+from ._remove_shares_from_express_sync_response import RemoveSharesFromExpressSyncResponse
+from ._restart_file_shares_request import RestartFileSharesRequest
+from ._restart_file_shares_response_body import RestartFileSharesResponseBody
+from ._restart_file_shares_response import RestartFileSharesResponse
+from ._set_gateway_adinfo_request import SetGatewayADInfoRequest
+from ._set_gateway_adinfo_response_body import SetGatewayADInfoResponseBody
+from ._set_gateway_adinfo_response import SetGatewayADInfoResponse
+from ._set_gateway_dnsrequest import SetGatewayDNSRequest
+from ._set_gateway_dnsresponse_body import SetGatewayDNSResponseBody
+from ._set_gateway_dnsresponse import SetGatewayDNSResponse
+from ._set_gateway_smbsecurity_strategy_request import SetGatewaySMBSecurityStrategyRequest
+from ._set_gateway_smbsecurity_strategy_response_body import SetGatewaySMBSecurityStrategyResponseBody
+from ._set_gateway_smbsecurity_strategy_response import SetGatewaySMBSecurityStrategyResponse
+from ._tag_resources_request import TagResourcesRequest
+from ._tag_resources_response_body import TagResourcesResponseBody
+from ._tag_resources_response import TagResourcesResponse
+from ._trigger_gateway_remote_sync_request import TriggerGatewayRemoteSyncRequest
+from ._trigger_gateway_remote_sync_response_body import TriggerGatewayRemoteSyncResponseBody
+from ._trigger_gateway_remote_sync_response import TriggerGatewayRemoteSyncResponse
+from ._untag_resources_request import UntagResourcesRequest
+from ._untag_resources_response_body import UntagResourcesResponseBody
+from ._untag_resources_response import UntagResourcesResponse
+from ._update_gateway_block_volume_request import UpdateGatewayBlockVolumeRequest
+from ._update_gateway_block_volume_response_body import UpdateGatewayBlockVolumeResponseBody
+from ._update_gateway_block_volume_response import UpdateGatewayBlockVolumeResponse
+from ._update_gateway_file_share_request import UpdateGatewayFileShareRequest
+from ._update_gateway_file_share_response_body import UpdateGatewayFileShareResponseBody
+from ._update_gateway_file_share_response import UpdateGatewayFileShareResponse
+from ._upgrade_gateway_request import UpgradeGatewayRequest
+from ._upgrade_gateway_response_body import UpgradeGatewayResponseBody
+from ._upgrade_gateway_response import UpgradeGatewayResponse
+from ._upload_gateway_log_request import UploadGatewayLogRequest
+from ._upload_gateway_log_response_body import UploadGatewayLogResponseBody
+from ._upload_gateway_log_response import UploadGatewayLogResponse
+from ._create_gateway_file_share_request import CreateGatewayFileShareRequestBucketInfos
+from ._describe_express_sync_shares_response_body import DescribeExpressSyncSharesResponseBodySharesShare
+from ._describe_express_sync_shares_response_body import DescribeExpressSyncSharesResponseBodyShares
+from ._describe_express_syncs_response_body import DescribeExpressSyncsResponseBodyExpressSyncsExpressSync
+from ._describe_express_syncs_response_body import DescribeExpressSyncsResponseBodyExpressSyncs
+from ._describe_gateway_response_body import DescribeGatewayResponseBodyElasticNodes
+from ._describe_gateway_block_volumes_response_body import DescribeGatewayBlockVolumesResponseBodyBlockVolumesBlockVolume
+from ._describe_gateway_block_volumes_response_body import DescribeGatewayBlockVolumesResponseBodyBlockVolumes
+from ._describe_gateway_caches_response_body import DescribeGatewayCachesResponseBodyCachesCache
+from ._describe_gateway_caches_response_body import DescribeGatewayCachesResponseBodyCaches
+from ._describe_gateway_file_shares_response_body import DescribeGatewayFileSharesResponseBodyFileSharesFileShare
+from ._describe_gateway_file_shares_response_body import DescribeGatewayFileSharesResponseBodyFileShares
+from ._describe_gateway_images_response_body import DescribeGatewayImagesResponseBodyImagesImage
+from ._describe_gateway_images_response_body import DescribeGatewayImagesResponseBodyImages
+from ._describe_gateway_modification_classes_response_body import DescribeGatewayModificationClassesResponseBodyTargetGatewayClassesTargetGatewayClass
+from ._describe_gateway_modification_classes_response_body import DescribeGatewayModificationClassesResponseBodyTargetGatewayClasses
+from ._describe_gateway_nfsclients_response_body import DescribeGatewayNFSClientsResponseBodyClientInfoListClientInfo
+from ._describe_gateway_nfsclients_response_body import DescribeGatewayNFSClientsResponseBodyClientInfoList
+from ._describe_gateway_smbclients_response_body import DescribeGatewaySMBClientsResponseBodyClientInfoListClientInfo
+from ._describe_gateway_smbclients_response_body import DescribeGatewaySMBClientsResponseBodyClientInfoList
+from ._describe_gateway_smbusers_response_body import DescribeGatewaySMBUsersResponseBodyUsersUser
+from ._describe_gateway_smbusers_response_body import DescribeGatewaySMBUsersResponseBodyUsers
+from ._describe_gateways_response_body import DescribeGatewaysResponseBodyGatewaysGatewayElasticNodes
+from ._describe_gateways_response_body import DescribeGatewaysResponseBodyGatewaysGateway
+from ._describe_gateways_response_body import DescribeGatewaysResponseBodyGateways
+from ._describe_regions_response_body import DescribeRegionsResponseBodyRegionsRegion
+from ._describe_regions_response_body import DescribeRegionsResponseBodyRegions
+from ._describe_storage_bundles_response_body import DescribeStorageBundlesResponseBodyStorageBundlesStorageBundle
+from ._describe_storage_bundles_response_body import DescribeStorageBundlesResponseBodyStorageBundles
+from ._describe_tasks_response_body import DescribeTasksResponseBodyTasksSimpleTask
+from ._describe_tasks_response_body import DescribeTasksResponseBodyTasks
+from ._list_alert_events_response_body import ListAlertEventsResponseBodyAlertEvents
+from ._list_tag_resources_request import ListTagResourcesRequestTag
+from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResourcesTagResource
+from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResources
+from ._tag_resources_request import TagResourcesRequestTag
+
+__all__ = [
+    AddSharesToExpressSyncRequest,
+    AddSharesToExpressSyncResponseBody,
+    AddSharesToExpressSyncResponse,
+    CreateExpressSyncRequest,
+    CreateExpressSyncResponseBody,
+    CreateExpressSyncResponse,
+    CreateGatewayRequest,
+    CreateGatewayResponseBody,
+    CreateGatewayResponse,
+    CreateGatewayBlockVolumeRequest,
+    CreateGatewayBlockVolumeResponseBody,
+    CreateGatewayBlockVolumeResponse,
+    CreateGatewayCacheDiskRequest,
+    CreateGatewayCacheDiskResponseBody,
+    CreateGatewayCacheDiskResponse,
+    CreateGatewayFileShareRequest,
+    CreateGatewayFileShareShrinkRequest,
+    CreateGatewayFileShareResponseBody,
+    CreateGatewayFileShareResponse,
+    CreateGatewayLoggingRequest,
+    CreateGatewayLoggingResponseBody,
+    CreateGatewayLoggingResponse,
+    CreateGatewaySMBUserRequest,
+    CreateGatewaySMBUserResponseBody,
+    CreateGatewaySMBUserResponse,
+    CreateStorageBundleRequest,
+    CreateStorageBundleResponseBody,
+    CreateStorageBundleResponse,
+    DeleteExpressSyncRequest,
+    DeleteExpressSyncResponseBody,
+    DeleteExpressSyncResponse,
+    DeleteGatewayRequest,
+    DeleteGatewayResponseBody,
+    DeleteGatewayResponse,
+    DeleteGatewayBlockVolumesRequest,
+    DeleteGatewayBlockVolumesResponseBody,
+    DeleteGatewayBlockVolumesResponse,
+    DeleteGatewayCacheDiskRequest,
+    DeleteGatewayCacheDiskResponseBody,
+    DeleteGatewayCacheDiskResponse,
+    DeleteGatewayFileSharesRequest,
+    DeleteGatewayFileSharesResponseBody,
+    DeleteGatewayFileSharesResponse,
+    DeleteGatewayLoggingRequest,
+    DeleteGatewayLoggingResponseBody,
+    DeleteGatewayLoggingResponse,
+    DeleteGatewaySMBUserRequest,
+    DeleteGatewaySMBUserResponseBody,
+    DeleteGatewaySMBUserResponse,
+    DeleteStorageBundleRequest,
+    DeleteStorageBundleResponseBody,
+    DeleteStorageBundleResponse,
+    DeployGatewayRequest,
+    DeployGatewayResponseBody,
+    DeployGatewayResponse,
+    DescribeAccountConfigRequest,
+    DescribeAccountConfigResponseBody,
+    DescribeAccountConfigResponse,
+    DescribeExpressSyncSharesRequest,
+    DescribeExpressSyncSharesResponseBody,
+    DescribeExpressSyncSharesResponse,
+    DescribeExpressSyncsRequest,
+    DescribeExpressSyncsResponseBody,
+    DescribeExpressSyncsResponse,
+    DescribeGatewayRequest,
+    DescribeGatewayResponseBody,
+    DescribeGatewayResponse,
+    DescribeGatewayADInfoRequest,
+    DescribeGatewayADInfoResponseBody,
+    DescribeGatewayADInfoResponse,
+    DescribeGatewayBlockVolumesRequest,
+    DescribeGatewayBlockVolumesResponseBody,
+    DescribeGatewayBlockVolumesResponse,
+    DescribeGatewayCachesRequest,
+    DescribeGatewayCachesResponseBody,
+    DescribeGatewayCachesResponse,
+    DescribeGatewayCategoriesRequest,
+    DescribeGatewayCategoriesResponseBody,
+    DescribeGatewayCategoriesResponse,
+    DescribeGatewayClassesRequest,
+    DescribeGatewayClassesResponseBody,
+    DescribeGatewayClassesResponse,
+    DescribeGatewayDNSRequest,
+    DescribeGatewayDNSResponseBody,
+    DescribeGatewayDNSResponse,
+    DescribeGatewayFileSharesRequest,
+    DescribeGatewayFileSharesResponseBody,
+    DescribeGatewayFileSharesResponse,
+    DescribeGatewayFileStatusRequest,
+    DescribeGatewayFileStatusResponseBody,
+    DescribeGatewayFileStatusResponse,
+    DescribeGatewayImagesRequest,
+    DescribeGatewayImagesResponseBody,
+    DescribeGatewayImagesResponse,
+    DescribeGatewayLocationsRequest,
+    DescribeGatewayLocationsResponseBody,
+    DescribeGatewayLocationsResponse,
+    DescribeGatewayLoggingRequest,
+    DescribeGatewayLoggingResponseBody,
+    DescribeGatewayLoggingResponse,
+    DescribeGatewayModificationClassesRequest,
+    DescribeGatewayModificationClassesResponseBody,
+    DescribeGatewayModificationClassesResponse,
+    DescribeGatewayNFSClientsRequest,
+    DescribeGatewayNFSClientsResponseBody,
+    DescribeGatewayNFSClientsResponse,
+    DescribeGatewaySMBClientsRequest,
+    DescribeGatewaySMBClientsResponseBody,
+    DescribeGatewaySMBClientsResponse,
+    DescribeGatewaySMBSecurityStrategyRequest,
+    DescribeGatewaySMBSecurityStrategyResponseBody,
+    DescribeGatewaySMBSecurityStrategyResponse,
+    DescribeGatewaySMBUsersRequest,
+    DescribeGatewaySMBUsersResponseBody,
+    DescribeGatewaySMBUsersResponse,
+    DescribeGatewayTypesRequest,
+    DescribeGatewayTypesResponseBody,
+    DescribeGatewayTypesResponse,
+    DescribeGatewaysRequest,
+    DescribeGatewaysResponseBody,
+    DescribeGatewaysResponse,
+    DescribeRegionsRequest,
+    DescribeRegionsResponseBody,
+    DescribeRegionsResponse,
+    DescribeStorageBundleRequest,
+    DescribeStorageBundleResponseBody,
+    DescribeStorageBundleResponse,
+    DescribeStorageBundlesRequest,
+    DescribeStorageBundlesResponseBody,
+    DescribeStorageBundlesResponse,
+    DescribeTasksRequest,
+    DescribeTasksResponseBody,
+    DescribeTasksResponse,
+    DisableGatewayLoggingRequest,
+    DisableGatewayLoggingResponseBody,
+    DisableGatewayLoggingResponse,
+    EnableGatewayLoggingRequest,
+    EnableGatewayLoggingResponseBody,
+    EnableGatewayLoggingResponse,
+    ExpandCacheDiskRequest,
+    ExpandCacheDiskResponseBody,
+    ExpandCacheDiskResponse,
+    ExpandGatewayFileShareRequest,
+    ExpandGatewayFileShareResponseBody,
+    ExpandGatewayFileShareResponse,
+    ExpandGatewayNetworkBandwidthRequest,
+    ExpandGatewayNetworkBandwidthResponseBody,
+    ExpandGatewayNetworkBandwidthResponse,
+    ListAlertEventsRequest,
+    ListAlertEventsResponseBody,
+    ListAlertEventsResponse,
+    ListTagResourcesRequest,
+    ListTagResourcesResponseBody,
+    ListTagResourcesResponse,
+    ModifyGatewayRequest,
+    ModifyGatewayResponseBody,
+    ModifyGatewayResponse,
+    ModifyGatewayClassRequest,
+    ModifyGatewayClassResponseBody,
+    ModifyGatewayClassResponse,
+    ModifyGatewayFileShareWatermarkRequest,
+    ModifyGatewayFileShareWatermarkResponseBody,
+    ModifyGatewayFileShareWatermarkResponse,
+    ModifyStorageBundleRequest,
+    ModifyStorageBundleResponseBody,
+    ModifyStorageBundleResponse,
+    OpenSgwServiceResponseBody,
+    OpenSgwServiceResponse,
+    RemoveSharesFromExpressSyncRequest,
+    RemoveSharesFromExpressSyncResponseBody,
+    RemoveSharesFromExpressSyncResponse,
+    RestartFileSharesRequest,
+    RestartFileSharesResponseBody,
+    RestartFileSharesResponse,
+    SetGatewayADInfoRequest,
+    SetGatewayADInfoResponseBody,
+    SetGatewayADInfoResponse,
+    SetGatewayDNSRequest,
+    SetGatewayDNSResponseBody,
+    SetGatewayDNSResponse,
+    SetGatewaySMBSecurityStrategyRequest,
+    SetGatewaySMBSecurityStrategyResponseBody,
+    SetGatewaySMBSecurityStrategyResponse,
+    TagResourcesRequest,
+    TagResourcesResponseBody,
+    TagResourcesResponse,
+    TriggerGatewayRemoteSyncRequest,
+    TriggerGatewayRemoteSyncResponseBody,
+    TriggerGatewayRemoteSyncResponse,
+    UntagResourcesRequest,
+    UntagResourcesResponseBody,
+    UntagResourcesResponse,
+    UpdateGatewayBlockVolumeRequest,
+    UpdateGatewayBlockVolumeResponseBody,
+    UpdateGatewayBlockVolumeResponse,
+    UpdateGatewayFileShareRequest,
+    UpdateGatewayFileShareResponseBody,
+    UpdateGatewayFileShareResponse,
+    UpgradeGatewayRequest,
+    UpgradeGatewayResponseBody,
+    UpgradeGatewayResponse,
+    UploadGatewayLogRequest,
+    UploadGatewayLogResponseBody,
+    UploadGatewayLogResponse,
+    CreateGatewayFileShareRequestBucketInfos,
+    DescribeExpressSyncSharesResponseBodySharesShare,
+    DescribeExpressSyncSharesResponseBodyShares,
+    DescribeExpressSyncsResponseBodyExpressSyncsExpressSync,
+    DescribeExpressSyncsResponseBodyExpressSyncs,
+    DescribeGatewayResponseBodyElasticNodes,
+    DescribeGatewayBlockVolumesResponseBodyBlockVolumesBlockVolume,
+    DescribeGatewayBlockVolumesResponseBodyBlockVolumes,
+    DescribeGatewayCachesResponseBodyCachesCache,
+    DescribeGatewayCachesResponseBodyCaches,
+    DescribeGatewayFileSharesResponseBodyFileSharesFileShare,
+    DescribeGatewayFileSharesResponseBodyFileShares,
+    DescribeGatewayImagesResponseBodyImagesImage,
+    DescribeGatewayImagesResponseBodyImages,
+    DescribeGatewayModificationClassesResponseBodyTargetGatewayClassesTargetGatewayClass,
+    DescribeGatewayModificationClassesResponseBodyTargetGatewayClasses,
+    DescribeGatewayNFSClientsResponseBodyClientInfoListClientInfo,
+    DescribeGatewayNFSClientsResponseBodyClientInfoList,
+    DescribeGatewaySMBClientsResponseBodyClientInfoListClientInfo,
+    DescribeGatewaySMBClientsResponseBodyClientInfoList,
+    DescribeGatewaySMBUsersResponseBodyUsersUser,
+    DescribeGatewaySMBUsersResponseBodyUsers,
+    DescribeGatewaysResponseBodyGatewaysGatewayElasticNodes,
+    DescribeGatewaysResponseBodyGatewaysGateway,
+    DescribeGatewaysResponseBodyGateways,
+    DescribeRegionsResponseBodyRegionsRegion,
+    DescribeRegionsResponseBodyRegions,
+    DescribeStorageBundlesResponseBodyStorageBundlesStorageBundle,
+    DescribeStorageBundlesResponseBodyStorageBundles,
+    DescribeTasksResponseBodyTasksSimpleTask,
+    DescribeTasksResponseBodyTasks,
+    ListAlertEventsResponseBodyAlertEvents,
+    ListTagResourcesRequestTag,
+    ListTagResourcesResponseBodyTagResourcesTagResource,
+    ListTagResourcesResponseBodyTagResources,
+    TagResourcesRequestTag
+]
