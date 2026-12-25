@@ -12,25 +12,24 @@ class AddLhMembersShrinkRequest(DaraModel):
         object_type: int = None,
         tid: int = None,
     ):
-        # The information about the users to be added.
+        # The list of target user information.
         # 
         # This parameter is required.
         self.members_shrink = members_shrink
-        # The ID of the object.
+        # The object ID:
         # 
-        # *   If the object is a workspace, you can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to obtain the workspace ID.
-        # *   If the object is a task flow, you can call the [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain the task flow ID.
+        # - Project workspace ID (Id). You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to obtain this value.
+        # - Task flow ID (Id). You can call the [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this value.
         # 
         # This parameter is required.
         self.object_id = object_id
-        # The type of the object. Valid values:
-        # 
-        # *   **0**: workspace
-        # *   **1**: task flow
+        # The object type. Valid values:
+        # - **0**: project workspace
+        # - **1**: task flow
         # 
         # This parameter is required.
         self.object_type = object_type
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this value.
         self.tid = tid
 
     def validate(self):

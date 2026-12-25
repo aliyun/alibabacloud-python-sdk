@@ -17,20 +17,20 @@ class ListDataLakeTablebaseInfoResponseBody(DaraModel):
         tablebase_info_list: List[main_models.DLTablebaseInfo] = None,
         total_count: str = None,
     ):
-        # The error code returned if the request fails.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message.
         self.error_message = error_message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
         # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **false**: The request fails.
         self.success = success
-        # The list of tables in the data lake.
+        # The list of data lake tables.
         self.tablebase_info_list = tablebase_info_list
-        # The number of tables that meet the conditions.
+        # The total number of tables that meet the conditions.
         self.total_count = total_count
 
     def validate(self):

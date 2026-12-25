@@ -15,26 +15,24 @@ class ListDataLakeDatabaseRequest(DaraModel):
         tid: int = None,
         workspace_id: int = None,
     ):
-        # The name of the data catalog. You can view the name of the data catalog in the [DLF console](https://dlf.console.aliyun.com/cn-hangzhou/metadata/catalog?spm=a2c4g.11186623.0.0.5a225658pT4Dkr).
+        # The name of the data catalog to query. You can view the data catalog name in the [Data Lake Formation console](https://dlf.console.aliyun.com/cn-hangzhou/metadata/catalog?spm=a2c4g.11186623.0.0.5a225658pT4Dkr).
         # 
         # This parameter is required.
         self.catalog_name = catalog_name
-        # The region where the data lake resides.
+        # The region of the data lake.
         # 
         # This parameter is required.
         self.data_region = data_region
-        # The number of entries per page. Valid values: 1 to 100.
+        # The number of entries per page. Maximum value: 100.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # *   If **NextToken** is empty, no next page exists.
-        # *   If a value of **NextToken** is returned, the value indicates the token that is used for the next query.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no next query is available.
+        # - If **NextToken** returns a value, the value is the token for the next query.
         self.next_token = next_token
-        # The keyword that is used to search for databases.
+        # The keyword used to search for database names.
         self.search_key = search_key
-        # The ID of the tenant.
-        # 
-        # > To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # The tenant ID.
+        # > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
         # The workspace ID.
         self.workspace_id = workspace_id

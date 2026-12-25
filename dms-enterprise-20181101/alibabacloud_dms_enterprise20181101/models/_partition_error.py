@@ -12,7 +12,9 @@ class PartitionError(DaraModel):
         error_detail: str = None,
         values: List[str] = None,
     ):
+        # Error Details.
         self.error_detail = error_detail
+        # Partition values.
         self.values = values
 
     def validate(self):

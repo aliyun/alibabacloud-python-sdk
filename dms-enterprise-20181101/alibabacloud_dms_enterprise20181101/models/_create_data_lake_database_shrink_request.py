@@ -20,11 +20,11 @@ class CreateDataLakeDatabaseShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.catalog_name = catalog_name
-        # The region where the data lake resides.
+        # The region to which the data lake belongs.
         # 
         # This parameter is required.
         self.data_region = data_region
-        # The name of the database that you want to query.
+        # The name of the database.
         # 
         # This parameter is required.
         self.db_name = db_name
@@ -34,13 +34,12 @@ class CreateDataLakeDatabaseShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.location = location
-        # The key-value pairs of the database attributes.
+        # The key-value pairs of the database properties.
         self.parameters_shrink = parameters_shrink
         # The ID of the tenant.
-        # 
-        # > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
-        # The workspace ID.
+        # The ID of the workspace.
         self.workspace_id = workspace_id
 
     def validate(self):

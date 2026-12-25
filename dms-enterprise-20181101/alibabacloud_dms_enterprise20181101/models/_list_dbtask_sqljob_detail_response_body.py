@@ -17,18 +17,17 @@ class ListDBTaskSQLJobDetailResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The details of SQL tasks.
+        # The list of SQL task details.
         self.dbtask_sqljob_detail_list = dbtask_sqljob_detail_list
-        # The error code that is returned.
+        # The error code.
         self.error_code = error_code
-        # The error message that is returned.
+        # The error message.
         self.error_message = error_message
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # 
-        # *   **true**: The request is successful.
-        # *   **false**: The request fails.
+        # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
         # The total number of SQL tasks.
         self.total_count = total_count
@@ -110,49 +109,47 @@ class ListDBTaskSQLJobDetailResponseBodyDBTaskSQLJobDetailList(DaraModel):
         status: str = None,
         time_delay: int = None,
     ):
-        # The number of rows affected by the SQL task.
+        # The number of rows affected by the SQL execution.
         self.affect_rows = affect_rows
-        # The SQL statement that was executed in the SQL task.
+        # The SQL statement that is currently being executed.
         self.current_sql = current_sql
         # The ID of the physical database.
         self.db_id = db_id
-        # The point in time when the SQL task ended.
+        # The end time of the SQL execution.
         self.end_time = end_time
-        # The number of times that the SQL statement was executed.
+        # The number of executions.
         self.execute_count = execute_count
-        # The ID of the details of the SQL task.
+        # The ID of the SQL task detail.
         self.job_detail_id = job_detail_id
         # The ID of the SQL task.
         self.job_id = job_id
-        # The details of the operational log.
+        # The log details.
         self.log = log
         # Indicates whether the database is a logical database. Valid values:
-        # 
-        # *   **true**: The database is a logical database.
-        # *   **false**: The database is a physical database.
+        # - **true**: The database is a logical database.
+        # - **false**: The database is a physical database.
         self.logic = logic
-        # Indicates whether the SQL statement was skipped. Valid values:
-        # 
-        # *   **true**: The SQL statement was skipped.
-        # *   **false**: The SQL statement was not skipped.
+        # Indicates whether the execution of the SQL script was skipped. Valid values:
+        # - **true**: The execution was skipped.
+        # - **false**: The execution was not skipped.
         self.skip = skip
+        # The ID of the SQL task detail.
         self.sql_id = sql_id
         # The type of the SQL statement, such as DELETE, UPDATE, or ALTER_TABLE.
         self.sql_type = sql_type
-        # The point in time when the SQL task started.
+        # The start time of the SQL execution.
         self.start_time = start_time
-        # The status of the SQL task. Valid values:
-        # 
-        # *   **INIT**: The SQL task was initialized.
-        # *   **PENDING**: The SQL task waited to be run.
-        # *   **BE_SCHEDULED**: The SQL task waited to be scheduled.
-        # *   **FAIL**: The SQL task failed.
-        # *   **SUCCESS**: The SQL task was successful.
-        # *   **PAUSE**: The SQL task was paused.
-        # *   **DELETE**: The SQL task was deleted.
-        # *   **RUNNING**: The SQL task was being run.
+        # The status of the SQL task detail. Valid values:
+        # - **INIT**: Initialized.
+        # - **PENDING**: Pending capture.
+        # - **BE_SCHEDULED**: Pending scheduling.
+        # - **FAIL**: Execution failed.
+        # - **SUCCESS**: Execution succeeded.
+        # - **PAUSE**: Paused.
+        # - **DELETE**: Deleted.
+        # - **RUNNING**: Executing.
         self.status = status
-        # The duration of the SQL task. Unit: milliseconds.
+        # The execution duration of the SQL statement, in milliseconds.
         self.time_delay = time_delay
 
     def validate(self):

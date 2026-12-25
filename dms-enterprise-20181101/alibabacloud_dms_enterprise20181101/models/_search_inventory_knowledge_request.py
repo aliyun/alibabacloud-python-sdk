@@ -15,13 +15,24 @@ class SearchInventoryKnowledgeRequest(DaraModel):
         sort_by: str = None,
         sort_order: str = None,
     ):
+        # The ID of the inventory task.
+        # 
         # This parameter is required.
         self.job_id = job_id
+        # The pagination offset. Default value: 0.
         self.offset = offset
+        # The search keyword used for fuzzy matching of knowledge content.
         self.query = query
+        # The knowledge display type used for filtering, such as TABLE, COLUMN, SQL, SEG, LINEAGE, and TERM.
         self.show_type = show_type
+        # The number of entries to return on each page. Default value: 20. Maximum value: 100.
         self.size = size
+        # The field used for sorting. Valid values: confidence and entityId. Default value: confidence.
         self.sort_by = sort_by
+        # The sort order. Valid values:
+        # - asc: ascending order
+        # - desc: descending order
+        # Default value: desc.
         self.sort_order = sort_order
 
     def validate(self):

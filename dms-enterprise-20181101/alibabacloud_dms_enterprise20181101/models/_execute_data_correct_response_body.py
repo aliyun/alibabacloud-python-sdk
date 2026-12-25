@@ -12,16 +12,17 @@ class ExecuteDataCorrectResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code.
+        # Error code.
         self.error_code = error_code
-        # The error message.
+        # Error message.
         self.error_message = error_message
-        # The ID of the request.
+        # Request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
+        # Indicates whether the request succeeded. Returns:
         # 
-        # *   **true**: The request is successful.
-        # *   **false**: The request fails.
+        # - **true**: The request succeeded.
+        # 
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):

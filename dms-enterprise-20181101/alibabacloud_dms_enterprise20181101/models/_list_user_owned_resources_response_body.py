@@ -18,15 +18,15 @@ class ListUserOwnedResourcesResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.data = data
-        # The error code returned if the request failed.
+        # The error code.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message returned when the call fails.
         self.error_message = error_message
         # The request ID. You can use the request ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Specifies whether the request is successful.
         self.success = success
-        # The total number of entries returned. By default, this parameter is not returned.
+        # The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.
         self.total_count = total_count
 
     def validate(self):

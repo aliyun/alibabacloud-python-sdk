@@ -12,14 +12,13 @@ class AddLogicTableRouteConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code returned.
+        # The error code.
         self.error_code = error_code
-        # The error message returned.
+        # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
-        # 
         # - **true**: The request was successful.
         # - **false**: The request failed.
         self.success = success

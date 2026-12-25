@@ -13,10 +13,16 @@ class SearchWorkspaceRolesRequest(DaraModel):
         search_key: str = None,
         workspace_id: str = None,
     ):
+        # The idempotency token.
         self.client_token = client_token
+        # The total number of workspaces that meet the specified conditions. This parameter is the same as TotalCount.
         self.max_results = max_results
+        # The next token.
         self.next_token = next_token
+        # The search keyword. Fuzzy match is supported.
         self.search_key = search_key
+        # The workspace ID.
+        # 
         # This parameter is required.
         self.workspace_id = workspace_id
 

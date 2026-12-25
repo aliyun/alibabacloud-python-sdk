@@ -10,13 +10,13 @@ class ListTaskFlowTimeVariablesRequest(DaraModel):
         dag_id: int = None,
         tid: int = None,
     ):
-        # The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+        # The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to get this ID.
         # 
         # This parameter is required.
         self.dag_id = dag_id
-        # The ID of the tenant.
+        # The tenant ID.
         # 
-        # > :To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+        # > To view your tenant ID, hover over your profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):

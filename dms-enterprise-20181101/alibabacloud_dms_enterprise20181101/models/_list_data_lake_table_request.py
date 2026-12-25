@@ -21,34 +21,36 @@ class ListDataLakeTableRequest(DaraModel):
         # 
         # This parameter is required.
         self.catalog_name = catalog_name
-        # The region where the data lake resides.
+        # The region of the data lake.
         # 
         # This parameter is required.
         self.data_region = data_region
-        # The database name.
+        # The name of the database.
         # 
         # This parameter is required.
         self.db_name = db_name
-        # The number of records per page. Valid values: 1 to 100.
+        # The number of entries per page. Maximum value: 100.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # *   If **NextToken** is empty, there is no next page.
-        # *   If a value of **NextToken** is returned, it indicates the token that is used for the next query.
+        # The token used to retrieve the next page of results. Valid values:
+        # - If **NextToken** is empty, no more results are available.
+        # - If **NextToken** is returned, the value is the token used to start the next query.
         self.next_token = next_token
-        # The regular expression that is used to match the names of metadata tables.
+        # The name of the metadata table. Regular expression matching is supported.
         self.table_name_pattern = table_name_pattern
         # The type of the data table. Valid values:
         # 
-        # *   MANAGED_TABLE
-        # *   EXTERNAL_TABLE
-        # *   VIRTUAL_VIEW
-        # *   INDEX_TABLE
-        # *   MATERIALIZED_VIEW
-        self.table_type = table_type
-        # The ID of the tenant.
+        # - MANAGED_TABLE: internal table.
         # 
-        # > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # - EXTERNAL_TABLE: external table.
+        # 
+        # - VIRTUAL_VIEW: virtual view.
+        # 
+        # - INDEX_TABLE: index table.
+        # 
+        # - MATERIALIZED_VIEW: materialized view.
+        self.table_type = table_type
+        # The tenant ID.
+        # > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
         # The workspace ID.
         self.workspace_id = workspace_id

@@ -15,18 +15,19 @@ class ColumnKnowledgeInfo(DaraModel):
         level: int = None,
         position: int = None,
     ):
-        # User-edited business knowledge content, which can be modified via the EditMetaKnowledgeAsset API.
+        # The business knowledge content of the field, which can be edited by calling EditMetaKnowledgeAsset.
         self.asset_description = asset_description
-        # The last modified time of the field.
+        # The time when the business knowledge was last modified, in the yyyy-MM-dd HH:mm:ss format.
         self.asset_modified_gmt = asset_modified_gmt
         # The name of the field.
         self.column_name = column_name
-        # The data type of the field.
+        # The data type of the field, including its length or precision.
         self.column_type = column_type
-        # Field description in the CREATE TABLE statement.
+        # The field description in the table creation statement.
         self.description = description
+        # The knowledge level, which is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
         self.level = level
-        # The field order in the CREATE TABLE statement.
+        # The ordinal position of the field in the table definition.
         self.position = position
 
     def validate(self):

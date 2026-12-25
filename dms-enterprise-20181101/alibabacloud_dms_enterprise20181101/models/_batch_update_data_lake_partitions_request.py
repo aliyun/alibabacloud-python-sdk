@@ -18,7 +18,7 @@ class BatchUpdateDataLakePartitionsRequest(DaraModel):
         tid: int = None,
         workspace_id: int = None,
     ):
-        # The name of the data directory.
+        # The name of the data catalog.
         # 
         # This parameter is required.
         self.catalog_name = catalog_name
@@ -26,21 +26,20 @@ class BatchUpdateDataLakePartitionsRequest(DaraModel):
         # 
         # This parameter is required.
         self.data_region = data_region
-        # The name of the database that you want to query.
+        # The name of the database.
         # 
         # This parameter is required.
         self.db_name = db_name
-        # The information about the created partition.
+        # The information about the partitions to be added.
         # 
         # This parameter is required.
         self.partition_inputs = partition_inputs
-        # The name of the table
+        # The name of the table.
         # 
         # This parameter is required.
         self.table_name = table_name
-        # The ID of the tenant.
-        # 
-        # > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # The tenant ID.
+        # > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
         # The workspace ID.
         self.workspace_id = workspace_id

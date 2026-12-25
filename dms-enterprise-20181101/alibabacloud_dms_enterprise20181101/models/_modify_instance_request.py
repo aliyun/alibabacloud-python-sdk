@@ -38,138 +38,125 @@ class ModifyInstanceRequest(DaraModel):
         use_ssl: int = None,
         vpc_id: str = None,
     ):
-        # The name of the database link for cross-database queries.
+        # The name of the cross-database query datalink.
         # 
-        # > 
-        # 
-        # *   This property must be specified when UseDsql is set to 1.
-        # 
-        # *   The name can contain only lowercase letters and underscores (_).
-        # 
-        # *   The name must be unique within a tenant.
+        # > - This parameter is required if UseDsql is set to 1.
+        # > - The DBLink name can contain only lowercase letters and underscores (_).
+        # > - The DBLink name must be globally unique within the tenant.
         self.data_link_name = data_link_name
-        # The password of the account that is used to log on to the database instance.
+        # The database password.
         self.database_password = database_password
-        # The account that is used to log on to the database instance.
+        # The database account.
         self.database_user = database_user
-        # The ID of the user who assumes the database administrator (DBA) role. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain the value of this parameter.
+        # The user ID of the DBA for the instance. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain this parameter.
         self.dba_id = dba_id
-        # Specifies whether to enable lock-free schema change. Valid values:
+        # Specifies whether structure change priority is enabled. Valid values:
+        # - **0**: Do not use.
+        # - **1**: Native Online DDL takes priority.
+        # - **2**: DMS lock-free structure change takes priority.
         # 
-        # *   **0**: Disable Lock-free Schema Change.
-        # *   **1**: MySQL native online DDL first.
-        # *   **2**: DMS native online DDL first.
-        # 
-        # > Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, ApsaraDB MyBase for MySQL, and third-party MySQL databases.
+        # > Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL engine, MyBase for MySQL, and MySQL from other sources.
         self.ddl_online = ddl_online
-        # The ID of the ECS instance.
+        # The instance ID of the ECS instance.
         # 
-        # >  This parameter is required if InstanceSource is set to ECS_OWN.
+        # > This parameter is required if InstanceSource is set to ECS_OWN.
         self.ecs_instance_id = ecs_instance_id
-        # The region in which the ECS instance resides.
+        # The region in which the instance resides.
         # 
-        # >  This parameter is required if InstanceSource is set to RDS, ECS_OWN, or VPC_IDC.
+        # > This parameter is required if InstanceSource is set to RDS, ECS_OWN, or VPC_IDC.
         self.ecs_region = ecs_region
-        # Specifies whether to enable Security Collaboration for the database instance. Valid values:
+        # Specifies whether to enable the security collaboration feature for the instance.
         # 
-        # *   Y: Enable.
-        # *   N: Disable.
+        # - Y: Enable.
+        # - N: Do not enable.
         self.enable_sell_common = enable_sell_common
-        # Specifies whether to enable sensitive data protection. Valid values:
-        # 
-        # *   Y: Enable.
-        # *   N: Disable.
+        # Specifies whether to enable the sensitive data protection feature for the instance.
+        # - Y: Enable sensitive data protection.
+        # - N: Do not enable sensitive data protection.
         self.enable_sell_sitd = enable_sell_sitd
-        # Specifies whether to enable Stable Change for the database instance. Valid values:
+        # Specifies whether to enable the stable change feature for the instance.
         # 
-        # *   Y: Enable.
-        # *   N: Disable.
+        # - Y: Enable.
+        # - N: Do not enable.
         self.enable_sell_stable = enable_sell_stable
-        # Specifies whether to enable the security hosting feature for the database instance. Valid values:
+        # Specifies whether to enable security hosting for the instance.
         # 
-        # *   Y: Enable.
-        # *   N: Disable.
+        # - Y: Enable security hosting mode.
+        # - N: Do not enable security hosting mode.
         self.enable_sell_trust = enable_sell_trust
-        # The type of the environment in which the database instance is deployed. Valid values:
-        # 
-        # *   **product**: production environment.
-        # *   **dev**: development environment.
-        # *   **pre**: pre-release environment.
-        # *   **test**: test environment.
-        # *   **sit**: system integration testing (SIT) environment.
-        # *   **uat**: user acceptance testing (UAT) environment.
-        # *   **pet**: stress testing environment.
-        # *   **stag**: staging environment.
+        # The environment type. Valid values:
+        # - **product**: production environment.
+        # - **dev**: development environment.
+        # - **pre**: pre-release environment.
+        # - **test**: test environment.
+        # - **sit**: SIT environment.
+        # - **uat**: UAT environment.
+        # - **pet**: stress testing environment.
+        # - **stag**: STAG environment.
         self.env_type = env_type
-        # The timeout period for exporting data from the database instance. Unit: seconds.
+        # The export timeout period. Unit: seconds.
         self.export_timeout = export_timeout
-        # The endpoint that is used to connect to the database instance.
+        # The endpoint of the instance.
         self.host = host
-        # The alias of the database instance. Specify an alias that can help you quickly identify the database instance in Data Management (DMS).
+        # The alias of the instance, which helps users quickly identify and locate the instance.
         self.instance_alias = instance_alias
-        # The ID of the instance. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to query the instance ID.
+        # The instance ID. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The source of the database instance. Valid values:
+        # The source of the instance. Valid values:
         # 
-        # *   **PUBLIC_OWN**: a self-managed database instance that is deployed on the Internet.
-        # *   **RDS**: an ApsaraDB RDS instance.
-        # *   **ECS_OWN**: a self-managed database instance that is deployed on an Elastic Compute Service (ECS) instance.
-        # *   **VPC_IDC**: a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC).
+        # - **PUBLIC_OWN**: self-managed instance connected over the Internet.
+        # - **RDS**: ApsaraDB RDS instance.
+        # - **ECS_OWN**: self-managed instance on an ECS instance.
+        # - **VPC_IDC**: self-managed instance in a VPC-connected IDC.
         self.instance_source = instance_source
-        # The type of the database instance. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+        # The database type. For more information about valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
         self.instance_type = instance_type
-        # The network type of the database instance. Valid values:
+        # The network type. Valid values:
         # 
-        # *   **CLASSIC**: the classic network.
-        # *   **VPC**: VPC.
+        # - **CLASSIC**: classic network.
+        # - **VPC**: VPC.
         self.network_type = network_type
-        # The port that is used to connect to the database instance.
+        # The port used to access the instance.
         self.port = port
-        # The timeout period for querying data from the database instance. Unit: seconds.
+        # The query timeout period. Unit: seconds.
         self.query_timeout = query_timeout
-        # The name of the security rule set for the database instance. This parameter is required if Security Collaboration is enabled. You can call the[ListStandardGroups](https://help.aliyun.com/document_detail/465940.html) or [GetInstance](https://help.aliyun.com/document_detail/465826.html) operation to obtain the name of the security rule set from GroupName.
+        # If you want to enable the security collaboration feature package, you must configure a security rule set (GroupName) for the instance. You can call the [ListStandardGroups](https://help.aliyun.com/document_detail/465940.html) or [GetInstance](https://help.aliyun.com/document_detail/465826.html) operation to obtain this parameter.
         self.safe_rule = safe_rule
-        # The system ID (SID) of the database instance.
+        # The SID of the instance.
         # 
         # > This parameter is required if InstanceType is set to ORACLE.
         self.sid = sid
-        # Specifies whether to skip the connectivity test. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Specifies whether to skip the connectivity test for the instance. Valid values:
+        # - **true**: Skip.
+        # - **false**: Do not skip.
         self.skip_test = skip_test
-        # The ID of the classification and grading template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to query the template ID.
+        # The data classification template ID. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to obtain this parameter.
         self.template_id = template_id
-        # The type of the classification and grading template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to query the template type.
+        # The data categorization templatetype. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to obtain this parameter.
         self.template_type = template_type
-        # The ID of the tenant.
-        # 
-        # > You can move the pointer over the profile picture in the upper-right corner of the DMS console to obtain the tenant ID.
+        # The tenant ID.
+        # > You can find the tenant ID by hovering over the profile icon in the upper-right corner of the DMS console.
         self.tid = tid
-        # Specifies whether to enable cross-instance query for the database instance. Valid values:
+        # Specifies whether to enable cross-instance query. Valid values:
+        # - **0**: Disable.
+        # - **1**: Enable.
         # 
-        # *   **0**: Disables cross-database query.
-        # *   **1**: Enables cross-database query.
-        # 
-        # > Supported databases include MySQL, SQL Server, PostgreSQL, PolarDB for Oracle, and Redis.
+        # > Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (Oracle-Compatible), and Redis.
         self.use_dsql = use_dsql
-        # Specifies whether to allow Data Management Service (DMS) to connect to the database instance by using SSL connections. Before you use SSL connections, make sure that the SSL encryption feature is enabled for the database instance. Valid values:
+        # Specifies whether to enable SSL connection. After SSL is enabled, DMS connects to the database over SSL. The prerequisite is that the database has SSL enabled. The following options are supported:
         # 
-        # *   **0** (default): DMS automatically checks whether self-negotiation is enabled for the database instance. DMS automatically checks whether the SSL encryption feature is enabled for the database instance. If the SSL encryption feature is enabled, DMS connects to the database instance by using SSL connections. Otherwise, DMS connects to the database instance without encryption.
-        # *   **1**: DMS connects to the database instance by using SSL connections. This value is invalid if the SSL encryption feature is disabled for the database instance.
-        # *   **-1**: DMS does not connect to the database instance by using SSL connections.
+        # - **0**: Default value (DMS and the database service automatically negotiate whether to enable SSL). The system automatically identifies whether the target database has SSL enabled. If the database has SSL enabled, DMS connects to the database over SSL. If the database does not have SSL enabled, DMS connects through a regular connection.
+        # - **1**: Enable SSL connection. If the database does not have SSL enabled, this parameter does not take effect.
+        # - **-1**: Disable SSL connection.
         # 
-        # > 
-        # 
-        # *   This parameter is available only for a MySQL or Redis database instance.
-        # 
-        # *   SSL encrypts network connections at the transport layer to improve the security and integrity of data in transmission. However, SSL increases the response time of network connections.
+        # > - This configuration item appears only when the database type is MySQL or Redis.
+        # > - SSL (Secure Sockets Layer) encrypts network Connections at the transport layer, improving the security and integrity of communication data, but increases network connection response time.
         self.use_ssl = use_ssl
-        # The VPC ID.
+        # The VPC ID of the instance.
         # 
-        # >  This parameter is required if InstanceSource is set to VPC_IDC.
+        # > This parameter is required if InstanceSource is set to VPC_IDC.
         self.vpc_id = vpc_id
 
     def validate(self):

@@ -13,19 +13,18 @@ class UpdateAbacPolicyRequest(DaraModel):
         abac_policy_name: str = None,
         tid: int = None,
     ):
-        # The content of the policy.
+        # The content of the access policy.
         self.abac_policy_content = abac_policy_content
-        # The description of the policy.
+        # The description of the access policy.
         self.abac_policy_desc = abac_policy_desc
-        # The ID of the policy.
+        # The ID of the access policy.
         # 
         # This parameter is required.
         self.abac_policy_id = abac_policy_id
-        # The name of the permission policy.
+        # The name of the access policy.
         self.abac_policy_name = abac_policy_name
         # The ID of the tenant.
-        # 
-        # > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):

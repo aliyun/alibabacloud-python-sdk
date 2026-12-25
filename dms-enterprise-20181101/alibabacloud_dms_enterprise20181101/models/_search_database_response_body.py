@@ -21,15 +21,14 @@ class SearchDatabaseResponseBody(DaraModel):
         self.error_code = error_code
         # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         self.search_database_list = search_database_list
         # Indicates whether the request is successful. Valid values:
-        # 
-        # *   **true**: The request is successful.
-        # *   **false**: The request fails.
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
-        # The total number of entries returned.
+        # The total number of entries that meet the specified conditions.
         self.total_count = total_count
 
     def validate(self):

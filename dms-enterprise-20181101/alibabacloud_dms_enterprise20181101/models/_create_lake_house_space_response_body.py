@@ -23,8 +23,9 @@ class CreateLakeHouseSpaceResponseBody(DaraModel):
         self.space_id = space_id
         # Indicates whether the request is successful. Valid values:
         # 
-        # *   **true**: The request is successful.
-        # *   **false**: The request fails.
+        # - **true**: The request is successful.
+        # 
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):

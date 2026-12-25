@@ -11,13 +11,13 @@ class GetDataCorrectBackupFilesShrinkRequest(DaraModel):
         order_id: int = None,
         tid: int = None,
     ):
-        # The parameters that are required to perform the operation. You do not need to specify this parameter.
+        # The operation parameter. You do not need to specify this parameter.
         self.action_detail_shrink = action_detail_shrink
-        # The ID of the ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the ticket ID.
+        # The ticket ID. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the value of this parameter.
         # 
         # This parameter is required.
         self.order_id = order_id
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
         self.tid = tid
 
     def validate(self):

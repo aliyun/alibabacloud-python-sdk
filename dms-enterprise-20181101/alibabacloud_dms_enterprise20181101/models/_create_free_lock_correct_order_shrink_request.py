@@ -24,6 +24,7 @@ class CreateFreeLockCorrectOrderShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.param_shrink = param_shrink
+        # The UID of the Alibaba Cloud account of the user who actually invokes the API.<props="china">For more information, see [Specify an API caller](https://help.aliyun.com/document_detail/2835451.html).
         self.real_login_user_uid = real_login_user_uid
         # The stakeholders of the data change. All stakeholders can view the ticket details and assist in the approval process. Irrelevant users other than DMS administrators and database administrators (DBAs) are not allowed to view the ticket details.
         self.related_user_list_shrink = related_user_list_shrink

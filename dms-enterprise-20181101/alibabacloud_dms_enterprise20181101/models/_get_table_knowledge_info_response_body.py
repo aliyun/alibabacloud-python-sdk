@@ -14,18 +14,17 @@ class GetTableKnowledgeInfoResponseBody(DaraModel):
         success: bool = None,
         table: main_models.TableKnowledgeInfo = None,
     ):
-        # The error code returned if the request failed.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message.
         self.error_message = error_message
-        # The request ID. You can use the request ID to query logs and troubleshoot issues.
+        # The request ID. It is the unique identifier of the request and is used to locate logs and troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
-        # The information about the table.
+        # The details of the table.
         self.table = table
 
     def validate(self):

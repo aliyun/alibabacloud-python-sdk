@@ -11,9 +11,15 @@ class RemoveWorkspaceUserResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # Indicates whether the users were successfully removed from the workspace.
         self.data = data
-        # Id of the request
+        # The ID of the request.
         self.request_id = request_id
+        # Indicates whether the request succeeded:
+        # 
+        # - **true**: The request succeeded.
+        # 
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):

@@ -22,17 +22,17 @@ class ListWorkspacesRequest(DaraModel):
         self.owner_id = owner_id
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries to return on each page.
         self.page_size = page_size
-        # The region in which the bucket is located.
+        # The region.
         self.region = region
         # The search keyword. Fuzzy match is supported.
         self.search_key = search_key
         # The service account ID.
         self.service_account_id = service_account_id
-        # The virtual private cloud (VPC) ID.
+        # The ID of the virtual private cloud (VPC).
         # 
-        # > This parameter cannot be used as a filter.
+        # > This parameter cannot be used for filtering at this time.
         self.vpc_id = vpc_id
         # The workspace ID.
         self.workspace_id = workspace_id

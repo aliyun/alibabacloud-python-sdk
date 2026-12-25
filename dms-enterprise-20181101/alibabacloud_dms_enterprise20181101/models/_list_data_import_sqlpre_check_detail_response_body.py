@@ -17,20 +17,19 @@ class ListDataImportSQLPreCheckDetailResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The error code returned if the request failed.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message returned if the call failed.
         self.error_message = error_message
-        # The precheck information of SQL statements.
+        # The list of pre-check SQL details.
         self.pre_check_sqldetail_list = pre_check_sqldetail_list
-        # The request ID. You can use the ID to locate logs and troubleshoot issues.
+        # The request ID. You can use the request ID to locate logs and troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
-        # The number of SQL statements.
+        # The total number of SQL statements.
         self.total_count = total_count
 
     def validate(self):
@@ -99,22 +98,20 @@ class ListDataImportSQLPreCheckDetailResponseBodyPreCheckSQLDetailList(DaraModel
         sql_type: str = None,
         status_code: str = None,
     ):
-        # Indicates whether the precheck of the SQL statement was skipped. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Indicates whether any pre-check SQL statements were skipped. Valid values:
+        # - **true**: Yes.
+        # - **false**: No.
         self.skip = skip
-        # The SQL ID, which indicates the sequence number of the SQL statement. The number starts with 1.
+        # The SQL ID, which indicates the sequence number of the SQL statement. The value starts from 1.
         self.sql_id = sql_id
-        # The type of the SQL statement, such as DELETE, UPDATE, or ALTER_TABLE.
+        # The SQL type. Examples: DELETE, UPDATE, and ALTER_TABLE.
         self.sql_type = sql_type
-        # The state of the ticket. Valid values:
-        # 
-        # *   **INIT**: The ticket was being initialized.
-        # *   **RUNNING**: The ticket was in progress.
-        # *   **SUCCESS**: The ticket was complete.
-        # *   **TIMEOUT**: The ticket was skipped due to timeout.
-        # *   **FAIL**: The ticket failed.
+        # The ticket status. Valid values:
+        # - **INIT**: Initialized.
+        # - **RUNNING**: Running.
+        # - **SUCCESS**: Completed.
+        # - **TIMEOUT**: Timed out and skipped.
+        # - **FAIL**: Failed.
         self.status_code = status_code
 
     def validate(self):

@@ -12,9 +12,14 @@ class ListWorkspaceUsersRequest(DaraModel):
         page_num: str = None,
         workspace_id: str = None,
     ):
+        # The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.
         self.max_results = max_results
+        # The next token. This parameter is currently not used.
         self.next_token = next_token
+        # The page number.
         self.page_num = page_num
+        # The workspace ID.
+        # 
         # This parameter is required.
         self.workspace_id = workspace_id
 

@@ -17,20 +17,20 @@ class ListSQLReviewOriginSQLResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The error code that is returned.
+        # The error code.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message returned if the API call fails.
         self.error_message = error_message
-        # The information about the parsed SQL statements.
+        # The list of parsed SQL statements.
         self.origin_sqllist = origin_sqllist
-        # The request ID.
+        # The request ID, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   true
-        # *   false
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
-        # The number of SQL statements in the file.
+        # The number of SQL statements contained in the file.
         self.total_count = total_count
 
     def validate(self):
@@ -106,41 +106,39 @@ class ListSQLReviewOriginSQLResponseBodyOriginSQLList(DaraModel):
         sql_hash: str = None,
         status_desc: str = None,
     ):
-        # The review status of the SQL statement. Valid values:
-        # 
-        # *   **new**: The SQL statement was waiting to be reviewed.
-        # *   **unknown**: The SQL statement cannot be parsed.
-        # *   **check_not_pass**: The SQL statement failed to pass the review.
-        # *   **check_pass**: The SQL statement passed the review.
-        # *   **force_pass**: The SQL statement passed the manual review.
-        # *   **force_not_pass**: The SQL statement failed to pass the manual review.
+        # The check result. Valid values:
+        # - **new**: waiting for analysis
+        # - **unknown**: parsing exception
+        # - **check_not_pass**: check failed
+        # - **check_pass**: check passed
+        # - **force_pass**: manually approved
+        # - **force_not_pass**: manually rejected
         self.check_status = check_status
-        # The time when the SQL statement was reviewed.
+        # The time when the SQL statement was checked.
         self.checked_time = checked_time
-        # The file ID.
+        # The ID of the file.
         self.file_id = file_id
         # The name of the file.
         self.file_name = file_name
-        # The statistics on the optimization suggestions for SQL statements. The value is a JSON string. Valid values:
-        # 
-        # *   **MUST_IMPROVE**: The SQL statements must be optimized.
-        # *   **POTENTIAL_ISSUE**: The SQL statements contain potential issues.
-        # *   **SUGGEST_IMPROVE**: We recommend that you optimize the SQL statements.
-        # *   **USEDMSTOOLKIT**: We recommend that you change schemas without locking tables.
-        # *   **USEDMSDML_UNLOCK**: We recommend that you change data without locking tables.
-        # *   **TABLEINDEXSUGGEST**: We recommend that you optimize indexes for the SQL statements.
+        # The statistics on SQL review optimization suggestions (JSON character string). Valid values:
+        # - **MUST_IMPROVE**: must be improved
+        # - **POTENTIAL_ISSUE**: potential issue
+        # - **SUGGEST_IMPROVE**: suggested improvement
+        # - **USEDMSTOOLKIT**: use lock-free structure change
+        # - **USEDMSDML_UNLOCK**: use lock-free data change
+        # - **TABLEINDEXSUGGEST**: index recommendation
         self.review_summary = review_summary
-        # The SQL statement in the file.
+        # The SQL content in the file.
         self.sqlcontent = sqlcontent
         # The ID of the SQL statement.
         self.sqlid = sqlid
         # The name of the SQL statement.
         self.sqlname = sqlname
-        # The key that is used to query the information about optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/465919.html) operation to query the details based on this key.
+        # The key used to query the information about SQL review optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/465919.html) operation based on this key to obtain the details.
         self.sqlreview_query_key = sqlreview_query_key
-        # The MD5 hash value that is obtained after the SQL statement is calculated by using a hash algorithm.
+        # The value obtained by applying the MD5 hash algorithm to the SQL content.
         self.sql_hash = sql_hash
-        # The description of the review status.
+        # The description of the check result.
         self.status_desc = status_desc
 
     def validate(self):

@@ -18,16 +18,17 @@ class TableKnowledgeInfo(DaraModel):
         summary: str = None,
         table_name: str = None,
     ):
-        # Table usage instructions, which are not editable in OpenAPI.
+        # The usage instructions for the table.
         self.asset_description = asset_description
-        # Last modified time.
+        # The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
         self.asset_modified_gmt = asset_modified_gmt
-        # The columns of the table.
+        # The column list information.
         self.column_list = column_list
-        # Table description in the CREAT TABLE statement.
+        # The table description in the table creation statement.
         self.description = description
+        # The knowledge level. It is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
         self.level = level
-        # Table business description, which can be edited via EditMetaKnowledgeAsset.
+        # The business description of the table, which can be edited by calling EditMetaKnowledgeAsset.
         self.summary = summary
         # The table name.
         self.table_name = table_name

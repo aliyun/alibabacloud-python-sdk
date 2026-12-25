@@ -7,12 +7,12 @@ from typing import Dict
 from alibabacloud_dms_enterprise20181101 import models as main_models
 from darabonba.model import DaraModel
 
-class ChatWithDesensitizeResponse(DaraModel):
+class UpdateWorkFlowNodeResponse(DaraModel):
     def __init__(
         self,
         headers: Dict[str, str] = None,
         status_code: int = None,
-        body: main_models.ChatWithDesensitizeResponseBody = None,
+        body: main_models.UpdateWorkFlowNodeResponseBody = None,
     ):
         self.headers = headers
         self.status_code = status_code
@@ -47,7 +47,7 @@ class ChatWithDesensitizeResponse(DaraModel):
             self.status_code = m.get('statusCode')
 
         if m.get('body') is not None:
-            temp_model = main_models.ChatWithDesensitizeResponseBody()
+            temp_model = main_models.UpdateWorkFlowNodeResponseBody()
             self.body = temp_model.from_map(m.get('body'))
 
         return self

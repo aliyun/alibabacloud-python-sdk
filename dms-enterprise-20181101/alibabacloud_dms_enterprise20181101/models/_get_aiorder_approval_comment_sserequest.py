@@ -10,7 +10,9 @@ class GetAIOrderApprovalCommentSSERequest(DaraModel):
         order_id: int = None,
         session_id: str = None,
     ):
+        # The ticket ID.
         self.order_id = order_id
+        # The session ID.
         self.session_id = session_id
 
     def validate(self):

@@ -18,13 +18,13 @@ class ExecuteScriptResponseBody(DaraModel):
     ):
         # The error code.
         self.error_code = error_code
-        # The error message about the gateway.
+        # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The results of the SQL statements that are executed, in the format of an array. Each entry in the array indicates the result of an SQL statement.
+        # The list of script execution results. Each item in the list corresponds to a script execution result.
         self.results = results
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -88,15 +88,15 @@ class ExecuteScriptResponseBodyResults(DaraModel):
         rows: List[Dict[str, Any]] = None,
         success: bool = None,
     ):
-        # The fields that are queried after the SQL statement is executed.
+        # The list of fields in the result set returned when a query script is executed.
         self.column_names = column_names
-        # The error message that is returned if the SQL statement fails to be executed. For example, an error message is returned because the SQL statement is invalid.
+        # The error message returned when the execution fails.
         self.message = message
-        # The total number of entries that are returned.
+        # The number of records returned in the result.
         self.row_count = row_count
-        # The rows that are queried after the SQL statement is executed.
+        # The data rows in the result returned when a query script is executed.
         self.rows = rows
-        # Indicates whether the SQL statement is executed.
+        # Indicates whether the individual script execution was successful.
         self.success = success
 
     def validate(self):

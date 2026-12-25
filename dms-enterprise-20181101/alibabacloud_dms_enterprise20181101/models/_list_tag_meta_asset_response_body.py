@@ -17,11 +17,19 @@ class ListTagMetaAssetResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
+        # The returned data.
         self.data = data
+        # The error code. This parameter is returned when an error occurs.
         self.error_code = error_code
+        # The error message returned when the request fails.
         self.error_message = error_message
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
+        # The total number of records that meet the specified conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -88,7 +96,25 @@ class ListTagMetaAssetResponseBodyData(DaraModel):
         meta_entity_attrs: Dict[str, Any] = None,
         meta_type: str = None,
     ):
+        # The metadata entity attributes.
+        # When **MetaType** is set to **META_DATABASE**, the following information is included:
+        # - schemaName: the database name. For PostgreSQL databases, this is the schema name.
+        # - catalogName: the catalog name. For PostgreSQL databases, this is the database name.
+        # - dbId: the DMS database ID.
+        # - instanceResourceId: the instance resource ID. If the database is an ApsaraDB RDS instance, this value is the RDS instance ID.
+        # - dbType: the DMS database type.
+        # 
+        # When **MetaType** is set to **META_TABLE**, the following information is included:
+        # - schemaName: the database name. For PostgreSQL databases, this is the schema name.
+        # - catalogName: the catalog name. For PostgreSQL databases, this is the database name.
+        # - dbId: the DMS database ID.
+        # - dbType: the DMS database type.
+        # - tableName: the table name.
+        # - tableSchemaName: the table schema name. This parameter is valid only for SQL Server databases.
         self.meta_entity_attrs = meta_entity_attrs
+        # The metadata type. Valid values:
+        # - META_DATABASE: database information.
+        # - META_TABLE: table information.
         self.meta_type = meta_type
 
     def validate(self):

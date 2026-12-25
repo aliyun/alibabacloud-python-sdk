@@ -16,15 +16,27 @@ class GenerateSqlFromNLRequest(DaraModel):
         real_login_user_uid: str = None,
         table_names: str = None,
     ):
+        # The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain this ID.
+        # 
+        # The API operation uses the schema from this database to generate the SQL statement.
+        # 
         # This parameter is required.
         self.db_id = db_id
+        # The SQL dialect. If unspecified, the system defaults to `MySQL` and generates a standard SQL statement.
         self.dialect = dialect
+        # Supplementary business information to help the model better understand the question.
         self.knowledge = knowledge
+        # The processing level. The default value is `base`.
         self.level = level
+        # The Qwen series model to use.
         self.model = model
+        # The natural language question to convert into an SQL statement.
+        # 
         # This parameter is required.
         self.question = question
+        # The Alibaba Cloud account ID of the user who calls the operation.
         self.real_login_user_uid = real_login_user_uid
+        # A comma-separated list of table names. If specified, the model uses only these tables to generate the SQL statement.
         self.table_names = table_names
 
     def validate(self):

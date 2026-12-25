@@ -16,17 +16,19 @@ class ListTaskFlowTimeVariablesResponseBody(DaraModel):
         success: bool = None,
         time_variables: main_models.ListTaskFlowTimeVariablesResponseBodyTimeVariables = None,
     ):
-        # The error code returned if the request failed.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message returned if the request fails.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **true**: The request was successful.
+        # 
+        # - **false**: The request failed.
         self.success = success
+        # The collection of time variables.
         self.time_variables = time_variables
 
     def validate(self):

@@ -18,16 +18,17 @@ class BatchCreateDataLakePartitionsResponseBody(DaraModel):
     ):
         # The error code.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message returned if the call fails.
         self.error_message = error_message
-        # The details about the new partitions. This parameter is returned when the NeedResult parameter is set to true.
+        # The list of created partitions. This field is returned when the NeedResult parameter is set to true.
         self.partitions = partitions
-        # The request ID. You can use the ID to query logs and troubleshoot issues.
+        # The request ID. You can use this ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   **true**: The request succeeded.
-        # *   **false**: The request failed.
+        # - **true**: The request is successful.
+        # 
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):

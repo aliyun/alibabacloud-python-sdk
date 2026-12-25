@@ -17,19 +17,18 @@ class ListSQLExecAuditLogResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The error code returned.
+        # The error code.
         self.error_code = error_code
-        # The error message returned.
+        # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         self.sqlexec_audit_log_list = sqlexec_audit_log_list
         # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
-        # The number of entries returned.
+        # The total number of operation records.
         self.total_count = total_count
 
     def validate(self):

@@ -12,19 +12,17 @@ class ListDataCorrectPreCheckDBRequest(DaraModel):
         page_size: int = None,
         tid: int = None,
     ):
-        # The ID of the ticket for the data change.
+        # The ID of the data change ticket.
         # 
         # This parameter is required.
         self.order_id = order_id
-        # The number of the page to return.
-        # 
-        # Valid values: an integer that is greater than 0.
-        # 
+        # The current page number.
+        # Valid values: integers greater than 0
         # Default value: 1.
         self.page_number = page_number
         # The number of entries to return on each page.
         self.page_size = page_size
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the ID of the tenant.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
         self.tid = tid
 
     def validate(self):

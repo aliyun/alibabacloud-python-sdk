@@ -22,17 +22,17 @@ class GetDataLakeFunctionRequest(DaraModel):
         # 
         # This parameter is required.
         self.data_region = data_region
-        # The database name.
+        # The name of the database.
         # 
         # This parameter is required.
         self.db_name = db_name
-        # The function name.
+        # The name of the function.
         # 
         # This parameter is required.
         self.function_name = function_name
-        # The ID of the tenant.
+        # The tenant ID.
         # 
-        # > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # > You can find the tenant ID by hovering over your profile picture in the upper-right corner. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
         # The workspace ID.
         self.workspace_id = workspace_id

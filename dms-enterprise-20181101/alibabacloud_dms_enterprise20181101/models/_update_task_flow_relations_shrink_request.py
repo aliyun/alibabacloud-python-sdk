@@ -11,15 +11,14 @@ class UpdateTaskFlowRelationsShrinkRequest(DaraModel):
         edges_shrink: str = None,
         tid: int = None,
     ):
-        # The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+        # The task flow ID. You can obtain this value by calling the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation.
         # 
         # This parameter is required.
         self.dag_id = dag_id
-        # The list of task flow edges to be updated.
+        # The list of task flow edges to update.
         self.edges_shrink = edges_shrink
-        # The ID of the tenant.
-        # 
-        # >  To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+        # The tenant ID.
+        # > You can view the tenant ID by hovering over the profile icon in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):

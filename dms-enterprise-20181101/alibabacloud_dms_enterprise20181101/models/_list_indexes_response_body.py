@@ -21,7 +21,7 @@ class ListIndexesResponseBody(DaraModel):
         # The error message.
         self.error_message = error_message
         self.index_list = index_list
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success

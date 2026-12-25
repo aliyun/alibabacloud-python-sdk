@@ -11,15 +11,15 @@ class UpdateTaskConfigRequest(DaraModel):
         node_id: str = None,
         tid: int = None,
     ):
-        # The advanced configuration for the node. The value of this parameter must be a JSON string.
+        # The advanced configuration of the node. The value is in JSON string format.
         # 
         # This parameter is required.
         self.node_config = node_config
-        # The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node ID.
+        # The node ID. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.node_id = node_id
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
         self.tid = tid
 
     def validate(self):

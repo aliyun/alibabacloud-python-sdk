@@ -10,11 +10,11 @@ class GetLhSpaceByNameRequest(DaraModel):
         space_name: str = None,
         tid: int = None,
     ):
-        # The name of the workspace.
+        # The name of the project workspace.
         # 
         # This parameter is required.
         self.space_name = space_name
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
         self.tid = tid
 
     def validate(self):

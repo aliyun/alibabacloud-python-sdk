@@ -13,25 +13,23 @@ class GetStructSyncJobAnalyzeResultRequest(DaraModel):
         page_size: int = None,
         tid: int = None,
     ):
-        # The type of the comparison. Valid values:
-        # 
-        # *   **CREATE_TABLE**: compares the created tables.
-        # *   **ALTER_TABLE**: compares the modified tables.
-        # *   **EQUAL_TABLE**: compares the identical tables.
-        # *   **PASS_TABLE**: compares the tables that are skipped during schema synchronization.
-        # *   **NOT_COMPARE**: does not compare tables.
+        # The comparison type. Valid values:
+        # - **CREATE_TABLE**: Create a table.
+        # - **ALTER_TABLE**: Modify a table.
+        # - **EQUAL_TABLE**: Identical tables.
+        # - **PASS_TABLE**: Skipped tables.
+        # - **NOT_COMPARE**: Tables to be analyzed.
         self.compare_type = compare_type
-        # The ID of the ticket.
+        # The ticket ID.
         # 
         # This parameter is required.
         self.order_id = order_id
-        # The number of the page to return.
+        # The page number.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The ID of the tenant.
-        # 
-        # > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+        # The tenant ID.
+        # > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):

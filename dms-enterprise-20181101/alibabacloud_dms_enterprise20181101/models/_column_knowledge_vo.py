@@ -26,23 +26,63 @@ class ColumnKnowledgeVO(DaraModel):
         title: str = None,
         user_sensitivity_level: str = None,
     ):
+        # The business knowledge content of the column.
         self.asset_description = asset_description
+        # The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
         self.asset_modified_gmt = asset_modified_gmt
+        # Specifies whether the column is auto-incremented. Valid values:
+        # - true: The column is auto-incremented.
+        # - false: The column is not auto-incremented.
         self.auto_increment = auto_increment
+        # The ID of the column in DMS.
         self.column_id = column_id
+        # The key type of the column. Valid values:
+        # - PRIMARY: Primary key.
+        # - UNIQUE: Unique key.
+        # - INDEX: Index column.
+        # - FOREIGN: Foreign key.
+        # If the column has multiple key attributes, the value is returned based on the preceding priority order.
         self.column_key_type = column_key_type
+        # The name of the column.
         self.column_name = column_name
+        # The data type of the column, including the length or precision of the type.
         self.column_type = column_type
+        # The column comment in the table creation statement.
         self.description = description
+        # The knowledge popularity level. A value of 0 indicates no popularity score. Values from 1 to 5 indicate popularity levels from low to high.
         self.hot_level = hot_level
+        # The knowledge level. This level is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
         self.level = level
+        # The knowledge status. Valid values:
+        # - to_completed: Pending completion.
+        # - to_verify: Pending verification.
+        # - verified: Verified.
+        # - verify_failed: Verification failed.
+        # - is_delete: Deleted.
+        # - unlocked: Unlocked.
+        # - locked: Locked.
         self.level_type = level_type
+        # Specifies whether the column allows null values. Valid values:
+        # - true: Null values are allowed.
+        # - false: Null values are not allowed.
         self.nullable = nullable
+        # Specifies whether the current user has plaintext access permissions for the column. Valid values:
+        # - true: Plaintext access is allowed.
+        # - false: Plaintext access is not allowed.
         self.plain = plain
+        # The ordinal position of the column in the table definition.
         self.position = position
+        # The security level of the column. Valid values:
+        # - UNKNOWN: Unknown.
+        # - INNER: Internal.
+        # - SENSITIVE: Sensitive.
+        # - CONFIDENTIAL: Confidential.
         self.security_level = security_level
+        # The ID of the table in DMS.
         self.table_id = table_id
+        # The Chinese business name of the column.
         self.title = title
+        # The sensitivity level identifier of the column configured by the tenant.
         self.user_sensitivity_level = user_sensitivity_level
 
     def validate(self):

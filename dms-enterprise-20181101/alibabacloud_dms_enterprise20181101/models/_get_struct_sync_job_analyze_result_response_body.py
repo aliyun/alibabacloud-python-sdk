@@ -20,9 +20,9 @@ class GetStructSyncJobAnalyzeResultResponseBody(DaraModel):
         self.error_code = error_code
         # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The analysis result of the schema synchronization task.
+        # The analysis results of the schema synchronization task.
         self.struct_sync_job_analyze_result = struct_sync_job_analyze_result
         # Indicates whether the request is successful.
         self.success = success
@@ -79,9 +79,9 @@ class GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResult(DaraMo
         result_list: List[main_models.GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultResultList] = None,
         summary_list: List[main_models.GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultSummaryList] = None,
     ):
-        # The details of the analysis results.
+        # The list of analysis result details.
         self.result_list = result_list
-        # The statistics on the analysis results.
+        # The list of summary results.
         self.summary_list = summary_list
 
     def validate(self):
@@ -133,13 +133,12 @@ class GetStructSyncJobAnalyzeResultResponseBodyStructSyncJobAnalyzeResultSummary
         compare_type: str = None,
         count: int = None,
     ):
-        # The type of the comparison. Valid values:
-        # 
-        # *   **CREATE_TABLE**: compares the created tables.
-        # *   **ALTER_TABLE**: compares the modified tables.
-        # *   **EQUAL_TABLE**: compares the identical tables.
-        # *   **PASS_TABLE**: compares the tables that are skipped during schema synchronization.
-        # *   **NOT_COMPARE**: does not compare tables.
+        # The comparison type. Valid values:
+        # - **CREATE_TABLE**: Create a table.
+        # - **ALTER_TABLE**: Modify a table.
+        # - **EQUAL_TABLE**: Identical tables.
+        # - **PASS_TABLE**: Skipped tables.
+        # - **NOT_COMPARE**: Tables to be analyzed.
         self.compare_type = compare_type
         # The number of tables.
         self.count = count

@@ -12,7 +12,7 @@ class CreateStandardGroupRequest(DaraModel):
         group_name: str = None,
         tid: int = None,
     ):
-        # The type of the database engine. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+        # The database engine type of the instance. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
         # 
         # This parameter is required.
         self.db_type = db_type
@@ -24,7 +24,7 @@ class CreateStandardGroupRequest(DaraModel):
         # 
         # This parameter is required.
         self.group_name = group_name
-        # The ID of the tenant.
+        # The tenant ID.
         self.tid = tid
 
     def validate(self):

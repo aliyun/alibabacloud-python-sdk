@@ -17,12 +17,17 @@ class SearchWorkspaceRolesResponseBody(DaraModel):
         success: bool = None,
         total_count: str = None,
     ):
+        # Indicates whether the workspace was deleted successfully.
         self.data = data
+        # The total number of workspaces that meet the specified conditions. This parameter is the same as TotalCount.
         self.max_results = max_results
+        # The next token.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
+        # The total number of entries returned for the request. This parameter is optional and is not returned by default.
         self.total_count = total_count
 
     def validate(self):
@@ -91,9 +96,15 @@ class SearchWorkspaceRolesResponseBodyData(DaraModel):
         role_source: str = None,
         role_source_name: str = None,
     ):
+        # The role ID.
+        # 
+        # > Required when the IdentityType parameter is set to ROLE.
         self.role_id = role_id
+        # The role name.
         self.role_name = role_name
+        # The source of the role.
         self.role_source = role_source
+        # The name of the source.
         self.role_source_name = role_source_name
 
     def validate(self):

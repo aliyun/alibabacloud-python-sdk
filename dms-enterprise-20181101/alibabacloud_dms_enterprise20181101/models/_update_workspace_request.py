@@ -12,11 +12,11 @@ class UpdateWorkspaceRequest(DaraModel):
         workspace_id: int = None,
         workspace_name: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request.
+        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions.
         self.client_token = client_token
         # The new description of the workspace.
         self.description = description
-        # The workspace ID.
+        # The ID of the workspace.
         # 
         # This parameter is required.
         self.workspace_id = workspace_id

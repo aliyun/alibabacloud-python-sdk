@@ -15,27 +15,25 @@ class ListDatabaseUserPermssionsRequest(DaraModel):
         tid: int = None,
         user_name: str = None,
     ):
-        # The ID of the database.
+        # The database ID.
         # 
         # This parameter is required.
         self.db_id = db_id
         # Specifies whether the database is a logical database.
         self.logic = logic
-        # The number of the page to return.
+        # The page number.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The type of the permission. Valid values:
-        # 
-        # *   DATABASE: permissions on databases
-        # *   TABLE: permissions on tables
-        # *   COLUMN: permissions on fields
+        # The permission type. Valid values:
+        # - DATABASE: database permissions.
+        # - TABLE: table permissions.
+        # - COLUMN: column permissions.
         # 
         # This parameter is required.
         self.perm_type = perm_type
-        # The ID of the tenant.
-        # 
-        # > : To view the ID of the tenant, log on to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+        # The tenant ID.
+        # > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
         # The nickname of the user.
         self.user_name = user_name

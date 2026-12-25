@@ -4,27 +4,26 @@ from __future__ import annotations
 
 from darabonba.model import DaraModel
 
-class ChatWithDesensitizeSSEResponseBody(DaraModel):
+class EditTableAssetInfoResponseBody(DaraModel):
     def __init__(
         self,
-        data: str = None,
+        data: bool = None,
         error_code: str = None,
         error_message: str = None,
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The paginated results of table assets.
         self.data = data
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_message = error_message
-        # Request ID.
+        # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):

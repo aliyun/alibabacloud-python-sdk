@@ -141,11 +141,21 @@ class DescribeDifyAttributeResponseBodyRoot(DaraModel):
         self,
         app_type: str = None,
         app_uuid: str = None,
+        backup_vswitch_id: str = None,
         billing_instance_id: str = None,
         charge_type: str = None,
+        db_manage_type: str = None,
+        db_resource_id: int = None,
+        db_resource_name: str = None,
+        db_resource_spec: str = None,
         dify_instance_id: str = None,
         dify_instance_name: str = None,
+        edition: str = None,
         expire_time: int = None,
+        kv_store_resource_id: int = None,
+        kv_store_resource_name: str = None,
+        kv_store_resource_spec: str = None,
+        major_version: str = None,
         region_id: str = None,
         replicas: str = None,
         resource_quota: str = None,
@@ -153,17 +163,30 @@ class DescribeDifyAttributeResponseBodyRoot(DaraModel):
         status: str = None,
         storage_type: str = None,
         v_switch_id: str = None,
+        vectordb_resource_id: int = None,
+        vectordb_resource_name: str = None,
+        vectordb_resource_spec: str = None,
         vpc_id: str = None,
         workspace_id: str = None,
         zone_id: str = None,
     ):
         self.app_type = app_type
         self.app_uuid = app_uuid
+        self.backup_vswitch_id = backup_vswitch_id
         self.billing_instance_id = billing_instance_id
         self.charge_type = charge_type
+        self.db_manage_type = db_manage_type
+        self.db_resource_id = db_resource_id
+        self.db_resource_name = db_resource_name
+        self.db_resource_spec = db_resource_spec
         self.dify_instance_id = dify_instance_id
         self.dify_instance_name = dify_instance_name
+        self.edition = edition
         self.expire_time = expire_time
+        self.kv_store_resource_id = kv_store_resource_id
+        self.kv_store_resource_name = kv_store_resource_name
+        self.kv_store_resource_spec = kv_store_resource_spec
+        self.major_version = major_version
         self.region_id = region_id
         self.replicas = replicas
         self.resource_quota = resource_quota
@@ -171,6 +194,9 @@ class DescribeDifyAttributeResponseBodyRoot(DaraModel):
         self.status = status
         self.storage_type = storage_type
         self.v_switch_id = v_switch_id
+        self.vectordb_resource_id = vectordb_resource_id
+        self.vectordb_resource_name = vectordb_resource_name
+        self.vectordb_resource_spec = vectordb_resource_spec
         self.vpc_id = vpc_id
         self.workspace_id = workspace_id
         self.zone_id = zone_id
@@ -189,11 +215,26 @@ class DescribeDifyAttributeResponseBodyRoot(DaraModel):
         if self.app_uuid is not None:
             result['AppUuid'] = self.app_uuid
 
+        if self.backup_vswitch_id is not None:
+            result['BackupVSwitchId'] = self.backup_vswitch_id
+
         if self.billing_instance_id is not None:
             result['BillingInstanceId'] = self.billing_instance_id
 
         if self.charge_type is not None:
             result['ChargeType'] = self.charge_type
+
+        if self.db_manage_type is not None:
+            result['DbManageType'] = self.db_manage_type
+
+        if self.db_resource_id is not None:
+            result['DbResourceId'] = self.db_resource_id
+
+        if self.db_resource_name is not None:
+            result['DbResourceName'] = self.db_resource_name
+
+        if self.db_resource_spec is not None:
+            result['DbResourceSpec'] = self.db_resource_spec
 
         if self.dify_instance_id is not None:
             result['DifyInstanceId'] = self.dify_instance_id
@@ -201,8 +242,23 @@ class DescribeDifyAttributeResponseBodyRoot(DaraModel):
         if self.dify_instance_name is not None:
             result['DifyInstanceName'] = self.dify_instance_name
 
+        if self.edition is not None:
+            result['Edition'] = self.edition
+
         if self.expire_time is not None:
             result['ExpireTime'] = self.expire_time
+
+        if self.kv_store_resource_id is not None:
+            result['KvStoreResourceId'] = self.kv_store_resource_id
+
+        if self.kv_store_resource_name is not None:
+            result['KvStoreResourceName'] = self.kv_store_resource_name
+
+        if self.kv_store_resource_spec is not None:
+            result['KvStoreResourceSpec'] = self.kv_store_resource_spec
+
+        if self.major_version is not None:
+            result['MajorVersion'] = self.major_version
 
         if self.region_id is not None:
             result['RegionId'] = self.region_id
@@ -225,6 +281,15 @@ class DescribeDifyAttributeResponseBodyRoot(DaraModel):
         if self.v_switch_id is not None:
             result['VSwitchId'] = self.v_switch_id
 
+        if self.vectordb_resource_id is not None:
+            result['VectordbResourceId'] = self.vectordb_resource_id
+
+        if self.vectordb_resource_name is not None:
+            result['VectordbResourceName'] = self.vectordb_resource_name
+
+        if self.vectordb_resource_spec is not None:
+            result['VectordbResourceSpec'] = self.vectordb_resource_spec
+
         if self.vpc_id is not None:
             result['VpcId'] = self.vpc_id
 
@@ -244,11 +309,26 @@ class DescribeDifyAttributeResponseBodyRoot(DaraModel):
         if m.get('AppUuid') is not None:
             self.app_uuid = m.get('AppUuid')
 
+        if m.get('BackupVSwitchId') is not None:
+            self.backup_vswitch_id = m.get('BackupVSwitchId')
+
         if m.get('BillingInstanceId') is not None:
             self.billing_instance_id = m.get('BillingInstanceId')
 
         if m.get('ChargeType') is not None:
             self.charge_type = m.get('ChargeType')
+
+        if m.get('DbManageType') is not None:
+            self.db_manage_type = m.get('DbManageType')
+
+        if m.get('DbResourceId') is not None:
+            self.db_resource_id = m.get('DbResourceId')
+
+        if m.get('DbResourceName') is not None:
+            self.db_resource_name = m.get('DbResourceName')
+
+        if m.get('DbResourceSpec') is not None:
+            self.db_resource_spec = m.get('DbResourceSpec')
 
         if m.get('DifyInstanceId') is not None:
             self.dify_instance_id = m.get('DifyInstanceId')
@@ -256,8 +336,23 @@ class DescribeDifyAttributeResponseBodyRoot(DaraModel):
         if m.get('DifyInstanceName') is not None:
             self.dify_instance_name = m.get('DifyInstanceName')
 
+        if m.get('Edition') is not None:
+            self.edition = m.get('Edition')
+
         if m.get('ExpireTime') is not None:
             self.expire_time = m.get('ExpireTime')
+
+        if m.get('KvStoreResourceId') is not None:
+            self.kv_store_resource_id = m.get('KvStoreResourceId')
+
+        if m.get('KvStoreResourceName') is not None:
+            self.kv_store_resource_name = m.get('KvStoreResourceName')
+
+        if m.get('KvStoreResourceSpec') is not None:
+            self.kv_store_resource_spec = m.get('KvStoreResourceSpec')
+
+        if m.get('MajorVersion') is not None:
+            self.major_version = m.get('MajorVersion')
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
@@ -279,6 +374,15 @@ class DescribeDifyAttributeResponseBodyRoot(DaraModel):
 
         if m.get('VSwitchId') is not None:
             self.v_switch_id = m.get('VSwitchId')
+
+        if m.get('VectordbResourceId') is not None:
+            self.vectordb_resource_id = m.get('VectordbResourceId')
+
+        if m.get('VectordbResourceName') is not None:
+            self.vectordb_resource_name = m.get('VectordbResourceName')
+
+        if m.get('VectordbResourceSpec') is not None:
+            self.vectordb_resource_spec = m.get('VectordbResourceSpec')
 
         if m.get('VpcId') is not None:
             self.vpc_id = m.get('VpcId')

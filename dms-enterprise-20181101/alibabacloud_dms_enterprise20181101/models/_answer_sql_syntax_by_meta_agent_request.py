@@ -11,11 +11,11 @@ class AnswerSqlSyntaxByMetaAgentRequest(DaraModel):
         model: str = None,
         query: str = None,
     ):
-        # The ID of the database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the ID.
+        # The ID of the database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the database ID.
         # 
         # This parameter is required.
         self.db_id = db_id
-        # The name of the selected model. You can use only Qwen series models.
+        # The name of the model to use. Only Qwen series models are supported.
         self.model = model
         # The syntax question.
         self.query = query

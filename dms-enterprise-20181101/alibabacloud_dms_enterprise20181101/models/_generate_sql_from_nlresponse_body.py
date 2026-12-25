@@ -16,10 +16,19 @@ class GenerateSqlFromNLResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The returned data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_message = error_message
+        # The request ID. You can use this ID to locate logs and troubleshoot issues.
         self.request_id = request_id
+        # Indicates whether the request was successful.
+        # 
+        # - **true**: The request was successful.
+        # 
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -78,11 +87,17 @@ class GenerateSqlFromNLResponseBodyData(DaraModel):
         tables: List[main_models.GenerateSqlFromNLResponseBodyDataTables] = None,
         thought: str = None,
     ):
+        # A list of knowledge items referenced during SQL generation.
         self.knowledge_references = knowledge_references
+        # The natural language question provided as input.
         self.question = question
+        # A list of similar SQL statements.
         self.similar_sql = similar_sql
+        # The generated SQL statement.
         self.sql = sql
+        # A list of tables used to generate the SQL statement.
         self.tables = tables
+        # The thought process used to generate the SQL statement.
         self.thought = thought
 
     def validate(self):
@@ -166,6 +181,7 @@ class GenerateSqlFromNLResponseBodyDataTables(DaraModel):
         self,
         table_name: str = None,
     ):
+        # The name of the table.
         self.table_name = table_name
 
     def validate(self):
@@ -196,9 +212,13 @@ class GenerateSqlFromNLResponseBodyDataSimilarSql(DaraModel):
         sql: str = None,
         thought: str = None,
     ):
+        # The natural language question.
         self.question = question
+        # The confidence score for the generated SQL statement, ranging from 0 to 1. A higher score indicates greater confidence.
         self.score = score
+        # A similar SQL statement.
         self.sql = sql
+        # The thought process used to generate the SQL statement.
         self.thought = thought
 
     def validate(self):
@@ -246,8 +266,11 @@ class GenerateSqlFromNLResponseBodyDataKnowledgeReferences(DaraModel):
         level: str = None,
         name: str = None,
     ):
+        # The content of the knowledge item.
         self.content = content
+        # The status of the knowledge item. Valid values include `to_complete`, `to_review`, `to_verify`, and `verified`.
         self.level = level
+        # The name of the knowledge item.
         self.name = name
 
     def validate(self):

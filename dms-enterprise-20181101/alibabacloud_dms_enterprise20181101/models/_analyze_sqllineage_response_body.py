@@ -16,18 +16,18 @@ class AnalyzeSQLLineageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code returned.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message returned if the request fails.
         self.error_message = error_message
-        # Returned data set of SQL lineage.
+        # The result set of the SQL lineage relationships.
         self.lineage_result = lineage_result
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -82,9 +82,9 @@ class AnalyzeSQLLineageResponseBodyLineageResult(DaraModel):
         lineages: List[main_models.AnalyzeSQLLineageResponseBodyLineageResultLineages] = None,
         object_metadata: List[main_models.AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata] = None,
     ):
-        # The details about the lineage.
+        # The list of lineage relationship details.
         self.lineages = lineages
-        # The table and field metadata information.
+        # The metadata information of tables and fields.
         self.object_metadata = object_metadata
 
     def validate(self):
@@ -138,20 +138,18 @@ class AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata(DaraModel):
         source: str = None,
         type: str = None,
     ):
-        # The fields in the metatable.
+        # The list of fields.
         self.fields = fields
-        # The object name.
+        # The name of the object.
         self.name = name
-        # The source of metadata. Valid values:
-        # 
-        # *   **DDL**: The metadata comes from parsed SQL statements or definition of databases and tables collected by DMS.
-        # *   **LINEAGE**: The metadata comes from lineage analysis results.
+        # The source from which the metadata is obtained. Valid values:
+        # - **DDL**: The metadata definitions of databases and tables parsed from SQL statements or collected by DMS.
+        # - **LINEAGE**: The results parsed from lineage analysis.
         self.source = source
         # The object type. Valid values:
-        # 
-        # *   **TABLE**
-        # *   **VIEW**
-        # *   **TMP_TABLE**
+        # - **TABLE**: Table.
+        # - **VIEW**: View.
+        # - **TMP_TABLE**: Temporary table.
         self.type = type
 
     def validate(self):
@@ -237,22 +235,21 @@ class AnalyzeSQLLineageResponseBodyLineageResultLineages(DaraModel):
         process_detail: main_models.AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail = None,
         src: str = None,
     ):
-        # The target.
+        # The destination.
         self.dst = dst
-        # The type of the lineage. Valid values:
-        # 
-        # *   **FIELD_DEPEND_FIELD**: Fields depend on fields.
-        # *   **TABLE_DEPEND_TABLE**: Tables depend on tables.
-        # *   **FIELD_INFLU_TABLE**: Fields influence tables.
-        # *   **FIELD_INFLU_FIELD**: Fields influence fields.
-        # *   **FIELD_INFLU_TABLE**: Tables influence fields.
-        # *   **FIELD_JOIN_FIELD**: Fields are associated with fields.
+        # The type of the lineage relationship. Valid values:
+        # - **FIELD_DEPEND_FIELD**: Field-to-field dependency.
+        # - **TABLE_DEPEND_TABLE**: Table-to-table dependency.
+        # - **FIELD_INFLU_TABLE**: Field-to-table impact.
+        # - **FIELD_INFLU_FIELD**: Field-to-field impact.
+        # - **TABLE_INFLU_FIELD**: Table-to-field impact.
+        # - **FIELD_JOIN_FIELD**: Field-to-field join.
         self.lineage_type = lineage_type
-        # The operation type of the SQL statement in which the data lineage is generated. For example, if the operation type is SELECT, the data lineage is generated from a SELECT statement.
+        # The operation type, which indicates the location where the lineage is generated. For example, if the operation type is SELECT, it indicates that the lineage relationship originates from a SELECT statement.
         # 
-        # >  This field is an extended field which has no practical use.
+        # > This field is an extended field and is not currently used.
         self.oper_type = oper_type
-        # The handling details. This parameter is returned only when LineageType is FIELD_DEPEND_FIELD.
+        # The processing details. This parameter is available only for field-to-field dependencies (FIELD_DEPEND_FIELD).
         self.process_detail = process_detail
         # The source.
         self.src = src
@@ -309,12 +306,11 @@ class AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail(DaraModel)
         cal_way: str = None,
         code: str = None,
     ):
-        # The calculating method. Valid values:
-        # 
-        # *   **DIRECT**: No function or expression is used.
-        # *   **EXPR**: A function or expression is used.
+        # The calculation method. Valid values:
+        # - **DIRECT**: No function or expression is used for processing.
+        # - **EXPR**: A function or expression is used for processing.
         self.cal_way = cal_way
-        # The SQL code snippet for field processing.
+        # The SQL snippet for field processing.
         self.code = code
 
     def validate(self):

@@ -14,13 +14,13 @@ class UpdateTaskFlowConstantsRequest(DaraModel):
         dag_id: int = None,
         tid: int = None,
     ):
-        # The constants for the task flow.
+        # The constant list of the task flow.
         self.dag_constants = dag_constants
-        # The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+        # The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.dag_id = dag_id
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
         self.tid = tid
 
     def validate(self):
@@ -69,9 +69,9 @@ class UpdateTaskFlowConstantsRequestDagConstants(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key name of a constant for the task flow.
+        # The key name of the task flow constant.
         self.key = key
-        # The key value of a constant for the task flow.
+        # The key value of the task flow constant.
         self.value = value
 
     def validate(self):

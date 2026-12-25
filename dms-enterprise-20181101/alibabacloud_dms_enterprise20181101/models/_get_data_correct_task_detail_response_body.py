@@ -14,13 +14,13 @@ class GetDataCorrectTaskDetailResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the data change task.
+        # The execution details of the change task.
         self.data_correct_task_detail = data_correct_task_detail
-        # The error code returned if the request failed.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the request was successful.
         self.success = success
@@ -79,22 +79,21 @@ class GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail(DaraModel):
         dbtask_group_id: int = None,
         job_status: str = None,
     ):
-        # The number of rows affected by the SQL statement.
+        # The number of affected rows.
         self.actual_affect_rows = actual_affect_rows
         # The time when the task was created.
         self.create_time = create_time
         # The ID of the SQL task group.
         self.dbtask_group_id = dbtask_group_id
-        # The state of the SQL task. Valid values:
-        # 
-        # *   **INIT**: The SQL task was initialized.
-        # *   **PENDING**: The SQL task waited to be run.
-        # *   **BE_SCHEDULED**: The SQL task waited to be scheduled.
-        # *   **FAIL**: The SQL task failed.
-        # *   **SUCCESS**: The SQL task was successful.
-        # *   **PAUSE**: The SQL task was paused.
-        # *   **DELETE**: The SQL task was deleted.
-        # *   **RUNNING**: The SQL task was being run.
+        # The status of the SQL task. Valid values:
+        # - **INIT**: The task is initialized.
+        # - **PENDING**: The task is waiting to be fetched.
+        # - **BE_SCHEDULED**: The task is waiting to be scheduled.
+        # - **FAIL**: The task failed.
+        # - **SUCCESS**: The task succeeded.
+        # - **PAUSE**: The task is paused.
+        # - **DELETE**: The task is deleted.
+        # - **RUNNING**: The task is running.
         self.job_status = job_status
 
     def validate(self):

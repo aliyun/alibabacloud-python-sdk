@@ -18,22 +18,23 @@ class ListDataLakeFunctionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code that is returned if the request failed.
+        # The error code that is returned if the call fails.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message that is returned if the call fails.
         self.error_message = error_message
-        # The information about functions.
+        # A list of functions.
         self.function_list = function_list
-        # The number of records per page.
+        # The number of entries per page.
         self.max_results = max_results
-        # The token that determines the start point of the next query.
+        # The token to use to retrieve the next page of results. This parameter is not returned if no more results are available.
         self.next_token = next_token
-        # The request ID. You can use the ID to query logs and troubleshoot issues.
+        # The request ID. Use it to locate logs and troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **true**: The request was successful.
+        # 
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):

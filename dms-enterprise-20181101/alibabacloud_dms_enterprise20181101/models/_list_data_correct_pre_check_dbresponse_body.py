@@ -16,13 +16,13 @@ class ListDataCorrectPreCheckDBResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code returned.
+        # The error code.
         self.error_code = error_code
-        # The error message returned.
+        # The error message.
         self.error_message = error_message
-        # The information about the databases that are involved in the precheck.
+        # The list of database information in the precheck phase.
         self.pre_check_dblist = pre_check_dblist
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -86,9 +86,9 @@ class ListDataCorrectPreCheckDBResponseBodyPreCheckDBList(DaraModel):
         search_name: str = None,
         sql_num: int = None,
     ):
-        # The ID of the database.
+        # The database ID.
         self.db_id = db_id
-        # The name of the database.
+        # The database name.
         self.search_name = search_name
         # The number of SQL statements.
         self.sql_num = sql_num

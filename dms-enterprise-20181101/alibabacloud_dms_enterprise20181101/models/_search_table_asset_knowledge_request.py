@@ -14,12 +14,20 @@ class SearchTableAssetKnowledgeRequest(DaraModel):
         size: int = None,
         table_name: str = None,
     ):
+        # The ID of the database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the ID.
+        # 
         # This parameter is required.
         self.db_id = db_id
+        # The pagination offset. Default value: 0.
         self.offset = offset
+        # The search keyword used for fuzzy matching of knowledge content.
         self.search_key = search_key
+        # The filter for the knowledge display type. Valid values include TABLE, COLUMN, SQL, and SEG. If you leave this parameter empty, all types are queried.
         self.show_type = show_type
+        # The number of entries to return on each page. Default value: 20.
         self.size = size
+        # The name of the table.
+        # 
         # This parameter is required.
         self.table_name = table_name
 

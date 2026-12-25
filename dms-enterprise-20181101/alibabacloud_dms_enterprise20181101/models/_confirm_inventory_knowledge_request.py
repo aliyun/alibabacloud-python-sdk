@@ -11,10 +11,16 @@ class ConfirmInventoryKnowledgeRequest(DaraModel):
         job_id: int = None,
         knowledge_type: str = None,
     ):
+        # The ID of the knowledge entity.
+        # 
         # This parameter is required.
         self.entity_id = entity_id
+        # The ID of the inventory task.
+        # 
         # This parameter is required.
         self.job_id = job_id
+        # The knowledge type. Valid values: TABLE, COLUMN, DB, DMS_SQL, DMS_SEG, INCLUDE_SQL, ASSET_DOMAIN_TREE, META_LINEAGE, META_TERM, and DATA_STANDARD.
+        # 
         # This parameter is required.
         self.knowledge_type = knowledge_type
 

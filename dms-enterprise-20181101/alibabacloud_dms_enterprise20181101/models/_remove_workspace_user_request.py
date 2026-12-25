@@ -10,8 +10,12 @@ class RemoveWorkspaceUserRequest(DaraModel):
         dms_user_ids: str = None,
         workspace_id: str = None,
     ):
+        # The IDs of the DMS users.
+        # 
         # This parameter is required.
         self.dms_user_ids = dms_user_ids
+        # The ID of the workspace.
+        # 
         # This parameter is required.
         self.workspace_id = workspace_id
 

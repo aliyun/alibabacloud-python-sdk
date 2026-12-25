@@ -13,21 +13,20 @@ class TryRunTaskFlowResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code that is returned if the request failed. Value values:
+        # The error code. Valid values:
         # 
-        # *   If the request was successful, the **ErrorCode** parameter is not returned.
-        # *   If the request failed, **ErrorCode** is returned. For more information, see the **Error codes** section in this topic.
+        # - If the request is successful, the **ErrorCode** parameter is not returned.
+        # - If the request fails, the **ErrorCode** parameter is returned. For more information, see the **Error codes** section of this topic.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message returned if the request fails.
         self.error_message = error_message
-        # The instance ID of the order.
+        # The instance ID of the sale order.
         self.instance_id = instance_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   true: The request was successful.
-        # *   false: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):

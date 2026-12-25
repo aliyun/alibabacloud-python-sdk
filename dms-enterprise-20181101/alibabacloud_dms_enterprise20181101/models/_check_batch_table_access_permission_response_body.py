@@ -17,14 +17,13 @@ class CheckBatchTableAccessPermissionResponseBody(DaraModel):
     ):
         # The dataset.
         self.data = data
-        # Error code.
+        # The error code.
         self.error_code = error_code
-        # ID of the request.
+        # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):
@@ -80,12 +79,13 @@ class CheckBatchTableAccessPermissionResponseBodyData(DaraModel):
         success: str = None,
         table_name: str = None,
     ):
-        # The error message that is returned if the request failed.
+        # The error message returned when the call fails.
         self.error_message = error_message
-        # *   **true**: Permission granted
-        # *   **false**: Permissions denied
+        # Indicates whether the user has the permission. Valid values:
+        # - **true**: The user has the permission.
+        # - **false**: The user does not have the permission.
         self.success = success
-        # The name of the table.
+        # The table name.
         self.table_name = table_name
 
     def validate(self):

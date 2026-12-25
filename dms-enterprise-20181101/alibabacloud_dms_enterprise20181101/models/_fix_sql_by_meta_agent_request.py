@@ -13,17 +13,17 @@ class FixSqlByMetaAgentRequest(DaraModel):
         query: str = None,
         sql: str = None,
     ):
-        # The ID of the database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the ID.
+        # The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the database ID.
         # 
         # This parameter is required.
         self.db_id = db_id
         # The error message.
         self.error = error
-        # The name of the selected model. You can use only Qwen series models.
+        # The name of the selected model. Only Qwen series models are supported.
         self.model = model
         # The remarks.
         self.query = query
-        # The SQL statement that reports the error.
+        # The SQL statement that contains errors.
         # 
         # This parameter is required.
         self.sql = sql

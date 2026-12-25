@@ -19,18 +19,18 @@ class GetAuthorityTemplateResponseBody(DaraModel):
     ):
         # The details of the permission template.
         self.authority_template_view = authority_template_view
-        # The error code returned if the request failed.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message.
         self.error_message = error_message
         # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
         # The ID of the tenant.
+        # > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):
@@ -98,9 +98,9 @@ class GetAuthorityTemplateResponseBodyAuthorityTemplateView(DaraModel):
         self.authority_template_item_list = authority_template_item_list
         # The time when the permission template was created. The time is in the yyyy-MM-DD HH:mm:ss format.
         self.create_time = create_time
-        # The ID of the user who created the permission template.
+        # The ID of the creator of the permission template.
         self.creator_id = creator_id
-        # The description of the permission template.
+        # The description of the template.
         self.description = description
         # The name of the permission template.
         self.name = name

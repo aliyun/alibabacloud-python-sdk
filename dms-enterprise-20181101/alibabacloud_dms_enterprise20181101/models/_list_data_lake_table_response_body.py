@@ -18,22 +18,21 @@ class ListDataLakeTableResponseBody(DaraModel):
         success: bool = None,
         table_list: List[main_models.DLTable] = None,
     ):
-        # The error code that is returned if the request failed.
+        # The error code returned when a request exception occurs.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message returned when the call fails.
         self.error_message = error_message
-        # The number of records per page.
+        # The number of entries per page.
         self.max_results = max_results
-        # The information about the token.
+        # The token information.
         self.next_token = next_token
-        # The request ID. You can use the request ID to locate logs and troubleshoot issues.
+        # The request ID, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
-        # The details of the tables.
+        # The list of table details.
         self.table_list = table_list
 
     def validate(self):

@@ -14,18 +14,17 @@ class GetLhSpaceByNameResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code returned if the request fails.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request fails.
+        # The error message.
         self.error_message = error_message
-        # The workspace for data warehouse development.
+        # The data warehouse development project workspace.
         self.lakehouse_space = lakehouse_space
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful. Valid values:
-        # 
-        # *   **true**: The request is successful.
-        # *   **false**: The request fails.
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):
@@ -89,39 +88,35 @@ class GetLhSpaceByNameResponseBodyLakehouseSpace(DaraModel):
         space_name: str = None,
         tenant_id: str = None,
     ):
-        # The ID of the user who creates the workspace.
+        # The user ID of the project workspace creator.
         self.creator_id = creator_id
-        # The description of the workspace.
+        # The description of the project workspace.
         self.description = description
-        # The ID of the development database.
+        # The database ID of the development database.
         self.dev_db_id = dev_db_id
-        # The type of the database. Valid values:
-        # 
-        # *   **14**: AnalyticDB for MySQL
-        # *   **18**: AnalyticDB for PostgreSQL
+        # The database type. Currently, only the following types are supported:
+        # - **14**: AnalyticDB for MySQL
+        # - **18**: AnalyticDB for PostgreSQL
         self.dw_db_type = dw_db_type
-        # The ID of the workspace.
+        # The ID of the project workspace.
         self.id = id
-        # Indicates whether the workspace is deleted. Valid values:
-        # 
-        # *   **true**: The workspace is deleted.
-        # *   **false**: The workspace is not deleted.
+        # Indicates whether the project workspace is deleted. Valid values:
+        # - **true**: The project workspace is deleted.
+        # - **false**: The project workspace is not deleted.
         self.is_deleted = is_deleted
-        # The mode in which the workspace runs. Valid values:
-        # 
-        # *   **0**: basic mode
-        # *   **1**: standard mode
+        # The mode of the project workspace. Valid values:
+        # - **0**: simple mode
+        # - **1**: standard mode
         self.mode = mode
-        # The ID of the production database.
+        # The database ID of the production database.
         self.prod_db_id = prod_db_id
-        # The configuration of the workspace. Valid values:
-        # 
-        # *   **skipManualRunCheck**: No security rule check is required in the trial run phase.
-        # *   **skipPublishApprove**: No approval is required for publishing and O\\&M.
+        # The project workspace configuration. The following configuration items are supported:
+        # - **skipManualRunCheck**: Skips security rule checks for trial runs.
+        # - **skipPublishApprove**: Skips approval for publishing and O&M operations.
         self.space_config = space_config
-        # The name of the workspace.
+        # The name of the project workspace.
         self.space_name = space_name
-        # The ID of the tenant to which the workspace belongs.
+        # The tenant ID of the project workspace.
         self.tenant_id = tenant_id
 
     def validate(self):

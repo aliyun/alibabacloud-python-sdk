@@ -15,14 +15,23 @@ class SimplyAddInstanceRequest(DaraModel):
         port: int = None,
         real_login_user_uid: str = None,
     ):
+        # The database password.
+        # 
         # This parameter is required.
         self.database_password = database_password
+        # The database username.
+        # 
         # This parameter is required.
         self.database_user = database_user
+        # The database endpoint.
         self.host = host
+        # The ID of the Alibaba Cloud instance resource.
         self.instance_id = instance_id
+        # The region where the instance is located.
         self.instance_region = instance_region
+        # The connection port of the instance.
         self.port = port
+        # The UID of the Alibaba Cloud account of the user who actually calls the API operation.
         self.real_login_user_uid = real_login_user_uid
 
     def validate(self):

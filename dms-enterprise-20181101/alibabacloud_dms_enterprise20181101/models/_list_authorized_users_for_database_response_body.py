@@ -13,9 +13,9 @@ class ListAuthorizedUsersForDatabaseResponseBody(DaraModel):
         request_id: str = None,
         users: List[main_models.ListAuthorizedUsersForDatabaseResponseBodyUsers] = None,
     ):
-        # The request ID. You can use the ID to locate logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The list of users that have permissions on the specified instance.
+        # The list of users who have permissions.
         self.users = users
 
     def validate(self):
@@ -59,9 +59,9 @@ class ListAuthorizedUsersForDatabaseResponseBodyUsers(DaraModel):
         user_id: str = None,
         user_nick_name: str = None,
     ):
-        # The UID of the user\\"s Alibaba Cloud account.
+        # The UID of the Alibaba Cloud account to which the user belongs.
         self.uid = uid
-        # The user IDs.
+        # The ID of the user.
         self.user_id = user_id
         # The nickname of the user.
         self.user_nick_name = user_nick_name

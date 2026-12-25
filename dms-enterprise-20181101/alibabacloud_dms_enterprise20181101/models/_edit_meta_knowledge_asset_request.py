@@ -13,21 +13,21 @@ class EditMetaKnowledgeAssetRequest(DaraModel):
         table_name: str = None,
         table_schema_name: str = None,
     ):
-        # Business knowledge content edited by users.
+        # The business knowledge content edited by the user.
         # 
         # This parameter is required.
         self.asset_description = asset_description
-        # The name of the field. This parameter is used when the edited content is a field.
+        # The column name. This parameter is used when the content to be edited is a column.
         self.column_name = column_name
-        # The ID of the physical database. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID.
+        # The physical database ID. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain this value.
         # 
         # This parameter is required.
         self.db_id = db_id
-        # The name of the table.
+        # The table name.
         # 
         # This parameter is required.
         self.table_name = table_name
-        # The schema name of the table, which is required only for SQL Server instances.
+        # The table schema name. This parameter is passed as the schema name only for SQL Server.
         self.table_schema_name = table_schema_name
 
     def validate(self):

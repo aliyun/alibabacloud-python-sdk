@@ -18,16 +18,15 @@ class GetUserResponseBody(DaraModel):
     ):
         # The error code.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request fails.
+        # Specifies whether the request is successful. Valid values:
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
-        # The information about the user.
+        # The user information.
         self.user = user
 
     def validate(self):
@@ -98,78 +97,63 @@ class GetUserResponseBodyUser(DaraModel):
         user_id: str = None,
         webhook: str = None,
     ):
-        # The number of queries that are performed on the current day.
+        # The number of queries on the current day.
         self.cur_execute_count = cur_execute_count
-        # The number of rows that are queried on the current day.
+        # The number of queried rows on the current day.
         self.cur_result_count = cur_result_count
-        # The DingTalk chatbot URL that is used to receive notifications.
+        # The DingTalk chatbot used to receive message notifications.
         # 
-        # > 
-        # 
-        # *   The system returns this parameter if the user has set a DingTalk chatbot URL in the console. To set a DingTalk chatbot URL in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to **Notice**.
-        # 
-        # *   The system does not return this parameter if the user has not set a DingTalk chatbot URL.
+        # > - If you have configured a DingTalk chatbot in the **Notification** settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.
+        # > - If you have not configured a DingTalk chatbot, this parameter is not returned.
         self.ding_robot = ding_robot
-        # The email address that is used to receive notifications.
+        # The email address used to receive message notifications.
         # 
-        # > 
-        # 
-        # *   The system returns this parameter if the user has set an email address in the console. To set an email address in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to **Notice**.
-        # 
-        # *   The system does not return this parameter if the user has not set an email address.
+        # > - If you have configured an email address in the **Notification** settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.
+        # > - If you have not configured an email address, this parameter is not returned.
         self.email = email
-        # The last point in time when the user logged on to the console.
+        # The time when the user last logged on to the console.
         self.last_login_time = last_login_time
-        # The maximum number of queries that can be performed on the current day.
+        # The maximum number of queries on the current day.
         self.max_execute_count = max_execute_count
-        # The maximum number of rows that can be queried on the current day.
+        # The maximum number of queried rows on the current day.
         self.max_result_count = max_result_count
-        # The mobile number of the user.
+        # The mobile phone number of the user.
         # 
-        # > 
-        # 
-        # *   The system returns this parameter if the user has set a mobile phone number in the console. To set a mobile phone number in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to **Notice**.
-        # 
-        # *   The system does not return this parameter if the user has not set a mobile phone number.
+        # > - If you have configured a mobile phone number in the **Notification** settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.
+        # > - If you have not configured a mobile phone number, this parameter is not returned.
         self.mobile = mobile
         # The nickname of the user.
         self.nick_name = nick_name
-        # The notification method. The system returns one or more values. Valid values:
+        # The notification methods. Multiple values may be returned. Valid values:
         # 
-        # *   **SMS**: text message
-        # *   **EMAIL**: email.
-        # *   **DINGDING**: DingTalk.
-        # *   **DINGROBOT**: DingTalk chatbot.
-        # *   **WEBHOOK**: webhook.
+        # - **SMS**: text message
+        # - **EMAIL**: email
+        # - **DINGDING**: DingTalk
+        # - **DINGROBOT**: DingTalk chatbot
+        # - **WEBHOOK**: webhook
         self.notification_mode = notification_mode
-        # The UID of the Alibaba Cloud account of the user.
-        # 
-        # > An Alibaba Cloud account can contain one or more RAM users.
+        # The UID of the Alibaba Cloud account.
+        # > A single Alibaba Cloud account UID can contain multiple RAM user UIDs.
         self.parent_uid = parent_uid
         self.role_id_list = role_id_list
         self.role_name_list = role_name_list
-        # The signature method that is used to secure connections when a webhook URL is used. Valid values:
-        # 
-        # *   **NONE**: no signature.
-        # *   **HMAC_SHA1**: HMAC_SHA1.
+        # The signature method for the webhook. Valid values:
+        # - **NONE**: no signature
+        # - **HMAC_SHA1**: HMAC_SHA1
         self.signature_method = signature_method
-        # The status of the user. Valid values:
-        # 
-        # *   **NORMAL**: The user is normal.
-        # *   **DISABLE**: The user is disabled.
-        # *   **DELETE**: The user is deleted.
+        # The user state. Valid values:
+        # - **NORMAL**: normal
+        # - **DISABLE**: disabled
+        # - **DELETE**: deleted
         self.state = state
-        # The UID of the user.
+        # The UID of the target user.
         self.uid = uid
-        # The ID of the user.
+        # The user ID.
         self.user_id = user_id
-        # The webhook URL that is used to receive notifications.
+        # The webhook used to receive message notifications.
         # 
-        # > 
-        # 
-        # *   If the user has set a webhook URL, DMS sends notifications to the specified URL.
-        # 
-        # *   The system does not return this parameter if the user has not set a webhook URL.
+        # > - If you have configured a webhook, the system sends message notifications to the specified URL when notifications are generated in DMS.
+        # > - If you have not configured a webhook, this parameter is not returned.
         self.webhook = webhook
 
     def validate(self):

@@ -13,9 +13,9 @@ class GrantTemplateAuthorityRequest(DaraModel):
         tid: int = None,
         user_ids: str = None,
     ):
-        # The reason why you want to grant permissions on resources to the users by using the permission template.
+        # The reason for granting the permission template to the users.
         self.comment = comment
-        # The time when the permission expires. Specify the time in the yyyy-MM-DD HH:mm:ss format.
+        # The expiration time of the permissions. Specify the time in the yyyy-MM-DD HH:mm:ss format.
         # 
         # This parameter is required.
         self.expire_date = expire_date
@@ -23,9 +23,9 @@ class GrantTemplateAuthorityRequest(DaraModel):
         # 
         # This parameter is required.
         self.template_id = template_id
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
         self.tid = tid
-        # The IDs of users to which you want to grant permissions on resources by using the permission template.
+        # The IDs of the users to whom you want to grant the template permissions.
         # 
         # This parameter is required.
         self.user_ids = user_ids

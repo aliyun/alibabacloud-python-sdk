@@ -14,27 +14,24 @@ class ListAuthorizedUsersForDatabaseRequest(DaraModel):
         search_key: str = None,
         tid: int = None,
     ):
-        # The database ID. The database can be a physical database or a logical database.
-        # 
-        # *   To query the ID of a physical database, call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
-        # *   To query the ID of a logical database, call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
+        # The database ID. Databases are classified into physical and logical databases:
+        # - Physical database ID: Call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
+        # - Logical database ID: Call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
         # 
         # This parameter is required.
         self.db_id = db_id
         # Specifies whether the database is a logical database. Valid values:
-        # 
-        # *   **true.**: The database is a logical database
-        # *   **false**: The database is a physical database.
+        # - **true**: The database is a logical database.
+        # - **false**: The database is a physical database.
         self.logic = logic
         # The page number.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The keyword that is used for the search.
+        # The search keyword.
         self.search_key = search_key
-        # The ID of the tenant.
-        # 
-        # > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # The tenant ID.
+        # > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):

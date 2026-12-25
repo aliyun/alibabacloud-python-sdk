@@ -19,16 +19,33 @@ class KnowledgeJobInfoVO(DaraModel):
         supplement: str = None,
         table_cnt: int = None,
     ):
+        # The creation time of the task. The format is yyyy-MM-dd HH:mm:ss.
         self.create_time = create_time
+        # The creator of the task.
         self.creator = creator
+        # The description of the task provided when the task is created.
         self.description = description
+        # The end time of the task. The format is yyyy-MM-dd HH:mm:ss.
         self.end_time = end_time
+        # The ID of the knowledge inventory task.
         self.job_id = job_id
+        # The number of knowledge items inventoried in the task, which is the sum of the counts of all knowledge types.
         self.knowledge_cnt = knowledge_cnt
+        # The execution progress of the task, in percentage. It is calculated as the average progress of all subtasks. If there are no subtasks, the value is 0.
         self.progress = progress
+        # The task number for display. If the task ID is less than 1000, it is padded to four digits. For example, if the task ID is 1, TASK_0001 is displayed.
         self.show_job_id = show_job_id
+        # The status of the knowledge inventory task. Valid values:
+        # - INIT: The task is created.
+        # - RUNNING: The task is running.
+        # - INTERCEPT: The task is interrupted.
+        # - FAILED: The task failed.
+        # - OVER: The task is terminated.
+        # - SUCCESS: The task succeeded.
         self.status = status
+        # The supplementary information provided when the task is created.
         self.supplement = supplement
+        # The number of tables involved in the task.
         self.table_cnt = table_cnt
 
     def validate(self):

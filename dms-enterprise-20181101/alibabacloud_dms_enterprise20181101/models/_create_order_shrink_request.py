@@ -9,30 +9,34 @@ class CreateOrderShrinkRequest(DaraModel):
         self,
         attachment_key: str = None,
         comment: str = None,
+        parent_id: int = None,
         plugin_param_shrink: str = None,
         plugin_type: str = None,
         real_login_user_uid: str = None,
         related_user_list: str = None,
         tid: int = None,
     ):
-        # The key of an attachment that is returned after the attachment is uploaded. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to query the key of the attachment.
+        # The key of the attachment returned after the attachment is uploaded. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
         self.attachment_key = attachment_key
-        # The description of the ticket to be created.
+        # The description of the ticket.
         # 
         # This parameter is required.
         self.comment = comment
-        # The ticket creation parameter. The value is a JSON string. The value of this parameter differs based on the type of the ticket. For more information, see the **PluginParam parameter** section in this topic.
+        # The ID of the associated parent ticket.
+        self.parent_id = parent_id
+        # The parameters for creating the ticket, in JSON format. The parameter settings vary by ticket type. For more information, see **Supplementary description of PluginParam** below the table.
         # 
         # This parameter is required.
         self.plugin_param_shrink = plugin_param_shrink
-        # The type of the ticket. For more information, see [PluginType parameter](https://help.aliyun.com/document_detail/429109.html).
+        # The ticket type. For valid values, see [PluginType parameter description](https://help.aliyun.com/document_detail/429109.html).
         # 
         # This parameter is required.
         self.plugin_type = plugin_type
+        # The UID of the Alibaba Cloud account of the user who actually calls the API operation.
         self.real_login_user_uid = real_login_user_uid
-        # The IDs of the stakeholders that are involved in the ticket. Separate multiple IDs with commas (,).
+        # The list of user IDs of the stakeholders for the ticket. Separate multiple user IDs with commas (,).
         self.related_user_list = related_user_list
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
         self.tid = tid
 
     def validate(self):
@@ -48,6 +52,9 @@ class CreateOrderShrinkRequest(DaraModel):
 
         if self.comment is not None:
             result['Comment'] = self.comment
+
+        if self.parent_id is not None:
+            result['ParentId'] = self.parent_id
 
         if self.plugin_param_shrink is not None:
             result['PluginParam'] = self.plugin_param_shrink
@@ -73,6 +80,9 @@ class CreateOrderShrinkRequest(DaraModel):
 
         if m.get('Comment') is not None:
             self.comment = m.get('Comment')
+
+        if m.get('ParentId') is not None:
+            self.parent_id = m.get('ParentId')
 
         if m.get('PluginParam') is not None:
             self.plugin_param_shrink = m.get('PluginParam')

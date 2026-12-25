@@ -1,3 +1,55 @@
+2026-12-25 Version: 4.0.0
+- Support API AssetAnswerSSE.
+- Support API AsyncExportInventoryAsset.
+- Support API AsyncExportInventoryKnowledge.
+- Support API ClearCategoryMountedTables.
+- Support API CloneStandardGroup.
+- Support API CreateForecastAgent.
+- Support API CreateWorkFlowNode.
+- Support API CreateWorkFlowTemplate.
+- Support API DescribeForecastAgent.
+- Support API DescribeInventoryFileUploadSignature.
+- Support API EditTableAssetInfo.
+- Support API ExportInventoryAsset.
+- Support API ExportInventoryKnowledge.
+- Support API GetForecastAgentInstance.
+- Support API GetInventoryExportTaskStatus.
+- Support API GetMetaAgentTrialPurchaseStatus.
+- Support API ListAssetCategories.
+- Support API ListCategoryMountedTables.
+- Support API MountTableToCategory.
+- Support API SearchTenantTableKnowledge.
+- Support API SetForecastAgentInstance.
+- Support API TagMetaAsset.
+- Support API TestInstanceConnection.
+- Support API UpdateOnlineDDLParams.
+- Support API UpdateWorkFlowNode.
+- Support API UpdateWorkFlowTemplate.
+- Delete API ChatWithDesensitize.
+- Delete API ChatWithDesensitizeSSE.
+- Update API AddInstance: add request parameters LoginType.
+- Update API CreateDifyInstance: add request parameters DbManageType.
+- Update API CreateDifyInstance: add request parameters DbResourceQuota.
+- Update API CreateDifyInstance: add response parameters Body.Data.DbManageType.
+- Update API CreateDifyInstance: add response parameters Body.Data.DbResourceQuota.
+- Update API CreateOrder: add request parameters ParentId.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.BackupVSwitchId.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.DbManageType.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.DbResourceId.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.DbResourceName.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.DbResourceSpec.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.Edition.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.KvStoreResourceId.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.KvStoreResourceName.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.KvStoreResourceSpec.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.MajorVersion.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.VectordbResourceId.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.VectordbResourceName.
+- Update API DescribeDifyAttribute: add response parameters Body.Root.VectordbResourceSpec.
+- Update API ListInstances: add request parameters SellTrust.
+- Update API ListInstances: add response parameters Body.InstanceList.$.UseSsl.
+
+
 2026-05-26 Version: 3.0.0
 - Support API ListInventoryJobs.
 - Support API SearchInventoryAsset.

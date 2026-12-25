@@ -9,6 +9,8 @@ class CheckInventoryJobRequest(DaraModel):
         self,
         job_id: int = None,
     ):
+        # The ID of the inventory task.
+        # 
         # This parameter is required.
         self.job_id = job_id
 

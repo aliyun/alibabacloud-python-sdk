@@ -29,26 +29,56 @@ class TableKnowledgeVO(DaraModel):
         table_name: str = None,
         title: str = None,
     ):
+        # The creation time of the business knowledge. The format is yyyy-MM-dd HH:mm:ss.
         self.asset_created_gmt = asset_created_gmt
+        # The business knowledge content of the table.
         self.asset_description = asset_description
+        # The last modification time of the business knowledge. The format is yyyy-MM-dd HH:mm:ss.
         self.asset_modified_gmt = asset_modified_gmt
+        # The database ID in DMS.
         self.db_id = db_id
+        # The database name.
         self.db_name = db_name
+        # The database type. For example, mysql indicates MySQL.
         self.db_type = db_type
+        # The table comment in the CREATE TABLE statement.
         self.description = description
+        # The environment type of the instance.
         self.env_type = env_type
+        # The knowledge popularity level. A value of 0 indicates that no popularity score is available. Values from 1 to 5 indicate popularity levels from low to high.
         self.hot_level = hot_level
+        # The instance ID in DMS.
         self.instance_id = instance_id
+        # The instance name.
         self.instance_name = instance_name
+        # The knowledge level. This parameter is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
         self.level = level
+        # The knowledge status. Valid values:
+        # - to_completed: To be supplemented.
+        # - to_verify: To be verified.
+        # - verified: Verified.
+        # - verify_failed: Verification failed.
+        # - is_delete: Deleted.
+        # - unlocked: Unlocked.
+        # - locked: Locked.
         self.level_type = level_type
+        # Specifies whether the table is a logical table. Valid values:
+        # - true: The table is a logical table.
+        # - false: The table is a physical table.
         self.logic = logic
+        # The number of rows in the table.
         self.num_rows = num_rows
+        # The schema name of the database.
         self.schema_name = schema_name
+        # The storage capacity of the table. Unit: MB.
         self.size = size
+        # The summary of the business knowledge for the table.
         self.summary = summary
+        # The table ID in DMS.
         self.table_id = table_id
+        # The table name.
         self.table_name = table_name
+        # The business title of the table.
         self.title = title
 
     def validate(self):

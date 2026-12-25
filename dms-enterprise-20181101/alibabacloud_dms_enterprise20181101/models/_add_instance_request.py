@@ -24,6 +24,7 @@ class AddInstanceRequest(DaraModel):
         instance_alias: str = None,
         instance_source: str = None,
         instance_type: str = None,
+        login_type: int = None,
         network_type: str = None,
         port: int = None,
         query_timeout: int = None,
@@ -38,158 +39,143 @@ class AddInstanceRequest(DaraModel):
         use_ssl: int = None,
         vpc_id: str = None,
     ):
-        # The name of the database link for cross-database queries.
+        # The name of the cross-database query datalink.
         # 
-        # > 
-        # 
-        # *   This property must be specified when UseDsql is set to 1.
-        # 
-        # *   The name can contain only lowercase letters and underscores (_).
-        # 
-        # *   The name must be unique within a tenant.
+        # > - This parameter is required if UseDsql is set to 1.
+        # > - The DBLink name can contain only lowercase letters and underscores (_).
+        # > - The DBLink name must be globally unique within the tenant.
         self.data_link_name = data_link_name
-        # The password of the database account.
-        # 
-        # This parameter is required.
+        # The database password.
         self.database_password = database_password
-        # The name of the database account.
-        # 
-        # This parameter is required.
+        # The database account.
         self.database_user = database_user
-        # The ID of the user who assumes the database administrator (DBA) role. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain the value of this parameter.
+        # The user ID of the DBA for the instance. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain this value.
         self.dba_id = dba_id
-        # Specifies whether to enable Lock-free Schema Change. Valid values:
+        # Specifies whether DMS structure change is prioritized. Valid values:
+        # - **0**: Do not use.
+        # - **1**: Native Online DDL takes priority.
+        # - **2**: DMS lock-free structure change takes priority.
         # 
-        # *   **0**: does not enable lock-free schema change.
-        # *   **1**: uses the native online DDL operations of MySQL first.
-        # *   **2:** uses lock-free schema change first.
-        # 
-        # > Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, ApsaraDB MyBase for MySQL, and third-party MySQL databases.
+        # > Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL, MyBase for MySQL, and other MySQL sources.
         self.ddl_online = ddl_online
-        # The ID of the instance. If your instance is a database instance connected by using a database gateway, specify the gateway ID for this parameter.
+        # The instance ID. For example, if your instance is a Database Gateway instance, enter the gateway ID.
         # 
         # > This parameter is required if InstanceSource is set to ECS_OWN or GATEWAY.
         self.ecs_instance_id = ecs_instance_id
-        # The region in which the ECS instance resides.
+        # The region in which the instance resides.
         # 
         # > This parameter is required if InstanceSource is set to RDS, ECS_OWN, GATEWAY, or VPC_IDC.
         self.ecs_region = ecs_region
-        # Specifies whether to enable Security Collaboration for the database instance. Valid values:
-        # 
-        # *   Y: enables Security Collaboration.
-        # *   N: disables Security Collaboration.
+        # Specifies whether to enable the security collaboration feature for the instance. Valid values:
+        # - Y: Enable.
+        # - N: Do not enable.
         self.enable_sell_common = enable_sell_common
-        # Specifies whether to enable sensitive data protection. Valid values:
-        # 
-        # *   Y: enables the sensitive data protection feature for the database instance.
-        # *   N: disables the sensitive data protection feature for the database instance.
+        # Specifies whether to enable the sensitive data protection feature for the instance. Valid values:
+        # - Y: Enable.
+        # - N: Do not enable.
         self.enable_sell_sitd = enable_sell_sitd
-        # Specifies whether to enable Stable Change for the database instance. Valid values:
-        # 
-        # *   Y: Enables Stable Change.
-        # *   N: Disables Stable Change.
+        # Specifies whether to enable the stable change feature for the instance. Valid values:
+        # - Y: Enable.
+        # - N: Do not enable.
         self.enable_sell_stable = enable_sell_stable
-        # Specifies whether to enable the security hosting feature for the database instance. Valid values:
-        # 
-        # *   Y: enables the security hosting feature for the database instance.
-        # *   N: disables the security hosting feature for the database instance.
+        # Specifies whether to enable security hosting for the instance. Valid values:
+        # - Y: Enable security hosting mode.
+        # - N: Do not enable security hosting mode.
         # 
         # This parameter is required.
         self.enable_sell_trust = enable_sell_trust
-        # The type of the environment to which the database instance belongs. Valid values:
-        # 
-        # *   **product:** the production environment.
-        # *   **dev**: development environment.
-        # *   **pre**: pre-release environment.
-        # *   **test**: test environment.
-        # *   **sit**: system integration testing (SIT) environment.
-        # *   **uat**: user acceptance testing (UAT) environment.
-        # *   **pet**: stress testing environment.
-        # *   **stag**: staging environment.
+        # The environment type. Valid values:
+        # - **product**: production environment.
+        # - **dev**: development environment.
+        # - **pre**: pre-release environment.
+        # - **test**: test environment.
+        # - **sit**: SIT environment.
+        # - **uat**: UAT environment.
+        # - **pet**: stress testing environment.
+        # - **stag**: STAG environment.
         # 
         # This parameter is required.
         self.env_type = env_type
-        # The timeout period for exporting data from the database instance. Unit: seconds.
+        # The export timeout period. Unit: seconds.
         # 
         # This parameter is required.
         self.export_timeout = export_timeout
-        # The endpoint that is used to connect to the database.
+        # The database connection address.
         # 
         # This parameter is required.
         self.host = host
-        # The alias of the database instance. Specify an alias that can help you identify the database instance in DMS.
+        # The alias of the instance, which helps you quickly identify the instance.
         # 
         # This parameter is required.
         self.instance_alias = instance_alias
-        # The source of the database instance. Valid values:
+        # The source of the instance. Valid values:
         # 
-        # *   **PUBLIC_OWN**: a self-managed database instance that is deployed on the Internet.
-        # *   **RDS**: an ApsaraDB RDS instance.
-        # *   **ECS_OWN**: a self-managed database instance that is deployed on an Elastic Compute Service (ECS) instance.
-        # *   **VPC_IDC**: a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC).
-        # *   **GATEWAY**: a database instance connected by using a database gateway.
+        # - **PUBLIC_OWN**: a self-managed instance connected over the Internet.
+        # - **RDS**: an ApsaraDB RDS instance.
+        # - **ECS_OWN**: a self-managed instance on an ECS instance.
+        # - **VPC_IDC**: a self-managed instance in a VPC-connected IDC.
+        # - **GATEWAY**: a Database Gateway instance.
         # 
         # This parameter is required.
         self.instance_source = instance_source
-        # The type of the database instance. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+        # The database type. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
         # 
         # This parameter is required.
         self.instance_type = instance_type
+        # - 0: username and password logon.
+        # - 1: password-only (Redis).
+        # - 2: password-free logon (Redis).
+        self.login_type = login_type
         # The network type. Valid values:
         # 
-        # *   **CLASSIC:** the classic network.
-        # *   **VPC**
+        # - **CLASSIC**: classic network.
+        # - **VPC**: VPC network.
         # 
         # This parameter is required.
         self.network_type = network_type
-        # The port that is used to connect to the database.
+        # The database connection port.
         # 
         # This parameter is required.
         self.port = port
-        # The timeout period for querying data from the database instance. Unit: seconds.
+        # The query timeout period. Unit: seconds.
         # 
         # This parameter is required.
         self.query_timeout = query_timeout
+        # The ARN of the authorized role in the target account, used for cross-tenant registration.
         self.role_arn = role_arn
-        # The name of the security rule set for the database instance. This parameter is required if Security Collaboration is enabled. You can call the[ListStandardGroups](https://help.aliyun.com/document_detail/465940.html) or [GetInstance](https://help.aliyun.com/document_detail/465826.html) operation to obtain the name of the security rule set from GroupName.
+        # If you want to enable the security collaboration feature, you must specify the security rule set (GroupName) for the instance. You can call the [ListStandardGroups](https://help.aliyun.com/document_detail/465940.html) or [GetInstance](https://help.aliyun.com/document_detail/465826.html) operation to obtain this value.
         self.safe_rule = safe_rule
-        # The system ID (SID) of the database instance.
+        # The SID of the instance.
         # 
         # > This parameter is required if InstanceType is set to ORACLE.
         self.sid = sid
-        # Specifies whether to skip the connectivity test. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Specifies whether to skip the connectivity test for the instance. Valid values:
+        # - **true**: Skip.
+        # - **false**: Do not skip.
         self.skip_test = skip_test
-        # The ID of the classification and grading template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to query the template ID.
+        # The ID of the data classification template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to obtain this value.
         self.template_id = template_id
-        # The type of the classification and grading template. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to query the template type.
+        # The categorization templatetype. You can call the [ListClassificationTemplates](https://help.aliyun.com/document_detail/465947.html) operation to obtain this value.
         self.template_type = template_type
-        # The ID of the tenant.
-        # 
-        # > You can move the pointer over the profile picture in the upper-right corner of the DMS console to obtain the tenant ID.
+        # The tenant ID.
+        # > You can find the tenant ID by hovering over the profile icon in the upper-right corner of the DMS console.
         self.tid = tid
-        # Specifies whether to enable cross-database query for the database instance. Valid values:
+        # Specifies whether to enable cross-instance query. Valid values:
+        # - **0**: Disable.
+        # - **1**: Enable.
         # 
-        # *   **0: does not enable cross-database query.**
-        # *   **1**: enables cross-database query.
-        # 
-        # > Supported databases include MySQL, SQL Server, PostgreSQL, PolarDB for Oracle, and Redis.
+        # > Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (Oracle-Compatible), and Redis.
         self.use_dsql = use_dsql
-        # Specifies whether to allow Data Management Service (DMS) to connect to the database instance by using SSL connections. Before you use SSL connections, make sure that the SSL encryption feature is enabled for the database instance. Valid values:
+        # Specifies whether to enable SSL connection. After SSL is enabled, DMS connects to the database over SSL. The database must have SSL enabled before you use this parameter. Valid values:
         # 
-        # *   **0** (default): DMS automatically checks whether self-negotiation is enabled for the database instance. DMS automatically checks whether the SSL encryption feature is enabled for the database instance. If the SSL encryption feature is enabled, DMS connects to the database instance by using SSL connections. Otherwise, DMS connects to the database instance without encryption.
-        # *   **1**: DMS connects to the database instance by using SSL connections. This value is invalid if the SSL encryption feature is disabled for the database instance.
-        # *   **-1**: DMS does not connect to the database instance by using SSL connections.
+        # - **0**: Default value (DMS and the database service automatically negotiate whether to enable SSL). The system automatically identifies whether the target database has SSL enabled. If SSL is enabled, DMS connects to the database over SSL. Otherwise, DMS connects through a regular method.
+        # - **1**: Enable SSL connection. If the database does not have SSL enabled, this parameter does not take effect.
+        # - **-1**: Disable SSL connection.
         # 
-        # > 
-        # 
-        # *   This parameter is available only for a MySQL or Redis database instance.
-        # 
-        # *   SSL encrypts network connections at the transport layer to improve the security and integrity of data in transmission. However, SSL increases the response time of network connections.
+        # > - This configuration item is available only when the database type is MySQL or Redis.
+        # > - SSL (Secure Sockets Layer) encrypts network Connections at the transport layer, improving the security and integrity of communication data, but increases network connection response time.
         self.use_ssl = use_ssl
-        # The ID of the instance connected over a VPC.
+        # The instance ID of the VPC.
         # 
         # > This parameter is required if InstanceSource is set to VPC_IDC.
         self.vpc_id = vpc_id
@@ -252,6 +238,9 @@ class AddInstanceRequest(DaraModel):
 
         if self.instance_type is not None:
             result['InstanceType'] = self.instance_type
+
+        if self.login_type is not None:
+            result['LoginType'] = self.login_type
 
         if self.network_type is not None:
             result['NetworkType'] = self.network_type
@@ -346,6 +335,9 @@ class AddInstanceRequest(DaraModel):
 
         if m.get('InstanceType') is not None:
             self.instance_type = m.get('InstanceType')
+
+        if m.get('LoginType') is not None:
+            self.login_type = m.get('LoginType')
 
         if m.get('NetworkType') is not None:
             self.network_type = m.get('NetworkType')

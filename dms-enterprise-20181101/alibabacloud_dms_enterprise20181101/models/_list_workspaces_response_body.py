@@ -22,18 +22,18 @@ class ListWorkspacesResponseBody(DaraModel):
         self.data = data
         # The error code.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message returned when the call fails.
         self.error_message = error_message
-        # The total number of workspaces that meet the condition, which is the same as the TotalCount parameter.
+        # The total number of workspaces that meet the conditions. This parameter is the same as TotalCount.
         self.max_results = max_results
-        # NextToken does not take effect.
+        # The NextToken parameter is not used at this time.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   **true**: The request succeeded.
-        # *   **false**: The request failed.
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
         # The total number of workspaces that meet the conditions.
         self.total_count = total_count

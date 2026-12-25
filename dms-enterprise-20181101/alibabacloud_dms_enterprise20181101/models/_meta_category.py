@@ -19,19 +19,24 @@ class MetaCategory(DaraModel):
         parent_category_id: int = None,
         remark: str = None,
     ):
-        # The category ID.
+        # The ID of the category.
         self.category_id = category_id
         # The creation time.
         self.create_time = create_time
-        # The level of the category. This parameter is set to 1 for a root category.
+        # The category level. The root category is 1.
         self.depth = depth
+        # The description.
         self.description = description
-        # The name of the category.
+        # The category name.
         self.name = name
+        # The user IDs of the owners. Multiple user IDs are separated by commas. You can obtain the UserId value by calling the [GetUser](https://help.aliyun.com/document_detail/147098.html) or [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation.
+        # >The parameter name for the user ID is UserId.
         self.owner_ids = owner_ids
+        # The nickname of the owner.
         self.owner_nick_names = owner_nick_names
-        # The ID of the parent category. This parameter is left empty for a root category.
+        # The parent category ID. This value is empty for the root category.
         self.parent_category_id = parent_category_id
+        # The remarks.
         self.remark = remark
 
     def validate(self):

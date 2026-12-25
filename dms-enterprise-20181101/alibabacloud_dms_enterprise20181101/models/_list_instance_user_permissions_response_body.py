@@ -21,14 +21,13 @@ class ListInstanceUserPermissionsResponseBody(DaraModel):
         self.error_code = error_code
         # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful. Valid values:
-        # 
         # - true: The request is successful.
         # - false: The request fails.
         self.success = success
-        # The total number of returned entries.
+        # The total number of entries.
         self.total_count = total_count
         self.user_permissions = user_permissions
 

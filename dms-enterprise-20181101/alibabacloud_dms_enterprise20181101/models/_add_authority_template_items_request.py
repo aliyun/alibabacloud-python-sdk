@@ -14,7 +14,7 @@ class AddAuthorityTemplateItemsRequest(DaraModel):
         template_id: int = None,
         tid: int = None,
     ):
-        # The resources that you want to add to the permission template.
+        # The list of resources to be added to the permission template.
         # 
         # This parameter is required.
         self.items = items
@@ -23,8 +23,7 @@ class AddAuthorityTemplateItemsRequest(DaraModel):
         # This parameter is required.
         self.template_id = template_id
         # The ID of the tenant.
-        # 
-        # > To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):
@@ -78,32 +77,37 @@ class AddAuthorityTemplateItemsRequestItems(DaraModel):
         resource_type: str = None,
         table_name: str = None,
     ):
-        # The database ID. Databases are divided into physical databases and logical databases.
+        # The ID of the database. Databases are classified into physical databases and logical databases:
         # 
-        # *   To query the ID of a physical database, call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
-        # *   To query the ID of a logical database, call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
+        # - Physical database ID: You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
         # 
-        # > This parameter is required if the ResourceType parameter is set to META_DB, LOGIC_DB, META_TABLE, or LOGIC_TABLE.
+        # - Logical database ID: You can call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
+        # 
+        # > This parameter is required when the ResourceType parameter is set to META_DB, LOGIC_DB, META_TABLE, or LOGIC_TABLE.
         self.db_id = db_id
-        # The instance ID. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to query the instance ID.
+        # The instance ID. You can invoke the [ListInstances](https://help.aliyun.com/document_detail/141936.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain the value of this parameter.
         # 
-        # > This parameter is required if the ResourceType parameter is set to INSTANCE.
+        # > This parameter is required when the ResourceType parameter is set to INSTANCE.
         self.instance_id = instance_id
-        # The permission types.
+        # The list of permission types.
         self.permission_types = permission_types
-        # The type of the resource from which you want to remove tags. Valid values:
+        # The type of the resource. Valid values:
         # 
-        # *   **INSTANCE**: instance
-        # *   **LOGIC_DB**: logical database
-        # *   **META_DB**: physical database
-        # *   **LOGIC_TABLE**: logical table
-        # *   **LOGIC_TABLE**: physical table
+        # - **INSTANCE**: instance.
+        # 
+        # - **LOGIC_DB**: logical database.
+        # 
+        # - **META_DB**: physical database.
+        # 
+        # - **LOGIC_TABLE**: logical table.
+        # 
+        # - **LOGIC_TABLE**: physical table.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The table name. You can call the [ListTables](https://help.aliyun.com/document_detail/141878.html) operation to query the name of the table.
+        # The name of the table. You can call the [ListTables](https://help.aliyun.com/document_detail/141878.html) operation to obtain the value of this parameter.
         # 
-        # > This parameter is required if the ResourceType parameter is set to META_TABLE or LOGIC_TABLE.
+        # > This parameter is required when the ResourceType parameter is set to META_TABLE or LOGIC_TABLE.
         self.table_name = table_name
 
     def validate(self):

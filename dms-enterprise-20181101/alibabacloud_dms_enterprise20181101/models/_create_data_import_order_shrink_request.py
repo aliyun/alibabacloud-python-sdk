@@ -14,20 +14,21 @@ class CreateDataImportOrderShrinkRequest(DaraModel):
         related_user_list_shrink: str = None,
         tid: int = None,
     ):
-        # The key of the attachment that provides more instructions for the ticket. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the attachment key from the value of the AttachmentKey parameter.
+        # The attachment key of the ticket, which is used to supplement the ticket information. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
         self.attachment_key = attachment_key
-        # The purpose or objective of the data import. This parameter is used to help reduce unnecessary communication.
+        # The business background of the data import, which helps reduce communication costs.
         # 
         # This parameter is required.
         self.comment = comment
-        # The parameters of the ticket.
+        # The ticket parameters.
         # 
         # This parameter is required.
         self.param_shrink = param_shrink
+        # The UID of the Alibaba Cloud account that actually calls the API operation.
         self.real_login_user_uid = real_login_user_uid
-        # The stakeholders of the data import. All stakeholders can view the ticket details and assist in the approval process. Irrelevant users other than DMS administrators and database administrators (DBAs) are not allowed to view the ticket details.
+        # The list of relevant users.
         self.related_user_list_shrink = related_user_list_shrink
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
         self.tid = tid
 
     def validate(self):

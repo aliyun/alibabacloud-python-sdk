@@ -16,17 +16,17 @@ class DLDatabase(DaraModel):
         name: str = None,
         parameters: Dict[str, Any] = None,
     ):
-        # The name of the catalog.
+        # The data catalog name.
         self.catalog_name = catalog_name
         # The database ID.
         self.db_id = db_id
-        # The description of the database.
+        # The database description.
         self.description = description
-        # The storage path of the database.
+        # The database storage path.
         self.location = location
-        # The name of the database.
+        # The database name.
         self.name = name
-        # The parameters related to the database.
+        # The database-related parameters.
         self.parameters = parameters
 
     def validate(self):

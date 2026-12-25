@@ -16,18 +16,17 @@ class ListDataCorrectPreCheckSQLResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code returned.
+        # The error code.
         self.error_code = error_code
-        # The error message returned.
+        # The error message.
         self.error_message = error_message
-        # The precheck information about SQL statements.
+        # The list of SQL statements in the precheck phase.
         self.pre_check_sqllist = pre_check_sqllist
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # 
-        # *   **true**: The request is successful.
-        # *   **false**: The request fails.
+        # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -99,19 +98,18 @@ class ListDataCorrectPreCheckSQLResponseBodyPreCheckSQLList(DaraModel):
         self.check_sql = check_sql
         # The ID of the database.
         self.db_id = db_id
-        # The key that is used to query the details of optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/265977.html) operation to query the details of optimization suggestions based on the key.
+        # The query key for the details of SQL review and optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/265977.html) operation based on this key to query the details of the SQL review and optimization suggestions.
         self.sqlreview_query_key = sqlreview_query_key
-        # The review status of the SQL statement. Valid values:
-        # 
-        # *   **WAITING**: The SQL statement is pending for review.
-        # *   **RUNNING**: The SQL statement is being reviewed.
-        # *   **IGNORE**: The SQL statement review is skipped.
-        # *   **PASS**: The SQL statement passed the review.
-        # *   **BLOCK**: The SQL statement failed the review.
+        # The SQL review status. Valid values:
+        # - **WAITING**: Waiting for review.
+        # - **RUNNING**: Reviewing.
+        # - **IGNORE**: Review ignored.
+        # - **PASS**: Review passed.
+        # - **BLOCK**: Review failed.
         self.sql_review_status = sql_review_status
         # The type of the SQL statement, such as DELETE, UPDATE, or ALTER_TABLE.
         self.sql_type = sql_type
-        # The name of the table whose data is changed.
+        # The names of the tables involved in the data change.
         self.table_names = table_names
 
     def validate(self):

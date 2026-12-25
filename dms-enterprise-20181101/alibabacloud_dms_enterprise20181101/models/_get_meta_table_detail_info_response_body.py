@@ -16,15 +16,15 @@ class GetMetaTableDetailInfoResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the table.
+        # The table details.
         self.detail_info = detail_info
-        # The error code returned.
+        # The error code that is returned when an error occurs.
         self.error_code = error_code
-        # The error message returned.
+        # The error message that is returned when an error occurs.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Specifies whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -79,9 +79,9 @@ class GetMetaTableDetailInfoResponseBodyDetailInfo(DaraModel):
         column_list: List[main_models.GetMetaTableDetailInfoResponseBodyDetailInfoColumnList] = None,
         index_list: List[main_models.GetMetaTableDetailInfoResponseBodyDetailInfoIndexList] = None,
     ):
-        # The columns in the table.
+        # The column list.
         self.column_list = column_list
-        # The list of indexes.
+        # The index list.
         self.index_list = index_list
 
     def validate(self):
@@ -136,18 +136,19 @@ class GetMetaTableDetailInfoResponseBodyDetailInfoIndexList(DaraModel):
         index_type: str = None,
         unique: bool = None,
     ):
-        # The index column.
+        # A list of index columns.
         self.index_columns = index_columns
-        # The ID of the index.
+        # The index ID.
         self.index_id = index_id
-        # The name of the index.
+        # The index name.
         self.index_name = index_name
-        # The type of the index. Examples: Primary, Unique, and Normal.
+        # The type of index, such as `Primary`, `Unique`, or `Normal`.
         self.index_type = index_type
-        # Indicates whether the index is unique. Valid values:
+        # Specifies whether the index is unique. Valid values:
         # 
-        # *   true: The index is unique.
-        # *   false: The index is not unique.
+        # - `true`: The index is unique.
+        # 
+        # - `false`: The index is not unique.
         self.unique = unique
 
     def validate(self):
@@ -208,31 +209,33 @@ class GetMetaTableDetailInfoResponseBodyDetailInfoColumnList(DaraModel):
         nullable: bool = None,
         position: str = None,
     ):
-        # Indicates whether the column is an auto-increment column. Valid values:
+        # Specifies whether the column auto-increments. Valid values:
         # 
-        # *   true: The column is an auto-increment column.
-        # *   false: The column is not an auto-increment column.
+        # - `true`: The column auto-increments.
+        # 
+        # - `false`: The column does not auto-increment.
         self.auto_increment = auto_increment
-        # The ID of the column.
+        # The column ID.
         self.column_id = column_id
-        # The name of the column.
+        # The column name.
         self.column_name = column_name
-        # The data type of the column. Examples: Bigint, Int, and Varchar.
+        # The data type of the column, such as `Bigint`, `Int`, or `Varchar`.
         self.column_type = column_type
-        # The length of the field.
+        # The length of the data in the column.
         self.data_length = data_length
-        # The precision of the field.
+        # The precision of the column, which is the total number of digits in a numeric value.
         self.data_precision = data_precision
-        # The scale of the column.
+        # The scale of the column, which is the number of digits to the right of the decimal point.
         self.data_scale = data_scale
-        # The description of the column.
+        # The column description.
         self.description = description
-        # Indicates whether the column is nullable. Valid values:
+        # Specifies whether the column can contain null values. Valid values:
         # 
-        # *   true: The column is nullable.
-        # *   false: The column is not nullable.
+        # - `true`: The column can contain null values.
+        # 
+        # - `false`: The column cannot contain null values.
         self.nullable = nullable
-        # The position of the field in the table.
+        # The position of the column in the table.
         self.position = position
 
     def validate(self):

@@ -13,18 +13,18 @@ class AddAuthorityTemplateItemsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Indicates whether the resource is added to the permission template.
+        # Indicates whether the resources were successfully added to the permission template.
         self.data = data
-        # The error code returned if the request failed. The error code that is returned if the request failed.
+        # The error code. This parameter is returned only when the request fails.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message returned when the call fails.
         self.error_message = error_message
-        # The request ID. You can use the ID to query logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
         # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):

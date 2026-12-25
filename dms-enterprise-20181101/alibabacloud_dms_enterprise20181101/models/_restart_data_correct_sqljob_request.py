@@ -21,6 +21,7 @@ class RestartDataCorrectSQLJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.order_id = order_id
+        # The UID of the Alibaba Cloud account of the user who actually invokes the API.<props="china">For more information, see [Specify an API caller](https://help.aliyun.com/document_detail/2835451.html).
         self.real_login_user_uid = real_login_user_uid
         # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
         self.tid = tid

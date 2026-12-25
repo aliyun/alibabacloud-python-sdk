@@ -14,11 +14,20 @@ class ListInventoryJobsRequest(DaraModel):
         sort_order: str = None,
         status: int = None,
     ):
+        # The pagination offset. Default value: 0.
         self.offset = offset
+        # The search keyword. Supports fuzzy match by task ID (numeric or with the task_ prefix) or creator name.
         self.query = query
+        # The number of entries to return per page. Default value: 20. Maximum value: 100.
         self.size = size
+        # The field used for sorting.
         self.sort_by = sort_by
+        # The sort order. Valid values:
+        # - asc: ascending order
+        # - desc: descending order
+        # Default value: desc.
         self.sort_order = sort_order
+        # The task status filter.
         self.status = status
 
     def validate(self):

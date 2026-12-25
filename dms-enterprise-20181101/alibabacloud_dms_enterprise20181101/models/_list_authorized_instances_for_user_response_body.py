@@ -13,9 +13,9 @@ class ListAuthorizedInstancesForUserResponseBody(DaraModel):
         instances: List[main_models.ListAuthorizedInstancesForUserResponseBodyInstances] = None,
         request_id: str = None,
     ):
-        # The list of instances on which the user has permissions.
+        # The list of instances that the user has permissions to access.
         self.instances = instances
-        # The request ID. You can use the ID to query logs and troubleshoot issues.
+        # The request ID. You can use the request ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -65,23 +65,23 @@ class ListAuthorizedInstancesForUserResponseBodyInstances(DaraModel):
         user_id: str = None,
         user_name: str = None,
     ):
-        # The database engine that the instance runs.
+        # The database type.
         self.db_type = db_type
-        # The type of the environment to which the database instance belongs.
+        # The environment type of the instance.
         self.env_type = env_type
-        # The endpoint that is used to connect to the instance.
+        # The endpoint of the instance.
         self.host = host
         # The alias of the instance.
         self.instance_alias = instance_alias
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
-        # The details of permissions. The format of the permission details varies with the permission source. For example, if the permission source is a normal permission, the following parameters are returned.
+        # The permission details. The format of the permission details varies based on the permission source. The following example shows the permission details when the permission source is a regular permission.
         self.permission_detail = permission_detail
-        # The port number that is used to connect to the instance.
+        # The connection port of the instance.
         self.port = port
-        # The user IDs.
+        # The user ID.
         self.user_id = user_id
-        # The user name.
+        # The username.
         self.user_name = user_name
 
     def validate(self):
@@ -162,17 +162,16 @@ class ListAuthorizedInstancesForUserResponseBodyInstancesPermissionDetail(DaraMo
         message: str = None,
         perm_type: str = None,
     ):
-        # The type of object on which the operation is performed.
+        # The object type of the operation.
         self.ds_type = ds_type
-        # The time when the permission expires.
+        # The expiration time of the permission.
         self.expire_date = expire_date
-        # If the permission source is a permission policy, the value of this parameter includes the policy name and the operations that are allowed for the user.
+        # If the permission source is a access policy, this field includes the name of the access policy and the operations that the user is allowed to perform.
         self.message = message
-        # The type of the permission. Valid values:
-        # 
-        # *   **QUERY**: the query permission
-        # *   **EXPORT**: the data export permission
-        # *   **CORRECT**: the data change permission
+        # The permission type. Valid values:
+        # - **QUERY**: Query.
+        # - **EXPORT**: Export.
+        # - **CORRECT**: Change.
         self.perm_type = perm_type
 
     def validate(self):

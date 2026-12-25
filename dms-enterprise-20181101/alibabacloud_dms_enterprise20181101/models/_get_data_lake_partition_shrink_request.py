@@ -15,31 +15,31 @@ class GetDataLakePartitionShrinkRequest(DaraModel):
         tid: int = None,
         workspace_id: int = None,
     ):
-        # The name of the data catalog.
+        # Data catalog name.
         # 
         # This parameter is required.
         self.catalog_name = catalog_name
-        # The region where the data lake resides.
+        # Region where the data lake resides.
         # 
         # This parameter is required.
         self.data_region = data_region
-        # The database name.
+        # Database name.
         # 
         # This parameter is required.
         self.db_name = db_name
-        # The values in a partition key column.
+        # List of partition values.
         # 
         # This parameter is required.
         self.partition_values_shrink = partition_values_shrink
-        # The table name.
+        # Table name.
         # 
         # This parameter is required.
         self.table_name = table_name
-        # The ID of the tenant.
+        # Tenant ID.
         # 
-        # > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # > Get the tenant ID from your profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
-        # The workspace ID.
+        # Workspace ID.
         self.workspace_id = workspace_id
 
     def validate(self):

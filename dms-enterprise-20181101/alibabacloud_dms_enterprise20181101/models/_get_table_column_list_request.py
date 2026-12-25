@@ -10,8 +10,12 @@ class GetTableColumnListRequest(DaraModel):
         db_id: int = None,
         table_name: str = None,
     ):
+        # The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the database ID.
+        # 
         # This parameter is required.
         self.db_id = db_id
+        # The name of the table.
+        # 
         # This parameter is required.
         self.table_name = table_name
 

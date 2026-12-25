@@ -18,22 +18,21 @@ class ListDataLakePartitionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code that is returned if the request failed.
+        # The error code returned when a request exception occurs.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message returned when the call fails.
         self.error_message = error_message
-        # The number of records per page.
+        # The number of entries per page.
         self.max_results = max_results
-        # The information about the token.
+        # The token information.
         self.next_token = next_token
-        # The queried partitions.
+        # The list of partitions.
         self.partition_list = partition_list
-        # The request ID. You can use the ID to query logs and troubleshoot issues.
+        # The request ID. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The call was successful.
-        # *   **false**
+        # Indicates whether the query was successful. Valid values:
+        # - **true**: The query was successful.
+        # - **false**: The query failed.
         self.success = success
 
     def validate(self):

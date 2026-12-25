@@ -14,7 +14,7 @@ class UpdateTaskFlowEdgesRequest(DaraModel):
         edges: List[main_models.UpdateTaskFlowEdgesRequestEdges] = None,
         tid: int = None,
     ):
-        # The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+        # The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.dag_id = dag_id
@@ -23,8 +23,7 @@ class UpdateTaskFlowEdgesRequest(DaraModel):
         # This parameter is required.
         self.edges = edges
         # The tenant ID.
-        # 
-        # > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+        # > You can view the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):
@@ -74,7 +73,7 @@ class UpdateTaskFlowEdgesRequestEdges(DaraModel):
         node_end: int = None,
         node_from: int = None,
     ):
-        # The ID of the task flow edge.
+        # The task flow edge ID.
         # 
         # This parameter is required.
         self.id = id

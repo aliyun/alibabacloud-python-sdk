@@ -19,34 +19,36 @@ class BackFillShrinkRequest(DaraModel):
         start_node_ids_shrink: str = None,
         tid: int = None,
     ):
-        # The running sequence of task flows for data backfill. Valid values:
-        # 
-        # *   **0**: reverse chronological order.
-        # *   **1**: chronological order. This is the default value.
+        # The execution order of the data backfill task flow. Valid values:
+        # - **0**: descending order. Runs from the latest date to the earliest date.
+        # - **1**: default value. Ascending order. Runs from the earliest date to the latest date.
         self.asc = asc
-        # The date for the data to be backfilled. This parameter is required if you specify a date for data backfill.
+        # The business time for data backfill. This parameter is required when you backfill data for a specified date.
         self.back_fill_date = back_fill_date
-        # The start date of the date range for the data to be backfilled. This parameter is required if you specify a date range for data backfill.
+        # The start business time for data backfill. This parameter is required when you backfill data for a specified date range.
         self.back_fill_date_begin = back_fill_date_begin
-        # The end date of the date range for the data to be backfilled. This parameter is required if you specify a date range for data backfill.
+        # The end business time for data backfill. This parameter is required when you backfill data for a specified date range.
         self.back_fill_date_end = back_fill_date_end
-        # The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+        # The ID of the task flow. You can obtain this parameter by calling the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation.
         # 
         # This parameter is required.
         self.dag_id = dag_id
-        # Filter condition, which specifies the list of node IDs in the task flow that do not need to supplement data.
+        # The filter condition. Specifies the list of node IDs in the task flow that do not require data backfill.
         self.filter_node_ids_shrink = filter_node_ids_shrink
         # The ID of the historical task flow.
-        self.history_dag_id = history_dag_id
-        # The interval at which data backfill is performed. Unit: hours. Minimum value: 1. Default value: 24.
-        self.interval = interval
-        # Specifies whether to run descendant nodes. Default value: true.
-        self.is_trigger_sub_tree = is_trigger_sub_tree
-        # The number of nodes for which you want to backfill data.
-        self.start_node_ids_shrink = start_node_ids_shrink
-        # The ID of the tenant.
         # 
-        # >  To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+        # > If you do not specify this parameter, the system automatically retrieves the ID of the most recently published task flow version. If no task flow has been published, the system cannot retrieve the task flow version ID, and the call fails.
+        self.history_dag_id = history_dag_id
+        # The data timestamp interval for data backfill. Unit: hours. Minimum value: 1. Default value: 24.
+        self.interval = interval
+        # Specifies whether to run downstream nodes. Default value: true.
+        self.is_trigger_sub_tree = is_trigger_sub_tree
+        # The list of start node IDs for data backfill.
+        # 
+        # > If this parameter is not specified, the entire task flow is run.
+        self.start_node_ids_shrink = start_node_ids_shrink
+        # The tenant ID.
+        # > You can find the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):

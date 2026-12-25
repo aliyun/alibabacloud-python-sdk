@@ -13,12 +13,12 @@ class UpdateWorkspaceResponseBody(DaraModel):
     ):
         # Indicates whether the call is successful.
         self.data = data
-        # The request ID. You can use the request ID to locate logs and troubleshoot issues.
+        # The request ID, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):

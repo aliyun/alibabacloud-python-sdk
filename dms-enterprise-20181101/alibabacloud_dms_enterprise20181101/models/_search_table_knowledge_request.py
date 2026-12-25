@@ -11,9 +11,13 @@ class SearchTableKnowledgeRequest(DaraModel):
         model: str = None,
         query: str = None,
     ):
+        # The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the database ID.
+        # 
         # This parameter is required.
         self.db_id = db_id
+        # The name of the selected model. Only Qwen series models are supported.
         self.model = model
+        # The user query information.
         self.query = query
 
     def validate(self):

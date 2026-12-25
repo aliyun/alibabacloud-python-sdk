@@ -12,17 +12,17 @@ class CreateProxyRequest(DaraModel):
         tid: int = None,
         username: str = None,
     ):
-        # The ID of the database instance. You can call the [ListInstances](https://www.alibabacloud.com/help/en/data-management-service/latest/listinstances) or [GetInstance](https://www.alibabacloud.com/help/en/data-management-service/latest/getinstance) operation to query the database instance ID.
+        # The instance ID. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain the value of this parameter.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The password of the database account.
+        # The database password.
         # 
         # This parameter is required.
         self.password = password
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://www.alibabacloud.com/help/en/data-management-service/latest/getuseractivetenant) operation to query the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
         self.tid = tid
-        # The username of the database account.
+        # The database account.
         # 
         # This parameter is required.
         self.username = username

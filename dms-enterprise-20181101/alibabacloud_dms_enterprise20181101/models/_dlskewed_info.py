@@ -15,9 +15,9 @@ class DLSkewedInfo(DaraModel):
     ):
         # The list of skewed column names.
         self.skewed_col_names = skewed_col_names
-        # The mappings between skewed values and columns.
+        # The mapping between skewed column values and their locations.
         self.skewed_col_value_location_maps = skewed_col_value_location_maps
-        # The lists of skewed column values. Each list provides a set of associated values.
+        # The list of skewed column values, where each list provides a set of associated values.
         self.skewed_col_values = skewed_col_values
 
     def validate(self):

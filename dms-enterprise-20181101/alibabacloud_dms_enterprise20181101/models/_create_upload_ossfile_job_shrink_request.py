@@ -12,26 +12,23 @@ class CreateUploadOSSFileJobShrinkRequest(DaraModel):
         tid: int = None,
         upload_target_shrink: str = None,
     ):
-        # The name of the file.
-        # 
-        # > The file name must end with .txt or .sql. For example, the file name can be text.txt.
+        # The file name.
+        # > The file name must end with .txt or .sql, such as test.txt.
         # 
         # This parameter is required.
         self.file_name = file_name
-        # The purpose of the file upload task. Valid values:
-        # 
-        # *   **datacorrect**: The file is uploaded to change data.
-        # *   **order_info_attachment**: The file is uploaded as an attachment in a ticket.
-        # *   **big-file**: The file is uploaded to import multiple data records at a time.
-        # *   **sqlreview**: The file is uploaded for SQL review.
+        # The purpose of uploading the attachment. Valid values:
+        # - **datacorrect**: data change ticket
+        # - **order_info_attachment**: ticket attachment
+        # - **big-file**: batch data import
+        # - **sqlreview**: SQL review
         # 
         # This parameter is required.
         self.file_source = file_source
-        # The ID of the tenant.
-        # 
-        # > To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the "View information about the current tenant" section of the [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html) topic.
+        # The tenant ID.
+        # > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
-        # The information about the OSS file to be uploaded.
+        # The OSS information.
         # 
         # This parameter is required.
         self.upload_target_shrink = upload_target_shrink

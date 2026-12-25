@@ -15,18 +15,17 @@ class ListDataImportSQLTypeResponseBody(DaraModel):
         sql_type_result: List[str] = None,
         success: bool = None,
     ):
-        # The error code returned if the request failed.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message returned if the call fails.
         self.error_message = error_message
-        # The request ID. You can use the ID to locate logs and troubleshoot issues.
+        # The request ID. You can use this ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The types of SQL statements.
+        # The list of SQL types.
         self.sql_type_result = sql_type_result
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):

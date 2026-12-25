@@ -17,19 +17,19 @@ class ListInstancesResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The error code that is returned.
+        # The error code.
         self.error_code = error_code
-        # The error message that is returned.
+        # The error message.
         self.error_message = error_message
         self.instance_list = instance_list
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
-        # The total number of database instances that are returned.
+        # The total number of instances that meet the specified conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -148,6 +148,7 @@ class ListInstancesResponseBodyInstanceListInstance(DaraModel):
         standard_group: main_models.ListInstancesResponseBodyInstanceListInstanceStandardGroup = None,
         state: str = None,
         use_dsql: int = None,
+        use_ssl: int = None,
         vpc_id: str = None,
     ):
         self.data_link_name = data_link_name
@@ -176,6 +177,7 @@ class ListInstancesResponseBodyInstanceListInstance(DaraModel):
         self.standard_group = standard_group
         self.state = state
         self.use_dsql = use_dsql
+        self.use_ssl = use_ssl
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -269,6 +271,9 @@ class ListInstancesResponseBodyInstanceListInstance(DaraModel):
         if self.use_dsql is not None:
             result['UseDsql'] = self.use_dsql
 
+        if self.use_ssl is not None:
+            result['UseSsl'] = self.use_ssl
+
         if self.vpc_id is not None:
             result['VpcId'] = self.vpc_id
 
@@ -356,6 +361,9 @@ class ListInstancesResponseBodyInstanceListInstance(DaraModel):
 
         if m.get('UseDsql') is not None:
             self.use_dsql = m.get('UseDsql')
+
+        if m.get('UseSsl') is not None:
+            self.use_ssl = m.get('UseSsl')
 
         if m.get('VpcId') is not None:
             self.vpc_id = m.get('VpcId')

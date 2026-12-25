@@ -14,18 +14,17 @@ class UpdateStandardGroupResponseBody(DaraModel):
         standard_group: main_models.UpdateStandardGroupResponseBodyStandardGroup = None,
         success: bool = None,
     ):
-        # The error code returned if the request failed.
+        # The error code returned if an exception occurred during the request.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message returned if the call failed.
         self.error_message = error_message
-        # The request ID. You can use the request ID to locate logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The information about the security rule set.
+        # The security rule set.
         self.standard_group = standard_group
         # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -84,17 +83,16 @@ class UpdateStandardGroupResponseBodyStandardGroup(DaraModel):
         group_name: str = None,
         last_mender_id: int = None,
     ):
-        # The type of the database for which the security rules are used.
+        # The database type of the security rule service.
         self.db_type = db_type
         # The description of the security rule set.
         self.description = description
-        # The security rule set ID.
+        # The ID of the security rule set.
         self.group_id = group_id
         # The control mode. Valid values:
-        # 
-        # *   **NONE_CONTROL**: Flexible Management
-        # *   **STABLE**: Stable Change
-        # *   **COMMON**: Security Collaboration
+        # - **NONE_CONTROL**: flexible management.
+        # - **STABLE**: stable change.
+        # - **COMMON**: security collaboration.
         self.group_mode = group_mode
         # The name of the security rule set.
         self.group_name = group_name

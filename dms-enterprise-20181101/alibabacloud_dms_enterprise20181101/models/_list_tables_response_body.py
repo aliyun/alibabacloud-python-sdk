@@ -17,19 +17,21 @@ class ListTablesResponseBody(DaraModel):
         table_list: main_models.ListTablesResponseBodyTableList = None,
         total_count: int = None,
     ):
-        # The error code returned.
+        # The error code.
         self.error_code = error_code
-        # The error message returned.
+        # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates if the request was successful. Valid values:
         # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **true**: The request succeeded.
+        # 
+        # - **false**: The request failed.
         self.success = success
+        # The details about the tables.
         self.table_list = table_list
-        # The total number of tables that meet the query conditions.
+        # The total number of matching tables.
         self.total_count = total_count
 
     def validate(self):

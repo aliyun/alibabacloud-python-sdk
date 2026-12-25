@@ -14,18 +14,17 @@ class GetTableDesignProjectInfoResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code returned if the request failed.
+        # The error code returned if an exception occurred during the request.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message returned if the call failed.
         self.error_message = error_message
-        # The information about the schema design project.
+        # The schema design project information.
         self.project_info = project_info
-        # The request ID. You can use the request ID to query logs and troubleshoot issues.
+        # The request ID, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -87,9 +86,9 @@ class GetTableDesignProjectInfoResponseBodyProjectInfo(DaraModel):
         status: str = None,
         title: str = None,
     ):
-        # The information about the change base database of the schema design ticket.
+        # The information about the baseline database for changes in the schema design.
         self.base_database = base_database
-        # The ID of the user who created the ticket.
+        # The user ID of the ticket creator.
         self.creator_id = creator_id
         # The description of the schema design project.
         self.description = description
@@ -101,11 +100,10 @@ class GetTableDesignProjectInfoResponseBodyProjectInfo(DaraModel):
         self.order_id = order_id
         # The project ID.
         self.project_id = project_id
-        # The state of the schema design project. Valid values:
-        # 
-        # *   **DESIGN**: The schema is being designed.
-        # *   **PUBLISHED**: The schema is published.
-        # *   **CLOSE**: The ticket is closed.
+        # The status of the schema design project. Valid values:
+        # - **DESIGN**: Designing.
+        # - **PUBLISHED**: Published.
+        # - **CLOSE**: Closed.
         self.status = status
         # The name of the schema design project.
         self.title = title
@@ -191,31 +189,29 @@ class GetTableDesignProjectInfoResponseBodyProjectInfoBaseDatabase(DaraModel):
         schema_name: str = None,
         search_name: str = None,
     ):
-        # The alias of the database instance.
+        # The alias of the instance.
         self.alias = alias
-        # The database ID.
+        # The ID of the database.
         self.db_id = db_id
-        # The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+        # The type of the database. For more information about the valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
         self.db_type = db_type
-        # The type of the environment in which the database instance is deployed. Valid values:
-        # 
-        # *   **product**: production environment.
-        # *   **dev**: development environment.
-        # *   **pre**: pre-release environment.
-        # *   **test**: test environment.
-        # *   **sit**: system integration testing (SIT) environment.
-        # *   **uat**: user acceptance testing (UAT) environment.
-        # *   **pet**: stress testing environment.
-        # *   **stag**: staging environment.
+        # The environment type. Valid values:
+        # - **product**: Production environment.
+        # - **dev**: Development environment.
+        # - **pre**: Staging environment.
+        # - **test**: Testing environment.
+        # - **sit**: SIT environment.
+        # - **uat**: UAT environment.
+        # - **pet**: Stress testing environment.
+        # - **stag**: STAG environment.
         self.env_type = env_type
         # Indicates whether the database is a logical database. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # - **true**: Yes.
+        # - **false**: No.
         self.logic = logic
-        # The database name.
+        # The name of the database.
         self.schema_name = schema_name
-        # The name that is used to search for the database.
+        # The search name of the database.
         self.search_name = search_name
 
     def validate(self):

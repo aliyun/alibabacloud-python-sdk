@@ -14,12 +14,19 @@ class SearchInventoryAssetRequest(DaraModel):
         sort_by: str = None,
         sort_order: str = None,
     ):
+        # The ID of the inventory task.
+        # 
         # This parameter is required.
         self.job_id = job_id
+        # The pagination offset. Default value: 0.
         self.offset = offset
+        # The search keyword used for fuzzy matching of asset information such as table names.
         self.query = query
+        # The number of entries to return on each page. Default value: 20. Maximum value: 100.
         self.size = size
+        # The field by which to sort the results. Valid values: confidence and entityId. Default value: confidence.
         self.sort_by = sort_by
+        # The sort order. Valid values: asc for ascending order and desc for descending order. Default value: desc.
         self.sort_order = sort_order
 
     def validate(self):

@@ -11,15 +11,15 @@ class QueryDataTrackResultDownloadStatusRequest(DaraModel):
         order_id: int = None,
         tid: int = None,
     ):
-        # The ID of the download key, which is used to identify the parsing progress of data tracking logs. You can call the DownloadDataTrackResult operation to query the ID of the key.
+        # The download key used to locate the download progress of data tracking log parsing results. You can call the [DownloadDataTrackResult](https://help.aliyun.com/document_detail/2261365.html) operation to obtain the value of this parameter.
         # 
         # This parameter is required.
         self.download_key_id = download_key_id
-        # The ID of the ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the ID of the ticket.
+        # The ID of the ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the value of this parameter.
         # 
         # This parameter is required.
         self.order_id = order_id
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the ID of the tenant.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
         self.tid = tid
 
     def validate(self):

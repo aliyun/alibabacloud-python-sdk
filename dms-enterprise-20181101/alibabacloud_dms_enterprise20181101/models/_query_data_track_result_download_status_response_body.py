@@ -14,18 +14,17 @@ class QueryDataTrackResultDownloadStatusResponseBody(DaraModel):
         status_result: main_models.QueryDataTrackResultDownloadStatusResponseBodyStatusResult = None,
         success: bool = None,
     ):
-        # The error code returned if the request failed.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The information about the download progress.
+        # The download progress information.
         self.status_result = status_result
         # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -83,18 +82,17 @@ class QueryDataTrackResultDownloadStatusResponseBodyStatusResult(DaraModel):
         total_count: int = None,
     ):
         # The status of the download task. Valid values:
-        # 
-        # *   **INIT**: The download task is being initialized.
-        # *   **LISTING**: The download task is in a transient intermediate state during the initialization.
-        # *   **DOWNLOADING**: The download task is being processed.
-        # *   **DOWNLOAD_SUCCESS**: The download task was successfully processed.
-        # *   **DOWNLOAD_FAIL**: The download task failed.
+        # - **INIT**: The task is initialized.
+        # - **LISTING**: The task is being initialized. This is a transient intermediate state.
+        # - **DOWNLOADING**: The download is in progress.
+        # - **DOWNLOAD_SUCCESS**: The download succeeded.
+        # - **DOWNLOAD_FAIL**: The download failed.
         self.download_status = download_status
-        # The URL that is used to download data tracking logs. This parameter is returned only when the value of DownloadStatus is DOWNLOAD_SUCCESS.
+        # The download URL. This parameter is returned only when the status of the download task is DOWNLOAD_SUCCESS.
         self.download_url = download_url
-        # The description of the state.
+        # The status description.
         self.status_desc = status_desc
-        # The total number of entries returned.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):

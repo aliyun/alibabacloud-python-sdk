@@ -20,20 +20,20 @@ class ListDataLakeDatabaseResponseBody(DaraModel):
     ):
         # The list of databases.
         self.database_list = database_list
-        # The error code returned if the call failed.
+        # The error code.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message.
         self.error_message = error_message
-        # The maximum number of entries to be returned in a request. You can use this parameter and NextToken to implement paging.
+        # The maximum number of entries to return per page. You can use this parameter together with NextToken to paginate results.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists. Set this parameter to the value of NextToken obtained from the previous query.
+        # The token for the next query. For the first query or when no next query is available, this parameter is not required. If a next query is available, the value is the NextToken value returned by the previous API call.
         self.next_token = next_token
-        # The request ID. You can use the ID to locate logs and troubleshoot issues.
+        # The ID of the request, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
         # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):

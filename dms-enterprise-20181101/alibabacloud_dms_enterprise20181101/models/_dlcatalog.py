@@ -11,8 +11,11 @@ class DLCatalog(DaraModel):
         location: str = None,
         name: str = None,
     ):
+        # Data catalog description.
         self.description = description
+        # Data catalog storage path.
         self.location = location
+        # Data catalog name.
         self.name = name
 
     def validate(self):

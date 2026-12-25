@@ -11,13 +11,13 @@ class ListSQLReviewOriginSQLShrinkRequest(DaraModel):
         order_id: int = None,
         tid: int = None,
     ):
-        # The parameters that are used to filter SQL statements involved in the ticket.
+        # The ticket parameters (filter conditions).
         self.order_action_detail_shrink = order_action_detail_shrink
-        # The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to query the ticket ID.
+        # The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.order_id = order_id
-        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
         self.tid = tid
 
     def validate(self):

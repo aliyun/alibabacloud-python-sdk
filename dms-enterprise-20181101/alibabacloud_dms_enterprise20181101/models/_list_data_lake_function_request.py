@@ -26,18 +26,19 @@ class ListDataLakeFunctionRequest(DaraModel):
         self.data_region = data_region
         # The name of the database.
         self.db_name = db_name
-        # The regular expression that is used to filter the returned function names.
+        # A regular expression used to filter function names.
         self.function_name_pattern = function_name_pattern
-        # The number of records per page. Valid values: 1 to 100.
+        # The number of entries to return on each page. The maximum value is 100.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+        # The token that is used to retrieve the next page of results. If the response to a previous request is truncated, you can use this token to retrieve the next page of results.
         # 
-        # *   If **NextToken** is empty, there is no next page.
-        # *   If a value of **NextToken** is returned, it indicates the token that is used for the next query.
+        # - If **NextToken** is empty, there is no next query.
+        # 
+        # - If a value is returned for **NextToken**, that value is the token for the next query.
         self.next_token = next_token
-        # The ID of the tenant.
+        # The tenant ID.
         # 
-        # > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # > To view the tenant ID, hover over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
         # The workspace ID.
         self.workspace_id = workspace_id

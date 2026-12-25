@@ -14,18 +14,17 @@ class AnswerSqlSyntaxByMetaAgentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The data returned in the response.
         self.data = data
-        # The error code that is returned if the request failed.
+        # The error code.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message.
         self.error_message = error_message
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):
@@ -80,7 +79,7 @@ class AnswerSqlSyntaxByMetaAgentResponseBodyData(DaraModel):
         content: str = None,
         session_id: str = None,
     ):
-        # The answer to the question.
+        # The content of the answer.
         self.content = content
         # The session ID.
         self.session_id = session_id

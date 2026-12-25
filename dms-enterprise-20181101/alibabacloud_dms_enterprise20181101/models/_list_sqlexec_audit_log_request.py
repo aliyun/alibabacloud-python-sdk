@@ -17,46 +17,42 @@ class ListSQLExecAuditLogRequest(DaraModel):
         start_time: str = None,
         tid: int = None,
     ):
-        # The end of the time range to query.
-        # 
-        # >  The end time supports fuzzy match. Specify the time in the YYYY-MM-DD hh:mm:ss format. We recommend that you use the StartTime and EndTime parameters to specify a time range that does not exceed one day. The returned entries can be displayed by page to improve query efficiency.
+        # The end time of the operation.
+        # > You can enter a fuzzy end time. The time format is YYYY-MM-DD hh:mm:ss. Keep the interval between the start time and the end time within one day to facilitate paginated retrieval and improve efficiency.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The execution status of the SQL statement. Valid values:
-        # 
-        # *   **FAIL**: The SQL statement fails to be executed.
-        # *   **NOEXE**: The SQL statement has not been executed.
-        # *   **RUNNING**: The SQL statement is being executed.
-        # *   **CANCEL**: The execution of the SQL statement is canceled.
-        # *   **SUCCESS**: The SQL statement is executed.
+        # The execution status. Valid values:
+        # - **-1**: Execution failed.
+        # - **0**: Not executed.
+        # - **2**: Executing.
+        # - **-2**: Canceled.
+        # - **1**: Execution succeeded.
         self.exec_state = exec_state
-        # The nickname of the user who wrote the SQL statement.
+        # The nickname of the operator.
         self.op_user_name = op_user_name
-        # The number of the page to return.
+        # The starting page number. Enter a valid page number. If the page number exceeds the total number of pages, the total number of records may not be 0, but the operation audit log list may be empty.
         self.page_number = page_number
-        # The number of entries to return on each page. The value cannot exceed 100.
+        # The number of entries per page. Maximum value: 100.
         self.page_size = page_size
-        # The name of the database or instance based on which you want to query SQL statements.
-        # 
-        # >  If the SQL statements to be queried are at the instance level, you can set this parameter to an instance name. If the SQL statements to be queried are at the database level, you can set this parameter to a database name.
+        # The search name.
+        # > You can enter a database name as the search name. For instance-level SQL operations, you can enter an instance name.
         self.search_name = search_name
-        # The type of the SQL statement. Valid values:
+        # The SQL type. Valid values for common SQL types:
+        # - **SELECT**: Query.
+        # - **INSERT**: Insert.
+        # - **DELETE**: Delete.
+        # - **CREATE_TABLE**: Create a table.
         # 
-        # *   **SELECT**: the SQL statement that is used to query data.
-        # *   **INSERT**: the SQL statement that is used to insert data.
-        # *   **DELETE**: the SQL statement that is used to delete data.
-        # *   **CREATE_TABLE**: the SQL statement that is used to create tables.
-        # 
-        # >  To view more types of SQL statements, log on to the DMS console and click Security and Specifications. In the left-side navigation pane, click **Operation Audit**. Then, you can view all supported types of SQL statements from the **SQL type** drop-down list.
+        # > You can view more SQL type values in **Operation Audit** > **SQL Type** at the top of the console page.
         self.sql_type = sql_type
-        # The beginning of the time range to query.
+        # The start time of the operation.
         # 
-        # >  The start time supports fuzzy match. Specify the time in the YYYY-MM-DD hh:mm:ss format.
+        # > You can enter a fuzzy start time. The time format is YYYY-MM-DD hh:mm:ss.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
         self.tid = tid
 
     def validate(self):

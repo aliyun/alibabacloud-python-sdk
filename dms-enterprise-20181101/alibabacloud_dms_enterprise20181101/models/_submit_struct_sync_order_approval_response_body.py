@@ -17,11 +17,11 @@ class SubmitStructSyncOrderApprovalResponseBody(DaraModel):
         self.error_code = error_code
         # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
-        # The ID of the approval process.
+        # The approval workflow ID.
         self.workflow_instance_id = workflow_instance_id
 
     def validate(self):

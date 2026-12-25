@@ -169,7 +169,9 @@ class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResources(DaraModel
         self.database_info = database_info
         # The information about the instance.
         self.instance_info = instance_info
+        # Row-level permission request, including detailed information about the affected rows.
         self.row_info = row_info
+        # Row-level permission request; row value information.
         self.row_value_info = row_value_info
         # The information about the table.
         self.table_info = table_info
@@ -274,6 +276,7 @@ class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowValueIn
         self,
         row_value: str = None,
     ):
+        # Row value.
         self.row_value = row_value
 
     def validate(self):
@@ -307,12 +310,25 @@ class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo(Da
         schema_name: str = None,
         table_name: str = None,
     ):
+        # Field name.
         self.column_name = column_name
+        # Database ID (DatabaseId). Databases are classified into physical databases and logical databases:  
+        # - Physical database ID: You can invoke the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) API to obtain this value.  
+        # - Logical database ID: You can invoke the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) API to obtain this value.
         self.db_id = db_id
+        # Indicates whether the database is a logical database. Valid values:  
+        # - **true**: Yes  
+        # - **false**: No
         self.logic = logic
+        # Matching mode. Valid values and their descriptions are as follows:  
+        # - EQ: exact match  
+        # - LIKE: fuzzy matching
         self.match_mode = match_mode
+        # Row control group ID.
         self.row_group_id = row_group_id
+        # Database name.
         self.schema_name = schema_name
+        # Table name.
         self.table_name = table_name
 
     def validate(self):

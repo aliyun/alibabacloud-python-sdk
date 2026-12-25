@@ -14,10 +14,22 @@ class SimplyAddInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The error code. Take note of the following items:
+        # 
+        # - If the request is successful, the **ErrorCode** parameter is not returned.
+        # - If the request fails, the **ErrorCode** parameter is returned. For more information, see **Error codes** below the sample response.
         self.error_code = error_code
+        # The error message.
         self.error_message = error_message
+        # The instance details.
         self.instance = instance
+        # The request ID. It is the unique identifier of the request and is used to locate logs and troubleshoot issues.
         self.request_id = request_id
+        # Indicates whether the request was successful. Valid values:
+        # 
+        # - **true**: The request was successful.
+        # 
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -73,8 +85,11 @@ class SimplyAddInstanceResponseBodyInstance(DaraModel):
         instance_id: str = None,
         port: str = None,
     ):
+        # The connection endpoint of the instance.
         self.host = host
+        # The instance ID in DMS.
         self.instance_id = instance_id
+        # The connection port of the instance.
         self.port = port
 
     def validate(self):

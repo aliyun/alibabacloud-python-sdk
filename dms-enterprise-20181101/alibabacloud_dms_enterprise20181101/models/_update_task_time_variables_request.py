@@ -11,15 +11,14 @@ class UpdateTaskTimeVariablesRequest(DaraModel):
         tid: int = None,
         time_variables: str = None,
     ):
-        # The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node ID.
+        # The node ID. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query this parameter.
         # 
         # This parameter is required.
         self.node_id = node_id
-        # The ID of the tenant.
-        # 
-        # > :To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+        # The tenant ID.
+        # > You can view the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
-        # The time variables configured for the node. The value of this parameter must be a JSON string.
+        # The node variables and time variable configurations. The value is a JSON-formatted string.
         # 
         # This parameter is required.
         self.time_variables = time_variables

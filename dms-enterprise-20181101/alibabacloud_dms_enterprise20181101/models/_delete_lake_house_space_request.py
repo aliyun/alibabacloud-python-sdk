@@ -10,11 +10,11 @@ class DeleteLakeHouseSpaceRequest(DaraModel):
         space_id: int = None,
         tid: int = None,
     ):
-        # The ID of the workspace. You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to obtain the workspace ID.
+        # The project space ID. You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.space_id = space_id
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
         self.tid = tid
 
     def validate(self):

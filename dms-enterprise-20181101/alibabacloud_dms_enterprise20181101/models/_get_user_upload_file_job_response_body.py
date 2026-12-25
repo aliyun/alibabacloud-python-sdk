@@ -20,9 +20,9 @@ class GetUserUploadFileJobResponseBody(DaraModel):
         self.error_message = error_message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The details of the file upload task.
+        # The details of the attachment upload task.
         self.upload_file_job_detail = upload_file_job_detail
 
     def validate(self):
@@ -86,46 +86,41 @@ class GetUserUploadFileJobResponseBodyUploadFileJobDetail(DaraModel):
         upload_url: str = None,
         uploaded_size: int = None,
     ):
-        # The key of the file that is returned after the file is uploaded. You can use this key when you upload the file as an attachment in a ticket.
+        # The attachment key returned after the attachment is successfully uploaded. You can use this key when creating a ticket.
         self.attachment_key = attachment_key
-        # The name of the file.
+        # The file name.
         self.file_name = file_name
-        # The size of the file. Unit: byte.
+        # The file size. Unit: bytes.
         self.file_size = file_size
-        # The purpose of the uploaded file. Valid values:
-        # 
-        # *   **datacorrect**: The file is uploaded to change data.
-        # *   **order_info_attachment**: The file is uploaded as an attachment in a ticket.
-        # *   **big-file**: The file is uploaded to import multiple data records at a time.
-        # *   **sqlreview**: The file is uploaded for SQL review.
+        # The purpose of the file upload. Valid values:
+        # - **datacorrect**: Data change ticket.
+        # - **order_info_attachment**: Ticket attachment.
+        # - **big-file**: Batch data import.
+        # - **sqlreview**: SQL review.
         self.file_source = file_source
-        # The key of the file upload task.
+        # The JobKey of the attachment upload task.
         self.job_key = job_key
-        # The status of the file upload task. Valid values:
-        # 
-        # *   **INIT**: The file upload task was initialized.
-        # *   **PENDING**: The file upload task waited to be run.
-        # *   **BE_SCHEDULED**: The file upload task waited to be scheduled.
-        # *   **FAIL**: The file upload task failed.
-        # *   **SUCCESS**: The file upload task was successful.
-        # *   **RUNNING**: The file upload task was being run.
+        # The status of the attachment upload task. Valid values:
+        # - **INIT**: Initialized.
+        # - **PENDING**: Waiting for task fetching.
+        # - **BE_SCHEDULED**: Waiting to be scheduled.
+        # - **FAIL**: Execution failed.
+        # - **SUCCESS**: Execution succeeded.
+        # - **RUNNING**: Running.
         self.job_status = job_status
-        # The information about the status of the file upload task.
+        # The description of the task status.
         self.job_status_desc = job_status_desc
-        # The information about the Object Storage Service (OSS) bucket from which the file is uploaded.
-        # 
-        # > This parameter is returned if the value of **UploadType** is **OSS**.
+        # The OSS information of the uploaded attachment.
+        # > This parameter is displayed when the **UploadType** parameter is set to **OSS**.
         self.upload_ossparam = upload_ossparam
-        # The method used to upload the file. Valid values:
-        # 
-        # *   **URL**
-        # *   **OSS**
+        # The type of the attachment upload task. Valid values:
+        # - **URL**
+        # - **OSS**
         self.upload_type = upload_type
-        # The URL of the file.
-        # 
-        # > This parameter is returned if the value of **UploadType** is **URL**.
+        # The URL of the uploaded attachment.
+        # > This parameter is displayed when the **UploadType** parameter is set to **URL**.
         self.upload_url = upload_url
-        # The size of the uploaded file. Unit: byte.
+        # The uploaded size. Unit: bytes.
         self.uploaded_size = uploaded_size
 
     def validate(self):
@@ -217,9 +212,9 @@ class GetUserUploadFileJobResponseBodyUploadFileJobDetailUploadOSSParam(DaraMode
         endpoint: str = None,
         object_name: str = None,
     ):
-        # The name of the OSS bucket.
+        # The unique identifier of the OSS bucket.
         self.bucket_name = bucket_name
-        # The endpoint of the OSS bucket.
+        # The endpoint of OSS.
         self.endpoint = endpoint
         # The name of the OSS object.
         self.object_name = object_name

@@ -12,7 +12,7 @@ class ListDBTaskSQLJobDetailRequest(DaraModel):
         page_size: int = None,
         tid: int = None,
     ):
-        # The ID of the SQL task. You can call the [ListDBTaskSQLJob](https://help.aliyun.com/document_detail/207049.html) operation to query the SQL task ID.
+        # The ID of the SQL task. You can call the [ListDBTaskSQLJob](https://help.aliyun.com/document_detail/207049.html) operation to obtain the value of this parameter.
         # 
         # This parameter is required.
         self.job_id = job_id
@@ -20,7 +20,7 @@ class ListDBTaskSQLJobDetailRequest(DaraModel):
         self.page_number = page_number
         # The number of entries to return on each page.
         self.page_size = page_size
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
         self.tid = tid
 
     def validate(self):

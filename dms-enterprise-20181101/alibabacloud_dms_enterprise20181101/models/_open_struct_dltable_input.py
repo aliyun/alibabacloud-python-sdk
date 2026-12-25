@@ -37,27 +37,27 @@ class OpenStructDLTableInput(DaraModel):
         self.last_access_time = last_access_time
         # The storage path of the table.
         self.location = location
-        # The ID of the user who last modified the table.
+        # The user who last modified the table.
         self.modifier_id = modifier_id
-        # The table name.
+        # The name of the table.
         self.name = name
         # The owner of the table.
         self.owner = owner
         # The type of the owner. Valid values: USER, ROLE, and GROUP.
         self.owner_type = owner_type
-        # The key-value pairs.
+        # The key-value pair parameters.
         self.parameters = parameters
-        # The column attributes of the table.
+        # The list of column properties of the table.
         self.partition_keys = partition_keys
         # The retention period of the table.
         self.retention = retention
-        # The description of data storage, including the storage characteristics and format of the table.
+        # The storage descriptor, which contains the storage characteristics and format details of the table.
         self.storage_descriptor = storage_descriptor
-        # The type of the metadata table. Valid values: MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, and MATERIALIZED_VIEW.
+        # The type of the metadata table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.
         self.table_type = table_type
-        # The expanded text of the view if the table type is view.
+        # The expanded text of the view if the table is a view.
         self.view_expanded_text = view_expanded_text
-        # The original text of the view if the table type is view.
+        # The original text of the view if the table is a view.
         self.view_original_text = view_original_text
 
     def validate(self):

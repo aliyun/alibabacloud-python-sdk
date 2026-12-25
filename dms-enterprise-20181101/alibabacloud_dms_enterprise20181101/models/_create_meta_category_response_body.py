@@ -14,18 +14,17 @@ class CreateMetaCategoryResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The information about the category.
+        # The category information.
         self.category = category
-        # The error code returned if the request fails.
+        # The error code returned when an exception occurs in the request.
         self.error_code = error_code
-        # The error message returned if the request fails.
+        # The error message returned when the call fails.
         self.error_message = error_message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   true: The request was successful.
-        # *   false: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):

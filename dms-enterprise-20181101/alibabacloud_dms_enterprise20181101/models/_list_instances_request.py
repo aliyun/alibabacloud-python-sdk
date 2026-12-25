@@ -17,47 +17,53 @@ class ListInstancesRequest(DaraModel):
         real_login_user_uid: str = None,
         region: str = None,
         search_key: str = None,
+        sell_trust: bool = None,
         tid: int = None,
     ):
-        # The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+        # The database type. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
         self.db_type = db_type
-        # The type of the environment to which the database instance belongs. Valid values:
-        # 
-        # *   **product:** production environment
-        # *   **dev**: development environment
-        # *   **pre**: pre-release environment
-        # *   **test**: test environment
-        # *   **sit**: system integration testing (SIT) environment
-        # *   **uat**: user acceptance testing (UAT) environment
-        # *   **pet**: stress testing environment
-        # *   **stag:** staging environment
+        # The environment type. Valid values:
+        # - **product**: production environment
+        # - **dev**: development environment
+        # - **pre**: pre-release environment
+        # - **test**: test environment
+        # - **sit**: SIT environment
+        # - **uat**: UAT environment
+        # - **pet**: stress testing environment
+        # - **stag**: STAG environment
         self.env_type = env_type
-        # The source of the database instance. Valid values:
+        # The instance source. Valid values:
         # 
-        # *   **PUBLIC_OWN**: a self-managed database instance that is deployed on the Internet
-        # *   **RDS**: an ApsaraDB RDS instance
-        # *   **ECS_OWN**: a self-managed database that is deployed on an Elastic Compute Service (ECS) instance
-        # *   **VPC_IDC**: a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC)
+        # - **PUBLIC_OWN**: self-managed instance on the Internet
+        # - **RDS**: ApsaraDB RDS instance
+        # - **ECS_OWN**: self-managed instance on an ECS instance
+        # - **VPC_IDC**: self-managed instance in a VPC-connected IDC
         self.instance_source = instance_source
-        # The status of the database instance. Valid values:
-        # 
-        # *   **NORMAL**
-        # *   **DISABLE**
+        # The instance status. Valid values:
+        # - **NORMAL**: normal
+        # - **DISABLE**: disabled
         self.instance_state = instance_state
-        # The network type of the database instance. Valid values:
-        # 
-        # *   **CLASSIC:** classic network
-        # *   **VPC:** VPC
+        # The network type of the instance. Valid values:
+        # - **CLASSIC**: classic network
+        # - **VPC**: VPC
         self.net_type = net_type
-        # The number of the page to return.
+        # The page number.
         self.page_number = page_number
-        # The number of entries to return on each page. The number cannot exceed 100.
+        # The number of entries per page. The value cannot exceed 100.
         self.page_size = page_size
+        # The Alibaba Cloud account UID of the user who calls the API.
         self.real_login_user_uid = real_login_user_uid
+        # The region ID of the instance.
         self.region = region
-        # The keyword that is used to search for database instances.
+        # The search keyword.
         self.search_key = search_key
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the tenant ID.
+        # Specifies whether to filter instances by security hosting status. Valid values:
+        # 
+        # - **true**: Only instances with security hosting enabled are returned.
+        # - **false**: Only instances with security hosting disabled are returned.
+        # - Not specified: Instances are not filtered by security hosting status.
+        self.sell_trust = sell_trust
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
         self.tid = tid
 
     def validate(self):
@@ -98,6 +104,9 @@ class ListInstancesRequest(DaraModel):
         if self.search_key is not None:
             result['SearchKey'] = self.search_key
 
+        if self.sell_trust is not None:
+            result['SellTrust'] = self.sell_trust
+
         if self.tid is not None:
             result['Tid'] = self.tid
 
@@ -134,6 +143,9 @@ class ListInstancesRequest(DaraModel):
 
         if m.get('SearchKey') is not None:
             self.search_key = m.get('SearchKey')
+
+        if m.get('SellTrust') is not None:
+            self.sell_trust = m.get('SellTrust')
 
         if m.get('Tid') is not None:
             self.tid = m.get('Tid')

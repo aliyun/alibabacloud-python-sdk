@@ -16,6 +16,7 @@ class SkipDataCorrectRowCheckRequest(DaraModel):
         # 
         # This parameter is required.
         self.order_id = order_id
+        # The UID of the Alibaba Cloud account of the user who actually invokes the API.<props="china">For more information, see [Specify an API caller](https://help.aliyun.com/document_detail/2835451.html).
         self.real_login_user_uid = real_login_user_uid
         # The reason for skipping the verification on the number of rows in the precheck for data change.
         # 

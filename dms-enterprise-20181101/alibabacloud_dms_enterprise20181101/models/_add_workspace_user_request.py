@@ -12,12 +12,20 @@ class AddWorkspaceUserRequest(DaraModel):
         role_source: str = None,
         workspace_id: str = None,
     ):
+        # The DMS user IDs.
+        # 
         # This parameter is required.
         self.dms_user_ids = dms_user_ids
+        # The role ID. You can obtain this information from the SearchWorkspaceRoles operation.
+        # 
         # This parameter is required.
         self.role_id = role_id
+        # The role source. You can obtain this information from the SearchWorkspaceRoles operation.
+        # 
         # This parameter is required.
         self.role_source = role_source
+        # The name of the workspace.
+        # 
         # This parameter is required.
         self.workspace_id = workspace_id
 

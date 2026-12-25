@@ -13,13 +13,13 @@ class CreateWorkspaceRequest(DaraModel):
         workspace_name: str = None,
         workspace_region: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request.
+        # Ensures the idempotence of the request and prevents duplicate requests.
         self.client_token = client_token
         # The description of the workspace.
         # 
         # This parameter is required.
         self.description = description
-        # The VPC ID.
+        # The ID of the VPC.
         # 
         # This parameter is required.
         self.vpc_id = vpc_id
@@ -27,6 +27,8 @@ class CreateWorkspaceRequest(DaraModel):
         # 
         # This parameter is required.
         self.workspace_name = workspace_name
+        # region, cn-hangzhou
+        # 
         # This parameter is required.
         self.workspace_region = workspace_region
 

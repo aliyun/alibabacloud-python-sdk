@@ -14,18 +14,18 @@ class UpdateDataLakeTableResponseBody(DaraModel):
         success: bool = None,
         table: main_models.DLTable = None,
     ):
-        # The error code returned if the request failed.
+        # The error code, which is returned when a request exception occurs.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message, which is returned when the call fails.
         self.error_message = error_message
-        # The request ID. You can use the request ID to locate logs and troubleshoot issues.
+        # The request ID, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
         # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **false**: The request fails.
         self.success = success
-        # The information about the table.
+        # The detailed information of the table.
         self.table = table
 
     def validate(self):

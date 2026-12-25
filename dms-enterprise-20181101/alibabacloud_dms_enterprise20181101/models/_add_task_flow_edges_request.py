@@ -14,17 +14,16 @@ class AddTaskFlowEdgesRequest(DaraModel):
         edges: List[main_models.AddTaskFlowEdgesRequestEdges] = None,
         tid: int = None,
     ):
-        # The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+        # The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.dag_id = dag_id
-        # The list of edges of the task flow.
+        # The list of task flow edges.
         # 
         # This parameter is required.
         self.edges = edges
-        # The ID of the tenant.
-        # 
-        # > : To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+        # The tenant ID.
+        # > You can move the pointer over the profile picture in the upper-right corner of the console and view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):
@@ -73,11 +72,11 @@ class AddTaskFlowEdgesRequestEdges(DaraModel):
         node_end: int = None,
         node_from: int = None,
     ):
-        # The ID of the node where the end node of the edge is located.
+        # The ID of the end node of the edge.
         # 
         # This parameter is required.
         self.node_end = node_end
-        # The ID of the node where the start node of the edge is located.
+        # The ID of the start node of the edge.
         # 
         # This parameter is required.
         self.node_from = node_from

@@ -12,13 +12,13 @@ class ListSQLReviewOriginSQLRequest(DaraModel):
         order_id: int = None,
         tid: int = None,
     ):
-        # The parameters that are used to filter SQL statements involved in the ticket.
+        # The ticket parameters (filter conditions).
         self.order_action_detail = order_action_detail
-        # The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to query the ticket ID.
+        # The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.order_id = order_id
-        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
         self.tid = tid
 
     def validate(self):
@@ -63,27 +63,25 @@ class ListSQLReviewOriginSQLRequestOrderActionDetail(DaraModel):
         page: main_models.ListSQLReviewOriginSQLRequestOrderActionDetailPage = None,
         sqlreview_result: str = None,
     ):
-        # The review status of the SQL statement. Valid values:
-        # 
-        # *   **new**: The SQL statement was waiting to be reviewed.
-        # *   **unknown**: The SQL statement cannot be parsed.
-        # *   **check_not_pass**: The SQL statement failed to pass the review.
-        # *   **check_pass**: The SQL statement passed the review.
-        # *   **force_pass**: The SQL statement passed the manual review.
-        # *   **force_not_pass**: The SQL statement failed to pass the manual review.
+        # The check result. Valid values:
+        # - **new**: waiting for analysis
+        # - **unknown**: parsing exception
+        # - **check_not_pass**: check failed
+        # - **check_pass**: check passed
+        # - **force_pass**: manually approved
+        # - **force_not_pass**: manually rejected
         self.check_status_result = check_status_result
-        # The ID of the file that contains the SQL statements to be reviewed.
+        # The ID of the reviewed file.
         self.file_id = file_id
-        # The pagination information.
+        # The pagination parameters.
         self.page = page
-        # The optimization suggestion for the SQL statement. Valid values:
-        # 
-        # *   **MUST_IMPROVE**: The SQL statement must be optimized.
-        # *   **POTENTIAL_ISSUE**: The SQL statement contains potential issues.
-        # *   **SUGGEST_IMPROVE**: We recommend that you optimize the SQL statement.
-        # *   **USE_DMS_TOOLKIT**: We recommend that you change schemas without locking tables.
-        # *   **USE_DMS_DML_UNLOCK**: We recommend that you change data without locking tables.
-        # *   **TABLE_INDEX_SUGGEST**: We recommend that you optimize indexes for the SQL statement.
+        # The SQL review optimization suggestions. Valid values:
+        # - **MUST_IMPROVE**: must be improved
+        # - **POTENTIAL_ISSUE**: potential issue
+        # - **SUGGEST_IMPROVE**: suggested improvement
+        # - **USE_DMS_TOOLKIT**: use lock-free structure change
+        # - **USE_DMS_DML_UNLOCK**: use lock-free data change
+        # - **TABLE_INDEX_SUGGEST**: index recommendation
         self.sqlreview_result = sqlreview_result
 
     def validate(self):
@@ -132,9 +130,9 @@ class ListSQLReviewOriginSQLRequestOrderActionDetailPage(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The page number.
+        # The number of the page to return.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries to return on each page.
         self.page_size = page_size
 
     def validate(self):

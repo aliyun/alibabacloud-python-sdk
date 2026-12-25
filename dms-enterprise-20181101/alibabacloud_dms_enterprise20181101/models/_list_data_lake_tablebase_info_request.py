@@ -20,21 +20,21 @@ class ListDataLakeTablebaseInfoRequest(DaraModel):
         # 
         # This parameter is required.
         self.catalog_name = catalog_name
-        # The region where the data lake resides.
+        # The region of the data lake.
         # 
         # This parameter is required.
         self.data_region = data_region
-        # The name of the database to which the table belongs.
+        # The name of the database where the table resides.
         # 
         # This parameter is required.
         self.db_name = db_name
-        # The page number.
+        # The page number of the list for paging in a paged query.
         self.page = page
-        # The number of entries per page.
+        # The number of rows per page for paging in a paged query.
         self.rows = rows
-        # The keyword that is used to search for tables.
+        # The keyword used to search for table names.
         self.search_key = search_key
-        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
         self.tid = tid
         # The workspace ID.
         self.workspace_id = workspace_id

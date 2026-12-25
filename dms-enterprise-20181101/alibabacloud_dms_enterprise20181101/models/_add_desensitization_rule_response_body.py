@@ -13,18 +13,19 @@ class AddDesensitizationRuleResponseBody(DaraModel):
         rule_id: int = None,
         success: bool = None,
     ):
-        # The error code that is returned.
+        # The error code.
         self.error_code = error_code
-        # The error message that is returned.
+        # The error message.
         self.error_message = error_message
         # The request ID.
         self.request_id = request_id
-        # The ID generated for the data masking rule.
+        # The ID of the generated data masking rule.
         self.rule_id = rule_id
-        # Indicates whether the request was successful. Valid values:
+        # Specifies whether the request is successful. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: The request is successful.
+        # 
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):

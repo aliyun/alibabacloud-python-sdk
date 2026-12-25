@@ -12,19 +12,18 @@ class UpdateTaskFlowNameAndDescRequest(DaraModel):
         description: str = None,
         tid: int = None,
     ):
-        # The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+        # The task flow ID, which is the unique identifier of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.dag_id = dag_id
-        # The new name that you want to specify for the task flow.
+        # The new name of the task flow.
         # 
         # This parameter is required.
         self.dag_name = dag_name
-        # The description that you want to specify for the task flow.
+        # The new description of the task flow.
         self.description = description
-        # The ID of the tenant.
-        # 
-        # >  To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+        # The tenant ID.
+        # > You can move the pointer over the profile picture in the upper-right corner and view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):

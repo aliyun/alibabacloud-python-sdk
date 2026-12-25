@@ -15,12 +15,19 @@ class TableInstructionsVO(DaraModel):
         summary: str = None,
         table_name: str = None,
     ):
+        # The creation time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
         self.asset_created_gmt = asset_created_gmt
+        # The usage instructions for the table, derived from the instructions content in the table knowledge parsing result.
         self.asset_description = asset_description
+        # The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
         self.asset_modified_gmt = asset_modified_gmt
+        # The database ID in DMS.
         self.db_id = db_id
+        # The database type, such as mysql for MySQL.
         self.db_type = db_type
+        # The summary of the business knowledge for the table.
         self.summary = summary
+        # The table name.
         self.table_name = table_name
 
     def validate(self):

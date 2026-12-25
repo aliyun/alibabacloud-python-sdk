@@ -16,16 +16,15 @@ class GetDataLakeDatabaseResponseBody(DaraModel):
     ):
         # The database information.
         self.database = database
-        # The error code returned if the request failed.
+        # The error code.
         self.error_code = error_code
-        # The error message that is returned if the request failed.
+        # The error message.
         self.error_message = error_message
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):

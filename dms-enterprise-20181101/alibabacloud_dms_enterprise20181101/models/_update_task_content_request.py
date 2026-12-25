@@ -11,15 +11,14 @@ class UpdateTaskContentRequest(DaraModel):
         node_id: str = None,
         tid: int = None,
     ):
-        # The node configurations after modification.
+        # The updated node content.
         self.node_content = node_content
-        # The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node ID.
+        # The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query this parameter.
         # 
         # This parameter is required.
         self.node_id = node_id
-        # The ID of the tenant.
-        # 
-        # > To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the ["View information about the current tenant"](https://help.aliyun.com/document_detail/181330.html) section of the Manage DMS tenants topic.
+        # The tenant ID.
+        # > You can move the pointer over the profile picture in the upper-right corner and view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
 
     def validate(self):

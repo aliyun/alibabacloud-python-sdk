@@ -16,11 +16,17 @@ class SearchInventoryKnowledgeResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The paginated knowledge results.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_message = error_message
         # Id of the request
         self.request_id = request_id
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):
@@ -75,7 +81,9 @@ class SearchInventoryKnowledgeResponseBodyData(DaraModel):
         items: List[main_models.KnowledgeBaseVO] = None,
         total_count: int = None,
     ):
+        # The list of knowledge items.
         self.items = items
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

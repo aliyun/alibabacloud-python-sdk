@@ -17,31 +17,30 @@ class SearchDatabaseRequest(DaraModel):
         search_target: str = None,
         tid: int = None,
     ):
-        # The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+        # The type of the database. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
         self.db_type = db_type
-        # The environment type of the database. For more information, see [Change the environment type of an instance](https://help.aliyun.com/document_detail/163309.html).
+        # The environment type of the database. For more information, see [Instance environments](https://help.aliyun.com/document_detail/163309.html).
         self.env_type = env_type
-        # The number of the page to return.
+        # The page number.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         self.page_size = page_size
+        # The Alibaba Cloud account UID of the user who actually calls the API operation.
         self.real_login_user_uid = real_login_user_uid
-        # The keyword that is used to search for databases.
+        # The keyword used to search for database names.
         self.search_key = search_key
-        # The query range based on permissions. Valid values:
-        # 
-        # *   **HAS_PERMSSION**: searches for databases on which the current user has permissions.
-        # *   **OWNER**: searches for databases owned by the current user.
-        # *   **MY_FOCUS**: searches for databases that the current user follows.
-        # *   **UNKNOWN**: searches for all databases.
+        # The permission scope. Valid values:
+        # - **HAS_PERMSSION**: Databases on which you have permissions.
+        # - **OWNER**: Databases that you own.
+        # - **MY_FOCUS**: Databases that you follow.
+        # - **UNKNOWN**: No limit.
         self.search_range = search_range
-        # The category of the database. Valid values:
-        # 
-        # *   **DB**: single database or logical database.
-        # *   **SINGLE_DB**: single database.
-        # *   **LOGIC_DB**: logical database.
+        # The search target. Valid values:
+        # - **DB**: No limit. Physical and logical databases are not distinguished.
+        # - **SINGLE_DB**: Physical databases.
+        # - **LOGIC_DB**: Logical databases.
         self.search_target = search_target
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
         self.tid = tid
 
     def validate(self):

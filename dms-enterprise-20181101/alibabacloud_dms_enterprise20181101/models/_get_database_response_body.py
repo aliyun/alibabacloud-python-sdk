@@ -16,18 +16,17 @@ class GetDatabaseResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the database.
+        # The database details.
         self.database = database
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # 
-        # *   **true**: The request is successful.
-        # *   **false**: The request fails.
+        # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -97,53 +96,49 @@ class GetDatabaseResponseBodyDatabase(DaraModel):
         sid: str = None,
         state: str = None,
     ):
-        # The name of the catalog to which the database belongs.
+        # The catalog name of the database.
         self.catalog_name = catalog_name
-        # The ID of the database.
+        # The database ID.
         self.database_id = database_id
-        # The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+        # The database type. For more information about the valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
         self.db_type = db_type
-        # The ID of the database administrator (DBA).
+        # The user ID of the DBA of the target database.
         self.dba_id = dba_id
-        # The nickname of the DBA.
+        # The nickname of the DBA of the target database.
         self.dba_name = dba_name
-        # The encoding format of the database.
+        # The encoding of the database.
         self.encoding = encoding
-        # The type of the environment to which the database belongs. Valid values:
-        # 
-        # *   **product**: production environment
-        # *   **dev**: development environment
-        # *   **pre**: staging environment
-        # *   **test**: test environment
-        # *   **sit**: SIT environment
-        # *   **uat**: user acceptance testing (UAT) environment
-        # *   **pet**: stress testing environment
-        # *   **stag**: STAG environment
+        # The environment type of the database. Valid values:
+        # - **product**: Production environment.
+        # - **dev**: Development environment.
+        # - **pre**: Staging environment.
+        # - **test**: Testing environment.
+        # - **sit**: SIT environment.
+        # - **uat**: UAT environment.
+        # - **pet**: Stress testing environment.
+        # - **stag**: STAG environment.
         self.env_type = env_type
-        # The endpoint that is used to connect to the database.
+        # The database endpoint.
         self.host = host
         # The alias of the instance.
         self.instance_alias = instance_alias
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
         self.owner_id_list = owner_id_list
         self.owner_name_list = owner_name_list
-        # The port that is used to connect to the database.
+        # The database connection port.
         self.port = port
         # The name of the database.
         self.schema_name = schema_name
-        # The keyword that is used to search for the database.
+        # The search name of the database.
         self.search_name = search_name
-        # The SID of the database.
-        # 
-        # >  The value of the parameter is returned only for Oracle databases.
+        # The SID of the database. This parameter is displayed only for Oracle databases.
         self.sid = sid
-        # The status of the database. Valid values:
-        # 
-        # *   **NORMAL**: The database is running as expected.
-        # *   **DISABLE**: The database is disabled.
-        # *   **OFFLINE**: The database is unpublished.
-        # *   **NOT_EXIST**: The database does not exist.
+        # The state of the database. Valid values:
+        # - **NORMAL**: Normal.
+        # - **DISABLE**: Disabled.
+        # - **OFFLINE**: Offline.
+        # - **NOT_EXIST**: Does not exist.
         self.state = state
 
     def validate(self):

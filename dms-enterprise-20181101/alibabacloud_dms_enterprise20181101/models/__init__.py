@@ -37,7 +37,6 @@ from ._table_instructions_vo import TableInstructionsVO
 from ._table_knowledge_info import TableKnowledgeInfo
 from ._table_knowledge_vo import TableKnowledgeVO
 from ._tee_evidence_vo import TeeEvidenceVO
-from ._users_details_vo import UsersDetailsVO
 from ._open_struct_dltable_input import OpenStructDLTableInput
 from ._add_authority_template_items_request import AddAuthorityTemplateItemsRequest
 from ._add_authority_template_items_shrink_request import AddAuthorityTemplateItemsShrinkRequest
@@ -75,6 +74,15 @@ from ._answer_sql_syntax_by_meta_agent_response import AnswerSqlSyntaxByMetaAgen
 from ._approve_order_request import ApproveOrderRequest
 from ._approve_order_response_body import ApproveOrderResponseBody
 from ._approve_order_response import ApproveOrderResponse
+from ._asset_answer_sserequest import AssetAnswerSSERequest
+from ._asset_answer_sseresponse_body import AssetAnswerSSEResponseBody
+from ._asset_answer_sseresponse import AssetAnswerSSEResponse
+from ._async_export_inventory_asset_request import AsyncExportInventoryAssetRequest
+from ._async_export_inventory_asset_response_body import AsyncExportInventoryAssetResponseBody
+from ._async_export_inventory_asset_response import AsyncExportInventoryAssetResponse
+from ._async_export_inventory_knowledge_request import AsyncExportInventoryKnowledgeRequest
+from ._async_export_inventory_knowledge_response_body import AsyncExportInventoryKnowledgeResponseBody
+from ._async_export_inventory_knowledge_response import AsyncExportInventoryKnowledgeResponse
 from ._back_fill_request import BackFillRequest
 from ._back_fill_shrink_request import BackFillShrinkRequest
 from ._back_fill_response_body import BackFillResponseBody
@@ -102,14 +110,6 @@ from ._change_column_security_level_response import ChangeColumnSecurityLevelRes
 from ._change_lh_dag_owner_request import ChangeLhDagOwnerRequest
 from ._change_lh_dag_owner_response_body import ChangeLhDagOwnerResponseBody
 from ._change_lh_dag_owner_response import ChangeLhDagOwnerResponse
-from ._chat_with_desensitize_request import ChatWithDesensitizeRequest
-from ._chat_with_desensitize_shrink_request import ChatWithDesensitizeShrinkRequest
-from ._chat_with_desensitize_response_body import ChatWithDesensitizeResponseBody
-from ._chat_with_desensitize_response import ChatWithDesensitizeResponse
-from ._chat_with_desensitize_sserequest import ChatWithDesensitizeSSERequest
-from ._chat_with_desensitize_sseshrink_request import ChatWithDesensitizeSSEShrinkRequest
-from ._chat_with_desensitize_sseresponse_body import ChatWithDesensitizeSSEResponseBody
-from ._chat_with_desensitize_sseresponse import ChatWithDesensitizeSSEResponse
 from ._check_batch_table_access_permission_request import CheckBatchTableAccessPermissionRequest
 from ._check_batch_table_access_permission_shrink_request import CheckBatchTableAccessPermissionShrinkRequest
 from ._check_batch_table_access_permission_response_body import CheckBatchTableAccessPermissionResponseBody
@@ -117,6 +117,12 @@ from ._check_batch_table_access_permission_response import CheckBatchTableAccess
 from ._check_inventory_job_request import CheckInventoryJobRequest
 from ._check_inventory_job_response_body import CheckInventoryJobResponseBody
 from ._check_inventory_job_response import CheckInventoryJobResponse
+from ._clear_category_mounted_tables_request import ClearCategoryMountedTablesRequest
+from ._clear_category_mounted_tables_response_body import ClearCategoryMountedTablesResponseBody
+from ._clear_category_mounted_tables_response import ClearCategoryMountedTablesResponse
+from ._clone_standard_group_request import CloneStandardGroupRequest
+from ._clone_standard_group_response_body import CloneStandardGroupResponseBody
+from ._clone_standard_group_response import CloneStandardGroupResponse
 from ._close_order_request import CloseOrderRequest
 from ._close_order_response_body import CloseOrderResponseBody
 from ._close_order_response import CloseOrderResponse
@@ -179,6 +185,9 @@ from ._create_database_export_order_response import CreateDatabaseExportOrderRes
 from ._create_dify_instance_request import CreateDifyInstanceRequest
 from ._create_dify_instance_response_body import CreateDifyInstanceResponseBody
 from ._create_dify_instance_response import CreateDifyInstanceResponse
+from ._create_forecast_agent_request import CreateForecastAgentRequest
+from ._create_forecast_agent_response_body import CreateForecastAgentResponseBody
+from ._create_forecast_agent_response import CreateForecastAgentResponse
 from ._create_free_lock_correct_order_request import CreateFreeLockCorrectOrderRequest
 from ._create_free_lock_correct_order_shrink_request import CreateFreeLockCorrectOrderShrinkRequest
 from ._create_free_lock_correct_order_response_body import CreateFreeLockCorrectOrderResponseBody
@@ -241,6 +250,12 @@ from ._create_upload_ossfile_job_request import CreateUploadOSSFileJobRequest
 from ._create_upload_ossfile_job_shrink_request import CreateUploadOSSFileJobShrinkRequest
 from ._create_upload_ossfile_job_response_body import CreateUploadOSSFileJobResponseBody
 from ._create_upload_ossfile_job_response import CreateUploadOSSFileJobResponse
+from ._create_work_flow_node_request import CreateWorkFlowNodeRequest
+from ._create_work_flow_node_response_body import CreateWorkFlowNodeResponseBody
+from ._create_work_flow_node_response import CreateWorkFlowNodeResponse
+from ._create_work_flow_template_request import CreateWorkFlowTemplateRequest
+from ._create_work_flow_template_response_body import CreateWorkFlowTemplateResponseBody
+from ._create_work_flow_template_response import CreateWorkFlowTemplateResponse
 from ._create_workspace_request import CreateWorkspaceRequest
 from ._create_workspace_response_body import CreateWorkspaceResponseBody
 from ._create_workspace_response import CreateWorkspaceResponse
@@ -324,6 +339,12 @@ from ._describe_dify_editions_response import DescribeDifyEditionsResponse
 from ._describe_dify_regions_request import DescribeDifyRegionsRequest
 from ._describe_dify_regions_response_body import DescribeDifyRegionsResponseBody
 from ._describe_dify_regions_response import DescribeDifyRegionsResponse
+from ._describe_forecast_agent_request import DescribeForecastAgentRequest
+from ._describe_forecast_agent_response_body import DescribeForecastAgentResponseBody
+from ._describe_forecast_agent_response import DescribeForecastAgentResponse
+from ._describe_inventory_file_upload_signature_request import DescribeInventoryFileUploadSignatureRequest
+from ._describe_inventory_file_upload_signature_response_body import DescribeInventoryFileUploadSignatureResponseBody
+from ._describe_inventory_file_upload_signature_response import DescribeInventoryFileUploadSignatureResponse
 from ._disable_user_request import DisableUserRequest
 from ._disable_user_response_body import DisableUserResponseBody
 from ._disable_user_response import DisableUserResponse
@@ -338,6 +359,9 @@ from ._edit_logic_database_response import EditLogicDatabaseResponse
 from ._edit_meta_knowledge_asset_request import EditMetaKnowledgeAssetRequest
 from ._edit_meta_knowledge_asset_response_body import EditMetaKnowledgeAssetResponseBody
 from ._edit_meta_knowledge_asset_response import EditMetaKnowledgeAssetResponse
+from ._edit_table_asset_info_request import EditTableAssetInfoRequest
+from ._edit_table_asset_info_response_body import EditTableAssetInfoResponseBody
+from ._edit_table_asset_info_response import EditTableAssetInfoResponse
 from ._enable_user_request import EnableUserRequest
 from ._enable_user_response_body import EnableUserResponseBody
 from ._enable_user_response import EnableUserResponse
@@ -355,6 +379,12 @@ from ._execute_script_response import ExecuteScriptResponse
 from ._execute_struct_sync_request import ExecuteStructSyncRequest
 from ._execute_struct_sync_response_body import ExecuteStructSyncResponseBody
 from ._execute_struct_sync_response import ExecuteStructSyncResponse
+from ._export_inventory_asset_request import ExportInventoryAssetRequest
+from ._export_inventory_asset_response_body import ExportInventoryAssetResponseBody
+from ._export_inventory_asset_response import ExportInventoryAssetResponse
+from ._export_inventory_knowledge_request import ExportInventoryKnowledgeRequest
+from ._export_inventory_knowledge_response_body import ExportInventoryKnowledgeResponseBody
+from ._export_inventory_knowledge_response import ExportInventoryKnowledgeResponse
 from ._fix_sql_by_meta_agent_request import FixSqlByMetaAgentRequest
 from ._fix_sql_by_meta_agent_response_body import FixSqlByMetaAgentResponseBody
 from ._fix_sql_by_meta_agent_response import FixSqlByMetaAgentResponse
@@ -462,18 +492,27 @@ from ._get_database_export_order_detail_response import GetDatabaseExportOrderDe
 from ._get_db_export_download_urlrequest import GetDbExportDownloadURLRequest
 from ._get_db_export_download_urlresponse_body import GetDbExportDownloadURLResponseBody
 from ._get_db_export_download_urlresponse import GetDbExportDownloadURLResponse
+from ._get_forecast_agent_instance_request import GetForecastAgentInstanceRequest
+from ._get_forecast_agent_instance_response_body import GetForecastAgentInstanceResponseBody
+from ._get_forecast_agent_instance_response import GetForecastAgentInstanceResponse
 from ._get_instance_request import GetInstanceRequest
 from ._get_instance_response_body import GetInstanceResponseBody
 from ._get_instance_response import GetInstanceResponse
 from ._get_interval_limit_of_slarequest import GetIntervalLimitOfSLARequest
 from ._get_interval_limit_of_slaresponse_body import GetIntervalLimitOfSLAResponseBody
 from ._get_interval_limit_of_slaresponse import GetIntervalLimitOfSLAResponse
+from ._get_inventory_export_task_status_request import GetInventoryExportTaskStatusRequest
+from ._get_inventory_export_task_status_response_body import GetInventoryExportTaskStatusResponseBody
+from ._get_inventory_export_task_status_response import GetInventoryExportTaskStatusResponse
 from ._get_lh_space_by_name_request import GetLhSpaceByNameRequest
 from ._get_lh_space_by_name_response_body import GetLhSpaceByNameResponseBody
 from ._get_lh_space_by_name_response import GetLhSpaceByNameResponse
 from ._get_logic_database_request import GetLogicDatabaseRequest
 from ._get_logic_database_response_body import GetLogicDatabaseResponseBody
 from ._get_logic_database_response import GetLogicDatabaseResponse
+from ._get_meta_agent_trial_purchase_status_request import GetMetaAgentTrialPurchaseStatusRequest
+from ._get_meta_agent_trial_purchase_status_response_body import GetMetaAgentTrialPurchaseStatusResponseBody
+from ._get_meta_agent_trial_purchase_status_response import GetMetaAgentTrialPurchaseStatusResponse
 from ._get_meta_table_column_request import GetMetaTableColumnRequest
 from ._get_meta_table_column_response_body import GetMetaTableColumnResponseBody
 from ._get_meta_table_column_response import GetMetaTableColumnResponse
@@ -597,6 +636,9 @@ from ._list_abac_authorizations_response import ListAbacAuthorizationsResponse
 from ._list_abac_policies_request import ListAbacPoliciesRequest
 from ._list_abac_policies_response_body import ListAbacPoliciesResponseBody
 from ._list_abac_policies_response import ListAbacPoliciesResponse
+from ._list_asset_categories_request import ListAssetCategoriesRequest
+from ._list_asset_categories_response_body import ListAssetCategoriesResponseBody
+from ._list_asset_categories_response import ListAssetCategoriesResponse
 from ._list_authority_template_request import ListAuthorityTemplateRequest
 from ._list_authority_template_response_body import ListAuthorityTemplateResponseBody
 from ._list_authority_template_response import ListAuthorityTemplateResponse
@@ -612,6 +654,9 @@ from ._list_authorized_users_for_database_response import ListAuthorizedUsersFor
 from ._list_authorized_users_for_instance_request import ListAuthorizedUsersForInstanceRequest
 from ._list_authorized_users_for_instance_response_body import ListAuthorizedUsersForInstanceResponseBody
 from ._list_authorized_users_for_instance_response import ListAuthorizedUsersForInstanceResponse
+from ._list_category_mounted_tables_request import ListCategoryMountedTablesRequest
+from ._list_category_mounted_tables_response_body import ListCategoryMountedTablesResponseBody
+from ._list_category_mounted_tables_response import ListCategoryMountedTablesResponse
 from ._list_classification_templates_request import ListClassificationTemplatesRequest
 from ._list_classification_templates_response_body import ListClassificationTemplatesResponseBody
 from ._list_classification_templates_response import ListClassificationTemplatesResponse
@@ -837,6 +882,9 @@ from ._modify_desensitization_strategy_response import ModifyDesensitizationStra
 from ._modify_instance_request import ModifyInstanceRequest
 from ._modify_instance_response_body import ModifyInstanceResponseBody
 from ._modify_instance_response import ModifyInstanceResponse
+from ._mount_table_to_category_request import MountTableToCategoryRequest
+from ._mount_table_to_category_response_body import MountTableToCategoryResponseBody
+from ._mount_table_to_category_response import MountTableToCategoryResponse
 from ._move_task_flow_to_scenario_request import MoveTaskFlowToScenarioRequest
 from ._move_task_flow_to_scenario_response_body import MoveTaskFlowToScenarioResponseBody
 from ._move_task_flow_to_scenario_response import MoveTaskFlowToScenarioResponse
@@ -928,9 +976,15 @@ from ._search_table_asset_knowledge_response import SearchTableAssetKnowledgeRes
 from ._search_table_knowledge_request import SearchTableKnowledgeRequest
 from ._search_table_knowledge_response_body import SearchTableKnowledgeResponseBody
 from ._search_table_knowledge_response import SearchTableKnowledgeResponse
+from ._search_tenant_table_knowledge_request import SearchTenantTableKnowledgeRequest
+from ._search_tenant_table_knowledge_response_body import SearchTenantTableKnowledgeResponseBody
+from ._search_tenant_table_knowledge_response import SearchTenantTableKnowledgeResponse
 from ._search_workspace_roles_request import SearchWorkspaceRolesRequest
 from ._search_workspace_roles_response_body import SearchWorkspaceRolesResponseBody
 from ._search_workspace_roles_response import SearchWorkspaceRolesResponse
+from ._set_forecast_agent_instance_request import SetForecastAgentInstanceRequest
+from ._set_forecast_agent_instance_response_body import SetForecastAgentInstanceResponseBody
+from ._set_forecast_agent_instance_response import SetForecastAgentInstanceResponse
 from ._set_owners_request import SetOwnersRequest
 from ._set_owners_response_body import SetOwnersResponseBody
 from ._set_owners_response import SetOwnersResponse
@@ -964,6 +1018,13 @@ from ._sync_database_meta_response import SyncDatabaseMetaResponse
 from ._sync_instance_meta_request import SyncInstanceMetaRequest
 from ._sync_instance_meta_response_body import SyncInstanceMetaResponseBody
 from ._sync_instance_meta_response import SyncInstanceMetaResponse
+from ._tag_meta_asset_request import TagMetaAssetRequest
+from ._tag_meta_asset_shrink_request import TagMetaAssetShrinkRequest
+from ._tag_meta_asset_response_body import TagMetaAssetResponseBody
+from ._tag_meta_asset_response import TagMetaAssetResponse
+from ._test_instance_connection_request import TestInstanceConnectionRequest
+from ._test_instance_connection_response_body import TestInstanceConnectionResponseBody
+from ._test_instance_connection_response import TestInstanceConnectionResponse
 from ._try_run_task_flow_request import TryRunTaskFlowRequest
 from ._try_run_task_flow_response_body import TryRunTaskFlowResponseBody
 from ._try_run_task_flow_response import TryRunTaskFlowResponse
@@ -996,6 +1057,9 @@ from ._update_meta_category_request import UpdateMetaCategoryRequest
 from ._update_meta_category_shrink_request import UpdateMetaCategoryShrinkRequest
 from ._update_meta_category_response_body import UpdateMetaCategoryResponseBody
 from ._update_meta_category_response import UpdateMetaCategoryResponse
+from ._update_online_ddlparams_request import UpdateOnlineDDLParamsRequest
+from ._update_online_ddlparams_response_body import UpdateOnlineDDLParamsResponseBody
+from ._update_online_ddlparams_response import UpdateOnlineDDLParamsResponse
 from ._update_slarules_request import UpdateSLARulesRequest
 from ._update_slarules_shrink_request import UpdateSLARulesShrinkRequest
 from ._update_slarules_response_body import UpdateSLARulesResponseBody
@@ -1058,6 +1122,12 @@ from ._update_task_time_variables_response import UpdateTaskTimeVariablesRespons
 from ._update_user_request import UpdateUserRequest
 from ._update_user_response_body import UpdateUserResponseBody
 from ._update_user_response import UpdateUserResponse
+from ._update_work_flow_node_request import UpdateWorkFlowNodeRequest
+from ._update_work_flow_node_response_body import UpdateWorkFlowNodeResponseBody
+from ._update_work_flow_node_response import UpdateWorkFlowNodeResponse
+from ._update_work_flow_template_request import UpdateWorkFlowTemplateRequest
+from ._update_work_flow_template_response_body import UpdateWorkFlowTemplateResponseBody
+from ._update_work_flow_template_response import UpdateWorkFlowTemplateResponse
 from ._update_workspace_request import UpdateWorkspaceRequest
 from ._update_workspace_response_body import UpdateWorkspaceResponseBody
 from ._update_workspace_response import UpdateWorkspaceResponse
@@ -1074,11 +1144,12 @@ from ._analyze_sqllineage_response_body import AnalyzeSQLLineageResponseBodyLine
 from ._analyze_sqllineage_response_body import AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata
 from ._analyze_sqllineage_response_body import AnalyzeSQLLineageResponseBodyLineageResult
 from ._answer_sql_syntax_by_meta_agent_response_body import AnswerSqlSyntaxByMetaAgentResponseBodyData
-from ._chat_with_desensitize_response_body import ChatWithDesensitizeResponseBodyDataChoicesMessage
-from ._chat_with_desensitize_response_body import ChatWithDesensitizeResponseBodyDataChoices
-from ._chat_with_desensitize_response_body import ChatWithDesensitizeResponseBodyDataUsage
-from ._chat_with_desensitize_response_body import ChatWithDesensitizeResponseBodyData
+from ._asset_answer_sseresponse_body import AssetAnswerSSEResponseBodyAccessDeniedDetail
+from ._async_export_inventory_asset_response_body import AsyncExportInventoryAssetResponseBodyData
+from ._async_export_inventory_knowledge_response_body import AsyncExportInventoryKnowledgeResponseBodyData
 from ._check_batch_table_access_permission_response_body import CheckBatchTableAccessPermissionResponseBodyData
+from ._clear_category_mounted_tables_response_body import ClearCategoryMountedTablesResponseBodyData
+from ._clone_standard_group_response_body import CloneStandardGroupResponseBodyStandardGroup
 from ._create_authority_template_response_body import CreateAuthorityTemplateResponseBodyAuthorityTemplateView
 from ._create_data_archive_order_request import CreateDataArchiveOrderRequestParamTableIncludes
 from ._create_data_archive_order_request import CreateDataArchiveOrderRequestParamVariables
@@ -1099,6 +1170,7 @@ from ._create_database_export_order_request import CreateDatabaseExportOrderRequ
 from ._create_database_export_order_response_body import CreateDatabaseExportOrderResponseBodyCreateOrderResult
 from ._create_dify_instance_request import CreateDifyInstanceRequestTag
 from ._create_dify_instance_response_body import CreateDifyInstanceResponseBodyData
+from ._create_forecast_agent_response_body import CreateForecastAgentResponseBodyRoot
 from ._create_free_lock_correct_order_request import CreateFreeLockCorrectOrderRequestParamDbItemList
 from ._create_free_lock_correct_order_request import CreateFreeLockCorrectOrderRequestParam
 from ._create_order_response_body import CreateOrderResponseBodyCreateOrderResult
@@ -1116,8 +1188,12 @@ from ._describe_dify_attribute_response_body import DescribeDifyAttributeRespons
 from ._describe_dify_default_vpc_response_body import DescribeDifyDefaultVpcResponseBodyData
 from ._describe_dify_editions_response_body import DescribeDifyEditionsResponseBodyData
 from ._describe_dify_regions_response_body import DescribeDifyRegionsResponseBodyData
+from ._describe_forecast_agent_response_body import DescribeForecastAgentResponseBodyRoot
+from ._describe_inventory_file_upload_signature_response_body import DescribeInventoryFileUploadSignatureResponseBodyData
 from ._download_data_track_result_request import DownloadDataTrackResultRequestColumnFilter
 from ._execute_script_response_body import ExecuteScriptResponseBodyResults
+from ._export_inventory_asset_response_body import ExportInventoryAssetResponseBodyData
+from ._export_inventory_knowledge_response_body import ExportInventoryKnowledgeResponseBodyData
 from ._fix_sql_by_meta_agent_response_body import FixSqlByMetaAgentResponseBodyData
 from ._generate_sql_from_nlresponse_body import GenerateSqlFromNLResponseBodyDataKnowledgeReferences
 from ._generate_sql_from_nlresponse_body import GenerateSqlFromNLResponseBodyDataSimilarSql
@@ -1185,15 +1261,19 @@ from ._get_database_export_order_detail_response_body import GetDatabaseExportOr
 from ._get_database_export_order_detail_response_body import GetDatabaseExportOrderDetailResponseBodyDatabaseExportOrderDetailKeyInfo
 from ._get_database_export_order_detail_response_body import GetDatabaseExportOrderDetailResponseBodyDatabaseExportOrderDetail
 from ._get_db_export_download_urlresponse_body import GetDbExportDownloadURLResponseBodyDownloadURLResult
+from ._get_forecast_agent_instance_response_body import GetForecastAgentInstanceResponseBodyRootInstances
+from ._get_forecast_agent_instance_response_body import GetForecastAgentInstanceResponseBodyRoot
 from ._get_instance_response_body import GetInstanceResponseBodyInstanceOwnerIdList
 from ._get_instance_response_body import GetInstanceResponseBodyInstanceOwnerNameList
 from ._get_instance_response_body import GetInstanceResponseBodyInstanceStandardGroup
 from ._get_instance_response_body import GetInstanceResponseBodyInstance
+from ._get_inventory_export_task_status_response_body import GetInventoryExportTaskStatusResponseBodyData
 from ._get_lh_space_by_name_response_body import GetLhSpaceByNameResponseBodyLakehouseSpace
 from ._get_logic_database_response_body import GetLogicDatabaseResponseBodyLogicDatabaseDatabaseIds
 from ._get_logic_database_response_body import GetLogicDatabaseResponseBodyLogicDatabaseOwnerIdList
 from ._get_logic_database_response_body import GetLogicDatabaseResponseBodyLogicDatabaseOwnerNameList
 from ._get_logic_database_response_body import GetLogicDatabaseResponseBodyLogicDatabase
+from ._get_meta_agent_trial_purchase_status_response_body import GetMetaAgentTrialPurchaseStatusResponseBodyData
 from ._get_meta_table_column_response_body import GetMetaTableColumnResponseBodyColumnList
 from ._get_meta_table_detail_info_response_body import GetMetaTableDetailInfoResponseBodyDetailInfoColumnList
 from ._get_meta_table_detail_info_response_body import GetMetaTableDetailInfoResponseBodyDetailInfoIndexList
@@ -1268,6 +1348,10 @@ from ._get_user_upload_file_job_response_body import GetUserUploadFileJobRespons
 from ._get_workspace_response_body import GetWorkspaceResponseBodyData
 from ._list_abac_authorizations_response_body import ListAbacAuthorizationsResponseBodyAuthorizationList
 from ._list_abac_policies_response_body import ListAbacPoliciesResponseBodyPolicyList
+from ._list_asset_categories_response_body import ListAssetCategoriesResponseBodyDataChildrenChildrenChildren
+from ._list_asset_categories_response_body import ListAssetCategoriesResponseBodyDataChildrenChildren
+from ._list_asset_categories_response_body import ListAssetCategoriesResponseBodyDataChildren
+from ._list_asset_categories_response_body import ListAssetCategoriesResponseBodyData
 from ._list_authority_template_response_body import ListAuthorityTemplateResponseBodyAuthorityTemplateViewListAuthorityTemplateView
 from ._list_authority_template_response_body import ListAuthorityTemplateResponseBodyAuthorityTemplateViewList
 from ._list_authorized_databases_for_user_response_body import ListAuthorizedDatabasesForUserResponseBodyDatabasesPermissionDetail
@@ -1276,6 +1360,7 @@ from ._list_authorized_instances_for_user_response_body import ListAuthorizedIns
 from ._list_authorized_instances_for_user_response_body import ListAuthorizedInstancesForUserResponseBodyInstances
 from ._list_authorized_users_for_database_response_body import ListAuthorizedUsersForDatabaseResponseBodyUsers
 from ._list_authorized_users_for_instance_response_body import ListAuthorizedUsersForInstanceResponseBodyUsers
+from ._list_category_mounted_tables_response_body import ListCategoryMountedTablesResponseBodyData
 from ._list_classification_templates_response_body import ListClassificationTemplatesResponseBodyTemplateList
 from ._list_columns_response_body import ListColumnsResponseBodyColumnListColumn
 from ._list_columns_response_body import ListColumnsResponseBodyColumnList
@@ -1411,6 +1496,7 @@ from ._list_work_flow_templates_response_body import ListWorkFlowTemplatesRespon
 from ._list_workspace_users_response_body import ListWorkspaceUsersResponseBodyData
 from ._list_workspaces_response_body import ListWorkspacesResponseBodyDataBaseWorkspaces
 from ._list_workspaces_response_body import ListWorkspacesResponseBodyData
+from ._mount_table_to_category_response_body import MountTableToCategoryResponseBodyData
 from ._optimize_sql_by_meta_agent_response_body import OptimizeSqlByMetaAgentResponseBodyData
 from ._preview_workflow_response_body import PreviewWorkflowResponseBodyWorkflowDetailWorkflowNodeListWorkflowNodeAuditUserListAuditUser
 from ._preview_workflow_response_body import PreviewWorkflowResponseBodyWorkflowDetailWorkflowNodeListWorkflowNodeAuditUserList
@@ -1437,7 +1523,10 @@ from ._search_table_response_body import SearchTableResponseBodySearchTableList
 from ._search_table_asset_knowledge_response_body import SearchTableAssetKnowledgeResponseBodyData
 from ._search_table_knowledge_response_body import SearchTableKnowledgeResponseBodyData
 from ._search_workspace_roles_response_body import SearchWorkspaceRolesResponseBodyData
+from ._set_forecast_agent_instance_response_body import SetForecastAgentInstanceResponseBodyRoot
 from ._simply_add_instance_response_body import SimplyAddInstanceResponseBodyInstance
+from ._tag_meta_asset_request import TagMetaAssetRequestMetaItems
+from ._test_instance_connection_response_body import TestInstanceConnectionResponseBodyPingResult
 from ._update_authority_template_response_body import UpdateAuthorityTemplateResponseBodyAuthorityTemplateView
 from ._update_slarules_request import UpdateSLARulesRequestSlaRuleList
 from ._update_standard_group_response_body import UpdateStandardGroupResponseBodyStandardGroup
@@ -1481,7 +1570,6 @@ __all__ = [
     TableKnowledgeInfo,
     TableKnowledgeVO,
     TeeEvidenceVO,
-    UsersDetailsVO,
     OpenStructDLTableInput,
     AddAuthorityTemplateItemsRequest,
     AddAuthorityTemplateItemsShrinkRequest,
@@ -1519,6 +1607,15 @@ __all__ = [
     ApproveOrderRequest,
     ApproveOrderResponseBody,
     ApproveOrderResponse,
+    AssetAnswerSSERequest,
+    AssetAnswerSSEResponseBody,
+    AssetAnswerSSEResponse,
+    AsyncExportInventoryAssetRequest,
+    AsyncExportInventoryAssetResponseBody,
+    AsyncExportInventoryAssetResponse,
+    AsyncExportInventoryKnowledgeRequest,
+    AsyncExportInventoryKnowledgeResponseBody,
+    AsyncExportInventoryKnowledgeResponse,
     BackFillRequest,
     BackFillShrinkRequest,
     BackFillResponseBody,
@@ -1546,14 +1643,6 @@ __all__ = [
     ChangeLhDagOwnerRequest,
     ChangeLhDagOwnerResponseBody,
     ChangeLhDagOwnerResponse,
-    ChatWithDesensitizeRequest,
-    ChatWithDesensitizeShrinkRequest,
-    ChatWithDesensitizeResponseBody,
-    ChatWithDesensitizeResponse,
-    ChatWithDesensitizeSSERequest,
-    ChatWithDesensitizeSSEShrinkRequest,
-    ChatWithDesensitizeSSEResponseBody,
-    ChatWithDesensitizeSSEResponse,
     CheckBatchTableAccessPermissionRequest,
     CheckBatchTableAccessPermissionShrinkRequest,
     CheckBatchTableAccessPermissionResponseBody,
@@ -1561,6 +1650,12 @@ __all__ = [
     CheckInventoryJobRequest,
     CheckInventoryJobResponseBody,
     CheckInventoryJobResponse,
+    ClearCategoryMountedTablesRequest,
+    ClearCategoryMountedTablesResponseBody,
+    ClearCategoryMountedTablesResponse,
+    CloneStandardGroupRequest,
+    CloneStandardGroupResponseBody,
+    CloneStandardGroupResponse,
     CloseOrderRequest,
     CloseOrderResponseBody,
     CloseOrderResponse,
@@ -1623,6 +1718,9 @@ __all__ = [
     CreateDifyInstanceRequest,
     CreateDifyInstanceResponseBody,
     CreateDifyInstanceResponse,
+    CreateForecastAgentRequest,
+    CreateForecastAgentResponseBody,
+    CreateForecastAgentResponse,
     CreateFreeLockCorrectOrderRequest,
     CreateFreeLockCorrectOrderShrinkRequest,
     CreateFreeLockCorrectOrderResponseBody,
@@ -1685,6 +1783,12 @@ __all__ = [
     CreateUploadOSSFileJobShrinkRequest,
     CreateUploadOSSFileJobResponseBody,
     CreateUploadOSSFileJobResponse,
+    CreateWorkFlowNodeRequest,
+    CreateWorkFlowNodeResponseBody,
+    CreateWorkFlowNodeResponse,
+    CreateWorkFlowTemplateRequest,
+    CreateWorkFlowTemplateResponseBody,
+    CreateWorkFlowTemplateResponse,
     CreateWorkspaceRequest,
     CreateWorkspaceResponseBody,
     CreateWorkspaceResponse,
@@ -1768,6 +1872,12 @@ __all__ = [
     DescribeDifyRegionsRequest,
     DescribeDifyRegionsResponseBody,
     DescribeDifyRegionsResponse,
+    DescribeForecastAgentRequest,
+    DescribeForecastAgentResponseBody,
+    DescribeForecastAgentResponse,
+    DescribeInventoryFileUploadSignatureRequest,
+    DescribeInventoryFileUploadSignatureResponseBody,
+    DescribeInventoryFileUploadSignatureResponse,
     DisableUserRequest,
     DisableUserResponseBody,
     DisableUserResponse,
@@ -1782,6 +1892,9 @@ __all__ = [
     EditMetaKnowledgeAssetRequest,
     EditMetaKnowledgeAssetResponseBody,
     EditMetaKnowledgeAssetResponse,
+    EditTableAssetInfoRequest,
+    EditTableAssetInfoResponseBody,
+    EditTableAssetInfoResponse,
     EnableUserRequest,
     EnableUserResponseBody,
     EnableUserResponse,
@@ -1799,6 +1912,12 @@ __all__ = [
     ExecuteStructSyncRequest,
     ExecuteStructSyncResponseBody,
     ExecuteStructSyncResponse,
+    ExportInventoryAssetRequest,
+    ExportInventoryAssetResponseBody,
+    ExportInventoryAssetResponse,
+    ExportInventoryKnowledgeRequest,
+    ExportInventoryKnowledgeResponseBody,
+    ExportInventoryKnowledgeResponse,
     FixSqlByMetaAgentRequest,
     FixSqlByMetaAgentResponseBody,
     FixSqlByMetaAgentResponse,
@@ -1906,18 +2025,27 @@ __all__ = [
     GetDbExportDownloadURLRequest,
     GetDbExportDownloadURLResponseBody,
     GetDbExportDownloadURLResponse,
+    GetForecastAgentInstanceRequest,
+    GetForecastAgentInstanceResponseBody,
+    GetForecastAgentInstanceResponse,
     GetInstanceRequest,
     GetInstanceResponseBody,
     GetInstanceResponse,
     GetIntervalLimitOfSLARequest,
     GetIntervalLimitOfSLAResponseBody,
     GetIntervalLimitOfSLAResponse,
+    GetInventoryExportTaskStatusRequest,
+    GetInventoryExportTaskStatusResponseBody,
+    GetInventoryExportTaskStatusResponse,
     GetLhSpaceByNameRequest,
     GetLhSpaceByNameResponseBody,
     GetLhSpaceByNameResponse,
     GetLogicDatabaseRequest,
     GetLogicDatabaseResponseBody,
     GetLogicDatabaseResponse,
+    GetMetaAgentTrialPurchaseStatusRequest,
+    GetMetaAgentTrialPurchaseStatusResponseBody,
+    GetMetaAgentTrialPurchaseStatusResponse,
     GetMetaTableColumnRequest,
     GetMetaTableColumnResponseBody,
     GetMetaTableColumnResponse,
@@ -2041,6 +2169,9 @@ __all__ = [
     ListAbacPoliciesRequest,
     ListAbacPoliciesResponseBody,
     ListAbacPoliciesResponse,
+    ListAssetCategoriesRequest,
+    ListAssetCategoriesResponseBody,
+    ListAssetCategoriesResponse,
     ListAuthorityTemplateRequest,
     ListAuthorityTemplateResponseBody,
     ListAuthorityTemplateResponse,
@@ -2056,6 +2187,9 @@ __all__ = [
     ListAuthorizedUsersForInstanceRequest,
     ListAuthorizedUsersForInstanceResponseBody,
     ListAuthorizedUsersForInstanceResponse,
+    ListCategoryMountedTablesRequest,
+    ListCategoryMountedTablesResponseBody,
+    ListCategoryMountedTablesResponse,
     ListClassificationTemplatesRequest,
     ListClassificationTemplatesResponseBody,
     ListClassificationTemplatesResponse,
@@ -2281,6 +2415,9 @@ __all__ = [
     ModifyInstanceRequest,
     ModifyInstanceResponseBody,
     ModifyInstanceResponse,
+    MountTableToCategoryRequest,
+    MountTableToCategoryResponseBody,
+    MountTableToCategoryResponse,
     MoveTaskFlowToScenarioRequest,
     MoveTaskFlowToScenarioResponseBody,
     MoveTaskFlowToScenarioResponse,
@@ -2372,9 +2509,15 @@ __all__ = [
     SearchTableKnowledgeRequest,
     SearchTableKnowledgeResponseBody,
     SearchTableKnowledgeResponse,
+    SearchTenantTableKnowledgeRequest,
+    SearchTenantTableKnowledgeResponseBody,
+    SearchTenantTableKnowledgeResponse,
     SearchWorkspaceRolesRequest,
     SearchWorkspaceRolesResponseBody,
     SearchWorkspaceRolesResponse,
+    SetForecastAgentInstanceRequest,
+    SetForecastAgentInstanceResponseBody,
+    SetForecastAgentInstanceResponse,
     SetOwnersRequest,
     SetOwnersResponseBody,
     SetOwnersResponse,
@@ -2408,6 +2551,13 @@ __all__ = [
     SyncInstanceMetaRequest,
     SyncInstanceMetaResponseBody,
     SyncInstanceMetaResponse,
+    TagMetaAssetRequest,
+    TagMetaAssetShrinkRequest,
+    TagMetaAssetResponseBody,
+    TagMetaAssetResponse,
+    TestInstanceConnectionRequest,
+    TestInstanceConnectionResponseBody,
+    TestInstanceConnectionResponse,
     TryRunTaskFlowRequest,
     TryRunTaskFlowResponseBody,
     TryRunTaskFlowResponse,
@@ -2440,6 +2590,9 @@ __all__ = [
     UpdateMetaCategoryShrinkRequest,
     UpdateMetaCategoryResponseBody,
     UpdateMetaCategoryResponse,
+    UpdateOnlineDDLParamsRequest,
+    UpdateOnlineDDLParamsResponseBody,
+    UpdateOnlineDDLParamsResponse,
     UpdateSLARulesRequest,
     UpdateSLARulesShrinkRequest,
     UpdateSLARulesResponseBody,
@@ -2502,6 +2655,12 @@ __all__ = [
     UpdateUserRequest,
     UpdateUserResponseBody,
     UpdateUserResponse,
+    UpdateWorkFlowNodeRequest,
+    UpdateWorkFlowNodeResponseBody,
+    UpdateWorkFlowNodeResponse,
+    UpdateWorkFlowTemplateRequest,
+    UpdateWorkFlowTemplateResponseBody,
+    UpdateWorkFlowTemplateResponse,
     UpdateWorkspaceRequest,
     UpdateWorkspaceResponseBody,
     UpdateWorkspaceResponse,
@@ -2518,11 +2677,12 @@ __all__ = [
     AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata,
     AnalyzeSQLLineageResponseBodyLineageResult,
     AnswerSqlSyntaxByMetaAgentResponseBodyData,
-    ChatWithDesensitizeResponseBodyDataChoicesMessage,
-    ChatWithDesensitizeResponseBodyDataChoices,
-    ChatWithDesensitizeResponseBodyDataUsage,
-    ChatWithDesensitizeResponseBodyData,
+    AssetAnswerSSEResponseBodyAccessDeniedDetail,
+    AsyncExportInventoryAssetResponseBodyData,
+    AsyncExportInventoryKnowledgeResponseBodyData,
     CheckBatchTableAccessPermissionResponseBodyData,
+    ClearCategoryMountedTablesResponseBodyData,
+    CloneStandardGroupResponseBodyStandardGroup,
     CreateAuthorityTemplateResponseBodyAuthorityTemplateView,
     CreateDataArchiveOrderRequestParamTableIncludes,
     CreateDataArchiveOrderRequestParamVariables,
@@ -2543,6 +2703,7 @@ __all__ = [
     CreateDatabaseExportOrderResponseBodyCreateOrderResult,
     CreateDifyInstanceRequestTag,
     CreateDifyInstanceResponseBodyData,
+    CreateForecastAgentResponseBodyRoot,
     CreateFreeLockCorrectOrderRequestParamDbItemList,
     CreateFreeLockCorrectOrderRequestParam,
     CreateOrderResponseBodyCreateOrderResult,
@@ -2560,8 +2721,12 @@ __all__ = [
     DescribeDifyDefaultVpcResponseBodyData,
     DescribeDifyEditionsResponseBodyData,
     DescribeDifyRegionsResponseBodyData,
+    DescribeForecastAgentResponseBodyRoot,
+    DescribeInventoryFileUploadSignatureResponseBodyData,
     DownloadDataTrackResultRequestColumnFilter,
     ExecuteScriptResponseBodyResults,
+    ExportInventoryAssetResponseBodyData,
+    ExportInventoryKnowledgeResponseBodyData,
     FixSqlByMetaAgentResponseBodyData,
     GenerateSqlFromNLResponseBodyDataKnowledgeReferences,
     GenerateSqlFromNLResponseBodyDataSimilarSql,
@@ -2629,15 +2794,19 @@ __all__ = [
     GetDatabaseExportOrderDetailResponseBodyDatabaseExportOrderDetailKeyInfo,
     GetDatabaseExportOrderDetailResponseBodyDatabaseExportOrderDetail,
     GetDbExportDownloadURLResponseBodyDownloadURLResult,
+    GetForecastAgentInstanceResponseBodyRootInstances,
+    GetForecastAgentInstanceResponseBodyRoot,
     GetInstanceResponseBodyInstanceOwnerIdList,
     GetInstanceResponseBodyInstanceOwnerNameList,
     GetInstanceResponseBodyInstanceStandardGroup,
     GetInstanceResponseBodyInstance,
+    GetInventoryExportTaskStatusResponseBodyData,
     GetLhSpaceByNameResponseBodyLakehouseSpace,
     GetLogicDatabaseResponseBodyLogicDatabaseDatabaseIds,
     GetLogicDatabaseResponseBodyLogicDatabaseOwnerIdList,
     GetLogicDatabaseResponseBodyLogicDatabaseOwnerNameList,
     GetLogicDatabaseResponseBodyLogicDatabase,
+    GetMetaAgentTrialPurchaseStatusResponseBodyData,
     GetMetaTableColumnResponseBodyColumnList,
     GetMetaTableDetailInfoResponseBodyDetailInfoColumnList,
     GetMetaTableDetailInfoResponseBodyDetailInfoIndexList,
@@ -2712,6 +2881,10 @@ __all__ = [
     GetWorkspaceResponseBodyData,
     ListAbacAuthorizationsResponseBodyAuthorizationList,
     ListAbacPoliciesResponseBodyPolicyList,
+    ListAssetCategoriesResponseBodyDataChildrenChildrenChildren,
+    ListAssetCategoriesResponseBodyDataChildrenChildren,
+    ListAssetCategoriesResponseBodyDataChildren,
+    ListAssetCategoriesResponseBodyData,
     ListAuthorityTemplateResponseBodyAuthorityTemplateViewListAuthorityTemplateView,
     ListAuthorityTemplateResponseBodyAuthorityTemplateViewList,
     ListAuthorizedDatabasesForUserResponseBodyDatabasesPermissionDetail,
@@ -2720,6 +2893,7 @@ __all__ = [
     ListAuthorizedInstancesForUserResponseBodyInstances,
     ListAuthorizedUsersForDatabaseResponseBodyUsers,
     ListAuthorizedUsersForInstanceResponseBodyUsers,
+    ListCategoryMountedTablesResponseBodyData,
     ListClassificationTemplatesResponseBodyTemplateList,
     ListColumnsResponseBodyColumnListColumn,
     ListColumnsResponseBodyColumnList,
@@ -2855,6 +3029,7 @@ __all__ = [
     ListWorkspaceUsersResponseBodyData,
     ListWorkspacesResponseBodyDataBaseWorkspaces,
     ListWorkspacesResponseBodyData,
+    MountTableToCategoryResponseBodyData,
     OptimizeSqlByMetaAgentResponseBodyData,
     PreviewWorkflowResponseBodyWorkflowDetailWorkflowNodeListWorkflowNodeAuditUserListAuditUser,
     PreviewWorkflowResponseBodyWorkflowDetailWorkflowNodeListWorkflowNodeAuditUserList,
@@ -2881,7 +3056,10 @@ __all__ = [
     SearchTableAssetKnowledgeResponseBodyData,
     SearchTableKnowledgeResponseBodyData,
     SearchWorkspaceRolesResponseBodyData,
+    SetForecastAgentInstanceResponseBodyRoot,
     SimplyAddInstanceResponseBodyInstance,
+    TagMetaAssetRequestMetaItems,
+    TestInstanceConnectionResponseBodyPingResult,
     UpdateAuthorityTemplateResponseBodyAuthorityTemplateView,
     UpdateSLARulesRequestSlaRuleList,
     UpdateStandardGroupResponseBodyStandardGroup,

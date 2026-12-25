@@ -15,7 +15,7 @@ class UpdateDataLakeFunctionShrinkRequest(DaraModel):
         tid: int = None,
         workspace_id: int = None,
     ):
-        # The catalog name.
+        # The name of the catalog.
         # 
         # This parameter is required.
         self.catalog_name = catalog_name
@@ -23,21 +23,20 @@ class UpdateDataLakeFunctionShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.data_region = data_region
-        # The name of the database that you want to query.
+        # The name of the database.
         # 
         # This parameter is required.
         self.db_name = db_name
-        # The details about the function.
+        # The details of the function.
         # 
         # This parameter is required.
         self.function_input_shrink = function_input_shrink
-        # The function name.
+        # The name of the function.
         # 
         # This parameter is required.
         self.function_name = function_name
-        # The ID of the tenant.
-        # 
-        # > To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # The tenant ID.
+        # > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
         # The workspace ID.
         self.workspace_id = workspace_id

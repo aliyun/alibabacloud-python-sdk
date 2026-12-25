@@ -16,18 +16,17 @@ class GetDataTrackJobTableMetaResponseBody(DaraModel):
         success: bool = None,
         table_meta_list: List[main_models.GetDataTrackJobTableMetaResponseBodyTableMetaList] = None,
     ):
-        # The error code returned if the request failed.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message.
         self.error_message = error_message
         # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
-        # The metadata of tables.
+        # The list of table metadata.
         self.table_meta_list = table_meta_list
 
     def validate(self):
@@ -89,7 +88,7 @@ class GetDataTrackJobTableMetaResponseBodyTableMetaList(DaraModel):
         schema_name: str = None,
         table_name: str = None,
     ):
-        # The information about columns.
+        # The list of columns.
         self.columns = columns
         # The name of the database.
         self.schema_name = schema_name
@@ -154,9 +153,8 @@ class GetDataTrackJobTableMetaResponseBodyTableMetaListColumns(DaraModel):
         # The data type of the column. Examples: BIGINT, INT, and VARCHAR.
         self.column_type = column_type
         # Indicates whether the column is a virtual column. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # - **true**
+        # - **false**
         self.fictive = fictive
 
     def validate(self):

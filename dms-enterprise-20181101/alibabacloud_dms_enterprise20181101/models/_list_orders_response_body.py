@@ -22,14 +22,13 @@ class ListOrdersResponseBody(DaraModel):
         # The error message.
         self.error_message = error_message
         self.orders = orders
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - **true**: The request was successful.
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
         # - **false**: The request failed.
         self.success = success
-        # The total number of entries that are returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

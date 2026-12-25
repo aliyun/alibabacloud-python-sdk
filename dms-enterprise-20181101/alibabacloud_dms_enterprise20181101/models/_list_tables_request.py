@@ -15,23 +15,25 @@ class ListTablesRequest(DaraModel):
         search_name: str = None,
         tid: int = None,
     ):
-        # The ID of the physical database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID of the physical database.
+        # The ID of the physical database. You can obtain this ID by calling [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html).
         # 
         # This parameter is required.
         self.database_id = database_id
         # The number of the page to return.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         self.page_size = page_size
+        # The ID of the user that calls the API.
         self.real_login_user_uid = real_login_user_uid
-        # Specifies whether to return the GUID of a table. Valid values:
+        # Specifies whether to return the globally unique identifier (GUID) of the table. Valid values:
         # 
-        # *   **true**: returns the GUID of a table.
-        # *   **false**: does not return the GUID of a table.
+        # - **true**: Returns the GUID of the table.
+        # 
+        # - **false**: Does not return the GUID of the table.
         self.return_guid = return_guid
-        # The name used to search for tables. Fuzzy search is supported.
+        # The keyword for a fuzzy search on table names.
         self.search_name = search_name
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+        # The tenant ID. You can obtain this ID by calling [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html).
         self.tid = tid
 
     def validate(self):

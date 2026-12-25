@@ -17,18 +17,17 @@ class ListLhTaskFlowAndScenarioResponseBody(DaraModel):
         scenario_daglist: main_models.ListLhTaskFlowAndScenarioResponseBodyScenarioDAGList = None,
         success: bool = None,
     ):
-        # The error code returned if the request fails.
+        # The error code.
         self.error_code = error_code
-        # The error message returned if the request fails.
+        # The error message.
         self.error_message = error_message
         self.raw_daglist = raw_daglist
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         self.scenario_daglist = scenario_daglist
-        # Indicates whether the request is successful. Valid values:
-        # 
-        # - **true**: The request is successful.
-        # - **false**: The request fails.
+        # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):

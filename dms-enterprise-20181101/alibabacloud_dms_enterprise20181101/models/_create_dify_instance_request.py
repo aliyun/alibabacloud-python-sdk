@@ -22,7 +22,9 @@ class CreateDifyInstanceRequest(DaraModel):
         db_instance_category: str = None,
         db_instance_class: str = None,
         db_instance_password: str = None,
+        db_manage_type: str = None,
         db_resource_id: int = None,
+        db_resource_quota: str = None,
         db_storage_size: str = None,
         db_storage_type: str = None,
         dify_instance_name: str = None,
@@ -86,7 +88,9 @@ class CreateDifyInstanceRequest(DaraModel):
         self.db_instance_category = db_instance_category
         self.db_instance_class = db_instance_class
         self.db_instance_password = db_instance_password
+        self.db_manage_type = db_manage_type
         self.db_resource_id = db_resource_id
+        self.db_resource_quota = db_resource_quota
         self.db_storage_size = db_storage_size
         self.db_storage_type = db_storage_type
         self.dify_instance_name = dify_instance_name
@@ -188,8 +192,14 @@ class CreateDifyInstanceRequest(DaraModel):
         if self.db_instance_password is not None:
             result['DbInstancePassword'] = self.db_instance_password
 
+        if self.db_manage_type is not None:
+            result['DbManageType'] = self.db_manage_type
+
         if self.db_resource_id is not None:
             result['DbResourceId'] = self.db_resource_id
+
+        if self.db_resource_quota is not None:
+            result['DbResourceQuota'] = self.db_resource_quota
 
         if self.db_storage_size is not None:
             result['DbStorageSize'] = self.db_storage_size
@@ -380,8 +390,14 @@ class CreateDifyInstanceRequest(DaraModel):
         if m.get('DbInstancePassword') is not None:
             self.db_instance_password = m.get('DbInstancePassword')
 
+        if m.get('DbManageType') is not None:
+            self.db_manage_type = m.get('DbManageType')
+
         if m.get('DbResourceId') is not None:
             self.db_resource_id = m.get('DbResourceId')
+
+        if m.get('DbResourceQuota') is not None:
+            self.db_resource_quota = m.get('DbResourceQuota')
 
         if m.get('DbStorageSize') is not None:
             self.db_storage_size = m.get('DbStorageSize')

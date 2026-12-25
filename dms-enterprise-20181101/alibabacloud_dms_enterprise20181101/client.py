@@ -7,6 +7,7 @@ import json
 from typing import Dict, Generator, AsyncGenerator
 
 from alibabacloud_dms_enterprise20181101 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -23,7 +24,30 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'dms-enterprise'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'central'
+        self._endpoint_map = {
+            'cn-beijing': 'dms-enterprise.cn-beijing.aliyuncs.com',
+            'cn-qingdao': 'dms-enterprise.cn-qingdao.aliyuncs.com',
+            'cn-shanghai': 'dms-enterprise.cn-shanghai.aliyuncs.com',
+            'cn-hongkong': 'dms-enterprise.cn-hongkong.aliyuncs.com',
+            'cn-zhangjiakou': 'dms-enterprise.cn-zhangjiakou.aliyuncs.com',
+            'cn-shenzhen': 'dms-enterprise.cn-shenzhen.aliyuncs.com',
+            'ap-northeast-2': 'dms-enterprise.ap-northeast-2.aliyuncs.com',
+            'ap-northeast-1': 'dms-enterprise.ap-northeast-1.aliyuncs.com',
+            'cn-chengdu': 'dms-enterprise.cn-chengdu.aliyuncs.com',
+            'ap-southeast-1': 'dms-enterprise.ap-southeast-1.aliyuncs.com',
+            'ap-southeast-3': 'dms-enterprise.ap-southeast-3.aliyuncs.com',
+            'cn-huhehaote': 'dms-enterprise.cn-huhehaote.aliyuncs.com',
+            'ap-southeast-5': 'dms-enterprise.ap-southeast-5.aliyuncs.com',
+            'cn-hangzhou': 'dms-enterprise.cn-hangzhou.aliyuncs.com',
+            'us-east-1': 'dms-enterprise.us-east-1.aliyuncs.com',
+            'us-west-1': 'dms-enterprise.us-west-1.aliyuncs.com',
+            'eu-central-1': 'dms-enterprise.eu-central-1.aliyuncs.com',
+            'na-south-1': 'dms-enterprise.na-south-1.aliyuncs.com'
+        }
         self.check_config(config)
         self._endpoint = self.get_endpoint('dms-enterprise', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
 
@@ -268,6 +292,8 @@ class Client(OpenApiClient):
             query['InstanceSource'] = request.instance_source
         if not DaraCore.is_null(request.instance_type):
             query['InstanceType'] = request.instance_type
+        if not DaraCore.is_null(request.login_type):
+            query['LoginType'] = request.login_type
         if not DaraCore.is_null(request.network_type):
             query['NetworkType'] = request.network_type
         if not DaraCore.is_null(request.port):
@@ -354,6 +380,8 @@ class Client(OpenApiClient):
             query['InstanceSource'] = request.instance_source
         if not DaraCore.is_null(request.instance_type):
             query['InstanceType'] = request.instance_type
+        if not DaraCore.is_null(request.login_type):
+            query['LoginType'] = request.login_type
         if not DaraCore.is_null(request.network_type):
             query['NetworkType'] = request.network_type
         if not DaraCore.is_null(request.port):
@@ -1100,6 +1128,350 @@ class Client(OpenApiClient):
     ) -> main_models.ApproveOrderResponse:
         runtime = RuntimeOptions()
         return await self.approve_order_with_options_async(request, runtime)
+
+    def asset_answer_ssewith_sse(
+        self,
+        request: main_models.AssetAnswerSSERequest,
+        runtime: RuntimeOptions,
+    ) -> Generator[main_models.AssetAnswerSSEResponse, None, None]:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.model):
+            query['Model'] = request.model
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.query_id):
+            query['QueryId'] = request.query_id
+        if not DaraCore.is_null(request.session_id):
+            query['SessionId'] = request.session_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AssetAnswerSSE',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        sse_resp = self.call_sseapi(params, req, runtime)
+        for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = json.loads(resp.event.data)
+                yield  DaraCore.from_map(
+                    main_models.AssetAnswerSSEResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    async def asset_answer_ssewith_sse_async(
+        self,
+        request: main_models.AssetAnswerSSERequest,
+        runtime: RuntimeOptions,
+    ) -> AsyncGenerator[main_models.AssetAnswerSSEResponse, None, None]:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.model):
+            query['Model'] = request.model
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.query_id):
+            query['QueryId'] = request.query_id
+        if not DaraCore.is_null(request.session_id):
+            query['SessionId'] = request.session_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AssetAnswerSSE',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        sse_resp = self.call_sseapi_async(params, req, runtime)
+        async for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = json.loads(resp.event.data)
+                yield  DaraCore.from_map(
+                    main_models.AssetAnswerSSEResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    def asset_answer_ssewith_options(
+        self,
+        request: main_models.AssetAnswerSSERequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AssetAnswerSSEResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.model):
+            query['Model'] = request.model
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.query_id):
+            query['QueryId'] = request.query_id
+        if not DaraCore.is_null(request.session_id):
+            query['SessionId'] = request.session_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AssetAnswerSSE',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AssetAnswerSSEResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def asset_answer_ssewith_options_async(
+        self,
+        request: main_models.AssetAnswerSSERequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AssetAnswerSSEResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.model):
+            query['Model'] = request.model
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.query_id):
+            query['QueryId'] = request.query_id
+        if not DaraCore.is_null(request.session_id):
+            query['SessionId'] = request.session_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AssetAnswerSSE',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AssetAnswerSSEResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def asset_answer_sse(
+        self,
+        request: main_models.AssetAnswerSSERequest,
+    ) -> main_models.AssetAnswerSSEResponse:
+        runtime = RuntimeOptions()
+        return self.asset_answer_ssewith_options(request, runtime)
+
+    async def asset_answer_sse_async(
+        self,
+        request: main_models.AssetAnswerSSERequest,
+    ) -> main_models.AssetAnswerSSEResponse:
+        runtime = RuntimeOptions()
+        return await self.asset_answer_ssewith_options_async(request, runtime)
+
+    def async_export_inventory_asset_with_options(
+        self,
+        request: main_models.AsyncExportInventoryAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AsyncExportInventoryAssetResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AsyncExportInventoryAsset',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AsyncExportInventoryAssetResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def async_export_inventory_asset_with_options_async(
+        self,
+        request: main_models.AsyncExportInventoryAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AsyncExportInventoryAssetResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AsyncExportInventoryAsset',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AsyncExportInventoryAssetResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def async_export_inventory_asset(
+        self,
+        request: main_models.AsyncExportInventoryAssetRequest,
+    ) -> main_models.AsyncExportInventoryAssetResponse:
+        runtime = RuntimeOptions()
+        return self.async_export_inventory_asset_with_options(request, runtime)
+
+    async def async_export_inventory_asset_async(
+        self,
+        request: main_models.AsyncExportInventoryAssetRequest,
+    ) -> main_models.AsyncExportInventoryAssetResponse:
+        runtime = RuntimeOptions()
+        return await self.async_export_inventory_asset_with_options_async(request, runtime)
+
+    def async_export_inventory_knowledge_with_options(
+        self,
+        request: main_models.AsyncExportInventoryKnowledgeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AsyncExportInventoryKnowledgeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.show_type):
+            query['ShowType'] = request.show_type
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AsyncExportInventoryKnowledge',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AsyncExportInventoryKnowledgeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def async_export_inventory_knowledge_with_options_async(
+        self,
+        request: main_models.AsyncExportInventoryKnowledgeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AsyncExportInventoryKnowledgeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.show_type):
+            query['ShowType'] = request.show_type
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AsyncExportInventoryKnowledge',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AsyncExportInventoryKnowledgeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def async_export_inventory_knowledge(
+        self,
+        request: main_models.AsyncExportInventoryKnowledgeRequest,
+    ) -> main_models.AsyncExportInventoryKnowledgeResponse:
+        runtime = RuntimeOptions()
+        return self.async_export_inventory_knowledge_with_options(request, runtime)
+
+    async def async_export_inventory_knowledge_async(
+        self,
+        request: main_models.AsyncExportInventoryKnowledgeRequest,
+    ) -> main_models.AsyncExportInventoryKnowledgeResponse:
+        runtime = RuntimeOptions()
+        return await self.async_export_inventory_knowledge_with_options_async(request, runtime)
 
     def back_fill_with_options(
         self,
@@ -1889,624 +2261,6 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.change_lh_dag_owner_with_options_async(request, runtime)
 
-    def chat_with_desensitize_with_options(
-        self,
-        tmp_req: main_models.ChatWithDesensitizeRequest,
-        runtime: RuntimeOptions,
-    ) -> main_models.ChatWithDesensitizeResponse:
-        tmp_req.validate()
-        request = main_models.ChatWithDesensitizeShrinkRequest()
-        Utils.convert(tmp_req, request)
-        if not DaraCore.is_null(tmp_req.messages):
-            request.messages_shrink = Utils.array_to_string_with_specified_style(tmp_req.messages, 'Messages', 'json')
-        if not DaraCore.is_null(tmp_req.modalities_list):
-            request.modalities_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.modalities_list, 'ModalitiesList', 'json')
-        if not DaraCore.is_null(tmp_req.search_options):
-            request.search_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.search_options, 'SearchOptions', 'json')
-        if not DaraCore.is_null(tmp_req.stop):
-            request.stop_shrink = Utils.array_to_string_with_specified_style(tmp_req.stop, 'Stop', 'json')
-        query = {}
-        if not DaraCore.is_null(request.audio_json):
-            query['AudioJson'] = request.audio_json
-        if not DaraCore.is_null(request.desensitization_rule):
-            query['DesensitizationRule'] = request.desensitization_rule
-        if not DaraCore.is_null(request.enable_code_interpreter):
-            query['EnableCodeInterpreter'] = request.enable_code_interpreter
-        if not DaraCore.is_null(request.enable_search):
-            query['EnableSearch'] = request.enable_search
-        if not DaraCore.is_null(request.enable_thinking):
-            query['EnableThinking'] = request.enable_thinking
-        if not DaraCore.is_null(request.instance_id):
-            query['InstanceId'] = request.instance_id
-        if not DaraCore.is_null(request.logprobs):
-            query['Logprobs'] = request.logprobs
-        if not DaraCore.is_null(request.max_tokens):
-            query['MaxTokens'] = request.max_tokens
-        if not DaraCore.is_null(request.modalities_list_shrink):
-            query['ModalitiesList'] = request.modalities_list_shrink
-        if not DaraCore.is_null(request.model):
-            query['Model'] = request.model
-        if not DaraCore.is_null(request.need_desensitization):
-            query['NeedDesensitization'] = request.need_desensitization
-        if not DaraCore.is_null(request.presence_penalty):
-            query['PresencePenalty'] = request.presence_penalty
-        if not DaraCore.is_null(request.response_format):
-            query['ResponseFormat'] = request.response_format
-        if not DaraCore.is_null(request.search_options_shrink):
-            query['SearchOptions'] = request.search_options_shrink
-        if not DaraCore.is_null(request.seed):
-            query['Seed'] = request.seed
-        if not DaraCore.is_null(request.stop_shrink):
-            query['Stop'] = request.stop_shrink
-        if not DaraCore.is_null(request.temperature):
-            query['Temperature'] = request.temperature
-        if not DaraCore.is_null(request.thinking_budget):
-            query['ThinkingBudget'] = request.thinking_budget
-        if not DaraCore.is_null(request.top_k):
-            query['TopK'] = request.top_k
-        if not DaraCore.is_null(request.top_logprobs):
-            query['TopLogprobs'] = request.top_logprobs
-        if not DaraCore.is_null(request.top_p):
-            query['TopP'] = request.top_p
-        if not DaraCore.is_null(request.vl_high_resolution_images):
-            query['VlHighResolutionImages'] = request.vl_high_resolution_images
-        if not DaraCore.is_null(request.xdash_scope_data_inspection):
-            query['XDashScopeDataInspection'] = request.xdash_scope_data_inspection
-        body = {}
-        if not DaraCore.is_null(request.messages_shrink):
-            body['Messages'] = request.messages_shrink
-        req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query),
-            body = Utils.parse_to_map(body)
-        )
-        params = open_api_util_models.Params(
-            action = 'ChatWithDesensitize',
-            version = '2018-11-01',
-            protocol = 'HTTPS',
-            pathname = '/',
-            method = 'POST',
-            auth_type = 'AK',
-            style = 'RPC',
-            req_body_type = 'formData',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.ChatWithDesensitizeResponse(),
-            self.call_api(params, req, runtime)
-        )
-
-    async def chat_with_desensitize_with_options_async(
-        self,
-        tmp_req: main_models.ChatWithDesensitizeRequest,
-        runtime: RuntimeOptions,
-    ) -> main_models.ChatWithDesensitizeResponse:
-        tmp_req.validate()
-        request = main_models.ChatWithDesensitizeShrinkRequest()
-        Utils.convert(tmp_req, request)
-        if not DaraCore.is_null(tmp_req.messages):
-            request.messages_shrink = Utils.array_to_string_with_specified_style(tmp_req.messages, 'Messages', 'json')
-        if not DaraCore.is_null(tmp_req.modalities_list):
-            request.modalities_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.modalities_list, 'ModalitiesList', 'json')
-        if not DaraCore.is_null(tmp_req.search_options):
-            request.search_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.search_options, 'SearchOptions', 'json')
-        if not DaraCore.is_null(tmp_req.stop):
-            request.stop_shrink = Utils.array_to_string_with_specified_style(tmp_req.stop, 'Stop', 'json')
-        query = {}
-        if not DaraCore.is_null(request.audio_json):
-            query['AudioJson'] = request.audio_json
-        if not DaraCore.is_null(request.desensitization_rule):
-            query['DesensitizationRule'] = request.desensitization_rule
-        if not DaraCore.is_null(request.enable_code_interpreter):
-            query['EnableCodeInterpreter'] = request.enable_code_interpreter
-        if not DaraCore.is_null(request.enable_search):
-            query['EnableSearch'] = request.enable_search
-        if not DaraCore.is_null(request.enable_thinking):
-            query['EnableThinking'] = request.enable_thinking
-        if not DaraCore.is_null(request.instance_id):
-            query['InstanceId'] = request.instance_id
-        if not DaraCore.is_null(request.logprobs):
-            query['Logprobs'] = request.logprobs
-        if not DaraCore.is_null(request.max_tokens):
-            query['MaxTokens'] = request.max_tokens
-        if not DaraCore.is_null(request.modalities_list_shrink):
-            query['ModalitiesList'] = request.modalities_list_shrink
-        if not DaraCore.is_null(request.model):
-            query['Model'] = request.model
-        if not DaraCore.is_null(request.need_desensitization):
-            query['NeedDesensitization'] = request.need_desensitization
-        if not DaraCore.is_null(request.presence_penalty):
-            query['PresencePenalty'] = request.presence_penalty
-        if not DaraCore.is_null(request.response_format):
-            query['ResponseFormat'] = request.response_format
-        if not DaraCore.is_null(request.search_options_shrink):
-            query['SearchOptions'] = request.search_options_shrink
-        if not DaraCore.is_null(request.seed):
-            query['Seed'] = request.seed
-        if not DaraCore.is_null(request.stop_shrink):
-            query['Stop'] = request.stop_shrink
-        if not DaraCore.is_null(request.temperature):
-            query['Temperature'] = request.temperature
-        if not DaraCore.is_null(request.thinking_budget):
-            query['ThinkingBudget'] = request.thinking_budget
-        if not DaraCore.is_null(request.top_k):
-            query['TopK'] = request.top_k
-        if not DaraCore.is_null(request.top_logprobs):
-            query['TopLogprobs'] = request.top_logprobs
-        if not DaraCore.is_null(request.top_p):
-            query['TopP'] = request.top_p
-        if not DaraCore.is_null(request.vl_high_resolution_images):
-            query['VlHighResolutionImages'] = request.vl_high_resolution_images
-        if not DaraCore.is_null(request.xdash_scope_data_inspection):
-            query['XDashScopeDataInspection'] = request.xdash_scope_data_inspection
-        body = {}
-        if not DaraCore.is_null(request.messages_shrink):
-            body['Messages'] = request.messages_shrink
-        req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query),
-            body = Utils.parse_to_map(body)
-        )
-        params = open_api_util_models.Params(
-            action = 'ChatWithDesensitize',
-            version = '2018-11-01',
-            protocol = 'HTTPS',
-            pathname = '/',
-            method = 'POST',
-            auth_type = 'AK',
-            style = 'RPC',
-            req_body_type = 'formData',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.ChatWithDesensitizeResponse(),
-            await self.call_api_async(params, req, runtime)
-        )
-
-    def chat_with_desensitize(
-        self,
-        request: main_models.ChatWithDesensitizeRequest,
-    ) -> main_models.ChatWithDesensitizeResponse:
-        runtime = RuntimeOptions()
-        return self.chat_with_desensitize_with_options(request, runtime)
-
-    async def chat_with_desensitize_async(
-        self,
-        request: main_models.ChatWithDesensitizeRequest,
-    ) -> main_models.ChatWithDesensitizeResponse:
-        runtime = RuntimeOptions()
-        return await self.chat_with_desensitize_with_options_async(request, runtime)
-
-    def chat_with_desensitize_ssewith_sse(
-        self,
-        tmp_req: main_models.ChatWithDesensitizeSSERequest,
-        runtime: RuntimeOptions,
-    ) -> Generator[main_models.ChatWithDesensitizeSSEResponse, None, None]:
-        tmp_req.validate()
-        request = main_models.ChatWithDesensitizeSSEShrinkRequest()
-        Utils.convert(tmp_req, request)
-        if not DaraCore.is_null(tmp_req.messages):
-            request.messages_shrink = Utils.array_to_string_with_specified_style(tmp_req.messages, 'Messages', 'json')
-        if not DaraCore.is_null(tmp_req.modalities_list):
-            request.modalities_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.modalities_list, 'ModalitiesList', 'json')
-        if not DaraCore.is_null(tmp_req.search_options):
-            request.search_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.search_options, 'SearchOptions', 'json')
-        if not DaraCore.is_null(tmp_req.stop):
-            request.stop_shrink = Utils.array_to_string_with_specified_style(tmp_req.stop, 'Stop', 'json')
-        query = {}
-        if not DaraCore.is_null(request.audio_json):
-            query['AudioJson'] = request.audio_json
-        if not DaraCore.is_null(request.desensitization_rule):
-            query['DesensitizationRule'] = request.desensitization_rule
-        if not DaraCore.is_null(request.dimensions):
-            query['Dimensions'] = request.dimensions
-        if not DaraCore.is_null(request.enable_code_interpreter):
-            query['EnableCodeInterpreter'] = request.enable_code_interpreter
-        if not DaraCore.is_null(request.enable_search):
-            query['EnableSearch'] = request.enable_search
-        if not DaraCore.is_null(request.enable_thinking):
-            query['EnableThinking'] = request.enable_thinking
-        if not DaraCore.is_null(request.include_usage):
-            query['IncludeUsage'] = request.include_usage
-        if not DaraCore.is_null(request.input):
-            query['Input'] = request.input
-        if not DaraCore.is_null(request.instance_id):
-            query['InstanceId'] = request.instance_id
-        if not DaraCore.is_null(request.logprobs):
-            query['Logprobs'] = request.logprobs
-        if not DaraCore.is_null(request.max_tokens):
-            query['MaxTokens'] = request.max_tokens
-        if not DaraCore.is_null(request.modalities_list_shrink):
-            query['ModalitiesList'] = request.modalities_list_shrink
-        if not DaraCore.is_null(request.model):
-            query['Model'] = request.model
-        if not DaraCore.is_null(request.need_desensitization):
-            query['NeedDesensitization'] = request.need_desensitization
-        if not DaraCore.is_null(request.parameters):
-            query['Parameters'] = request.parameters
-        if not DaraCore.is_null(request.presence_penalty):
-            query['PresencePenalty'] = request.presence_penalty
-        if not DaraCore.is_null(request.response_format):
-            query['ResponseFormat'] = request.response_format
-        if not DaraCore.is_null(request.search_options_shrink):
-            query['SearchOptions'] = request.search_options_shrink
-        if not DaraCore.is_null(request.seed):
-            query['Seed'] = request.seed
-        if not DaraCore.is_null(request.stop_shrink):
-            query['Stop'] = request.stop_shrink
-        if not DaraCore.is_null(request.stream):
-            query['Stream'] = request.stream
-        if not DaraCore.is_null(request.temperature):
-            query['Temperature'] = request.temperature
-        if not DaraCore.is_null(request.thinking_budget):
-            query['ThinkingBudget'] = request.thinking_budget
-        if not DaraCore.is_null(request.tool_choice):
-            query['ToolChoice'] = request.tool_choice
-        if not DaraCore.is_null(request.tools):
-            query['Tools'] = request.tools
-        if not DaraCore.is_null(request.top_k):
-            query['TopK'] = request.top_k
-        if not DaraCore.is_null(request.top_logprobs):
-            query['TopLogprobs'] = request.top_logprobs
-        if not DaraCore.is_null(request.top_p):
-            query['TopP'] = request.top_p
-        if not DaraCore.is_null(request.vl_high_resolution_images):
-            query['VlHighResolutionImages'] = request.vl_high_resolution_images
-        if not DaraCore.is_null(request.xdash_scope_data_inspection):
-            query['XDashScopeDataInspection'] = request.xdash_scope_data_inspection
-        body = {}
-        if not DaraCore.is_null(request.messages_shrink):
-            body['Messages'] = request.messages_shrink
-        req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query),
-            body = Utils.parse_to_map(body)
-        )
-        params = open_api_util_models.Params(
-            action = 'ChatWithDesensitizeSSE',
-            version = '2018-11-01',
-            protocol = 'HTTPS',
-            pathname = '/',
-            method = 'POST',
-            auth_type = 'AK',
-            style = 'RPC',
-            req_body_type = 'formData',
-            body_type = 'json'
-        )
-        sse_resp = self.call_sseapi(params, req, runtime)
-        for resp in sse_resp:
-            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
-                data = json.loads(resp.event.data)
-                yield  DaraCore.from_map(
-                    main_models.ChatWithDesensitizeSSEResponse(),
-                    {
-                    'statusCode': resp.status_code,
-                    'headers': resp.headers,
-                    'id': resp.event.id,
-                    'event': resp.event.event,
-                    'body': data
-                })
-
-    async def chat_with_desensitize_ssewith_sse_async(
-        self,
-        tmp_req: main_models.ChatWithDesensitizeSSERequest,
-        runtime: RuntimeOptions,
-    ) -> AsyncGenerator[main_models.ChatWithDesensitizeSSEResponse, None, None]:
-        tmp_req.validate()
-        request = main_models.ChatWithDesensitizeSSEShrinkRequest()
-        Utils.convert(tmp_req, request)
-        if not DaraCore.is_null(tmp_req.messages):
-            request.messages_shrink = Utils.array_to_string_with_specified_style(tmp_req.messages, 'Messages', 'json')
-        if not DaraCore.is_null(tmp_req.modalities_list):
-            request.modalities_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.modalities_list, 'ModalitiesList', 'json')
-        if not DaraCore.is_null(tmp_req.search_options):
-            request.search_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.search_options, 'SearchOptions', 'json')
-        if not DaraCore.is_null(tmp_req.stop):
-            request.stop_shrink = Utils.array_to_string_with_specified_style(tmp_req.stop, 'Stop', 'json')
-        query = {}
-        if not DaraCore.is_null(request.audio_json):
-            query['AudioJson'] = request.audio_json
-        if not DaraCore.is_null(request.desensitization_rule):
-            query['DesensitizationRule'] = request.desensitization_rule
-        if not DaraCore.is_null(request.dimensions):
-            query['Dimensions'] = request.dimensions
-        if not DaraCore.is_null(request.enable_code_interpreter):
-            query['EnableCodeInterpreter'] = request.enable_code_interpreter
-        if not DaraCore.is_null(request.enable_search):
-            query['EnableSearch'] = request.enable_search
-        if not DaraCore.is_null(request.enable_thinking):
-            query['EnableThinking'] = request.enable_thinking
-        if not DaraCore.is_null(request.include_usage):
-            query['IncludeUsage'] = request.include_usage
-        if not DaraCore.is_null(request.input):
-            query['Input'] = request.input
-        if not DaraCore.is_null(request.instance_id):
-            query['InstanceId'] = request.instance_id
-        if not DaraCore.is_null(request.logprobs):
-            query['Logprobs'] = request.logprobs
-        if not DaraCore.is_null(request.max_tokens):
-            query['MaxTokens'] = request.max_tokens
-        if not DaraCore.is_null(request.modalities_list_shrink):
-            query['ModalitiesList'] = request.modalities_list_shrink
-        if not DaraCore.is_null(request.model):
-            query['Model'] = request.model
-        if not DaraCore.is_null(request.need_desensitization):
-            query['NeedDesensitization'] = request.need_desensitization
-        if not DaraCore.is_null(request.parameters):
-            query['Parameters'] = request.parameters
-        if not DaraCore.is_null(request.presence_penalty):
-            query['PresencePenalty'] = request.presence_penalty
-        if not DaraCore.is_null(request.response_format):
-            query['ResponseFormat'] = request.response_format
-        if not DaraCore.is_null(request.search_options_shrink):
-            query['SearchOptions'] = request.search_options_shrink
-        if not DaraCore.is_null(request.seed):
-            query['Seed'] = request.seed
-        if not DaraCore.is_null(request.stop_shrink):
-            query['Stop'] = request.stop_shrink
-        if not DaraCore.is_null(request.stream):
-            query['Stream'] = request.stream
-        if not DaraCore.is_null(request.temperature):
-            query['Temperature'] = request.temperature
-        if not DaraCore.is_null(request.thinking_budget):
-            query['ThinkingBudget'] = request.thinking_budget
-        if not DaraCore.is_null(request.tool_choice):
-            query['ToolChoice'] = request.tool_choice
-        if not DaraCore.is_null(request.tools):
-            query['Tools'] = request.tools
-        if not DaraCore.is_null(request.top_k):
-            query['TopK'] = request.top_k
-        if not DaraCore.is_null(request.top_logprobs):
-            query['TopLogprobs'] = request.top_logprobs
-        if not DaraCore.is_null(request.top_p):
-            query['TopP'] = request.top_p
-        if not DaraCore.is_null(request.vl_high_resolution_images):
-            query['VlHighResolutionImages'] = request.vl_high_resolution_images
-        if not DaraCore.is_null(request.xdash_scope_data_inspection):
-            query['XDashScopeDataInspection'] = request.xdash_scope_data_inspection
-        body = {}
-        if not DaraCore.is_null(request.messages_shrink):
-            body['Messages'] = request.messages_shrink
-        req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query),
-            body = Utils.parse_to_map(body)
-        )
-        params = open_api_util_models.Params(
-            action = 'ChatWithDesensitizeSSE',
-            version = '2018-11-01',
-            protocol = 'HTTPS',
-            pathname = '/',
-            method = 'POST',
-            auth_type = 'AK',
-            style = 'RPC',
-            req_body_type = 'formData',
-            body_type = 'json'
-        )
-        sse_resp = self.call_sseapi_async(params, req, runtime)
-        async for resp in sse_resp:
-            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
-                data = json.loads(resp.event.data)
-                yield  DaraCore.from_map(
-                    main_models.ChatWithDesensitizeSSEResponse(),
-                    {
-                    'statusCode': resp.status_code,
-                    'headers': resp.headers,
-                    'id': resp.event.id,
-                    'event': resp.event.event,
-                    'body': data
-                })
-
-    def chat_with_desensitize_ssewith_options(
-        self,
-        tmp_req: main_models.ChatWithDesensitizeSSERequest,
-        runtime: RuntimeOptions,
-    ) -> main_models.ChatWithDesensitizeSSEResponse:
-        tmp_req.validate()
-        request = main_models.ChatWithDesensitizeSSEShrinkRequest()
-        Utils.convert(tmp_req, request)
-        if not DaraCore.is_null(tmp_req.messages):
-            request.messages_shrink = Utils.array_to_string_with_specified_style(tmp_req.messages, 'Messages', 'json')
-        if not DaraCore.is_null(tmp_req.modalities_list):
-            request.modalities_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.modalities_list, 'ModalitiesList', 'json')
-        if not DaraCore.is_null(tmp_req.search_options):
-            request.search_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.search_options, 'SearchOptions', 'json')
-        if not DaraCore.is_null(tmp_req.stop):
-            request.stop_shrink = Utils.array_to_string_with_specified_style(tmp_req.stop, 'Stop', 'json')
-        query = {}
-        if not DaraCore.is_null(request.audio_json):
-            query['AudioJson'] = request.audio_json
-        if not DaraCore.is_null(request.desensitization_rule):
-            query['DesensitizationRule'] = request.desensitization_rule
-        if not DaraCore.is_null(request.dimensions):
-            query['Dimensions'] = request.dimensions
-        if not DaraCore.is_null(request.enable_code_interpreter):
-            query['EnableCodeInterpreter'] = request.enable_code_interpreter
-        if not DaraCore.is_null(request.enable_search):
-            query['EnableSearch'] = request.enable_search
-        if not DaraCore.is_null(request.enable_thinking):
-            query['EnableThinking'] = request.enable_thinking
-        if not DaraCore.is_null(request.include_usage):
-            query['IncludeUsage'] = request.include_usage
-        if not DaraCore.is_null(request.input):
-            query['Input'] = request.input
-        if not DaraCore.is_null(request.instance_id):
-            query['InstanceId'] = request.instance_id
-        if not DaraCore.is_null(request.logprobs):
-            query['Logprobs'] = request.logprobs
-        if not DaraCore.is_null(request.max_tokens):
-            query['MaxTokens'] = request.max_tokens
-        if not DaraCore.is_null(request.modalities_list_shrink):
-            query['ModalitiesList'] = request.modalities_list_shrink
-        if not DaraCore.is_null(request.model):
-            query['Model'] = request.model
-        if not DaraCore.is_null(request.need_desensitization):
-            query['NeedDesensitization'] = request.need_desensitization
-        if not DaraCore.is_null(request.parameters):
-            query['Parameters'] = request.parameters
-        if not DaraCore.is_null(request.presence_penalty):
-            query['PresencePenalty'] = request.presence_penalty
-        if not DaraCore.is_null(request.response_format):
-            query['ResponseFormat'] = request.response_format
-        if not DaraCore.is_null(request.search_options_shrink):
-            query['SearchOptions'] = request.search_options_shrink
-        if not DaraCore.is_null(request.seed):
-            query['Seed'] = request.seed
-        if not DaraCore.is_null(request.stop_shrink):
-            query['Stop'] = request.stop_shrink
-        if not DaraCore.is_null(request.stream):
-            query['Stream'] = request.stream
-        if not DaraCore.is_null(request.temperature):
-            query['Temperature'] = request.temperature
-        if not DaraCore.is_null(request.thinking_budget):
-            query['ThinkingBudget'] = request.thinking_budget
-        if not DaraCore.is_null(request.tool_choice):
-            query['ToolChoice'] = request.tool_choice
-        if not DaraCore.is_null(request.tools):
-            query['Tools'] = request.tools
-        if not DaraCore.is_null(request.top_k):
-            query['TopK'] = request.top_k
-        if not DaraCore.is_null(request.top_logprobs):
-            query['TopLogprobs'] = request.top_logprobs
-        if not DaraCore.is_null(request.top_p):
-            query['TopP'] = request.top_p
-        if not DaraCore.is_null(request.vl_high_resolution_images):
-            query['VlHighResolutionImages'] = request.vl_high_resolution_images
-        if not DaraCore.is_null(request.xdash_scope_data_inspection):
-            query['XDashScopeDataInspection'] = request.xdash_scope_data_inspection
-        body = {}
-        if not DaraCore.is_null(request.messages_shrink):
-            body['Messages'] = request.messages_shrink
-        req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query),
-            body = Utils.parse_to_map(body)
-        )
-        params = open_api_util_models.Params(
-            action = 'ChatWithDesensitizeSSE',
-            version = '2018-11-01',
-            protocol = 'HTTPS',
-            pathname = '/',
-            method = 'POST',
-            auth_type = 'AK',
-            style = 'RPC',
-            req_body_type = 'formData',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.ChatWithDesensitizeSSEResponse(),
-            self.call_api(params, req, runtime)
-        )
-
-    async def chat_with_desensitize_ssewith_options_async(
-        self,
-        tmp_req: main_models.ChatWithDesensitizeSSERequest,
-        runtime: RuntimeOptions,
-    ) -> main_models.ChatWithDesensitizeSSEResponse:
-        tmp_req.validate()
-        request = main_models.ChatWithDesensitizeSSEShrinkRequest()
-        Utils.convert(tmp_req, request)
-        if not DaraCore.is_null(tmp_req.messages):
-            request.messages_shrink = Utils.array_to_string_with_specified_style(tmp_req.messages, 'Messages', 'json')
-        if not DaraCore.is_null(tmp_req.modalities_list):
-            request.modalities_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.modalities_list, 'ModalitiesList', 'json')
-        if not DaraCore.is_null(tmp_req.search_options):
-            request.search_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.search_options, 'SearchOptions', 'json')
-        if not DaraCore.is_null(tmp_req.stop):
-            request.stop_shrink = Utils.array_to_string_with_specified_style(tmp_req.stop, 'Stop', 'json')
-        query = {}
-        if not DaraCore.is_null(request.audio_json):
-            query['AudioJson'] = request.audio_json
-        if not DaraCore.is_null(request.desensitization_rule):
-            query['DesensitizationRule'] = request.desensitization_rule
-        if not DaraCore.is_null(request.dimensions):
-            query['Dimensions'] = request.dimensions
-        if not DaraCore.is_null(request.enable_code_interpreter):
-            query['EnableCodeInterpreter'] = request.enable_code_interpreter
-        if not DaraCore.is_null(request.enable_search):
-            query['EnableSearch'] = request.enable_search
-        if not DaraCore.is_null(request.enable_thinking):
-            query['EnableThinking'] = request.enable_thinking
-        if not DaraCore.is_null(request.include_usage):
-            query['IncludeUsage'] = request.include_usage
-        if not DaraCore.is_null(request.input):
-            query['Input'] = request.input
-        if not DaraCore.is_null(request.instance_id):
-            query['InstanceId'] = request.instance_id
-        if not DaraCore.is_null(request.logprobs):
-            query['Logprobs'] = request.logprobs
-        if not DaraCore.is_null(request.max_tokens):
-            query['MaxTokens'] = request.max_tokens
-        if not DaraCore.is_null(request.modalities_list_shrink):
-            query['ModalitiesList'] = request.modalities_list_shrink
-        if not DaraCore.is_null(request.model):
-            query['Model'] = request.model
-        if not DaraCore.is_null(request.need_desensitization):
-            query['NeedDesensitization'] = request.need_desensitization
-        if not DaraCore.is_null(request.parameters):
-            query['Parameters'] = request.parameters
-        if not DaraCore.is_null(request.presence_penalty):
-            query['PresencePenalty'] = request.presence_penalty
-        if not DaraCore.is_null(request.response_format):
-            query['ResponseFormat'] = request.response_format
-        if not DaraCore.is_null(request.search_options_shrink):
-            query['SearchOptions'] = request.search_options_shrink
-        if not DaraCore.is_null(request.seed):
-            query['Seed'] = request.seed
-        if not DaraCore.is_null(request.stop_shrink):
-            query['Stop'] = request.stop_shrink
-        if not DaraCore.is_null(request.stream):
-            query['Stream'] = request.stream
-        if not DaraCore.is_null(request.temperature):
-            query['Temperature'] = request.temperature
-        if not DaraCore.is_null(request.thinking_budget):
-            query['ThinkingBudget'] = request.thinking_budget
-        if not DaraCore.is_null(request.tool_choice):
-            query['ToolChoice'] = request.tool_choice
-        if not DaraCore.is_null(request.tools):
-            query['Tools'] = request.tools
-        if not DaraCore.is_null(request.top_k):
-            query['TopK'] = request.top_k
-        if not DaraCore.is_null(request.top_logprobs):
-            query['TopLogprobs'] = request.top_logprobs
-        if not DaraCore.is_null(request.top_p):
-            query['TopP'] = request.top_p
-        if not DaraCore.is_null(request.vl_high_resolution_images):
-            query['VlHighResolutionImages'] = request.vl_high_resolution_images
-        if not DaraCore.is_null(request.xdash_scope_data_inspection):
-            query['XDashScopeDataInspection'] = request.xdash_scope_data_inspection
-        body = {}
-        if not DaraCore.is_null(request.messages_shrink):
-            body['Messages'] = request.messages_shrink
-        req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query),
-            body = Utils.parse_to_map(body)
-        )
-        params = open_api_util_models.Params(
-            action = 'ChatWithDesensitizeSSE',
-            version = '2018-11-01',
-            protocol = 'HTTPS',
-            pathname = '/',
-            method = 'POST',
-            auth_type = 'AK',
-            style = 'RPC',
-            req_body_type = 'formData',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.ChatWithDesensitizeSSEResponse(),
-            await self.call_api_async(params, req, runtime)
-        )
-
-    def chat_with_desensitize_sse(
-        self,
-        request: main_models.ChatWithDesensitizeSSERequest,
-    ) -> main_models.ChatWithDesensitizeSSEResponse:
-        runtime = RuntimeOptions()
-        return self.chat_with_desensitize_ssewith_options(request, runtime)
-
-    async def chat_with_desensitize_sse_async(
-        self,
-        request: main_models.ChatWithDesensitizeSSERequest,
-    ) -> main_models.ChatWithDesensitizeSSEResponse:
-        runtime = RuntimeOptions()
-        return await self.chat_with_desensitize_ssewith_options_async(request, runtime)
-
     def check_batch_table_access_permission_with_options(
         self,
         tmp_req: main_models.CheckBatchTableAccessPermissionRequest,
@@ -2670,6 +2424,158 @@ class Client(OpenApiClient):
     ) -> main_models.CheckInventoryJobResponse:
         runtime = RuntimeOptions()
         return await self.check_inventory_job_with_options_async(request, runtime)
+
+    def clear_category_mounted_tables_with_options(
+        self,
+        request: main_models.ClearCategoryMountedTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ClearCategoryMountedTablesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.category_id):
+            query['CategoryId'] = request.category_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ClearCategoryMountedTables',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ClearCategoryMountedTablesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def clear_category_mounted_tables_with_options_async(
+        self,
+        request: main_models.ClearCategoryMountedTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ClearCategoryMountedTablesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.category_id):
+            query['CategoryId'] = request.category_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ClearCategoryMountedTables',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ClearCategoryMountedTablesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def clear_category_mounted_tables(
+        self,
+        request: main_models.ClearCategoryMountedTablesRequest,
+    ) -> main_models.ClearCategoryMountedTablesResponse:
+        runtime = RuntimeOptions()
+        return self.clear_category_mounted_tables_with_options(request, runtime)
+
+    async def clear_category_mounted_tables_async(
+        self,
+        request: main_models.ClearCategoryMountedTablesRequest,
+    ) -> main_models.ClearCategoryMountedTablesResponse:
+        runtime = RuntimeOptions()
+        return await self.clear_category_mounted_tables_with_options_async(request, runtime)
+
+    def clone_standard_group_with_options(
+        self,
+        request: main_models.CloneStandardGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CloneStandardGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.group_name):
+            query['GroupName'] = request.group_name
+        if not DaraCore.is_null(request.source_group_id):
+            query['SourceGroupId'] = request.source_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CloneStandardGroup',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CloneStandardGroupResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def clone_standard_group_with_options_async(
+        self,
+        request: main_models.CloneStandardGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CloneStandardGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.group_name):
+            query['GroupName'] = request.group_name
+        if not DaraCore.is_null(request.source_group_id):
+            query['SourceGroupId'] = request.source_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CloneStandardGroup',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CloneStandardGroupResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def clone_standard_group(
+        self,
+        request: main_models.CloneStandardGroupRequest,
+    ) -> main_models.CloneStandardGroupResponse:
+        runtime = RuntimeOptions()
+        return self.clone_standard_group_with_options(request, runtime)
+
+    async def clone_standard_group_async(
+        self,
+        request: main_models.CloneStandardGroupRequest,
+    ) -> main_models.CloneStandardGroupResponse:
+        runtime = RuntimeOptions()
+        return await self.clone_standard_group_with_options_async(request, runtime)
 
     def close_order_with_options(
         self,
@@ -4234,8 +4140,12 @@ class Client(OpenApiClient):
             query['DbInstanceClass'] = request.db_instance_class
         if not DaraCore.is_null(request.db_instance_password):
             query['DbInstancePassword'] = request.db_instance_password
+        if not DaraCore.is_null(request.db_manage_type):
+            query['DbManageType'] = request.db_manage_type
         if not DaraCore.is_null(request.db_resource_id):
             query['DbResourceId'] = request.db_resource_id
+        if not DaraCore.is_null(request.db_resource_quota):
+            query['DbResourceQuota'] = request.db_resource_quota
         if not DaraCore.is_null(request.db_storage_size):
             query['DbStorageSize'] = request.db_storage_size
         if not DaraCore.is_null(request.db_storage_type):
@@ -4384,8 +4294,12 @@ class Client(OpenApiClient):
             query['DbInstanceClass'] = request.db_instance_class
         if not DaraCore.is_null(request.db_instance_password):
             query['DbInstancePassword'] = request.db_instance_password
+        if not DaraCore.is_null(request.db_manage_type):
+            query['DbManageType'] = request.db_manage_type
         if not DaraCore.is_null(request.db_resource_id):
             query['DbResourceId'] = request.db_resource_id
+        if not DaraCore.is_null(request.db_resource_quota):
+            query['DbResourceQuota'] = request.db_resource_quota
         if not DaraCore.is_null(request.db_storage_size):
             query['DbStorageSize'] = request.db_storage_size
         if not DaraCore.is_null(request.db_storage_type):
@@ -4516,6 +4430,80 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDifyInstanceResponse:
         runtime = RuntimeOptions()
         return await self.create_dify_instance_with_options_async(request, runtime)
+
+    def create_forecast_agent_with_options(
+        self,
+        request: main_models.CreateForecastAgentRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateForecastAgentResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_region):
+            query['DataRegion'] = request.data_region
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateForecastAgent',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateForecastAgentResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_forecast_agent_with_options_async(
+        self,
+        request: main_models.CreateForecastAgentRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateForecastAgentResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_region):
+            query['DataRegion'] = request.data_region
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateForecastAgent',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateForecastAgentResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_forecast_agent(
+        self,
+        request: main_models.CreateForecastAgentRequest,
+    ) -> main_models.CreateForecastAgentResponse:
+        runtime = RuntimeOptions()
+        return self.create_forecast_agent_with_options(request, runtime)
+
+    async def create_forecast_agent_async(
+        self,
+        request: main_models.CreateForecastAgentRequest,
+    ) -> main_models.CreateForecastAgentResponse:
+        runtime = RuntimeOptions()
+        return await self.create_forecast_agent_with_options_async(request, runtime)
 
     def create_free_lock_correct_order_with_options(
         self,
@@ -4986,6 +4974,8 @@ class Client(OpenApiClient):
             query['AttachmentKey'] = request.attachment_key
         if not DaraCore.is_null(request.comment):
             query['Comment'] = request.comment
+        if not DaraCore.is_null(request.parent_id):
+            query['ParentId'] = request.parent_id
         if not DaraCore.is_null(request.plugin_type):
             query['PluginType'] = request.plugin_type
         if not DaraCore.is_null(request.real_login_user_uid):
@@ -5032,6 +5022,8 @@ class Client(OpenApiClient):
             query['AttachmentKey'] = request.attachment_key
         if not DaraCore.is_null(request.comment):
             query['Comment'] = request.comment
+        if not DaraCore.is_null(request.parent_id):
+            query['ParentId'] = request.parent_id
         if not DaraCore.is_null(request.plugin_type):
             query['PluginType'] = request.plugin_type
         if not DaraCore.is_null(request.real_login_user_uid):
@@ -6136,6 +6128,162 @@ class Client(OpenApiClient):
     ) -> main_models.CreateUploadOSSFileJobResponse:
         runtime = RuntimeOptions()
         return await self.create_upload_ossfile_job_with_options_async(request, runtime)
+
+    def create_work_flow_node_with_options(
+        self,
+        request: main_models.CreateWorkFlowNodeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateWorkFlowNodeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
+        if not DaraCore.is_null(request.node_name):
+            query['NodeName'] = request.node_name
+        if not DaraCore.is_null(request.user_id_list):
+            query['UserIdList'] = request.user_id_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateWorkFlowNode',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateWorkFlowNodeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_work_flow_node_with_options_async(
+        self,
+        request: main_models.CreateWorkFlowNodeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateWorkFlowNodeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
+        if not DaraCore.is_null(request.node_name):
+            query['NodeName'] = request.node_name
+        if not DaraCore.is_null(request.user_id_list):
+            query['UserIdList'] = request.user_id_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateWorkFlowNode',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateWorkFlowNodeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_work_flow_node(
+        self,
+        request: main_models.CreateWorkFlowNodeRequest,
+    ) -> main_models.CreateWorkFlowNodeResponse:
+        runtime = RuntimeOptions()
+        return self.create_work_flow_node_with_options(request, runtime)
+
+    async def create_work_flow_node_async(
+        self,
+        request: main_models.CreateWorkFlowNodeRequest,
+    ) -> main_models.CreateWorkFlowNodeResponse:
+        runtime = RuntimeOptions()
+        return await self.create_work_flow_node_with_options_async(request, runtime)
+
+    def create_work_flow_template_with_options(
+        self,
+        request: main_models.CreateWorkFlowTemplateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateWorkFlowTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
+        if not DaraCore.is_null(request.node_id_list):
+            query['NodeIdList'] = request.node_id_list
+        if not DaraCore.is_null(request.template_name):
+            query['TemplateName'] = request.template_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateWorkFlowTemplate',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateWorkFlowTemplateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_work_flow_template_with_options_async(
+        self,
+        request: main_models.CreateWorkFlowTemplateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateWorkFlowTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
+        if not DaraCore.is_null(request.node_id_list):
+            query['NodeIdList'] = request.node_id_list
+        if not DaraCore.is_null(request.template_name):
+            query['TemplateName'] = request.template_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateWorkFlowTemplate',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateWorkFlowTemplateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_work_flow_template(
+        self,
+        request: main_models.CreateWorkFlowTemplateRequest,
+    ) -> main_models.CreateWorkFlowTemplateResponse:
+        runtime = RuntimeOptions()
+        return self.create_work_flow_template_with_options(request, runtime)
+
+    async def create_work_flow_template_async(
+        self,
+        request: main_models.CreateWorkFlowTemplateRequest,
+    ) -> main_models.CreateWorkFlowTemplateResponse:
+        runtime = RuntimeOptions()
+        return await self.create_work_flow_template_with_options_async(request, runtime)
 
     def create_workspace_with_options(
         self,
@@ -8279,6 +8427,150 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_dify_regions_with_options_async(request, runtime)
 
+    def describe_forecast_agent_with_options(
+        self,
+        request: main_models.DescribeForecastAgentRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeForecastAgentResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_region):
+            query['DataRegion'] = request.data_region
+        if not DaraCore.is_null(request.instance_uuid):
+            query['InstanceUuid'] = request.instance_uuid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeForecastAgent',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeForecastAgentResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_forecast_agent_with_options_async(
+        self,
+        request: main_models.DescribeForecastAgentRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeForecastAgentResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_region):
+            query['DataRegion'] = request.data_region
+        if not DaraCore.is_null(request.instance_uuid):
+            query['InstanceUuid'] = request.instance_uuid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeForecastAgent',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeForecastAgentResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_forecast_agent(
+        self,
+        request: main_models.DescribeForecastAgentRequest,
+    ) -> main_models.DescribeForecastAgentResponse:
+        runtime = RuntimeOptions()
+        return self.describe_forecast_agent_with_options(request, runtime)
+
+    async def describe_forecast_agent_async(
+        self,
+        request: main_models.DescribeForecastAgentRequest,
+    ) -> main_models.DescribeForecastAgentResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_forecast_agent_with_options_async(request, runtime)
+
+    def describe_inventory_file_upload_signature_with_options(
+        self,
+        request: main_models.DescribeInventoryFileUploadSignatureRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeInventoryFileUploadSignatureResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_token):
+            query['JobToken'] = request.job_token
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeInventoryFileUploadSignature',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeInventoryFileUploadSignatureResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_inventory_file_upload_signature_with_options_async(
+        self,
+        request: main_models.DescribeInventoryFileUploadSignatureRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeInventoryFileUploadSignatureResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_token):
+            query['JobToken'] = request.job_token
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeInventoryFileUploadSignature',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeInventoryFileUploadSignatureResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_inventory_file_upload_signature(
+        self,
+        request: main_models.DescribeInventoryFileUploadSignatureRequest,
+    ) -> main_models.DescribeInventoryFileUploadSignatureResponse:
+        runtime = RuntimeOptions()
+        return self.describe_inventory_file_upload_signature_with_options(request, runtime)
+
+    async def describe_inventory_file_upload_signature_async(
+        self,
+        request: main_models.DescribeInventoryFileUploadSignatureRequest,
+    ) -> main_models.DescribeInventoryFileUploadSignatureResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_inventory_file_upload_signature_with_options_async(request, runtime)
+
     def disable_user_with_options(
         self,
         request: main_models.DisableUserRequest,
@@ -8650,6 +8942,96 @@ class Client(OpenApiClient):
     ) -> main_models.EditMetaKnowledgeAssetResponse:
         runtime = RuntimeOptions()
         return await self.edit_meta_knowledge_asset_with_options_async(request, runtime)
+
+    def edit_table_asset_info_with_options(
+        self,
+        request: main_models.EditTableAssetInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EditTableAssetInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_description):
+            query['AssetDescription'] = request.asset_description
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.summary):
+            query['Summary'] = request.summary
+        if not DaraCore.is_null(request.table_name):
+            query['TableName'] = request.table_name
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        if not DaraCore.is_null(request.title):
+            query['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EditTableAssetInfo',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EditTableAssetInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def edit_table_asset_info_with_options_async(
+        self,
+        request: main_models.EditTableAssetInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EditTableAssetInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_description):
+            query['AssetDescription'] = request.asset_description
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.summary):
+            query['Summary'] = request.summary
+        if not DaraCore.is_null(request.table_name):
+            query['TableName'] = request.table_name
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        if not DaraCore.is_null(request.title):
+            query['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EditTableAssetInfo',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EditTableAssetInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def edit_table_asset_info(
+        self,
+        request: main_models.EditTableAssetInfoRequest,
+    ) -> main_models.EditTableAssetInfoResponse:
+        runtime = RuntimeOptions()
+        return self.edit_table_asset_info_with_options(request, runtime)
+
+    async def edit_table_asset_info_async(
+        self,
+        request: main_models.EditTableAssetInfoRequest,
+    ) -> main_models.EditTableAssetInfoResponse:
+        runtime = RuntimeOptions()
+        return await self.edit_table_asset_info_with_options_async(request, runtime)
 
     def enable_user_with_options(
         self,
@@ -9064,6 +9446,174 @@ class Client(OpenApiClient):
     ) -> main_models.ExecuteStructSyncResponse:
         runtime = RuntimeOptions()
         return await self.execute_struct_sync_with_options_async(request, runtime)
+
+    def export_inventory_asset_with_options(
+        self,
+        request: main_models.ExportInventoryAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExportInventoryAssetResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExportInventoryAsset',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExportInventoryAssetResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def export_inventory_asset_with_options_async(
+        self,
+        request: main_models.ExportInventoryAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExportInventoryAssetResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExportInventoryAsset',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExportInventoryAssetResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def export_inventory_asset(
+        self,
+        request: main_models.ExportInventoryAssetRequest,
+    ) -> main_models.ExportInventoryAssetResponse:
+        runtime = RuntimeOptions()
+        return self.export_inventory_asset_with_options(request, runtime)
+
+    async def export_inventory_asset_async(
+        self,
+        request: main_models.ExportInventoryAssetRequest,
+    ) -> main_models.ExportInventoryAssetResponse:
+        runtime = RuntimeOptions()
+        return await self.export_inventory_asset_with_options_async(request, runtime)
+
+    def export_inventory_knowledge_with_options(
+        self,
+        request: main_models.ExportInventoryKnowledgeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExportInventoryKnowledgeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.show_type):
+            query['ShowType'] = request.show_type
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExportInventoryKnowledge',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExportInventoryKnowledgeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def export_inventory_knowledge_with_options_async(
+        self,
+        request: main_models.ExportInventoryKnowledgeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExportInventoryKnowledgeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.show_type):
+            query['ShowType'] = request.show_type
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExportInventoryKnowledge',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExportInventoryKnowledgeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def export_inventory_knowledge(
+        self,
+        request: main_models.ExportInventoryKnowledgeRequest,
+    ) -> main_models.ExportInventoryKnowledgeResponse:
+        runtime = RuntimeOptions()
+        return self.export_inventory_knowledge_with_options(request, runtime)
+
+    async def export_inventory_knowledge_async(
+        self,
+        request: main_models.ExportInventoryKnowledgeRequest,
+    ) -> main_models.ExportInventoryKnowledgeResponse:
+        runtime = RuntimeOptions()
+        return await self.export_inventory_knowledge_with_options_async(request, runtime)
 
     def fix_sql_by_meta_agent_with_options(
         self,
@@ -11909,6 +12459,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_db_export_download_urlwith_options_async(request, runtime)
 
+    def get_forecast_agent_instance_with_options(
+        self,
+        request: main_models.GetForecastAgentInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetForecastAgentInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_region):
+            query['DataRegion'] = request.data_region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetForecastAgentInstance',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetForecastAgentInstanceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_forecast_agent_instance_with_options_async(
+        self,
+        request: main_models.GetForecastAgentInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetForecastAgentInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_region):
+            query['DataRegion'] = request.data_region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetForecastAgentInstance',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetForecastAgentInstanceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_forecast_agent_instance(
+        self,
+        request: main_models.GetForecastAgentInstanceRequest,
+    ) -> main_models.GetForecastAgentInstanceResponse:
+        runtime = RuntimeOptions()
+        return self.get_forecast_agent_instance_with_options(request, runtime)
+
+    async def get_forecast_agent_instance_async(
+        self,
+        request: main_models.GetForecastAgentInstanceRequest,
+    ) -> main_models.GetForecastAgentInstanceResponse:
+        runtime = RuntimeOptions()
+        return await self.get_forecast_agent_instance_with_options_async(request, runtime)
+
     def get_instance_with_options(
         self,
         request: main_models.GetInstanceRequest,
@@ -12069,6 +12689,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_interval_limit_of_slawith_options_async(request, runtime)
 
+    def get_inventory_export_task_status_with_options(
+        self,
+        request: main_models.GetInventoryExportTaskStatusRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetInventoryExportTaskStatusResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.export_task_id):
+            query['ExportTaskId'] = request.export_task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetInventoryExportTaskStatus',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetInventoryExportTaskStatusResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_inventory_export_task_status_with_options_async(
+        self,
+        request: main_models.GetInventoryExportTaskStatusRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetInventoryExportTaskStatusResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.export_task_id):
+            query['ExportTaskId'] = request.export_task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetInventoryExportTaskStatus',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetInventoryExportTaskStatusResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_inventory_export_task_status(
+        self,
+        request: main_models.GetInventoryExportTaskStatusRequest,
+    ) -> main_models.GetInventoryExportTaskStatusResponse:
+        runtime = RuntimeOptions()
+        return self.get_inventory_export_task_status_with_options(request, runtime)
+
+    async def get_inventory_export_task_status_async(
+        self,
+        request: main_models.GetInventoryExportTaskStatusRequest,
+    ) -> main_models.GetInventoryExportTaskStatusResponse:
+        runtime = RuntimeOptions()
+        return await self.get_inventory_export_task_status_with_options_async(request, runtime)
+
     def get_lh_space_by_name_with_options(
         self,
         request: main_models.GetLhSpaceByNameRequest,
@@ -12216,6 +12906,66 @@ class Client(OpenApiClient):
     ) -> main_models.GetLogicDatabaseResponse:
         runtime = RuntimeOptions()
         return await self.get_logic_database_with_options_async(request, runtime)
+
+    def get_meta_agent_trial_purchase_status_with_options(
+        self,
+        request: main_models.GetMetaAgentTrialPurchaseStatusRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMetaAgentTrialPurchaseStatusResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'GetMetaAgentTrialPurchaseStatus',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMetaAgentTrialPurchaseStatusResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_meta_agent_trial_purchase_status_with_options_async(
+        self,
+        request: main_models.GetMetaAgentTrialPurchaseStatusRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMetaAgentTrialPurchaseStatusResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'GetMetaAgentTrialPurchaseStatus',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMetaAgentTrialPurchaseStatusResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_meta_agent_trial_purchase_status(
+        self,
+        request: main_models.GetMetaAgentTrialPurchaseStatusRequest,
+    ) -> main_models.GetMetaAgentTrialPurchaseStatusResponse:
+        runtime = RuntimeOptions()
+        return self.get_meta_agent_trial_purchase_status_with_options(request, runtime)
+
+    async def get_meta_agent_trial_purchase_status_async(
+        self,
+        request: main_models.GetMetaAgentTrialPurchaseStatusRequest,
+    ) -> main_models.GetMetaAgentTrialPurchaseStatusResponse:
+        runtime = RuntimeOptions()
+        return await self.get_meta_agent_trial_purchase_status_with_options_async(request, runtime)
 
     def get_meta_table_column_with_options(
         self,
@@ -15359,6 +16109,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_abac_policies_with_options_async(request, runtime)
 
+    def list_asset_categories_with_options(
+        self,
+        request: main_models.ListAssetCategoriesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAssetCategoriesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.parent_category_id):
+            query['ParentCategoryId'] = request.parent_category_id
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAssetCategories',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAssetCategoriesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_asset_categories_with_options_async(
+        self,
+        request: main_models.ListAssetCategoriesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAssetCategoriesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.parent_category_id):
+            query['ParentCategoryId'] = request.parent_category_id
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAssetCategories',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAssetCategoriesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_asset_categories(
+        self,
+        request: main_models.ListAssetCategoriesRequest,
+    ) -> main_models.ListAssetCategoriesResponse:
+        runtime = RuntimeOptions()
+        return self.list_asset_categories_with_options(request, runtime)
+
+    async def list_asset_categories_async(
+        self,
+        request: main_models.ListAssetCategoriesRequest,
+    ) -> main_models.ListAssetCategoriesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_asset_categories_with_options_async(request, runtime)
+
     def list_authority_template_with_options(
         self,
         request: main_models.ListAuthorityTemplateRequest,
@@ -15808,6 +16632,92 @@ class Client(OpenApiClient):
     ) -> main_models.ListAuthorizedUsersForInstanceResponse:
         runtime = RuntimeOptions()
         return await self.list_authorized_users_for_instance_with_options_async(request, runtime)
+
+    def list_category_mounted_tables_with_options(
+        self,
+        request: main_models.ListCategoryMountedTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCategoryMountedTablesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.category_id):
+            query['CategoryId'] = request.category_id
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.size):
+            query['Size'] = request.size
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCategoryMountedTables',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCategoryMountedTablesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_category_mounted_tables_with_options_async(
+        self,
+        request: main_models.ListCategoryMountedTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCategoryMountedTablesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.category_id):
+            query['CategoryId'] = request.category_id
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.size):
+            query['Size'] = request.size
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCategoryMountedTables',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCategoryMountedTablesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_category_mounted_tables(
+        self,
+        request: main_models.ListCategoryMountedTablesRequest,
+    ) -> main_models.ListCategoryMountedTablesResponse:
+        runtime = RuntimeOptions()
+        return self.list_category_mounted_tables_with_options(request, runtime)
+
+    async def list_category_mounted_tables_async(
+        self,
+        request: main_models.ListCategoryMountedTablesRequest,
+    ) -> main_models.ListCategoryMountedTablesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_category_mounted_tables_with_options_async(request, runtime)
 
     def list_classification_templates_with_options(
         self,
@@ -18386,6 +19296,8 @@ class Client(OpenApiClient):
             query['Region'] = request.region
         if not DaraCore.is_null(request.search_key):
             query['SearchKey'] = request.search_key
+        if not DaraCore.is_null(request.sell_trust):
+            query['SellTrust'] = request.sell_trust
         if not DaraCore.is_null(request.tid):
             query['Tid'] = request.tid
         req = open_api_util_models.OpenApiRequest(
@@ -18434,6 +19346,8 @@ class Client(OpenApiClient):
             query['Region'] = request.region
         if not DaraCore.is_null(request.search_key):
             query['SearchKey'] = request.search_key
+        if not DaraCore.is_null(request.sell_trust):
+            query['SellTrust'] = request.sell_trust
         if not DaraCore.is_null(request.tid):
             query['Tid'] = request.tid
         req = open_api_util_models.OpenApiRequest(
@@ -22325,6 +23239,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.modify_instance_with_options_async(request, runtime)
 
+    def mount_table_to_category_with_options(
+        self,
+        request: main_models.MountTableToCategoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.MountTableToCategoryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.category_id):
+            query['CategoryId'] = request.category_id
+        if not DaraCore.is_null(request.category_path):
+            query['CategoryPath'] = request.category_path
+        if not DaraCore.is_null(request.create_missing_category):
+            query['CreateMissingCategory'] = request.create_missing_category
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.parent_category_id):
+            query['ParentCategoryId'] = request.parent_category_id
+        if not DaraCore.is_null(request.table_name):
+            query['TableName'] = request.table_name
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'MountTableToCategory',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.MountTableToCategoryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def mount_table_to_category_with_options_async(
+        self,
+        request: main_models.MountTableToCategoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.MountTableToCategoryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.category_id):
+            query['CategoryId'] = request.category_id
+        if not DaraCore.is_null(request.category_path):
+            query['CategoryPath'] = request.category_path
+        if not DaraCore.is_null(request.create_missing_category):
+            query['CreateMissingCategory'] = request.create_missing_category
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.parent_category_id):
+            query['ParentCategoryId'] = request.parent_category_id
+        if not DaraCore.is_null(request.table_name):
+            query['TableName'] = request.table_name
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'MountTableToCategory',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.MountTableToCategoryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def mount_table_to_category(
+        self,
+        request: main_models.MountTableToCategoryRequest,
+    ) -> main_models.MountTableToCategoryResponse:
+        runtime = RuntimeOptions()
+        return self.mount_table_to_category_with_options(request, runtime)
+
+    async def mount_table_to_category_async(
+        self,
+        request: main_models.MountTableToCategoryRequest,
+    ) -> main_models.MountTableToCategoryResponse:
+        runtime = RuntimeOptions()
+        return await self.mount_table_to_category_with_options_async(request, runtime)
+
     def move_task_flow_to_scenario_with_options(
         self,
         request: main_models.MoveTaskFlowToScenarioRequest,
@@ -24941,6 +25949,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.search_table_knowledge_with_options_async(request, runtime)
 
+    def search_tenant_table_knowledge_with_options(
+        self,
+        request: main_models.SearchTenantTableKnowledgeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SearchTenantTableKnowledgeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.model):
+            query['Model'] = request.model
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.session_id):
+            query['SessionId'] = request.session_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SearchTenantTableKnowledge',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SearchTenantTableKnowledgeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def search_tenant_table_knowledge_with_options_async(
+        self,
+        request: main_models.SearchTenantTableKnowledgeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SearchTenantTableKnowledgeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.db_id):
+            query['DbId'] = request.db_id
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.model):
+            query['Model'] = request.model
+        if not DaraCore.is_null(request.query):
+            query['Query'] = request.query
+        if not DaraCore.is_null(request.session_id):
+            query['SessionId'] = request.session_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SearchTenantTableKnowledge',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SearchTenantTableKnowledgeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def search_tenant_table_knowledge(
+        self,
+        request: main_models.SearchTenantTableKnowledgeRequest,
+    ) -> main_models.SearchTenantTableKnowledgeResponse:
+        runtime = RuntimeOptions()
+        return self.search_tenant_table_knowledge_with_options(request, runtime)
+
+    async def search_tenant_table_knowledge_async(
+        self,
+        request: main_models.SearchTenantTableKnowledgeRequest,
+    ) -> main_models.SearchTenantTableKnowledgeResponse:
+        runtime = RuntimeOptions()
+        return await self.search_tenant_table_knowledge_with_options_async(request, runtime)
+
     def search_workspace_roles_with_options(
         self,
         request: main_models.SearchWorkspaceRolesRequest,
@@ -25030,6 +26124,80 @@ class Client(OpenApiClient):
     ) -> main_models.SearchWorkspaceRolesResponse:
         runtime = RuntimeOptions()
         return await self.search_workspace_roles_with_options_async(request, runtime)
+
+    def set_forecast_agent_instance_with_options(
+        self,
+        request: main_models.SetForecastAgentInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SetForecastAgentInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_region):
+            query['DataRegion'] = request.data_region
+        if not DaraCore.is_null(request.instance_uuid):
+            query['InstanceUuid'] = request.instance_uuid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetForecastAgentInstance',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetForecastAgentInstanceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def set_forecast_agent_instance_with_options_async(
+        self,
+        request: main_models.SetForecastAgentInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SetForecastAgentInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.data_region):
+            query['DataRegion'] = request.data_region
+        if not DaraCore.is_null(request.instance_uuid):
+            query['InstanceUuid'] = request.instance_uuid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetForecastAgentInstance',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetForecastAgentInstanceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def set_forecast_agent_instance(
+        self,
+        request: main_models.SetForecastAgentInstanceRequest,
+    ) -> main_models.SetForecastAgentInstanceResponse:
+        runtime = RuntimeOptions()
+        return self.set_forecast_agent_instance_with_options(request, runtime)
+
+    async def set_forecast_agent_instance_async(
+        self,
+        request: main_models.SetForecastAgentInstanceRequest,
+    ) -> main_models.SetForecastAgentInstanceResponse:
+        runtime = RuntimeOptions()
+        return await self.set_forecast_agent_instance_with_options_async(request, runtime)
 
     def set_owners_with_options(
         self,
@@ -25932,6 +27100,206 @@ class Client(OpenApiClient):
     ) -> main_models.SyncInstanceMetaResponse:
         runtime = RuntimeOptions()
         return await self.sync_instance_meta_with_options_async(request, runtime)
+
+    def tag_meta_asset_with_options(
+        self,
+        tmp_req: main_models.TagMetaAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TagMetaAssetResponse:
+        tmp_req.validate()
+        request = main_models.TagMetaAssetShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.meta_items):
+            request.meta_items_shrink = Utils.array_to_string_with_specified_style(tmp_req.meta_items, 'MetaItems', 'json')
+        query = {}
+        if not DaraCore.is_null(request.create_tag_if_not_exists):
+            query['CreateTagIfNotExists'] = request.create_tag_if_not_exists
+        if not DaraCore.is_null(request.meta_items_shrink):
+            query['MetaItems'] = request.meta_items_shrink
+        if not DaraCore.is_null(request.meta_type):
+            query['MetaType'] = request.meta_type
+        if not DaraCore.is_null(request.tag_name):
+            query['TagName'] = request.tag_name
+        if not DaraCore.is_null(request.tag_spread):
+            query['TagSpread'] = request.tag_spread
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TagMetaAsset',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TagMetaAssetResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def tag_meta_asset_with_options_async(
+        self,
+        tmp_req: main_models.TagMetaAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TagMetaAssetResponse:
+        tmp_req.validate()
+        request = main_models.TagMetaAssetShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.meta_items):
+            request.meta_items_shrink = Utils.array_to_string_with_specified_style(tmp_req.meta_items, 'MetaItems', 'json')
+        query = {}
+        if not DaraCore.is_null(request.create_tag_if_not_exists):
+            query['CreateTagIfNotExists'] = request.create_tag_if_not_exists
+        if not DaraCore.is_null(request.meta_items_shrink):
+            query['MetaItems'] = request.meta_items_shrink
+        if not DaraCore.is_null(request.meta_type):
+            query['MetaType'] = request.meta_type
+        if not DaraCore.is_null(request.tag_name):
+            query['TagName'] = request.tag_name
+        if not DaraCore.is_null(request.tag_spread):
+            query['TagSpread'] = request.tag_spread
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TagMetaAsset',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TagMetaAssetResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def tag_meta_asset(
+        self,
+        request: main_models.TagMetaAssetRequest,
+    ) -> main_models.TagMetaAssetResponse:
+        runtime = RuntimeOptions()
+        return self.tag_meta_asset_with_options(request, runtime)
+
+    async def tag_meta_asset_async(
+        self,
+        request: main_models.TagMetaAssetRequest,
+    ) -> main_models.TagMetaAssetResponse:
+        runtime = RuntimeOptions()
+        return await self.tag_meta_asset_with_options_async(request, runtime)
+
+    def test_instance_connection_with_options(
+        self,
+        request: main_models.TestInstanceConnectionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TestInstanceConnectionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.account):
+            query['Account'] = request.account
+        if not DaraCore.is_null(request.db_type):
+            query['DbType'] = request.db_type
+        if not DaraCore.is_null(request.host):
+            query['Host'] = request.host
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.instance_resource_id):
+            query['InstanceResourceId'] = request.instance_resource_id
+        if not DaraCore.is_null(request.instance_source):
+            query['InstanceSource'] = request.instance_source
+        if not DaraCore.is_null(request.password):
+            query['Password'] = request.password
+        if not DaraCore.is_null(request.port):
+            query['Port'] = request.port
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TestInstanceConnection',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TestInstanceConnectionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def test_instance_connection_with_options_async(
+        self,
+        request: main_models.TestInstanceConnectionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TestInstanceConnectionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.account):
+            query['Account'] = request.account
+        if not DaraCore.is_null(request.db_type):
+            query['DbType'] = request.db_type
+        if not DaraCore.is_null(request.host):
+            query['Host'] = request.host
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.instance_resource_id):
+            query['InstanceResourceId'] = request.instance_resource_id
+        if not DaraCore.is_null(request.instance_source):
+            query['InstanceSource'] = request.instance_source
+        if not DaraCore.is_null(request.password):
+            query['Password'] = request.password
+        if not DaraCore.is_null(request.port):
+            query['Port'] = request.port
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TestInstanceConnection',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TestInstanceConnectionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def test_instance_connection(
+        self,
+        request: main_models.TestInstanceConnectionRequest,
+    ) -> main_models.TestInstanceConnectionResponse:
+        runtime = RuntimeOptions()
+        return self.test_instance_connection_with_options(request, runtime)
+
+    async def test_instance_connection_async(
+        self,
+        request: main_models.TestInstanceConnectionRequest,
+    ) -> main_models.TestInstanceConnectionResponse:
+        runtime = RuntimeOptions()
+        return await self.test_instance_connection_with_options_async(request, runtime)
 
     def try_run_task_flow_with_options(
         self,
@@ -26858,6 +28226,108 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateMetaCategoryResponse:
         runtime = RuntimeOptions()
         return await self.update_meta_category_with_options_async(request, runtime)
+
+    def update_online_ddlparams_with_options(
+        self,
+        request: main_models.UpdateOnlineDDLParamsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateOnlineDDLParamsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.clean_strategy):
+            query['CleanStrategy'] = request.clean_strategy
+        if not DaraCore.is_null(request.copy_chunk_mode):
+            query['CopyChunkMode'] = request.copy_chunk_mode
+        if not DaraCore.is_null(request.copy_chunk_size):
+            query['CopyChunkSize'] = request.copy_chunk_size
+        if not DaraCore.is_null(request.cutover_fail_retry_times):
+            query['CutoverFailRetryTimes'] = request.cutover_fail_retry_times
+        if not DaraCore.is_null(request.cutover_lock_time_seconds):
+            query['CutoverLockTimeSeconds'] = request.cutover_lock_time_seconds
+        if not DaraCore.is_null(request.cutover_window_end_time):
+            query['CutoverWindowEndTime'] = request.cutover_window_end_time
+        if not DaraCore.is_null(request.cutover_window_start_time):
+            query['CutoverWindowStartTime'] = request.cutover_window_start_time
+        if not DaraCore.is_null(request.job_detail_id):
+            query['JobDetailId'] = request.job_detail_id
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateOnlineDDLParams',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateOnlineDDLParamsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_online_ddlparams_with_options_async(
+        self,
+        request: main_models.UpdateOnlineDDLParamsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateOnlineDDLParamsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.clean_strategy):
+            query['CleanStrategy'] = request.clean_strategy
+        if not DaraCore.is_null(request.copy_chunk_mode):
+            query['CopyChunkMode'] = request.copy_chunk_mode
+        if not DaraCore.is_null(request.copy_chunk_size):
+            query['CopyChunkSize'] = request.copy_chunk_size
+        if not DaraCore.is_null(request.cutover_fail_retry_times):
+            query['CutoverFailRetryTimes'] = request.cutover_fail_retry_times
+        if not DaraCore.is_null(request.cutover_lock_time_seconds):
+            query['CutoverLockTimeSeconds'] = request.cutover_lock_time_seconds
+        if not DaraCore.is_null(request.cutover_window_end_time):
+            query['CutoverWindowEndTime'] = request.cutover_window_end_time
+        if not DaraCore.is_null(request.cutover_window_start_time):
+            query['CutoverWindowStartTime'] = request.cutover_window_start_time
+        if not DaraCore.is_null(request.job_detail_id):
+            query['JobDetailId'] = request.job_detail_id
+        if not DaraCore.is_null(request.tid):
+            query['Tid'] = request.tid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateOnlineDDLParams',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateOnlineDDLParamsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_online_ddlparams(
+        self,
+        request: main_models.UpdateOnlineDDLParamsRequest,
+    ) -> main_models.UpdateOnlineDDLParamsResponse:
+        runtime = RuntimeOptions()
+        return self.update_online_ddlparams_with_options(request, runtime)
+
+    async def update_online_ddlparams_async(
+        self,
+        request: main_models.UpdateOnlineDDLParamsRequest,
+    ) -> main_models.UpdateOnlineDDLParamsResponse:
+        runtime = RuntimeOptions()
+        return await self.update_online_ddlparams_with_options_async(request, runtime)
 
     def update_slarules_with_options(
         self,
@@ -28448,6 +29918,170 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateUserResponse:
         runtime = RuntimeOptions()
         return await self.update_user_with_options_async(request, runtime)
+
+    def update_work_flow_node_with_options(
+        self,
+        request: main_models.UpdateWorkFlowNodeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateWorkFlowNodeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
+        if not DaraCore.is_null(request.node_id):
+            query['NodeId'] = request.node_id
+        if not DaraCore.is_null(request.node_name):
+            query['NodeName'] = request.node_name
+        if not DaraCore.is_null(request.user_id_list):
+            query['UserIdList'] = request.user_id_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateWorkFlowNode',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateWorkFlowNodeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_work_flow_node_with_options_async(
+        self,
+        request: main_models.UpdateWorkFlowNodeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateWorkFlowNodeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
+        if not DaraCore.is_null(request.node_id):
+            query['NodeId'] = request.node_id
+        if not DaraCore.is_null(request.node_name):
+            query['NodeName'] = request.node_name
+        if not DaraCore.is_null(request.user_id_list):
+            query['UserIdList'] = request.user_id_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateWorkFlowNode',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateWorkFlowNodeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_work_flow_node(
+        self,
+        request: main_models.UpdateWorkFlowNodeRequest,
+    ) -> main_models.UpdateWorkFlowNodeResponse:
+        runtime = RuntimeOptions()
+        return self.update_work_flow_node_with_options(request, runtime)
+
+    async def update_work_flow_node_async(
+        self,
+        request: main_models.UpdateWorkFlowNodeRequest,
+    ) -> main_models.UpdateWorkFlowNodeResponse:
+        runtime = RuntimeOptions()
+        return await self.update_work_flow_node_with_options_async(request, runtime)
+
+    def update_work_flow_template_with_options(
+        self,
+        request: main_models.UpdateWorkFlowTemplateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateWorkFlowTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
+        if not DaraCore.is_null(request.node_id_list):
+            query['NodeIdList'] = request.node_id_list
+        if not DaraCore.is_null(request.template_id):
+            query['TemplateId'] = request.template_id
+        if not DaraCore.is_null(request.template_name):
+            query['TemplateName'] = request.template_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateWorkFlowTemplate',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateWorkFlowTemplateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_work_flow_template_with_options_async(
+        self,
+        request: main_models.UpdateWorkFlowTemplateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateWorkFlowTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
+        if not DaraCore.is_null(request.node_id_list):
+            query['NodeIdList'] = request.node_id_list
+        if not DaraCore.is_null(request.template_id):
+            query['TemplateId'] = request.template_id
+        if not DaraCore.is_null(request.template_name):
+            query['TemplateName'] = request.template_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateWorkFlowTemplate',
+            version = '2018-11-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateWorkFlowTemplateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_work_flow_template(
+        self,
+        request: main_models.UpdateWorkFlowTemplateRequest,
+    ) -> main_models.UpdateWorkFlowTemplateResponse:
+        runtime = RuntimeOptions()
+        return self.update_work_flow_template_with_options(request, runtime)
+
+    async def update_work_flow_template_async(
+        self,
+        request: main_models.UpdateWorkFlowTemplateRequest,
+    ) -> main_models.UpdateWorkFlowTemplateResponse:
+        runtime = RuntimeOptions()
+        return await self.update_work_flow_template_with_options_async(request, runtime)
 
     def update_workspace_with_options(
         self,

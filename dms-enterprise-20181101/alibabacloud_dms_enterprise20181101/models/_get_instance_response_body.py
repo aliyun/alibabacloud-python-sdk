@@ -16,17 +16,17 @@ class GetInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code that is returned.
+        # The error code.
         self.error_code = error_code
-        # The error message that is returned.
+        # The error message.
         self.error_message = error_message
-        # The details of the database instance.
+        # The instance details.
         self.instance = instance
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - **true**: The request was successful.
+        # - **true**: The request is successful.
         # - **false**: The request failed.
         self.success = success
 
@@ -107,75 +107,80 @@ class GetInstanceResponseBodyInstance(DaraModel):
         use_dsql: int = None,
         vpc_id: str = None,
     ):
-        # The name of the database link for the database instance.
+        # The data link name of the instance.
         self.data_link_name = data_link_name
-        # The password that is used to log on to the database.
+        # The password of the database user.
         self.database_password = database_password
-        # The account that is used to log on to the database instance.
+        # The username used to log on to the instance.
         self.database_user = database_user
-        # The ID of the database administrator (DBA) for the database instance.
+        # The ID of the DBA for the instance.
         self.dba_id = dba_id
-        # The nickname of the DBA for the database instance.
+        # The nickname of the DBA for the instance.
         self.dba_nick_name = dba_nick_name
-        # Indicates whether the lock-free schema change feature is enabled for the database instance.
+        # The online DDL configuration of the instance.
         self.ddl_online = ddl_online
-        # The ID of the Elastic Compute Service (ECS) instance on which the database instance is deployed.
+        # The ECS instance ID.
         self.ecs_instance_id = ecs_instance_id
-        # The ID of the region in which the database instance resides.
+        # The region to which the instance belongs.
         self.ecs_region = ecs_region
-        # The type of the environment to which the database instance belongs. Valid values:
+        # The environment type of the instance. Valid values:
         # 
-        # *   **product**: production environment
-        # *   **dev**: development environment
-        # *   **pre**: staging environment
-        # *   **test**: test environment
-        # *   **sit**: system integration testing (SIT) environment
-        # *   **uat**: user acceptance testing (UAT) environment
-        # *   **pet**: stress testing environment
-        # *   **stag**: STAG environment
+        # - **product**: Production environment.
+        # - **dev**: Development environment.
+        # - **pre**: Staging environment.
+        # - **test**: Testing environment.
+        # - **sit**: SIT environment.
+        # - **uat**: UAT environment.
+        # - **pet**: Stress testing environment.
+        # - **stag**: STAG environment.
         self.env_type = env_type
-        # The timeout period for exporting data from the database instance.
+        # The export timeout period of the instance.
         self.export_timeout = export_timeout
-        # The host address that is used to connect to the database instance.
+        # The endpoint of the instance.
         self.host = host
-        # The alias of the database instance.
+        # The alias of the instance.
         self.instance_alias = instance_alias
-        # The ID of the database instance.
+        # The instance ID.
         self.instance_id = instance_id
-        # The source of the database instance.
+        # The source of the instance.
         self.instance_source = instance_source
-        # The type of the database instance.
+        # The database type of the instance.
         self.instance_type = instance_type
         self.owner_id_list = owner_id_list
         self.owner_name_list = owner_name_list
-        # The port number that is used to connect to the database instance.
+        # The connection port of the instance.
         self.port = port
-        # The timeout period for querying data in the database instance.
+        # The query timeout period of the instance.
         self.query_timeout = query_timeout
-        # The ID of the security rule set for the database instance.
+        # The ID of the security rule for the instance.
         self.safe_rule_id = safe_rule_id
-        # Whether sensitive data protection is enabled.  Valid values:
+        # Specifies whether sensitive data protection is enabled. Valid values:
         # 
-        # - **true**: Enable.
+        # - **true**: Enabled.
         # 
-        # - **false**: Close.
+        # - **false**: Disabled.
         self.sell_sitd = sell_sitd
+        # Specifies whether security hosting is enabled. Valid values:
+        # 
+        # - **true**: Enabled.
+        # 
+        # - **false**: Disabled.
         self.sell_trust = sell_trust
-        # The SID of the database instance.
+        # The SID of the instance.
         self.sid = sid
-        # The control mode of the database instance.
+        # The control mode information for the instance.
         self.standard_group = standard_group
-        # The status of the database instance. Valid values:
+        # The instance status. Valid values:
         # 
-        # *   **NORMAL**: normal
-        # *   **DISABLE**: disabled
+        # - **NORMAL**: Normal.
+        # - **DISABLE**: Disabled.
         self.state = state
-        # Indicates whether the cross-database query feature is enabled for the database instance. Valid values:
+        # Specifies whether cross-database query is enabled for the instance. Valid values:
         # 
-        # *   **0**: disabled
-        # *   **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.use_dsql = use_dsql
-        # The ID of the virtual private cloud (VPC) to which the database instance belongs.
+        # The ID of the VPC to which the instance belongs.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -370,11 +375,11 @@ class GetInstanceResponseBodyInstanceStandardGroup(DaraModel):
     ):
         # The type of the control mode. Valid values:
         # 
-        # *   **COMMON**: Security Collaboration
-        # *   **NONE_CONTROL**: Flexible Management
-        # *   **STABLE**: Stable Change
+        # - **COMMON**: Security collaboration mode.
+        # - **NONE_CONTROL**: Free operation mode.
+        # - **STABLE**: Stable change mode.
         self.group_mode = group_mode
-        # The name of the security rule set corresponding to the control mode.
+        # The name of the security rule corresponding to the control mode.
         self.group_name = group_name
 
     def validate(self):

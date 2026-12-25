@@ -17,12 +17,17 @@ class ListWorkspaceUsersResponseBody(DaraModel):
         success: bool = None,
         total_count: str = None,
     ):
+        # Indicates whether the call is successful.
         self.data = data
+        # The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.
         self.max_results = max_results
+        # The next token. This parameter is currently not used.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -92,7 +97,9 @@ class ListWorkspaceUsersResponseBodyData(DaraModel):
     ):
         # dms user id
         self.dms_user_id = dms_user_id
+        # The logon name of the user.
         self.login_name = login_name
+        # The nickname of the user.
         self.nick_name = nick_name
 
     def validate(self):

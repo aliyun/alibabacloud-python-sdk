@@ -14,24 +14,23 @@ class GetDatabaseRequest(DaraModel):
         sid: str = None,
         tid: int = None,
     ):
-        # The endpoint that is used to connect to the database.
+        # The database endpoint.
         # 
         # This parameter is required.
         self.host = host
-        # The port that is used to connect to the database.
+        # The database connection port.
         # 
         # This parameter is required.
         self.port = port
+        # The Alibaba Cloud account UID of the user who calls the API operation.
         self.real_login_user_uid = real_login_user_uid
         # The name of the database.
         # 
         # This parameter is required.
         self.schema_name = schema_name
-        # The system identifier (SID) of the database.
-        # 
-        # >  The SID uniquely identifies an Oracle database. After a database is created, a SID is generated for the database.
+        # The SID of the database. The SID is a unique identifier for an Oracle database. When a database is created, the system automatically assigns an initial ID.
         self.sid = sid
-        # The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the ID of the tenant.
+        # The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain this parameter.
         self.tid = tid
 
     def validate(self):

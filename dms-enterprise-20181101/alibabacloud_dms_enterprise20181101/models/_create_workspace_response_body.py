@@ -11,14 +11,13 @@ class CreateWorkspaceResponseBody(DaraModel):
         success: bool = None,
         workspace_id: int = None,
     ):
-        # The request ID. You can use the request ID to locate logs and troubleshoot issues.
+        # The ID of the request. You can use the request ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
-        # The workspace ID.
+        # The ID of the workspace.
         self.workspace_id = workspace_id
 
     def validate(self):

@@ -13,16 +13,15 @@ class GetWorkspaceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The returned data.
         self.data = data
-        # The error message that is returned if the request failed.
+        # The error message returned if the request fails.
         self.message = message
-        # The request ID. You can use the request ID to locate logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**: The request was successful.
-        # *   **false**: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):
@@ -79,19 +78,18 @@ class GetWorkspaceResponseBodyData(DaraModel):
     ):
         # The description of the workspace.
         self.description = description
-        # The owner ID.
+        # The ID of the owner.
         self.owner_id = owner_id
-        # The ID of the region to which the workspace belongs.
+        # The ID of the region where the workspace resides.
         self.region_id = region_id
         # The ID of the service account.
         self.service_account_id = service_account_id
         # The ID of the tenant.
-        # 
-        # > To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+        # > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
         self.tid = tid
-        # The VPC ID.
+        # The ID of the virtual private cloud (VPC).
         self.vpc_id = vpc_id
-        # The workspace ID.
+        # The ID of the workspace.
         self.workspace_id = workspace_id
         # The name of the workspace.
         self.workspace_name = workspace_name

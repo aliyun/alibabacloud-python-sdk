@@ -86,6 +86,8 @@ class CreateDifyInstanceResponseBodyData(DaraModel):
     def __init__(
         self,
         app_uuid: str = None,
+        db_manage_type: str = None,
+        db_resource_quota: str = None,
         dify_instance_id: str = None,
         dify_instance_name: str = None,
         instance_id: str = None,
@@ -100,6 +102,8 @@ class CreateDifyInstanceResponseBodyData(DaraModel):
         zone_id: str = None,
     ):
         self.app_uuid = app_uuid
+        self.db_manage_type = db_manage_type
+        self.db_resource_quota = db_resource_quota
         self.dify_instance_id = dify_instance_id
         self.dify_instance_name = dify_instance_name
         self.instance_id = instance_id
@@ -123,6 +127,12 @@ class CreateDifyInstanceResponseBodyData(DaraModel):
             result = _map
         if self.app_uuid is not None:
             result['AppUuid'] = self.app_uuid
+
+        if self.db_manage_type is not None:
+            result['DbManageType'] = self.db_manage_type
+
+        if self.db_resource_quota is not None:
+            result['DbResourceQuota'] = self.db_resource_quota
 
         if self.dify_instance_id is not None:
             result['DifyInstanceId'] = self.dify_instance_id
@@ -166,6 +176,12 @@ class CreateDifyInstanceResponseBodyData(DaraModel):
         m = m or dict()
         if m.get('AppUuid') is not None:
             self.app_uuid = m.get('AppUuid')
+
+        if m.get('DbManageType') is not None:
+            self.db_manage_type = m.get('DbManageType')
+
+        if m.get('DbResourceQuota') is not None:
+            self.db_resource_quota = m.get('DbResourceQuota')
 
         if m.get('DifyInstanceId') is not None:
             self.dify_instance_id = m.get('DifyInstanceId')
