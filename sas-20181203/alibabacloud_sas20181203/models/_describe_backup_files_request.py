@@ -10,6 +10,7 @@ class DescribeBackupFilesRequest(DaraModel):
         current_page: str = None,
         page_size: str = None,
         path: str = None,
+        resource_directory_account_id: int = None,
         snapshot_hash: str = None,
         uuid: str = None,
     ):
@@ -23,6 +24,7 @@ class DescribeBackupFilesRequest(DaraModel):
         self.page_size = page_size
         # The path of the backup policy file.
         self.path = path
+        self.resource_directory_account_id = resource_directory_account_id
         # The hash value of the backup file version.
         # > You can first call the [DescribeUserBackupMachines](~~DescribeUserBackupMachines~~) operation to obtain the server UUID, and then call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query snapshots. You can obtain this parameter from the Snapshots[].SnapshotHash field in the response.
         # 
@@ -51,6 +53,9 @@ class DescribeBackupFilesRequest(DaraModel):
         if self.path is not None:
             result['Path'] = self.path
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.snapshot_hash is not None:
             result['SnapshotHash'] = self.snapshot_hash
 
@@ -69,6 +74,9 @@ class DescribeBackupFilesRequest(DaraModel):
 
         if m.get('Path') is not None:
             self.path = m.get('Path')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SnapshotHash') is not None:
             self.snapshot_hash = m.get('SnapshotHash')

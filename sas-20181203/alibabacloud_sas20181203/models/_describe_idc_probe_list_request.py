@@ -10,6 +10,7 @@ class DescribeIdcProbeListRequest(DaraModel):
         current_page: int = None,
         idc_name: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         status: int = None,
     ):
         # Specifies the page number of the page to return. Default value: 1.
@@ -19,6 +20,7 @@ class DescribeIdcProbeListRequest(DaraModel):
         # Specifies the maximum number of entries to return on each page for a paging query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
         # > Specify a value for the PageSize parameter.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The status of the probe. Valid values:
         # 
         # - **0**: Enabled.
@@ -42,6 +44,9 @@ class DescribeIdcProbeListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -57,6 +62,9 @@ class DescribeIdcProbeListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

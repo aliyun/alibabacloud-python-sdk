@@ -10,6 +10,7 @@ class DescribeCustomBlockRecordsRequest(DaraModel):
         block_ip: str = None,
         current_page: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         status: int = None,
     ):
@@ -19,6 +20,7 @@ class DescribeCustomBlockRecordsRequest(DaraModel):
         self.current_page = current_page
         # Settings for paging. Specifies the number of records to return on each page during a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The status of the defense rule against brute-force attacks. Valid values:
         # - **0**: invalid
@@ -43,6 +45,9 @@ class DescribeCustomBlockRecordsRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -61,6 +66,9 @@ class DescribeCustomBlockRecordsRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

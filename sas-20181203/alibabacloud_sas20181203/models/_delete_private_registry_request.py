@@ -8,12 +8,16 @@ class DeletePrivateRegistryRequest(DaraModel):
     def __init__(
         self,
         registry_id: int = None,
+        resource_directory_account_id: int = None,
     ):
         # The image repository ID.
-        # >Call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
+        # >You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.registry_id = registry_id
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -26,12 +30,18 @@ class DeletePrivateRegistryRequest(DaraModel):
         if self.registry_id is not None:
             result['RegistryId'] = self.registry_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('RegistryId') is not None:
             self.registry_id = m.get('RegistryId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

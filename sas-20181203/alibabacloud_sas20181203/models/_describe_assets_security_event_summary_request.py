@@ -10,6 +10,7 @@ class DescribeAssetsSecurityEventSummaryRequest(DaraModel):
         cluster_id: str = None,
         container_field_name: str = None,
         container_field_value: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
@@ -40,6 +41,7 @@ class DescribeAssetsSecurityEventSummaryRequest(DaraModel):
         self.container_field_name = container_field_name
         # The value of the container search field.
         self.container_field_value = container_field_value
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The source IP address.
         self.source_ip = source_ip
@@ -61,6 +63,9 @@ class DescribeAssetsSecurityEventSummaryRequest(DaraModel):
         if self.container_field_value is not None:
             result['ContainerFieldValue'] = self.container_field_value
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -79,6 +84,9 @@ class DescribeAssetsSecurityEventSummaryRequest(DaraModel):
 
         if m.get('ContainerFieldValue') is not None:
             self.container_field_value = m.get('ContainerFieldValue')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

@@ -24,9 +24,11 @@ class DeleteBaselineCheckWhiteRecordRequest(DaraModel):
         self.lang = lang
         # The list of whitelist record IDs.
         self.record_ids = record_ids
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The data source. Valid values:
-        # - **default**: server baseline
+        # - **default**: host baseline
         # - **agentless**: agentless baseline
         self.source = source
 

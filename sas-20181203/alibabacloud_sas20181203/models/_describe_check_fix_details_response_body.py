@@ -148,6 +148,7 @@ class DescribeCheckFixDetailsResponseBodyCheckFixDetailsRules(DaraModel):
         # The list of rule parameters.
         self.param_list = param_list
         # The description of the rule.
+        # [_single.resp.200.props.CheckFixDetails.items.Rules.items.RuleDesc.example](/etc/system-auth)Force users not to reuse the number of recently used passwords between 5 and 24
         self.rule_desc = rule_desc
         # The rule ID.
         self.rule_id = rule_id

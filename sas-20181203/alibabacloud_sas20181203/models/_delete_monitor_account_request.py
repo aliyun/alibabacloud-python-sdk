@@ -8,6 +8,7 @@ class DeleteMonitorAccountRequest(DaraModel):
     def __init__(
         self,
         account_id: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The ID of the member account that you want to delete from the Security Center monitoring account list.
         # 
@@ -15,6 +16,7 @@ class DeleteMonitorAccountRequest(DaraModel):
         # 
         # This parameter is required.
         self.account_id = account_id
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -27,12 +29,18 @@ class DeleteMonitorAccountRequest(DaraModel):
         if self.account_id is not None:
             result['AccountId'] = self.account_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('AccountId') is not None:
             self.account_id = m.get('AccountId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

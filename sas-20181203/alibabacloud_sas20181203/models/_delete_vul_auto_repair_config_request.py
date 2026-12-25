@@ -11,6 +11,7 @@ class DeleteVulAutoRepairConfigRequest(DaraModel):
         self,
         alias_name: str = None,
         config_id_list: List[int] = None,
+        resource_directory_account_id: int = None,
         type: str = None,
     ):
         # The alias of the vulnerability.
@@ -18,6 +19,7 @@ class DeleteVulAutoRepairConfigRequest(DaraModel):
         # The list of configuration IDs to delete.
         # > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve the configuration IDs.
         self.config_id_list = config_id_list
+        self.resource_directory_account_id = resource_directory_account_id
         # The vulnerability type. Valid values: 
         # - cve: Linux software vulnerability. 
         # - sys: Windows system vulnerability.
@@ -37,6 +39,9 @@ class DeleteVulAutoRepairConfigRequest(DaraModel):
         if self.config_id_list is not None:
             result['ConfigIdList'] = self.config_id_list
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -49,6 +54,9 @@ class DeleteVulAutoRepairConfigRequest(DaraModel):
 
         if m.get('ConfigIdList') is not None:
             self.config_id_list = m.get('ConfigIdList')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

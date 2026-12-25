@@ -74,9 +74,9 @@ class DescribeHybridProxyClusterListResponseBodyPageInfo(DaraModel):
     ):
         # The number of entries returned on the current page.
         self.count = count
-        # The page number of the current page in a paging query.
+        # The page number of the current page during paging in a paged query.
         self.current_page = current_page
-        # The maximum number of entries returned per page in a paging query.
+        # The maximum number of entries per page during paging in a paged query.
         self.page_size = page_size
         # The total number of entries returned.
         self.total_count = total_count
@@ -143,9 +143,9 @@ class DescribeHybridProxyClusterListResponseBodyClusterList(DaraModel):
         self.cluster_name = cluster_name
         # The installation command for the nodes in the current proxy cluster.
         self.install_command = install_command
-        # The access address of the cluster, which can be an IP address or a domain name.
+        # The access address of the cluster, which is an IP address or a domain name.
         self.ip = ip
-        # The timestamp of the last heartbeat from the cluster. Unit: milliseconds.
+        # The timestamp of the last heartbeat of the cluster. Unit: milliseconds.
         self.last_heart_time = last_heart_time
         # The number of proxy nodes.
         self.proxy_count = proxy_count

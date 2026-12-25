@@ -13,6 +13,7 @@ class DescribeIdcProbeScanResultListRequest(DaraModel):
         found_start_time: int = None,
         logical_exp: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         status: str = None,
     ):
         # The search conditions for assets. This parameter is in JSON format. The parameter names are case-sensitive.
@@ -32,6 +33,9 @@ class DescribeIdcProbeScanResultListRequest(DaraModel):
         # The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
         # > Specify a value for PageSize.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The status list of the corresponding probes. Separate multiple values with commas. Valid values:
         # - **0**: active
         # - **1**: ignored
@@ -66,6 +70,9 @@ class DescribeIdcProbeScanResultListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -90,6 +97,9 @@ class DescribeIdcProbeScanResultListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

@@ -9,25 +9,16 @@ class DescribeHoneyPotSuspStatisticsRequest(DaraModel):
         self,
         from_: str = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
         statistics_days: int = None,
         statistics_key_type: str = None,
     ):
-        # Specifies the source of the request. Set the value to **honeypot**.
-        # 
         # This parameter is required.
         self.from_ = from_
-        # Specifies the language of the request and response. Default value: **zh**. Valid values:
-        # - **zh**: Chinese
-        # - **en**: English
         self.lang = lang
-        # Specifies the time range of the data to query. Unit: days.
-        # 
+        self.resource_directory_account_id = resource_directory_account_id
         # This parameter is required.
         self.statistics_days = statistics_days
-        # Specifies the Asset Type to query. Valid values:
-        # - **vpcInstanceId**: VPC-connected instance
-        # - **uuid**: server
-        # 
         # This parameter is required.
         self.statistics_key_type = statistics_key_type
 
@@ -45,6 +36,9 @@ class DescribeHoneyPotSuspStatisticsRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.statistics_days is not None:
             result['StatisticsDays'] = self.statistics_days
 
@@ -60,6 +54,9 @@ class DescribeHoneyPotSuspStatisticsRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StatisticsDays') is not None:
             self.statistics_days = m.get('StatisticsDays')

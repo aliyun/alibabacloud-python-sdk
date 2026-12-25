@@ -11,6 +11,7 @@ class DescribeContainerAppsRequest(DaraModel):
         current_page: int = None,
         field_value: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
         # The ID of the container cluster. Note: This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 error with the error code -101. Automated tools must treat this parameter as required and specify it before making the call.
         self.cluster_id = cluster_id
@@ -25,6 +26,7 @@ class DescribeContainerAppsRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -46,6 +48,9 @@ class DescribeContainerAppsRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -61,6 +66,9 @@ class DescribeContainerAppsRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

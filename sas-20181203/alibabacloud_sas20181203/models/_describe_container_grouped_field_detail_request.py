@@ -9,6 +9,7 @@ class DescribeContainerGroupedFieldDetailRequest(DaraModel):
         self,
         criteria: str = None,
         group_field: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The conditions for searching assets. This parameter is in JSON format. Separate multiple conditions with commas (,). Example: `[{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]`.
         # > You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. Call [DescribeCriteria](~~DescribeCriteria~~) to query the supported search conditions.
@@ -25,6 +26,7 @@ class DescribeContainerGroupedFieldDetailRequest(DaraModel):
         # 
         # This parameter is required.
         self.group_field = group_field
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -40,6 +42,9 @@ class DescribeContainerGroupedFieldDetailRequest(DaraModel):
         if self.group_field is not None:
             result['GroupField'] = self.group_field
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -49,6 +54,9 @@ class DescribeContainerGroupedFieldDetailRequest(DaraModel):
 
         if m.get('GroupField') is not None:
             self.group_field = m.get('GroupField')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

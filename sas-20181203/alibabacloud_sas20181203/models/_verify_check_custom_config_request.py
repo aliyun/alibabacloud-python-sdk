@@ -25,10 +25,12 @@ class VerifyCheckCustomConfigRequest(DaraModel):
         self.custom_configs = custom_configs
         # The repair parameters supported by the repair feature of the check item.
         self.repair_configs = repair_configs
+        # The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The parameter validation type for Threat Detection Service. Valid values:
-        # - **REPAIR_CONFIG**: repair and custom parameter validation (default).
-        # - **CHECK_ITEM_CONFIG**: custom check item validation.
+        # - **REPAIR_CONFIG**: repair and custom parameter validation (default)
+        # - **CHECK_ITEM_CONFIG**: custom check item validation
         self.type = type
 
     def validate(self):
@@ -111,9 +113,9 @@ class VerifyCheckCustomConfigRequestRepairConfigs(DaraModel):
     ):
         # The ID of the repair flow corresponding to the repair operation.
         self.flow_id = flow_id
-        # The name of the repair parameter for the check item. The name is unique within the same check item.
+        # The name of the repair parameter for the check item. The name must be unique within the same check item.
         self.name = name
-        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
         self.operation = operation
         # The user-configured value string of the repair configuration item for the check item.
         self.value = value
@@ -163,9 +165,9 @@ class VerifyCheckCustomConfigRequestCustomConfigs(DaraModel):
         operation: str = None,
         value: str = None,
     ):
-        # The name of the custom configuration item for the check item. The name is unique within the same check item.
+        # The name of the custom configuration item for the check item. The name must be unique within the same check item.
         self.name = name
-        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
         self.operation = operation
         # The user-configured value string of the custom configuration item for the check item.
         self.value = value
@@ -211,7 +213,7 @@ class VerifyCheckCustomConfigRequestCustomCheckConfig(DaraModel):
         instance_type: str = None,
         vendor: str = None,
     ):
-        # The definition rule for the custom check item.
+        # The definition rule of the custom check item.
         self.check_rule = check_rule
         # The asset instance used to test the rule.
         self.cloud_asset_instance = cloud_asset_instance
@@ -219,35 +221,35 @@ class VerifyCheckCustomConfigRequestCustomCheckConfig(DaraModel):
         self.instance_sub_type = instance_sub_type
         # The asset type of the cloud service. Valid values:
         # 
-        # - **ECS**: cloud server.
-        # - **SLB**: load balancing.
-        # - **RDS**: RDS database.
-        # - **MONGODB**: MongoDB database.
-        # - **KVSTORE**: Redis database.
-        # - **ACR**: Container Registry (ACR).
-        # - **CSK**: Container Service for Kubernetes (CSK).
-        # - **VPC**: Virtual Private Cloud (VPC).
-        # - **ACTIONTRAIL**: ActionTrail.
-        # - **CDN**: Content Delivery Network (CDN).
-        # - **CAS**: SSL Certificates Service.
-        # - **RDC**: Apsara Devops.
-        # - **RAM**: Resource Access Management (RAM).
-        # - **DDOS**: distributed denial of service.
-        # - **WAF**: Web Application Firewall (WAF).
-        # - **OSS**: Object Storage Service (OSS).
-        # - **POLARDB**: PolarDB.
-        # - **POSTGRESQL**: PostgreSQL.
-        # - **MSE**: Microservices Engine (MSE).
-        # - **NAS**: File Storage NAS.
-        # - **SDDP**: Sensitive Data Discovery and Protection (SDDP).
-        # - **EIP**: Elastic IP Address (EIP).
+        # - **ECS**: Elastic Compute Service (ECS)
+        # - **SLB**: Server Load Balancer (SLB)
+        # - **RDS**: ApsaraDB RDS
+        # - **MONGODB**: MongoDB database
+        # - **KVSTORE**: Redis database
+        # - **ACR**: Container Registry (ACR)
+        # - **CSK**: Container Service for Kubernetes (CSK)
+        # - **VPC**: Virtual Private Cloud (VPC)
+        # - **ACTIONTRAIL**: ActionTrail
+        # - **CDN**: Content Delivery Network (CDN)
+        # - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
+        # - **RDC**: Apsara DevOps
+        # - **RAM**: Resource Access Management (RAM)
+        # - **DDOS**: Anti-DDoS
+        # - **WAF**: Web Application Firewall (WAF)
+        # - **OSS**: Object Storage Service (OSS)
+        # - **POLARDB**: PolarDB
+        # - **POSTGRESQL**: ApsaraDB RDS for PostgreSQL
+        # - **MSE**: Microservices Engine (MSE)
+        # - **NAS**: File Storage NAS (NAS)
+        # - **SDDP**: Sensitive Data Discovery and Protection (SDDP)
+        # - **EIP**: Elastic IP Address (EIP)
         self.instance_type = instance_type
         # The cloud asset vendor. Valid values:
-        # - **ALIYUN**: Alibaba Cloud.
-        # - **Tencent**: Tencent Cloud.
-        # - **HUAWEICLOUD**: Huawei Cloud.
-        # - **Azure**: Microsoft Azure.
-        # - **AWS**: Amazon Web Services (AWS).
+        # - **ALIYUN**: Alibaba Cloud
+        # - **Tencent**: Tencent Cloud
+        # - **HUAWEICLOUD**: Huawei Cloud
+        # - **Azure**: Microsoft Azure
+        # - **AWS**: Amazon Web Services (AWS)
         self.vendor = vendor
 
     def validate(self):

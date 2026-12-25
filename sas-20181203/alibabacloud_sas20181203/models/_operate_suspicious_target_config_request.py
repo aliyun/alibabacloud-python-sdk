@@ -15,32 +15,32 @@ class OperateSuspiciousTargetConfigRequest(DaraModel):
         type: str = None,
     ):
         # Specifies the language of the request and response. Default value: **zh**. Valid values:
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip
-        # Specifies the proactive defense parameters for servers. The following parameters are included:
+        # The parameters for configuring proactive defense for servers. This includes the following parameters:
         # 
-        # - **targetType**: the dimension of the defense configuration. Currently, only the UUID dimension is supported. Fixed value: **uuid**.
-        # - **target**: the UUID of the server for which you want to configure defense settings.
-        # - **flag**: specifies whether to enable or disable proactive defense for the server. Valid values: **add** (enable) and **del** (disable).
+        # - **targetType**: The dimension of the defense configuration. Currently, only the UUID dimension is supported. Set the value to **uuid**.
+        # - **target**: The UUID of the server for which you want to configure proactive defense.
+        # - **flag**: Specifies whether to enable or disable proactive defense for the server. Valid values: **add** (enable) and **del** (disable).
         # 
         # This parameter is required.
         self.target_operations = target_operations
-        # Specifies the dimension for managing proactive defense. Currently, only the server UUID dimension is supported.
-        # 
-        # Valid value: **uuid**.
+        # Specifies the dimension for managing proactive defense. Currently, only the server UUID dimension is supported. Valid value: **uuid**.
         # 
         # This parameter is required.
         self.target_type = target_type
         # Specifies the type of proactive defense. Valid values:
-        # - **auto_breaking**: automatic interception
-        # - **webshell_cloud_breaking**: web shell connection defense
-        # - **alinet**: malicious network behavior defense
-        # - **ransomware_breaking**: anti-ransomware (bait capture)
-        # - **alisecguard**: client self-protection
+        # - **auto_breaking**: Automatic blocking.
+        # - **webshell_cloud_breaking**: Web shell connection defense.
+        # - **alinet**: Malicious network behavior defense.
+        # - **ransomware_breaking**: Anti-ransomware (bait capture).
+        # - **alisecguard**: Client self-protection.
         # 
         # This parameter is required.
         self.type = type

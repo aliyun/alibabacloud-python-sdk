@@ -21,7 +21,7 @@ class OperateSuspiciousOverallConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.config = config
-        # Specifies the language type for requests and response messages. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
@@ -29,8 +29,10 @@ class OperateSuspiciousOverallConfigRequest(DaraModel):
         # Specifies whether to configure assets. Default value: **false**. Valid values:
         # - **true**: Yes
         # - **false**: No
-        # > This value is valid only when **config** is set to **on**.
+        # > This value takes effect only when **Config** is set to **on**.
         self.no_target_as_on = no_target_as_on
+        # The ID of the member account in the resource folder (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip

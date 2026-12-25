@@ -11,6 +11,7 @@ class DescribeDomainListRequest(DaraModel):
         domain_type: str = None,
         fuzzy_domain: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
         # The number of the page to return. Default value: **1**, which indicates that the query results are displayed starting from the first page.
@@ -24,6 +25,7 @@ class DescribeDomainListRequest(DaraModel):
         self.fuzzy_domain = fuzzy_domain
         # The Settings for paging in a paged query. This parameter specifies the number of domain names to return on each page. Default value: **10**, which indicates that 10 domain names are displayed on each page.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip
 
@@ -47,6 +49,9 @@ class DescribeDomainListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -65,6 +70,9 @@ class DescribeDomainListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

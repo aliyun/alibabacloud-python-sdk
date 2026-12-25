@@ -9,12 +9,14 @@ class DescribeDingTalkRequest(DaraModel):
         self,
         current_page: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         rule_action_name: str = None,
     ):
         # The page number of the current page to display in a paged query.
         self.current_page = current_page
         # The maximum number of notifications to display per page in a paged query. Default value: **20**, which indicates that up to 20 entries are displayed per page.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The notification name.
         self.rule_action_name = rule_action_name
 
@@ -32,6 +34,9 @@ class DescribeDingTalkRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_action_name is not None:
             result['RuleActionName'] = self.rule_action_name
 
@@ -44,6 +49,9 @@ class DescribeDingTalkRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleActionName') is not None:
             self.rule_action_name = m.get('RuleActionName')

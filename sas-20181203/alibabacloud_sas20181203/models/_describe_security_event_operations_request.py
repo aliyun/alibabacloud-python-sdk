@@ -12,17 +12,17 @@ class DescribeSecurityEventOperationsRequest(DaraModel):
         security_event_id: int = None,
         source_ip: str = None,
     ):
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
         self.resource_owner_id = resource_owner_id
-        # The ID of the alert event that you want to handle.
+        # The ID of the security alert event to be handled.
         # 
         # This parameter is required.
         self.security_event_id = security_event_id
-        # The source IP address of the request.
+        # The source IP address.
         self.source_ip = source_ip
 
     def validate(self):

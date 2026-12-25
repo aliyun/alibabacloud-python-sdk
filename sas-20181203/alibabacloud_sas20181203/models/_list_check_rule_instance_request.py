@@ -16,14 +16,16 @@ class ListCheckRuleInstanceRequest(DaraModel):
         resource_directory_account_id: int = None,
         rule_id: int = None,
     ):
-        # The page number of the current page for a paged query.
+        # The page number of the current page for paging in a paged query.
         self.current_page = current_page
-        # The list of instances.
+        # The instance list.
         self.instance_list = instance_list
-        # The maximum number of entries to return on each page for a paged query. Default value: **20**.
+        # The maximum number of entries to return on each page for paging in a paged query. Default value: **20**.
         self.page_size = page_size
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The ID of the rule.
+        # The rule ID.
         # > You can call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
         # 
         # This parameter is required.
@@ -88,10 +90,10 @@ class ListCheckRuleInstanceRequestInstanceList(DaraModel):
         region_id: str = None,
     ):
         # The instance ID of the asset.
-        # > You can invoke the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+        # > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
         self.instance_id = instance_id
-        # The region where the asset resides.
-        # > You can call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+        # The region where the asset is located.
+        # > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
         self.region_id = region_id
 
     def validate(self):

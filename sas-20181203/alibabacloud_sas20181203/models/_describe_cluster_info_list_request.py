@@ -7,10 +7,12 @@ from darabonba.model import DaraModel
 class DescribeClusterInfoListRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         target: str = None,
         target_type: str = None,
         type: str = None,
     ):
+        self.resource_directory_account_id = resource_directory_account_id
         # The operation value. The value specifies the ID of the cluster.
         self.target = target
         # The dimension based on which you want to configure the feature. Valid values:
@@ -35,6 +37,9 @@ class DescribeClusterInfoListRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.target is not None:
             result['Target'] = self.target
 
@@ -48,6 +53,9 @@ class DescribeClusterInfoListRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('Target') is not None:
             self.target = m.get('Target')
 

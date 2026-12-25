@@ -20,25 +20,29 @@ class SubmitOperationTaskRequest(DaraModel):
     ):
         # The ID of the check item.
         # 
-        # > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
+        # > You can call the [ListCheckResult](~~ListCheckResult~~) operation to retrieve the check item ID.
         # 
         # This parameter is required.
         self.check_id = check_id
-        # The task dimension for the submitted operation task. Valid values:
-        # - INSTANCE: instance dimension
-        # - CHECK_ID: check item dimension
+        # The dimension of the operation task to submit. Valid values:
+        # - INSTANCE: Instance dimension.
+        # - CHECK_ID: Check item dimension.
+        # 
+        # This parameter is required. If this parameter is not specified, the service returns CspmParamIllegal (HTTP 400).
         self.dimension_type = dimension_type
-        # The asset information required to submit instance tasks.
+        # The asset information required to submit the instance task.
         self.operation_task_instances = operation_task_instances
-        # The relation key associated with cross-page selection when submitting the operation.
-        # > Call the [CreateAssetSelectionConfig](~~CreateAssetSelectionConfig~~) operation and use the BusinessType field to obtain the relation key.
+        # The association key for cross-page selection when submitting the operation.
+        # > You can call the [CreateAssetSelectionConfig](~~CreateAssetSelectionConfig~~) operation and use the BusinessType field to obtain the association key.
         self.relation_key = relation_key
-        # The temporary parameters required for the remediation task.
+        # The temporary parameters required for the repair task.
         self.repair_temp_param = repair_temp_param
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The task type for the submitted task. Valid values:
-        # - REPAIR: remediation task
-        # - ROLLBACK: rollback task
+        # The type of the task to submit. Valid values:
+        # - REPAIR: Repair task.
+        # - ROLLBACK: Rollback task.
         # 
         # This parameter is required.
         self.type = type
@@ -122,9 +126,9 @@ class SubmitOperationTaskRequestRepairTempParam(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The name of the temporary remediation parameter.
+        # The name of the temporary repair parameter.
         self.name = name
-        # The value of the temporary remediation parameter.
+        # The value of the temporary repair parameter.
         self.value = value
 
     def validate(self):
@@ -163,17 +167,17 @@ class SubmitOperationTaskRequestOperationTaskInstances(DaraModel):
     ):
         # The instance ID of the server.
         self.instance_id = instance_id
-        # The region ID of the server.
+        # The ID of the region where the server resides.
         self.region_id = region_id
-        # The task ID to roll back when performing a rollback task.
+        # The ID of the task to roll back.
         self.task_id = task_id
         # The asset vendor. Valid values:
         # 
         # - **0**: Alibaba Cloud asset
-        # - **1**: asset outside the cloud
+        # - **1**: Non-cloud asset
         # - **2**: IDC asset
-        # - **3**, **4**, **5**, **7**: asset from another cloud provider
-        # - **8**: lightweight asset
+        # - **3**, **4**, **5**, **7**: Assets on other clouds
+        # - **8**: Lightweight asset
         self.vendor = vendor
 
     def validate(self):

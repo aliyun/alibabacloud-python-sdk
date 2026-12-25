@@ -14,9 +14,9 @@ class DescribeImageBaselineCheckResultResponseBody(DaraModel):
         page_info: main_models.DescribeImageBaselineCheckResultResponseBodyPageInfo = None,
         request_id: str = None,
     ):
-        # The details of the image baseline check results.
+        # The details of the image baseline check list.
         self.baseline_result = baseline_result
-        # The paging information for a paged query.
+        # The page information for a paging query.
         self.page_info = page_info
         # The ID of the request.
         self.request_id = request_id
@@ -72,11 +72,11 @@ class DescribeImageBaselineCheckResultResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page when paging in a paged query.
+        # The number of entries returned on the current page for a paging query.
         self.count = count
-        # The page number of the current page when paging in a paged query.
+        # The page number of the current page for a paging query.
         self.current_page = current_page
-        # The maximum number of entries returned per page when paging in a paged query.
+        # The maximum number of entries to return on each page for a paging query.
         self.page_size = page_size
         # The total number of entries returned.
         self.total_count = total_count
@@ -143,9 +143,9 @@ class DescribeImageBaselineCheckResultResponseBodyBaselineResult(DaraModel):
         # The key of the baseline item name.
         self.baseline_name_key = baseline_name_key
         # The risk level of the baseline. Valid values:
-        # - **high**: high risk
-        # - **medium**: medium risk
-        # - **low**: low risk
+        # - **high**: high-risk
+        # - **medium**: medium-risk
+        # - **low**: low-risk
         self.baseline_name_level = baseline_name_level
         # The timestamp of the first scan. Unit: milliseconds.
         self.first_scan_time = first_scan_time

@@ -10,6 +10,7 @@ class DescribeChartListRequest(DaraModel):
         lang: str = None,
         project_code: str = None,
         report_id: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The language type of the request and response messages. Valid values:
         # - **zh**: Chinese.
@@ -25,6 +26,7 @@ class DescribeChartListRequest(DaraModel):
         # 
         # > Call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to obtain this parameter.
         self.report_id = report_id
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -43,6 +45,9 @@ class DescribeChartListRequest(DaraModel):
         if self.report_id is not None:
             result['ReportId'] = self.report_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -55,6 +60,9 @@ class DescribeChartListRequest(DaraModel):
 
         if m.get('ReportId') is not None:
             self.report_id = m.get('ReportId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

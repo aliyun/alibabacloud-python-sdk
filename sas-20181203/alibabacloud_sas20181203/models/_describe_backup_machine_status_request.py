@@ -9,6 +9,7 @@ class DescribeBackupMachineStatusRequest(DaraModel):
         self,
         policy_id: int = None,
         policy_version: str = None,
+        resource_directory_account_id: int = None,
         uuid: str = None,
     ):
         # The ID of the anti-ransomware backup policy.
@@ -21,6 +22,7 @@ class DescribeBackupMachineStatusRequest(DaraModel):
         # - **1.0.0**: The version of the mitigation policies is 1.0.0.
         # - **2.0.0**: The version of the mitigation policies is 2.0.0.
         self.policy_version = policy_version
+        self.resource_directory_account_id = resource_directory_account_id
         # The UUID of the server to query.
         # >Call the [DescribeBackupPolicy](~~DescribeBackupPolicy~~) operation to obtain this parameter.
         # 
@@ -41,6 +43,9 @@ class DescribeBackupMachineStatusRequest(DaraModel):
         if self.policy_version is not None:
             result['PolicyVersion'] = self.policy_version
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid is not None:
             result['Uuid'] = self.uuid
 
@@ -53,6 +58,9 @@ class DescribeBackupMachineStatusRequest(DaraModel):
 
         if m.get('PolicyVersion') is not None:
             self.policy_version = m.get('PolicyVersion')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuid') is not None:
             self.uuid = m.get('Uuid')

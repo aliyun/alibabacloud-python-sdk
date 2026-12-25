@@ -11,6 +11,7 @@ class DescribeGraph4InvestigationOnlineRequest(DaraModel):
         anomaly_uuid: str = None,
         lang: str = None,
         namespace: str = None,
+        resource_directory_account_id: int = None,
         vertex_id: str = None,
     ):
         # The ID of the alert event. You can call [DescribeSuspEvents](~~DescribeSuspEvents~~) to obtain the alert event ID. The value is in the data.SuspEvents[index].UniqueInfo path.
@@ -30,6 +31,7 @@ class DescribeGraph4InvestigationOnlineRequest(DaraModel):
         # 
         # This parameter is required.
         self.namespace = namespace
+        self.resource_directory_account_id = resource_directory_account_id
         # The vertex ID. You do not need to specify this parameter.
         self.vertex_id = vertex_id
 
@@ -53,6 +55,9 @@ class DescribeGraph4InvestigationOnlineRequest(DaraModel):
         if self.namespace is not None:
             result['Namespace'] = self.namespace
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.vertex_id is not None:
             result['VertexId'] = self.vertex_id
 
@@ -71,6 +76,9 @@ class DescribeGraph4InvestigationOnlineRequest(DaraModel):
 
         if m.get('Namespace') is not None:
             self.namespace = m.get('Namespace')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('VertexId') is not None:
             self.vertex_id = m.get('VertexId')

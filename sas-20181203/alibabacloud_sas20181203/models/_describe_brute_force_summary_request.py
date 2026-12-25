@@ -7,9 +7,11 @@ from darabonba.model import DaraModel
 class DescribeBruteForceSummaryRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The source IP address of the request.
         self.source_ip = source_ip
@@ -22,6 +24,9 @@ class DescribeBruteForceSummaryRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -32,6 +37,9 @@ class DescribeBruteForceSummaryRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')
 

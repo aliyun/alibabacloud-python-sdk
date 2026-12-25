@@ -15,6 +15,7 @@ class DescribeImageBaselineCheckResultRequest(DaraModel):
         image_uuid: str = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_level: str = None,
         scan_range: List[str] = None,
     ):
@@ -26,9 +27,9 @@ class DescribeImageBaselineCheckResultRequest(DaraModel):
         # 
         # - **BaselineClassAlias**: baseline category
         self.criteria_type = criteria_type
-        # The page number of the current page when paging in a paged query. Default value: 20, which indicates the first page.
+        # The page number of the current page during a paging query. Default value: 20, which indicates the first page.
         self.current_page = current_page
-        # The UUID of the image.
+        # The image UUID.
         # 
         # This parameter is required.
         self.image_uuid = image_uuid
@@ -36,15 +37,18 @@ class DescribeImageBaselineCheckResultRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The number of logon configuration entries to return on each page when paging in a paged query. Default value: **20**, which indicates that 20 logon configuration entries are displayed on each page.
+        # The number of logon configuration entries to return on each page during a paging query. Default value: **20**, which indicates that 20 logon configuration entries are returned on each page.
         self.page_size = page_size
-        # The risk level of the baselines to query. Separate multiple risk levels with commas (,). By default, all risk levels are queried. Valid values:
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The risk level of the baseline to query. Separate multiple levels with commas (,). By default, all levels are queried. Valid values:
         # 
-        # - **high**: high risk
+        # - **high**: high-risk
         # 
-        # - **medium**: medium risk
+        # - **medium**: medium-risk
         # 
-        # - **low**: low risk
+        # - **low**: low-risk
         self.risk_level = risk_level
         # The scan ranges.
         self.scan_range = scan_range
@@ -75,6 +79,9 @@ class DescribeImageBaselineCheckResultRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.risk_level is not None:
             result['RiskLevel'] = self.risk_level
 
@@ -102,6 +109,9 @@ class DescribeImageBaselineCheckResultRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevel') is not None:
             self.risk_level = m.get('RiskLevel')

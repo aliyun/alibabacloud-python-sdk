@@ -8,6 +8,7 @@ class DescribeDomainDetailRequest(DaraModel):
     def __init__(
         self,
         domain_name: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
         # The domain name or website name to query.
@@ -16,6 +17,7 @@ class DescribeDomainDetailRequest(DaraModel):
         # 
         # This parameter is required.
         self.domain_name = domain_name
+        self.resource_directory_account_id = resource_directory_account_id
         # The IP address of the access source.
         self.source_ip = source_ip
 
@@ -30,6 +32,9 @@ class DescribeDomainDetailRequest(DaraModel):
         if self.domain_name is not None:
             result['DomainName'] = self.domain_name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -39,6 +44,9 @@ class DescribeDomainDetailRequest(DaraModel):
         m = m or dict()
         if m.get('DomainName') is not None:
             self.domain_name = m.get('DomainName')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

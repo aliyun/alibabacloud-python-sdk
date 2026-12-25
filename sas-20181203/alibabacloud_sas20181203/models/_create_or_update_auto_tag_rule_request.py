@@ -16,33 +16,30 @@ class CreateOrUpdateAutoTagRuleRequest(DaraModel):
         tag_context: str = None,
         tag_type: str = None,
     ):
-        # Specifies whether to check the rule on the backend. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Specifies whether to perform a backend check. Valid values:
+        # - **true**: yes
+        # - **false**: no
         self.check_all = check_all
         # The expression of the rule.
         self.expression = expression
+        # The ID of the member accounts in a resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The description of the rule.
         self.rule_desc = rule_desc
-        # The ID of the rule.
-        # 
-        # >  You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to query the ID.
+        # The rule ID. You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain the value.
         self.rule_id = rule_id
-        # The name of the rule.
+        # The rule name.
         # 
         # This parameter is required.
         self.rule_name = rule_name
-        # The tag specified by the operation type of the rule.
+        # The tagging content.
         # 
-        # *   If TagType is set to group, set this parameter to {"groupId":XXX}. XXX specifies the ID of the group. You can call the [DescribeGroupStruct](~~DescribeGroupStruct~~) operation to query the ID.
-        # *   If TagType is set to tag, set this parameter to {"tagId":XXX}. XXX specifies the ID of the tag. You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the ID.
+        # * If TagType is set to group, set this parameter to {"groupId":XXX}, where XXX is the group ID. You can call the [DescribeGroupStruct](~~DescribeGroupStruct~~) operation to obtain the value.
+        # * If TagType is set to tag, set this parameter to {"tagId":XXX}, where XXX is the tag ID. You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to obtain the value.
         self.tag_context = tag_context
-        # The operation type of the rule. Valid values:
-        # 
-        # *   **group**
-        # *   **tag**
+        # The tagging type. Valid values:
+        # - **group**: group
+        # - **tag**: tag
         # 
         # This parameter is required.
         self.tag_type = tag_type

@@ -8,6 +8,7 @@ class DescribeCheckWarningCountRequest(DaraModel):
     def __init__(
         self,
         check_id: int = None,
+        resource_directory_account_id: int = None,
         risk_id: int = None,
         status: int = None,
     ):
@@ -15,6 +16,9 @@ class DescribeCheckWarningCountRequest(DaraModel):
         # 
         # > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the ID of the check item.
         self.check_id = check_id
+        # The ID of the member accounts in the resource folder. This is an Alibaba Cloud account.
+        # >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The ID of the risk item.
         # 
         # > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to obtain the ID of the risk item.
@@ -37,6 +41,9 @@ class DescribeCheckWarningCountRequest(DaraModel):
         if self.check_id is not None:
             result['CheckId'] = self.check_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.risk_id is not None:
             result['RiskId'] = self.risk_id
 
@@ -49,6 +56,9 @@ class DescribeCheckWarningCountRequest(DaraModel):
         m = m or dict()
         if m.get('CheckId') is not None:
             self.check_id = m.get('CheckId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskId') is not None:
             self.risk_id = m.get('RiskId')

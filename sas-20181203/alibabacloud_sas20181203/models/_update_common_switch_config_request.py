@@ -11,14 +11,14 @@ class UpdateCommonSwitchConfigRequest(DaraModel):
         target_default: str = None,
         type: str = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # Specifies whether the switch takes effect by default. Valid values:
         # 
-        # - **add**: Takes effect by default for newly added servers.
-        # - **del**: Does not take effect by default for newly added servers.
+        # - **add**: The switch takes effect by default for newly added servers.
+        # - **del**: The switch does not take effect by default for newly added servers.
         self.target_default = target_default
-        # The general switch type.
-        # >You can obtain this parameter from the SwitchId response parameter of the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) and [ListSystemClientRules](~~ListSystemClientRules~~) operations.
+        # The general switch type. You can obtain this parameter from the SwitchId response parameter of the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) and [ListSystemClientRules](~~ListSystemClientRules~~) operations.
         self.type = type
 
     def validate(self):

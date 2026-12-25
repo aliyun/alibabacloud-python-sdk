@@ -16,6 +16,8 @@ class ModifyClientConfStrategyRequest(DaraModel):
         uuid: str = None,
         uuids: List[str] = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The client configuration tag.
         # 
@@ -30,7 +32,7 @@ class ModifyClientConfStrategyRequest(DaraModel):
         # 
         # This parameter is required.
         self.tag_value = tag_value
-        # The UUID of the asset to query. You must specify either the Uuid parameter for a single asset or the Uuids parameter for multiple assets. Otherwise, the API returns a 400 error.
+        # The UUID of the asset. You must specify either the Uuid parameter for a single asset or the Uuids parameter for multiple assets. Otherwise, the API returns a 400 error.
         self.uuid = uuid
         # The UUIDs of the asset instances. You can specify up to 500 UUIDs at a time. You must specify either the Uuids parameter for multiple assets or the Uuid parameter for a single asset. Otherwise, the API returns a 400 error.
         self.uuids = uuids

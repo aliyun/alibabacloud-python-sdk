@@ -123,7 +123,7 @@ class DescribeCheckWarningSummaryResponseBodyWarningSummarys(DaraModel):
         self.database_risk = database_risk
         # The number of high-risk check items.
         self.high_warning_count = high_warning_count
-        # The time when the last baseline check was performed. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The time when the last baseline check was performed. The format is YYYY-MM-DD HH:mm:ss.
         self.last_found_time = last_found_time
         # The risk level of the baseline check risk item. Valid values:
         # 

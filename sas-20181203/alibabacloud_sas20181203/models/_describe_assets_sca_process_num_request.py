@@ -10,13 +10,15 @@ class DescribeAssetsScaProcessNumRequest(DaraModel):
     def __init__(
         self,
         biz_type: str = None,
+        resource_directory_account_id: int = None,
         uuid_list: List[str] = None,
     ):
         # The type of the application process. Default value: java. Valid values:
         # 
-        # *   **java**
-        # *   **php**
+        # - **java**: Java process.
+        # - **php**: PHP process.
         self.biz_type = biz_type
+        self.resource_directory_account_id = resource_directory_account_id
         # The UUIDs of the servers.
         # 
         # This parameter is required.
@@ -33,6 +35,9 @@ class DescribeAssetsScaProcessNumRequest(DaraModel):
         if self.biz_type is not None:
             result['BizType'] = self.biz_type
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid_list is not None:
             result['UuidList'] = self.uuid_list
 
@@ -42,6 +47,9 @@ class DescribeAssetsScaProcessNumRequest(DaraModel):
         m = m or dict()
         if m.get('BizType') is not None:
             self.biz_type = m.get('BizType')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('UuidList') is not None:
             self.uuid_list = m.get('UuidList')

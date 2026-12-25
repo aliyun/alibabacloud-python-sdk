@@ -23,7 +23,7 @@ class CreateAttackPathWhitelistRequest(DaraModel):
         # The path name.
         # 
         # > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name.
-        # > This parameter is required. If this parameter is not specified, the API returns a 400 InvalidParam error.
+        # > This parameter is required. If you do not specify this parameter, the API returns a 400 InvalidParam error.
         self.path_name = path_name
         # The path type.
         # > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
@@ -32,6 +32,8 @@ class CreateAttackPathWhitelistRequest(DaraModel):
         self.path_type = path_type
         # The remarks.
         self.remark = remark
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The whitelist name.
         # 
@@ -39,8 +41,8 @@ class CreateAttackPathWhitelistRequest(DaraModel):
         self.whitelist_name = whitelist_name
         # The whitelist type. Valid values:
         # 
-        # - **ALL_ASSET**: all assets.
-        # - **PART_ASSET**: partial assets.
+        # - **ALL_ASSET**: All assets.
+        # - **PART_ASSET**: Partial assets.
         # 
         # This parameter is required.
         self.whitelist_type = whitelist_type
@@ -127,13 +129,13 @@ class CreateAttackPathWhitelistRequestAttackPathAssetList(DaraModel):
         # 
         # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
         self.asset_type = asset_type
-        # The instance ID of the cloud service asset.
+        # Instance ID of the cloud service asset instance.
         # 
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the instance ID of the cloud service asset.
+        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
         self.instance_id = instance_id
         # The node type. Valid values:
-        # - **start**: start node.
-        # - **end**: end node.
+        # - **start**: Start node.
+        # - **end**: End node.
         self.node_type = node_type
         # The region ID of the cloud service asset instance.
         # 

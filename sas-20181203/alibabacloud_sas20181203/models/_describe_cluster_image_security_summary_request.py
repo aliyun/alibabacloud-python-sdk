@@ -14,6 +14,7 @@ class DescribeClusterImageSecuritySummaryRequest(DaraModel):
         image_repo_name: str = None,
         image_repo_namespace: str = None,
         image_tag: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
@@ -51,6 +52,9 @@ class DescribeClusterImageSecuritySummaryRequest(DaraModel):
         self.image_repo_namespace = image_repo_namespace
         # The image tag.
         self.image_tag = image_tag
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The source IP address.
         self.source_ip = source_ip
@@ -84,6 +88,9 @@ class DescribeClusterImageSecuritySummaryRequest(DaraModel):
         if self.image_tag is not None:
             result['ImageTag'] = self.image_tag
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -114,6 +121,9 @@ class DescribeClusterImageSecuritySummaryRequest(DaraModel):
 
         if m.get('ImageTag') is not None:
             self.image_tag = m.get('ImageTag')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

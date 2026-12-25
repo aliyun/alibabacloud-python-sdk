@@ -12,15 +12,19 @@ class CreateHybridProxyClusterRequest(DaraModel):
         remark: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The cluster name.
+        # The name of the cluster. This parameter is required. The cluster name must be unique within the same account. If a duplicate name is used, DataExists is returned.
         # 
         # This parameter is required.
         self.cluster_name = cluster_name
         # The access address of the cluster.
         # > The access IP address or domain name.
+        # 
+        # This parameter is required. If it is not provided, ILLEGAL_PARAM is returned.
         self.ip = ip
-        # The cluster remark.
+        # The description of the cluster.
         self.remark = remark
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

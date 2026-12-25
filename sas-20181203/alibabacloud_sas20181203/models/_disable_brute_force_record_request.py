@@ -14,18 +14,16 @@ class DisableBruteForceRecordRequest(DaraModel):
         resource_owner_id: int = None,
         uuid: str = None,
     ):
-        # The IP address that you want to specify in the policy.
+        # The IP address blocked against brute-force attacks.
         # 
         # This parameter is required.
         self.block_ip = block_ip
-        # The traffic direction that you want to specify in the policy. Valid values:
-        # 
-        # *   **in**: inbound
-        # *   **out**: outbound
+        # The direction of the IP address blocked by the brute-force attacks blocking policy of the server. Valid values:
+        # - **in**: inbound
+        # - **out**: outbound
         self.bound = bound
-        # The ID of the IP address blocking policy.
-        # 
-        # > You can call the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to query the policy ID.
+        # The ID of the IP blocking record against brute-force attacks.
+        # > You can invoke the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to obtain this parameter.
         self.id = id
         # The port number.
         self.port = port

@@ -10,11 +10,12 @@ class DescribeNoticeConfigRequest(DaraModel):
         biz_type: str = None,
         source_ip: str = None,
     ):
-        # Notification configuration type, with values:
-        # - **Default (not provided)**: SMS/Email/Site Message 
-        # - **cms**: Cloud Monitor Push
+        # The notification configuration type. Valid values:
+        # 
+        # - **Default (not specified)**: SMS, email, and internal message.
+        # - **cms**: CloudMonitor push notification.
         self.biz_type = biz_type
-        # The source IP address of the request.
+        # The IP address of the access source.
         self.source_ip = source_ip
 
     def validate(self):

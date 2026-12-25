@@ -17,6 +17,8 @@ class RemoveCheckInstanceResultWhiteListRequest(DaraModel):
         self.check_id = check_id
         # The instance IDs to query. Separate multiple instance IDs with commas (,).
         self.instance_ids = instance_ids
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

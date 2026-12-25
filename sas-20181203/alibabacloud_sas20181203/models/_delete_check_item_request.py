@@ -12,10 +12,12 @@ class DeleteCheckItemRequest(DaraModel):
         check_ids: List[int] = None,
         resource_directory_account_id: int = None,
     ):
-        # The IDs of the check items.
+        # The list of check item IDs.
         # 
         # This parameter is required.
         self.check_ids = check_ids
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

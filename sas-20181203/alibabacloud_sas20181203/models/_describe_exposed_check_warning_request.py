@@ -8,18 +8,22 @@ class DescribeExposedCheckWarningRequest(DaraModel):
     def __init__(
         self,
         lang: str = None,
+        resource_directory_account_id: int = None,
         type_name: str = None,
         uuids: str = None,
     ):
-        # The language type for the request and response. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
-        # The type to which the baseline belongs.
-        # > The **TypeName** field returned by calling the [DescribeRiskType](~~DescribeRiskType~~) operation.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # Specifies the type to which the baseline belongs.
+        # > The value of the **TypeName** field returned by the [DescribeRiskType](~~DescribeRiskType~~) operation.
         self.type_name = type_name
-        # The UUID of the server to query. Separate multiple UUIDs with commas (,).
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of a server.
+        # The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUIDs of the servers.
         self.uuids = uuids
 
     def validate(self):
@@ -33,6 +37,9 @@ class DescribeExposedCheckWarningRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type_name is not None:
             result['TypeName'] = self.type_name
 
@@ -45,6 +52,9 @@ class DescribeExposedCheckWarningRequest(DaraModel):
         m = m or dict()
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TypeName') is not None:
             self.type_name = m.get('TypeName')

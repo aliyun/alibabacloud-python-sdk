@@ -13,9 +13,7 @@ class DescribeHoneyPotSuspStatisticsResponseBody(DaraModel):
         request_id: str = None,
         susp_honey_pot_statistics_response: List[main_models.DescribeHoneyPotSuspStatisticsResponseBodySuspHoneyPotStatisticsResponse] = None,
     ):
-        # The ID of the request.
         self.request_id = request_id
-        # The list of the top 5 VPCs or assets ranked by the number of security alerts.
         self.susp_honey_pot_statistics_response = susp_honey_pot_statistics_response
 
     def validate(self):
@@ -62,23 +60,11 @@ class DescribeHoneyPotSuspStatisticsResponseBodySuspHoneyPotStatisticsResponse(D
         vpc_id: str = None,
         vpc_name: str = None,
     ):
-        # The total number of security alerts on the asset.
         self.count = count
-        # The instance ID of the server.
-        # > This parameter is returned only when the **StatisticsKeyType** request parameter is set to **uuid**.
         self.instance_id = instance_id
-        # The name of the server.
-        # > This parameter is returned only when the **StatisticsKeyType** request parameter is set to **uuid**.
         self.instance_name = instance_name
-        # The queried Asset Type. Valid values:
-        # - **vpcInstanceId**: VPC-connected instance
-        # - **uuid**: server
         self.type = type
-        # The instance ID of the VPC-connected instance.
-        # > This parameter is returned only when the **StatisticsKeyType** request parameter is set to **vpcInstanceId**.
         self.vpc_id = vpc_id
-        # The name of the VPC-connected instance.
-        # > This parameter is returned only when the **StatisticsKeyType** request parameter is set to **vpcInstanceId**.
         self.vpc_name = vpc_name
 
     def validate(self):

@@ -11,6 +11,7 @@ class DescribeAntiBruteForceRulesRequest(DaraModel):
         id: int = None,
         name: str = None,
         page_size: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
@@ -23,6 +24,7 @@ class DescribeAntiBruteForceRulesRequest(DaraModel):
         self.name = name
         # The maximum number of entries to display per page during paging in a paged query.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The IP address of the access source.
         self.source_ip = source_ip
@@ -47,6 +49,9 @@ class DescribeAntiBruteForceRulesRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -68,6 +73,9 @@ class DescribeAntiBruteForceRulesRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

@@ -234,7 +234,7 @@ class ListCloudAssetMatchOperatorsResponseBodyMatchTypeOperatorsMatchOperators(D
         # 5. LONG_GT: greater than 
         # 6. LONG_GTE: greater than or equal to 
         # 7. LONG_LT: less than 
-        # 8. LONG_LTE: less than or equal to<details>
+        # 8. LONG_LTE: less than or equal to
         self.name = name
         # Operator display name. Values: 
         # - For LIST type: 

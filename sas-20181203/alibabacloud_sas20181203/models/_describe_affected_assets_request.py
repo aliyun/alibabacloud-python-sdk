@@ -10,6 +10,7 @@ class DescribeAffectedAssetsRequest(DaraModel):
         current: str = None,
         levels: str = None,
         page_size: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The current page number.
         self.current = current
@@ -21,6 +22,7 @@ class DescribeAffectedAssetsRequest(DaraModel):
         # The maximum number of entries per page in a paginated query. Default value: 20. If this parameter is left empty, 20 entries are returned.
         # >Do not leave PageSize empty.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -39,6 +41,9 @@ class DescribeAffectedAssetsRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -51,6 +56,9 @@ class DescribeAffectedAssetsRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -7,9 +7,11 @@ from darabonba.model import DaraModel
 class DescribeIdcAssetCriteriaRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         status: int = None,
         value: str = None,
     ):
+        self.resource_directory_account_id = resource_directory_account_id
         # Indicates whether the corresponding IP address is valid. Valid values:
         # - **0**: valid
         # - **1**: ignored
@@ -28,6 +30,9 @@ class DescribeIdcAssetCriteriaRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -38,6 +43,9 @@ class DescribeIdcAssetCriteriaRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('Status') is not None:
             self.status = m.get('Status')
 

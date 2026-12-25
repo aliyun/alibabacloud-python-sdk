@@ -8,12 +8,14 @@ class DeleteInstallCodeRequest(DaraModel):
     def __init__(
         self,
         captcha_code: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The installation code.
         # >You can call the [DescribeInstallCodes](~~DescribeInstallCodes~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.captcha_code = captcha_code
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -26,12 +28,18 @@ class DeleteInstallCodeRequest(DaraModel):
         if self.captcha_code is not None:
             result['CaptchaCode'] = self.captcha_code
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('CaptchaCode') is not None:
             self.captcha_code = m.get('CaptchaCode')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -9,11 +9,15 @@ class DeleteUniBackupPolicyRequest(DaraModel):
         self,
         policy_id: int = None,
         policy_ids: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The ID of the database anti-ransomware backup policy. You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to query the value of this parameter. This parameter and the **PolicyIds** parameter cannot both be empty.
         self.policy_id = policy_id
         # The IDs of the database anti-ransomware backup policies. You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to query the value of this parameter. This parameter and the **PolicyId** parameter cannot both be empty.
         self.policy_ids = policy_ids
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -29,6 +33,9 @@ class DeleteUniBackupPolicyRequest(DaraModel):
         if self.policy_ids is not None:
             result['PolicyIds'] = self.policy_ids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -38,6 +45,9 @@ class DeleteUniBackupPolicyRequest(DaraModel):
 
         if m.get('PolicyIds') is not None:
             self.policy_ids = m.get('PolicyIds')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

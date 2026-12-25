@@ -8,11 +8,13 @@ class DescribeContainerServiceK8sClusterNamespacesRequest(DaraModel):
     def __init__(
         self,
         cluster_id: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
         # The ID of the cluster. Note: This parameter is required. If this parameter is not specified, the API returns InvalidParam (400).
         self.cluster_id = cluster_id
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The IP address of the access source.
         self.source_ip = source_ip
@@ -28,6 +30,9 @@ class DescribeContainerServiceK8sClusterNamespacesRequest(DaraModel):
         if self.cluster_id is not None:
             result['ClusterId'] = self.cluster_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -40,6 +45,9 @@ class DescribeContainerServiceK8sClusterNamespacesRequest(DaraModel):
         m = m or dict()
         if m.get('ClusterId') is not None:
             self.cluster_id = m.get('ClusterId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

@@ -10,9 +10,27 @@ class DescribeCloudVendorProductTemplateConfigResponseBody(DaraModel):
         data: str = None,
         request_id: str = None,
     ):
-        # Template configuration. This parameter is a JSON structure that includes the following fields: - **vendors**: A collection of vendor template configuration information. - **vendorType**: Vendor code, **CHAITIN** takes the value **100**, **FORTINET** takes the value **101**, and **THREATBOOK** takes the value **102**. - **vendor**: Vendor. Takes the values **CHAITIN**, **FORTINET**, or **THREATBOOK**. - **displayName**: Display name. Takes the values **Chaitin**, **Fortinet**, or **Threatbook**. - **products**: A list of template configuration information. This parameter is a JSON structure that includes the following fields: - **product**: Product code. When **vendor** is **CHAITIN**, it takes the value **webFirewall**; when **vendor** is **FORTINET**, it takes the value **fortigate**; when **vendor** is **THREATBOOK**, it takes the value **threatIntelligence**. - **displayName**: Product display name. When **vendor** is **CHAITIN**, it takes the value **WAF**; when **vendor** is **FORTINET**, it takes the value **FortiGate Firewall**; when **vendor** is **THREATBOOK**, it takes the value **Threat Intelligence API**. - **description**: Link to the technical support document for the product. - **backendConfig**: A list of API field mapping rules. This parameter is a JSON structure that includes the following fields: - **apiParams**: API field mapping rules. This parameter is a Map structure where the key is the backend field mapping key. The value is a JSON structure that includes the following fields: - **field**: Property key. - **format**: Type of the property value, which can be **text** or **json**. - **fields**: Fields that need to be filled in the template. This parameter is a JSON structure that includes the following fields: - **displayName**: Field display name. - **editable**: Whether the field is editable. Takes the values **true** or **false**. **true** means editable, **false** means not editable. - **fieldType**: Type of the field value. Takes the values **text** or **password**. - **required**: Whether the field is required. Takes the values **true** or **false**. **true** means required, **false** means not required. - **fieldId**: Field key.
+        # The template configurations. This parameter is a JSON struct that contains the following fields:
+        # - **vendors**: The collection of vendor template configurations.
+        #   - **vendorType**: The vendor ID. The value is **100** for **CHAITIN**, **101** for **FORTINET**, and **102** for **THREATBOOK**.
+        #   - **vendor**: The vendor. Valid values: **CHAITIN**, **FORTINET**, and **THREATBOOK**.
+        #   - **displayName**: The display name. Valid values: **Chaitin**, **Fortinet**, and **Threatbook**.
+        #   - **products**: The list of template configurations. This parameter is a JSON struct that contains the following fields:
+        #     - **product**: The product code. The value is **webFirewall** when **vendor** is **CHAITIN**, **fortigate** when **vendor** is **FORTINET**, and **threatIntelligence** when **vendor** is **THREATBOOK**.
+        #     - **displayName**: The product display name. The value is **WAF** when **vendor** is **CHAITIN**, **FortiGate Firewall** when **vendor** is **FORTINET**, and **Threat Intelligence API** when **vendor** is **THREATBOOK**.
+        #     - **description**: The URL of the technical support documentation for the product.
+        #     - **backendConfig**: The list of API field mapping rules. This parameter is a JSON struct that contains the following fields:
+        #       - **apiParams**: The API field mapping rules. This parameter is a map structure where the key is the backend field mapping key submitted. The value is a JSON struct that contains the following fields:
+        #         - **field**: The property key.
+        #         - **format**: The type of the property value. Valid values: **text** and **json**.
+        #     - **fields**: The fields to be populated in the template. This parameter is a JSON struct that contains the following fields:
+        #       - **displayName**: The display name of the field.
+        #         - **editable**: Specifies whether the field can be modified. Valid values: **true** and **false**. A value of **true** indicates that the field can be modified, and a value of **false** indicates that the field cannot be modified.
+        #         - **fieldType**: The type of the field value. Valid values: **text** and **password**.
+        #         - **required**: Specifies whether the field is required. Valid values: **true** and **false**. A value of **true** indicates that the field is required, and a value of **false** indicates that the field is optional.
+        #         - **fieldId**: The field key.
         self.data = data
-        # The ID of this call request, which is a unique identifier generated by Alibaba Cloud for this request, and can be used to troubleshoot and locate issues.
+        # The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):

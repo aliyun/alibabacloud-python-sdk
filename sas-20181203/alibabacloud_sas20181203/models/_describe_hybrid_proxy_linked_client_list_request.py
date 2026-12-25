@@ -12,6 +12,7 @@ class DescribeHybridProxyLinkedClientListRequest(DaraModel):
         page_size: int = None,
         proxy_uuid: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         uuid: str = None,
     ):
         # The name of the proxy cluster. You can view the name in the Security Center console.
@@ -27,6 +28,9 @@ class DescribeHybridProxyLinkedClientListRequest(DaraModel):
         self.proxy_uuid = proxy_uuid
         # The remarks.
         self.remark = remark
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The unique key of the Security Center client. You can query the asset to obtain the UUID of the Security Center client installed on the server.
         self.uuid = uuid
 
@@ -53,6 +57,9 @@ class DescribeHybridProxyLinkedClientListRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid is not None:
             result['Uuid'] = self.uuid
 
@@ -74,6 +81,9 @@ class DescribeHybridProxyLinkedClientListRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuid') is not None:
             self.uuid = m.get('Uuid')

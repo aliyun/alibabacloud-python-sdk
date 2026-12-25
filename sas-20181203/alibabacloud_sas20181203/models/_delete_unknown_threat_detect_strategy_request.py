@@ -10,9 +10,13 @@ class DeleteUnknownThreatDetectStrategyRequest(DaraModel):
     def __init__(
         self,
         id_list: List[int] = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of policy IDs.
         self.id_list = id_list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -25,12 +29,18 @@ class DeleteUnknownThreatDetectStrategyRequest(DaraModel):
         if self.id_list is not None:
             result['IdList'] = self.id_list
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('IdList') is not None:
             self.id_list = m.get('IdList')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

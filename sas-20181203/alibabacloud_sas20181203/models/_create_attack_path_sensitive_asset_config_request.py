@@ -14,7 +14,7 @@ class CreateAttackPathSensitiveAssetConfigRequest(DaraModel):
         config_type: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The list of cloud service assets.
+        # The list of cloud assets.
         # 
         # This parameter is required.
         self.attack_path_asset_list = attack_path_asset_list
@@ -23,6 +23,8 @@ class CreateAttackPathSensitiveAssetConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.config_type = config_type
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
@@ -74,33 +76,33 @@ class CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList(DaraModel):
         region_id: str = None,
         vendor: int = None,
     ):
-        # The subtype of the cloud service asset.
+        # The subtype of the cloud asset.
         # 
-        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud asset.
         # 
         # This parameter is required.
         self.asset_sub_type = asset_sub_type
-        # The type of the cloud service asset.
+        # The type of the cloud asset.
         # 
-        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud asset.
         # 
         # This parameter is required.
         self.asset_type = asset_type
-        # The instance ID of the cloud service asset.
+        # Instance ID of the cloud asset instance.
         # 
-        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the instance ID of the cloud service asset.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query instance ID of the cloud asset instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The region ID of the cloud service asset instance.
+        # The region ID of the cloud asset instance.
         # 
-        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud service asset instance.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud asset instance.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The vendor of the cloud service asset.
+        # The vendor of the cloud asset.
         # 
-        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud service asset.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud asset.
         # 
         # This parameter is required.
         self.vendor = vendor

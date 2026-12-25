@@ -12,25 +12,26 @@ class DescribeBruteForceRecordsRequest(DaraModel):
         instance_id: str = None,
         page_size: int = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         status: int = None,
     ):
-        # The IP address that is blocked.
+        # The IP address blocked in defense against brute-force attacks.
         self.block_ip = block_ip
-        # The number of the page to return.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The ID of the server.
+        # The instance ID of the server to query.
         self.instance_id = instance_id
-        # The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page. We recommend that you do not leave this parameter empty.
+        # The maximum number of entries to return per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned. Specify a value for this parameter.
         self.page_size = page_size
         # The name or IP address of the server to query.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The status of the defense rule. Valid values:
-        # 
-        # *   **0**: invalid
-        # *   **1**: enabled
-        # *   **2**: failed
+        # The status of the defense rule against brute-force attacks. Valid values:
+        # - **0**: Invalid.
+        # - **1**: Enabled.
+        # - **2**: Failed.
         self.status = status
 
     def validate(self):
@@ -56,6 +57,9 @@ class DescribeBruteForceRecordsRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
@@ -80,6 +84,9 @@ class DescribeBruteForceRecordsRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

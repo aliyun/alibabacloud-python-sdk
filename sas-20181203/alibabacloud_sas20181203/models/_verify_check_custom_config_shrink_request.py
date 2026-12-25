@@ -25,10 +25,12 @@ class VerifyCheckCustomConfigShrinkRequest(DaraModel):
         self.custom_configs = custom_configs
         # The repair parameters supported by the repair feature of the check item.
         self.repair_configs = repair_configs
+        # The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The parameter validation type for Threat Detection Service. Valid values:
-        # - **REPAIR_CONFIG**: repair and custom parameter validation (default).
-        # - **CHECK_ITEM_CONFIG**: custom check item validation.
+        # - **REPAIR_CONFIG**: repair and custom parameter validation (default)
+        # - **CHECK_ITEM_CONFIG**: custom check item validation
         self.type = type
 
     def validate(self):
@@ -108,9 +110,9 @@ class VerifyCheckCustomConfigShrinkRequestRepairConfigs(DaraModel):
     ):
         # The ID of the repair flow corresponding to the repair operation.
         self.flow_id = flow_id
-        # The name of the repair parameter for the check item. The name is unique within the same check item.
+        # The name of the repair parameter for the check item. The name must be unique within the same check item.
         self.name = name
-        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
         self.operation = operation
         # The user-configured value string of the repair configuration item for the check item.
         self.value = value
@@ -160,9 +162,9 @@ class VerifyCheckCustomConfigShrinkRequestCustomConfigs(DaraModel):
         operation: str = None,
         value: str = None,
     ):
-        # The name of the custom configuration item for the check item. The name is unique within the same check item.
+        # The name of the custom configuration item for the check item. The name must be unique within the same check item.
         self.name = name
-        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
         self.operation = operation
         # The user-configured value string of the custom configuration item for the check item.
         self.value = value

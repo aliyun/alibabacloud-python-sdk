@@ -8,12 +8,16 @@ class DescribeBackupPolicyRequest(DaraModel):
     def __init__(
         self,
         id: int = None,
+        resource_directory_account_id: int = None,
     ):
         # The ID of the anti-ransomware backup policy.
         # >You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.id = id
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -26,12 +30,18 @@ class DescribeBackupPolicyRequest(DaraModel):
         if self.id is not None:
             result['Id'] = self.id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('Id') is not None:
             self.id = m.get('Id')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 
