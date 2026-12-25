@@ -14,11 +14,11 @@ class AiTryOnResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code. This parameter is not returned when the call is successful.
+        # The error code. This parameter is not returned if the call is successful.
         self.code = code
         # The returned result struct.
         self.data = data
-        # The error message. This parameter is not returned when the call is successful.
+        # The status message. If the call is successful, success is returned. If the call fails, the error message is returned.
         self.message = message
         # The request ID, which is used to identify a unique request.
         self.request_id = request_id
@@ -79,11 +79,11 @@ class AiTryOnResponseBodyData(DaraModel):
         image_width: str = None,
         usage_map: main_models.AiTryOnResponseBodyDataUsageMap = None,
     ):
-        # The actual height of the generated image.
+        # The actual height of the generated image in pixels.
         self.image_height = image_height
-        # The recognition result of a single image.
+        # The URL of the generated result image.
         self.image_url = image_url
-        # The actual width of the generated image.
+        # The actual width of the generated image in pixels.
         self.image_width = image_width
         # The usage field.
         self.usage_map = usage_map
@@ -136,7 +136,7 @@ class AiTryOnResponseBodyDataUsageMap(DaraModel):
     ):
         # The number of processed images.
         self.processed_image_count = processed_image_count
-        # The image resolution.
+        # The resolution of the processed image.
         self.resolution = resolution
 
     def validate(self):

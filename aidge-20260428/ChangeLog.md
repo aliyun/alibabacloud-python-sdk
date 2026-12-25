@@ -1,3 +1,32 @@
+2026-12-25 Version: 7.0.0
+- Support API ImageTranslationGenerativeAsync.
+- Support API ListingImagesGeneration.
+- Support API VacancyDetectionSync.
+- Update API AiTryOn: add request parameters Quality.
+- Update API EcomVideoRecreation: add request parameters Output.Subtitles.
+- Update API ImageRemovalPro: add request parameters Mode.
+- Update API ImageRemovalPro: add request parameters Prompt.
+- Update API ImageRemovalPro: update response parameters Body.Data.UsageMap' type has changed.
+- Update API ImageRemovalPro: update response parameters Body.Data.UsageMap' format has changed.
+- Update API ImageRemovalProAsync: add request parameters Mode.
+- Update API ImageRemovalProAsync: add request parameters Prompt.
+- Update API ImageTranslationPlus: add request parameters DomainHint.
+- Update API ImageTranslationPlus: add response parameters Body.Data.GenFiles.
+- Update API ImageTranslationPlus: add response parameters Body.Data.ResultList.
+- Update API ImageTranslationPlus: add response parameters Body.Data.UsageMap.
+- Update API ImageTranslationPlusAsync: add request parameters DomainHint.
+- Update API MerchandisePlacementDetectionPro: add request parameters RagId.
+- Update API MerchandisePlacementDetectionPro: add request parameters TopK.
+- Update API MerchandisePlacementDetectionPro: add response parameters Body.Data.Data.$.Bbox.
+- Update API MerchandisePlacementDetectionPro: add response parameters Body.Data.Data.$.Top1.
+- Update API MerchandisePlacementDetectionPro: add response parameters Body.Data.Data.$.Topk.
+- Update API MerchandisePlacementDetectionPro: delete response parameters Body.Data.Data.$.Bbox2d.
+- Update API MerchandisePlacementDetectionPro: delete response parameters Body.Data.Data.$.DetectedSkuName.
+- Update API VideoTranslation: add request parameters BizCode.
+- Update API VideoTranslation: add request parameters EnableLipSync.
+- Update API VideoTranslation: add request parameters EnhanceSpeechClarity.
+
+
 2026-11-30 Version: 6.1.1
 - Update API VideoGeneration: add request parameters Input.OrbitProfile.
 

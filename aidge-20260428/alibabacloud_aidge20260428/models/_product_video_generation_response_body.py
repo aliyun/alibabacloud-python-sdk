@@ -14,15 +14,10 @@ class ProductVideoGenerationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code.
         self.code = code
-        # The task acceptance result.
         self.data = data
-        # The returned message or failure description.
         self.message = message
-        # Id of the request
         self.request_id = request_id
-        # Indicates whether the call is successful.
         self.success = success
 
     def validate(self):
@@ -78,11 +73,8 @@ class ProductVideoGenerationResponseBodyData(DaraModel):
         status: str = None,
         task_id: str = None,
     ):
-        # The planning path written upon acceptance. Valid values: DIRECT (with script) and AUTO_PLAN (automatic planning).
         self.route = route
-        # The current status.
         self.status = status
-        # The task ID of this service.
         self.task_id = task_id
 
     def validate(self):

@@ -19,57 +19,66 @@ class GeneralImageGenerationShrinkRequest(DaraModel):
         scene: str = None,
         watermark: bool = None,
     ):
-        # The task type. Select the generation method. Valid values:   
-        # - text_to_image: Generates an image using only text descriptions.   
-        # - image_to_image: Generates or edits an image based on an existing image.
+        # The task type. Select the generation method.   
+        # text_to_image: Generate images using only text descriptions.   
+        # image_to_image: Generate or edit images based on existing images.
         # 
         # This parameter is required.
         self.job_type = job_type
-        # The generation mode. The lite mode is faster and more cost-effective. The plus mode produces finer image effects and supports more reference images.
+        # The generation mode. The lite mode is faster and more cost-effective. The plus mode provides finer image effects and supports more reference images.
         # 
         # This parameter is required.
         self.mode = mode
-        # The number of images generated per call. Valid values: 1 to 4. Default value: 1.
+        # The number of images generated per request. Valid values: 1 to 4. Default value: 1.
         self.n = n
-        # The specific operation for image generation or editing. Only one operation can be selected. Valid values:
-        # - For the general scenario:
-        #   - general_generate: General generation.
-        #   - outpaint: AI outpainting.
-        # - For the product_ecommerce scenario:
-        #   - scene_generate: Scene image generation.
-        #   - product_replace: Product replacement.
-        # - For the cloth_ecommerce scenario:
-        #   - model_generate: Model image generation.
-        # - For both the product_ecommerce and cloth_ecommerce scenarios:
-        #   - detail_generate: Detail image generation.
-        #   - selling_point_generate: Selling point image generation.
-        #   - scene_variation: Scene variation.
-        #   - subject_extract: Subject extraction.
-        #   - recolor: Recolor.
+        # The specific operation for image generation or editing. Only one operation can be selected. Valid values:   
+        # [general] scenario
+        # *   general_generate (General generation)
+        #     
+        # *   outpaint (AI outpainting)
+        #     
+        # [product_ecommerce] scenario
+        #     
+        # *   scene_generate (Scene image generation)
+        #     
+        # *   product_replace (Product replacement)
+        #     
+        # [cloth_ecommerce] scenario
+        #     
+        # *   model_generate (Model image generation)
+        #     
+        # [product_ecommerce] and [cloth_ecommerce] scenarios
+        #     
+        # *   detail_generate (Detail image generation)
+        #     
+        # *   selling_point_generate (Selling point image generation)
+        #     
+        # *   scene_variation (Scene variation)
+        #     
+        # *   subject_extract (Subject extraction)
+        #     
+        # *   recolor (Recolor)
         # 
         # This parameter is required.
         self.operation = operation
-        # The content of the image you want to generate. Enter only one prompt, up to 5,000 characters in length.
+        # The content of the image you want to generate. Enter only one prompt, up to 5,000 characters.
         # 
         # This parameter is required.
         self.prompt = prompt
-        # Specifies whether automatic optimization is enabled for the entered prompt. When enabled, image details are completed to make the generation effect closer to the description. Default value: true.
+        # Specifies whether automatic optimization is applied to the entered prompt. When enabled, image details are completed to make the generated effect closer to the description. Default value: true.
         self.prompt_extend = prompt_extend
         # The aspect ratio of the image. Valid values: 1:1, 2:3, 3:2, 4:3, 3:4, 16:9, and 9:16. Default value: 1:1.
         self.ratio = ratio
-        # The URLs of the reference images. Enter publicly accessible URLs.
-        # This parameter is used only when generating images from images. It is not supported for generating images from text.
-        # The number of images that can be uploaded varies by mode: up to 3 images in lite mode, and up to 9 images in plus mode.
+        # The URLs of the reference images. Enter publicly accessible links.
+        # Used only for image-to-image generation. Not supported for text-to-image generation.
+        # The number of images that can be uploaded varies by mode: up to 3 images in lite mode and up to 9 images in plus mode.
         self.reference_url_shrink = reference_url_shrink
         # The resolution of the output image. Valid values: 1K and 2K. Default value: 1K.
         self.resolution = resolution
-        # The scenario. Valid values:
-        # - general: General scenario.
-        # - product_ecommerce: General product scenario.
-        # - cloth_ecommerce: Apparel and accessories scenario.
-        # Only one scenario can be selected.
-        # - If the task type is text_to_image, only general is supported.
-        # - If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.
+        # The scenario. Scenarios are divided into general (general scenario), product_ecommerce (general product scenario), and cloth_ecommerce (apparel and accessories scenario). Only one scenario can be selected.
+        # *   If the task type is text_to_image, only general is supported.
+        #     
+        # *   If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.
         # 
         # This parameter is required.
         self.scene = scene

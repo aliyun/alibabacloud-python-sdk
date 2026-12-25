@@ -19,7 +19,7 @@ class ProductHotspotDetectionRequest(DaraModel):
         self.reference_image_urls = reference_image_urls
         # The unique business ID for the single-scene call.
         self.req_id = req_id
-        # The HTTPS OSS or CDN URL of the target image to be annotated with bounding boxes.
+        # The HTTPS OSS or CDN URL of the target image for bounding box detection.
         # 
         # This parameter is required.
         self.target_image_url = target_image_url

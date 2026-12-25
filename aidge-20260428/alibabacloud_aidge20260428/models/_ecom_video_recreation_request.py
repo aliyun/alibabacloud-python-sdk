@@ -13,11 +13,11 @@ class EcomVideoRecreationRequest(DaraModel):
         input: main_models.EcomVideoRecreationRequestInput = None,
         output: main_models.EcomVideoRecreationRequestOutput = None,
     ):
-        # The input parameters for video variation generation.
+        # The input parameters for video recreation.
         # 
         # This parameter is required.
         self.input = input
-        # The output specifications for the final video.
+        # The output specifications and subtitle configuration for the final video.
         self.output = output
 
     def validate(self):
@@ -57,16 +57,20 @@ class EcomVideoRecreationRequestOutput(DaraModel):
         duration: int = None,
         quality: str = None,
         ratio: str = None,
+        subtitles: main_models.EcomVideoRecreationRequestOutputSubtitles = None,
     ):
-        # The target duration in seconds. In `reference` mode, the input value is ignored and forced to -1, following the original video duration. In `rebuild` mode, you can pass an integer from 5 to 60, or -1 for automatic duration.
+        # The target duration in seconds. In reference mode, the input value is ignored and forced to -1, following the original video duration. In rebuild mode, you can pass an integer from 5 to 60 seconds, or pass -1 for automatic duration.
         self.duration = duration
-        # The output resolution. Default value: `720p`.
+        # The output resolution. Default value: 720p.
         self.quality = quality
-        # The output aspect ratio. Default value: `auto` (automatically matches the original video).
+        # The output aspect ratio. Default value: auto (automatically matches the original video).
         self.ratio = ratio
+        # The subtitle settings.
+        self.subtitles = subtitles
 
     def validate(self):
-        pass
+        if self.subtitles:
+            self.subtitles.validate()
 
     def to_map(self):
         result = dict()
@@ -82,6 +86,9 @@ class EcomVideoRecreationRequestOutput(DaraModel):
         if self.ratio is not None:
             result['Ratio'] = self.ratio
 
+        if self.subtitles is not None:
+            result['Subtitles'] = self.subtitles.to_map()
+
         return result
 
     def from_map(self, m: dict = None):
@@ -94,6 +101,38 @@ class EcomVideoRecreationRequestOutput(DaraModel):
 
         if m.get('Ratio') is not None:
             self.ratio = m.get('Ratio')
+
+        if m.get('Subtitles') is not None:
+            temp_model = main_models.EcomVideoRecreationRequestOutputSubtitles()
+            self.subtitles = temp_model.from_map(m.get('Subtitles'))
+
+        return self
+
+class EcomVideoRecreationRequestOutputSubtitles(DaraModel):
+    def __init__(
+        self,
+        enabled: bool = None,
+    ):
+        # Specifies whether to enable subtitles.
+        self.enabled = enabled
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.enabled is not None:
+            result['Enabled'] = self.enabled
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Enabled') is not None:
+            self.enabled = m.get('Enabled')
 
         return self
 
@@ -108,19 +147,20 @@ class EcomVideoRecreationRequestInput(DaraModel):
         recreate_mode: str = None,
         source_video_url: str = None,
     ):
-        # The description or supplementary constraints for the target character during character replacement. The length is 1 to 500 characters. This parameter is required if PersonReferenceImageUrls is not provided. Example: The target character is an adult male, retaining the original clothing and actions.
+        # The description or supplementary constraints for the target person during person replacement. Length: 1 to 500 characters. Required when PersonReferenceImageUrls is not provided.   
+        # Example: The target person is an adult male, retaining the original clothing and actions.
         self.change_description = change_description
-        # The replacement mode. Valid values: `product_replacement` (default) and `person_replacement`.
+        # The replacement mode. Valid values: product_replacement (default) and person_replacement.
         self.mode = mode
-        # The URLs of the reference images for the target character during character replacement. You can provide 1 to 5 images, which must be of the same character. Arrange them in the order of facial close-up, front, 45-degree angle, side, and back. Example: `["https://example.com/person.jpg"]`.
+        # The URLs of the reference images for the target person during person replacement. You can provide 1 to 5 images, which must be of the same person. We recommend arranging them in the order of facial close-up, front, 45-degree angle, side, and back.
         self.person_reference_image_urls = person_reference_image_urls
-        # Required for product replacement. The URLs of the target product images. You can upload 1 to 8 images for the same SKU. Provide images with clear main subjects, no occlusions, and clean backgrounds. Example: `["https://example.com/product.png"]`.
+        # Required for product replacement. The URL of the target product image. You can upload 1 to 8 images for the same SKU. If more than 8 images are passed, only the first 8 images are used. We recommend that the subject is clear, unoccluded, and has a clean background.
         self.product_image_urls = product_image_urls
-        # The target product information. Providing this parameter is recommended to improve voiceover accuracy.
+        # The target product information. We recommend that you fill in this field to improve voiceover accuracy.
         self.product_info = product_info
-        # The generation method. Default value: `reference`. Valid values: `reference` (directly references the original video) and `rebuild` (breaks down the original video before regenerating).
+        # The generation mode. Default value: reference. Valid values: reference (directly references the original video) and rebuild (deconstructs the original video before regenerating). The reference mode only supports input videos up to 60 seconds.
         self.recreate_mode = recreate_mode
-        # The HTTP(S) URL of the reference video. The duration ranges from 2 to 360 seconds. The URL must remain accessible during task execution. A validity period of at least 24 hours is recommended.
+        # The HTTP(S) URL of the reference video. The duration ranges from 2 to 360 seconds. The URL must remain accessible during task execution. We recommend a validity period of no less than 24 hours.
         # 
         # This parameter is required.
         self.source_video_url = source_video_url
@@ -190,11 +230,14 @@ class EcomVideoRecreationRequestInputProductInfo(DaraModel):
         detail: str = None,
         title: str = None,
     ):
-        # The product category. Example: Women\"s clothing/Sun-protective clothing.
+        # The product category.  
+        # Example: Women\"s clothing/Sun protection clothing
         self.category = category
-        # The actual product information, such as SKU, brand, color, material, size, specifications, logo, and usage instructions. This is used to constrain voiceover facts. Example: Pale yellow, cooling fabric, sun protection down to the back of the hand, UPF50+.
+        # The actual product information (such as SKU, brand, color, material, size, specifications, logo, and usage instructions), used to constrain voiceover facts.  
+        # Example: Pale yellow, cooling fabric, sun protection down to the back of the hand, UPF50+
         self.detail = detail
-        # Required for product replacement. The name of the target product to be replaced. Maximum length: 200 characters. Example: Pale yellow cooling sun-protective clothing.
+        # Required for product replacement. The name of the target product to be replaced. Maximum length: 200 characters.  
+        # Example: Pale yellow cooling sun protection clothing
         self.title = title
 
     def validate(self):

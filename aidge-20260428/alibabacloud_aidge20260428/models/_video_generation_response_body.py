@@ -81,7 +81,7 @@ class VideoGenerationResponseBodyData(DaraModel):
     ):
         # The downstream task ID.
         self.task_id = task_id
-        # The metering and usage information. For the camera_motion mode, ProcessedVideoDurationSeconds indicates the total duration of the actually generated video: 5 seconds when a single stream is successfully generated, and 10 seconds when both streams are successfully generated. It is not calculated based on the value of Output.Duration in the request.
+        # The metering and usage information. For the camera_motion mode, ProcessedVideoDurationSeconds indicates the total duration of the actually generated video: 5 seconds when a single route is successfully generated, and 10 seconds when both routes are successfully generated. It is not calculated based on the value of Output.Duration in the request.
         self.usage_map = usage_map
 
     def validate(self):

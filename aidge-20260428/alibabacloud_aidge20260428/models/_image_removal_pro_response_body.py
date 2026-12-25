@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import Dict
+from typing import Dict, Any
 
 from alibabacloud_aidge20260428 import models as main_models
 from darabonba.model import DaraModel
@@ -16,13 +16,13 @@ class ImageRemovalProResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code. This parameter is not returned when the call is successful.
+        # The status code, such as "success".
         self.code = code
-        # The result of Intelligent removal Pro.
+        # The Smart Erasure Pro result.
         self.data = data
         # The error message. This parameter is not returned when the call is successful.
         self.message = message
-        # Id of the request
+        # The request ID, which is used to identify a unique API call.
         self.request_id = request_id
         # Indicates whether the call is successful. Valid values:
         # - true: The call is successful.
@@ -80,13 +80,13 @@ class ImageRemovalProResponseBodyData(DaraModel):
         self,
         image_url: str = None,
         task_id: str = None,
-        usage_map: Dict[str, int] = None,
+        usage_map: Dict[str, Any] = None,
     ):
-        # The URL of the processed image. This parameter is returned in synchronous mode.
+        # The URL of the processed result image.
         self.image_url = image_url
-        # The ID of the asynchronous task. This parameter is returned in asynchronous mode and is used to query the task result.
+        # The asynchronous task ID, which is returned in asynchronous mode and used to query the task result.
         self.task_id = task_id
-        # The usage details. This parameter is returned in synchronous mode.
+        # The usage details, which are returned in synchronous mode.
         self.usage_map = usage_map
 
     def validate(self):

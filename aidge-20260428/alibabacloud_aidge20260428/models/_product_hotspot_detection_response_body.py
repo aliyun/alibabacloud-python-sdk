@@ -18,13 +18,13 @@ class ProductHotspotDetectionResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The product hot zone recognition results.
+        # The product hot zone recognition result.
         self.data = data
         # The error message.
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the call was successful.
+        # Indicates whether the call is successful.
         self.success = success
 
     def validate(self):
@@ -125,7 +125,7 @@ class ProductHotspotDetectionResponseBodyDataProducts(DaraModel):
         label: str = None,
         product_id: str = None,
     ):
-        # The detection boxes for product instances.
+        # The detection boxes of product instances.
         self.boxes = boxes
         # The product name.
         self.label = label

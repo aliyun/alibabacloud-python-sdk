@@ -130,16 +130,78 @@ class MerchandisePlacementDetectionProResponseBodyData(DaraModel):
 class MerchandisePlacementDetectionProResponseBodyDataData(DaraModel):
     def __init__(
         self,
-        bbox_2d: List[int] = None,
-        detected_sku_name: str = None,
+        bbox: List[float] = None,
         idx: int = None,
+        top_1: main_models.MerchandisePlacementDetectionProResponseBodyDataDataTop1 = None,
+        topk: List[main_models.MerchandisePlacementDetectionProResponseBodyDataDataTopk] = None,
     ):
-        # The normalized bounding box coordinates in the [x1,y1,x2,y2] format. Valid values: 0 to 1000.
-        self.bbox_2d = bbox_2d
-        # The recognized product name. If the name cannot be determined, the value is unknown.
-        self.detected_sku_name = detected_sku_name
+        self.bbox = bbox
         # The index of the bounding box, starting from 1.
         self.idx = idx
+        self.top_1 = top_1
+        self.topk = topk
+
+    def validate(self):
+        if self.top_1:
+            self.top_1.validate()
+        if self.topk:
+            for v1 in self.topk:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.bbox is not None:
+            result['Bbox'] = self.bbox
+
+        if self.idx is not None:
+            result['Idx'] = self.idx
+
+        if self.top_1 is not None:
+            result['Top1'] = self.top_1.to_map()
+
+        result['Topk'] = []
+        if self.topk is not None:
+            for k1 in self.topk:
+                result['Topk'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Bbox') is not None:
+            self.bbox = m.get('Bbox')
+
+        if m.get('Idx') is not None:
+            self.idx = m.get('Idx')
+
+        if m.get('Top1') is not None:
+            temp_model = main_models.MerchandisePlacementDetectionProResponseBodyDataDataTop1()
+            self.top_1 = temp_model.from_map(m.get('Top1'))
+
+        self.topk = []
+        if m.get('Topk') is not None:
+            for k1 in m.get('Topk'):
+                temp_model = main_models.MerchandisePlacementDetectionProResponseBodyDataDataTopk()
+                self.topk.append(temp_model.from_map(k1))
+
+        return self
+
+class MerchandisePlacementDetectionProResponseBodyDataDataTopk(DaraModel):
+    def __init__(
+        self,
+        rank: int = None,
+        score: float = None,
+        sku_id: str = None,
+        sku_name: str = None,
+    ):
+        self.rank = rank
+        self.score = score
+        self.sku_id = sku_id
+        self.sku_name = sku_name
 
     def validate(self):
         pass
@@ -149,27 +211,76 @@ class MerchandisePlacementDetectionProResponseBodyDataData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
-        if self.bbox_2d is not None:
-            result['Bbox2d'] = self.bbox_2d
+        if self.rank is not None:
+            result['Rank'] = self.rank
 
-        if self.detected_sku_name is not None:
-            result['DetectedSkuName'] = self.detected_sku_name
+        if self.score is not None:
+            result['Score'] = self.score
 
-        if self.idx is not None:
-            result['Idx'] = self.idx
+        if self.sku_id is not None:
+            result['SkuId'] = self.sku_id
+
+        if self.sku_name is not None:
+            result['SkuName'] = self.sku_name
 
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
-        if m.get('Bbox2d') is not None:
-            self.bbox_2d = m.get('Bbox2d')
+        if m.get('Rank') is not None:
+            self.rank = m.get('Rank')
 
-        if m.get('DetectedSkuName') is not None:
-            self.detected_sku_name = m.get('DetectedSkuName')
+        if m.get('Score') is not None:
+            self.score = m.get('Score')
 
-        if m.get('Idx') is not None:
-            self.idx = m.get('Idx')
+        if m.get('SkuId') is not None:
+            self.sku_id = m.get('SkuId')
+
+        if m.get('SkuName') is not None:
+            self.sku_name = m.get('SkuName')
+
+        return self
+
+class MerchandisePlacementDetectionProResponseBodyDataDataTop1(DaraModel):
+    def __init__(
+        self,
+        score: float = None,
+        sku_id: str = None,
+        sku_name: str = None,
+    ):
+        self.score = score
+        self.sku_id = sku_id
+        self.sku_name = sku_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.score is not None:
+            result['Score'] = self.score
+
+        if self.sku_id is not None:
+            result['SkuId'] = self.sku_id
+
+        if self.sku_name is not None:
+            result['SkuName'] = self.sku_name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Score') is not None:
+            self.score = m.get('Score')
+
+        if m.get('SkuId') is not None:
+            self.sku_id = m.get('SkuId')
+
+        if m.get('SkuName') is not None:
+            self.sku_name = m.get('SkuName')
 
         return self
 

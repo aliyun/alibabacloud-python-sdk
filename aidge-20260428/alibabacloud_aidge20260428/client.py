@@ -146,6 +146,8 @@ class Client(OpenApiClient):
             query['ModelTemplateUrl'] = request.model_template_url
         if not DaraCore.is_null(request.pose_template_url):
             query['PoseTemplateUrl'] = request.pose_template_url
+        if not DaraCore.is_null(request.quality):
+            query['Quality'] = request.quality
         if not DaraCore.is_null(request.ratio):
             query['Ratio'] = request.ratio
         if not DaraCore.is_null(request.resolution):
@@ -190,6 +192,8 @@ class Client(OpenApiClient):
             query['ModelTemplateUrl'] = request.model_template_url
         if not DaraCore.is_null(request.pose_template_url):
             query['PoseTemplateUrl'] = request.pose_template_url
+        if not DaraCore.is_null(request.quality):
+            query['Quality'] = request.quality
         if not DaraCore.is_null(request.ratio):
             query['Ratio'] = request.ratio
         if not DaraCore.is_null(request.resolution):
@@ -1862,6 +1866,10 @@ class Client(OpenApiClient):
             query['Async'] = request.async_
         if not DaraCore.is_null(request.image_url):
             query['ImageUrl'] = request.image_url
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -1892,6 +1900,10 @@ class Client(OpenApiClient):
             query['Async'] = request.async_
         if not DaraCore.is_null(request.image_url):
             query['ImageUrl'] = request.image_url
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -1936,6 +1948,10 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.image_url):
             query['ImageUrl'] = request.image_url
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -1966,6 +1982,10 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.image_url):
             query['ImageUrl'] = request.image_url
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -2231,6 +2251,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.image_remove_async_with_options_async(request, runtime)
 
+    def image_translation_generative_async_with_options(
+        self,
+        request: main_models.ImageTranslationGenerativeAsyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ImageTranslationGenerativeAsyncResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.domain_hint):
+            query['DomainHint'] = request.domain_hint
+        if not DaraCore.is_null(request.glossary):
+            query['Glossary'] = request.glossary
+        if not DaraCore.is_null(request.image_url):
+            query['ImageUrl'] = request.image_url
+        if not DaraCore.is_null(request.including_product_area):
+            query['IncludingProductArea'] = request.including_product_area
+        if not DaraCore.is_null(request.source_language):
+            query['SourceLanguage'] = request.source_language
+        if not DaraCore.is_null(request.target_language):
+            query['TargetLanguage'] = request.target_language
+        if not DaraCore.is_null(request.translating_brand_in_the_product):
+            query['TranslatingBrandInTheProduct'] = request.translating_brand_in_the_product
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ImageTranslationGenerativeAsync',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ImageTranslationGenerativeAsyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def image_translation_generative_async_with_options_async(
+        self,
+        request: main_models.ImageTranslationGenerativeAsyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ImageTranslationGenerativeAsyncResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.domain_hint):
+            query['DomainHint'] = request.domain_hint
+        if not DaraCore.is_null(request.glossary):
+            query['Glossary'] = request.glossary
+        if not DaraCore.is_null(request.image_url):
+            query['ImageUrl'] = request.image_url
+        if not DaraCore.is_null(request.including_product_area):
+            query['IncludingProductArea'] = request.including_product_area
+        if not DaraCore.is_null(request.source_language):
+            query['SourceLanguage'] = request.source_language
+        if not DaraCore.is_null(request.target_language):
+            query['TargetLanguage'] = request.target_language
+        if not DaraCore.is_null(request.translating_brand_in_the_product):
+            query['TranslatingBrandInTheProduct'] = request.translating_brand_in_the_product
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ImageTranslationGenerativeAsync',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ImageTranslationGenerativeAsyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def image_translation_generative_async(
+        self,
+        request: main_models.ImageTranslationGenerativeAsyncRequest,
+    ) -> main_models.ImageTranslationGenerativeAsyncResponse:
+        runtime = RuntimeOptions()
+        return self.image_translation_generative_async_with_options(request, runtime)
+
+    async def image_translation_generative_async_async(
+        self,
+        request: main_models.ImageTranslationGenerativeAsyncRequest,
+    ) -> main_models.ImageTranslationGenerativeAsyncResponse:
+        runtime = RuntimeOptions()
+        return await self.image_translation_generative_async_with_options_async(request, runtime)
+
     def image_translation_plus_with_options(
         self,
         request: main_models.ImageTranslationPlusRequest,
@@ -2238,6 +2352,8 @@ class Client(OpenApiClient):
     ) -> main_models.ImageTranslationPlusResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.domain_hint):
+            body['DomainHint'] = request.domain_hint
         if not DaraCore.is_null(request.glossary):
             body['Glossary'] = request.glossary
         if not DaraCore.is_null(request.image_url):
@@ -2278,6 +2394,8 @@ class Client(OpenApiClient):
     ) -> main_models.ImageTranslationPlusResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.domain_hint):
+            body['DomainHint'] = request.domain_hint
         if not DaraCore.is_null(request.glossary):
             body['Glossary'] = request.glossary
         if not DaraCore.is_null(request.image_url):
@@ -2334,6 +2452,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.domain_hint):
+            query['DomainHint'] = request.domain_hint
         if not DaraCore.is_null(request.glossary):
             query['Glossary'] = request.glossary
         if not DaraCore.is_null(request.image_url):
@@ -2376,6 +2496,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.domain_hint):
+            query['DomainHint'] = request.domain_hint
         if not DaraCore.is_null(request.glossary):
             query['Glossary'] = request.glossary
         if not DaraCore.is_null(request.image_url):
@@ -2959,6 +3081,128 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.language_detect_with_options_async(request, runtime)
 
+    def listing_images_generation_with_options(
+        self,
+        tmp_req: main_models.ListingImagesGenerationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListingImagesGenerationResponse:
+        tmp_req.validate()
+        request = main_models.ListingImagesGenerationShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.image_url):
+            request.image_url_shrink = Utils.array_to_string_with_specified_style(tmp_req.image_url, 'ImageUrl', 'json')
+        if not DaraCore.is_null(tmp_req.reference_image_url):
+            request.reference_image_url_shrink = Utils.array_to_string_with_specified_style(tmp_req.reference_image_url, 'ReferenceImageUrl', 'json')
+        query = {}
+        if not DaraCore.is_null(request.first_image_white_background):
+            query['FirstImageWhiteBackground'] = request.first_image_white_background
+        if not DaraCore.is_null(request.image_url_shrink):
+            query['ImageUrl'] = request.image_url_shrink
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.product_description):
+            query['ProductDescription'] = request.product_description
+        if not DaraCore.is_null(request.product_title):
+            query['ProductTitle'] = request.product_title
+        if not DaraCore.is_null(request.ratio):
+            query['Ratio'] = request.ratio
+        if not DaraCore.is_null(request.reference_image_url_shrink):
+            query['ReferenceImageUrl'] = request.reference_image_url_shrink
+        if not DaraCore.is_null(request.requested_image_count):
+            query['RequestedImageCount'] = request.requested_image_count
+        if not DaraCore.is_null(request.resolution):
+            query['Resolution'] = request.resolution
+        if not DaraCore.is_null(request.suite_type):
+            query['SuiteType'] = request.suite_type
+        if not DaraCore.is_null(request.target_language):
+            query['TargetLanguage'] = request.target_language
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListingImagesGeneration',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListingImagesGenerationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def listing_images_generation_with_options_async(
+        self,
+        tmp_req: main_models.ListingImagesGenerationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListingImagesGenerationResponse:
+        tmp_req.validate()
+        request = main_models.ListingImagesGenerationShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.image_url):
+            request.image_url_shrink = Utils.array_to_string_with_specified_style(tmp_req.image_url, 'ImageUrl', 'json')
+        if not DaraCore.is_null(tmp_req.reference_image_url):
+            request.reference_image_url_shrink = Utils.array_to_string_with_specified_style(tmp_req.reference_image_url, 'ReferenceImageUrl', 'json')
+        query = {}
+        if not DaraCore.is_null(request.first_image_white_background):
+            query['FirstImageWhiteBackground'] = request.first_image_white_background
+        if not DaraCore.is_null(request.image_url_shrink):
+            query['ImageUrl'] = request.image_url_shrink
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.product_description):
+            query['ProductDescription'] = request.product_description
+        if not DaraCore.is_null(request.product_title):
+            query['ProductTitle'] = request.product_title
+        if not DaraCore.is_null(request.ratio):
+            query['Ratio'] = request.ratio
+        if not DaraCore.is_null(request.reference_image_url_shrink):
+            query['ReferenceImageUrl'] = request.reference_image_url_shrink
+        if not DaraCore.is_null(request.requested_image_count):
+            query['RequestedImageCount'] = request.requested_image_count
+        if not DaraCore.is_null(request.resolution):
+            query['Resolution'] = request.resolution
+        if not DaraCore.is_null(request.suite_type):
+            query['SuiteType'] = request.suite_type
+        if not DaraCore.is_null(request.target_language):
+            query['TargetLanguage'] = request.target_language
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListingImagesGeneration',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListingImagesGenerationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def listing_images_generation(
+        self,
+        request: main_models.ListingImagesGenerationRequest,
+    ) -> main_models.ListingImagesGenerationResponse:
+        runtime = RuntimeOptions()
+        return self.listing_images_generation_with_options(request, runtime)
+
+    async def listing_images_generation_async(
+        self,
+        request: main_models.ListingImagesGenerationRequest,
+    ) -> main_models.ListingImagesGenerationResponse:
+        runtime = RuntimeOptions()
+        return await self.listing_images_generation_with_options_async(request, runtime)
+
     def material_inspection_with_options(
         self,
         request: main_models.MaterialInspectionRequest,
@@ -3210,8 +3454,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.image_url):
             query['ImageUrl'] = request.image_url
+        if not DaraCore.is_null(request.rag_id):
+            query['RagId'] = request.rag_id
         if not DaraCore.is_null(request.rule):
             query['Rule'] = request.rule
+        if not DaraCore.is_null(request.top_k):
+            query['TopK'] = request.top_k
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -3242,8 +3490,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.image_url):
             query['ImageUrl'] = request.image_url
+        if not DaraCore.is_null(request.rag_id):
+            query['RagId'] = request.rag_id
         if not DaraCore.is_null(request.rule):
             query['Rule'] = request.rule
+        if not DaraCore.is_null(request.top_k):
+            query['TopK'] = request.top_k
         if not DaraCore.is_null(request.type):
             query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
@@ -5093,6 +5345,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.vacancy_detection_with_options_async(request, runtime)
 
+    def vacancy_detection_sync_with_options(
+        self,
+        request: main_models.VacancyDetectionSyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.VacancyDetectionSyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.image):
+            body['Image'] = request.image
+        if not DaraCore.is_null(request.type):
+            body['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'VacancyDetectionSync',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.VacancyDetectionSyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def vacancy_detection_sync_with_options_async(
+        self,
+        request: main_models.VacancyDetectionSyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.VacancyDetectionSyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.image):
+            body['Image'] = request.image
+        if not DaraCore.is_null(request.type):
+            body['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'VacancyDetectionSync',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.VacancyDetectionSyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def vacancy_detection_sync(
+        self,
+        request: main_models.VacancyDetectionSyncRequest,
+    ) -> main_models.VacancyDetectionSyncResponse:
+        runtime = RuntimeOptions()
+        return self.vacancy_detection_sync_with_options(request, runtime)
+
+    async def vacancy_detection_sync_async(
+        self,
+        request: main_models.VacancyDetectionSyncRequest,
+    ) -> main_models.VacancyDetectionSyncResponse:
+        runtime = RuntimeOptions()
+        return await self.vacancy_detection_sync_with_options_async(request, runtime)
+
     def video_generation_with_options(
         self,
         tmp_req: main_models.VideoGenerationRequest,
@@ -5198,6 +5524,12 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.capabilities):
             request.capabilities_shrink = Utils.array_to_string_with_specified_style(tmp_req.capabilities, 'Capabilities', 'json')
         query = {}
+        if not DaraCore.is_null(request.biz_code):
+            query['BizCode'] = request.biz_code
+        if not DaraCore.is_null(request.enable_lip_sync):
+            query['EnableLipSync'] = request.enable_lip_sync
+        if not DaraCore.is_null(request.enhance_speech_clarity):
+            query['EnhanceSpeechClarity'] = request.enhance_speech_clarity
         if not DaraCore.is_null(request.erase_only):
             query['EraseOnly'] = request.erase_only
         if not DaraCore.is_null(request.remove_logo):
@@ -5246,6 +5578,12 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.capabilities):
             request.capabilities_shrink = Utils.array_to_string_with_specified_style(tmp_req.capabilities, 'Capabilities', 'json')
         query = {}
+        if not DaraCore.is_null(request.biz_code):
+            query['BizCode'] = request.biz_code
+        if not DaraCore.is_null(request.enable_lip_sync):
+            query['EnableLipSync'] = request.enable_lip_sync
+        if not DaraCore.is_null(request.enhance_speech_clarity):
+            query['EnhanceSpeechClarity'] = request.enhance_speech_clarity
         if not DaraCore.is_null(request.erase_only):
             query['EraseOnly'] = request.erase_only
         if not DaraCore.is_null(request.remove_logo):

@@ -82,6 +82,9 @@ from ._image_remove_async_request import ImageRemoveAsyncRequest
 from ._image_remove_async_shrink_request import ImageRemoveAsyncShrinkRequest
 from ._image_remove_async_response_body import ImageRemoveAsyncResponseBody
 from ._image_remove_async_response import ImageRemoveAsyncResponse
+from ._image_translation_generative_async_request import ImageTranslationGenerativeAsyncRequest
+from ._image_translation_generative_async_response_body import ImageTranslationGenerativeAsyncResponseBody
+from ._image_translation_generative_async_response import ImageTranslationGenerativeAsyncResponse
 from ._image_translation_plus_request import ImageTranslationPlusRequest
 from ._image_translation_plus_response_body import ImageTranslationPlusResponseBody
 from ._image_translation_plus_response import ImageTranslationPlusResponse
@@ -106,6 +109,10 @@ from ._image_upscale_response import ImageUpscaleResponse
 from ._language_detect_request import LanguageDetectRequest
 from ._language_detect_response_body import LanguageDetectResponseBody
 from ._language_detect_response import LanguageDetectResponse
+from ._listing_images_generation_request import ListingImagesGenerationRequest
+from ._listing_images_generation_shrink_request import ListingImagesGenerationShrinkRequest
+from ._listing_images_generation_response_body import ListingImagesGenerationResponseBody
+from ._listing_images_generation_response import ListingImagesGenerationResponse
 from ._material_inspection_request import MaterialInspectionRequest
 from ._material_inspection_response_body import MaterialInspectionResponseBody
 from ._material_inspection_response import MaterialInspectionResponse
@@ -194,6 +201,9 @@ from ._update_display_knowledge_response import UpdateDisplayKnowledgeResponse
 from ._vacancy_detection_request import VacancyDetectionRequest
 from ._vacancy_detection_response_body import VacancyDetectionResponseBody
 from ._vacancy_detection_response import VacancyDetectionResponse
+from ._vacancy_detection_sync_request import VacancyDetectionSyncRequest
+from ._vacancy_detection_sync_response_body import VacancyDetectionSyncResponseBody
+from ._vacancy_detection_sync_response import VacancyDetectionSyncResponse
 from ._video_generation_request import VideoGenerationRequest
 from ._video_generation_shrink_request import VideoGenerationShrinkRequest
 from ._video_generation_response_body import VideoGenerationResponseBody
@@ -231,6 +241,7 @@ from ._didui_area_deduction_pro_response_body import DiduiAreaDeductionProRespon
 from ._document_translate_response_body import DocumentTranslateResponseBodyData
 from ._ecom_video_recreation_request import EcomVideoRecreationRequestInputProductInfo
 from ._ecom_video_recreation_request import EcomVideoRecreationRequestInput
+from ._ecom_video_recreation_request import EcomVideoRecreationRequestOutputSubtitles
 from ._ecom_video_recreation_request import EcomVideoRecreationRequestOutput
 from ._ecom_video_recreation_response_body import EcomVideoRecreationResponseBodyData
 from ._general_image_generation_response_body import GeneralImageGenerationResponseBodyData
@@ -246,6 +257,11 @@ from ._image_removal_pro_response_body import ImageRemovalProResponseBodyData
 from ._image_removal_pro_async_response_body import ImageRemovalProAsyncResponseBodyData
 from ._image_remove_response_body import ImageRemoveResponseBodyData
 from ._image_remove_async_response_body import ImageRemoveAsyncResponseBodyData
+from ._image_translation_generative_async_response_body import ImageTranslationGenerativeAsyncResponseBodyData
+from ._image_translation_plus_response_body import ImageTranslationPlusResponseBodyDataGenFilesResultList
+from ._image_translation_plus_response_body import ImageTranslationPlusResponseBodyDataGenFiles
+from ._image_translation_plus_response_body import ImageTranslationPlusResponseBodyDataResultList
+from ._image_translation_plus_response_body import ImageTranslationPlusResponseBodyDataUsageMap
 from ._image_translation_plus_response_body import ImageTranslationPlusResponseBodyData
 from ._image_translation_plus_async_response_body import ImageTranslationPlusAsyncResponseBodyData
 from ._image_translation_pro_response_body import ImageTranslationProResponseBodyDataGenFilesEditInfoGoodsRects
@@ -271,6 +287,7 @@ from ._image_upscale_response_body import ImageUpscaleResponseBodyDataData
 from ._image_upscale_response_body import ImageUpscaleResponseBodyDataUsageMap
 from ._image_upscale_response_body import ImageUpscaleResponseBodyData
 from ._language_detect_response_body import LanguageDetectResponseBodyData
+from ._listing_images_generation_response_body import ListingImagesGenerationResponseBodyData
 from ._material_inspection_response_body import MaterialInspectionResponseBodyDataResultSteps
 from ._material_inspection_response_body import MaterialInspectionResponseBodyDataResult
 from ._material_inspection_response_body import MaterialInspectionResponseBodyData
@@ -284,6 +301,8 @@ from ._merchandise_placement_detection_lite_response_body import MerchandisePlac
 from ._merchandise_placement_detection_lite_response_body import MerchandisePlacementDetectionLiteResponseBodyDataResultProducts
 from ._merchandise_placement_detection_lite_response_body import MerchandisePlacementDetectionLiteResponseBodyDataResult
 from ._merchandise_placement_detection_lite_response_body import MerchandisePlacementDetectionLiteResponseBodyData
+from ._merchandise_placement_detection_pro_response_body import MerchandisePlacementDetectionProResponseBodyDataDataTop1
+from ._merchandise_placement_detection_pro_response_body import MerchandisePlacementDetectionProResponseBodyDataDataTopk
 from ._merchandise_placement_detection_pro_response_body import MerchandisePlacementDetectionProResponseBodyDataData
 from ._merchandise_placement_detection_pro_response_body import MerchandisePlacementDetectionProResponseBodyData
 from ._merchandise_price_tag_detection_response_body import MerchandisePriceTagDetectionResponseBodyDataResultGroundingRegions
@@ -334,6 +353,7 @@ from ._update_display_knowledge_request import UpdateDisplayKnowledgeRequestReco
 from ._update_display_knowledge_response_body import UpdateDisplayKnowledgeResponseBodyDataResults
 from ._update_display_knowledge_response_body import UpdateDisplayKnowledgeResponseBodyData
 from ._vacancy_detection_response_body import VacancyDetectionResponseBodyData
+from ._vacancy_detection_sync_response_body import VacancyDetectionSyncResponseBodyData
 from ._video_generation_request import VideoGenerationRequestInputAssetBindings
 from ._video_generation_request import VideoGenerationRequestInput
 from ._video_generation_request import VideoGenerationRequestIntent
@@ -424,6 +444,9 @@ __all__ = [
     ImageRemoveAsyncShrinkRequest,
     ImageRemoveAsyncResponseBody,
     ImageRemoveAsyncResponse,
+    ImageTranslationGenerativeAsyncRequest,
+    ImageTranslationGenerativeAsyncResponseBody,
+    ImageTranslationGenerativeAsyncResponse,
     ImageTranslationPlusRequest,
     ImageTranslationPlusResponseBody,
     ImageTranslationPlusResponse,
@@ -448,6 +471,10 @@ __all__ = [
     LanguageDetectRequest,
     LanguageDetectResponseBody,
     LanguageDetectResponse,
+    ListingImagesGenerationRequest,
+    ListingImagesGenerationShrinkRequest,
+    ListingImagesGenerationResponseBody,
+    ListingImagesGenerationResponse,
     MaterialInspectionRequest,
     MaterialInspectionResponseBody,
     MaterialInspectionResponse,
@@ -536,6 +563,9 @@ __all__ = [
     VacancyDetectionRequest,
     VacancyDetectionResponseBody,
     VacancyDetectionResponse,
+    VacancyDetectionSyncRequest,
+    VacancyDetectionSyncResponseBody,
+    VacancyDetectionSyncResponse,
     VideoGenerationRequest,
     VideoGenerationShrinkRequest,
     VideoGenerationResponseBody,
@@ -573,6 +603,7 @@ __all__ = [
     DocumentTranslateResponseBodyData,
     EcomVideoRecreationRequestInputProductInfo,
     EcomVideoRecreationRequestInput,
+    EcomVideoRecreationRequestOutputSubtitles,
     EcomVideoRecreationRequestOutput,
     EcomVideoRecreationResponseBodyData,
     GeneralImageGenerationResponseBodyData,
@@ -588,6 +619,11 @@ __all__ = [
     ImageRemovalProAsyncResponseBodyData,
     ImageRemoveResponseBodyData,
     ImageRemoveAsyncResponseBodyData,
+    ImageTranslationGenerativeAsyncResponseBodyData,
+    ImageTranslationPlusResponseBodyDataGenFilesResultList,
+    ImageTranslationPlusResponseBodyDataGenFiles,
+    ImageTranslationPlusResponseBodyDataResultList,
+    ImageTranslationPlusResponseBodyDataUsageMap,
     ImageTranslationPlusResponseBodyData,
     ImageTranslationPlusAsyncResponseBodyData,
     ImageTranslationProResponseBodyDataGenFilesEditInfoGoodsRects,
@@ -613,6 +649,7 @@ __all__ = [
     ImageUpscaleResponseBodyDataUsageMap,
     ImageUpscaleResponseBodyData,
     LanguageDetectResponseBodyData,
+    ListingImagesGenerationResponseBodyData,
     MaterialInspectionResponseBodyDataResultSteps,
     MaterialInspectionResponseBodyDataResult,
     MaterialInspectionResponseBodyData,
@@ -626,6 +663,8 @@ __all__ = [
     MerchandisePlacementDetectionLiteResponseBodyDataResultProducts,
     MerchandisePlacementDetectionLiteResponseBodyDataResult,
     MerchandisePlacementDetectionLiteResponseBodyData,
+    MerchandisePlacementDetectionProResponseBodyDataDataTop1,
+    MerchandisePlacementDetectionProResponseBodyDataDataTopk,
     MerchandisePlacementDetectionProResponseBodyDataData,
     MerchandisePlacementDetectionProResponseBodyData,
     MerchandisePriceTagDetectionResponseBodyDataResultGroundingRegions,
@@ -676,6 +715,7 @@ __all__ = [
     UpdateDisplayKnowledgeResponseBodyDataResults,
     UpdateDisplayKnowledgeResponseBodyData,
     VacancyDetectionResponseBodyData,
+    VacancyDetectionSyncResponseBodyData,
     VideoGenerationRequestInputAssetBindings,
     VideoGenerationRequestInput,
     VideoGenerationRequestIntent,
