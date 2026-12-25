@@ -64,6 +64,7 @@ class DescribeBaseSystemRulesResponseBody(DaraModel):
 class DescribeBaseSystemRulesResponseBodyRules(DaraModel):
     def __init__(
         self,
+        category: str = None,
         cve_id: str = None,
         description: str = None,
         detect_type: str = None,
@@ -74,6 +75,10 @@ class DescribeBaseSystemRulesResponseBodyRules(DaraModel):
         rule_status: int = None,
         update_time: int = None,
     ):
+        # The system rule category. Valid values:
+        # - **request** (default): Inbound rules.
+        # - **full_transaction**: Bidirectional rules.
+        self.category = category
         # The CVE ID of the vulnerability associated with the system rule.
         self.cve_id = cve_id
         # The description of the rule.
@@ -138,6 +143,9 @@ class DescribeBaseSystemRulesResponseBodyRules(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.category is not None:
+            result['Category'] = self.category
+
         if self.cve_id is not None:
             result['CveId'] = self.cve_id
 
@@ -169,6 +177,9 @@ class DescribeBaseSystemRulesResponseBodyRules(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('Category') is not None:
+            self.category = m.get('Category')
+
         if m.get('CveId') is not None:
             self.cve_id = m.get('CveId')
 

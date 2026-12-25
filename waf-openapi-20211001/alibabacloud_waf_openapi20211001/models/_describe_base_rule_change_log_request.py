@@ -7,6 +7,7 @@ from darabonba.model import DaraModel
 class DescribeBaseRuleChangeLogRequest(DaraModel):
     def __init__(
         self,
+        category: str = None,
         instance_id: str = None,
         lang: str = None,
         page_number: int = None,
@@ -14,6 +15,10 @@ class DescribeBaseRuleChangeLogRequest(DaraModel):
         region_id: str = None,
         resource_manager_resource_group_id: str = None,
     ):
+        # The system rule category. Valid values:
+        # - **request** (default): inbound rules
+        # - **full_transaction**: bidirectional rules
+        self.category = category
         # The ID of the WAF instance.
         # 
         # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -46,6 +51,9 @@ class DescribeBaseRuleChangeLogRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.category is not None:
+            result['Category'] = self.category
+
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
@@ -68,6 +76,9 @@ class DescribeBaseRuleChangeLogRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('Category') is not None:
+            self.category = m.get('Category')
+
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')
 

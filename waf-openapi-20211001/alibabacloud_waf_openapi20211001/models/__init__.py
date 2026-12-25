@@ -420,6 +420,9 @@ from ._describe_instance_response import DescribeInstanceResponse
 from ._describe_ip_abroad_country_infos_request import DescribeIpAbroadCountryInfosRequest
 from ._describe_ip_abroad_country_infos_response_body import DescribeIpAbroadCountryInfosResponseBody
 from ._describe_ip_abroad_country_infos_response import DescribeIpAbroadCountryInfosResponse
+from ._describe_log_auto_scale_policy_request import DescribeLogAutoScalePolicyRequest
+from ._describe_log_auto_scale_policy_response_body import DescribeLogAutoScalePolicyResponseBody
+from ._describe_log_auto_scale_policy_response import DescribeLogAutoScalePolicyResponse
 from ._describe_log_delivery_config_request import DescribeLogDeliveryConfigRequest
 from ._describe_log_delivery_config_response_body import DescribeLogDeliveryConfigResponseBody
 from ._describe_log_delivery_config_response import DescribeLogDeliveryConfigResponse
@@ -725,6 +728,9 @@ from ._modify_hybrid_cloud_sdk_pullin_status_response import ModifyHybridCloudSd
 from ._modify_hybrid_cloud_server_request import ModifyHybridCloudServerRequest
 from ._modify_hybrid_cloud_server_response_body import ModifyHybridCloudServerResponseBody
 from ._modify_hybrid_cloud_server_response import ModifyHybridCloudServerResponse
+from ._modify_log_auto_scale_policy_request import ModifyLogAutoScalePolicyRequest
+from ._modify_log_auto_scale_policy_response_body import ModifyLogAutoScalePolicyResponseBody
+from ._modify_log_auto_scale_policy_response import ModifyLogAutoScalePolicyResponse
 from ._modify_log_delivery_config_request import ModifyLogDeliveryConfigRequest
 from ._modify_log_delivery_config_response_body import ModifyLogDeliveryConfigResponseBody
 from ._modify_log_delivery_config_response import ModifyLogDeliveryConfigResponse
@@ -1436,6 +1442,9 @@ __all__ = [
     DescribeIpAbroadCountryInfosRequest,
     DescribeIpAbroadCountryInfosResponseBody,
     DescribeIpAbroadCountryInfosResponse,
+    DescribeLogAutoScalePolicyRequest,
+    DescribeLogAutoScalePolicyResponseBody,
+    DescribeLogAutoScalePolicyResponse,
     DescribeLogDeliveryConfigRequest,
     DescribeLogDeliveryConfigResponseBody,
     DescribeLogDeliveryConfigResponse,
@@ -1741,6 +1750,9 @@ __all__ = [
     ModifyHybridCloudServerRequest,
     ModifyHybridCloudServerResponseBody,
     ModifyHybridCloudServerResponse,
+    ModifyLogAutoScalePolicyRequest,
+    ModifyLogAutoScalePolicyResponseBody,
+    ModifyLogAutoScalePolicyResponse,
     ModifyLogDeliveryConfigRequest,
     ModifyLogDeliveryConfigResponseBody,
     ModifyLogDeliveryConfigResponse,

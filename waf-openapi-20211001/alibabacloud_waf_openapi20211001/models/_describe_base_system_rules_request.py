@@ -9,6 +9,7 @@ from darabonba.model import DaraModel
 class DescribeBaseSystemRulesRequest(DaraModel):
     def __init__(
         self,
+        category: str = None,
         detect_type: str = None,
         instance_id: str = None,
         lang: str = None,
@@ -24,6 +25,10 @@ class DescribeBaseSystemRulesRequest(DaraModel):
         rule_status: int = None,
         template_id: int = None,
     ):
+        # The system rule category. Valid values:
+        # - **request** (default): Inbound rules.
+        # - **full_transaction**: Bidirectional rules.
+        self.category = category
         # The detection module. Valid values:
         # - **sqli**: SQL injection.
         # - **xss**: cross-site scripting (XSS).
@@ -113,6 +118,9 @@ class DescribeBaseSystemRulesRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.category is not None:
+            result['Category'] = self.category
+
         if self.detect_type is not None:
             result['DetectType'] = self.detect_type
 
@@ -159,6 +167,9 @@ class DescribeBaseSystemRulesRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('Category') is not None:
+            self.category = m.get('Category')
+
         if m.get('DetectType') is not None:
             self.detect_type = m.get('DetectType')
 

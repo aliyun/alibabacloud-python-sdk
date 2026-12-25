@@ -1,3 +1,11 @@
+2026-12-25 Version: 7.11.0
+- Support API DescribeLogAutoScalePolicy.
+- Support API ModifyLogAutoScalePolicy.
+- Update API DescribeBaseRuleChangeLog: add request parameters Category.
+- Update API DescribeBaseSystemRules: add request parameters Category.
+- Update API DescribeBaseSystemRules: add response parameters Body.Rules.$.Category.
+
+
 2026-12-22 Version: 7.10.5
 - Update API CreateCloudResource: add request parameters DryRun.
 - Update API CreateDefenseResource: add request parameters DryRun.

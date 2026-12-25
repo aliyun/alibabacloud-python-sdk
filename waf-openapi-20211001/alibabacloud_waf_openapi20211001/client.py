@@ -7063,6 +7063,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeBaseRuleChangeLogResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.category):
+            query['Category'] = request.category
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.lang):
@@ -7101,6 +7103,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeBaseRuleChangeLogResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.category):
+            query['Category'] = request.category
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.lang):
@@ -7153,6 +7157,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeBaseSystemRulesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.category):
+            query['Category'] = request.category
         if not DaraCore.is_null(request.detect_type):
             query['DetectType'] = request.detect_type
         if not DaraCore.is_null(request.instance_id):
@@ -7207,6 +7213,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeBaseSystemRulesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.category):
+            query['Category'] = request.category
         if not DaraCore.is_null(request.detect_type):
             query['DetectType'] = request.detect_type
         if not DaraCore.is_null(request.instance_id):
@@ -12791,6 +12799,84 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeIpAbroadCountryInfosResponse:
         runtime = RuntimeOptions()
         return await self.describe_ip_abroad_country_infos_with_options_async(request, runtime)
+
+    def describe_log_auto_scale_policy_with_options(
+        self,
+        request: main_models.DescribeLogAutoScalePolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeLogAutoScalePolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_manager_resource_group_id):
+            query['ResourceManagerResourceGroupId'] = request.resource_manager_resource_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeLogAutoScalePolicy',
+            version = '2021-10-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeLogAutoScalePolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_log_auto_scale_policy_with_options_async(
+        self,
+        request: main_models.DescribeLogAutoScalePolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeLogAutoScalePolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_manager_resource_group_id):
+            query['ResourceManagerResourceGroupId'] = request.resource_manager_resource_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeLogAutoScalePolicy',
+            version = '2021-10-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeLogAutoScalePolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_log_auto_scale_policy(
+        self,
+        request: main_models.DescribeLogAutoScalePolicyRequest,
+    ) -> main_models.DescribeLogAutoScalePolicyResponse:
+        runtime = RuntimeOptions()
+        return self.describe_log_auto_scale_policy_with_options(request, runtime)
+
+    async def describe_log_auto_scale_policy_async(
+        self,
+        request: main_models.DescribeLogAutoScalePolicyRequest,
+    ) -> main_models.DescribeLogAutoScalePolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_log_auto_scale_policy_with_options_async(request, runtime)
 
     def describe_log_delivery_config_with_options(
         self,
@@ -21913,6 +21999,100 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyHybridCloudServerResponse:
         runtime = RuntimeOptions()
         return await self.modify_hybrid_cloud_server_with_options_async(request, runtime)
+
+    def modify_log_auto_scale_policy_with_options(
+        self,
+        request: main_models.ModifyLogAutoScalePolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyLogAutoScalePolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.expand_enabled):
+            query['ExpandEnabled'] = request.expand_enabled
+        if not DaraCore.is_null(request.expand_max_capacity_tb):
+            query['ExpandMaxCapacityTB'] = request.expand_max_capacity_tb
+        if not DaraCore.is_null(request.expand_step_tb):
+            query['ExpandStepTB'] = request.expand_step_tb
+        if not DaraCore.is_null(request.expand_threshold_percent):
+            query['ExpandThresholdPercent'] = request.expand_threshold_percent
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_manager_resource_group_id):
+            query['ResourceManagerResourceGroupId'] = request.resource_manager_resource_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyLogAutoScalePolicy',
+            version = '2021-10-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyLogAutoScalePolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_log_auto_scale_policy_with_options_async(
+        self,
+        request: main_models.ModifyLogAutoScalePolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyLogAutoScalePolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.expand_enabled):
+            query['ExpandEnabled'] = request.expand_enabled
+        if not DaraCore.is_null(request.expand_max_capacity_tb):
+            query['ExpandMaxCapacityTB'] = request.expand_max_capacity_tb
+        if not DaraCore.is_null(request.expand_step_tb):
+            query['ExpandStepTB'] = request.expand_step_tb
+        if not DaraCore.is_null(request.expand_threshold_percent):
+            query['ExpandThresholdPercent'] = request.expand_threshold_percent
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_manager_resource_group_id):
+            query['ResourceManagerResourceGroupId'] = request.resource_manager_resource_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyLogAutoScalePolicy',
+            version = '2021-10-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyLogAutoScalePolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_log_auto_scale_policy(
+        self,
+        request: main_models.ModifyLogAutoScalePolicyRequest,
+    ) -> main_models.ModifyLogAutoScalePolicyResponse:
+        runtime = RuntimeOptions()
+        return self.modify_log_auto_scale_policy_with_options(request, runtime)
+
+    async def modify_log_auto_scale_policy_async(
+        self,
+        request: main_models.ModifyLogAutoScalePolicyRequest,
+    ) -> main_models.ModifyLogAutoScalePolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_log_auto_scale_policy_with_options_async(request, runtime)
 
     def modify_log_delivery_config_with_options(
         self,
