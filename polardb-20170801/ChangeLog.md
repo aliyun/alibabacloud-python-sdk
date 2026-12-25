@@ -1,3 +1,27 @@
+2026-12-25 Version: 9.8.4
+- Update API CreateKnowledgeBase: add request parameters Administrators.
+- Update API CreateKnowledgeBase: add request parameters EmbeddingDimension.
+- Update API CreateKnowledgeBase: add request parameters EmbeddingModel.
+- Update API CreateKnowledgeBase: add request parameters IndexMode.
+- Update API CreateKnowledgeBase: add request parameters RerankModel.
+- Update API CreateKnowledgeBase: add request parameters ShardingStrategyConfig.
+- Update API CreateKnowledgeBase: add request parameters StagingEnabled.
+- Update API DescribeKnowledgeBaseAttribute: add response parameters Body.Administrators.
+- Update API DescribeKnowledgeBaseAttribute: add response parameters Body.EmbeddingDimension.
+- Update API DescribeKnowledgeBaseAttribute: add response parameters Body.EmbeddingModel.
+- Update API DescribeKnowledgeBaseAttribute: add response parameters Body.IndexMode.
+- Update API DescribeKnowledgeBaseAttribute: add response parameters Body.InheritSpaceStrategy.
+- Update API DescribeKnowledgeBaseAttribute: add response parameters Body.RerankModel.
+- Update API DescribeKnowledgeBaseAttribute: add response parameters Body.ShardingStrategyConfig.
+- Update API DescribeKnowledgeBaseAttribute: add response parameters Body.StagingEnabled.
+- Update API UpdateKnowledgeBase: add request parameters Administrators.
+- Update API UpdateKnowledgeBase: add request parameters InheritSpaceStrategy.
+- Update API UpdateKnowledgeBase: add request parameters ShardingStrategyConfig.
+- Update API UpdateKnowledgeBase: add request parameters StagingEnabled.
+- Update API UpdateKnowledgeSpace: add request parameters EmbeddingDimension.
+- Update API UpdateKnowledgeSpace: add request parameters EmbeddingModel.
+
+
 2026-12-22 Version: 9.8.3
 - Update API DescribeApikeyAttribute: add response parameters Body.Items.$.Consumer.BudgetLimit.
 - Update API DescribeApikeyAttribute: add response parameters Body.Items.$.Consumer.BudgetRemaining.

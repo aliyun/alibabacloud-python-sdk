@@ -11,6 +11,8 @@ class UpdateKnowledgeSpaceRequest(DaraModel):
     def __init__(
         self,
         description: str = None,
+        embedding_dimension: int = None,
+        embedding_model: str = None,
         knowledge_space_id: str = None,
         llmmodel: str = None,
         name: str = None,
@@ -20,6 +22,10 @@ class UpdateKnowledgeSpaceRequest(DaraModel):
     ):
         # The description of the knowledge space. The description can be up to 512 characters in length.
         self.description = description
+        # The new vector dimensions. If only the vector dimensions are modified, the current embedding model is retained.
+        self.embedding_dimension = embedding_dimension
+        # The name of the new embedding model for the knowledge base. If omitted, the current model is retained. Changing this value triggers a rebuild of the affected vector indexes.
+        self.embedding_model = embedding_model
         # The unique identifier of the knowledge space.
         # 
         # This parameter is required.
@@ -34,7 +40,7 @@ class UpdateKnowledgeSpaceRequest(DaraModel):
         self.region_id = region_id
         # The name of the reranking model.
         self.rerank_model = rerank_model
-        # The default chunking strategy configuration for the knowledge space. Simple strategies and composite strategies matched by content type are supported.
+        # The default chunking strategy configuration for the knowledge base. If omitted, the existing chunking strategy is retained. Supports simple strategies and composite strategies matched by content type.
         self.sharding_strategy_config = sharding_strategy_config
 
     def validate(self):
@@ -48,6 +54,12 @@ class UpdateKnowledgeSpaceRequest(DaraModel):
             result = _map
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.embedding_dimension is not None:
+            result['EmbeddingDimension'] = self.embedding_dimension
+
+        if self.embedding_model is not None:
+            result['EmbeddingModel'] = self.embedding_model
 
         if self.knowledge_space_id is not None:
             result['KnowledgeSpaceId'] = self.knowledge_space_id
@@ -73,6 +85,12 @@ class UpdateKnowledgeSpaceRequest(DaraModel):
         m = m or dict()
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('EmbeddingDimension') is not None:
+            self.embedding_dimension = m.get('EmbeddingDimension')
+
+        if m.get('EmbeddingModel') is not None:
+            self.embedding_model = m.get('EmbeddingModel')
 
         if m.get('KnowledgeSpaceId') is not None:
             self.knowledge_space_id = m.get('KnowledgeSpaceId')
@@ -101,9 +119,9 @@ class UpdateKnowledgeSpaceRequestShardingStrategyConfig(DaraModel):
         default_strategy: main_models.UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategy = None,
         rules: List[main_models.UpdateKnowledgeSpaceRequestShardingStrategyConfigRules] = None,
     ):
-        # The default chunking strategy. This strategy is used when no rules are matched.
+        # The default chunking strategy. Required when ShardingStrategyConfig is specified. This strategy is used when no rules are matched.
         self.default_strategy = default_strategy
-        # The list of override rules matched in sequence. Currently, a maximum of one exact match rule with ContentType set to table is supported.
+        # The list of optional override rules. Currently, a maximum of one rule is supported. Each rule must specify both Match and Strategy.
         self.rules = rules
 
     def validate(self):
@@ -149,9 +167,9 @@ class UpdateKnowledgeSpaceRequestShardingStrategyConfigRules(DaraModel):
         match: main_models.UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesMatch = None,
         strategy: main_models.UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesStrategy = None,
     ):
-        # The match conditions of the rule. Currently, only exact match for table content by content type is supported.
+        # The match condition for the rule. Required when a rule is specified. Matches table content by exact match on content type.
         self.match = match
-        # The chunking strategy used after a successful match.
+        # The chunking strategy for the rule. Required when a rule is specified. This strategy is used after a successful match.
         self.strategy = strategy
 
     def validate(self):
@@ -191,9 +209,9 @@ class UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesStrategy(DaraModel):
         parameters: main_models.UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesStrategyParameters = None,
         type: str = None,
     ):
-        # The chunking strategy parameters for the override rule. MaxTokens takes effect only when Type is set to hybrid. MarkdownTables supports auto, on, or off.
+        # The chunking strategy parameters for the override rule. MaxTokens can be specified only when Type is set to hybrid. MarkdownTables supports auto, on, or off.
         self.parameters = parameters
-        # The type of the chunking strategy used after a rule is matched. Valid values: hybrid and hierarchical.
+        # The type of the chunking strategy for the rule. Required when Strategy is specified. Valid values: hybrid or hierarchical.
         self.type = type
 
     def validate(self):
@@ -266,7 +284,7 @@ class UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesMatch(DaraModel):
         self,
         content_type: str = None,
     ):
-        # The content type. Currently, only table is supported.
+        # The content type. Required when Match is specified. Currently, only table is supported.
         self.content_type = content_type
 
     def validate(self):
@@ -295,9 +313,9 @@ class UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategy(DaraModel
         parameters: main_models.UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategyParameters = None,
         type: str = None,
     ):
-        # The parameters of the default chunking strategy. MaxTokens and MergePeers take effect only when Type is set to hybrid.
+        # The parameters for the default chunking strategy. MaxTokens and MergePeers can be specified only when Type is set to hybrid.
         self.parameters = parameters
-        # The type of the default chunking strategy. Valid values: hybrid and hierarchical.
+        # The type of the default chunking strategy. Required when DefaultStrategy is specified. Valid values: hybrid or hierarchical.
         self.type = type
 
     def validate(self):

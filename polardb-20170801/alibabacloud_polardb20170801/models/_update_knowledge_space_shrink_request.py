@@ -8,6 +8,8 @@ class UpdateKnowledgeSpaceShrinkRequest(DaraModel):
     def __init__(
         self,
         description: str = None,
+        embedding_dimension: int = None,
+        embedding_model: str = None,
         knowledge_space_id: str = None,
         llmmodel: str = None,
         name: str = None,
@@ -17,6 +19,10 @@ class UpdateKnowledgeSpaceShrinkRequest(DaraModel):
     ):
         # The description of the knowledge space. The description can be up to 512 characters in length.
         self.description = description
+        # The new vector dimensions. If only the vector dimensions are modified, the current embedding model is retained.
+        self.embedding_dimension = embedding_dimension
+        # The name of the new embedding model for the knowledge base. If omitted, the current model is retained. Changing this value triggers a rebuild of the affected vector indexes.
+        self.embedding_model = embedding_model
         # The unique identifier of the knowledge space.
         # 
         # This parameter is required.
@@ -31,7 +37,7 @@ class UpdateKnowledgeSpaceShrinkRequest(DaraModel):
         self.region_id = region_id
         # The name of the reranking model.
         self.rerank_model = rerank_model
-        # The default chunking strategy configuration for the knowledge space. Simple strategies and composite strategies matched by content type are supported.
+        # The default chunking strategy configuration for the knowledge base. If omitted, the existing chunking strategy is retained. Supports simple strategies and composite strategies matched by content type.
         self.sharding_strategy_config_shrink = sharding_strategy_config_shrink
 
     def validate(self):
@@ -44,6 +50,12 @@ class UpdateKnowledgeSpaceShrinkRequest(DaraModel):
             result = _map
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.embedding_dimension is not None:
+            result['EmbeddingDimension'] = self.embedding_dimension
+
+        if self.embedding_model is not None:
+            result['EmbeddingModel'] = self.embedding_model
 
         if self.knowledge_space_id is not None:
             result['KnowledgeSpaceId'] = self.knowledge_space_id
@@ -69,6 +81,12 @@ class UpdateKnowledgeSpaceShrinkRequest(DaraModel):
         m = m or dict()
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('EmbeddingDimension') is not None:
+            self.embedding_dimension = m.get('EmbeddingDimension')
+
+        if m.get('EmbeddingModel') is not None:
+            self.embedding_model = m.get('EmbeddingModel')
 
         if m.get('KnowledgeSpaceId') is not None:
             self.knowledge_space_id = m.get('KnowledgeSpaceId')

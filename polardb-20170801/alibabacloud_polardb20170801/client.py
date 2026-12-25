@@ -8157,13 +8157,25 @@ class Client(OpenApiClient):
 
     def create_knowledge_base_with_options(
         self,
-        request: main_models.CreateKnowledgeBaseRequest,
+        tmp_req: main_models.CreateKnowledgeBaseRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateKnowledgeBaseResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateKnowledgeBaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.sharding_strategy_config):
+            request.sharding_strategy_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.sharding_strategy_config, 'ShardingStrategyConfig', 'json')
         query = {}
+        if not DaraCore.is_null(request.administrators):
+            query['Administrators'] = request.administrators
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.embedding_dimension):
+            query['EmbeddingDimension'] = request.embedding_dimension
+        if not DaraCore.is_null(request.embedding_model):
+            query['EmbeddingModel'] = request.embedding_model
+        if not DaraCore.is_null(request.index_mode):
+            query['IndexMode'] = request.index_mode
         if not DaraCore.is_null(request.knowledge_base_type):
             query['KnowledgeBaseType'] = request.knowledge_base_type
         if not DaraCore.is_null(request.knowledge_space_id):
@@ -8172,10 +8184,16 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.rerank_model):
+            query['RerankModel'] = request.rerank_model
         if not DaraCore.is_null(request.search_mode):
             query['SearchMode'] = request.search_mode
+        if not DaraCore.is_null(request.sharding_strategy_config_shrink):
+            query['ShardingStrategyConfig'] = request.sharding_strategy_config_shrink
         if not DaraCore.is_null(request.source_delete_sync_enabled):
             query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
+        if not DaraCore.is_null(request.staging_enabled):
+            query['StagingEnabled'] = request.staging_enabled
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -8197,13 +8215,25 @@ class Client(OpenApiClient):
 
     async def create_knowledge_base_with_options_async(
         self,
-        request: main_models.CreateKnowledgeBaseRequest,
+        tmp_req: main_models.CreateKnowledgeBaseRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateKnowledgeBaseResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateKnowledgeBaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.sharding_strategy_config):
+            request.sharding_strategy_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.sharding_strategy_config, 'ShardingStrategyConfig', 'json')
         query = {}
+        if not DaraCore.is_null(request.administrators):
+            query['Administrators'] = request.administrators
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.embedding_dimension):
+            query['EmbeddingDimension'] = request.embedding_dimension
+        if not DaraCore.is_null(request.embedding_model):
+            query['EmbeddingModel'] = request.embedding_model
+        if not DaraCore.is_null(request.index_mode):
+            query['IndexMode'] = request.index_mode
         if not DaraCore.is_null(request.knowledge_base_type):
             query['KnowledgeBaseType'] = request.knowledge_base_type
         if not DaraCore.is_null(request.knowledge_space_id):
@@ -8212,10 +8242,16 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.rerank_model):
+            query['RerankModel'] = request.rerank_model
         if not DaraCore.is_null(request.search_mode):
             query['SearchMode'] = request.search_mode
+        if not DaraCore.is_null(request.sharding_strategy_config_shrink):
+            query['ShardingStrategyConfig'] = request.sharding_strategy_config_shrink
         if not DaraCore.is_null(request.source_delete_sync_enabled):
             query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
+        if not DaraCore.is_null(request.staging_enabled):
+            query['StagingEnabled'] = request.staging_enabled
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52399,13 +52435,21 @@ class Client(OpenApiClient):
 
     def update_knowledge_base_with_options(
         self,
-        request: main_models.UpdateKnowledgeBaseRequest,
+        tmp_req: main_models.UpdateKnowledgeBaseRequest,
         runtime: RuntimeOptions,
     ) -> main_models.UpdateKnowledgeBaseResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.UpdateKnowledgeBaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.sharding_strategy_config):
+            request.sharding_strategy_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.sharding_strategy_config, 'ShardingStrategyConfig', 'json')
         query = {}
+        if not DaraCore.is_null(request.administrators):
+            query['Administrators'] = request.administrators
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.inherit_space_strategy):
+            query['InheritSpaceStrategy'] = request.inherit_space_strategy
         if not DaraCore.is_null(request.knowledge_base_id):
             query['KnowledgeBaseId'] = request.knowledge_base_id
         if not DaraCore.is_null(request.name):
@@ -52414,8 +52458,12 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.search_mode):
             query['SearchMode'] = request.search_mode
+        if not DaraCore.is_null(request.sharding_strategy_config_shrink):
+            query['ShardingStrategyConfig'] = request.sharding_strategy_config_shrink
         if not DaraCore.is_null(request.source_delete_sync_enabled):
             query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
+        if not DaraCore.is_null(request.staging_enabled):
+            query['StagingEnabled'] = request.staging_enabled
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52437,13 +52485,21 @@ class Client(OpenApiClient):
 
     async def update_knowledge_base_with_options_async(
         self,
-        request: main_models.UpdateKnowledgeBaseRequest,
+        tmp_req: main_models.UpdateKnowledgeBaseRequest,
         runtime: RuntimeOptions,
     ) -> main_models.UpdateKnowledgeBaseResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.UpdateKnowledgeBaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.sharding_strategy_config):
+            request.sharding_strategy_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.sharding_strategy_config, 'ShardingStrategyConfig', 'json')
         query = {}
+        if not DaraCore.is_null(request.administrators):
+            query['Administrators'] = request.administrators
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.inherit_space_strategy):
+            query['InheritSpaceStrategy'] = request.inherit_space_strategy
         if not DaraCore.is_null(request.knowledge_base_id):
             query['KnowledgeBaseId'] = request.knowledge_base_id
         if not DaraCore.is_null(request.name):
@@ -52452,8 +52508,12 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.search_mode):
             query['SearchMode'] = request.search_mode
+        if not DaraCore.is_null(request.sharding_strategy_config_shrink):
+            query['ShardingStrategyConfig'] = request.sharding_strategy_config_shrink
         if not DaraCore.is_null(request.source_delete_sync_enabled):
             query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
+        if not DaraCore.is_null(request.staging_enabled):
+            query['StagingEnabled'] = request.staging_enabled
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -52594,6 +52654,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.embedding_dimension):
+            query['EmbeddingDimension'] = request.embedding_dimension
+        if not DaraCore.is_null(request.embedding_model):
+            query['EmbeddingModel'] = request.embedding_model
         if not DaraCore.is_null(request.knowledge_space_id):
             query['KnowledgeSpaceId'] = request.knowledge_space_id
         if not DaraCore.is_null(request.llmmodel):
@@ -52638,6 +52702,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.embedding_dimension):
+            query['EmbeddingDimension'] = request.embedding_dimension
+        if not DaraCore.is_null(request.embedding_model):
+            query['EmbeddingModel'] = request.embedding_model
         if not DaraCore.is_null(request.knowledge_space_id):
             query['KnowledgeSpaceId'] = request.knowledge_space_id
         if not DaraCore.is_null(request.llmmodel):
