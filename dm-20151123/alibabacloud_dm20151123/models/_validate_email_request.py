@@ -7,11 +7,14 @@ from darabonba.model import DaraModel
 class ValidateEmailRequest(DaraModel):
     def __init__(
         self,
+        async_on_rate_limit: bool = None,
         check_graylist: bool = None,
         email: str = None,
         probe_type: str = None,
         timeout: int = None,
     ):
+        # Specifies whether to allow requests to be transferred to an asynchronous queue for delayed processing when the IP pool rate limit is reached.
+        self.async_on_rate_limit = async_on_rate_limit
         # Specifies whether to check the graylist. Default value: false. The result is asynchronously notified through EventBridge.
         self.check_graylist = check_graylist
         # The email address to be validated.
@@ -34,6 +37,9 @@ class ValidateEmailRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.async_on_rate_limit is not None:
+            result['AsyncOnRateLimit'] = self.async_on_rate_limit
+
         if self.check_graylist is not None:
             result['CheckGraylist'] = self.check_graylist
 
@@ -50,6 +56,9 @@ class ValidateEmailRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AsyncOnRateLimit') is not None:
+            self.async_on_rate_limit = m.get('AsyncOnRateLimit')
+
         if m.get('CheckGraylist') is not None:
             self.check_graylist = m.get('CheckGraylist')
 

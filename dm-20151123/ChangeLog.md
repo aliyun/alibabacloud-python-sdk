@@ -1,3 +1,8 @@
+2026-12-25 Version: 1.11.3
+- Update API ValidateEmail: add request parameters AsyncOnRateLimit.
+- Update API ValidateEmail: add response parameters Body.IsAsync.
+
+
 2026-12-04 Version: 1.11.2
 - Generated python 2015-11-23 for Dm.
 

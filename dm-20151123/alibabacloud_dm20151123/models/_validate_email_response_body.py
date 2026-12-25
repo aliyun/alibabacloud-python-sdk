@@ -8,6 +8,7 @@ class ValidateEmailResponseBody(DaraModel):
     def __init__(
         self,
         domain_part: str = None,
+        is_async: bool = None,
         is_free_mail: bool = None,
         local_part: str = None,
         provider: str = None,
@@ -17,6 +18,8 @@ class ValidateEmailResponseBody(DaraModel):
     ):
         # The domain part of the email address parsed through syntax validation. The value is converted to lowercase.
         self.domain_part = domain_part
+        # Indicates whether the request has been transferred to the server-side asynchronous processing workflow.
+        self.is_async = is_async
         # Indicates whether the address is a free email address.
         self.is_free_mail = is_free_mail
         # The local part of the email address parsed through syntax validation. The value is converted to lowercase and the plus sign part is removed.
@@ -45,6 +48,9 @@ class ValidateEmailResponseBody(DaraModel):
         if self.domain_part is not None:
             result['DomainPart'] = self.domain_part
 
+        if self.is_async is not None:
+            result['IsAsync'] = self.is_async
+
         if self.is_free_mail is not None:
             result['IsFreeMail'] = self.is_free_mail
 
@@ -69,6 +75,9 @@ class ValidateEmailResponseBody(DaraModel):
         m = m or dict()
         if m.get('DomainPart') is not None:
             self.domain_part = m.get('DomainPart')
+
+        if m.get('IsAsync') is not None:
+            self.is_async = m.get('IsAsync')
 
         if m.get('IsFreeMail') is not None:
             self.is_free_mail = m.get('IsFreeMail')

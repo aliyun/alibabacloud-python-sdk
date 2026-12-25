@@ -7453,6 +7453,8 @@ class Client(OpenApiClient):
     ) -> main_models.ValidateEmailResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.async_on_rate_limit):
+            query['AsyncOnRateLimit'] = request.async_on_rate_limit
         if not DaraCore.is_null(request.check_graylist):
             query['CheckGraylist'] = request.check_graylist
         if not DaraCore.is_null(request.email):
@@ -7487,6 +7489,8 @@ class Client(OpenApiClient):
     ) -> main_models.ValidateEmailResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.async_on_rate_limit):
+            query['AsyncOnRateLimit'] = request.async_on_rate_limit
         if not DaraCore.is_null(request.check_graylist):
             query['CheckGraylist'] = request.check_graylist
         if not DaraCore.is_null(request.email):
