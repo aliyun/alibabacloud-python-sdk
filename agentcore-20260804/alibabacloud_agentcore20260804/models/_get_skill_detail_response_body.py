@@ -74,6 +74,7 @@ class GetSkillDetailResponseBodyData(DaraModel):
         self.biz_tags = biz_tags
         # The description.
         self.description = description
+        # The display name of the skill. This value is null if not configured.
         self.display_name = display_name
         # The total number of downloads.
         self.download_count = download_count

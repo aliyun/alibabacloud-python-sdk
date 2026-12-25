@@ -8513,6 +8513,94 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_chunk_with_options_async(workspace_id, knowledge_base_id, asset_id, chunk_seq, request, headers, runtime)
 
+    def get_chunk_media_url_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.GetChunkMediaUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetChunkMediaUrlResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.media_token):
+            query['mediaToken'] = request.media_token
+        if not DaraCore.is_null(request.media_variant):
+            query['mediaVariant'] = request.media_variant
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetChunkMediaUrl',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/chunks/media-url',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetChunkMediaUrlResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_chunk_media_url_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.GetChunkMediaUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetChunkMediaUrlResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.media_token):
+            query['mediaToken'] = request.media_token
+        if not DaraCore.is_null(request.media_variant):
+            query['mediaVariant'] = request.media_variant
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetChunkMediaUrl',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/chunks/media-url',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetChunkMediaUrlResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_chunk_media_url(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.GetChunkMediaUrlRequest,
+    ) -> main_models.GetChunkMediaUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_chunk_media_url_with_options(workspace_id, knowledge_base_id, request, headers, runtime)
+
+    async def get_chunk_media_url_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.GetChunkMediaUrlRequest,
+    ) -> main_models.GetChunkMediaUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_chunk_media_url_with_options_async(workspace_id, knowledge_base_id, request, headers, runtime)
+
     def get_credential_with_options(
         self,
         workspace_id: str,
@@ -12145,6 +12233,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.asset_id):
             query['assetId'] = request.asset_id
+        if not DaraCore.is_null(request.chunk_type):
+            query['chunkType'] = request.chunk_type
         if not DaraCore.is_null(request.enabled):
             query['enabled'] = request.enabled
         if not DaraCore.is_null(request.keyword):
@@ -12185,6 +12275,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.asset_id):
             query['assetId'] = request.asset_id
+        if not DaraCore.is_null(request.chunk_type):
+            query['chunkType'] = request.chunk_type
         if not DaraCore.is_null(request.enabled):
             query['enabled'] = request.enabled
         if not DaraCore.is_null(request.keyword):

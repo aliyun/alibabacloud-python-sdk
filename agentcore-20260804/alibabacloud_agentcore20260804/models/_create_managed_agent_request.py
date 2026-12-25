@@ -1899,11 +1899,15 @@ class CreateManagedAgentRequestBodyContextConfigurationBindings(DaraModel):
 class CreateManagedAgentRequestBodyAgenticFsMounts(DaraModel):
     def __init__(
         self,
+        access_point_id: str = None,
+        file_system_id: str = None,
         mount_path: str = None,
         path: str = None,
         read_only: bool = None,
         server: str = None,
     ):
+        self.access_point_id = access_point_id
+        self.file_system_id = file_system_id
         # The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
         self.mount_path = mount_path
         # The existing non-empty relative directory under the access point. This parameter is required for each mount item and validated by the backend. Root directories, absolute paths, and parent directory segments are not allowed.
@@ -1921,6 +1925,12 @@ class CreateManagedAgentRequestBodyAgenticFsMounts(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.access_point_id is not None:
+            result['accessPointId'] = self.access_point_id
+
+        if self.file_system_id is not None:
+            result['fileSystemId'] = self.file_system_id
+
         if self.mount_path is not None:
             result['mountPath'] = self.mount_path
 
@@ -1937,6 +1947,12 @@ class CreateManagedAgentRequestBodyAgenticFsMounts(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('accessPointId') is not None:
+            self.access_point_id = m.get('accessPointId')
+
+        if m.get('fileSystemId') is not None:
+            self.file_system_id = m.get('fileSystemId')
+
         if m.get('mountPath') is not None:
             self.mount_path = m.get('mountPath')
 

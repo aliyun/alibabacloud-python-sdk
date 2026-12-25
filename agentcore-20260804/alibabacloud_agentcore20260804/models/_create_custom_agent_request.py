@@ -13,9 +13,9 @@ class CreateCustomAgentRequest(DaraModel):
         body: main_models.CreateCustomAgentRequestBody = None,
         client_token: str = None,
     ):
-        # The JSON configuration of the custom code or image agent. You must provide `name`, `artifact`, `roleArn`, and `runtime`.
+        # The JSON configuration of the custom code or image agent. You must specify name, artifact, roleArn, and runtime.
         self.body = body
-        # The idempotency token passed as a query parameter. This parameter is required when explicitly submitting customImage or container.type=custom. It is optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token for different parameters will be rejected.
+        # The idempotency token passed as a query parameter. Required when explicitly submitting customImage or container.type=custom. Optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token with different parameters will be rejected.
         self.client_token = client_token
 
     def validate(self):
@@ -73,23 +73,23 @@ class CreateCustomAgentRequestBody(DaraModel):
         self.access_mode = access_mode
         # The user access scope.
         self.access_scope = access_scope
-        # The NAS storage mount configuration. Currently supports the AgenticFS type, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list. The total number of items combined with `ossMounts` cannot exceed 10. If omitted or set to [] during creation, no mounts exist. If omitted during an update, the original value is retained. If set to [], the list is cleared. Null is not accepted.
+        # The NAS storage mount configuration. Currently supports the AgenticFS type, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list. The total number of items with ossMounts cannot exceed 10. If omitted or set to [] during creation, no mounts exist. If omitted during an update, the original value is retained. If set to [], the list is cleared. Null is not accepted.
         self.agentic_fs_mounts = agentic_fs_mounts
-        # The deployment artifact configuration. You must specify the service listening port and choose either code or container as the deployment method.
+        # The deployment artifact configuration. You must specify the service listening port in the port parameter and choose either code or container as the deployment method.
         # 
         # This parameter is required.
         self.artifact = artifact
-        # The custom image source. This parameter is required when artifact.container.type is set to custom. Omit this parameter for other sources.
+        # The custom image source. This parameter is required when artifact.container.type is set to custom and can be omitted for other sources.
         self.custom_image = custom_image
-        # Optional. For applicable runtime forms, submit the complete policy in the same request when creating the default endpoint. You must include the master switch, basic upper and lower limits, and the complete `dynamicPolicy`. For explicit watermarks, you must also specify `minIdleSessions`. The server saves the agent, default endpoint, and policy in a single creation request. If the request fails, no agent without a default endpoint is left behind. If omitted, the existing creation behavior is followed. You can modify it later by calling UpdateServiceEndpoint.
+        # Optional. For applicable runtime forms, submit the complete policy in the same request when creating the default endpoint. You must include the master switch, basic upper and lower limits, and the complete dynamicPolicy. For explicit watermarks, you must also specify minIdleSessions. The server saves the agent, default endpoint, and policy in a single creation request. If the request fails, no agent without a default endpoint is retained. If omitted, the existing creation behavior is used. You can modify it later by calling UpdateServiceEndpoint.
         self.default_endpoint_elasticity_policy = default_endpoint_elasticity_policy
-        # The description of the agent\"s purpose. The maximum length is 1024 characters after leading and trailing spaces are removed.
+        # The description of the agent purpose. A maximum of 1,024 characters are allowed after leading and trailing whitespaces are removed.
         self.description = description
         # The environment variable configuration passed to the agent runtime process.
         self.environment = environment
-        # The optional HTTP health check configuration. If this object is provided, port is required. Unspecified items use default values. Omitting this object during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, while passing null removes the health check.
+        # The optional HTTP health check configuration. The port field is required when this object is provided. Unspecified fields use default values. Omitting this object during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, while passing null removes the health check.
         self.health_check = health_check
-        # The log delivery configuration for the agent. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify that logs are delivered properly.
+        # The log delivery configuration for the agent. You can specify the Simple Log Service (SLS) project and Logstore. After a successful creation or update, verify that logs are delivered properly.
         self.logging = logging
         # The name of the custom code or image agent. The length is 1 to 128 characters after leading and trailing spaces are removed. The name must be unique within the same workspace.
         # 
@@ -99,11 +99,11 @@ class CreateCustomAgentRequestBody(DaraModel):
         self.network = network
         # The high-code agent observability configuration.
         self.observability = observability
-        # The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. The entire list is replaced during an update. Pass an empty array [] to clear the list.
+        # The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. The entire list is replaced during an update. Pass an empty array to clear the list.
         self.oss_mounts = oss_mounts
-        # The list of invocation protocols supported by the agent. Each item includes the protocol type and optional paths and request headers. The entire list is replaced during an update.
+        # The list of invocation protocols supported by the agent. Each item includes the protocol type and optional paths and headers. The entire list is replaced during an update.
         self.protocol = protocol
-        # The ARN of the RAM role used by the agent to access user cloud resources. The role must have the permissions required to access the cloud resources.
+        # The ARN of the RAM role used by the agent to access user cloud resources. The role must have the permissions to access the cloud resources.
         # 
         # This parameter is required.
         self.role_arn = role_arn
@@ -111,9 +111,9 @@ class CreateCustomAgentRequestBody(DaraModel):
         # 
         # This parameter is required.
         self.runtime = runtime
-        # If omitted during creation, the default value is false. Explicitly set to true or false. New contracts reject null and invalid types. Existing compatible portals are handled according to migration agreements.
+        # If omitted during creation, the default value is false. Explicitly set to true or false. New contracts reject null and invalid types. Existing compatible endpoints are handled according to migration agreements.
         self.use_image_cache = use_image_cache
-        # Default value: false. When set to true, the code package or custom image agent mounts the platform or private OSS configured for the current workspace during the initial deployment.
+        # Default value: false. When set to true, the code package or custom image agent mounts the platform or private OSS configured for the current workspace during the first deployment.
         self.workspace_storage_mount_enabled = workspace_storage_mount_enabled
 
     def validate(self):
@@ -308,9 +308,9 @@ class CreateCustomAgentRequestBodyRuntime(DaraModel):
         # 
         # This parameter is required.
         self.compute = compute
-        # The scaling and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.
+        # The elastic scaling and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.
         self.hpa = hpa
-        # The session policy configuration, which specifies how requests are associated with sessions.
+        # The session policy configuration. Specifies how sessions are associated with requests.
         # 
         # This parameter is required.
         self.session_policy = session_policy
@@ -361,9 +361,9 @@ class CreateCustomAgentRequestBodyRuntimeSessionPolicy(DaraModel):
         header_name: str = None,
         type: str = None,
     ):
-        # The name of the request header used for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policy types.
+        # The name of the request header used for session identification. Required when type is set to ISOLATED_HEADER_FIELD. Must be a valid HTTP request header name. Do not specify this parameter for other policy types.
         self.header_name = header_name
-        # The session policy type. Valid values: AFFINITY: Session affinity. ISOLATED_HEADER_FIELD: Associates sessions based on the request header specified by headerName. ISOLATED_COOKIE: Not recommended for use. DISABLED: A compatibility option. The response returns AFFINITY.
+        # The session policy type. Valid values: AFFINITY (session affinity), ISOLATED_HEADER_FIELD (uses the request header specified by headerName to associate sessions), ISOLATED_COOKIE (not recommended), and DISABLED (a compatibility option that returns AFFINITY in the response).
         # 
         # This parameter is required.
         self.type = type
@@ -409,9 +409,9 @@ class CreateCustomAgentRequestBodyRuntimeHpa(DaraModel):
         self.enabled = enabled
         # The maximum number of concurrent sessions allowed per instance. Valid values: 1 to 20. Default value: 20.
         self.max_concurrent_sessions_per_sandbox = max_concurrent_sessions_per_sandbox
-        # The maximum number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.
+        # The maximum number of instances. Valid values: 0 to 100. Default value: 10. This value cannot be less than minSandboxCount.
         self.max_sandbox_count = max_sandbox_count
-        # The minimum number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.
+        # The minimum number of instances. Valid values: 0 to 100. Default value: 1. This value cannot be greater than maxSandboxCount.
         self.min_sandbox_count = min_sandbox_count
         # The maximum idle time for a session, in seconds. Valid values: 60 to 86400. Default value: 600.
         self.session_ttl_seconds = session_ttl_seconds
@@ -465,7 +465,7 @@ class CreateCustomAgentRequestBodyRuntimeCompute(DaraModel):
         self,
         compute_class: str = None,
     ):
-        # The compute specification. INTERACTIVE: 1 vCPU and 2 GiB of memory. STANDARD: 2 vCPUs and 4 GiB of memory. HEAVY: 4 vCPUs and 8 GiB of memory.
+        # The compute specification. INTERACTIVE provides 1 vCPU and 2 GiB of memory. STANDARD provides 2 vCPUs and 4 GiB of memory. HEAVY provides 4 vCPUs and 8 GiB of memory.
         # 
         # This parameter is required.
         self.compute_class = compute_class
@@ -501,7 +501,7 @@ class CreateCustomAgentRequestBodyProtocol(DaraModel):
         self.headers = headers
         # The list of API paths corresponding to the current protocol.
         self.paths = paths
-        # The invocation protocol type. Valid values: agui: The AG-UI protocol. openai-chat-completion: The OpenAI Chat Completions compatible protocol. custom: A custom protocol.
+        # The invocation protocol type. Valid values: agui (AG-UI protocol), openai-chat-completion (OpenAI Chat Completions compatible protocol), and custom (custom protocol).
         # 
         # This parameter is required.
         self.type = type
@@ -593,13 +593,13 @@ class CreateCustomAgentRequestBodyOssMounts(DaraModel):
         path: str = None,
         read_only: bool = None,
     ):
-        # The name of the OSS bucket. This parameter is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.
+        # The name of the OSS bucket. Required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.
         self.bucket_name = bucket_name
-        # The absolute mount path in the container, such as `/data/train`. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
+        # The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
         self.mount_path = mount_path
-        # The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.
+        # The non-empty relative object directory prefix within the bucket. Required for each mount item.
         self.path = path
-        # Specifies whether to mount as read-only. `true` indicates read-only, and `false` indicates read and write. If omitted, the default value is `false`.
+        # Specifies whether to mount as read-only. true indicates read-only, and false indicates read and write. If omitted, the default value is false.
         self.read_only = read_only
 
     def validate(self):
@@ -771,7 +771,7 @@ class CreateCustomAgentRequestBodyLogging(DaraModel):
         self,
         sls: main_models.CreateCustomAgentRequestBodyLoggingSls = None,
     ):
-        # The Simple Log Service log delivery destination. When this object is configured, neither project nor logstore can be empty.
+        # The SLS log delivery destination. When this object is configured, neither project nor logstore can be empty.
         self.sls = sls
 
     def validate(self):
@@ -802,9 +802,9 @@ class CreateCustomAgentRequestBodyLoggingSls(DaraModel):
         logstore: str = None,
         project: str = None,
     ):
-        # The name of the Simple Log Service Logstore that receives agent logs.
+        # The name of the SLS Logstore that receives agent logs.
         self.logstore = logstore
-        # The name of the Simple Log Service project that receives agent logs.
+        # The name of the SLS project that receives agent logs.
         self.project = project
 
     def validate(self):
@@ -843,17 +843,17 @@ class CreateCustomAgentRequestBodyHealthCheck(DaraModel):
         timeout_seconds: int = None,
         unhealthy_threshold: int = None,
     ):
-        # This parameter does not take effect. Omit this parameter.
+        # This parameter is currently invalid. Omit this parameter.
         self.healthy_threshold = healthy_threshold
-        # The interval between two health checks, in seconds. It must be a positive integer. Default value: 10.
+        # The interval between two health checks, in seconds. Must be a positive integer. Default value: 10.
         self.interval_seconds = interval_seconds
-        # The HTTP health check path. It must start with a forward slash (/). Default value: /healthz.
+        # The HTTP health check path. Must start with a forward slash (/). Default value: /healthz.
         self.path = path
-        # The port accessed for health checks. This parameter is required when a health check is configured. Valid values: 1 to 65535.
+        # The port accessed for health checks. Required when a health check is configured. Valid values: 1 to 65535.
         self.port = port
-        # The timeout period for a single health check, in seconds. It must be a positive integer and less than intervalSeconds. Default value: 2.
+        # The timeout period for a single health check, in seconds. Must be a positive integer and less than intervalSeconds. Default value: 2.
         self.timeout_seconds = timeout_seconds
-        # The number of consecutive health check failures required to mark the instance as unhealthy. It must be a positive integer. Default value: 3.
+        # The number of consecutive health check failures required to mark the instance as unhealthy. Must be a positive integer. Default value: 3.
         self.unhealthy_threshold = unhealthy_threshold
 
     def validate(self):
@@ -993,17 +993,17 @@ class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy(DaraModel):
         min_sandbox_count: int = None,
         scaling_mode: str = None,
     ):
-        # Provide the complete configuration upon creation. If omitted during an update, the original configuration is retained. If provided, it is merged by field. Null values are not accepted. The response returns the saved complete configuration. If no dynamic configuration exists historically, it is normalized to `enabled=false` and `policies=[]`.
+        # Provide the complete configuration during creation. If omitted during an update, the original configuration is retained. If passed, it is merged by field. Null values are not accepted. The response returns the saved complete configuration. If no dynamic configuration exists in history, it is normalized to enabled=false and policies=[].
         self.dynamic_policy = dynamic_policy
-        # Independent of `dynamicPolicy.enabled`. If omitted during an update, the original value is retained.
+        # Independent of dynamicPolicy.enabled. If omitted during an update, the original value is retained.
         self.enabled = enabled
-        # Valid values: 0 to 100. This value cannot be less than `minSandboxCount`. The basic upper and lower limits are used when dynamic scaling is disabled or no candidates exist.
+        # Valid values: 0 to 100. This value cannot be less than minSandboxCount. The basic upper and lower limits are used when dynamic scaling is disabled or no candidates exist.
         self.max_sandbox_count = max_sandbox_count
-        # A non-negative integer. Specify this field when explicitly creating a watermark policy. The default value for new forms is 1, and the default value for legacy requests is 0. If omitted during an update, the original value is retained. A value of 0 disables extra reservations. During scheduled periods, the previous value is retained. When the watermark takes effect, it cannot exceed the maximum number of instances multiplied by the number of sessions per instance of the bound version. The watermark cannot be enabled if each instance has only one session.
+        # A non-negative integer. Specify this field when explicitly creating a watermark policy. The default value for new forms is 1. The default value for legacy requests is 0. If omitted during an update, the original value is retained. A value of 0 disables extra reservation. During scheduled periods, the previous value is retained. When the watermark takes effect, it cannot exceed the maximum number of instances multiplied by the number of sessions per instance of the bound version. The watermark cannot be enabled if each instance has only one session.
         self.min_idle_sessions = min_idle_sessions
-        # Valid values: 0 to 100. This value cannot be greater than `maxSandboxCount`. Submit this field in pairs with `maxSandboxCount` during an update. If both are omitted, the original values are retained. If dynamic candidates exist, the dynamic results are not overwritten.
+        # Valid values: 0 to 100. This value cannot be greater than maxSandboxCount. Submit this field in pairs with maxSandboxCount during an update. If both are omitted, the original values are retained. If dynamic candidates exist, the dynamic results are not overwritten.
         self.min_sandbox_count = min_sandbox_count
-        # `SESSION_WATERLINE` supplements capacity based on the number of idle sessions. `SCHEDULED` uses enabled non-empty scheduled rules. When updating only the mode, the scheduled switch is toggled synchronously. If both are provided, they must be consistent. Legacy requests can still toggle this through `dynamicPolicy`.
+        # SESSION_WATERLINE scales based on the number of idle sessions. SCHEDULED uses enabled non-empty scheduled rules. When updating only the mode, the scheduled switch is toggled synchronously. If both are passed, they must be consistent. Legacy requests can still toggle through dynamicPolicy.
         self.scaling_mode = scaling_mode
 
     def validate(self):
@@ -1064,9 +1064,9 @@ class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy(D
         enabled: bool = None,
         policies: List[main_models.CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies] = None,
     ):
-        # Required upon creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, `policies` cannot be empty.
+        # Required during creation. If omitted during an update, the original value is retained. Disabling it retains the existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, policies cannot be empty.
         self.enabled = enabled
-        # Required upon creation. If omitted during an update, the original list is retained. If provided, the entire list is replaced and not merged by ID. To clear the list, you must also ensure that the final `enabled` value is `false`. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not indicate priority.
+        # Required during creation. If omitted during an update, the original list is retained. If passed, the entire list is replaced and not merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not indicate priority.
         self.policies = policies
 
     def validate(self):
@@ -1115,21 +1115,21 @@ class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPo
         time_zone: str = None,
         validity: str = None,
     ):
-        # Required only when `validity=range`. The format is the same as `startTime`, with the seconds fixed at 00. It must be later than `startTime`. The interval does not include the end time. For `forever`, the start and end times must be omitted. Valid dates and cross-field constraints are validated by the console.
+        # Required only when validity=range. The format is the same as startTime, and the seconds are fixed at 00. It must be later than startTime. The interval does not include the end time. For forever, the start and end times must be omitted. Valid dates and cross-field constraints are validated by the console.
         self.end_time = end_time
         # Required. Must be unique and stable within the endpoint. Generated by the frontend when added, and retained during editing and retries.
         self.id = id
-        # Required. `5` indicates regular, and `10` indicates high priority. The default selection for new policies is regular. You must explicitly provide this value upon submission, as the API does not set a default value. When the final `dynamicPolicy.enabled` is `true`, the validity periods of high-priority policies cannot overlap, except for end-to-end connections. Long-term high-priority policies can overlap with other high-priority policies. When disabled, overlapping drafts can be saved, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. `priority` must be explicitly provided.
+        # Required. 5 indicates normal, and 10 indicates high priority. The default selection for new policies is normal. You must explicitly include it during submission. The API does not set a default value. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies cannot overlap, but end-to-end connection is allowed. Long-term high-priority policies can overlap with other high-priority policies. When disabled, overlapping drafts can be saved, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. priority must be explicitly provided.
         self.priority = priority
-        # Required. `daily` means every day, `weekly` means every week, and `monthly` means every month. Only submit fields corresponding to the specified cycle.
+        # Required. daily means every day, weekly means every week, and monthly means every month. Only submit the fields corresponding to the cycle.
         self.repeat = repeat
-        # Required only when `validity=range`. Format: YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset. The seconds are fixed at 00. The interval includes the start time. Editing retains existing past start times and does not reject updates or retries simply because they are earlier than the current time.
+        # Required only when validity=range. Format: YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset. The seconds are fixed at 00. The interval includes the start time. When editing, existing past start times are retained, and updates or retries are not rejected because they are earlier than the current time.
         self.start_time = start_time
-        # Required and non-empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, identical `time` values for `daily` conflict. For `weekly` or `monthly`, conflicts occur only when the `time` is identical and the date sets intersect. This is validated by the console.
+        # Required and non-empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, daily triggers conflict if the time is the same. weekly and monthly triggers conflict only if the time is the same and the date sets intersect. This is validated by the console.
         self.time_points = time_points
         # Required. A valid IANA time zone. All dates and times in this policy are interpreted in this time zone.
         self.time_zone = time_zone
-        # Required. `forever` indicates long-term validity, and `range` indicates short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates exist, the basic values are restored. The saved configuration is not automatically deleted.
+        # Required. forever indicates long-term validity, and range indicates short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates exist, the basic values are restored. The saved configuration is not automatically deleted.
         self.validity = validity
 
     def validate(self):
@@ -1213,13 +1213,13 @@ class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPo
     ):
         # Required. Valid values: 1 to 100.
         self.max_instances = max_instances
-        # Required. Valid values: 0 to 100. This value cannot be greater than `maxInstances` in the same item.
+        # Required. Valid values: 0 to 100. This value cannot be greater than maxInstances in the same item.
         self.min_instances = min_instances
-        # Required only for each trigger point of `monthly`. Must be non-empty and deduplicated. Valid values are integers from 1 to 31. Each row is selected independently. If a date does not exist in a specific month, it does not trigger and is not postponed to the end of the month. Must be omitted for other cycles.
+        # Required only for each trigger point of monthly. Must be non-empty and deduplicated. Valid values are integers from 1 to 31. Each row is selected independently. If the date does not exist in the month, it does not trigger and is not postponed to the end of the month. Must be omitted for other cycles.
         self.month_days = month_days
-        # Required. Format: HH:mm:ss. Interpreted in the time zone of the policy. Accurate to the minute, with the seconds fixed at 00.
+        # Required. Format: HH:mm:ss. Interpreted in the time zone of the policy. Accurate to the minute, and the seconds are fixed at 00.
         self.time = time
-        # Required only for each trigger point of `weekly`. Must be non-empty and deduplicated. Valid values are integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. Must be omitted for other cycles.
+        # Required only for each trigger point of weekly. Must be non-empty and deduplicated. Valid values are integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. Must be omitted for other cycles.
         self.weekdays = weekdays
 
     def validate(self):
@@ -1279,7 +1279,7 @@ class CreateCustomAgentRequestBodyCustomImage(DaraModel):
         self.image = image
         # The password or token for the repository.
         self.password = password
-        # The pull network configuration. This parameter is required when customImage is submitted and is validated by the backend. Specify the complete independent pull network configuration. For the public network, only pass type=public.
+        # The pull network configuration. This parameter is required when customImage is submitted and is validated by the backend. Specify the complete independent pull network configuration. For public networks, only pass type=public.
         self.pull_network = pull_network
         # Specifies whether to skip HTTPS certificate verification.
         self.skip_tls_verify = skip_tls_verify
@@ -1342,7 +1342,7 @@ class CreateCustomAgentRequestBodyCustomImagePullNetwork(DaraModel):
     ):
         # The vSwitch ID. This parameter is required when type is set to vpc and must belong to the selected VPC.
         self.security_group_id = security_group_id
-        # The pull network type. This parameter is required when pullNetwork is submitted and is validated by the backend. A default public network is created, which is independent of the agent runtime network.
+        # The network type. This parameter is required when pullNetwork is submitted and is validated by the backend. A default public network is created, which is independent of the agent runtime network.
         self.type = type
         # The vSwitch ID. This parameter is required when type is set to vpc and must belong to the selected VPC.
         self.v_switch_id = v_switch_id
@@ -1394,11 +1394,11 @@ class CreateCustomAgentRequestBodyArtifact(DaraModel):
         container: main_models.CreateCustomAgentRequestBodyArtifactContainer = None,
         port: int = None,
     ):
-        # The code package deployment configuration. This parameter is mutually exclusive with container. You must provide sourceUri, languageRuntime, and entrypoint at the same time, and specify artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be provided by the caller within the package.
+        # The code package deployment configuration. This parameter is mutually exclusive with container. You must provide sourceUri, languageRuntime, and entrypoint at the same time, and specify artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be included in the package by the caller.
         self.code = code
-        # The container image deployment configuration. This parameter is mutually exclusive with code. For an ACR source, specify type=acr, instanceId, namespace, repo, and tag. For a custom source, specify type=custom and submit the complete customImage.
+        # The container image deployment configuration. This parameter is mutually exclusive with code. For Container Registry (ACR) sources, specify type=acr, instanceId, namespace, repo, and tag. For custom sources, specify type=custom and submit the complete customImage.
         self.container = container
-        # The TCP port listened on by the agent service. Valid values: 1 to 65535.
+        # The TCP port on which the agent service listens. Valid values: 1 to 65535.
         # 
         # This parameter is required.
         self.port = port
@@ -1452,11 +1452,11 @@ class CreateCustomAgentRequestBodyArtifactContainer(DaraModel):
         tag: str = None,
         type: str = None,
     ):
-        # The account to which the ACR image belongs. By default, this is processed as current. For cross-account access, use other.
+        # The account to which the ACR image belongs. By default, this parameter is processed as current. For cross-account access, use other.
         self.account_type = account_type
         # The optional image startup command. If specified, it must be a non-empty string. If omitted, the default startup method of the image is used.
         self.entrypoint = entrypoint
-        # The original image address for cross-account ACR. This parameter is required when the source is explicitly submitted. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-character lowercase hexadecimal>, and omit the protocol prefix. Both address formats support direct pulling and caching.
+        # The original image address for cross-account ACR. This parameter is required when the source is explicitly submitted. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-character lowercase hexadecimal>. Omit the protocol prefix. Both address formats support direct pull and caching.
         self.image = image
         # The ID of the ACR instance to which the image repository belongs. This parameter cannot be empty.
         self.instance_id = instance_id
@@ -1464,9 +1464,9 @@ class CreateCustomAgentRequestBodyArtifactContainer(DaraModel):
         self.namespace = namespace
         # The name of the image repository in the ACR namespace. This parameter cannot be empty.
         self.repo = repo
-        # The image tag used for deployment. This parameter cannot be empty. When updating the tag, you must provide artifact.port and other required image fields at the same time.
+        # The image tag used for deployment. This parameter cannot be empty. When you update the tag, you must also provide artifact.port and other required image fields.
         self.tag = tag
-        # The image source type. A value of acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
+        # The image source type. A value of acr indicates an ACR image, and custom indicates a custom image source. For the configuration of the corresponding source, refer to the descriptions of artifact.container and customImage.
         # 
         # This parameter is required.
         self.type = type
@@ -1540,15 +1540,15 @@ class CreateCustomAgentRequestBodyArtifactCode(DaraModel):
         language_runtime: str = None,
         source_uri: str = None,
     ):
-        # The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escapes are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
+        # The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
         # 
         # This parameter is required.
         self.entrypoint = entrypoint
-        # The identifier of the code runtime environment, such as python3.12. When creating or switching environments, use the identifier returned by ListAgentCodeRuntimes. The identifier is validated by the current version catalog and is not a fixed enum.
+        # The identifier of the code runtime environment, such as python3.12. When you create or switch the environment, use the identifier returned by ListAgentCodeRuntimes. The identifier is validated by the current version catalog and is not a fixed enum value.
         # 
         # This parameter is required.
         self.language_runtime = language_runtime
-        # The source URI of the code package. OSS URLs (oss://) or HTTPS object URLs of standard OSS public domain names (including OSS signed URLs) are supported. Arbitrary external sites, custom domain names, or additional authentication request headers are not supported. After a local upload, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URI is re-validated and transferred during creation or update. After being saved, a fixed oss:// URL of the platform is returned. This fixed URL can be reused for regular updates.
+        # The source URI of the code package. OSS URIs (oss://) or HTTPS object URLs of standard OSS public domain names (including OSS signed URLs) are supported. External sites, custom domain names, or extra authentication request headers are not supported. After a local upload, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URI is re-validated and transferred during creation or update. After it is saved, a fixed oss:// URI of the platform is returned. You can reuse this fixed URI for regular updates.
         # 
         # This parameter is required.
         self.source_uri = source_uri
@@ -1588,18 +1588,24 @@ class CreateCustomAgentRequestBodyArtifactCode(DaraModel):
 class CreateCustomAgentRequestBodyAgenticFsMounts(DaraModel):
     def __init__(
         self,
+        access_point_id: str = None,
+        file_system_id: str = None,
         mount_path: str = None,
         path: str = None,
         read_only: bool = None,
         server: str = None,
     ):
-        # The absolute mount path in the container, such as `/data/train`. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
+        # The NAS access point ID. Optional. Provided in pairs with fileSystemId. Must correspond to the server. Used for edit echo and RAM authorization.
+        self.access_point_id = access_point_id
+        # The NAS file system ID. Optional. Provided in pairs with accessPointId. Must correspond to the server. Used for edit echo and RAM authorization.
+        self.file_system_id = file_system_id
+        # The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
         self.mount_path = mount_path
-        # The existing non-empty relative directory under the access point. Required for each mount item. Root directories, absolute paths, or parent directory jumps are not allowed.
+        # The existing non-empty relative directory under the AccessPoint. Required for each mount item. Root directories, absolute paths, or parent directory jumps are not allowed.
         self.path = path
-        # Specifies whether to mount as read-only. `true` indicates read-only, and `false` indicates read and write. If omitted, the default value is `false`.
+        # Specifies whether to mount as read-only. true indicates read-only, and false indicates read and write. If omitted, the default value is false.
         self.read_only = read_only
-        # The access point domain name. Required for each mount item. Obtained from the `DomainName` in the NAS ListAccessPoints response. Does not include a protocol, port, or path.
+        # The AccessPoint domain name. Required for each mount item. Uses the DomainName from the NAS ListAccessPoints response. Does not include the protocol, port, or path.
         self.server = server
 
     def validate(self):
@@ -1610,6 +1616,12 @@ class CreateCustomAgentRequestBodyAgenticFsMounts(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.access_point_id is not None:
+            result['accessPointId'] = self.access_point_id
+
+        if self.file_system_id is not None:
+            result['fileSystemId'] = self.file_system_id
+
         if self.mount_path is not None:
             result['mountPath'] = self.mount_path
 
@@ -1626,6 +1638,12 @@ class CreateCustomAgentRequestBodyAgenticFsMounts(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('accessPointId') is not None:
+            self.access_point_id = m.get('accessPointId')
+
+        if m.get('fileSystemId') is not None:
+            self.file_system_id = m.get('fileSystemId')
+
         if m.get('mountPath') is not None:
             self.mount_path = m.get('mountPath')
 

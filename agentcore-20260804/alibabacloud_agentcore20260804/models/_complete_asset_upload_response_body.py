@@ -86,12 +86,15 @@ class CompleteAssetUploadResponseBodyData(DaraModel):
     def __init__(
         self,
         asset_id: str = None,
+        audio_chunk_count: int = None,
         chunk_configuration: main_models.CompleteAssetUploadResponseBodyDataChunkConfiguration = None,
         chunk_count: int = None,
         content_type: str = None,
         created_at: str = None,
+        duration_ms: int = None,
         enabled: bool = None,
         file_name: str = None,
+        image_chunk_count: int = None,
         knowledge_base_id: str = None,
         last_error: main_models.CompleteAssetUploadResponseBodyDataLastError = None,
         metadata: List[main_models.CompleteAssetUploadResponseBodyDataMetadata] = None,
@@ -102,11 +105,15 @@ class CompleteAssetUploadResponseBodyData(DaraModel):
         source_type: str = None,
         source_uri: str = None,
         status: str = None,
+        tags: List[str] = None,
         updated_at: str = None,
+        video_chunk_count: int = None,
         workspace_id: str = None,
     ):
         # The stable ID of the asset. You can specify this ID when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives the ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. Setting overwrite=true allows you to register a new upload session for the same asset, and the previously published version continues to be used until the new result is published.
         self.asset_id = asset_id
+        # 当前已发布的音频片段数量。
+        self.audio_chunk_count = audio_chunk_count
         # The effective chunking configuration used for processing this asset. Explicitly uploaded configurations take precedence over the default knowledge base values. Subsequent modifications to the knowledge base configuration do not change this snapshot.
         self.chunk_configuration = chunk_configuration
         # The total number of chunks in the currently published result. This value is 0 before the first publication. During re-chunking or editing, it still counts the published result.
@@ -115,10 +122,14 @@ class CompleteAssetUploadResponseBodyData(DaraModel):
         self.content_type = content_type
         # The creation time in ISO 8601 UTC format.
         self.created_at = created_at
+        # 音频或视频总时长，单位为毫秒。
+        self.duration_ms = duration_ms
         # Specifies whether the asset is enabled. If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.
         self.enabled = enabled
         # The file name of the currently uploaded original file. Modifying the display name does not change this value.
         self.file_name = file_name
+        # 当前已发布结果中独立图片和文档内嵌图片的切片数。无已发布图片时为 0。
+        self.image_chunk_count = image_chunk_count
         # The ID of the knowledge base to which the asset belongs.
         self.knowledge_base_id = knowledge_base_id
         # The redacted error for the current upload or processing. This error does not contain internal credentials, paths, or run IDs.
@@ -139,8 +150,12 @@ class CompleteAssetUploadResponseBodyData(DaraModel):
         self.source_uri = source_uri
         # The current upload or processing status of the document. Upload, rebuild, and chunk body editing are all polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing, COMPLETED indicates that the publication is finished, and FAILED indicates a final failure with lastError returned. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deletion statuses allow it.
         self.status = status
+        # 当前已发布的资产标签，未打标签时为空数组。
+        self.tags = tags
         # The creation time in ISO 8601 UTC format.
         self.updated_at = updated_at
+        # 已发布的视频片段数量，代表帧不单独计数。
+        self.video_chunk_count = video_chunk_count
         # The workspace to which the asset belongs.
         self.workspace_id = workspace_id
 
@@ -162,6 +177,9 @@ class CompleteAssetUploadResponseBodyData(DaraModel):
         if self.asset_id is not None:
             result['assetId'] = self.asset_id
 
+        if self.audio_chunk_count is not None:
+            result['audioChunkCount'] = self.audio_chunk_count
+
         if self.chunk_configuration is not None:
             result['chunkConfiguration'] = self.chunk_configuration.to_map()
 
@@ -174,11 +192,17 @@ class CompleteAssetUploadResponseBodyData(DaraModel):
         if self.created_at is not None:
             result['createdAt'] = self.created_at
 
+        if self.duration_ms is not None:
+            result['durationMs'] = self.duration_ms
+
         if self.enabled is not None:
             result['enabled'] = self.enabled
 
         if self.file_name is not None:
             result['fileName'] = self.file_name
+
+        if self.image_chunk_count is not None:
+            result['imageChunkCount'] = self.image_chunk_count
 
         if self.knowledge_base_id is not None:
             result['knowledgeBaseId'] = self.knowledge_base_id
@@ -212,8 +236,14 @@ class CompleteAssetUploadResponseBodyData(DaraModel):
         if self.status is not None:
             result['status'] = self.status
 
+        if self.tags is not None:
+            result['tags'] = self.tags
+
         if self.updated_at is not None:
             result['updatedAt'] = self.updated_at
+
+        if self.video_chunk_count is not None:
+            result['videoChunkCount'] = self.video_chunk_count
 
         if self.workspace_id is not None:
             result['workspaceId'] = self.workspace_id
@@ -224,6 +254,9 @@ class CompleteAssetUploadResponseBodyData(DaraModel):
         m = m or dict()
         if m.get('assetId') is not None:
             self.asset_id = m.get('assetId')
+
+        if m.get('audioChunkCount') is not None:
+            self.audio_chunk_count = m.get('audioChunkCount')
 
         if m.get('chunkConfiguration') is not None:
             temp_model = main_models.CompleteAssetUploadResponseBodyDataChunkConfiguration()
@@ -238,11 +271,17 @@ class CompleteAssetUploadResponseBodyData(DaraModel):
         if m.get('createdAt') is not None:
             self.created_at = m.get('createdAt')
 
+        if m.get('durationMs') is not None:
+            self.duration_ms = m.get('durationMs')
+
         if m.get('enabled') is not None:
             self.enabled = m.get('enabled')
 
         if m.get('fileName') is not None:
             self.file_name = m.get('fileName')
+
+        if m.get('imageChunkCount') is not None:
+            self.image_chunk_count = m.get('imageChunkCount')
 
         if m.get('knowledgeBaseId') is not None:
             self.knowledge_base_id = m.get('knowledgeBaseId')
@@ -278,8 +317,14 @@ class CompleteAssetUploadResponseBodyData(DaraModel):
         if m.get('status') is not None:
             self.status = m.get('status')
 
+        if m.get('tags') is not None:
+            self.tags = m.get('tags')
+
         if m.get('updatedAt') is not None:
             self.updated_at = m.get('updatedAt')
+
+        if m.get('videoChunkCount') is not None:
+            self.video_chunk_count = m.get('videoChunkCount')
 
         if m.get('workspaceId') is not None:
             self.workspace_id = m.get('workspaceId')

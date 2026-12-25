@@ -9,7 +9,7 @@ class UpdateAssetShrinkRequest(DaraModel):
         self,
         body_shrink: str = None,
     ):
-        # Provide at least one of the following: name, enabled, metadata, or chunkConfiguration.
+        # At least one of the following fields must be provided: name, enabled, metadata, or chunkConfiguration.
         # 
         # This parameter is required.
         self.body_shrink = body_shrink

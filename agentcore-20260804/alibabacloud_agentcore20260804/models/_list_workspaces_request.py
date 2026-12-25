@@ -14,9 +14,9 @@ class ListWorkspacesRequest(DaraModel):
     ):
         # The maximum number of records to return per page.
         self.max_results = max_results
-        # The cursor used to query the next page.
+        # The cursor for querying the next page.
         self.next_token = next_token
-        # If specified, only workspaces that belong to the resource group are returned.
+        # If specified, only workspaces that belong to this resource group are returned.
         self.resource_group_id = resource_group_id
         # The number of workspaces to skip.
         self.skip = skip

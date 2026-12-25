@@ -10,11 +10,11 @@ class UpdateKnowledgeBaseShrinkRequest(DaraModel):
         body_shrink: str = None,
         client_token: str = None,
     ):
-        # Provide at least one field to update. Unprovided fields remain unchanged. To clear the description, pass an empty string for the description field. If the description field is omitted, it is not modified.
+        # The request body for updating a knowledge base. You must specify at least one field to update. Unspecified fields remain unchanged. To clear the description, pass an empty string to the description field. If the description field is omitted, the description is not modified.
         # 
         # This parameter is required.
         self.body_shrink = body_shrink
-        # Optional. For the same knowledge base, a retry with the same clientToken and identical update content returns the accepted result without making further modifications. If the content differs, an IdempotencyConflict error is returned.
+        # Optional. The client token for idempotency. If a retry is performed on the same knowledge base with the same client token and the same update content, the accepted result is returned without further modifications. If the content is different, an IdempotencyConflict error is returned.
         self.client_token = client_token
 
     def validate(self):

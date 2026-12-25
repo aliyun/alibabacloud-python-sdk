@@ -24,19 +24,19 @@ class ListChunksResponseBody(DaraModel):
         self.code = code
         # The actual HTTP status code.
         self.http_status_code = http_status_code
-        # The currently published chunks. Chunks within a single asset are sorted by chunkSeq. Chunks across assets are sorted by assetId and chunkSeq.
+        # The currently published chunks. Chunks are sorted by chunkSeq within a single asset, and by assetId and chunkSeq across multiple assets.
         self.items = items
-        # The page size used for the current request.
+        # The page size used for this request.
         self.max_results = max_results
-        # The description of the data masking result.
+        # The description of the masking result.
         self.message = message
-        # The token for the next page. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.
+        # The token used to retrieve the next page of results. Pass the nextToken value from the previous response to continue pagination. If the value is empty, all results have been returned.
         self.next_token = next_token
-        # The request tracking ID.
+        # The request trace ID.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # Returned only when assetId is specified. This parameter indicates the total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is not returned for cross-asset queries.
+        # The total number of chunks that match the filter conditions in the currently published generation of the asset. This parameter is returned only when assetId is specified and is not returned for cross-asset queries.
         self.total_count = total_count
 
     def validate(self):
@@ -122,39 +122,52 @@ class ListChunksResponseBodyItems(DaraModel):
         chunk_seq: int = None,
         chunk_size: int = None,
         chunk_token: str = None,
+        chunk_type: str = None,
         content: str = None,
+        content_source: str = None,
         created_at: str = None,
         enabled: bool = None,
         file_name: str = None,
+        location: main_models.ListChunksResponseBodyItemsLocation = None,
+        media_token: str = None,
         source_location: str = None,
         title_path: str = None,
         updated_at: str = None,
     ):
         # The asset to which the chunk belongs.
         self.asset_id = asset_id
-        # The logical sequence number starting from 1 within the published asset. Re-chunking may change the sequence number. When editing, you must pass back the chunkToken of this item at the same time.
+        # The logical sequence number starting from 1 within the published asset. Re-chunking may change the sequence number. You must pass back the chunkToken of this item when editing.
         self.chunk_seq = chunk_seq
-        # The number of UTF-16 code units in the chunk content. This uses the same ChunkSize metric as EB.
+        # The number of UTF-16 code units in the chunk content, following the ChunkSize metric of EB.
         self.chunk_size = chunk_size
-        # The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token.
+        # The opaque token that must be passed back exactly as received during updates. The token is validated against the current published results at the beginning of the request. An error is returned if the token has expired. The token does not track new concurrently published results after a simple start or stop operation. Do not parse or generate this token.
         self.chunk_token = chunk_token
+        # TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video clips.
+        self.chunk_type = chunk_type
         # The content of the currently published chunk.
         self.content = content
+        # OCR indicates recognized text, CAPTION indicates an image caption, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates a subtitle, MIXED indicates multiple sources, and NONE indicates no text.
+        self.content_source = content_source
         # The creation time in ISO 8601 UTC format.
         self.created_at = created_at
-        # Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
+        # Disabled chunks are not included in searches. Administrative permissions are still required for chunk O&M queries.
         self.enabled = enabled
         # The name of the original file corresponding to the published chunk.
         self.file_name = file_name
-        # Uses the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
+        # The document page number, paragraph, full image, or the start and end time of the audio or video.
+        self.location = location
+        # The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token exactly as received to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again if the token expires.
+        self.media_token = media_token
+        # The location in the original file, following the EB format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
         self.source_location = source_location
-        # The hierarchical title path where the chunk is located. This parameter is not returned if the path cannot be located.
+        # The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.
         self.title_path = title_path
         # The creation time in ISO 8601 UTC format.
         self.updated_at = updated_at
 
     def validate(self):
-        pass
+        if self.location:
+            self.location.validate()
 
     def to_map(self):
         result = dict()
@@ -173,8 +186,14 @@ class ListChunksResponseBodyItems(DaraModel):
         if self.chunk_token is not None:
             result['chunkToken'] = self.chunk_token
 
+        if self.chunk_type is not None:
+            result['chunkType'] = self.chunk_type
+
         if self.content is not None:
             result['content'] = self.content
+
+        if self.content_source is not None:
+            result['contentSource'] = self.content_source
 
         if self.created_at is not None:
             result['createdAt'] = self.created_at
@@ -184,6 +203,12 @@ class ListChunksResponseBodyItems(DaraModel):
 
         if self.file_name is not None:
             result['fileName'] = self.file_name
+
+        if self.location is not None:
+            result['location'] = self.location.to_map()
+
+        if self.media_token is not None:
+            result['mediaToken'] = self.media_token
 
         if self.source_location is not None:
             result['sourceLocation'] = self.source_location
@@ -210,8 +235,14 @@ class ListChunksResponseBodyItems(DaraModel):
         if m.get('chunkToken') is not None:
             self.chunk_token = m.get('chunkToken')
 
+        if m.get('chunkType') is not None:
+            self.chunk_type = m.get('chunkType')
+
         if m.get('content') is not None:
             self.content = m.get('content')
+
+        if m.get('contentSource') is not None:
+            self.content_source = m.get('contentSource')
 
         if m.get('createdAt') is not None:
             self.created_at = m.get('createdAt')
@@ -222,6 +253,13 @@ class ListChunksResponseBodyItems(DaraModel):
         if m.get('fileName') is not None:
             self.file_name = m.get('fileName')
 
+        if m.get('location') is not None:
+            temp_model = main_models.ListChunksResponseBodyItemsLocation()
+            self.location = temp_model.from_map(m.get('location'))
+
+        if m.get('mediaToken') is not None:
+            self.media_token = m.get('mediaToken')
+
         if m.get('sourceLocation') is not None:
             self.source_location = m.get('sourceLocation')
 
@@ -230,6 +268,115 @@ class ListChunksResponseBodyItems(DaraModel):
 
         if m.get('updatedAt') is not None:
             self.updated_at = m.get('updatedAt')
+
+        return self
+
+class ListChunksResponseBodyItemsLocation(DaraModel):
+    def __init__(
+        self,
+        box_px: List[int] = None,
+        end_ms: int = None,
+        figure: int = None,
+        kind: str = None,
+        matched_frame_ms: int = None,
+        page: int = None,
+        page_size_px: List[int] = None,
+        paragraph: int = None,
+        slide: int = None,
+        start_ms: int = None,
+    ):
+        # The left, top, right, and bottom boundaries relative to the upper-left corner of the page. This parameter is omitted if the image cannot be located.
+        self.box_px = box_px
+        # The start time in milliseconds relative to the beginning of the original media.
+        self.end_ms = end_ms
+        # The sequence number of the image at the corresponding location, starting from 1.
+        self.figure = figure
+        # page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
+        self.kind = kind
+        # The time in milliseconds of the video frame matched by visual search.
+        self.matched_frame_ms = matched_frame_ms
+        # The page number starting from 1. This parameter is returned only when kind is set to page.
+        self.page = page
+        # The width and height of the page in pixels. This parameter is omitted if the page cannot be located.
+        self.page_size_px = page_size_px
+        # The paragraph number starting from 1. This parameter is returned only when kind is set to paragraph.
+        self.paragraph = paragraph
+        # The slide number starting from 1. This parameter is returned only when kind is set to slide.
+        self.slide = slide
+        # The start time in milliseconds relative to the beginning of the original media.
+        self.start_ms = start_ms
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.box_px is not None:
+            result['boxPx'] = self.box_px
+
+        if self.end_ms is not None:
+            result['endMs'] = self.end_ms
+
+        if self.figure is not None:
+            result['figure'] = self.figure
+
+        if self.kind is not None:
+            result['kind'] = self.kind
+
+        if self.matched_frame_ms is not None:
+            result['matchedFrameMs'] = self.matched_frame_ms
+
+        if self.page is not None:
+            result['page'] = self.page
+
+        if self.page_size_px is not None:
+            result['pageSizePx'] = self.page_size_px
+
+        if self.paragraph is not None:
+            result['paragraph'] = self.paragraph
+
+        if self.slide is not None:
+            result['slide'] = self.slide
+
+        if self.start_ms is not None:
+            result['startMs'] = self.start_ms
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('boxPx') is not None:
+            self.box_px = m.get('boxPx')
+
+        if m.get('endMs') is not None:
+            self.end_ms = m.get('endMs')
+
+        if m.get('figure') is not None:
+            self.figure = m.get('figure')
+
+        if m.get('kind') is not None:
+            self.kind = m.get('kind')
+
+        if m.get('matchedFrameMs') is not None:
+            self.matched_frame_ms = m.get('matchedFrameMs')
+
+        if m.get('page') is not None:
+            self.page = m.get('page')
+
+        if m.get('pageSizePx') is not None:
+            self.page_size_px = m.get('pageSizePx')
+
+        if m.get('paragraph') is not None:
+            self.paragraph = m.get('paragraph')
+
+        if m.get('slide') is not None:
+            self.slide = m.get('slide')
+
+        if m.get('startMs') is not None:
+            self.start_ms = m.get('startMs')
 
         return self
 

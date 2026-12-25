@@ -342,6 +342,9 @@ from ._get_asset_download_url_response import GetAssetDownloadUrlResponse
 from ._get_chunk_request import GetChunkRequest
 from ._get_chunk_response_body import GetChunkResponseBody
 from ._get_chunk_response import GetChunkResponse
+from ._get_chunk_media_url_request import GetChunkMediaUrlRequest
+from ._get_chunk_media_url_response_body import GetChunkMediaUrlResponseBody
+from ._get_chunk_media_url_response import GetChunkMediaUrlResponse
 from ._get_credential_request import GetCredentialRequest
 from ._get_credential_response_body import GetCredentialResponseBody
 from ._get_credential_response import GetCredentialResponse
@@ -1021,6 +1024,12 @@ from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyChunkC
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyChunkConfiguration
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyEncryption
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMetadataSchema
+from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMultimodalImage
+from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules
+from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration
+from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMultimodalText
+from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMultimodalVideo
+from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMultimodal
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodySearchConfiguration
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBody
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules
@@ -1028,6 +1037,12 @@ from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBod
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataEncryption
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataLastError
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMetadataSchema
+from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMultimodalImage
+from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules
+from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration
+from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMultimodalText
+from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMultimodalVideo
+from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMultimodal
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataSearchConfiguration
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyData
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyAgenticFsMounts
@@ -1315,7 +1330,9 @@ from ._get_asset_response_body import GetAssetResponseBodyDataLastError
 from ._get_asset_response_body import GetAssetResponseBodyDataMetadata
 from ._get_asset_response_body import GetAssetResponseBodyData
 from ._get_asset_download_url_response_body import GetAssetDownloadUrlResponseBodyData
+from ._get_chunk_response_body import GetChunkResponseBodyDataLocation
 from ._get_chunk_response_body import GetChunkResponseBodyData
+from ._get_chunk_media_url_response_body import GetChunkMediaUrlResponseBodyData
 from ._get_credential_response_body import GetCredentialResponseBodyDataBoundAgents
 from ._get_credential_response_body import GetCredentialResponseBodyDataResourceRefs
 from ._get_credential_response_body import GetCredentialResponseBodyData
@@ -1385,6 +1402,12 @@ from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataC
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataEncryption
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataLastError
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMetadataSchema
+from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMultimodalImage
+from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules
+from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration
+from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMultimodalText
+from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMultimodalVideo
+from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMultimodal
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataSearchConfiguration
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyData
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataAgenticFsMounts
@@ -1614,6 +1637,7 @@ from ._list_assets_response_body import ListAssetsResponseBodyItemsChunkConfigur
 from ._list_assets_response_body import ListAssetsResponseBodyItemsLastError
 from ._list_assets_response_body import ListAssetsResponseBodyItemsMetadata
 from ._list_assets_response_body import ListAssetsResponseBodyItems
+from ._list_chunks_response_body import ListChunksResponseBodyItemsLocation
 from ._list_chunks_response_body import ListChunksResponseBodyItems
 from ._list_connector_models_response_body import ListConnectorModelsResponseBodyItems
 from ._list_connectors_response_body import ListConnectorsResponseBodyItems
@@ -1647,6 +1671,12 @@ from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyI
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsEncryption
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsLastError
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMetadataSchema
+from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMultimodalImage
+from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfigurationPreprocessRules
+from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfiguration
+from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMultimodalText
+from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMultimodalVideo
+from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMultimodal
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsSearchConfiguration
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItems
 from ._list_managed_agents_response_body import ListManagedAgentsResponseBodyItemsHarnessConfiguration
@@ -1783,7 +1813,12 @@ from ._retry_image_cache_request import RetryImageCacheRequestBody
 from ._retry_image_cache_response_body import RetryImageCacheResponseBodyDataError
 from ._retry_image_cache_response_body import RetryImageCacheResponseBodyData
 from ._retry_memory_task_response_body import RetryMemoryTaskResponseBodyData
+from ._search_knowledge_base_request import SearchKnowledgeBaseRequestBodyAudios
+from ._search_knowledge_base_request import SearchKnowledgeBaseRequestBodyImages
+from ._search_knowledge_base_request import SearchKnowledgeBaseRequestBodyTags
+from ._search_knowledge_base_request import SearchKnowledgeBaseRequestBodyVideos
 from ._search_knowledge_base_request import SearchKnowledgeBaseRequestBody
+from ._search_knowledge_base_response_body import SearchKnowledgeBaseResponseBodyDataChunksLocation
 from ._search_knowledge_base_response_body import SearchKnowledgeBaseResponseBodyDataChunksScores
 from ._search_knowledge_base_response_body import SearchKnowledgeBaseResponseBodyDataChunks
 from ._search_knowledge_base_response_body import SearchKnowledgeBaseResponseBodyData
@@ -1925,6 +1960,12 @@ from ._update_identity_provider_scimresponse_body import UpdateIdentityProviderS
 from ._update_identity_provider_scimresponse_body import UpdateIdentityProviderSCIMResponseBodyData
 from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules
 from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyChunkConfiguration
+from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyMultimodalImage
+from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules
+from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration
+from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyMultimodalText
+from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyMultimodalVideo
+from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyMultimodal
 from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodySearchConfiguration
 from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBody
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules
@@ -1932,6 +1973,12 @@ from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBod
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataEncryption
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataLastError
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMetadataSchema
+from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMultimodalImage
+from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules
+from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration
+from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMultimodalText
+from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMultimodalVideo
+from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMultimodal
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataSearchConfiguration
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyData
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyAgenticFsMounts
@@ -2505,6 +2552,9 @@ __all__ = [
     GetChunkRequest,
     GetChunkResponseBody,
     GetChunkResponse,
+    GetChunkMediaUrlRequest,
+    GetChunkMediaUrlResponseBody,
+    GetChunkMediaUrlResponse,
     GetCredentialRequest,
     GetCredentialResponseBody,
     GetCredentialResponse,
@@ -3184,6 +3234,12 @@ __all__ = [
     CreateKnowledgeBaseRequestBodyChunkConfiguration,
     CreateKnowledgeBaseRequestBodyEncryption,
     CreateKnowledgeBaseRequestBodyMetadataSchema,
+    CreateKnowledgeBaseRequestBodyMultimodalImage,
+    CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules,
+    CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration,
+    CreateKnowledgeBaseRequestBodyMultimodalText,
+    CreateKnowledgeBaseRequestBodyMultimodalVideo,
+    CreateKnowledgeBaseRequestBodyMultimodal,
     CreateKnowledgeBaseRequestBodySearchConfiguration,
     CreateKnowledgeBaseRequestBody,
     CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules,
@@ -3191,6 +3247,12 @@ __all__ = [
     CreateKnowledgeBaseResponseBodyDataEncryption,
     CreateKnowledgeBaseResponseBodyDataLastError,
     CreateKnowledgeBaseResponseBodyDataMetadataSchema,
+    CreateKnowledgeBaseResponseBodyDataMultimodalImage,
+    CreateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules,
+    CreateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration,
+    CreateKnowledgeBaseResponseBodyDataMultimodalText,
+    CreateKnowledgeBaseResponseBodyDataMultimodalVideo,
+    CreateKnowledgeBaseResponseBodyDataMultimodal,
     CreateKnowledgeBaseResponseBodyDataSearchConfiguration,
     CreateKnowledgeBaseResponseBodyData,
     CreateManagedAgentRequestBodyAgenticFsMounts,
@@ -3478,7 +3540,9 @@ __all__ = [
     GetAssetResponseBodyDataMetadata,
     GetAssetResponseBodyData,
     GetAssetDownloadUrlResponseBodyData,
+    GetChunkResponseBodyDataLocation,
     GetChunkResponseBodyData,
+    GetChunkMediaUrlResponseBodyData,
     GetCredentialResponseBodyDataBoundAgents,
     GetCredentialResponseBodyDataResourceRefs,
     GetCredentialResponseBodyData,
@@ -3548,6 +3612,12 @@ __all__ = [
     GetKnowledgeBaseResponseBodyDataEncryption,
     GetKnowledgeBaseResponseBodyDataLastError,
     GetKnowledgeBaseResponseBodyDataMetadataSchema,
+    GetKnowledgeBaseResponseBodyDataMultimodalImage,
+    GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules,
+    GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration,
+    GetKnowledgeBaseResponseBodyDataMultimodalText,
+    GetKnowledgeBaseResponseBodyDataMultimodalVideo,
+    GetKnowledgeBaseResponseBodyDataMultimodal,
     GetKnowledgeBaseResponseBodyDataSearchConfiguration,
     GetKnowledgeBaseResponseBodyData,
     GetManagedAgentResponseBodyDataAgenticFsMounts,
@@ -3777,6 +3847,7 @@ __all__ = [
     ListAssetsResponseBodyItemsLastError,
     ListAssetsResponseBodyItemsMetadata,
     ListAssetsResponseBodyItems,
+    ListChunksResponseBodyItemsLocation,
     ListChunksResponseBodyItems,
     ListConnectorModelsResponseBodyItems,
     ListConnectorsResponseBodyItems,
@@ -3810,6 +3881,12 @@ __all__ = [
     ListKnowledgeBasesResponseBodyItemsEncryption,
     ListKnowledgeBasesResponseBodyItemsLastError,
     ListKnowledgeBasesResponseBodyItemsMetadataSchema,
+    ListKnowledgeBasesResponseBodyItemsMultimodalImage,
+    ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfigurationPreprocessRules,
+    ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfiguration,
+    ListKnowledgeBasesResponseBodyItemsMultimodalText,
+    ListKnowledgeBasesResponseBodyItemsMultimodalVideo,
+    ListKnowledgeBasesResponseBodyItemsMultimodal,
     ListKnowledgeBasesResponseBodyItemsSearchConfiguration,
     ListKnowledgeBasesResponseBodyItems,
     ListManagedAgentsResponseBodyItemsHarnessConfiguration,
@@ -3946,7 +4023,12 @@ __all__ = [
     RetryImageCacheResponseBodyDataError,
     RetryImageCacheResponseBodyData,
     RetryMemoryTaskResponseBodyData,
+    SearchKnowledgeBaseRequestBodyAudios,
+    SearchKnowledgeBaseRequestBodyImages,
+    SearchKnowledgeBaseRequestBodyTags,
+    SearchKnowledgeBaseRequestBodyVideos,
     SearchKnowledgeBaseRequestBody,
+    SearchKnowledgeBaseResponseBodyDataChunksLocation,
     SearchKnowledgeBaseResponseBodyDataChunksScores,
     SearchKnowledgeBaseResponseBodyDataChunks,
     SearchKnowledgeBaseResponseBodyData,
@@ -4088,6 +4170,12 @@ __all__ = [
     UpdateIdentityProviderSCIMResponseBodyData,
     UpdateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules,
     UpdateKnowledgeBaseRequestBodyChunkConfiguration,
+    UpdateKnowledgeBaseRequestBodyMultimodalImage,
+    UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules,
+    UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration,
+    UpdateKnowledgeBaseRequestBodyMultimodalText,
+    UpdateKnowledgeBaseRequestBodyMultimodalVideo,
+    UpdateKnowledgeBaseRequestBodyMultimodal,
     UpdateKnowledgeBaseRequestBodySearchConfiguration,
     UpdateKnowledgeBaseRequestBody,
     UpdateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules,
@@ -4095,6 +4183,12 @@ __all__ = [
     UpdateKnowledgeBaseResponseBodyDataEncryption,
     UpdateKnowledgeBaseResponseBodyDataLastError,
     UpdateKnowledgeBaseResponseBodyDataMetadataSchema,
+    UpdateKnowledgeBaseResponseBodyDataMultimodalImage,
+    UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules,
+    UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration,
+    UpdateKnowledgeBaseResponseBodyDataMultimodalText,
+    UpdateKnowledgeBaseResponseBodyDataMultimodalVideo,
+    UpdateKnowledgeBaseResponseBodyDataMultimodal,
     UpdateKnowledgeBaseResponseBodyDataSearchConfiguration,
     UpdateKnowledgeBaseResponseBodyData,
     UpdateManagedAgentRequestBodyAgenticFsMounts,

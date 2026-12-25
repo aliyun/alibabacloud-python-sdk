@@ -12,7 +12,7 @@ class UpdateAssetRequest(DaraModel):
         self,
         body: main_models.UpdateAssetRequestBody = None,
     ):
-        # Provide at least one of the following: name, enabled, metadata, or chunkConfiguration.
+        # At least one of the following fields must be provided: name, enabled, metadata, or chunkConfiguration.
         # 
         # This parameter is required.
         self.body = body
@@ -46,15 +46,18 @@ class UpdateAssetRequestBody(DaraModel):
         enabled: bool = None,
         metadata: List[main_models.UpdateAssetRequestBodyMetadata] = None,
         name: str = None,
+        tags: List[str] = None,
     ):
-        # In the first phase, only AUTO and BY_SEPARATOR are supported, and maxChunkSize ranges from 1 to 6,000 characters. In the UPLOADING state, only the configuration snapshot is updated and used after the upload is confirmed. In the COMPLETED state, the asset is asynchronously re-parsed, chunked, and vectorized according to the new policy. Rebuilding chunks overwrites manual text and start/stop modifications. The FAILED state does not support retries. The PENDING, PROCESSING, DELETING, and DELETED states also return InvalidAssetState. Before asynchronous processing succeeds and conditional publication occurs, old results must still pass validation against current permissions, enabled status, and deletion status. If enabled=false is included in the same request, regular reading is stopped immediately.
+        # In the first phase, only AUTO and BY_SEPARATOR are supported. The maxChunkSize ranges from 1 to 6000 characters. In the UPLOADING state, only the configuration snapshot is updated and used after the upload is confirmed. In the COMPLETED state, the asset is asynchronously reparsed, chunked, and vectorized according to the new policy. Rebuilt chunks overwrite manual text and start/stop modifications. Retries are not supported in the FAILED state. The PENDING, PROCESSING, DELETING, and DELETED states also return InvalidAssetState. Before asynchronous processing succeeds and conditional publication occurs, old results must still pass validation for current permissions, enabled status, and deletion status. If enabled=false is included in the same request, regular reading is stopped immediately.
         self.chunk_configuration = chunk_configuration
-        # Specifies whether the asset is enabled. If set to false, the asset does not participate in regular viewing, retrieval, and downloading.
+        # Specifies whether the asset is enabled. If set to false, the asset is excluded from regular viewing, retrieval, and downloading.
         self.enabled = enabled
-        # Only fields declared in metadataSchema are allowed. Fields are incrementally merged by key, and unprovided keys are retained. Omitting the value, setting it to null, or setting it to an empty string indicates that the key is deleted. An empty array does not modify any keys. Fixed value or system variable fields cannot be overwritten or deleted by customers, and the backend rejects such modifications. Changes that affect retrieval projections are published with the new generation. Before publication, old results are still validated against current permissions, enabled status, and deletion status. When submitted together with chunkConfiguration, new chunks use the merged metadata.
+        # Only fields declared in metadataSchema are allowed. Fields are incrementally merged by key, and unprovided keys are retained. If a value is omitted, null, or an empty string, the key is deleted. An empty array does not modify any keys. Fixed value or system variable fields cannot be overwritten or deleted by customers, and the backend rejects such modifications. Changes that affect retrieval projections are published with a new generation. Before publication, old results are still validated against current permissions, enabled status, and deletion status. When submitted together with chunkConfiguration, new chunks use the merged metadata.
         self.metadata = metadata
-        # The updated display name. It can be up to 255 characters in length and does not change the content of the original file.
+        # The updated display name. The maximum length is 255 characters. The original content is not changed.
         self.name = name
+        # Replaces all tags of the current asset. A maximum of 64 tags are allowed. Each tag must be 1 to 128 characters in length. Duplicate tags are deduplicated. If this field is omitted, the existing tags are retained. If an empty array is provided, all tags are cleared. Before new results are published, the original tags are used.
+        self.tags = tags
 
     def validate(self):
         if self.chunk_configuration:
@@ -83,6 +86,9 @@ class UpdateAssetRequestBody(DaraModel):
         if self.name is not None:
             result['name'] = self.name
 
+        if self.tags is not None:
+            result['tags'] = self.tags
+
         return result
 
     def from_map(self, m: dict = None):
@@ -103,6 +109,9 @@ class UpdateAssetRequestBody(DaraModel):
         if m.get('name') is not None:
             self.name = m.get('name')
 
+        if m.get('tags') is not None:
+            self.tags = m.get('tags')
+
         return self
 
 class UpdateAssetRequestBodyMetadata(DaraModel):
@@ -111,11 +120,11 @@ class UpdateAssetRequestBodyMetadata(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The name of the field declared in metadataSchema. It must not be duplicated in the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.
+        # The name of the field declared in metadataSchema. The field name must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.
         # 
         # This parameter is required.
         self.key = key
-        # The string parsed according to the schema type. Omitting the value or providing an empty value during upload indicates that no value is assigned, and it is populated by the schema. In UpdateAsset, omitting the value, setting it to null, or setting it to an empty string indicates that the key is deleted, and unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
+        # The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and the field is populated by the schema. In UpdateAsset, if the value is omitted, null, or an empty string, the key is deleted. Unsubmitted keys remain unchanged. For DATETIME, ISO 8601 format with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
         self.value = value
 
     def validate(self):
@@ -154,17 +163,17 @@ class UpdateAssetRequestBodyChunkConfiguration(DaraModel):
         separator: str = None,
         strategy: str = None,
     ):
-        # The heading chunking level. This parameter is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or below this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraphs or sentences. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and validated by the backend according to the strategy.
+        # Required for the BY_HEADING strategy. The value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This field is ignored for other strategies and is validated by the backend according to the strategy.
         self.heading_level = heading_level
-        # The maximum chunk size, which ranges from 1 to 6,000 characters. It follows the character length metric of EB and is not the number of tokens. If omitted, the server default value is used.
+        # The maximum chunk size ranges from 1 to 6000 characters. This follows the character length metric of EB and is not the number of tokens. If omitted, the server default value is used.
         self.max_chunk_size = max_chunk_size
-        # The overlap size. This parameter takes effect only for BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and validated by the backend according to the strategy.
+        # Valid only for the BY_LENGTH strategy. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This field is ignored for other strategies and is validated by the backend according to the strategy.
         self.overlap_size = overlap_size
         # The text preprocessing rules applied before chunking.
         self.preprocess_rules = preprocess_rules
-        # Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. This parameter is ignored for other strategies.
+        # Required and non-empty when the strategy is BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This field is ignored for other strategies.
         self.separator = separator
-        # The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.
+        # The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration in the first phase, only AUTO and BY_SEPARATOR are accepted.
         # 
         # This parameter is required.
         self.strategy = strategy

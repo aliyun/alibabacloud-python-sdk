@@ -17,7 +17,7 @@ class GetAssetDownloadUrlResponseBody(DaraModel):
     ):
         # The stable result code.
         self.code = code
-        # The time-limited presigned GET URL and file information for the published original file. A status conflict is returned if no published result is available.
+        # The time-limited presigned GET URL and file information for the published original file. Returns a status conflict if no published result is available.
         self.data = data
         # The actual HTTP status code.
         self.http_status_code = http_status_code
@@ -93,7 +93,7 @@ class GetAssetDownloadUrlResponseBodyData(DaraModel):
         self.asset_id = asset_id
         # The MIME type of the published original file.
         self.content_type = content_type
-        # The short-term presigned GET URL authorized only for downloading the published original object. A unified OSS public endpoint is used. Long-term credentials are not returned, and the URL is not recorded in common logs.
+        # The short-term presigned GET URL authorized only for downloading the published original object. A unified OSS public endpoint is used. Long-term credentials are not returned, and the URL is not recorded in standard logs.
         self.download_url = download_url
         # The expiration time in ISO 8601 UTC format.
         self.expires_at = expires_at

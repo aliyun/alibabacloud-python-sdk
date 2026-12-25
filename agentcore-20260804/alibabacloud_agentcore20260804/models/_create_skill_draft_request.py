@@ -49,6 +49,7 @@ class CreateSkillDraftRequestBody(DaraModel):
         self.based_on_version = based_on_version
         # The commit message.
         self.commit_msg = commit_msg
+        # The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.
         self.display_name = display_name
         # The JSON string of the skill card, which contains the complete skill information.
         self.skill_card = skill_card

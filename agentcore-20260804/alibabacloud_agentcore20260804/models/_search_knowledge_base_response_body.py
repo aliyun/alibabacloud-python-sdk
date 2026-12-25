@@ -143,8 +143,15 @@ class SearchKnowledgeBaseResponseBodyDataChunks(DaraModel):
         asset_name: str = None,
         chunk_seq: int = None,
         chunk_token: str = None,
+        chunk_type: str = None,
         content: str = None,
+        content_source: str = None,
+        content_type: str = None,
+        expires_at: str = None,
         file_name: str = None,
+        location: main_models.SearchKnowledgeBaseResponseBodyDataChunksLocation = None,
+        media_token: str = None,
+        media_url: str = None,
         score: float = None,
         scores: main_models.SearchKnowledgeBaseResponseBodyDataChunksScores = None,
         source_location: str = None,
@@ -158,10 +165,24 @@ class SearchKnowledgeBaseResponseBodyDataChunks(DaraModel):
         self.chunk_seq = chunk_seq
         # An opaque token to be passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is returned if it has expired. It does not track concurrently published new results after pure start-stop operations, and must not be parsed or generated manually.
         self.chunk_token = chunk_token
+        # TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。
+        self.chunk_type = chunk_type
         # The chunk content that has passed permission, enablement status, and published version validations.
         self.content = content
+        # OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。
+        self.content_source = content_source
+        # 签名地址对应媒体文件的 MIME 类型。
+        self.content_type = content_type
+        # 媒体签名地址过期的 UTC 时间。
+        self.expires_at = expires_at
         # The file name that matches the published original file. It is not affected by changes to the asset display name.
         self.file_name = file_name
+        # 文档页码、段落、整图或音视频起止时间。
+        self.location = location
+        # 有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。
+        self.media_token = media_token
+        # URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。
+        self.media_url = media_url
         # The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.
         self.score = score
         # Retains the detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages not involved are not returned.
@@ -172,6 +193,8 @@ class SearchKnowledgeBaseResponseBodyDataChunks(DaraModel):
         self.title_path = title_path
 
     def validate(self):
+        if self.location:
+            self.location.validate()
         if self.scores:
             self.scores.validate()
 
@@ -192,11 +215,32 @@ class SearchKnowledgeBaseResponseBodyDataChunks(DaraModel):
         if self.chunk_token is not None:
             result['chunkToken'] = self.chunk_token
 
+        if self.chunk_type is not None:
+            result['chunkType'] = self.chunk_type
+
         if self.content is not None:
             result['content'] = self.content
 
+        if self.content_source is not None:
+            result['contentSource'] = self.content_source
+
+        if self.content_type is not None:
+            result['contentType'] = self.content_type
+
+        if self.expires_at is not None:
+            result['expiresAt'] = self.expires_at
+
         if self.file_name is not None:
             result['fileName'] = self.file_name
+
+        if self.location is not None:
+            result['location'] = self.location.to_map()
+
+        if self.media_token is not None:
+            result['mediaToken'] = self.media_token
+
+        if self.media_url is not None:
+            result['mediaUrl'] = self.media_url
 
         if self.score is not None:
             result['score'] = self.score
@@ -226,11 +270,33 @@ class SearchKnowledgeBaseResponseBodyDataChunks(DaraModel):
         if m.get('chunkToken') is not None:
             self.chunk_token = m.get('chunkToken')
 
+        if m.get('chunkType') is not None:
+            self.chunk_type = m.get('chunkType')
+
         if m.get('content') is not None:
             self.content = m.get('content')
 
+        if m.get('contentSource') is not None:
+            self.content_source = m.get('contentSource')
+
+        if m.get('contentType') is not None:
+            self.content_type = m.get('contentType')
+
+        if m.get('expiresAt') is not None:
+            self.expires_at = m.get('expiresAt')
+
         if m.get('fileName') is not None:
             self.file_name = m.get('fileName')
+
+        if m.get('location') is not None:
+            temp_model = main_models.SearchKnowledgeBaseResponseBodyDataChunksLocation()
+            self.location = temp_model.from_map(m.get('location'))
+
+        if m.get('mediaToken') is not None:
+            self.media_token = m.get('mediaToken')
+
+        if m.get('mediaUrl') is not None:
+            self.media_url = m.get('mediaUrl')
 
         if m.get('score') is not None:
             self.score = m.get('score')
@@ -254,6 +320,7 @@ class SearchKnowledgeBaseResponseBodyDataChunksScores(DaraModel):
         keyword: float = None,
         rerank: float = None,
         vector: float = None,
+        visual: float = None,
     ):
         # The normalized score for the fusion stage. It is not returned if this stage is not involved.
         self.fusion = fusion
@@ -263,6 +330,8 @@ class SearchKnowledgeBaseResponseBodyDataChunksScores(DaraModel):
         self.rerank = rerank
         # The normalized score for the vector channel. It is not returned if this stage is not involved.
         self.vector = vector
+        # 图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。
+        self.visual = visual
 
     def validate(self):
         pass
@@ -284,6 +353,9 @@ class SearchKnowledgeBaseResponseBodyDataChunksScores(DaraModel):
         if self.vector is not None:
             result['vector'] = self.vector
 
+        if self.visual is not None:
+            result['visual'] = self.visual
+
         return result
 
     def from_map(self, m: dict = None):
@@ -299,6 +371,118 @@ class SearchKnowledgeBaseResponseBodyDataChunksScores(DaraModel):
 
         if m.get('vector') is not None:
             self.vector = m.get('vector')
+
+        if m.get('visual') is not None:
+            self.visual = m.get('visual')
+
+        return self
+
+class SearchKnowledgeBaseResponseBodyDataChunksLocation(DaraModel):
+    def __init__(
+        self,
+        box_px: List[int] = None,
+        end_ms: int = None,
+        figure: int = None,
+        kind: str = None,
+        matched_frame_ms: int = None,
+        page: int = None,
+        page_size_px: List[int] = None,
+        paragraph: int = None,
+        slide: int = None,
+        start_ms: int = None,
+    ):
+        # 相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。
+        self.box_px = box_px
+        # 相对原始媒体起点的毫秒数。
+        self.end_ms = end_ms
+        # 图片在对应位置的序号，从 1 开始。
+        self.figure = figure
+        # page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。
+        self.kind = kind
+        # 视觉检索命中视频画面的毫秒位置。
+        self.matched_frame_ms = matched_frame_ms
+        # 从 1 开始，仅在 kind 为 page 时返回。
+        self.page = page
+        # 依次为宽和高，无法定位页面时省略。
+        self.page_size_px = page_size_px
+        # 从 1 开始，仅在 kind 为 paragraph 时返回。
+        self.paragraph = paragraph
+        # 从 1 开始，仅在 kind 为 slide 时返回。
+        self.slide = slide
+        # 相对原始媒体起点的毫秒数。
+        self.start_ms = start_ms
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.box_px is not None:
+            result['boxPx'] = self.box_px
+
+        if self.end_ms is not None:
+            result['endMs'] = self.end_ms
+
+        if self.figure is not None:
+            result['figure'] = self.figure
+
+        if self.kind is not None:
+            result['kind'] = self.kind
+
+        if self.matched_frame_ms is not None:
+            result['matchedFrameMs'] = self.matched_frame_ms
+
+        if self.page is not None:
+            result['page'] = self.page
+
+        if self.page_size_px is not None:
+            result['pageSizePx'] = self.page_size_px
+
+        if self.paragraph is not None:
+            result['paragraph'] = self.paragraph
+
+        if self.slide is not None:
+            result['slide'] = self.slide
+
+        if self.start_ms is not None:
+            result['startMs'] = self.start_ms
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('boxPx') is not None:
+            self.box_px = m.get('boxPx')
+
+        if m.get('endMs') is not None:
+            self.end_ms = m.get('endMs')
+
+        if m.get('figure') is not None:
+            self.figure = m.get('figure')
+
+        if m.get('kind') is not None:
+            self.kind = m.get('kind')
+
+        if m.get('matchedFrameMs') is not None:
+            self.matched_frame_ms = m.get('matchedFrameMs')
+
+        if m.get('page') is not None:
+            self.page = m.get('page')
+
+        if m.get('pageSizePx') is not None:
+            self.page_size_px = m.get('pageSizePx')
+
+        if m.get('paragraph') is not None:
+            self.paragraph = m.get('paragraph')
+
+        if m.get('slide') is not None:
+            self.slide = m.get('slide')
+
+        if m.get('startMs') is not None:
+            self.start_ms = m.get('startMs')
 
         return self
 
