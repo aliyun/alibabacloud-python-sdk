@@ -107,33 +107,33 @@ class GetCustomerBasicDetailResponseBodyData(DaraModel):
         remark: str = None,
         report_type: int = None,
     ):
-        # The association date. The value is a millisecond timestamp. This parameter has a value only for strong associations.
+        # The association date. The value is a millisecond timestamp and is returned only for strong associations.
         self.association_time = association_time
         # The account association type. Valid values: 1: Cloud association. 2: MaaS association.
         self.business_relation_type = business_relation_type
         # The logon name.
         self.customer_account = customer_account
-        # The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Associated customer after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.
+        # The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Customer associated after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.
         self.customer_classification = customer_classification
         # The account ID (customer UID).
         self.customer_pk = customer_pk
-        # The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter has a value only for strong associations.
+        # The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter is returned only for strong associations.
         self.customer_rebate_type = customer_rebate_type
         # The email address. This parameter is returned only when the association is strong and the account has a value.
         self.email = email
-        # The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter has a value only for cloud associations.
+        # The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter is returned only for cloud associations.
         self.global_consumption_tag = global_consumption_tag
-        # The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter has a value only for MaaS associations.
+        # The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter is returned only for MaaS associations.
         self.maas_consumption_tag = maas_consumption_tag
-        # The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending to take effect. 2: In effect. 3: Voided. This parameter has a value only for cloud associations.
+        # The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending effectiveness. 2: Effective. 3: Voided. This parameter is returned only for cloud associations.
         self.payment_notification_status = payment_notification_status
         # The secure phone number. This parameter is returned only when the association is strong and the account has a value.
         self.phone = phone
         # The real-name verification name.
         self.real_name = real_name
-        # The remark.
+        # The remark. This field is not exposed externally.
         self.remark = remark
-        # The report type. For cloud associations, valid values: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. For MaaS associations, valid values: 1: Purely new. 2: Existing account customer.
+        # The report type. Valid values for cloud association: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. Valid values for MaaS association: 1: Purely new. 2: Existing account customer.
         self.report_type = report_type
 
     def validate(self):

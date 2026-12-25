@@ -134,7 +134,7 @@ class GetIntlCommissionDetailFileListResponseBodyDataFileList(DaraModel):
         commission_policy_name: str = None,
         file_name: str = None,
     ):
-        # The push status of the file to OSS. Valid values: Initialized, Processing, Succeeded, Failed.
+        # The push status of the OSS file. Valid values: Initialized, Processing, Succeeded, and Failed.
         self.bucket_sync_status = bucket_sync_status
         # The name of the policy.
         self.commission_policy_name = commission_policy_name

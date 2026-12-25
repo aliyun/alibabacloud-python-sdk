@@ -43,23 +43,25 @@ class OutboundQueryRecordListRequest(DaraModel):
         self.language = language
         # The lead name for fuzzy search.
         self.lead_name = lead_name
-        # The page number. Pages start from 1.
+        # The page number, starting from 1.
         # 
         # This parameter is required.
         self.page_num = page_num
-        # The number of entries per page. Minimum value: 1. Maximum value: 100. Default value: 50.
+        # The number of entries per page. Valid values: 1 to 100. Default value: 50.
         # 
         # This parameter is required.
         self.page_size = page_size
         # The last four digits of the phone number.
         self.phone_last_4 = phone_last_4
-        # The field used for sorting. Valid value: callStartTime.
+        # The field by which to sort. Valid value: callStartTime.
         self.sort_field = sort_field
-        # The sort order. Valid values: asc, desc.
+        # The sort order. Valid values:
+        # - asc: Ascending order.
+        # - desc: Descending order.
         self.sort_order = sort_order
-        # The UID of the partner whose records you want to view. This parameter takes effect only when called by a primary account and must be consistent with the partner to which the caller belongs. Otherwise, the query is performed based on the caller identity.
+        # The UID of the partner to view. This parameter takes effect only when called by a primary account and must match the partner to which the caller belongs. Otherwise, the query is performed based on the caller\"s own identity.
         self.view_partner_uid = view_partner_uid
-        # The UID of the RAM user whose records you want to view. This parameter takes effect only when called by a RAM user and must be consistent with the caller. Otherwise, the query is performed based on the caller identity.
+        # The UID of the RAM user to view. This parameter takes effect only when called by a RAM user and must match the caller\"s own UID. Otherwise, the query is performed based on the caller\"s own identity.
         self.view_ram_uid = view_ram_uid
 
     def validate(self):

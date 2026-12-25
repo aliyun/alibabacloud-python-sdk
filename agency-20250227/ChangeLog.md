@@ -1,3 +1,18 @@
+2026-12-25 Version: 2.0.0
+- Delete API LeadsDetail.
+- Delete API LeadsList.
+- Delete API LeadsProcessRecords.
+- Delete API LeadsReportRecords.
+- Delete API LeadsSubmitFeedback.
+- Update API IntelligenceProcessRecords: delete response parameters Body.Data.$.CallSummary.
+- Update API OutboundQueryRecordList: delete response parameters Body.Data.Data.$.AsrText.
+- Update API OutboundQueryRecordList: delete response parameters Body.Data.Data.$.AsrTextShow.
+- Update API OutboundQueryRecordList: delete response parameters Body.Data.Data.$.HasAsrText.
+- Update API OutboundQueryRecordList: delete response parameters Body.Data.Data.$.HasRecording.
+- Update API OutboundQueryRecordList: delete response parameters Body.Data.Data.$.RecordingUrl.
+- Update API OutboundQueryRecordList: delete response parameters Body.Data.Data.$.Summary.
+
+
 2026-12-17 Version: 1.6.0
 - Support API GetCustomerBasicDetail.
 - Support API GetCustomerInvitationList.

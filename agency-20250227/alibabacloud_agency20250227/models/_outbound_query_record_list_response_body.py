@@ -18,13 +18,13 @@ class OutboundQueryRecordListResponseBody(DaraModel):
         msg: str = None,
         request_id: str = None,
     ):
-        # The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+        # The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.
         self.access_denied_detail = access_denied_detail
         # The return code. A value of 200 indicates success.
         self.code = code
-        # The paginated result of outbound call records.
+        # The paginated results of outbound call records.
         self.data = data
-        # The HTTP status code used in the response of the POP API.
+        # The HTTP status code used in the POP API response.
         self.http_status_code = http_status_code
         # The message. This is a compatibility field.
         self.message = message
@@ -106,13 +106,13 @@ class OutboundQueryRecordListResponseBodyData(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+        # The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.
         self.access_denied_detail = access_denied_detail
         # The return code. A value of 200 indicates success.
         self.code = code
         # The list of outbound call records.
         self.data = data
-        # The HTTP status code used in the response of the POP API.
+        # The HTTP status code used in the POP API response.
         self.http_status_code = http_status_code
         # The message. This is a compatibility field.
         self.message = message
@@ -269,8 +269,6 @@ class OutboundQueryRecordListResponseBodyDataPageInfo(DaraModel):
 class OutboundQueryRecordListResponseBodyDataData(DaraModel):
     def __init__(
         self,
-        asr_text: str = None,
-        asr_text_show: str = None,
         call_duration: int = None,
         call_end_time: str = None,
         call_start_time: str = None,
@@ -284,16 +282,8 @@ class OutboundQueryRecordListResponseBodyDataData(DaraModel):
         customer_name: str = None,
         customer_uid: str = None,
         gmt_create: str = None,
-        has_asr_text: bool = None,
-        has_recording: bool = None,
         lead_name: str = None,
-        recording_url: str = None,
-        summary: str = None,
     ):
-        # The content of the ASR transcript.
-        self.asr_text = asr_text
-        # The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as ["Partner: xxx", "Customer: yyy"].
-        self.asr_text_show = asr_text_show
         # The duration of the call, in seconds.
         self.call_duration = call_duration
         # The end time of the call. Format: yyyy-MM-dd HH:mm:ss.
@@ -313,30 +303,22 @@ class OutboundQueryRecordListResponseBodyDataData(DaraModel):
         self.call_status_name = call_status_name
         # The name of the caller.
         self.caller_name = caller_name
-        # The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).
+        # The name of the contact. The name is desensitized by retaining the first character and replacing the remaining characters with asterisks (*).
         self.contact_name = contact_name
-        # The contact phone number. The phone number is masked by retaining only the last four digits.
+        # The contact phone number. The number is desensitized by retaining only the last four digits.
         self.contact_phone = contact_phone
         # The unique identifier of the CTI call.
         self.cti_id = cti_id
-        # The name of the customer account. The name is masked by retaining only the last four characters.
+        # The name of the customer account. The name is desensitized by retaining only the last four characters.
         self.customer_account_name = customer_account_name
         # The name of the customer.
         self.customer_name = customer_name
-        # The UID of the customer. The UID is masked by retaining only the last four digits.
+        # The UID of the customer. The UID is desensitized by retaining only the last four digits.
         self.customer_uid = customer_uid
         # The time when the record was created. Format: yyyy-MM-dd HH:mm:ss.
         self.gmt_create = gmt_create
-        # Indicates whether an ASR transcript is available.
-        self.has_asr_text = has_asr_text
-        # Indicates whether a recording is available.
-        self.has_recording = has_recording
         # The name of the lead.
         self.lead_name = lead_name
-        # The signed URL for recording playback. The URL is valid for 2 hours.
-        self.recording_url = recording_url
-        # The summary of the call.
-        self.summary = summary
 
     def validate(self):
         pass
@@ -346,12 +328,6 @@ class OutboundQueryRecordListResponseBodyDataData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
-        if self.asr_text is not None:
-            result['AsrText'] = self.asr_text
-
-        if self.asr_text_show is not None:
-            result['AsrTextShow'] = self.asr_text_show
-
         if self.call_duration is not None:
             result['CallDuration'] = self.call_duration
 
@@ -391,31 +367,13 @@ class OutboundQueryRecordListResponseBodyDataData(DaraModel):
         if self.gmt_create is not None:
             result['GmtCreate'] = self.gmt_create
 
-        if self.has_asr_text is not None:
-            result['HasAsrText'] = self.has_asr_text
-
-        if self.has_recording is not None:
-            result['HasRecording'] = self.has_recording
-
         if self.lead_name is not None:
             result['LeadName'] = self.lead_name
-
-        if self.recording_url is not None:
-            result['RecordingUrl'] = self.recording_url
-
-        if self.summary is not None:
-            result['Summary'] = self.summary
 
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
-        if m.get('AsrText') is not None:
-            self.asr_text = m.get('AsrText')
-
-        if m.get('AsrTextShow') is not None:
-            self.asr_text_show = m.get('AsrTextShow')
-
         if m.get('CallDuration') is not None:
             self.call_duration = m.get('CallDuration')
 
@@ -455,20 +413,8 @@ class OutboundQueryRecordListResponseBodyDataData(DaraModel):
         if m.get('GmtCreate') is not None:
             self.gmt_create = m.get('GmtCreate')
 
-        if m.get('HasAsrText') is not None:
-            self.has_asr_text = m.get('HasAsrText')
-
-        if m.get('HasRecording') is not None:
-            self.has_recording = m.get('HasRecording')
-
         if m.get('LeadName') is not None:
             self.lead_name = m.get('LeadName')
-
-        if m.get('RecordingUrl') is not None:
-            self.recording_url = m.get('RecordingUrl')
-
-        if m.get('Summary') is not None:
-            self.summary = m.get('Summary')
 
         return self
 

@@ -31,15 +31,15 @@ class GetIntlCommissionDetailFileListRequest(DaraModel):
         # 
         # This parameter is required.
         self.oss_bucket_name = oss_bucket_name
-        # The endpoint of the OSS bucket used for file sharing.
+        # The endpoint of the Object Storage Service (OSS) bucket for file sharing.
         # 
         # This parameter is required.
         self.oss_endpoint = oss_endpoint
-        # The region where the current OSS bucket is located.
+        # The region of the current OSS bucket.
         # 
         # This parameter is required.
         self.oss_region = oss_region
-        # The STS token used to upload files to OSS.
+        # The Security Token Service (STS) token used to upload files to OSS.
         # 
         # This parameter is required.
         self.oss_security_token = oss_security_token

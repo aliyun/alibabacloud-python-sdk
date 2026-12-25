@@ -23,9 +23,9 @@ class CustomerNoteCreateResponseBody(DaraModel):
         self.data = data
         # The HTTP status code returned by the POP API.
         self.http_status_code = http_status_code
-        # The message returned for the request.
+        # The message returned in the response.
         self.message = message
-        # The message. Same as Message.
+        # The message.
         self.msg = msg
         # The request ID.
         self.request_id = request_id

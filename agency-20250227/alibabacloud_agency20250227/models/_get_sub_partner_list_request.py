@@ -12,17 +12,17 @@ class GetSubPartnerListRequest(DaraModel):
         sub_partner_company_name: str = None,
         sub_partner_pid: str = None,
     ):
-        # The page number, starting from 1.
+        # The page number. Pages start from 1.
         # 
         # This parameter is required.
         self.page_no = page_no
-        # The number of entries per page. Maximum value: 100.
+        # The number of entries to return on each page. Maximum value: 100.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The company name of the secondary partner.
+        # The company name of the sub-partner.
         self.sub_partner_company_name = sub_partner_company_name
-        # The PID of the secondary partner.
+        # The PID of the sub-partner.
         self.sub_partner_pid = sub_partner_pid
 
     def validate(self):

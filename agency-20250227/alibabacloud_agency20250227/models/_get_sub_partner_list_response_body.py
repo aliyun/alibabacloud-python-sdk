@@ -18,21 +18,21 @@ class GetSubPartnerListResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
-        # The message returned.
+        # The returned message.
         self.message = message
         # The current page number.
         self.page_no = page_no
-        # The number of secondary distributors returned per page. Maximum value: 100.
+        # The number of sub-partners returned on each page. Maximum value: 100.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The list of secondary distributors.
+        # The list of sub-partners.
         self.sub_partner_list = sub_partner_list
         # Indicates whether the call was successful.
         self.success = success
-        # The total number of entries that match the query conditions.
+        # The total number of entries that meet the query conditions.
         self.total = total
 
     def validate(self):
@@ -115,29 +115,29 @@ class GetSubPartnerListResponseBodySubPartnerList(DaraModel):
         pid: str = None,
         province: str = None,
     ):
-        # The detailed registered address.
+        # The detailed address where the sub-partner is registered.
         self.address = address
-        # The agreement status code.
+        # The code of the agreement status.
         self.agreement_status = agreement_status
         # The description of the agreement status.
         self.agreement_status_desc = agreement_status_desc
-        # The city of the registered address.
+        # The city where the sub-partner is registered.
         self.city = city
-        # The name of the secondary distributor.
+        # The name of the sub-partner.
         self.company_name = company_name
         # The name of the contact.
         self.contact = contact
-        # The district or county of the registered address.
+        # The district where the sub-partner is registered.
         self.district = district
-        # The time when the secondary distributor first joined.
+        # The time when the sub-partner was initially onboarded.
         self.join_time = join_time
-        # The name of the primary account of the secondary distributor.
+        # The name of the main account of the sub-partner.
         self.master_account = master_account
-        # The UID of the primary account of the secondary distributor.
+        # The UID of the main account of the sub-partner.
         self.master_uid = master_uid
-        # The PID of the secondary distributor.
+        # The PID of the sub-partner.
         self.pid = pid
-        # The province of the registered address.
+        # The province where the sub-partner is registered.
         self.province = province
 
     def validate(self):

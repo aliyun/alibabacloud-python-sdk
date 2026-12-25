@@ -19,7 +19,7 @@ class CustomerNoteEditRequest(DaraModel):
         self.contact_name = contact_name
         # The content of the note.
         self.note_content = note_content
-        # The ID of the note. This parameter is required.
+        # The ID of the note.
         self.note_id = note_id
         # The time when the contact was made. The value is a timestamp in milliseconds.
         self.touch_date = touch_date

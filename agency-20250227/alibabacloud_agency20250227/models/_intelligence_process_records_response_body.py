@@ -18,7 +18,7 @@ class IntelligenceProcessRecordsResponseBody(DaraModel):
         msg: str = None,
         request_id: str = None,
     ):
-        # The detailed access denial information returned when the RAM user lacks permissions.
+        # The details of the access denial when RAM permissions are insufficient.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
@@ -99,7 +99,6 @@ class IntelligenceProcessRecordsResponseBody(DaraModel):
 class IntelligenceProcessRecordsResponseBodyData(DaraModel):
     def __init__(
         self,
-        call_summary: str = None,
         feedback_info: str = None,
         gmt_create: str = None,
         no_intention_reason: str = None,
@@ -109,25 +108,23 @@ class IntelligenceProcessRecordsResponseBodyData(DaraModel):
         status_after: int = None,
         status_before: int = None,
     ):
-        # The outbound call summary.
-        self.call_summary = call_summary
         # The feedback information.
         self.feedback_info = feedback_info
         # The creation time.
         self.gmt_create = gmt_create
-        # The reason for no interest.
+        # The reason for no intention.
         self.no_intention_reason = no_intention_reason
         # The operator.
-        # - If the operation is performed by the Alibaba Cloud account, the value is the UID of the Alibaba Cloud account.
+        # - If the operation is performed by the primary account, the value is the UID of the primary account.
         # - If the operation is performed by an employee account, the value is the UID of the employee account.
         self.operator_emp_id = operator_emp_id
         # The name of the operator.
-        # - If the operation is performed by the Alibaba Cloud account, the value is the logon name of the Alibaba Cloud account.
+        # - If the operation is performed by the primary account, the value is the logon name of the primary account.
         # - If the operation is performed by an employee account, the value is the logon name of the employee account.
         self.operator_name = operator_name
         # The record type. Valid values:
-        # - create: Creation.
-        # - update: Update.
+        # - create: creation
+        # - update: update
         self.record_type = record_type
         # The status after the change.
         self.status_after = status_after
@@ -142,9 +139,6 @@ class IntelligenceProcessRecordsResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
-        if self.call_summary is not None:
-            result['CallSummary'] = self.call_summary
-
         if self.feedback_info is not None:
             result['FeedbackInfo'] = self.feedback_info
 
@@ -173,9 +167,6 @@ class IntelligenceProcessRecordsResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
-        if m.get('CallSummary') is not None:
-            self.call_summary = m.get('CallSummary')
-
         if m.get('FeedbackInfo') is not None:
             self.feedback_info = m.get('FeedbackInfo')
 

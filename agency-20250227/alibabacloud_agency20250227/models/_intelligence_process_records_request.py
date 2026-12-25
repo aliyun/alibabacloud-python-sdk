@@ -9,7 +9,7 @@ class IntelligenceProcessRecordsRequest(DaraModel):
         self,
         group_id: int = None,
     ):
-        # The ID of the lead group.
+        # The intelligence group ID.
         self.group_id = group_id
 
     def validate(self):
