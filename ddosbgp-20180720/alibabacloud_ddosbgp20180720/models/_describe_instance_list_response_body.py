@@ -64,6 +64,7 @@ class DescribeInstanceListResponseBody(DaraModel):
 class DescribeInstanceListResponseBodyInstanceList(DaraModel):
     def __init__(
         self,
+        agentic_spec: int = None,
         auto_protect_condition: main_models.DescribeInstanceListResponseBodyInstanceListAutoProtectCondition = None,
         auto_renewal: bool = None,
         blackholding_count: str = None,
@@ -81,68 +82,70 @@ class DescribeInstanceListResponseBodyInstanceList(DaraModel):
         resource_group_id: str = None,
         status: str = None,
     ):
-        # The automatic binding condition.
+        # Specifies whether the instance is an Agentic instance.
+        self.agentic_spec = agentic_spec
+        # The conditions for automatic association.
         self.auto_protect_condition = auto_protect_condition
-        # Indicates whether auto-renewal is enabled for the instance. Valid values:
+        # Specifies whether auto-renewal is enabled for the instance. Valid values:
         # 
-        # - **true**: Enabled.
-        # - **false**: Disabled.
+        # - **true**: enabled.
+        # - **false**: disabled.
         self.auto_renewal = auto_renewal
-        # The number of IP addresses that are in blackhole filtering status among the assets that are assigned public IP addresses protected by the instance.
+        # The number of assets that are assigned public IP addresses and protected by the instance that are in the blackhole filtering status.
         # 
-        # > You can invoke [DeleteBlackhole](https://help.aliyun.com/document_detail/118692.html) to deactivate blackhole filtering for a single protected IP address.
+        # > You can invoke the [DeleteBlackhole](https://help.aliyun.com/document_detail/118692.html) operation to deactivate the blackhole filtering status for a single protected IP address.
         self.blackholding_count = blackholding_count
-        # The commodity type of the instance.
+        # The commodity type of the instance. Valid values:
         # 
-        # - **ddos_ddosorigin_public_cn**: Anti-DDoS Origin 2.0 (Pay-as-you-go) China site.
-        # - **ddos_ddosorigin_public_intl**: Anti-DDoS Origin 2.0 (Pay-as-you-go) International site.
+        # - **ddos_ddosorigin_public_cn**: Anti-DDoS Origin 2.0 (Pay-as-you-go) on the Alibaba Cloud China site.
+        # - **ddos_ddosorigin_public_intl**: Anti-DDoS Origin 2.0 (Pay-as-you-go) on the Alibaba Cloud International site.
         self.commodity_type = commodity_type
-        # The asset overwrite type of the instance.
+        # The Asset overwrite type of the instance. Valid values:
         # 
-        # - **1**: Supports assets that are assigned public IP addresses in multiple regions globally.
-        # - **2**: Supports assets that are assigned public IP addresses in multiple regions in the Chinese mainland.
-        # - **3**: Supports assets that are assigned public IP addresses in multiple regions outside the Chinese mainland.
-        # - **4**: Supports assets that are assigned public IP addresses in a single region globally.
+        # - **1**: assets that are assigned public IP addresses across multiple regions worldwide.
+        # - **2**: assets that are assigned public IP addresses across multiple regions in the Chinese mainland.
+        # - **3**: assets that are assigned public IP addresses across multiple regions outside the Chinese mainland.
+        # - **4**: assets that are assigned public IP addresses in a single region worldwide.
         self.coverage_type = coverage_type
         # The overdue payment status. Valid values:
         # 
-        # - **0**: No overdue payment.
-        # - **1**: Overdue payment.
+        # - **0**: no overdue payments.
+        # - **1**: overdue payment.
         self.debt_status = debt_status
-        # The expiration time of the instance. The value is a UNIX timestamp. Unit: milliseconds.
+        # The expiration time of the instance. The value is a UNIX timestamp in milliseconds.
         self.expire_time = expire_time
-        # The purchase time of the instance. The value is a UNIX timestamp. Unit: milliseconds.
+        # The purchase time of the instance. The value is a UNIX timestamp in milliseconds.
         self.gmt_create = gmt_create
         # The instance ID.
         self.instance_id = instance_id
-        # The mitigation plan type of the instance. Valid values:
+        # The protection plan type of the instance. Valid values:
         # 
-        # - **0**: Professional.
-        # - **1**: Enterprise.
+        # - **0**: Professional Edition.
+        # - **1**: Enterprise Edition.
         self.instance_type = instance_type
         # The protocol type of the IP assets protected by the instance. Valid values:
         # 
-        # - **IPv4**: IPv4 protocol.
-        # - **IPv6**: IPv6 protocol.
+        # - **IPv4**: IPv4.
+        # - **IPv6**: IPv6.
         self.ip_type = ip_type
-        # The full logs property.
+        # The properties of full logs.
         self.log_ext = log_ext
-        # The type of the cloud service associated with the instance. This parameter is not returned by default. It is returned only when the Anti-DDoS Origin instance is created by another cloud service, with the corresponding cloud service code.
+        # The type of the cloud service associated with the instance. By default, this parameter is not returned. This parameter is returned only when the Anti-DDoS Origin instance is created by using another cloud service. In this case, the code of the cloud service is returned.
         # 
         # Valid values:
         # 
-        # - **gamebox**: The Anti-DDoS Origin instance is created by Game Security Box.
-        # - **eip**: The Anti-DDoS Origin instance is created by an EIP with Anti-DDoS (Enhanced) enabled.
+        # - **gamebox**: The Anti-DDoS Origin instance is created by using the Game Security Box service.
+        # - **eip**: The Anti-DDoS Origin instance is created by using an Elastic IP Address (EIP) with Anti-DDoS (Enhanced) enabled.
         self.product = product
         # The remark of the instance.
         self.remark = remark
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The status of the instance. Valid values:
         # 
-        # - **1**: Normal.
-        # - **2**: Expired.
-        # - **3**: Released.
+        # - **1**: normal.
+        # - **2**: expired.
+        # - **3**: released.
         self.status = status
 
     def validate(self):
@@ -154,6 +157,9 @@ class DescribeInstanceListResponseBodyInstanceList(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agentic_spec is not None:
+            result['AgenticSpec'] = self.agentic_spec
+
         if self.auto_protect_condition is not None:
             result['AutoProtectCondition'] = self.auto_protect_condition.to_map()
 
@@ -206,6 +212,9 @@ class DescribeInstanceListResponseBodyInstanceList(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AgenticSpec') is not None:
+            self.agentic_spec = m.get('AgenticSpec')
+
         if m.get('AutoProtectCondition') is not None:
             temp_model = main_models.DescribeInstanceListResponseBodyInstanceListAutoProtectCondition()
             self.auto_protect_condition = temp_model.from_map(m.get('AutoProtectCondition'))
@@ -262,7 +271,7 @@ class DescribeInstanceListResponseBodyInstanceListAutoProtectCondition(DaraModel
         self,
         events: List[str] = None,
     ):
-        # The events on which automatic binding is based.
+        # The events based on which automatic association is triggered.
         self.events = events
 
     def validate(self):

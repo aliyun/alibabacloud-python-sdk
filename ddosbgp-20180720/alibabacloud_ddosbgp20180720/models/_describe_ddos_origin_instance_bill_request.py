@@ -14,20 +14,20 @@ class DescribeDdosOriginInstanceBillRequest(DaraModel):
     ):
         # The end timestamp of the query. Unit: milliseconds. The time span cannot exceed 30 days.
         self.end_time = end_time
-        # Specifies whether to display billing details. Valid values:
-        # - **true**: Displays billing information.
-        # - **false**: Displays only global instance information without billing details.
+        # Specifies whether to display the bill details. Valid values:
+        # - **true**: displays the billing information.
+        # - **false**: displays only the global instance information and does not display the bill details.
         self.is_show_list = is_show_list
         # The start timestamp of the query. Unit: milliseconds.
         self.start_time = start_time
         # The bill type. Valid values:
-        # - **flow_cn**: clean traffic bill for EIPs with Anti-DDoS (Enhanced) enabled in the Chinese mainland.
-        # - **flow_ov**: clean traffic bill for EIPs with Anti-DDoS (Enhanced) enabled outside the Chinese mainland.
-        # - **standard_assets_flow_cn**: clean traffic bill for Regular Alibaba Cloud services in the Chinese mainland.
-        # - **standard_assets_flow_ov**: clean traffic bill for Regular Alibaba Cloud services outside the Chinese mainland.
-        # - **function**: feature activation bill.
-        # - **ip_count**: protected IP address count bill.
-        # - **monthly_summary**: monthly summary bill.
+        # - **flow_cn**: bills for clean traffic of EIPs with Anti-DDoS (Enhanced) enabled in the Chinese mainland.
+        # - **flow_ov**: bills for clean traffic of EIPs with Anti-DDoS (Enhanced) enabled outside the Chinese mainland.
+        # - **standard_assets_flow_cn**: bills for clean traffic of regular Alibaba Cloud services in the Chinese mainland.
+        # - **standard_assets_flow_ov**: bills for clean traffic of regular Alibaba Cloud services outside the Chinese mainland.
+        # - **function**: bills for feature activation.
+        # - **ip_count**: bills for the number of protected IP addresses.
+        # - **monthly_summary**: monthly summary bills.
         self.type = type
 
     def validate(self):

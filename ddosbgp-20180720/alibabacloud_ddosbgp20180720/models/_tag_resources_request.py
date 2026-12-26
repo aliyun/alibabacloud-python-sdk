@@ -16,25 +16,25 @@ class TagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag: List[main_models.TagResourcesRequestTag] = None,
     ):
-        # The ID of the region in which the instance resides.
+        # The region ID of the Anti-DDoS Origin instance.
         # 
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query the most recent region list.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query all region IDs supported by Anti-DDoS Origin.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource group to which the instance belongs in Resource Management.
+        # The ID of the resource group to which the Anti-DDoS Origin instance belongs in Resource Management.
         # 
-        # If you do not specify this parameter, the instance belongs to the default resource group.
+        # If you do not specify this parameter, the default resource group is used.
         self.resource_group_id = resource_group_id
-        # The IDs of the instances to which you want to add tags. You can specify up to 51 IDs.
+        # The IDs of the Anti-DDoS Origin instances to which you want to attach tags. You can specify up to 51 instance IDs.
         # 
         # This parameter is required.
         self.resource_id = resource_id
-        # The type of the resource to which you want to add tags. Set the value to **INSTANCE**, which indicates instances.
+        # The type of the resource to which you want to attach tags. Set the value to **INSTANCE**, which specifies an instance.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tags to add. You can specify up to 21 tags.
+        # The tags (key-value pairs) that you want to attach. This parameter is required. You must specify at least one Tag.Key and Tag.Value pair. You can specify up to 21 tag pairs.
         self.tag = tag
 
     def validate(self):
@@ -95,11 +95,11 @@ class TagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the tag to add.
+        # The key of the tag that you want to attach.
         # 
-        # > If the specified key does not exist, a key is created.
+        # > If the specified tag key does not exist, the tag key is created.
         self.key = key
-        # The value of the tag to add.
+        # The value of the tag that you want to attach.
         # 
         # > If the specified tag value does not exist, the tag value is created.
         self.value = value

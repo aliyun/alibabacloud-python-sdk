@@ -1,3 +1,11 @@
+2026-12-26 Version: 3.2.1
+- Update API DescribeAssetGroup: add request parameters PageNo.
+- Update API DescribeAssetGroup: add request parameters PageSize.
+- Update API DescribeAssetGroupToInstance: add request parameters PageNo.
+- Update API DescribeAssetGroupToInstance: add request parameters PageSize.
+- Update API DescribeInstanceList: add response parameters Body.InstanceList.$.AgenticSpec.
+
+
 2026-10-30 Version: 3.2.0
 - Support API MoveIp.
 

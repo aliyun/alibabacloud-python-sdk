@@ -24,46 +24,46 @@ class DescribeInstanceListRequest(DaraModel):
         resource_group_id: str = None,
         tag: List[main_models.DescribeInstanceListRequestTag] = None,
     ):
-        # The IDs of the Anti-DDoS Origin instances to query. Specify the value in the `["<Instance ID 1>","<Instance ID 2>",……]` format.
+        # The IDs of the Anti-DDoS Origin instances to query. Specify the IDs in the `["<Instance ID 1>","<Instance ID 2>",...]` format.
         self.instance_id_list = instance_id_list
-        # The mitigation plan type of the Anti-DDoS Origin instance to query. Valid values:
+        # The protection plan type of the Anti-DDoS Origin instances to query. Valid values:
         # 
-        # - **0**: Professional.
-        # - **1**: Enterprise.
+        # - **0**: Professional Edition.
+        # - **1**: Enterprise Edition.
         self.instance_type = instance_type
-        # The mitigation plan types of the Anti-DDoS Origin instances to query.
+        # The protection plan types of the Anti-DDoS Origin instances to query.
         self.instance_type_list = instance_type_list
-        # The protected IP address of the Anti-DDoS Origin instance to query.
+        # The IP address of the protected object of the Anti-DDoS Origin instances to query.
         self.ip = ip
-        # The protocol type of the IP assets protected by the Anti-DDoS Origin instance to query. Valid values:
+        # The protocol type of the IP assets protected by the Anti-DDoS Origin instances to query. Valid values:
         # 
-        # - **IPv4**: IPv4 protocol.
-        # - **IPv6**: IPv6 protocol.
+        # - **IPv4**: IPv4.
+        # - **IPv6**: IPv6.
         self.ip_version = ip_version
-        # The sort field for the Anti-DDoS Origin instance list. The value is fixed as **expireTime**, which indicates sorting by instance expiration time.
+        # The field by which to sort the Anti-DDoS Origin instances. Set the value to **expireTime**, which indicates that the instances are sorted by expiration time.
         # 
         # You can use the **Orderdire** parameter to specify the sort order.
         self.orderby = orderby
         # The sort order. Valid values:
         # 
-        # - **desc** (default): descending order by expiration time.
-        # - **asc**: ascending order by expiration time.
+        # - **desc** (default): descending order based on expiration time.
+        # - **asc**: ascending order based on expiration time.
         self.orderdire = orderdire
-        # The page number of the current page in a paging query. Settings the current page number.
+        # The Settings for the page number of the current page during paging in a paged query.
         # 
         # This parameter is required.
         self.page_no = page_no
-        # The number of instances on each page in a paging query. Settings the number of instances per page.
+        # The Settings for the number of instances on each page during paging in a paged query.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The region ID of the Anti-DDoS Origin instance to query.
+        # The region ID of the Anti-DDoS Origin instances to query.
         # 
-        # > You can call [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) to query all region IDs supported by Anti-DDoS Origin.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query all region IDs supported by Anti-DDoS Origin.
         # >-
-        # >Notice: This parameter is required. If it is not specified, the API returns DDosBgp.CheckError.InvalidRegion(400).</notice>
+        # >Notice: This parameter is required. If you do not specify this parameter, the API returns the DDosBgp.CheckError.InvalidRegion(400) error.</notice>
         self.region_id = region_id
-        # The remark of the Anti-DDoS Origin instance to query. Fuzzy match is supported.
+        # The remark of the Anti-DDoS Origin instances to query. Fuzzy match is supported.
         self.remark = remark
         # The ID of the resource group to which the Anti-DDoS Origin instance belongs in Resource Management.
         # 
@@ -178,9 +178,9 @@ class DescribeInstanceListRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the tag bound to the Anti-DDoS Origin instance to query.
+        # The key of the tag bound to the Anti-DDoS Origin instances to query.
         self.key = key
-        # The value of the tag bound to the Anti-DDoS Origin instance to query.
+        # The value of the tag bound to the Anti-DDoS Origin instances to query.
         self.value = value
 
     def validate(self):

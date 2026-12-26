@@ -12,19 +12,19 @@ class MoveResourceGroupRequest(DaraModel):
         resource_region_id: str = None,
         resource_type: str = None,
     ):
-        # The ID of the resource group to which you want to move the cloud resource instance.
+        # The ID of the resource group to which you want to move the cloud resource instance. You can call the ListResourceGroups operation of Resource Management to query the resource groups under the current account and obtain the resource group ID. Anti-DDoS Origin does not provide an operation to query resource groups.
         # 
         # This parameter is required.
         self.resource_group_id = resource_group_id
-        # The ID of the cloud resource instance whose resource group you want to modify.
+        # The ID of the cloud resource instance whose resource group you want to change.
         # 
         # This parameter is required.
         self.resource_id = resource_id
-        # The region to which the resource belongs.
+        # The region where the resource resides.
         # 
         # This parameter is required.
         self.resource_region_id = resource_region_id
-        # The type of the cloud resource whose resource group you want to modify. Valid values: **instance**.
+        # The type of the cloud resource whose resource group you want to change. Valid values: **instance**.
         # 
         # This parameter is required.
         self.resource_type = resource_type

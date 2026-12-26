@@ -14,21 +14,25 @@ class MoveIpRequest(DaraModel):
     ):
         # The ID of the destination Anti-DDoS Origin instance.
         # 
-        # > You can call the [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) operation to query the IDs of all Anti-DDoS Origin instances.
+        # > You can call [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) to query the IDs of all Anti-DDoS Origin instances.
+        # 
+        # This parameter is required. If you do not specify this parameter, the operation returns the HTTP 400 error code `DDosBgp.CheckError.InvalidInstanceId` and the error message `instanceId must not be null`.
         self.instance_id = instance_id
-        # The list of IP addresses to migrate to an Anti-DDoS Origin instance for protection. The list is represented as a character string in JSON array format. Each element in the JSON array is a structure that contains the following fields:
+        # The list of IP addresses to migrate to the Anti-DDoS Origin instance for protection. The value is a string in JSON array format. Each element in the JSON array is a struct that contains the following fields:
         # 
-        # - **ip**: String type. Required. The IP address to add.
+        # - **ip**: String. Required. The IP address to add.
         # 
-        # - **member_uid**: String type. Optional. The member accounts to which the asset belongs. This field is required only when you add an asset under member accounts. Example: [{"ip":"121.41.XX.XX","member_uid":"120100811162****"}]
+        # - **member_uid**: String. Optional. The member account to which the asset belongs. This field is required only when you add an asset under a member account. Example: [{"ip":"121.41.XX.XX","member_uid":"120100811162****"}]
+        # 
+        # You must specify this parameter when you call the operation. If you do not specify this parameter, the operation returns the HTTP 400 error code `DDosBgp.CheckError.EmptyIp`.
         self.ip_list = ip_list
         # The region ID of the Anti-DDoS Origin instance.
         # 
-        # > You can call the DescribeRegions operation to query all regions supported by Anti-DDoS Origin.
+        # > You can call DescribeRegions to query all regions supported by Anti-DDoS Origin.
         self.region_id = region_id
         # The ID of the source Anti-DDoS Origin instance.
         # 
-        # > You can call the [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) operation to query the IDs of all Anti-DDoS Origin instances.
+        # > You can call [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) to query the IDs of all Anti-DDoS Origin instances.
         self.source_instance_id = source_instance_id
 
     def validate(self):

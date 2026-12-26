@@ -9,7 +9,7 @@ class AddRdMemberListShrinkRequest(DaraModel):
         self,
         member_list_shrink: str = None,
     ):
-        # The list of the members.
+        # The list of member accounts.
         # 
         # This parameter is required.
         self.member_list_shrink = member_list_shrink

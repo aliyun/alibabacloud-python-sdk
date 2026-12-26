@@ -14,7 +14,7 @@ class DescribeDdosEventResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The details of the DDoS attack events.
+        # The list of DDoS attack event details.
         self.events = events
         # The ID of the request.
         self.request_id = request_id
@@ -71,22 +71,22 @@ class DescribeDdosEventResponseBodyEvents(DaraModel):
         start_time: int = None,
         status: str = None,
     ):
-        # The end time of the attack. The time is a UNIX timestamp in seconds.
+        # The end time of the attack. The value is a UNIX timestamp. Unit: seconds.
         self.end_time = end_time
         # The attacked IP address.
         self.ip = ip
-        # The traffic volume at the start of the attack. Unit: Mbit/s.
+        # The size of the request traffic at the start of the attack. Unit: Mbit/s.
         self.mbps = mbps
-        # The packet rate at the start of the attack. Unit: pps.
+        # The number of packets at the start of the attack. Unit: pps.
         self.pps = pps
-        # The end time of the attack. The time is a UNIX timestamp in seconds.
+        # The start time of the attack. The value is a UNIX timestamp. Unit: seconds.
         self.start_time = start_time
         # The current status of the attack event. Valid values:
         # 
         # - **hole_begin**: Indicates that the attacked IP address is in the blackhole filtering status.
-        # - **hole_end**: Indicates that the attacked IP address is removed from the blackhole filtering status.
-        # - **defense_begin**: Indicates that the system scrubs traffic.
-        # - **defense_end**: Indicates that the attack ends and the system scrubs traffic no more.
+        # - **hole_end**: Indicates that the attacked IP address is released from the blackhole filtering status.
+        # - **defense_begin**: Indicates that the system scrubs attack traffic.
+        # - **defense_end**: Indicates that the system has finished scrubbing attack traffic.
         self.status = status
 
     def validate(self):

@@ -12,7 +12,7 @@ class AddRdMemberListRequest(DaraModel):
         self,
         member_list: List[main_models.AddRdMemberListRequestMemberList] = None,
     ):
-        # The list of the members.
+        # The list of member accounts.
         # 
         # This parameter is required.
         self.member_list = member_list
@@ -52,7 +52,7 @@ class AddRdMemberListRequestMemberList(DaraModel):
         self,
         uid: str = None,
     ):
-        # The Alibaba Cloud account ID of the member.
+        # The ID of the member account. The account must have been added to the member tree of the current resource directory. You can call the ListAccounts API of Resource Manager to query the Uids of available member accounts.
         self.uid = uid
 
     def validate(self):

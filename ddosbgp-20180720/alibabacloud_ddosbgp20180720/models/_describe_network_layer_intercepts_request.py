@@ -24,7 +24,7 @@ class DescribeNetworkLayerInterceptsRequest(DaraModel):
         self.destination_ip = destination_ip
         # The destination port.
         self.destination_port = destination_port
-        # The end time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.
+        # The end time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -36,17 +36,17 @@ class DescribeNetworkLayerInterceptsRequest(DaraModel):
         self.intercept_module = intercept_module
         # The network protocol.
         self.network_protocol = network_protocol
-        # The page number.
+        # The pagination information.
         self.page = page
-        # The number of interception log entries per page in a paged query.
+        # Settings for the number of interception logs to return on each page during a paged query. This parameter is used for paging.
         self.page_size = page_size
-        # The network protocol number. This is a standard network protocol number.
+        # The standard network protocol number.
         self.protocol_number = protocol_number
         # The source port.
         self.source_port = source_port
         # The source IP address.
         self.src_ip = src_ip
-        # The start time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.
+        # The start time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.start_time = start_time

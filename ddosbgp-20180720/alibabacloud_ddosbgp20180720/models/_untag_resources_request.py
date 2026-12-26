@@ -16,23 +16,23 @@ class UntagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag_key: List[str] = None,
     ):
-        # Specifies whether to remove all tags from the instances. Default value: No.
+        # Specifies whether to remove all tags from the instances. Default value: false.
         self.all = all
-        # The ID of the region in which the instances reside.
+        # The region ID of the Anti-DDoS Origin instance.
         # 
         # This parameter is required.
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The IDs of the instances. Valid values of N: 0 to 49. You can specify up to 50 instances at a time. Example: ResourceId.0, ResourceId.1, ... , ResourceId.49.
+        # The instance ID of the Anti-DDoS Origin instance. The value of N ranges from 1 to 50. You can specify up to 50 instances. Example: ResourceId.1, ResourceId.2, ..., ResourceId.50.
         # 
         # This parameter is required.
         self.resource_id = resource_id
-        # The resource type. Set the value to **INSTANCE**.
+        # The resource type. Valid values: **INSTANCE**.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The keys of the tag that you want to remove. Valid values of N: 0 to 19. You can specify up to 20 tag keys at a time. Example: Tag.0.Key, Tag.1.Key, ... , Tag.19.Key.
+        # The keys of the tags to be removed. The value of N ranges from 0 to 19. You can specify up to 20 tag keys. Example: Tag.0.Key, Tag.1.Key, ..., Tag.19.Key.
         self.tag_key = tag_key
 
     def validate(self):

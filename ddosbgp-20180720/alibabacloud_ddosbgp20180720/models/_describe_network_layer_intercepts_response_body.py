@@ -17,11 +17,11 @@ class DescribeNetworkLayerInterceptsResponseBody(DaraModel):
     ):
         # The number of interception log records.
         self.interception_record_count = interception_record_count
-        # The interception record details.
+        # The details of the interception records.
         self.interception_records = interception_records
         # Id of the request
         self.request_id = request_id
-        # The total number of interception log entries that match the current filter conditions.
+        # The total number of interception logs that meet the current filter conditions.
         self.total_cnt = total_cnt
 
     def validate(self):
@@ -91,19 +91,19 @@ class DescribeNetworkLayerInterceptsResponseBodyInterceptionRecords(DaraModel):
         self.destination_port = destination_port
         # The interception action.
         self.intercept_action = intercept_action
-        # The number of interceptions within the specified time range.
+        # The number of interceptions between the start time and the end time.
         self.intercept_count = intercept_count
-        # The interception end time.
-        #  > The value is a Unix/POSIX timestamp. Unit: seconds.
+        # The end time of the interception.
+        # > The value is a UNIX timestamp in seconds.
         self.intercept_end_time = intercept_end_time
         # The packet interception module.
         self.intercept_module = intercept_module
-        # The interception start time.
-        # > The value is a Unix/POSIX timestamp. Unit: seconds.
+        # The start time of the interception.
+        # > The value is a UNIX timestamp in seconds.
         self.intercept_start_time = intercept_start_time
         # The network protocol.
         self.network_protocol = network_protocol
-        # The network protocol number. This is a standard network protocol number.
+        # The standard network protocol number.
         self.protocol_number = protocol_number
         # The source IP address.
         self.source_ip = source_ip
