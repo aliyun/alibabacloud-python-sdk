@@ -12,6 +12,8 @@ class UpdateAiModelSourceModelRequest(DaraModel):
         self,
         available_paths: List[main_models.UpdateAiModelSourceModelRequestAvailablePaths] = None,
         credit: main_models.UpdateAiModelSourceModelRequestCredit = None,
+        endpoint_schema_version: int = None,
+        expected_endpoint_basis: str = None,
         expected_version: int = None,
         features: Dict[str, Any] = None,
         meta: main_models.UpdateAiModelSourceModelRequestMeta = None,
@@ -19,15 +21,19 @@ class UpdateAiModelSourceModelRequest(DaraModel):
     ):
         # The protocols and invocation paths supported by the model.
         self.available_paths = available_paths
-        # The credit pricing configuration of the model.
+        # The credit pricing configuration for the model.
         self.credit = credit
+        # The endpoint declaration version. If this parameter is left empty or set to 1, the original rules are used. If this parameter is set to 2, the confirmed invocation method is used.
+        self.endpoint_schema_version = endpoint_schema_version
+        # The confirmation basis returned in the preview after you bind the model source. If you use the new version declaration, submit this parameter together with the complete endpoint list.
+        self.expected_endpoint_basis = expected_endpoint_basis
         # The expected object version. Use the version returned by the most recent query.
         # 
         # This parameter is required.
         self.expected_version = expected_version
         # The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
         self.features = features
-        # The token limits and input and output modality information of the model.
+        # The token limits and input and output modality information for the model.
         self.meta = meta
         # The actual model name used by the upstream service.
         self.model_name = model_name
@@ -55,6 +61,12 @@ class UpdateAiModelSourceModelRequest(DaraModel):
         if self.credit is not None:
             result['credit'] = self.credit.to_map()
 
+        if self.endpoint_schema_version is not None:
+            result['endpointSchemaVersion'] = self.endpoint_schema_version
+
+        if self.expected_endpoint_basis is not None:
+            result['expectedEndpointBasis'] = self.expected_endpoint_basis
+
         if self.expected_version is not None:
             result['expectedVersion'] = self.expected_version
 
@@ -80,6 +92,12 @@ class UpdateAiModelSourceModelRequest(DaraModel):
         if m.get('credit') is not None:
             temp_model = main_models.UpdateAiModelSourceModelRequestCredit()
             self.credit = temp_model.from_map(m.get('credit'))
+
+        if m.get('endpointSchemaVersion') is not None:
+            self.endpoint_schema_version = m.get('endpointSchemaVersion')
+
+        if m.get('expectedEndpointBasis') is not None:
+            self.expected_endpoint_basis = m.get('expectedEndpointBasis')
 
         if m.get('expectedVersion') is not None:
             self.expected_version = m.get('expectedVersion')
@@ -168,13 +186,13 @@ class UpdateAiModelSourceModelRequestCredit(DaraModel):
         output_cost: float = None,
         type: str = None,
     ):
-        # The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.
+        # The number of credits per million cached input tokens. This must be a non-negative number. A value of 0 indicates that cached input is free.
         self.cache_cost = cache_cost
-        # The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
+        # The number of credits per million input tokens. This must be a non-negative number. A value of 0 indicates that the input is free.
         self.input_cost = input_cost
-        # The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
+        # The number of credits per million output tokens. This must be a non-negative number. A value of 0 indicates that the output is free.
         self.output_cost = output_cost
-        # The pricing method. Valid value: fixed (fixed credit pricing).
+        # The pricing method. Currently, only fixed (fixed credit pricing) is supported.
         self.type = type
 
     def validate(self):
@@ -218,12 +236,15 @@ class UpdateAiModelSourceModelRequestCredit(DaraModel):
 class UpdateAiModelSourceModelRequestAvailablePaths(DaraModel):
     def __init__(
         self,
+        convert_to: str = None,
         path: str = None,
         type: str = None,
     ):
-        # The invocation path of the model.
+        # Set this parameter to /v1/chat/completions only when you use the new Messages conversion.
+        self.convert_to = convert_to
+        # The invocation path for the model.
         self.path = path
-        # The protocol type used by the invocation path.
+        # The protocol type used for the invocation path.
         self.type = type
 
     def validate(self):
@@ -234,6 +255,9 @@ class UpdateAiModelSourceModelRequestAvailablePaths(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.convert_to is not None:
+            result['convertTo'] = self.convert_to
+
         if self.path is not None:
             result['path'] = self.path
 
@@ -244,6 +268,9 @@ class UpdateAiModelSourceModelRequestAvailablePaths(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('convertTo') is not None:
+            self.convert_to = m.get('convertTo')
+
         if m.get('path') is not None:
             self.path = m.get('path')
 

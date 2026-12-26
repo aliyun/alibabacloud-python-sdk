@@ -1,3 +1,27 @@
+2026-12-26 Version: 11.18.0
+- Support API PreviewAiModelSourceModelEndpoints.
+- Update API CreateAiModelSourceModel: add request parameters body.endpointSchemaVersion.
+- Update API CreateAiModelSourceModel: add request parameters body.expectedEndpointBasis.
+- Update API CreateAiModelSourceModel: add request parameters body.availablePaths.$.convertTo.
+- Update API CreateAiModelSourceModel: add response parameters Body.data.endpointSchemaVersion.
+- Update API CreateAiModelSourceModel: add response parameters Body.data.availablePaths.$.convertTo.
+- Update API CreateLogicalModel: add response parameters Body.data.availablePaths.$.convertTo.
+- Update API GetAiModelSourceModel: add response parameters Body.data.endpointSchemaVersion.
+- Update API GetAiModelSourceModel: add response parameters Body.data.availablePaths.$.convertTo.
+- Update API GetLogicalModel: add response parameters Body.data.availablePaths.$.convertTo.
+- Update API ListAiModelSourceModels: add response parameters Body.data.items.$.endpointSchemaVersion.
+- Update API ListAiModelSourceModels: add response parameters Body.data.items.$.availablePaths.$.convertTo.
+- Update API ListLogicalModels: add response parameters Body.data.items.$.availablePaths.$.convertTo.
+- Update API ListModelCards: add response parameters Body.data.$.endpointSchemaVersion.
+- Update API ListModelCards: add response parameters Body.data.$.availablePaths.$.convertTo.
+- Update API UpdateAiModelSourceModel: add request parameters body.endpointSchemaVersion.
+- Update API UpdateAiModelSourceModel: add request parameters body.expectedEndpointBasis.
+- Update API UpdateAiModelSourceModel: add request parameters body.availablePaths.$.convertTo.
+- Update API UpdateAiModelSourceModel: add response parameters Body.data.endpointSchemaVersion.
+- Update API UpdateAiModelSourceModel: add response parameters Body.data.availablePaths.$.convertTo.
+- Update API UpdateLogicalModel: add response parameters Body.data.availablePaths.$.convertTo.
+
+
 2026-12-25 Version: 11.17.2
 - Update API GetGateway: add response parameters Body.data.gatewayOperation.
 - Update API ListConsumers: add request parameters descriptionLike.

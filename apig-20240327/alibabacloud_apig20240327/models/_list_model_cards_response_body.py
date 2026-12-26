@@ -74,6 +74,7 @@ class ListModelCardsResponseBodyData(DaraModel):
     def __init__(
         self,
         available_paths: List[main_models.ListModelCardsResponseBodyDataAvailablePaths] = None,
+        endpoint_schema_version: int = None,
         features: Dict[str, Any] = None,
         meta: main_models.ListModelCardsResponseBodyDataMeta = None,
         model_name: str = None,
@@ -85,19 +86,21 @@ class ListModelCardsResponseBodyData(DaraModel):
     ):
         # The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
         self.available_paths = available_paths
-        # The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.
+        # The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
+        self.endpoint_schema_version = endpoint_schema_version
+        # The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
         self.features = features
         # The metadata container of the model card. The API definition in this document declares only the description member.
         self.meta = meta
         # The model name.
         self.model_name = model_name
-        # The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.
+        # The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
         self.pricing = pricing
         # The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free of charge.
         self.pricing_per_million_tokens = pricing_per_million_tokens
         # The model provider identifier corresponding to the model card.
         self.provider = provider
-        # The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
+        # The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
         self.snapshots = snapshots
         # The source identifier of the model card. The set of valid values is not declared in the API definition.
         self.source = source
@@ -123,6 +126,9 @@ class ListModelCardsResponseBodyData(DaraModel):
         if self.available_paths is not None:
             for k1 in self.available_paths:
                 result['availablePaths'].append(k1.to_map() if k1 else None)
+
+        if self.endpoint_schema_version is not None:
+            result['endpointSchemaVersion'] = self.endpoint_schema_version
 
         if self.features is not None:
             result['features'] = self.features
@@ -159,6 +165,9 @@ class ListModelCardsResponseBodyData(DaraModel):
             for k1 in m.get('availablePaths'):
                 temp_model = main_models.ListModelCardsResponseBodyDataAvailablePaths()
                 self.available_paths.append(temp_model.from_map(k1))
+
+        if m.get('endpointSchemaVersion') is not None:
+            self.endpoint_schema_version = m.get('endpointSchemaVersion')
 
         if m.get('features') is not None:
             self.features = m.get('features')
@@ -221,12 +230,15 @@ class ListModelCardsResponseBodyDataMeta(DaraModel):
 class ListModelCardsResponseBodyDataAvailablePaths(DaraModel):
     def __init__(
         self,
+        convert_to: str = None,
         path: str = None,
         type: str = None,
     ):
+        # Specifies /v1/chat/completions only when converting new Messages.
+        self.convert_to = convert_to
         # The request path of the API.
         self.path = path
-        # The type identifier of the available path record. The set of valid values is not declared in the API definition.
+        # The type identifier of the available paths record. The set of valid values is not declared in the API definition.
         self.type = type
 
     def validate(self):
@@ -237,6 +249,9 @@ class ListModelCardsResponseBodyDataAvailablePaths(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.convert_to is not None:
+            result['convertTo'] = self.convert_to
+
         if self.path is not None:
             result['path'] = self.path
 
@@ -247,6 +262,9 @@ class ListModelCardsResponseBodyDataAvailablePaths(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('convertTo') is not None:
+            self.convert_to = m.get('convertTo')
+
         if m.get('path') is not None:
             self.path = m.get('path')
 

@@ -151,7 +151,7 @@ class ListLogicalModelsResponseBodyDataItems(DaraModel):
         self.available_paths = available_paths
         # The call strategy. This parameter is returned only for the Auto policy. Valid values: balanced, cheap, fast, and quality. This parameter can be omitted. If omitted, the default strategy is balanced. This parameter is not returned for the Mapping and Weighted policies.
         self.call_strategy = call_strategy
-        # The configuration delivery record. A successful API response only indicates that the request is accepted, not that the configuration has taken effect.
+        # The configuration delivery record. A successful API response only indicates that the request is accepted and does not mean that the configuration has taken effect.
         self.deployment = deployment
         # The ordered fallback targets. A maximum of 5 fallback targets are supported. The targets are deduplicated by the actual card ID. This parameter can be an empty array.
         self.fallback_targets = fallback_targets
@@ -159,25 +159,25 @@ class ListLogicalModelsResponseBodyDataItems(DaraModel):
         self.features = features
         # The ID of the gateway instance to which the logical model belongs.
         self.gateway_id = gateway_id
-        # The logical model ID. The ID starts with "vm-".
+        # The logical model ID. The ID starts with vm-.
         self.logical_model_id = logical_model_id
         # The aggregated information about the capabilities of the primary targets.
         self.meta = meta
-        # The client logical call name. It supports a maximum of 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with "auto".
+        # The client logical call name. The name must be encoded in UTF-8, up to 256 bytes in length, and cannot contain spaces or slashes, or start with auto.
         self.name = name
         # Specifies whether activation is required. This parameter is returned only for the Auto policy. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. This parameter is omitted if the read operation fails or the status is unknown. This parameter is omitted for the Mapping and Weighted policies.
         self.requires_activation = requires_activation
         # The response model type. If the value is Actual, the public name of the actual model is returned. If the value is Logical, the entry name of the logical model is returned.
         self.response_model = response_model
-        # The object version number. The initial value is 1 upon creation and increments after each successful update.
+        # The object version number. The initial value is 1 upon creation and increments with each successful update.
         self.revision = revision
         # The routing policy. Valid values: Mapping, Weighted, and Auto. If the value is Auto, the targets parameter must be an empty array and the slots parameter is required.
         self.routing_policy = routing_policy
         # The slots. This parameter is returned only for the Auto policy. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This parameter is omitted for the Mapping and Weighted policies.
         self.slots = slots
-        # The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of original relative weights must be greater than 0. For the Auto policy, this must be an empty array.
+        # The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this must be an empty array.
         self.targets = targets
-        # The last modification time. The time is in the ISO 8601 (RFC 3339) format and UTC time zone, such as 2026-05-15T10:00:00Z.
+        # The last modification time. The time is in the ISO 8601 (RFC 3339) format and in the UTC time zone, such as 2026-05-15T10:00:00Z.
         self.update_time = update_time
 
     def validate(self):
@@ -331,11 +331,11 @@ class ListLogicalModelsResponseBodyDataItemsTargets(DaraModel):
         model_card_id: str = None,
         weight: int = None,
     ):
-        # The ID of the actual source model card within the same instance. The ID starts with "msc-". Virtual machines (VMs) or service overrides are not supported.
+        # The ID of the actual source model card within the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.
         # 
         # This parameter is required.
         self.model_card_id = model_card_id
-        # The weight. The value is an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.
+        # The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.
         # 
         # This parameter is required.
         self.weight = weight
@@ -449,7 +449,7 @@ class ListLogicalModelsResponseBodyDataItemsSlotsStandard(DaraModel):
         self,
         model_card_id: str = None,
     ):
-        # The ID of the actual source card within the same instance. The ID starts with "msc-". VMs or service overrides are not supported.
+        # The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
         # 
         # This parameter is required.
         self.model_card_id = model_card_id
@@ -479,7 +479,7 @@ class ListLogicalModelsResponseBodyDataItemsSlotsSimple(DaraModel):
         self,
         model_card_id: str = None,
     ):
-        # The ID of the actual source card within the same instance. The ID starts with "msc-". VMs or service overrides are not supported.
+        # The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
         # 
         # This parameter is required.
         self.model_card_id = model_card_id
@@ -509,7 +509,7 @@ class ListLogicalModelsResponseBodyDataItemsSlotsComplex(DaraModel):
         self,
         model_card_id: str = None,
     ):
-        # The ID of the actual source card within the same instance. The ID starts with "msc-". VMs or service overrides are not supported.
+        # The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
         # 
         # This parameter is required.
         self.model_card_id = model_card_id
@@ -677,9 +677,12 @@ class ListLogicalModelsResponseBodyDataItemsDeployment(DaraModel):
 class ListLogicalModelsResponseBodyDataItemsAvailablePaths(DaraModel):
     def __init__(
         self,
+        convert_to: str = None,
         path: str = None,
         type: str = None,
     ):
+        # The conversion target path. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.
+        self.convert_to = convert_to
         # The call path.
         self.path = path
         # The path type.
@@ -693,6 +696,9 @@ class ListLogicalModelsResponseBodyDataItemsAvailablePaths(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.convert_to is not None:
+            result['convertTo'] = self.convert_to
+
         if self.path is not None:
             result['path'] = self.path
 
@@ -703,6 +709,9 @@ class ListLogicalModelsResponseBodyDataItemsAvailablePaths(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('convertTo') is not None:
+            self.convert_to = m.get('convertTo')
+
         if m.get('path') is not None:
             self.path = m.get('path')
 

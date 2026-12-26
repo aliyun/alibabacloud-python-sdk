@@ -1774,6 +1774,10 @@ class Client(OpenApiClient):
             body['availablePaths'] = request.available_paths
         if not DaraCore.is_null(request.credit):
             body['credit'] = request.credit
+        if not DaraCore.is_null(request.endpoint_schema_version):
+            body['endpointSchemaVersion'] = request.endpoint_schema_version
+        if not DaraCore.is_null(request.expected_endpoint_basis):
+            body['expectedEndpointBasis'] = request.expected_endpoint_basis
         if not DaraCore.is_null(request.features):
             body['features'] = request.features
         if not DaraCore.is_null(request.meta):
@@ -1818,6 +1822,10 @@ class Client(OpenApiClient):
             body['availablePaths'] = request.available_paths
         if not DaraCore.is_null(request.credit):
             body['credit'] = request.credit
+        if not DaraCore.is_null(request.endpoint_schema_version):
+            body['endpointSchemaVersion'] = request.endpoint_schema_version
+        if not DaraCore.is_null(request.expected_endpoint_basis):
+            body['expectedEndpointBasis'] = request.expected_endpoint_basis
         if not DaraCore.is_null(request.features):
             body['features'] = request.features
         if not DaraCore.is_null(request.meta):
@@ -19493,6 +19501,106 @@ class Client(OpenApiClient):
         headers = {}
         return await self.logout_developer_with_options_async(request, headers, runtime)
 
+    def preview_ai_model_source_model_endpoints_with_options(
+        self,
+        request: main_models.PreviewAiModelSourceModelEndpointsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.PreviewAiModelSourceModelEndpointsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.address):
+            body['address'] = request.address
+        if not DaraCore.is_null(request.gateway_id):
+            body['gatewayId'] = request.gateway_id
+        if not DaraCore.is_null(request.model_card_ids):
+            body['modelCardIds'] = request.model_card_ids
+        if not DaraCore.is_null(request.model_names):
+            body['modelNames'] = request.model_names
+        if not DaraCore.is_null(request.model_source_id):
+            body['modelSourceId'] = request.model_source_id
+        if not DaraCore.is_null(request.provider):
+            body['provider'] = request.provider
+        if not DaraCore.is_null(request.service_id):
+            body['serviceId'] = request.service_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PreviewAiModelSourceModelEndpoints',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/ai-model-source-models/preview-endpoints',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PreviewAiModelSourceModelEndpointsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def preview_ai_model_source_model_endpoints_with_options_async(
+        self,
+        request: main_models.PreviewAiModelSourceModelEndpointsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.PreviewAiModelSourceModelEndpointsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.address):
+            body['address'] = request.address
+        if not DaraCore.is_null(request.gateway_id):
+            body['gatewayId'] = request.gateway_id
+        if not DaraCore.is_null(request.model_card_ids):
+            body['modelCardIds'] = request.model_card_ids
+        if not DaraCore.is_null(request.model_names):
+            body['modelNames'] = request.model_names
+        if not DaraCore.is_null(request.model_source_id):
+            body['modelSourceId'] = request.model_source_id
+        if not DaraCore.is_null(request.provider):
+            body['provider'] = request.provider
+        if not DaraCore.is_null(request.service_id):
+            body['serviceId'] = request.service_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PreviewAiModelSourceModelEndpoints',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/ai-model-source-models/preview-endpoints',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PreviewAiModelSourceModelEndpointsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def preview_ai_model_source_model_endpoints(
+        self,
+        request: main_models.PreviewAiModelSourceModelEndpointsRequest,
+    ) -> main_models.PreviewAiModelSourceModelEndpointsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.preview_ai_model_source_model_endpoints_with_options(request, headers, runtime)
+
+    async def preview_ai_model_source_model_endpoints_async(
+        self,
+        request: main_models.PreviewAiModelSourceModelEndpointsRequest,
+    ) -> main_models.PreviewAiModelSourceModelEndpointsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.preview_ai_model_source_model_endpoints_with_options_async(request, headers, runtime)
+
     def preview_logical_model_update_with_options(
         self,
         logical_model_id: str,
@@ -21394,6 +21502,10 @@ class Client(OpenApiClient):
             body['availablePaths'] = request.available_paths
         if not DaraCore.is_null(request.credit):
             body['credit'] = request.credit
+        if not DaraCore.is_null(request.endpoint_schema_version):
+            body['endpointSchemaVersion'] = request.endpoint_schema_version
+        if not DaraCore.is_null(request.expected_endpoint_basis):
+            body['expectedEndpointBasis'] = request.expected_endpoint_basis
         if not DaraCore.is_null(request.expected_version):
             body['expectedVersion'] = request.expected_version
         if not DaraCore.is_null(request.features):
@@ -21435,6 +21547,10 @@ class Client(OpenApiClient):
             body['availablePaths'] = request.available_paths
         if not DaraCore.is_null(request.credit):
             body['credit'] = request.credit
+        if not DaraCore.is_null(request.endpoint_schema_version):
+            body['endpointSchemaVersion'] = request.endpoint_schema_version
+        if not DaraCore.is_null(request.expected_endpoint_basis):
+            body['expectedEndpointBasis'] = request.expected_endpoint_basis
         if not DaraCore.is_null(request.expected_version):
             body['expectedVersion'] = request.expected_version
         if not DaraCore.is_null(request.features):

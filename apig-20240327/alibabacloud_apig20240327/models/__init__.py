@@ -767,6 +767,9 @@ from ._login_developer_response import LoginDeveloperResponse
 from ._logout_developer_request import LogoutDeveloperRequest
 from ._logout_developer_response_body import LogoutDeveloperResponseBody
 from ._logout_developer_response import LogoutDeveloperResponse
+from ._preview_ai_model_source_model_endpoints_request import PreviewAiModelSourceModelEndpointsRequest
+from ._preview_ai_model_source_model_endpoints_response_body import PreviewAiModelSourceModelEndpointsResponseBody
+from ._preview_ai_model_source_model_endpoints_response import PreviewAiModelSourceModelEndpointsResponse
 from ._preview_logical_model_update_request import PreviewLogicalModelUpdateRequest
 from ._preview_logical_model_update_response_body import PreviewLogicalModelUpdateResponseBody
 from ._preview_logical_model_update_response import PreviewLogicalModelUpdateResponse
@@ -1589,6 +1592,12 @@ from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagRe
 from ._list_zones_response_body import ListZonesResponseBodyDataItems
 from ._list_zones_response_body import ListZonesResponseBodyData
 from ._login_developer_response_body import LoginDeveloperResponseBodyData
+from ._preview_ai_model_source_model_endpoints_response_body import PreviewAiModelSourceModelEndpointsResponseBodyDataItemsAdded
+from ._preview_ai_model_source_model_endpoints_response_body import PreviewAiModelSourceModelEndpointsResponseBodyDataItemsAvailablePaths
+from ._preview_ai_model_source_model_endpoints_response_body import PreviewAiModelSourceModelEndpointsResponseBodyDataItemsReferences
+from ._preview_ai_model_source_model_endpoints_response_body import PreviewAiModelSourceModelEndpointsResponseBodyDataItemsRemoved
+from ._preview_ai_model_source_model_endpoints_response_body import PreviewAiModelSourceModelEndpointsResponseBodyDataItems
+from ._preview_ai_model_source_model_endpoints_response_body import PreviewAiModelSourceModelEndpointsResponseBodyData
 from ._preview_logical_model_update_request import PreviewLogicalModelUpdateRequestFallbackTargets
 from ._preview_logical_model_update_request import PreviewLogicalModelUpdateRequestSlotsComplex
 from ._preview_logical_model_update_request import PreviewLogicalModelUpdateRequestSlotsSimple
@@ -2472,6 +2481,9 @@ __all__ = [
     LogoutDeveloperRequest,
     LogoutDeveloperResponseBody,
     LogoutDeveloperResponse,
+    PreviewAiModelSourceModelEndpointsRequest,
+    PreviewAiModelSourceModelEndpointsResponseBody,
+    PreviewAiModelSourceModelEndpointsResponse,
     PreviewLogicalModelUpdateRequest,
     PreviewLogicalModelUpdateResponseBody,
     PreviewLogicalModelUpdateResponse,
@@ -3294,6 +3306,12 @@ __all__ = [
     ListZonesResponseBodyDataItems,
     ListZonesResponseBodyData,
     LoginDeveloperResponseBodyData,
+    PreviewAiModelSourceModelEndpointsResponseBodyDataItemsAdded,
+    PreviewAiModelSourceModelEndpointsResponseBodyDataItemsAvailablePaths,
+    PreviewAiModelSourceModelEndpointsResponseBodyDataItemsReferences,
+    PreviewAiModelSourceModelEndpointsResponseBodyDataItemsRemoved,
+    PreviewAiModelSourceModelEndpointsResponseBodyDataItems,
+    PreviewAiModelSourceModelEndpointsResponseBodyData,
     PreviewLogicalModelUpdateRequestFallbackTargets,
     PreviewLogicalModelUpdateRequestSlotsComplex,
     PreviewLogicalModelUpdateRequestSlotsSimple,

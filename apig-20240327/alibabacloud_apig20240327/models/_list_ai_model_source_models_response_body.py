@@ -15,9 +15,9 @@ class ListAiModelSourceModelsResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code. The value is Ok for successful requests, or a specific business error code for failed requests.
+        # The response status code. The value is Ok for a successful request, or a specific business error code for a failed request.
         self.code = code
-        # The business result returned for the model source operation.
+        # The business result returned by the operation on models in the source.
         self.data = data
         # The response message that describes the request processing result.
         self.message = message
@@ -74,7 +74,7 @@ class ListAiModelSourceModelsResponseBodyData(DaraModel):
     ):
         # The list of models in the source returned on the current page.
         self.items = items
-        # The maximum number of records to return per page.
+        # The maximum number of records returned per page.
         self.max_results = max_results
         # The pagination token returned from the previous page. Do not specify this parameter when you query the first page.
         self.next_token = next_token
@@ -133,6 +133,7 @@ class ListAiModelSourceModelsResponseBodyDataItems(DaraModel):
         available_paths: List[main_models.ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths] = None,
         call_name: str = None,
         credit: main_models.ListAiModelSourceModelsResponseBodyDataItemsCredit = None,
+        endpoint_schema_version: int = None,
         features: Dict[str, Any] = None,
         gateway_id: str = None,
         meta: main_models.ListAiModelSourceModelsResponseBodyDataItemsMeta = None,
@@ -154,13 +155,15 @@ class ListAiModelSourceModelsResponseBodyDataItems(DaraModel):
         self.call_name = call_name
         # The credit pricing configuration of the model.
         self.credit = credit
+        # The endpoint schema version. A default value or 1 indicates that the original rules are used. A value of 2 indicates that the confirmed call method is used.
+        self.endpoint_schema_version = endpoint_schema_version
         # The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
         self.features = features
         # The ID of the AI gateway instance to which the resource belongs.
         self.gateway_id = gateway_id
         # The token limits and input and output modality information of the model.
         self.meta = meta
-        # The model identifier. Standard models use the source model card ID, and logical model entries use the vm- identifier.
+        # The model identifier. Common models use the source model card ID, and logical model entries use the vm- identifier.
         self.model_card_id = model_card_id
         # The actual model name used by the upstream service.
         self.model_name = model_name
@@ -170,17 +173,17 @@ class ListAiModelSourceModelsResponseBodyDataItems(DaraModel):
         self.model_source_id = model_source_id
         # The display name of the model source.
         self.model_source_name = model_source_name
-        # The current version of the associated model source.
+        # The current version of the model source to which the model belongs.
         self.model_source_version = model_source_version
-        # The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized, and a value of Ready indicates that the current version is synchronized.
+        # The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.
         self.pricing_status = pricing_status
         # The ID of the actual AI service bound to the model source.
         self.service_id = service_id
-        # The source of the model asset. Valid values: user (user models) and builtin (system built-in models).
+        # The source of the model asset. A value of user indicates a user model, and a value of builtin indicates a system built-in model.
         self.source = source
-        # The time of the last business update. The time is in RFC 3339 format and in the UTC time zone.
+        # The time of the last business update, in RFC 3339 format and UTC time zone.
         self.update_time = update_time
-        # The current version of the object, which is used for conditional checks during updates or deletions.
+        # The current version of the object, which is used for conditional validation during updates or deletions.
         self.version = version
 
     def validate(self):
@@ -208,6 +211,9 @@ class ListAiModelSourceModelsResponseBodyDataItems(DaraModel):
 
         if self.credit is not None:
             result['credit'] = self.credit.to_map()
+
+        if self.endpoint_schema_version is not None:
+            result['endpointSchemaVersion'] = self.endpoint_schema_version
 
         if self.features is not None:
             result['features'] = self.features
@@ -267,6 +273,9 @@ class ListAiModelSourceModelsResponseBodyDataItems(DaraModel):
         if m.get('credit') is not None:
             temp_model = main_models.ListAiModelSourceModelsResponseBodyDataItemsCredit()
             self.credit = temp_model.from_map(m.get('credit'))
+
+        if m.get('endpointSchemaVersion') is not None:
+            self.endpoint_schema_version = m.get('endpointSchemaVersion')
 
         if m.get('features') is not None:
             self.features = m.get('features')
@@ -391,7 +400,7 @@ class ListAiModelSourceModelsResponseBodyDataItemsCredit(DaraModel):
         self.input_cost = input_cost
         # The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
         self.output_cost = output_cost
-        # The pricing method. Valid values: fixed (fixed credit pricing).
+        # The pricing method. Currently, only fixed (fixed credit pricing) is supported.
         self.type = type
 
     def validate(self):
@@ -435,9 +444,12 @@ class ListAiModelSourceModelsResponseBodyDataItemsCredit(DaraModel):
 class ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths(DaraModel):
     def __init__(
         self,
+        convert_to: str = None,
         path: str = None,
         type: str = None,
     ):
+        # The conversion path. Set this value to /v1/chat/completions only when converting new Messages.
+        self.convert_to = convert_to
         # The call path of the model.
         self.path = path
         # The protocol type used by the call path.
@@ -451,6 +463,9 @@ class ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.convert_to is not None:
+            result['convertTo'] = self.convert_to
+
         if self.path is not None:
             result['path'] = self.path
 
@@ -461,6 +476,9 @@ class ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('convertTo') is not None:
+            self.convert_to = m.get('convertTo')
+
         if m.get('path') is not None:
             self.path = m.get('path')
 

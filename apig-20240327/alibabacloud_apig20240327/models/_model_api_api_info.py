@@ -42,23 +42,23 @@ class ModelApiApiInfo(DaraModel):
         self.agent_protocols = agent_protocols
         # The API base path.
         self.base_path = base_path
-        # The read-only association identifier for creation requests. It is returned only within approximately 24 hours after the first persistence upon successful authentication and when the association with the same instance is unique. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.
+        # The read-only association identifier for creation requests. Returned only within approximately 24 hours after the first persistence upon successful authentication and when uniquely associated with the same instance. Omitted for historical, expired, or ambiguous cases. Do not use this to determine whether publishing or authorization succeeded, and it does not replace idempotent creation records.
         self.creation_client_token = creation_client_token
-        # The deletion status of the new model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.
+        # The read-only and optional deletion status of the new model API. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can retry the DeleteModelApi operation with the original clientToken. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.
         self.delete_status = delete_status
         # The publication status of the API operation.
         self.deploy_cnt_map = deploy_cnt_map
-        # The reason for the publishing or deletion failure. This field is read-only.
+        # The read-only reason for publishing or deletion failure.
         self.deploy_error_message = deploy_error_message
         # The API description.
         self.description = description
         # The selected domain IDs.
         self.domain_ids = domain_ids
-        # The read-only details and default domain flag of the domain.
+        # The read-only domain name details and default domain name flag.
         self.domain_infos = domain_infos
         # Specifies whether to enable authentication.
         self.enable_auth = enable_auth
-        # The default environment ID of the bound instance. This field is read-only.
+        # The read-only default environment ID of the bound instance.
         self.environment_id = environment_id
         # The ID of the gateway instance to which the API belongs.
         self.gateway_id = gateway_id
@@ -70,23 +70,23 @@ class ModelApiApiInfo(DaraModel):
         self.ingress_info = ingress_info
         # The public selection information of the model API.
         self.model_api_info = model_api_info
-        # The read-only runtime diagnostics of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.
+        # The read-only runtime diagnostics information of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.
         self.model_card_runtime_diagnostics = model_card_runtime_diagnostics
         # The model category of the model API.
         self.model_category = model_category
         # The API name.
         self.name = name
-        # The inline configuration for AI request logs and AI security protection.
+        # The inline configurations for AI request logs and AI security protection.
         self.policy_configs = policy_configs
         # The list of API protocols.
         self.protocols = protocols
-        # The read-only collection of successfully published per-path executable models. This collection is empty when a snapshot is missing and does not represent consumer permissions.
+        # The read-only collection of successfully published path-specific executable models. This collection is empty when the snapshot is missing and does not represent consumer permissions.
         self.published_endpoints = published_endpoints
-        # The execution rules of the most recent successful publish. This field is read-only. No fallback order is inferred when historical evidence is missing.
+        # The read-only execution rules of the most recent successful publishing. Fallback order is not inferred when historical evidence is missing.
         self.published_execution = published_execution
         # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The publish status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when the deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.
+        # The publishing status on the bound instance. In the new version, Undeploying indicates that deletion is in progress, and UndeployFailed indicates that deletion failed. Refer to deleteStatus to determine whether the operation is a deletion.
         self.status = status
         # The API type.
         self.type = type
@@ -336,7 +336,7 @@ class ModelApiApiInfoPublishedExecution(DaraModel):
     ):
         # The published endpoints.
         self.endpoints = endpoints
-        # The availability status of the most recent successful publish result. Valid values: Available, NeverPublished, Offline, and Unknown.
+        # The availability status of the most recent successful publishing result. Valid values: Available, NeverPublished, Offline, and Unknown.
         self.state = state
 
     def validate(self):
@@ -382,7 +382,7 @@ class ModelApiApiInfoPublishedExecutionEndpoints(DaraModel):
     ):
         # The endpoint type. Valid values: standard and passthrough.
         self.delivery_mode = delivery_mode
-        # The built-in endpoint name.
+        # The name of the built-in endpoint.
         self.endpoint = endpoint
         # The entry models and exclusions under the endpoint.
         self.entries = entries
@@ -439,17 +439,17 @@ class ModelApiApiInfoPublishedExecutionEndpointsEntries(DaraModel):
         primary_targets: List[main_models.ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets] = None,
         reasons: List[main_models.ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons] = None,
     ):
-        # The platform tail status. Valid values: Disabled, Unsupported, Appended, and Deduplicated.
+        # The platform tail status. Valid values: Disabled, Unsupported, Appended, or Deduplicated.
         self.direct_supply = direct_supply
-        # The public platform tier selected during the last successful publication.
+        # The public platform tier selected in the last successful publication.
         self.direct_supply_model = direct_supply_model
-        # The fallback targets arranged in the order of attempts, where the platform tail is deduplicated based on existing execution rules.
+        # The fallback targets ordered by attempt sequence. The platform tail is deduplicated based on existing execution rules.
         self.fallbacks = fallbacks
-        # The selected entry model ID. You cannot infer consumer permissions based on this ID.
+        # The ID of the selected entry model. Do not use this to infer consumer permissions.
         self.model_card_id = model_card_id
         # The display name of the entry model.
         self.name = name
-        # The entry policy. Valid values: Direct, Mapping, Weighted, and Auto.
+        # The entry policy. Valid values: Direct, Mapping, Weighted, or Auto.
         self.policy = policy
         # The primary targets or policy candidates, which do not represent the actual hit result of a specific request.
         self.primary_targets = primary_targets
@@ -550,7 +550,7 @@ class ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons(DaraModel):
         code: str = None,
         name: str = None,
     ):
-        # The reason. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, and PolicyUnsupported.
+        # The reason code. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, or PolicyUnsupported.
         self.code = code
         # The display name of the filtered fallback.
         self.name = name
@@ -584,15 +584,21 @@ class ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons(DaraModel):
 class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets(DaraModel):
     def __init__(
         self,
+        convert_to: str = None,
         name: str = None,
+        protocol_mode: str = None,
         slot: str = None,
         weight: int = None,
     ):
+        # The target path, which is set to /v1/chat/completions only when converting new Messages.
+        self.convert_to = convert_to
         # The display name of the target.
         self.name = name
+        # The invocation mode of the last successful publication. Valid values: native, convert. Omitted for legacy targets.
+        self.protocol_mode = protocol_mode
         # The Auto slot.
         self.slot = slot
-        # The weight of the positive-weight target.
+        # The weight of the positive weight target.
         self.weight = weight
 
     def validate(self):
@@ -603,8 +609,14 @@ class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets(DaraModel)
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.convert_to is not None:
+            result['convertTo'] = self.convert_to
+
         if self.name is not None:
             result['name'] = self.name
+
+        if self.protocol_mode is not None:
+            result['protocolMode'] = self.protocol_mode
 
         if self.slot is not None:
             result['slot'] = self.slot
@@ -616,8 +628,14 @@ class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets(DaraModel)
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('convertTo') is not None:
+            self.convert_to = m.get('convertTo')
+
         if m.get('name') is not None:
             self.name = m.get('name')
+
+        if m.get('protocolMode') is not None:
+            self.protocol_mode = m.get('protocolMode')
 
         if m.get('slot') is not None:
             self.slot = m.get('slot')
@@ -630,12 +648,18 @@ class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets(DaraModel)
 class ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks(DaraModel):
     def __init__(
         self,
+        convert_to: str = None,
         name: str = None,
+        protocol_mode: str = None,
         source: str = None,
     ):
+        # The target path, which is set to /v1/chat/completions only when converting new Messages.
+        self.convert_to = convert_to
         # The display name of the target.
         self.name = name
-        # The source. Valid values: Explicit, Logical, and Platform.
+        # The invocation mode of the last successful publication. Valid values: native, convert. Omitted for legacy targets.
+        self.protocol_mode = protocol_mode
+        # The source of the fallback target. Valid values: Explicit, Logical, or Platform.
         self.source = source
 
     def validate(self):
@@ -646,8 +670,14 @@ class ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.convert_to is not None:
+            result['convertTo'] = self.convert_to
+
         if self.name is not None:
             result['name'] = self.name
+
+        if self.protocol_mode is not None:
+            result['protocolMode'] = self.protocol_mode
 
         if self.source is not None:
             result['source'] = self.source
@@ -656,8 +686,14 @@ class ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('convertTo') is not None:
+            self.convert_to = m.get('convertTo')
+
         if m.get('name') is not None:
             self.name = m.get('name')
+
+        if m.get('protocolMode') is not None:
+            self.protocol_mode = m.get('protocolMode')
 
         if m.get('source') is not None:
             self.source = m.get('source')
@@ -672,7 +708,7 @@ class ModelApiApiInfoPublishedEndpoints(DaraModel):
     ):
         # The name of the successfully published built-in endpoint.
         self.endpoint = endpoint
-        # The collection of successfully published executable ModelCard IDs for the path.
+        # The collection of executable ModelCard IDs successfully published for the path.
         self.model_card_ids = model_card_ids
 
     def validate(self):
@@ -765,13 +801,13 @@ class ModelApiApiInfoModelApiInfo(DaraModel):
         resolved_model_selection: main_models.ModelApiApiInfoModelApiInfoResolvedModelSelection = None,
         routing_mode: str = None,
     ):
-        # The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.
+        # The save state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.
         self.direct_supply_fallback_enabled = direct_supply_fallback_enabled
         # The model exposure mode. Only SELECTED is supported in the first phase.
         self.exposure_mode = exposure_mode
         # The model selection configuration.
         self.model_selection = model_selection
-        # The read-only collection of public models for the current configuration. It retains the modelSelection edit source, and the online successful collection is still subject to publishedEndpoints.
+        # The read-only collection of public models in the current configuration. The edit source of modelSelection is retained, and the successful online collection is still subject to publishedEndpoints.
         self.resolved_model_selection = resolved_model_selection
         # The routing mode. Only Direct is supported in the first phase.
         self.routing_mode = routing_mode
@@ -831,9 +867,9 @@ class ModelApiApiInfoModelApiInfoResolvedModelSelection(DaraModel):
         complete: bool = None,
         model_card_ids: List[str] = None,
     ):
-        # Specifies whether the expanded collection of the currently configured group is completely read. A complete empty group is true with an empty array. Missing, illegal groups, or read failures result in false. This does not represent the online publication or consumer permission status.
+        # Specifies whether the group expansion collection of the current configuration is completely read. The value is true and the array is empty for a completely empty group. The value is false for missing, illegal groups, or read failures. This does not represent the online publication or consumer permission status.
         self.complete = complete
-        # The publicly selected model identities for the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. It is an empty array when complete=false, which cannot be interpreted as zero models.
+        # The model identities publicly selected in the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. This is an empty array when complete is false, which cannot be interpreted as zero models.
         self.model_card_ids = model_card_ids
 
     def validate(self):
@@ -874,15 +910,15 @@ class ModelApiApiInfoIngressInfo(DaraModel):
     ):
         # The environment context.
         self.environment_info = environment_info
-        # The listened ingress class.
+        # The ingress class to listen on.
         self.ingress_class = ingress_class
         # The Kubernetes cluster information.
         self.k_8s_cluster_info = k_8s_cluster_info
-        # Specifies whether to update the address in the ingress status.
+        # Specifies whether to update the IP address in the ingress status.
         self.override_ingress_ip = override_ingress_ip
         # The source ID.
         self.source_id = source_id
-        # The watched namespace.
+        # The namespace to watch.
         self.watch_namespace = watch_namespace
 
     def validate(self):
