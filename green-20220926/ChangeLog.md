@@ -1,3 +1,10 @@
+2026-12-26 Version: 1.14.1
+- Update API GetScanResult: add response parameters Body.Data.Items.$.CoverLabels.
+- Update API GetScanResult: add response parameters Body.Data.Items.$.CoverRiskLevel.
+- Update API GetScanResult: add response parameters Body.Data.Items.$.TitleLabels.
+- Update API GetScanResult: add response parameters Body.Data.Items.$.TitleRiskLevel.
+
+
 2026-12-21 Version: 1.14.0
 - Support API ListGuardAccess.
 

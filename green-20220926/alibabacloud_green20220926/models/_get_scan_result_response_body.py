@@ -94,7 +94,7 @@ class GetScanResultResponseBodyData(DaraModel):
         self.current_page = current_page
         # The data on the current page.
         self.items = items
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
         # The total number of records.
         self.total_count = total_count
@@ -158,6 +158,8 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         attack_level: str = None,
         bailian_request_id: str = None,
         content: str = None,
+        cover_labels: str = None,
+        cover_risk_level: str = None,
         data_id: str = None,
         end_time: str = None,
         ext: str = None,
@@ -202,16 +204,18 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         text_labels: List[Dict[str, Any]] = None,
         thumbnail: str = None,
         time_stamp: str = None,
+        title_labels: str = None,
+        title_risk_level: str = None,
         url: str = None,
         voice_labels: List[Dict[str, Any]] = None,
         voice_scan_opened: bool = None,
         voice_service: str = None,
     ):
-        # The AccountId input parameter.
+        # The AccountId parameter provided by the customer.
         self.account_id = account_id
         # The machine-assisted moderation labels.
         self.api_labels = api_labels
-        # The machine-assisted moderation time. The value is a UNIX timestamp in milliseconds.
+        # The machine-assisted moderation time. The value is a UNIX/POSIX timestamp in milliseconds.
         self.api_request_time = api_request_time
         # The machine-assisted moderation risk level.
         self.api_risk_level = api_risk_level
@@ -221,25 +225,33 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         self.api_task_id = api_task_id
         # The application ID.
         self.app_id = app_id
-        # The attack level, which is returned based on the configured risk score thresholds. Valid values:
+        # The attack level. The value is returned based on the configured high and low risk scores. Valid values:
+        # 
         # - high: High risk.
+        # 
         # - medium: Medium risk.
+        #  
         # - low: Low risk.
-        # - none: No risk detected.
+        # 
+        #  - none: No risk detected.
         self.attack_level = attack_level
-        # The Model Studio RequestId.
+        # The Model Studio request ID.
         self.bailian_request_id = bailian_request_id
         # The content.
         self.content = content
+        # The cover labels.
+        self.cover_labels = cover_labels
+        # The risk level of the cover.
+        self.cover_risk_level = cover_risk_level
         # The data ID.
         self.data_id = data_id
-        # The end time of the segment, in seconds.
+        # The end time of the segment in seconds.
         self.end_time = end_time
         # The extended information.
         self.ext = ext
         # The feedback information.
         self.ext_feedback = ext_feedback
-        # The reserved parameters.
+        # The reserved parameter.
         self.extra = extra
         # The number of frames.
         self.frame_count = frame_count
@@ -259,13 +271,13 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         self.image_urls = image_urls
         # The labels.
         self.labels = labels
-        # The LiveId input parameter.
+        # The LiveId parameter provided by the customer.
         self.live_id = live_id
         # The risk level of the malicious file.
         self.malicious_file_level = malicious_file_level
         # The risk level of the malicious URL.
         self.malicious_url_level = malicious_url_level
-        # Specifies whether the moderation is exclusively manual.
+        # Specifies whether only manual review is performed.
         self.manual_only = manual_only
         # No labels.
         self.no_labels = no_labels
@@ -281,33 +293,37 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         self.request_time = request_time
         # The resource type.
         self.resource_type = resource_type
-        # The returned result set.
+        # The returned collection.
         self.result = result
-        # The manual review labels.
+        # The review labels.
         self.review_labels = review_labels
-        # The manual review status.
+        # The review status.
         self.review_risk_level = review_risk_level
-        # The manual review time. The value is a UNIX timestamp in milliseconds.
+        # The review time. The value is a UNIX/POSIX timestamp in milliseconds.
         self.review_time = review_time
-        # The manual reviewer.
+        # The reviewer.
         self.review_uid = review_uid
-        # Specifies whether the task has been manually reviewed.
+        # Specifies whether the task has been reviewed.
         self.reviewed = reviewed
-        # The risk level, which is returned based on the configured risk score thresholds. Valid values:
+        # The risk level. The value is returned based on the configured high and low risk scores. Valid values:
+        # 
         # - high: High risk.
+        # 
         # - medium: Medium risk.
+        #  
         # - low: Low risk.
-        # - none: No risk detected.
+        # 
+        #  - none: No risk detected.
         self.risk_level = risk_level
-        # The details of the matched risk.
+        # The details of the hit risk.
         self.risk_tips = risk_tips
-        # The matched risk keywords.
+        # The hit risk keywords.
         self.risk_words = risk_words
         # The result details.
         self.scan_result = scan_result
         # The score.
         self.score = score
-        # The sensitivity level, which is returned based on the configured risk score thresholds. Valid values:
+        # The sensitivity level. The value is returned based on the configured high and low risk scores. Valid values:
         # - **S1**: Low sensitivity.
         # - **S2**: Medium sensitivity.
         # - **S3**: High sensitivity.
@@ -316,7 +332,7 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         self.sensitive_level = sensitive_level
         # The service code.
         self.service_code = service_code
-        # The start time of the segment, in seconds.
+        # The start time of the segment in seconds.
         self.start_time = start_time
         # The suggestion.
         self.suggestion = suggestion
@@ -328,11 +344,15 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         self.thumbnail = thumbnail
         # The timestamp.
         self.time_stamp = time_stamp
+        # The title labels.
+        self.title_labels = title_labels
+        # The risk level of the title.
+        self.title_risk_level = title_risk_level
         # The task URL.
         self.url = url
         # The audio labels.
         self.voice_labels = voice_labels
-        # Specifies whether audio scanning is enabled.
+        # Specifies whether audio detection is enabled.
         self.voice_scan_opened = voice_scan_opened
         # The audio service.
         self.voice_service = voice_service
@@ -377,6 +397,12 @@ class GetScanResultResponseBodyDataItems(DaraModel):
 
         if self.content is not None:
             result['Content'] = self.content
+
+        if self.cover_labels is not None:
+            result['CoverLabels'] = self.cover_labels
+
+        if self.cover_risk_level is not None:
+            result['CoverRiskLevel'] = self.cover_risk_level
 
         if self.data_id is not None:
             result['DataId'] = self.data_id
@@ -512,6 +538,12 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         if self.time_stamp is not None:
             result['TimeStamp'] = self.time_stamp
 
+        if self.title_labels is not None:
+            result['TitleLabels'] = self.title_labels
+
+        if self.title_risk_level is not None:
+            result['TitleRiskLevel'] = self.title_risk_level
+
         if self.url is not None:
             result['Url'] = self.url
 
@@ -557,6 +589,12 @@ class GetScanResultResponseBodyDataItems(DaraModel):
 
         if m.get('Content') is not None:
             self.content = m.get('Content')
+
+        if m.get('CoverLabels') is not None:
+            self.cover_labels = m.get('CoverLabels')
+
+        if m.get('CoverRiskLevel') is not None:
+            self.cover_risk_level = m.get('CoverRiskLevel')
 
         if m.get('DataId') is not None:
             self.data_id = m.get('DataId')
@@ -693,6 +731,12 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         if m.get('TimeStamp') is not None:
             self.time_stamp = m.get('TimeStamp')
 
+        if m.get('TitleLabels') is not None:
+            self.title_labels = m.get('TitleLabels')
+
+        if m.get('TitleRiskLevel') is not None:
+            self.title_risk_level = m.get('TitleRiskLevel')
+
         if m.get('Url') is not None:
             self.url = m.get('Url')
 
@@ -714,7 +758,7 @@ class GetScanResultResponseBodyDataItemsResult(DaraModel):
         description: str = None,
         label: str = None,
     ):
-        # The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
+        # The confidence score. The value ranges from 0 to 100 and is rounded to two decimal places.
         self.confidence = confidence
         # The description of the Label field.
         self.description = description
