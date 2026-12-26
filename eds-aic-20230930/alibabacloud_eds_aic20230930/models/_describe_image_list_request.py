@@ -35,9 +35,9 @@ class DescribeImageListRequest(DaraModel):
         self.image_type = image_type
         # The instance type.
         self.instance_type = instance_type
-        # The maximum number of entries to return per page during paging in a paged query. Valid values: 1 to 100. Default value: 20.
+        # The maximum number of entries to return on each page in a paged query. Valid values: 1 to 100. Default value: 20.
         self.max_results = max_results
-        # The token that specifies the starting position for the query. If this parameter is empty, the query starts from the beginning.
+        # The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
         self.next_token = next_token
         # The status of the image.
         self.status = status

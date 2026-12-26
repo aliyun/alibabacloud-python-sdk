@@ -82,11 +82,15 @@ class DescribeImageListResponseBodyData(DaraModel):
         image_name: str = None,
         image_region_distribute_map: Dict[str, main_models.DataImageRegionDistributeMapValue] = None,
         image_region_list: List[str] = None,
+        image_source: str = None,
         image_type: str = None,
         image_version: str = None,
         language: str = None,
         release_time: str = None,
         rendering_type: str = None,
+        snapshot_associated: bool = None,
+        snapshot_id: str = None,
+        snapshot_size_gb: int = None,
         status: str = None,
         system_type: str = None,
     ):
@@ -104,10 +108,12 @@ class DescribeImageListResponseBodyData(DaraModel):
         self.image_id = image_id
         # The image name.
         self.image_name = image_name
-        # The image distribution information by region. The key is the region, and the value is the distribution information.
+        # The image distribution region information. The key is the region and the value is the distribution information.
         self.image_region_distribute_map = image_region_distribute_map
         # The list of available regions.
         self.image_region_list = image_region_list
+        # The image source: user creation, import, or push.
+        self.image_source = image_source
         # The image type.
         self.image_type = image_type
         # The image version.
@@ -118,6 +124,12 @@ class DescribeImageListResponseBodyData(DaraModel):
         self.release_time = release_time
         # The rendering type.
         self.rendering_type = rendering_type
+        # Indicates whether an available data cloud disk snapshot is associated.
+        self.snapshot_associated = snapshot_associated
+        # The centralized ID of the associated data cloud disk snapshot. This parameter is empty if no snapshot is associated.
+        self.snapshot_id = snapshot_id
+        # The snapshot size (GB).
+        self.snapshot_size_gb = snapshot_size_gb
         # The image status.
         self.status = status
         # The operating system type.
@@ -169,6 +181,9 @@ class DescribeImageListResponseBodyData(DaraModel):
         if self.image_region_list is not None:
             result['ImageRegionList'] = self.image_region_list
 
+        if self.image_source is not None:
+            result['ImageSource'] = self.image_source
+
         if self.image_type is not None:
             result['ImageType'] = self.image_type
 
@@ -183,6 +198,15 @@ class DescribeImageListResponseBodyData(DaraModel):
 
         if self.rendering_type is not None:
             result['RenderingType'] = self.rendering_type
+
+        if self.snapshot_associated is not None:
+            result['SnapshotAssociated'] = self.snapshot_associated
+
+        if self.snapshot_id is not None:
+            result['SnapshotId'] = self.snapshot_id
+
+        if self.snapshot_size_gb is not None:
+            result['SnapshotSizeGb'] = self.snapshot_size_gb
 
         if self.status is not None:
             result['Status'] = self.status
@@ -227,6 +251,9 @@ class DescribeImageListResponseBodyData(DaraModel):
         if m.get('ImageRegionList') is not None:
             self.image_region_list = m.get('ImageRegionList')
 
+        if m.get('ImageSource') is not None:
+            self.image_source = m.get('ImageSource')
+
         if m.get('ImageType') is not None:
             self.image_type = m.get('ImageType')
 
@@ -241,6 +268,15 @@ class DescribeImageListResponseBodyData(DaraModel):
 
         if m.get('RenderingType') is not None:
             self.rendering_type = m.get('RenderingType')
+
+        if m.get('SnapshotAssociated') is not None:
+            self.snapshot_associated = m.get('SnapshotAssociated')
+
+        if m.get('SnapshotId') is not None:
+            self.snapshot_id = m.get('SnapshotId')
+
+        if m.get('SnapshotSizeGb') is not None:
+            self.snapshot_size_gb = m.get('SnapshotSizeGb')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')
