@@ -1,3 +1,7 @@
+2026-12-26 Version: 1.14.6
+- Update API GetJob: add response parameters Body.RunningDuration.
+
+
 2026-12-25 Version: 1.14.5
 - Generated python 2020-12-03 for pai-dlc.
 

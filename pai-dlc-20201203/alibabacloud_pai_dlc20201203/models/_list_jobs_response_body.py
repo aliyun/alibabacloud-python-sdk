@@ -16,7 +16,7 @@ class ListJobsResponseBody(DaraModel):
     ):
         # The list of jobs.
         self.jobs = jobs
-        # The request ID, used for diagnostics and troubleshooting.
+        # The request ID used for troubleshooting and support.
         self.request_id = request_id
         # The total number of jobs that meet the filter conditions.
         self.total_count = total_count

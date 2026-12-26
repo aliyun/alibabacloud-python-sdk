@@ -87,7 +87,7 @@ class JobItem(DaraModel):
         self.data_sources = data_sources
         # The job name.
         self.display_name = display_name
-        # The job runtime in seconds.
+        # The runtime of the job, in seconds.
         self.duration = duration
         # The elastic job parameters.
         self.elastic_spec = elastic_spec
@@ -95,19 +95,19 @@ class JobItem(DaraModel):
         self.enable_preemptible_job = enable_preemptible_job
         # Specifies whether debugger analysis is enabled.
         self.enabled_debugger = enabled_debugger
-        # The environment variables injected when the job runs.
+        # The environment variables injected during job execution.
         self.envs = envs
         # The time when the job was created, in UTC.
         self.gmt_create_time = gmt_create_time
-        # The job failure time (UTC).
+        # The time when the job failed (UTC).
         self.gmt_failed_time = gmt_failed_time
-        # The job completion time (UTC).
+        # The time when the job was completed (UTC).
         self.gmt_finish_time = gmt_finish_time
-        # The job modification time (UTC).
+        # The time when the job was modified (UTC).
         self.gmt_modified_time = gmt_modified_time
-        # The time when the job started to run, in UTC.
+        # The time when the job started running, in UTC.
         self.gmt_running_time = gmt_running_time
-        # The job stop time (UTC).
+        # The time when the job was stopped (UTC).
         self.gmt_stopped_time = gmt_stopped_time
         # The time when the job was submitted, in UTC.
         self.gmt_submitted_time = gmt_submitted_time
@@ -117,11 +117,11 @@ class JobItem(DaraModel):
         self.is_deleted = is_deleted
         # The job ID.
         self.job_id = job_id
-        # The maximum job runtime.
+        # The maximum runtime of the job.
         self.job_max_running_time_minutes = job_max_running_time_minutes
-        # The running statuses of replicas for each job role.
+        # The list of replica running statuses for each job role.
         self.job_replica_statuses = job_replica_statuses
-        # The node configurations when the job runs.
+        # The node configurations during job execution.
         self.job_specs = job_specs
         # The job type. Valid values:
         # - TFJob
@@ -139,7 +139,7 @@ class JobItem(DaraModel):
         self.node_names = node_names
         # The pods.
         self.pods = pods
-        # The job priority.
+        # The priority of the job.
         self.priority = priority
         # The reason code for the current status of the job. Valid values:
         # - InvalidParameter
@@ -156,33 +156,33 @@ class JobItem(DaraModel):
         self.request_memory = request_memory
         # The ID of the resource group where the job runs.
         self.resource_id = resource_id
-        # The resource level when the job runs.
+        # The resource level during job execution.
         self.resource_level = resource_level
-        # The name of the resource where the job runs.
+        # The name of the resource on which the job runs.
         self.resource_name = resource_name
         # The name of the resource quota.
         self.resource_quota_name = resource_quota_name
-        # The resource type. Valid values include ECS, Lingjun, and ACS.
+        # The type of the resource. Valid values include ECS, Lingjun, and ACS.
         self.resource_type = resource_type
-        # The number of job restarts.
+        # The number of times the job is restarted.
         self.restart_times = restart_times
-        # The number of retries configured for the job.
+        # The configured number of retries for the job.
         self.retry_count = retry_count
-        # 按作业状态历史累计运行（Running）和扩缩容（Scaling）时长，单位为秒，可包含小数。排队和环境准备时间不计入。0 表示累计时长为零，-1 表示无法计算或已关闭计算。
+        # The cumulative running and scaling duration of the job based on its status history, in seconds. The value can contain decimals. Queuing and environment preparation time are not included. A value of 0 indicates that the cumulative duration is zero. A value of -1 indicates that the duration cannot be calculated or the calculation is disabled.
         self.running_duration = running_duration
-        # The scheduling strategy for the job.
+        # The scheduling strategy of the job.
         self.scheduling_strategy = scheduling_strategy
-        # The additional job parameters.
+        # The additional parameters of the job.
         self.settings = settings
         # The job status. Valid values:
         # - Succeeded
         # - Failed
         self.status = status
-        # The status history of the job.
+        # The status transition information of the job.
         self.status_history = status_history
-        # The sub-status of the job, such as the preemption retry status.
+        # The substatus of the job, such as the preemption retry status.
         self.sub_status = sub_status
-        # The job success policy.
+        # The success policy of the job.
         self.success_policy = success_policy
         # The system environment variable configurations.
         self.system_envs = system_envs
@@ -192,7 +192,7 @@ class JobItem(DaraModel):
         self.template_name = template_name
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The directory where the requirements.txt file is located.
+        # The directory where the requirements.txt file for third-party libraries is located.
         self.thirdparty_lib_dir = thirdparty_lib_dir
         # The list of third-party Python libraries installed before the job runs.
         self.thirdparty_libs = thirdparty_libs
@@ -206,7 +206,7 @@ class JobItem(DaraModel):
         self.user_script = user_script
         # The user VPC.
         self.user_vpc = user_vpc
-        # The username of the job submitter.
+        # The username of the user who submitted the job.
         self.username = username
         # The working directory.
         self.working_dir = working_dir
@@ -685,7 +685,7 @@ class JobItemUserVpc(DaraModel):
     ):
         # The default routing. Valid values:
         # - eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
-        # - eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
+        # - eth1: Uses user elastic network interfaces (ENIs) to access external networks through the private gateway.
         self.default_route = default_route
         # The extended CIDR blocks to connect.
         self.extended_cidrs = extended_cidrs

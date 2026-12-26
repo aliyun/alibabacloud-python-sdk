@@ -49,6 +49,7 @@ class GetJobResponseBody(DaraModel):
         restart_record: List[main_models.GetJobResponseBodyRestartRecord] = None,
         restart_times: str = None,
         role_system_envs: Dict[str, dict] = None,
+        running_duration: float = None,
         scheduling_strategy: str = None,
         settings: main_models.JobSettings = None,
         status: str = None,
@@ -66,9 +67,9 @@ class GetJobResponseBody(DaraModel):
         workspace_name: str = None,
         supported_profiling_types: str = None,
     ):
-        # The visibility of the job. Valid values:
-        # - PUBLIC: Visible to all users in the workspace.
-        # - PRIVATE: Visible only to you and administrators in the workspace. This is the default value.
+        # The visibility of the task. Valid values:
+        # - PUBLIC: The task is visible to all users in the workspace.
+        # - PRIVATE: The task is visible only to you and administrators in the workspace. This is the default value.
         self.accessibility = accessibility
         # The cluster ID.
         self.cluster_id = cluster_id
@@ -84,21 +85,21 @@ class GetJobResponseBody(DaraModel):
         self.description = description
         # The job name.
         self.display_name = display_name
-        # The runtime of the job, in seconds.
+        # The job duration, in seconds.
         self.duration = duration
-        # The elastic job parameters.
+        # The elastic task parameters.
         self.elastic_spec = elastic_spec
-        # Indicates whether the debugger job is enabled.
+        # Indicates whether the debugger task is enabled.
         self.enabled_debugger = enabled_debugger
         # The environment variable configurations.
         self.envs = envs
-        # Specifies whether the GPU profiling collector was successfully injected into at least one training pod in the job. Returns true if the collector was successfully injected. Returns false if there is no record of successful injection. This field is not returned if the injection history cannot be queried. This field does not reflect the current collection status.
+        # Indicates whether the GPU profiling collector was successfully injected into at least one training pod in the job. A value of true indicates that a successful injection record exists. A value of false indicates that no successful injection record exists. This field is not returned if the injection history cannot be queried. This field does not reflect the current collection status.
         self.gpuprofiling_injected = gpuprofiling_injected
         # The time when the job was created (UTC).
         self.gmt_create_time = gmt_create_time
         # The time when the job failed (UTC).
         self.gmt_failed_time = gmt_failed_time
-        # The end time of the job in UTC.
+        # The end time of the task in UTC.
         self.gmt_finish_time = gmt_finish_time
         # The time when the job started running (UTC).
         self.gmt_running_time = gmt_running_time
@@ -110,27 +111,27 @@ class GetJobResponseBody(DaraModel):
         self.gmt_successed_time = gmt_successed_time
         # The job ID.
         self.job_id = job_id
-        # The statuses of the job replicas.
+        # The job replica statuses.
         self.job_replica_statuses = job_replica_statuses
         # The node configurations in the job. For more information, see **JobSpecs** in the CreateJob API.
         self.job_specs = job_specs
         # The job type. This is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
         self.job_type = job_type
-        # All pods running in the job.
+        # All nodes in the running job.
         self.pods = pods
-        # The priority of the job. Valid values: 1 to 9.
+        # The priority of the task. Valid values: 1 to 9.
         self.priority = priority
         # The GPU profiling collection configuration submitted when the job was created.
         self.profile_spec = profile_spec
-        # The reason code, which classifies the sub-status under the current status.
+        # The status detail code, which classifies the sub-status under the current status.
         self.reason_code = reason_code
-        # The detailed description of the reason message.
+        # The detailed description of the status.
         self.reason_message = reason_message
         # The amount of CPU resources required by the job.
         self.request_cpu = request_cpu
         # The amount of GPU resources required by the job.
         self.request_gpu = request_gpu
-        # The request ID, which is used for troubleshooting and diagnostics.
+        # The request ID, which is used for diagnostics and troubleshooting.
         self.request_id = request_id
         # The amount of memory resources required by the job.
         self.request_memory = request_memory
@@ -146,6 +147,8 @@ class GetJobResponseBody(DaraModel):
         self.restart_times = restart_times
         # The system environment variables grouped by job role.
         self.role_system_envs = role_system_envs
+        # The cumulative running and scaling duration of the job based on its status history, in seconds. Decimals are supported. Queuing and environment preparation time are not included. A value of 0 indicates that the cumulative duration is zero. A value of -1 indicates that the duration cannot be calculated or the calculation is disabled.
+        self.running_duration = running_duration
         # The scheduling strategy configuration.
         self.scheduling_strategy = scheduling_strategy
         # The additional parameter settings for the job.
@@ -370,6 +373,9 @@ class GetJobResponseBody(DaraModel):
         if self.role_system_envs is not None:
             result['RoleSystemEnvs'] = self.role_system_envs
 
+        if self.running_duration is not None:
+            result['RunningDuration'] = self.running_duration
+
         if self.scheduling_strategy is not None:
             result['SchedulingStrategy'] = self.scheduling_strategy
 
@@ -563,6 +569,9 @@ class GetJobResponseBody(DaraModel):
         if m.get('RoleSystemEnvs') is not None:
             self.role_system_envs = m.get('RoleSystemEnvs')
 
+        if m.get('RunningDuration') is not None:
+            self.running_duration = m.get('RunningDuration')
+
         if m.get('SchedulingStrategy') is not None:
             self.scheduling_strategy = m.get('SchedulingStrategy')
 
@@ -628,10 +637,10 @@ class GetJobResponseBodyUserVpc(DaraModel):
         switch_id: str = None,
         vpc_id: str = None,
     ):
-        # Default route. This parameter is valid only for general compute resources. Valid values:
+        # The default route. This parameter is valid only for general compute resources. Valid values:
         # 
-        # eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
-        # eth1: uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
+        # eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
+        # eth1: Uses the user elastic network interface (ENI) to access external networks through the private gateway.
         self.default_route = default_route
         # The extended CIDR block. Example: 192.168.0.1/24.
         self.extended_cidrs = extended_cidrs
@@ -702,7 +711,7 @@ class GetJobResponseBodyRestartRecord(DaraModel):
         restart_status: str = None,
         trigger_id: str = None,
     ):
-        # The list of fault messages.
+        # The fault message list.
         self.detail_error_info_list = detail_error_info_list
         # The number of job restarts.
         self.job_restart_count = job_restart_count
@@ -712,13 +721,13 @@ class GetJobResponseBodyRestartRecord(DaraModel):
         self.occur_time = occur_time
         # The reason.
         self.reason = reason
-        # The restart duration in seconds.
+        # The restart duration.
         self.restart_duration_in_sec = restart_duration_in_sec
         # The reason for the restart failure.
         self.restart_fail_reason = restart_fail_reason
         # The restart level, such as pod-level restart or job-level restart.
         self.restart_level_type = restart_level_type
-        # The list of pod names that are individually rebuilt in the same recovery batch.
+        # The list of instance names that are individually rebuilt by pod in the same recovery batch.
         self.restart_pods = restart_pods
         # The list of role names that are rebuilt as a whole group by role in the current recovery batch.
         self.restart_roles = restart_roles
@@ -848,7 +857,7 @@ class GetJobResponseBodyRestartRecordDetailErrorInfoList(DaraModel):
         self.error_source = error_source
         # The node.
         self.node = node
-        # The pod.
+        # The instance.
         self.pod = pod
         # Indicates whether a restart is triggered.
         self.trigger_restart = trigger_restart
@@ -927,9 +936,9 @@ class GetJobResponseBodyProfileSpec(DaraModel):
         modules: List[main_models.GetJobResponseBodyProfileSpecModules] = None,
         window_seconds: int = None,
     ):
-        # If omitted, cpu-stack and gpu-kernel are used. When specifying a module, you must provide the Name parameter. When specifying a parameter item, you must provide both the Key and Value parameters.
+        # If this parameter is not specified, cpu-stack and gpu-kernel are used. When you specify a module, you must provide the Name parameter. When you specify a parameter item, you must provide both the Key and Value parameters.
         self.modules = modules
-        # The capture window for continuous profiling, in seconds. Valid values: 5 to 300. Default value: 30.
+        # The capture window for continuous profiling, in seconds. Valid values: 5 to 300. If this parameter is not specified, the default value 30 is used.
         self.window_seconds = window_seconds
 
     def validate(self):
@@ -972,7 +981,7 @@ class GetJobResponseBodyProfileSpecModules(DaraModel):
         name: str = None,
         params: List[main_models.GetJobResponseBodyProfileSpecModulesParams] = None,
     ):
-        # The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
+        # Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
         self.name = name
         # The gpu-kernel module supports parameter configurations.
         self.params = params
@@ -1019,7 +1028,7 @@ class GetJobResponseBodyProfileSpecModulesParams(DaraModel):
     ):
         # The name of the module parameter. The name must be unique within the same module.
         self.key = key
-        # The value of the module parameter, which corresponds to the Key parameter. The value constraints for the collection configuration are validated by DLC Service.
+        # The value corresponding to the Key parameter. The value constraints for the collection configuration are verified by DLC Service.
         self.value = value
 
     def validate(self):
@@ -1071,17 +1080,17 @@ class GetJobResponseBodyPods(DaraModel):
         self.duration = duration
         # The time when the pod was created (UTC).
         self.gmt_create_time = gmt_create_time
-        # The time when the pod finished running (UTC).
+        # The time when the node completed (UTC).
         self.gmt_finish_time = gmt_finish_time
-        # The time when the pod was started (UTC).
+        # The time when the node was started (UTC).
         self.gmt_start_time = gmt_start_time
         # The historical pods.
         self.history_pods = history_pods
-        # The IP address of the pod.
+        # The network IP address of the node.
         self.ip = ip
         # The name of the node.
         self.node_name = node_name
-        # The pod ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the pod.
+        # The node ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the node.
         self.pod_id = pod_id
         # The IP addresses of the pod.
         self.pod_ips = pod_ips
@@ -1089,7 +1098,7 @@ class GetJobResponseBodyPods(DaraModel):
         self.pod_uid = pod_uid
         # The resource usage type of the pod.
         self.resource_type = resource_type
-        # The pod status. Valid values:
+        # The node status. Valid values:
         # 
         # - Pending
         # - Running
@@ -1097,11 +1106,11 @@ class GetJobResponseBodyPods(DaraModel):
         # - Failed
         # - Unknown
         self.status = status
-        # The substatus of the pod, such as the preemption status. Valid values:
+        # The sub-status of the pod, such as the preemption status. Valid values:
         # - Normal
         # - Evicted
         self.sub_status = sub_status
-        # The pod type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
+        # The node type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
         self.type = type
         # The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
         self.supported_profiling_types = supported_profiling_types
@@ -1249,11 +1258,11 @@ class GetJobResponseBodyPodsHistoryPods(DaraModel):
         self.duration = duration
         # The time when the pod was created (UTC).
         self.gmt_create_time = gmt_create_time
-        # The time when the pod finished running (UTC).
+        # The time when the pod completed (UTC).
         self.gmt_finish_time = gmt_finish_time
         # The time when the pod was started (UTC).
         self.gmt_start_time = gmt_start_time
-        # The Pod IP.
+        # The Pod IP address.
         self.ip = ip
         # The name of the node.
         self.node_name = node_name
@@ -1267,7 +1276,7 @@ class GetJobResponseBodyPodsHistoryPods(DaraModel):
         self.resource_type = resource_type
         # The pod status.
         self.status = status
-        # The substatus of the pod, such as the preemption status. Valid values:
+        # The sub-status of the pod, such as the preemption status. Valid values:
         # - Normal
         # - Evicted
         self.sub_status = sub_status
@@ -1389,11 +1398,11 @@ class GetJobResponseBodyDataSources(DaraModel):
         mount_path: str = None,
         uri: str = None,
     ):
-        # The ID of the data source.
+        # The data source ID.
         self.data_source_id = data_source_id
-        # The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).
+        # The local mount path. This parameter is optional. Default value: empty (indicating that the mount path in the data source is used).
         self.mount_path = mount_path
-        # The path of the data source.
+        # The data source URI.
         self.uri = uri
 
     def validate(self):
@@ -1484,9 +1493,9 @@ class GetJobResponseBodyCodeSource(DaraModel):
     ):
         # The code branch.
         self.branch = branch
-        # The ID of the code source.
+        # The code source ID.
         self.code_source_id = code_source_id
-        # The commit ID of the code.
+        # The code commit ID.
         self.commit = commit
         # The local mount path.
         self.mount_path = mount_path
