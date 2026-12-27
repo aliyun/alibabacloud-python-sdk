@@ -14,11 +14,11 @@ class DescribeOpenSearchTopologyResponseBody(DaraModel):
         data: main_models.DescribeOpenSearchTopologyResponseBodyData = None,
         request_id: str = None,
     ):
-        # The access denial details.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The data structure.
         self.data = data
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -61,15 +61,22 @@ class DescribeOpenSearchTopologyResponseBody(DaraModel):
 class DescribeOpenSearchTopologyResponseBodyData(DaraModel):
     def __init__(
         self,
+        history_nodes: List[main_models.DescribeOpenSearchTopologyResponseBodyDataHistoryNodes] = None,
         nodes: List[main_models.DescribeOpenSearchTopologyResponseBodyDataNodes] = None,
         storage: main_models.DescribeOpenSearchTopologyResponseBodyDataStorage = None,
     ):
-        # The node IDs.
+        # The list of nodes that existed within the queried time range. This list includes only the node ID, role, and zone.
+        self.history_nodes = history_nodes
+        # The list of current nodes.
         self.nodes = nodes
-        # The configuration information of the Automatic storage scaling feature for instance storage.
+        # The storage information of the instance.
         self.storage = storage
 
     def validate(self):
+        if self.history_nodes:
+            for v1 in self.history_nodes:
+                 if v1:
+                    v1.validate()
         if self.nodes:
             for v1 in self.nodes:
                  if v1:
@@ -82,6 +89,11 @@ class DescribeOpenSearchTopologyResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        result['HistoryNodes'] = []
+        if self.history_nodes is not None:
+            for k1 in self.history_nodes:
+                result['HistoryNodes'].append(k1.to_map() if k1 else None)
+
         result['Nodes'] = []
         if self.nodes is not None:
             for k1 in self.nodes:
@@ -94,6 +106,12 @@ class DescribeOpenSearchTopologyResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        self.history_nodes = []
+        if m.get('HistoryNodes') is not None:
+            for k1 in m.get('HistoryNodes'):
+                temp_model = main_models.DescribeOpenSearchTopologyResponseBodyDataHistoryNodes()
+                self.history_nodes.append(temp_model.from_map(k1))
+
         self.nodes = []
         if m.get('Nodes') is not None:
             for k1 in m.get('Nodes'):
@@ -113,8 +131,7 @@ class DescribeOpenSearchTopologyResponseBodyDataStorage(DaraModel):
         storage_total_gb: int = None,
         storage_type: str = None,
     ):
-        # The number of secondary nodes in the primary zone.
-        # > The **ReplicaCount** and **SlaveReplicaCount** parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes in the primary and secondary zones for a **single shard**.
+        # The number of replicas.
         self.replica_count = replica_count
         # The total storage capacity of the node, in GB.
         self.storage_total_gb = storage_total_gb
@@ -162,36 +179,27 @@ class DescribeOpenSearchTopologyResponseBodyDataNodes(DaraModel):
         is_leader: bool = None,
         memory_gb: int = None,
         node_id: str = None,
+        phy_instance_name: str = None,
         role: str = None,
         status: str = None,
     ):
-        # The zone.
+        # The zone ID of the node.
         self.availability_zone = availability_zone
-        # The total number of CPU cores in the cluster.
+        # The number of CPU cores of the node.
         self.cpu = cpu
-        # The origin domain name that you configured in the DCDN console, including IPv4 addresses, IPv6 addresses, regular domain names, and OSS domain names.
+        # The host address of the node.
         self.host = host
-        # Indicates whether the current node is the primary node.
+        # Indicates whether the current node is the leader node.
         self.is_leader = is_leader
-        # The configured memory size.
+        # The memory capacity of the node, in GB.
         self.memory_gb = memory_gb
-        # The node ID.
+        # The logical ID of the node.
         self.node_id = node_id
-        # The role of a node in the three-node RDS architecture. Valid values:
-        # 
-        # - **leader**: primary node
-        # - **follower**: secondary node
-        # - **logger**: logger node
+        # The name of the physical sub-instance to which the data node belongs. This parameter is returned only when the mapping between the data node and the sub-instance can be determined.
+        self.phy_instance_name = phy_instance_name
+        # The role of the current node.
         self.role = role
-        # The node status. Valid values:
-        # 
-        # - **0**: running
-        # - **1**: creating
-        # - **2**: abnormal
-        # - **3**: expired
-        # - **4**: releasing
-        # - **5**: released
-        # - **6**: locked
+        # The current running status of the node.
         self.status = status
 
     def validate(self):
@@ -219,6 +227,9 @@ class DescribeOpenSearchTopologyResponseBodyDataNodes(DaraModel):
 
         if self.node_id is not None:
             result['NodeId'] = self.node_id
+
+        if self.phy_instance_name is not None:
+            result['PhyInstanceName'] = self.phy_instance_name
 
         if self.role is not None:
             result['Role'] = self.role
@@ -248,11 +259,60 @@ class DescribeOpenSearchTopologyResponseBodyDataNodes(DaraModel):
         if m.get('NodeId') is not None:
             self.node_id = m.get('NodeId')
 
+        if m.get('PhyInstanceName') is not None:
+            self.phy_instance_name = m.get('PhyInstanceName')
+
         if m.get('Role') is not None:
             self.role = m.get('Role')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')
+
+        return self
+
+class DescribeOpenSearchTopologyResponseBodyDataHistoryNodes(DaraModel):
+    def __init__(
+        self,
+        availability_zone: str = None,
+        node_id: str = None,
+        role: str = None,
+    ):
+        # The zone ID of the historical node.
+        self.availability_zone = availability_zone
+        # The logical ID of the historical node. The same node uses the same ID in both the current node list and the historical node list.
+        self.node_id = node_id
+        # The role of the historical node. A value of data indicates a data node, master indicates a master node, and dashboard indicates a dashboard node.
+        self.role = role
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.availability_zone is not None:
+            result['AvailabilityZone'] = self.availability_zone
+
+        if self.node_id is not None:
+            result['NodeId'] = self.node_id
+
+        if self.role is not None:
+            result['Role'] = self.role
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AvailabilityZone') is not None:
+            self.availability_zone = m.get('AvailabilityZone')
+
+        if m.get('NodeId') is not None:
+            self.node_id = m.get('NodeId')
+
+        if m.get('Role') is not None:
+            self.role = m.get('Role')
 
         return self
 
@@ -269,15 +329,15 @@ class DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail(DaraModel):
     ):
         # The authentication action.
         self.auth_action = auth_action
-        # The name of the authentication principal.
+        # The display name of the authentication principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The OwnerId of the authentication principal.
+        # The owner ID of the authentication principal.
         self.auth_principal_owner_id = auth_principal_owner_id
-        # The description as above.
+        # The type of the authentication principal.
         self.auth_principal_type = auth_principal_type
-        # The diagnostic information.
+        # The diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # NoPermissionType
+        # The type of the cause for insufficient permissions.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

@@ -12,7 +12,7 @@ class ModifyPxfsTenantQuotaResponseBody(DaraModel):
         data: main_models.ModifyPxfsTenantQuotaResponseBodyData = None,
         request_id: str = None,
     ):
-        # The details of the access denied error.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The new connection string information.
         self.data = data
@@ -75,7 +75,7 @@ class ModifyPxfsTenantQuotaResponseBodyData(DaraModel):
         self.dedup_bytes = dedup_bytes
         # The current logical usage of the tenant, in bytes.
         self.logical_bytes = logical_bytes
-        # The current number of logical files of the tenant.
+        # The current number of logical files for the tenant.
         self.logical_files = logical_files
         # The actual physical storage space occupied by the tenant, in bytes.
         self.physical_bytes = physical_bytes
@@ -187,18 +187,18 @@ class ModifyPxfsTenantQuotaResponseBodyAccessDeniedDetail(DaraModel):
     ):
         # The name of the API operation.
         self.auth_action = auth_action
-        # The display name of the authenticated principal.
+        # The display name of the authentication principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The owner ID of the authenticated principal.
+        # The owner ID of the authentication principal.
         self.auth_principal_owner_id = auth_principal_owner_id
         # The type of identity used for authentication in the request. Valid values:
         # - SubUser: RAM user.
         # - AssumedRoleUser: RAM role.
         # - Federated: SSO federated identity.
         self.auth_principal_type = auth_principal_type
-        # The diagnostic message.
+        # The encoded diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The type of the permission denial.
+        # The type of the no-permission error.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

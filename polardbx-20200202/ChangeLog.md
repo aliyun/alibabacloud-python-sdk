@@ -1,3 +1,11 @@
+2026-12-27 Version: 3.15.4
+- Update API DescribeOpenSearchInfo: add response parameters Body.Data.Instance.ResourceGroupId.
+- Update API DescribeOpenSearchTopology: add request parameters EndTime.
+- Update API DescribeOpenSearchTopology: add request parameters StartTime.
+- Update API DescribeOpenSearchTopology: add response parameters Body.Data.HistoryNodes.
+- Update API DescribeOpenSearchTopology: add response parameters Body.Data.Nodes.$.PhyInstanceName.
+
+
 2026-12-16 Version: 3.15.3
 - Update API DescribeBackupPolicy: add response parameters Body.Data.EnableImmutableBackup.
 - Update API UpdateBackupPolicy: add request parameters EnableImmutableBackup.

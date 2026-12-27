@@ -10,11 +10,11 @@ class DescribeOpenSearchInfoRequest(DaraModel):
         dbinstance_name: str = None,
         region_id: str = None,
     ):
-        # The name of the instance.
+        # The ID of the Search instance.
         # 
         # This parameter is required.
         self.dbinstance_name = dbinstance_name
-        # The region where the instance resides. > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196841.html) operation to query the details of regions supported by PolarDB-X, including region IDs.
+        # The region ID of the Search instance.
         # 
         # This parameter is required.
         self.region_id = region_id

@@ -16,7 +16,7 @@ class DescribeOpenSearchInfoResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # The returned result set.
         self.data = data
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -120,7 +120,7 @@ class DescribeOpenSearchInfoResponseBodyDataSpec(DaraModel):
         self.coordinator_node_count = coordinator_node_count
         # The number of CPU cores per coordinator node.
         self.coordinator_node_cpu = coordinator_node_cpu
-        # Specifies whether the coordinator node is enabled.
+        # Specifies whether coordinator nodes are enabled.
         self.coordinator_node_enabled = coordinator_node_enabled
         # The memory size per coordinator node, in GB.
         self.coordinator_node_memory_gb = coordinator_node_memory_gb
@@ -130,18 +130,15 @@ class DescribeOpenSearchInfoResponseBodyDataSpec(DaraModel):
         self.data_node_cpu = data_node_cpu
         # The memory size per data node, in GB.
         self.data_node_memory_gb = data_node_memory_gb
-        # The master node type. Valid values:
-        # - **0**: The master node is a single node.
-        # - **2**: The master node is of the Cluster Edition.
+        # The number of dedicated master nodes.
         self.master_node_count = master_node_count
         # The number of CPU cores per dedicated master node.
         self.master_node_cpu = master_node_cpu
-        # Specifies whether the dedicated master node is enabled.
+        # Specifies whether dedicated master nodes are enabled.
         self.master_node_enabled = master_node_enabled
         # The memory size per dedicated master node, in GB.
         self.master_node_memory_gb = master_node_memory_gb
-        # The number of secondary nodes in the primary zone.
-        # > The **ReplicaCount** and **SlaveReplicaCount** parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes per shard in the primary and secondary zones.
+        # The number of replicas.
         self.replica_count = replica_count
         # The storage space per data node, in GB.
         self.storage_size_gb = storage_size_gb
@@ -259,41 +256,37 @@ class DescribeOpenSearchInfoResponseBodyDataInstance(DaraModel):
         instance_name: str = None,
         net_type: str = None,
         region_id: str = None,
+        resource_group_id: str = None,
         status: str = None,
         update_time: str = None,
         vpc_id: str = None,
         vswitch_id: str = None,
     ):
-        # The billing method. Valid values:
-        # - **POSTPAY**: pay-as-you-go
-        # - **PREPAY**: subscription
+        # The billing method of the instance.
         self.charge_type = charge_type
         # The OpenSearch compatible version.
         self.compatible_version = compatible_version
         # The creation time.
         self.create_time = create_time
-        # The deployment mode. Valid values:
-        # - multiple: multi-zone deployment
-        # - single: single-zone deployment
+        # The zone deployment mode of the instance.
         self.deploy_mode = deploy_mode
-        # The DPI engine version. Default value: 2.0.
+        # The engine version of the Search instance.
         self.engine_version = engine_version
-        # The expiration time.
+        # The expiration time of the instance.
         self.expire_time = expire_time
-        # The instance ID.
+        # The ID of the Search instance.
         self.instance_id = instance_id
-        # The instance name.
+        # The name of the Search instance.
         self.instance_name = instance_name
-        # The network type of the connection string. Valid values:
-        # * **Public**: public endpoint
-        # * **Private**: private endpoint
-        # * **Inner**: private endpoint (classic network)
+        # The network type of the instance.
         self.net_type = net_type
-        # The region ID.
+        # The region ID of the instance.
         self.region_id = region_id
+        # The ID of the resource group to which the Search instance belongs.
+        self.resource_group_id = resource_group_id
         # The instance status.
         self.status = status
-        # The last task update time in timestamp format.
+        # The time when the instance was last updated.
         self.update_time = update_time
         # The ID of the virtual private cloud (VPC) where the access endpoint resides.
         self.vpc_id = vpc_id
@@ -337,6 +330,9 @@ class DescribeOpenSearchInfoResponseBodyDataInstance(DaraModel):
 
         if self.region_id is not None:
             result['RegionId'] = self.region_id
+
+        if self.resource_group_id is not None:
+            result['ResourceGroupId'] = self.resource_group_id
 
         if self.status is not None:
             result['Status'] = self.status
@@ -383,6 +379,9 @@ class DescribeOpenSearchInfoResponseBodyDataInstance(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('ResourceGroupId') is not None:
+            self.resource_group_id = m.get('ResourceGroupId')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')
