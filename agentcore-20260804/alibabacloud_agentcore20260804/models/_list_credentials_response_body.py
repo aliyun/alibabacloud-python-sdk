@@ -133,11 +133,11 @@ class ListCredentialsResponseBodyItems(DaraModel):
     ):
         # The number of agents to which the credential is bound.
         self.bound_agents_counts = bound_agents_counts
-        # The creation time. The time is in UTC and follows the RFC 3339 format.
+        # The creation time in UTC format based on RFC 3339.
         self.created_at = created_at
         # The credential ID.
         self.credential_id = credential_id
-        # The desensitized credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
+        # The desensitized result of the credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
         self.credential_metadata = credential_metadata
         # The credential type. Valid values: apiKey (API key) and mcpHeader (MCP request header).
         self.credential_type = credential_type
@@ -149,9 +149,9 @@ class ListCredentialsResponseBodyItems(DaraModel):
         self.region_id = region_id
         # The list of MCP services to which the credential applies.
         self.resource_refs = resource_refs
-        # The applicable scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.
+        # The application scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.
         self.resource_scope = resource_scope
-        # The time of the last modification. The time is in UTC and follows the RFC 3339 format.
+        # The time of the last modification in UTC format based on RFC 3339.
         self.updated_at = updated_at
         # The workspace ID.
         self.workspace_id = workspace_id

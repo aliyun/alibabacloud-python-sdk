@@ -19,13 +19,13 @@ class SearchKnowledgeBaseResponseBody(DaraModel):
     ):
         # The stable result code.
         self.code = code
-        # Contains only published results that the caller is authorized to access.
+        # The published results that the caller has permission to access.
         self.data = data
         # The actual HTTP status code.
         self.http_status_code = http_status_code
         # The description of the data masking result.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -89,9 +89,9 @@ class SearchKnowledgeBaseResponseBodyData(DaraModel):
         score_type: str = None,
         time_spent: int = None,
     ):
-        # The final authorized and published candidates, which may be fewer than topK. Backend failures return an error rather than faking success with empty results.
+        # The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.
         self.chunks = chunks
-        # Specifies the actual final ranking stage: keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.
+        # The actual final ranking stage, which can be keyword, vector, rrf, weighted, or rerank. This does not replace the score details.
         self.score_type = score_type
         # The server-side processing duration for this knowledge base retrieval, in milliseconds.
         self.time_spent = time_spent
@@ -161,35 +161,35 @@ class SearchKnowledgeBaseResponseBodyDataChunks(DaraModel):
         self.asset_id = asset_id
         # The display name of the matched asset.
         self.asset_name = asset_name
-        # The 1-based logical sequence number within the published asset.
+        # The logical sequence number starting from 1 within the published asset.
         self.chunk_seq = chunk_seq
-        # An opaque token to be passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is returned if it has expired. It does not track concurrently published new results after pure start-stop operations, and must not be parsed or generated manually.
+        # The opaque token passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start-stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
         self.chunk_token = chunk_token
-        # TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。
+        # The type of the chunk. TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video segments. If omitted, it is processed as TEXT.
         self.chunk_type = chunk_type
-        # The chunk content that has passed permission, enablement status, and published version validations.
+        # The chunk content that has passed the permission, enablement status, and published version validations.
         self.content = content
-        # OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。
+        # The source of the text. Valid values: OCR for recognized text, CAPTION for image captions, OCR_AND_CAPTION for a combination of both, ASR for transcribed text, SUBTITLE for subtitles, MIXED for multiple sources, and NONE for no text.
         self.content_source = content_source
-        # 签名地址对应媒体文件的 MIME 类型。
+        # The MIME type of the media file corresponding to the signed URL.
         self.content_type = content_type
-        # 媒体签名地址过期的 UTC 时间。
+        # The UTC time when the signed media URL expires.
         self.expires_at = expires_at
-        # The file name that matches the published original file. It is not affected by changes to the asset display name.
+        # The file name that matches the published original file, which is not affected by changes to the asset display name.
         self.file_name = file_name
-        # 文档页码、段落、整图或音视频起止时间。
+        # The location of the chunk, such as the document page number, paragraph, full image, or the start and end time of an audio or video segment.
         self.location = location
-        # 有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。
+        # The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
         self.media_token = media_token
-        # URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。
+        # The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to the expiresAt field. Do not persist or log this URL.
         self.media_url = media_url
-        # The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.
+        # The ranking score interpreted by scoreType. Normalization is not guaranteed, and scores cannot be directly compared across different modes or queries.
         self.score = score
-        # Retains the detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages not involved are not returned.
+        # The detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages that are not involved are not returned.
         self.scores = scores
-        # The source location, such as p.3 for PDF pages, s.2 for PPT slides, or a worksheet name. It is not returned if it cannot be mapped.
+        # The source location, such as p.3 for a PDF page, s.2 for a PPT slide, or a worksheet name. This field is not returned if the location cannot be mapped.
         self.source_location = source_location
-        # The title hierarchy to which the matched chunk belongs. It is not returned if it cannot be located.
+        # The title hierarchy to which the matched chunk belongs. This field is not returned if the hierarchy cannot be located.
         self.title_path = title_path
 
     def validate(self):
@@ -322,15 +322,15 @@ class SearchKnowledgeBaseResponseBodyDataChunksScores(DaraModel):
         vector: float = None,
         visual: float = None,
     ):
-        # The normalized score for the fusion stage. It is not returned if this stage is not involved.
+        # The normalized score of the fusion stage. This score is not returned if the stage is not involved.
         self.fusion = fusion
-        # The normalized score for the keyword channel. It is not returned if this stage is not involved.
+        # The normalized score of the keyword channel. This score is not returned if the channel is not involved.
         self.keyword = keyword
-        # The normalized score for the reranking stage. It is not returned if this stage is not involved.
+        # The normalized score of the reranking stage. This score is not returned if the stage is not involved.
         self.rerank = rerank
-        # The normalized score for the vector channel. It is not returned if this stage is not involved.
+        # The normalized score of the vector channel. This field is not returned if the vector stage is not involved.
         self.vector = vector
-        # 图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。
+        # The normalized score of the visual vector channel for the image-text model. This score is returned only when a visual vector match occurs.
         self.visual = visual
 
     def validate(self):
@@ -391,25 +391,25 @@ class SearchKnowledgeBaseResponseBodyDataChunksLocation(DaraModel):
         slide: int = None,
         start_ms: int = None,
     ):
-        # 相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。
+        # The left, top, right, and bottom boundaries relative to the upper-left corner of the page. This field is omitted if the image cannot be located.
         self.box_px = box_px
-        # 相对原始媒体起点的毫秒数。
+        # The start time of the segment in milliseconds relative to the beginning of the original media.
         self.end_ms = end_ms
-        # 图片在对应位置的序号，从 1 开始。
+        # The sequence number of the image at the corresponding location, starting from 1.
         self.figure = figure
-        # page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。
+        # The location type, where page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
         self.kind = kind
-        # 视觉检索命中视频画面的毫秒位置。
+        # The timestamp in milliseconds of the video frame matched by visual retrieval.
         self.matched_frame_ms = matched_frame_ms
-        # 从 1 开始，仅在 kind 为 page 时返回。
+        # The page number starting from 1. This field is returned only when kind is page.
         self.page = page
-        # 依次为宽和高，无法定位页面时省略。
+        # The width and height of the page in pixels. This field is omitted if the page cannot be located.
         self.page_size_px = page_size_px
-        # 从 1 开始，仅在 kind 为 paragraph 时返回。
+        # The paragraph number starting from 1. This field is returned only when kind is paragraph.
         self.paragraph = paragraph
-        # 从 1 开始，仅在 kind 为 slide 时返回。
+        # The slide number starting from 1. This field is returned only when kind is slide.
         self.slide = slide
-        # 相对原始媒体起点的毫秒数。
+        # The start time of the segment in milliseconds relative to the beginning of the original media.
         self.start_ms = start_ms
 
     def validate(self):

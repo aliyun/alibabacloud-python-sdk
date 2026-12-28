@@ -12520,6 +12520,8 @@ class Client(OpenApiClient):
             query['nameLike'] = request.name_like
         if not DaraCore.is_null(request.next_token):
             query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.skip):
+            query['skip'] = request.skip
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -12559,6 +12561,8 @@ class Client(OpenApiClient):
             query['nameLike'] = request.name_like
         if not DaraCore.is_null(request.next_token):
             query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.skip):
+            query['skip'] = request.skip
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)

@@ -19,7 +19,7 @@ class ListMcpsRequest(DaraModel):
     ):
         # Filters the results by custom tag. The value must exactly match the tag.
         self.custom_tag = custom_tag
-        # Specifies whether to return the full configuration of the virtual MCP. Default value: false. If this parameter is set to false, only the revision number, status, source, and number of tools are returned. To obtain the full configuration, call GetMcp or explicitly set this parameter to true.
+        # Specifies whether to return the full configuration of the virtual MCP.
         self.include_virtual_config = include_virtual_config
         # The maximum number of entries to return per page.
         self.max_results = max_results
@@ -31,9 +31,9 @@ class ListMcpsRequest(DaraModel):
         self.official_tag = official_tag
         # The name matching mode. This parameter takes effect only when Name is specified. Valid values: accurate (exact match) and blur (fuzzy match). Default value: blur.
         self.search_type = search_type
-        # Filters the results by MCP type. If this parameter is not specified, all types are returned.
+        # Filters the results by MCP type. If omitted, all types are returned.
         self.type = type
-        # Specifies whether the service is still subject to the official template usage constraints.
+        # Specifies whether the service is still constrained by the official template usage.
         self.usage_active = usage_active
 
     def validate(self):

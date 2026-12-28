@@ -1024,6 +1024,7 @@ from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyChunkC
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyChunkConfiguration
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyEncryption
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMetadataSchema
+from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMultimodalAudio
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMultimodalImage
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration
@@ -1037,6 +1038,7 @@ from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBod
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataEncryption
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataLastError
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMetadataSchema
+from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMultimodalAudio
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMultimodalImage
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration
@@ -1142,6 +1144,7 @@ from ._create_mcp_request import CreateMcpRequestBodyDeploymentConfigParameterTr
 from ._create_mcp_request import CreateMcpRequestBodyDeploymentConfigProxyConfiguration
 from ._create_mcp_request import CreateMcpRequestBodyDeploymentConfigRuntimeConfiguration
 from ._create_mcp_request import CreateMcpRequestBodyDeploymentConfig
+from ._create_mcp_request import CreateMcpRequestBodyHeaderPassthrough
 from ._create_mcp_request import CreateMcpRequestBodyVirtualConfigSourcesTools
 from ._create_mcp_request import CreateMcpRequestBodyVirtualConfigSources
 from ._create_mcp_request import CreateMcpRequestBodyVirtualConfig
@@ -1174,6 +1177,7 @@ from ._create_mcp_response_body import CreateMcpResponseBodyDataDeploymentConfig
 from ._create_mcp_response_body import CreateMcpResponseBodyDataDeploymentConfigProxyConfiguration
 from ._create_mcp_response_body import CreateMcpResponseBodyDataDeploymentConfigRuntimeConfiguration
 from ._create_mcp_response_body import CreateMcpResponseBodyDataDeploymentConfig
+from ._create_mcp_response_body import CreateMcpResponseBodyDataHeaderPassthrough
 from ._create_mcp_response_body import CreateMcpResponseBodyDataMarketSource
 from ._create_mcp_response_body import CreateMcpResponseBodyDataOperationError
 from ._create_mcp_response_body import CreateMcpResponseBodyDataOperation
@@ -1263,6 +1267,7 @@ from ._delete_asset_response_body import DeleteAssetResponseBodyDataChunkConfigu
 from ._delete_asset_response_body import DeleteAssetResponseBodyDataLastError
 from ._delete_asset_response_body import DeleteAssetResponseBodyDataMetadata
 from ._delete_asset_response_body import DeleteAssetResponseBodyData
+from ._delete_credential_response_body import DeleteCredentialResponseBodyDataResourceRefs
 from ._delete_credential_response_body import DeleteCredentialResponseBodyData
 from ._delete_custom_agent_response_body import DeleteCustomAgentResponseBodyData
 from ._delete_events_request import DeleteEventsRequestBodyScope
@@ -1402,6 +1407,7 @@ from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataC
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataEncryption
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataLastError
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMetadataSchema
+from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMultimodalAudio
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMultimodalImage
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration
@@ -1474,6 +1480,7 @@ from ._get_mcp_response_body import GetMcpResponseBodyDataDeploymentConfigParame
 from ._get_mcp_response_body import GetMcpResponseBodyDataDeploymentConfigProxyConfiguration
 from ._get_mcp_response_body import GetMcpResponseBodyDataDeploymentConfigRuntimeConfiguration
 from ._get_mcp_response_body import GetMcpResponseBodyDataDeploymentConfig
+from ._get_mcp_response_body import GetMcpResponseBodyDataHeaderPassthrough
 from ._get_mcp_response_body import GetMcpResponseBodyDataLastValidationItemsSourcesToolsCurrentDefinition
 from ._get_mcp_response_body import GetMcpResponseBodyDataLastValidationItemsSourcesTools
 from ._get_mcp_response_body import GetMcpResponseBodyDataLastValidationItemsSources
@@ -1671,6 +1678,7 @@ from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyI
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsEncryption
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsLastError
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMetadataSchema
+from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMultimodalAudio
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMultimodalImage
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfigurationPreprocessRules
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfiguration
@@ -1713,6 +1721,7 @@ from ._list_mcps_response_body import ListMcpsResponseBodyItemsDeploymentConfigP
 from ._list_mcps_response_body import ListMcpsResponseBodyItemsDeploymentConfigProxyConfiguration
 from ._list_mcps_response_body import ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration
 from ._list_mcps_response_body import ListMcpsResponseBodyItemsDeploymentConfig
+from ._list_mcps_response_body import ListMcpsResponseBodyItemsHeaderPassthrough
 from ._list_mcps_response_body import ListMcpsResponseBodyItemsMarketSource
 from ._list_mcps_response_body import ListMcpsResponseBodyItemsOperationError
 from ._list_mcps_response_body import ListMcpsResponseBodyItemsOperation
@@ -1960,6 +1969,7 @@ from ._update_identity_provider_scimresponse_body import UpdateIdentityProviderS
 from ._update_identity_provider_scimresponse_body import UpdateIdentityProviderSCIMResponseBodyData
 from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules
 from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyChunkConfiguration
+from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyMultimodalAudio
 from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyMultimodalImage
 from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules
 from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration
@@ -1973,6 +1983,7 @@ from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBod
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataEncryption
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataLastError
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMetadataSchema
+from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMultimodalAudio
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMultimodalImage
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration
@@ -2074,6 +2085,7 @@ from ._update_mcp_request import UpdateMcpRequestBodyDeploymentConfigParameterTr
 from ._update_mcp_request import UpdateMcpRequestBodyDeploymentConfigProxyConfiguration
 from ._update_mcp_request import UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration
 from ._update_mcp_request import UpdateMcpRequestBodyDeploymentConfig
+from ._update_mcp_request import UpdateMcpRequestBodyHeaderPassthrough
 from ._update_mcp_request import UpdateMcpRequestBodyVirtualConfigSourcesTools
 from ._update_mcp_request import UpdateMcpRequestBodyVirtualConfigSources
 from ._update_mcp_request import UpdateMcpRequestBodyVirtualConfig
@@ -3234,6 +3246,7 @@ __all__ = [
     CreateKnowledgeBaseRequestBodyChunkConfiguration,
     CreateKnowledgeBaseRequestBodyEncryption,
     CreateKnowledgeBaseRequestBodyMetadataSchema,
+    CreateKnowledgeBaseRequestBodyMultimodalAudio,
     CreateKnowledgeBaseRequestBodyMultimodalImage,
     CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules,
     CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration,
@@ -3247,6 +3260,7 @@ __all__ = [
     CreateKnowledgeBaseResponseBodyDataEncryption,
     CreateKnowledgeBaseResponseBodyDataLastError,
     CreateKnowledgeBaseResponseBodyDataMetadataSchema,
+    CreateKnowledgeBaseResponseBodyDataMultimodalAudio,
     CreateKnowledgeBaseResponseBodyDataMultimodalImage,
     CreateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules,
     CreateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration,
@@ -3352,6 +3366,7 @@ __all__ = [
     CreateMcpRequestBodyDeploymentConfigProxyConfiguration,
     CreateMcpRequestBodyDeploymentConfigRuntimeConfiguration,
     CreateMcpRequestBodyDeploymentConfig,
+    CreateMcpRequestBodyHeaderPassthrough,
     CreateMcpRequestBodyVirtualConfigSourcesTools,
     CreateMcpRequestBodyVirtualConfigSources,
     CreateMcpRequestBodyVirtualConfig,
@@ -3384,6 +3399,7 @@ __all__ = [
     CreateMcpResponseBodyDataDeploymentConfigProxyConfiguration,
     CreateMcpResponseBodyDataDeploymentConfigRuntimeConfiguration,
     CreateMcpResponseBodyDataDeploymentConfig,
+    CreateMcpResponseBodyDataHeaderPassthrough,
     CreateMcpResponseBodyDataMarketSource,
     CreateMcpResponseBodyDataOperationError,
     CreateMcpResponseBodyDataOperation,
@@ -3473,6 +3489,7 @@ __all__ = [
     DeleteAssetResponseBodyDataLastError,
     DeleteAssetResponseBodyDataMetadata,
     DeleteAssetResponseBodyData,
+    DeleteCredentialResponseBodyDataResourceRefs,
     DeleteCredentialResponseBodyData,
     DeleteCustomAgentResponseBodyData,
     DeleteEventsRequestBodyScope,
@@ -3612,6 +3629,7 @@ __all__ = [
     GetKnowledgeBaseResponseBodyDataEncryption,
     GetKnowledgeBaseResponseBodyDataLastError,
     GetKnowledgeBaseResponseBodyDataMetadataSchema,
+    GetKnowledgeBaseResponseBodyDataMultimodalAudio,
     GetKnowledgeBaseResponseBodyDataMultimodalImage,
     GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules,
     GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration,
@@ -3684,6 +3702,7 @@ __all__ = [
     GetMcpResponseBodyDataDeploymentConfigProxyConfiguration,
     GetMcpResponseBodyDataDeploymentConfigRuntimeConfiguration,
     GetMcpResponseBodyDataDeploymentConfig,
+    GetMcpResponseBodyDataHeaderPassthrough,
     GetMcpResponseBodyDataLastValidationItemsSourcesToolsCurrentDefinition,
     GetMcpResponseBodyDataLastValidationItemsSourcesTools,
     GetMcpResponseBodyDataLastValidationItemsSources,
@@ -3881,6 +3900,7 @@ __all__ = [
     ListKnowledgeBasesResponseBodyItemsEncryption,
     ListKnowledgeBasesResponseBodyItemsLastError,
     ListKnowledgeBasesResponseBodyItemsMetadataSchema,
+    ListKnowledgeBasesResponseBodyItemsMultimodalAudio,
     ListKnowledgeBasesResponseBodyItemsMultimodalImage,
     ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfigurationPreprocessRules,
     ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfiguration,
@@ -3923,6 +3943,7 @@ __all__ = [
     ListMcpsResponseBodyItemsDeploymentConfigProxyConfiguration,
     ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration,
     ListMcpsResponseBodyItemsDeploymentConfig,
+    ListMcpsResponseBodyItemsHeaderPassthrough,
     ListMcpsResponseBodyItemsMarketSource,
     ListMcpsResponseBodyItemsOperationError,
     ListMcpsResponseBodyItemsOperation,
@@ -4170,6 +4191,7 @@ __all__ = [
     UpdateIdentityProviderSCIMResponseBodyData,
     UpdateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules,
     UpdateKnowledgeBaseRequestBodyChunkConfiguration,
+    UpdateKnowledgeBaseRequestBodyMultimodalAudio,
     UpdateKnowledgeBaseRequestBodyMultimodalImage,
     UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules,
     UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration,
@@ -4183,6 +4205,7 @@ __all__ = [
     UpdateKnowledgeBaseResponseBodyDataEncryption,
     UpdateKnowledgeBaseResponseBodyDataLastError,
     UpdateKnowledgeBaseResponseBodyDataMetadataSchema,
+    UpdateKnowledgeBaseResponseBodyDataMultimodalAudio,
     UpdateKnowledgeBaseResponseBodyDataMultimodalImage,
     UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules,
     UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration,
@@ -4284,6 +4307,7 @@ __all__ = [
     UpdateMcpRequestBodyDeploymentConfigProxyConfiguration,
     UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration,
     UpdateMcpRequestBodyDeploymentConfig,
+    UpdateMcpRequestBodyHeaderPassthrough,
     UpdateMcpRequestBodyVirtualConfigSourcesTools,
     UpdateMcpRequestBodyVirtualConfigSources,
     UpdateMcpRequestBodyVirtualConfig,

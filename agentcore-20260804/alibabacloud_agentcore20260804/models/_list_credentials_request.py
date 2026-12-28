@@ -12,6 +12,7 @@ class ListCredentialsRequest(DaraModel):
         name: str = None,
         name_like: str = None,
         next_token: str = None,
+        skip: int = None,
     ):
         # Filters credentials by type. Valid values: apiKey and mcpHeader.
         self.credential_type = credential_type
@@ -19,10 +20,12 @@ class ListCredentialsRequest(DaraModel):
         self.max_results = max_results
         # Filters credentials by name.
         self.name = name
-        # The fuzzy match condition for filtering credentials by name.
+        # The filter condition for fuzzy matching by credential name.
         self.name_like = name_like
-        # The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned in the previous response.
+        # The cursor for querying the next page. Do not specify this parameter in the first call. In subsequent calls, specify the nextToken value returned in the previous response.
         self.next_token = next_token
+        # The number of records to skip during a paging query. For example, a value of 10 indicates that the first 10 records are skipped and the response starts from the 11th record.
+        self.skip = skip
 
     def validate(self):
         pass
@@ -47,6 +50,9 @@ class ListCredentialsRequest(DaraModel):
         if self.next_token is not None:
             result['nextToken'] = self.next_token
 
+        if self.skip is not None:
+            result['skip'] = self.skip
+
         return result
 
     def from_map(self, m: dict = None):
@@ -65,6 +71,9 @@ class ListCredentialsRequest(DaraModel):
 
         if m.get('nextToken') is not None:
             self.next_token = m.get('nextToken')
+
+        if m.get('skip') is not None:
+            self.skip = m.get('skip')
 
         return self
 

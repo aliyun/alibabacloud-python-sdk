@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from alibabacloud_agentcore20260804 import models as main_models
 from darabonba.model import DaraModel
 
@@ -21,7 +23,7 @@ class DeleteCredentialResponseBody(DaraModel):
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The response message. Returns an error description if the request fails.
+        # The response message. Returns an error description when the request fails.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -83,16 +85,142 @@ class DeleteCredentialResponseBody(DaraModel):
 class DeleteCredentialResponseBodyData(DaraModel):
     def __init__(
         self,
+        created_at: str = None,
         credential_id: str = None,
+        credential_metadata: str = None,
+        credential_type: str = None,
+        description: str = None,
         name: str = None,
+        region_id: str = None,
+        resource_refs: List[main_models.DeleteCredentialResponseBodyDataResourceRefs] = None,
+        resource_scope: str = None,
+        updated_at: str = None,
         workspace_id: str = None,
     ):
+        # The time when the credential was created. The time is in RFC 3339 format and UTC time zone.
+        self.created_at = created_at
         # The credential ID.
         self.credential_id = credential_id
-        # The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+        # The desensitized credential metadata in JSON string format. The client secret is not returned for OAuth 2.0 credentials.
+        self.credential_metadata = credential_metadata
+        # The credential type. apiKey indicates an API key, mcpHeader indicates an MCP request header credential, and oauth2 indicates an OAuth 2.0 credential.
+        self.credential_type = credential_type
+        # The purpose description provided when the credential is created or updated.
+        self.description = description
+        # The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
         self.name = name
+        # The ID of the region to which the credential belongs.
+        self.region_id = region_id
+        # The list of resources to which the credential can be applied.
+        self.resource_refs = resource_refs
+        # The application scope of the credential resource.
+        self.resource_scope = resource_scope
+        # The time when the credential was last updated. The time is in RFC 3339 format and UTC time zone.
+        self.updated_at = updated_at
         # The workspace ID.
         self.workspace_id = workspace_id
+
+    def validate(self):
+        if self.resource_refs:
+            for v1 in self.resource_refs:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.created_at is not None:
+            result['createdAt'] = self.created_at
+
+        if self.credential_id is not None:
+            result['credentialId'] = self.credential_id
+
+        if self.credential_metadata is not None:
+            result['credentialMetadata'] = self.credential_metadata
+
+        if self.credential_type is not None:
+            result['credentialType'] = self.credential_type
+
+        if self.description is not None:
+            result['description'] = self.description
+
+        if self.name is not None:
+            result['name'] = self.name
+
+        if self.region_id is not None:
+            result['regionId'] = self.region_id
+
+        result['resourceRefs'] = []
+        if self.resource_refs is not None:
+            for k1 in self.resource_refs:
+                result['resourceRefs'].append(k1.to_map() if k1 else None)
+
+        if self.resource_scope is not None:
+            result['resourceScope'] = self.resource_scope
+
+        if self.updated_at is not None:
+            result['updatedAt'] = self.updated_at
+
+        if self.workspace_id is not None:
+            result['workspaceId'] = self.workspace_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('createdAt') is not None:
+            self.created_at = m.get('createdAt')
+
+        if m.get('credentialId') is not None:
+            self.credential_id = m.get('credentialId')
+
+        if m.get('credentialMetadata') is not None:
+            self.credential_metadata = m.get('credentialMetadata')
+
+        if m.get('credentialType') is not None:
+            self.credential_type = m.get('credentialType')
+
+        if m.get('description') is not None:
+            self.description = m.get('description')
+
+        if m.get('name') is not None:
+            self.name = m.get('name')
+
+        if m.get('regionId') is not None:
+            self.region_id = m.get('regionId')
+
+        self.resource_refs = []
+        if m.get('resourceRefs') is not None:
+            for k1 in m.get('resourceRefs'):
+                temp_model = main_models.DeleteCredentialResponseBodyDataResourceRefs()
+                self.resource_refs.append(temp_model.from_map(k1))
+
+        if m.get('resourceScope') is not None:
+            self.resource_scope = m.get('resourceScope')
+
+        if m.get('updatedAt') is not None:
+            self.updated_at = m.get('updatedAt')
+
+        if m.get('workspaceId') is not None:
+            self.workspace_id = m.get('workspaceId')
+
+        return self
+
+class DeleteCredentialResponseBodyDataResourceRefs(DaraModel):
+    def __init__(
+        self,
+        resource_id: str = None,
+        resource_name: str = None,
+        resource_type: str = None,
+    ):
+        # The resource ID.
+        self.resource_id = resource_id
+        # The resource name.
+        self.resource_name = resource_name
+        # The resource type.
+        self.resource_type = resource_type
 
     def validate(self):
         pass
@@ -102,27 +230,27 @@ class DeleteCredentialResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
-        if self.credential_id is not None:
-            result['credentialId'] = self.credential_id
+        if self.resource_id is not None:
+            result['resourceId'] = self.resource_id
 
-        if self.name is not None:
-            result['name'] = self.name
+        if self.resource_name is not None:
+            result['resourceName'] = self.resource_name
 
-        if self.workspace_id is not None:
-            result['workspaceId'] = self.workspace_id
+        if self.resource_type is not None:
+            result['resourceType'] = self.resource_type
 
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
-        if m.get('credentialId') is not None:
-            self.credential_id = m.get('credentialId')
+        if m.get('resourceId') is not None:
+            self.resource_id = m.get('resourceId')
 
-        if m.get('name') is not None:
-            self.name = m.get('name')
+        if m.get('resourceName') is not None:
+            self.resource_name = m.get('resourceName')
 
-        if m.get('workspaceId') is not None:
-            self.workspace_id = m.get('workspaceId')
+        if m.get('resourceType') is not None:
+            self.resource_type = m.get('resourceType')
 
         return self
 

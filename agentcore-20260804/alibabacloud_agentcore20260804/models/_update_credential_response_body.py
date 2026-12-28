@@ -97,7 +97,7 @@ class UpdateCredentialResponseBodyData(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The creation time, in UTC format compliant with RFC 3339.
+        # The creation time in UTC format based on RFC 3339.
         self.created_at = created_at
         # The credential ID.
         self.credential_id = credential_id
@@ -107,15 +107,15 @@ class UpdateCredentialResponseBodyData(DaraModel):
         self.credential_type = credential_type
         # The credential description. The description can be up to 256 characters in length.
         self.description = description
-        # The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
+        # The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
         self.name = name
         # The region ID of the resource.
         self.region_id = region_id
-        # The list of MCP services to which the credential applies.
+        # The list of MCP services applicable to the credential.
         self.resource_refs = resource_refs
         # The application scope of the credential. ALL indicates all scopes, and SPECIFIED indicates the specified MCP services.
         self.resource_scope = resource_scope
-        # The time of the last modification, in UTC format compliant with RFC 3339.
+        # The time of the last modification in UTC format based on RFC 3339.
         self.updated_at = updated_at
         # The workspace ID.
         self.workspace_id = workspace_id

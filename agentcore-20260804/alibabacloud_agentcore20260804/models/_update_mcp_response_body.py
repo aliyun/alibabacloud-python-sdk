@@ -17,7 +17,7 @@ class UpdateMcpResponseBody(DaraModel):
     ):
         # The business status code.
         self.code = code
-        # For the VIRTUAL type, the update status, revision number, and publish task ID are returned. For a standard MCP, the original empty data response is retained.
+        # The update result.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
@@ -89,15 +89,15 @@ class UpdateMcpResponseBodyData(DaraModel):
         revision: int = None,
         status: str = None,
     ):
-        # The currently applied revision number of the virtual MCP.
+        # The applied revision.
         self.applied_revision = applied_revision
-        # The ID of the MCP service updated in this request.
+        # The MCP service ID.
         self.mcp_server_id = mcp_server_id
-        # The ID of the most recent publish task for the virtual MCP.
+        # The publish task ID.
         self.operation_task_id = operation_task_id
-        # The target revision number of the virtual MCP.
+        # The target revision.
         self.revision = revision
-        # The resource status after the update is accepted. The UPDATING status does not indicate that the update has taken effect.
+        # The resource status.
         self.status = status
 
     def validate(self):

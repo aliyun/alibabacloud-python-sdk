@@ -1,3 +1,41 @@
+2026-12-28 Version: 3.13.1
+- Update API CreateKnowledgeBase: add request parameters body.multimodal.audio.
+- Update API CreateKnowledgeBase: add request parameters body.multimodal.enabled.
+- Update API CreateKnowledgeBase: add response parameters Body.data.multimodal.audio.
+- Update API CreateKnowledgeBase: add response parameters Body.data.multimodal.enabled.
+- Update API CreateMcp: add request parameters body.headerPassthrough.
+- Update API CreateMcp: add request parameters body.auth.authenticationType.
+- Update API CreateMcp: add request parameters body.auth.oauth2CredentialId.
+- Update API CreateMcp: add response parameters Body.data.headerPassthrough.
+- Update API CreateMcp: add response parameters Body.data.auth.authenticationType.
+- Update API CreateMcp: add response parameters Body.data.auth.oauth2CredentialId.
+- Update API DeleteCredential: add response parameters Body.data.createdAt.
+- Update API DeleteCredential: add response parameters Body.data.credentialMetadata.
+- Update API DeleteCredential: add response parameters Body.data.credentialType.
+- Update API DeleteCredential: add response parameters Body.data.description.
+- Update API DeleteCredential: add response parameters Body.data.regionId.
+- Update API DeleteCredential: add response parameters Body.data.resourceRefs.
+- Update API DeleteCredential: add response parameters Body.data.resourceScope.
+- Update API DeleteCredential: add response parameters Body.data.updatedAt.
+- Update API GetKnowledgeBase: add response parameters Body.data.multimodal.audio.
+- Update API GetKnowledgeBase: add response parameters Body.data.multimodal.enabled.
+- Update API GetMcp: add response parameters Body.data.headerPassthrough.
+- Update API GetMcp: add response parameters Body.data.auth.authenticationType.
+- Update API GetMcp: add response parameters Body.data.auth.oauth2CredentialId.
+- Update API ListCredentials: add request parameters skip.
+- Update API ListKnowledgeBases: add response parameters Body.items.$.multimodal.audio.
+- Update API ListKnowledgeBases: add response parameters Body.items.$.multimodal.enabled.
+- Update API ListMcps: add response parameters Body.items.$.headerPassthrough.
+- Update API ListMcps: add response parameters Body.items.$.auth.authenticationType.
+- Update API ListMcps: add response parameters Body.items.$.auth.oauth2CredentialId.
+- Update API UpdateKnowledgeBase: add request parameters body.multimodal.audio.
+- Update API UpdateKnowledgeBase: add response parameters Body.data.multimodal.audio.
+- Update API UpdateKnowledgeBase: add response parameters Body.data.multimodal.enabled.
+- Update API UpdateMcp: add request parameters body.headerPassthrough.
+- Update API UpdateMcp: add request parameters body.auth.authenticationType.
+- Update API UpdateMcp: add request parameters body.auth.oauth2CredentialId.
+
+
 2026-12-25 Version: 3.13.0
 - Support API GetChunkMediaUrl.
 - Update API BeginAssetUpload: add request parameters body.tags.

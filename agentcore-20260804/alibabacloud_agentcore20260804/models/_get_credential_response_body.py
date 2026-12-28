@@ -106,9 +106,9 @@ class GetCredentialResponseBodyData(DaraModel):
         self.credential_id = credential_id
         # The masked result of the credential content. For the apiKey type, the key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
         self.credential_metadata = credential_metadata
-        # The credential type. Valid values: apiKey (API key) and mcpHeader (MCP request header).
+        # The credential type. Supported values are apiKey (API key) and mcpHeader (MCP request header).
         self.credential_type = credential_type
-        # The credential description. The length cannot exceed 256 characters.
+        # The credential description. The description can be up to 256 characters in length.
         self.description = description
         # The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
         self.name = name
@@ -116,9 +116,9 @@ class GetCredentialResponseBodyData(DaraModel):
         self.region_id = region_id
         # The list of MCP services to which the credential applies.
         self.resource_refs = resource_refs
-        # The applicable scope of the credential. ALL indicates the entire scope, and SPECIFIED indicates specified MCP services.
+        # The applicable scope of the credential. ALL indicates all scopes, and SPECIFIED indicates specified MCP services.
         self.resource_scope = resource_scope
-        # The time of the last modification. The time is in UTC and follows the RFC 3339 format.
+        # The last update time. The time is in UTC and follows the RFC 3339 format.
         self.updated_at = updated_at
         # The workspace ID.
         self.workspace_id = workspace_id

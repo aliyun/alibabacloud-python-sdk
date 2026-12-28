@@ -17,7 +17,7 @@ class GetChunkMediaUrlResponseBody(DaraModel):
     ):
         # The result code of the request. Returns SUCCESS if the request is successful, or the corresponding error code if the request fails.
         self.code = code
-        # The media download information returned when the request is successful, including the signed download URL, URL expiration time, and MIME type of the media file.
+        # The media download information returned when the request is successful, including the signed download URL, the expiration time of the URL, and the MIME type of the media file.
         self.data = data
         # The HTTP status code of the request. Returns 200 if the request is successful.
         self.http_status_code = http_status_code
@@ -25,7 +25,7 @@ class GetChunkMediaUrlResponseBody(DaraModel):
         self.message = message
         # The unique identifier of the request. Provide this ID when you troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the download URL is successfully obtained. A value of true indicates success, and a value of false indicates failure.
+        # Indicates whether the download URL is successfully obtained. true indicates success, and false indicates failure.
         self.success = success
 
     def validate(self):

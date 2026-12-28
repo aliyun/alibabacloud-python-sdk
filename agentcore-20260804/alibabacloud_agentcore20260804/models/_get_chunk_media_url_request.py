@@ -14,13 +14,13 @@ class GetChunkMediaUrlRequest(DaraModel):
         # 
         # This parameter is required.
         self.media_token = media_token
-        # The media format to download. This parameter is optional. If specified, only one uppercase value is allowed.
+        # The media variant to download. This parameter is optional. If specified, only one uppercase value is allowed.
         # 
-        # - `IMAGE`: Applicable to image chunks. Returns an image by default.
-        # - `CLIP`: Applicable to audio and video chunks. Returns an audio or video clip by default.
-        # - `FRAME`: Applicable only to video chunks with representative frames. Returns a representative frame image, which may not correspond to the exact timestamp of the search hit.
+        # - IMAGE: Applies to image chunks and returns an image by default.
+        # - CLIP: Applies to audio and video chunks and returns an audio or video clip by default.
+        # - FRAME: Applies only to video chunks with representative frames and returns a representative frame image. The image may not correspond to the exact time point matched in the search.
         # 
-        # If the specified media format does not match the chunk type, or if no representative frame is available for the video clip when `FRAME` is requested, the operation returns `404 Resource.NotFound`.
+        # If the specified media variant does not match the chunk type, or if a video clip has no available representative frame when FRAME is requested, the operation returns 404 Resource.NotFound.
         self.media_variant = media_variant
 
     def validate(self):

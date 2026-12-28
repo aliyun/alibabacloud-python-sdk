@@ -11,11 +11,11 @@ class UpdateKnowledgeBaseRequest(DaraModel):
         body: main_models.UpdateKnowledgeBaseRequestBody = None,
         client_token: str = None,
     ):
-        # The request body for updating a knowledge base. You must specify at least one field to update. Unspecified fields remain unchanged. To clear the description, pass an empty string to the description field. If the description field is omitted, the description is not modified.
+        # Provide at least one field to be updated. Unprovided fields remain unchanged. For the description field, passing an empty string clears the description, while omitting it leaves the description unmodified.
         # 
         # This parameter is required.
         self.body = body
-        # Optional. The client token for idempotency. If a retry is performed on the same knowledge base with the same client token and the same update content, the accepted result is returned without further modifications. If the content is different, an IdempotencyConflict error is returned.
+        # Optional. For the same knowledge base, a retry with the same clientToken and identical update content returns the accepted result without further modification. If the content differs, an IdempotencyConflict error is returned.
         self.client_token = client_token
 
     def validate(self):
@@ -55,15 +55,15 @@ class UpdateKnowledgeBaseRequestBody(DaraModel):
         name: str = None,
         search_configuration: main_models.UpdateKnowledgeBaseRequestBodySearchConfiguration = None,
     ):
-        # The valid configuration with parsed default values. This configuration affects only subsequently uploaded or explicitly reprocessed assets.
+        # The valid configuration with parsed default values. Affects only subsequently newly uploaded or explicitly reprocessed assets.
         self.chunk_configuration = chunk_configuration
         # The description of the knowledge base.
         self.description = description
-        # The multimodal configuration. This configuration can be modified only in custom mode (CUSTOM). Use multimodal.text.chunkConfiguration to set text chunking rules, multimodal.image.chunkStrategy to set the image chunking strategy, and multimodal.video.chunkStrategy and multimodal.video.segmentSeconds to set the video chunking strategy and segment duration.
+        # Modifiable only in custom mode (CUSTOM). multimodal.text.chunkConfiguration sets the text chunking rules, multimodal.image.chunkStrategy sets the image chunking method, and chunkStrategy and segmentSeconds under multimodal.audio or multimodal.video set the audio or video chunking method and duration.
         self.multimodal = multimodal
         # The updated name of the knowledge base.
         self.name = name
-        # Updates the default search configuration at the knowledge base level, which takes effect immediately for subsequent search requests. If omitted, the configuration is not modified.
+        # The default search configuration at the knowledge base level. Updates take effect immediately for subsequent search requests. If omitted, the configuration is not modified.
         self.search_configuration = search_configuration
 
     def validate(self):
@@ -129,19 +129,19 @@ class UpdateKnowledgeBaseRequestBodySearchConfiguration(DaraModel):
         top_k: int = None,
         vector_weight: float = None,
     ):
-        # The retrieve mode. KEYWORD indicates keyword retrieve, VECTOR indicates vector retrieve, and HYBRID indicates hybrid retrieve. The request parameter takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
+        # The search mode. KEYWORD indicates keyword retrieve, VECTOR indicates vector retrieve, and HYBRID indicates hybrid retrieve. The request parameter takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
         self.mode = mode
-        # The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.
+        # The rank fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only in HYBRID mode. The default value is RRF.
         self.rank_algorithm = rank_algorithm
-        # Specifies whether reranking is enabled by default. This parameter applies to all three search modes. If explicitly specified in the request, the request parameter overrides this configuration. If neither is configured, the default value is false.
+        # Specifies whether to enable reranking by default. This parameter applies to all three search modes. If explicitly specified in the request, it overrides this configuration. If neither is configured, the default value is false.
         self.rerank_enabled = rerank_enabled
         # The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request parameter takes precedence over this configuration. If neither is configured, qwen3-rerank is used.
         self.rerank_model = rerank_model
         # The k parameter for RRF. The default value is 60. The value must be greater than 0.
         self.rrf_k = rrf_k
-        # The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of returned results may be less than this value after filtering by permissions and published versions.
+        # The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after filtering by permissions and published versions.
         self.top_k = top_k
-        # The vector path weight for WEIGHTED. The default value is 0.7. The keyword path weight is 1 minus this value.
+        # The vector path weight for WEIGHTED fusion. The default value is 0.7. The keyword path weight is 1 minus this value.
         self.vector_weight = vector_weight
 
     def validate(self):
@@ -203,18 +203,23 @@ class UpdateKnowledgeBaseRequestBodySearchConfiguration(DaraModel):
 class UpdateKnowledgeBaseRequestBodyMultimodal(DaraModel):
     def __init__(
         self,
+        audio: main_models.UpdateKnowledgeBaseRequestBodyMultimodalAudio = None,
         image: main_models.UpdateKnowledgeBaseRequestBodyMultimodalImage = None,
         text: main_models.UpdateKnowledgeBaseRequestBodyMultimodalText = None,
         video: main_models.UpdateKnowledgeBaseRequestBodyMultimodalVideo = None,
     ):
-        # Modifies the chunking strategy for embedded and standalone images in documents.
+        # The audio chunking method or duration can be modified only when the assetTypes of the knowledge base includes AUDIO.
+        self.audio = audio
+        # Modifies the chunking method for inline and standalone images in documents.
         self.image = image
         # Modifies the default text chunking configuration for documents.
         self.text = text
-        # The video processing configuration. You can modify the video chunking strategy or segment duration only when the assetTypes parameter of the knowledge base includes VIDEO.
+        # The video chunking method or duration can be modified only when the assetTypes of the knowledge base includes VIDEO.
         self.video = video
 
     def validate(self):
+        if self.audio:
+            self.audio.validate()
         if self.image:
             self.image.validate()
         if self.text:
@@ -227,6 +232,9 @@ class UpdateKnowledgeBaseRequestBodyMultimodal(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.audio is not None:
+            result['audio'] = self.audio.to_map()
+
         if self.image is not None:
             result['image'] = self.image.to_map()
 
@@ -240,6 +248,10 @@ class UpdateKnowledgeBaseRequestBodyMultimodal(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('audio') is not None:
+            temp_model = main_models.UpdateKnowledgeBaseRequestBodyMultimodalAudio()
+            self.audio = temp_model.from_map(m.get('audio'))
+
         if m.get('image') is not None:
             temp_model = main_models.UpdateKnowledgeBaseRequestBodyMultimodalImage()
             self.image = temp_model.from_map(m.get('image'))
@@ -260,9 +272,9 @@ class UpdateKnowledgeBaseRequestBodyMultimodalVideo(DaraModel):
         chunk_strategy: str = None,
         segment_seconds: int = None,
     ):
-        # The video chunking strategy. Valid values: AUTO (chunks videos automatically based on content) and FIXED_DURATION (chunks videos based on a fixed duration). If omitted, the current chunking strategy is retained.
+        # AUTO chunks automatically based on video content. FIXED_DURATION chunks by a fixed duration. If omitted, the current chunking method is retained.
         self.chunk_strategy = chunk_strategy
-        # The duration of each video segment, in seconds. Valid values: integers from 1 to 600. This parameter is required when the strategy is switched to FIXED_DURATION. If the current strategy is already FIXED_DURATION, you can modify this parameter independently. Do not specify this parameter when the strategy is set to AUTO.
+        # An integer ranging from 1 to 600, in seconds. This parameter must be specified when switching to FIXED_DURATION. If currently chunking by a fixed duration, this parameter can be modified independently. This parameter cannot be passed when using AUTO.
         self.segment_seconds = segment_seconds
 
     def validate(self):
@@ -296,7 +308,7 @@ class UpdateKnowledgeBaseRequestBodyMultimodalText(DaraModel):
         self,
         chunk_configuration: main_models.UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration = None,
     ):
-        # The default chunking configuration for documents. This configuration can be modified only in custom mode.
+        # The default chunking configuration for documents. Modifiable only in custom mode.
         self.chunk_configuration = chunk_configuration
 
     def validate(self):
@@ -331,17 +343,17 @@ class UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration(DaraModel):
         separator: str = None,
         strategy: str = None,
     ):
-        # The heading level used as chunk boundaries. This parameter takes effect only when the strategy is set to BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as chunk boundaries.
+        # Applicable only to BY_HEADING. The heading level ranges from 1 to 6. Headings with a level number less than or equal to this value serve as chunk boundaries.
         self.heading_level = heading_level
-        # The maximum number of characters in a chunk. Valid values: 1 to 6000. Default value: 512.
+        # The maximum number of characters per chunk ranges from 1 to 6000, with a default of 512.
         self.max_chunk_size = max_chunk_size
-        # The number of overlapping characters between adjacent chunks. This parameter takes effect only when the strategy is set to BY_LENGTH. Valid values: 0 to a value less than maxChunkSize. Default value: 0.
+        # Applicable only to BY_LENGTH. The number of overlapping characters between adjacent chunks. The value must be greater than or equal to 0 and less than maxChunkSize. Defaults to 0.
         self.overlap_size = overlap_size
         # The text preprocessing rules applied before chunking.
         self.preprocess_rules = preprocess_rules
-        # The separator. This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The system matches the separator as a literal string without using regular expressions. This parameter is ignored for other strategies.
+        # Required and non-empty under BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
         self.separator = separator
-        # The chunking strategy. If omitted, the default value is AUTO, which chunks text automatically based on content. BY_SEPARATOR chunks text based on separators.
+        # Defaults to AUTO if omitted, which chunks content automatically. BY_SEPARATOR indicates chunking by separator.
         self.strategy = strategy
 
     def validate(self):
@@ -438,7 +450,7 @@ class UpdateKnowledgeBaseRequestBodyMultimodalImage(DaraModel):
         self,
         chunk_strategy: str = None,
     ):
-        # The image chunking strategy. Valid values: AUTO (the system automatically chunks images) and SINGLE_IMAGE (each image is processed as a single chunk).
+        # AUTO allows the system to chunk automatically. SINGLE_IMAGE creates one chunk per image.
         self.chunk_strategy = chunk_strategy
 
     def validate(self):
@@ -461,6 +473,43 @@ class UpdateKnowledgeBaseRequestBodyMultimodalImage(DaraModel):
 
         return self
 
+class UpdateKnowledgeBaseRequestBodyMultimodalAudio(DaraModel):
+    def __init__(
+        self,
+        chunk_strategy: str = None,
+        segment_seconds: int = None,
+    ):
+        # AUTO chunks automatically based on audio content. FIXED_DURATION chunks by a fixed duration. If omitted, the current chunking method is retained.
+        self.chunk_strategy = chunk_strategy
+        # An integer ranging from 1 to 600, in seconds. This parameter must be specified when switching to FIXED_DURATION. If currently chunking by a fixed duration, this parameter can be modified independently. This parameter cannot be passed when using AUTO.
+        self.segment_seconds = segment_seconds
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.chunk_strategy is not None:
+            result['chunkStrategy'] = self.chunk_strategy
+
+        if self.segment_seconds is not None:
+            result['segmentSeconds'] = self.segment_seconds
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('chunkStrategy') is not None:
+            self.chunk_strategy = m.get('chunkStrategy')
+
+        if m.get('segmentSeconds') is not None:
+            self.segment_seconds = m.get('segmentSeconds')
+
+        return self
+
 class UpdateKnowledgeBaseRequestBodyChunkConfiguration(DaraModel):
     def __init__(
         self,
@@ -471,17 +520,17 @@ class UpdateKnowledgeBaseRequestBodyChunkConfiguration(DaraModel):
         separator: str = None,
         strategy: str = None,
     ):
-        # The heading level used as chunk boundaries. This parameter is required when the strategy is set to BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+        # Required under BY_HEADING, with a range of 1 to 6. Headings at or above this level serve as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. Ignored for other strategies and validated by the backend according to the strategy.
         self.heading_level = heading_level
-        # The maximum number of characters in a chunk. Valid values: 1 to 6000. The length is measured in characters rather than tokens. If omitted, the server-side default value is used.
+        # Ranges from 1 to 6000 characters, following the character length metric of EB, not the token count. If omitted, the server-side default value is used.
         self.max_chunk_size = max_chunk_size
-        # The number of overlapping characters between adjacent chunks. This parameter takes effect only when the strategy is set to BY_LENGTH. The unit is characters. Default value: 0. Valid values: 0 to a value less than the effective maxChunkSize, ensuring that the total length after overlapping does not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+        # Applicable only to BY_LENGTH, in characters, with a default of 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize, ensuring the total length after overlapping does not exceed the maximum chunk size. Ignored for other strategies and validated by the backend according to the strategy.
         self.overlap_size = overlap_size
         # The text preprocessing rules applied before chunking.
         self.preprocess_rules = preprocess_rules
-        # The separator. This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The system matches the separator as a literal string without using regular expressions. This parameter is ignored for other strategies.
+        # Required and non-empty under BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
         self.separator = separator
-        # The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.
+        # Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted in phase 1 when creating or updating configurations.
         # 
         # This parameter is required.
         self.strategy = strategy

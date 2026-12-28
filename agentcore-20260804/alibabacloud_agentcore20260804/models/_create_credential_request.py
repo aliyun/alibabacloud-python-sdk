@@ -56,7 +56,7 @@ class CreateCredentialRequestBody(DaraModel):
         resource_refs: List[main_models.CreateCredentialRequestBodyResourceRefs] = None,
         resource_scope: str = None,
     ):
-        # The credential content, submitted as a JSON string. For the apiKey type, it contains only a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, and each item contains a name and a value.
+        # The credential content, submitted as a JSON string. For the apiKey type, it contains only a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, where each item contains a name and a value.
         # 
         # This parameter is required.
         self.credential_metadata = credential_metadata
@@ -66,7 +66,7 @@ class CreateCredentialRequestBody(DaraModel):
         self.credential_type = credential_type
         # The credential description. The description can be up to 256 characters in length.
         self.description = description
-        # The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+        # The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
         # 
         # This parameter is required.
         self.name = name
@@ -144,7 +144,7 @@ class CreateCredentialRequestBodyResourceRefs(DaraModel):
         self.resource_id = resource_id
         # The resource name. This field is empty if the resource is deleted.
         self.resource_name = resource_name
-        # The resource type. Currently, only mcpServer is supported, which indicates an MCP service.
+        # The resource type. Set this parameter to mcpServer, which indicates an MCP service.
         self.resource_type = resource_type
 
     def validate(self):
