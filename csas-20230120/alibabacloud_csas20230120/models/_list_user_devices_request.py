@@ -33,74 +33,77 @@ class ListUserDevicesRequest(DaraModel):
         sn_bios: str = None,
         sn_system: str = None,
         sort_by: str = None,
+        tunnel_statuses: List[str] = None,
         username: str = None,
         workshop: str = None,
     ):
         # The client statuses.
         self.app_statuses = app_statuses
-        # The client versions.
+        # The collection of client versions.
         self.app_versions = app_versions
-        # The passwordless logon statuses of user endpoint devices.
+        # Filters user terminal devices by auto-login status.
         self.auto_login_statuses = auto_login_statuses
-        # The page number of the current page for paging. Valid values: 1 to 10000.
+        # The page number of the current page displayed in a paging query. Valid values: 1 to 10000.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The department to which the user belongs. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces.
+        # The department to which the user belongs. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces.
         self.department = department
-        # The ownership of the endpoint device. Valid values:
+        # The ownership of the terminal device. Valid values:
         # - **Personal**: Personal device.
-        # - **Company**: Corporate device.
+        # - **Company**: Company device.
         self.device_belong = device_belong
-        # The device group ID.
+        # The ID of the device group.
         self.device_group_id = device_group_id
-        # The endpoint device statuses.
+        # The terminal device statuses.
         self.device_statuses = device_statuses
-        # The endpoint device IDs.
+        # The IDs of the terminal devices.
         self.device_tags = device_tags
-        # The operating system types of the endpoint devices.
+        # The operating system types of the terminal devices.
         self.device_types = device_types
-        # Filters user endpoint devices by disk encryption status. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user endpoint devices that have not reported their disk encryption status.
+        # Filters user terminal devices by disk encryption status. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user terminal devices that have not reported their disk encryption status.
         self.disk_encrypt_statuses = disk_encrypt_statuses
         # The office data protection statuses.
         self.dlp_statuses = dlp_statuses
-        # The name of the endpoint device. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (_), the system also queries all endpoint devices whose names contain 4-byte UTF-8 characters.
+        # The name of the terminal device. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (_), the system also queries all terminal devices whose names contain 4-byte UTF-8 characters.
         self.hostname = hostname
         # The Internet access statuses.
         self.ia_statuses = ia_statuses
-        # The internal IP address of the endpoint device.
+        # The internal IP address of the terminal device.
         self.inner_ip = inner_ip
-        # The MAC address of the endpoint device.
+        # The MAC address of the terminal device.
         self.mac = mac
         # The network access control statuses.
         self.nac_statuses = nac_statuses
         # The internal network access statuses.
         self.pa_statuses = pa_statuses
-        # The number of entries per page for paging. Valid values: 1 to 500.
+        # The number of entries to return on each page in a paging query. Valid values: 1 to 500.
         # 
         # This parameter is required.
         self.page_size = page_size
         # The user ID. You can obtain the value from the following operations:
-        # - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user endpoint device.
-        # - [ListUserDevices](~~ListUserDevices~~): Queries user endpoint devices in batches.
+        # - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user terminal device.
+        # - [ListUserDevices](~~ListUserDevices~~): Lists user terminal devices.
         self.sase_user_id = sase_user_id
         # Specifies whether sharing is enabled for the device. Valid values:
-        # - **true**: Enabled.
-        # - **false**: Disabled.
+        # - **true**: Sharing is enabled.
+        # - **false**: Sharing is disabled.
         self.sharing_status = sharing_status
         # The BIOS system serial number.
         self.sn_bios = sn_bios
         # The system serial number.
         self.sn_system = sn_system
-        # The sort parameter. Valid values:
+        # The sorting parameter. Valid values:
         # - **Username**: Sorts by Username in ascending order.
         # - **AppVersion**: Sorts by AppVersion in descending order.
         # - **UpdateTime**: Sorts by UpdateTime in descending order.
         # - **CreateTime**: Sorts by CreateTime in descending order.
         self.sort_by = sort_by
-        # The username. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), asterisks (*), at signs (@), and spaces.
+        # Filters user terminal devices by network access control configuration status. You can specify up to two statuses, and each status can be specified only once. If you do not specify any status or specify both statuses, user terminal devices are not filtered by network access control status.
+        self.tunnel_statuses = tunnel_statuses
+        # The username. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), asterisks (*), at signs (@), and spaces.
         self.username = username
-        # The name of the office zone.
+        # The name of the workspace.
         self.workshop = workshop
 
     def validate(self):
@@ -183,6 +186,9 @@ class ListUserDevicesRequest(DaraModel):
         if self.sort_by is not None:
             result['SortBy'] = self.sort_by
 
+        if self.tunnel_statuses is not None:
+            result['TunnelStatuses'] = self.tunnel_statuses
+
         if self.username is not None:
             result['Username'] = self.username
 
@@ -264,6 +270,9 @@ class ListUserDevicesRequest(DaraModel):
 
         if m.get('SortBy') is not None:
             self.sort_by = m.get('SortBy')
+
+        if m.get('TunnelStatuses') is not None:
+            self.tunnel_statuses = m.get('TunnelStatuses')
 
         if m.get('Username') is not None:
             self.username = m.get('Username')

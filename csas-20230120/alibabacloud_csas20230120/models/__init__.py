@@ -923,6 +923,7 @@ from ._get_prohibited_software_response_body import GetProhibitedSoftwareRespons
 from ._get_registration_policy_response_body import GetRegistrationPolicyResponseBodyLimitDetailLimitCount
 from ._get_registration_policy_response_body import GetRegistrationPolicyResponseBodyLimitDetail
 from ._get_sase_user_tag_response_body import GetSaseUserTagResponseBodySaseUserTag
+from ._get_user_device_response_body import GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo
 from ._get_user_device_response_body import GetUserDeviceResponseBodyDeviceHistoryUsers
 from ._get_user_device_response_body import GetUserDeviceResponseBodyDeviceNetInterfaceInfo
 from ._get_user_device_response_body import GetUserDeviceResponseBodyDeviceProcesses
@@ -1055,6 +1056,7 @@ from ._list_tags_for_private_access_policy_response_body import ListTagsForPriva
 from ._list_uninstall_applications_response_body import ListUninstallApplicationsResponseBodyApplications
 from ._list_user_applications_response_body import ListUserApplicationsResponseBodyApplicationsPortRanges
 from ._list_user_applications_response_body import ListUserApplicationsResponseBodyApplications
+from ._list_user_devices_response_body import ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo
 from ._list_user_devices_response_body import ListUserDevicesResponseBodyDevicesNetInterfaceInfo
 from ._list_user_devices_response_body import ListUserDevicesResponseBodyDevices
 from ._list_user_groups_response_body import ListUserGroupsResponseBodyUserGroupsAttributes
@@ -2106,6 +2108,7 @@ __all__ = [
     GetRegistrationPolicyResponseBodyLimitDetailLimitCount,
     GetRegistrationPolicyResponseBodyLimitDetail,
     GetSaseUserTagResponseBodySaseUserTag,
+    GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo,
     GetUserDeviceResponseBodyDeviceHistoryUsers,
     GetUserDeviceResponseBodyDeviceNetInterfaceInfo,
     GetUserDeviceResponseBodyDeviceProcesses,
@@ -2238,6 +2241,7 @@ __all__ = [
     ListUninstallApplicationsResponseBodyApplications,
     ListUserApplicationsResponseBodyApplicationsPortRanges,
     ListUserApplicationsResponseBodyApplications,
+    ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo,
     ListUserDevicesResponseBodyDevicesNetInterfaceInfo,
     ListUserDevicesResponseBodyDevices,
     ListUserGroupsResponseBodyUserGroupsAttributes,

@@ -1,3 +1,25 @@
+2026-12-28 Version: 1.26.5
+- Update API GetUserDevice: add response parameters Body.Device.GraphicsAdapterInfo.
+- Update API GetUserDevice: add response parameters Body.Device.TunnelDisabledUntil.
+- Update API GetUserDevice: add response parameters Body.Device.TunnelStatus.
+- Update API GetUserDevice: add response parameters Body.Device.NetInterfaceInfo.$.IP.
+- Update API GetUserDevice: add response parameters Body.Device.NetInterfaceInfo.$.InterfaceName.
+- Update API GetUserDevice: add response parameters Body.Device.NetInterfaceInfo.$.IsPrimary.
+- Update API GetUserDevice: add response parameters Body.Device.NetInterfaceInfo.$.Model.
+- Update API GetUserDevice: add response parameters Body.Device.NetInterfaceInfo.$.Status.
+- Update API GetUserDevice: add response parameters Body.Device.NetInterfaceInfo.$.Type.
+- Update API ListUserDevices: add request parameters TunnelStatuses.
+- Update API ListUserDevices: add response parameters Body.Devices.$.GraphicsAdapterInfo.
+- Update API ListUserDevices: add response parameters Body.Devices.$.TunnelDisabledUntil.
+- Update API ListUserDevices: add response parameters Body.Devices.$.TunnelStatus.
+- Update API ListUserDevices: add response parameters Body.Devices.$.NetInterfaceInfo.$.IP.
+- Update API ListUserDevices: add response parameters Body.Devices.$.NetInterfaceInfo.$.InterfaceName.
+- Update API ListUserDevices: add response parameters Body.Devices.$.NetInterfaceInfo.$.IsPrimary.
+- Update API ListUserDevices: add response parameters Body.Devices.$.NetInterfaceInfo.$.Model.
+- Update API ListUserDevices: add response parameters Body.Devices.$.NetInterfaceInfo.$.Status.
+- Update API ListUserDevices: add response parameters Body.Devices.$.NetInterfaceInfo.$.Type.
+
+
 2026-12-25 Version: 1.26.4
 - Update API GetPrivateAccessApplication: add response parameters Body.Application.DownloadControlPolicyIds.
 - Update API ListPrivateAccessApplications: add response parameters Body.Applications.$.DownloadControlPolicyIds.

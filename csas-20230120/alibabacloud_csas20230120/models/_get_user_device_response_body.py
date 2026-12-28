@@ -79,6 +79,7 @@ class GetUserDeviceResponseBodyDevice(DaraModel):
         disk_used: int = None,
         dlp_status: str = None,
         edr_status: str = None,
+        graphics_adapter_info: List[main_models.GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo] = None,
         history_users: List[main_models.GetUserDeviceResponseBodyDeviceHistoryUsers] = None,
         hostname: str = None,
         ia_status: str = None,
@@ -103,20 +104,22 @@ class GetUserDeviceResponseBodyDevice(DaraModel):
         sn_system: str = None,
         src_ip: str = None,
         terminal_info_collect_time: int = None,
+        tunnel_disabled_until: int = None,
+        tunnel_status: str = None,
         update_time: str = None,
         username: str = None,
         workshop: str = None,
     ):
-        # The client status. Valid values:
+        # The status of the client. Valid values:
         # - **Online**: Online.
         # - **Offline**: Offline.
         self.app_status = app_status
         # The client version.
         self.app_version = app_version
         # The passwordless logon status of the device. Valid values:
-        # - Enabled: Active.
-        # - Disabled: Inactive.
-        # - Unprovisioned: Not enabled.
+        # - **Enabled**: Enabled.
+        # - **Disabled**: Disabled.
+        # - **Unprovisioned**: Unprovisioned.
         self.auto_login_status = auto_login_status
         # The battery health percentage.
         self.battery_health_percentage = battery_health_percentage
@@ -157,7 +160,7 @@ class GetUserDeviceResponseBodyDevice(DaraModel):
         # - **Offline**: Offline.
         # - **LongTermOffline**: Long-term offline.
         # - **Locked**: Locked.
-        # - **Lost**: Reported as lost.
+        # - **Lost**: Lost.
         # - **Unbound**: Unbound.
         self.device_status = device_status
         # The ID of the endpoint device.
@@ -174,27 +177,29 @@ class GetUserDeviceResponseBodyDevice(DaraModel):
         self.device_version = device_version
         # The disk model of the endpoint device.
         self.disk = disk
-        # The available disk space. Unit: GB.
+        # The available disk space, in GB.
         self.disk_available = disk_available
-        # The disk encryption status of the endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.
+        # The disk encryption status of the endpoint device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). Unreported, null, and unknown statuses are uniformly returned as Unencrypted.
         self.disk_encrypt_status = disk_encrypt_status
-        # The reason why disk encryption failed or is not supported on the endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
+        # The reason why disk encryption failed or is not supported on the user terminal device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. An empty string is returned for other statuses. Maximum length: 512 characters.
         self.disk_encrypt_status_reason = disk_encrypt_status_reason
-        # The used disk space. Unit: GB.
+        # The used disk space, in GB.
         self.disk_used = disk_used
         # The office data protection status. Valid values:
         # - **Enabled**: Enabled.
-        # - **Disabled**: Shutdown.
+        # - **Disabled**: Disabled.
         # - **Unprovisioned**: Unprovisioned.
-        # - **Unauthorized**: No authorization.
+        # - **Unauthorized**: Unauthorized.
         self.dlp_status = dlp_status
         # The anti-intrusion status. Valid values:
         # - **Enabled**: Enabled.
         # - **Disabled**: Disabled.
         self.edr_status = edr_status
+        # The list of graphics adapters for the user terminal device. Each element represents a graphics adapter. This field may not be returned if graphics adapter information is not reported.
+        self.graphics_adapter_info = graphics_adapter_info
         # The collection of historical users of the endpoint device.
         self.history_users = history_users
-        # The hostname of the endpoint device.
+        # The name of the endpoint device.
         self.hostname = hostname
         # The Internet access status. Valid values:
         # - **Enabled**: Enabled.
@@ -203,27 +208,27 @@ class GetUserDeviceResponseBodyDevice(DaraModel):
         self.ia_status = ia_status
         # The internal IP address of the endpoint device.
         self.inner_ip = inner_ip
-        # Specifies whether the endpoint is joined to an Active Directory (AD) domain.
+        # Indicates whether the terminal is joined to an Active Directory (AD) domain.
         self.join_ad_domain = join_ad_domain
         # The MAC address of the endpoint device.
         self.mac = mac
-        # The collection of matched device group IDs.
+        # The IDs of the matched device groups.
         self.match_device_group_ids = match_device_group_ids
-        # The memory capacity of the endpoint. Unit: GB.
+        # The memory capacity of the endpoint device. Unit: GB.
         self.memory = memory
         # The network access control status. Valid values:
         # - **Enabled**: Enabled.
         # - **Disabled**: Disabled.
         # - **Unprovisioned**: Unprovisioned.
         self.nac_status = nac_status
-        # The list of network interfaces on the endpoint.
+        # The list of network interfaces of the endpoint device.
         self.net_interface_info = net_interface_info
         # The internal network access status. Valid values:
         # - **Enabled**: Enabled.
         # - **Disabled**: Disabled.
         # - **Unprovisioned**: Unprovisioned.
         self.pa_status = pa_status
-        # The list of running processes on the endpoint.
+        # The list of processes running on the terminal.
         self.processes = processes
         # The province to which the public IP address belongs.
         self.province = province
@@ -233,25 +238,31 @@ class GetUserDeviceResponseBodyDevice(DaraModel):
         self.province_zh = province_zh
         # The user ID.
         self.sase_user_id = sase_user_id
-        # Specifies whether sharing is enabled for the device. Valid values:
-        # - **true**: Sharing is enabled.
-        # - **false**: Sharing is disabled.
+        # Indicates whether sharing is enabled for the device. Valid values:
+        # - **true**: Enabled.
+        # - **false**: Disabled.
         self.sharing_status = sharing_status
         # The serial number of the baseboard.
         self.sn_base_board = sn_base_board
         # The serial number of the BIOS.
         self.sn_bios = sn_bios
-        # The serial number of the disk drive.
+        # The serial number of the hard disk.
         self.sn_disk_drive = sn_disk_drive
         # The serial number of the processor.
         self.sn_processor = sn_processor
         # The serial number of the system.
         self.sn_system = sn_system
-        # The logon IP address of the endpoint.
+        # The logon IP address of the endpoint device.
         self.src_ip = src_ip
-        # The timestamp when the endpoint process information was collected.
+        # The timestamp when the terminal process information was collected.
         self.terminal_info_collect_time = terminal_info_collect_time
-        # The last online time of the endpoint. Format: YYYY-MM-DD HH:mm:ss.
+        # The expiration time for temporarily disabling network access control, represented as a UNIX timestamp in seconds. A value of 0 is returned if temporary disablement is not configured, is enabled in advance, or has expired.
+        self.tunnel_disabled_until = tunnel_disabled_until
+        # The network access control configuration status of the user terminal device. This field only reflects the configuration and cannot be used to determine the actual connection status of the client. Network access control applies only to Windows, macOS, and Linux clients, and does not affect mobile devices. Valid values:
+        # - **Enabled**: Enabled. The terminal connects according to the original policy.
+        # - **Disabled**: Temporarily disabled. It will be automatically enabled after expiration.
+        self.tunnel_status = tunnel_status
+        # The last online time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.
         self.update_time = update_time
         # The username.
         self.username = username
@@ -259,6 +270,10 @@ class GetUserDeviceResponseBodyDevice(DaraModel):
         self.workshop = workshop
 
     def validate(self):
+        if self.graphics_adapter_info:
+            for v1 in self.graphics_adapter_info:
+                 if v1:
+                    v1.validate()
         if self.history_users:
             for v1 in self.history_users:
                  if v1:
@@ -367,6 +382,11 @@ class GetUserDeviceResponseBodyDevice(DaraModel):
         if self.edr_status is not None:
             result['EdrStatus'] = self.edr_status
 
+        result['GraphicsAdapterInfo'] = []
+        if self.graphics_adapter_info is not None:
+            for k1 in self.graphics_adapter_info:
+                result['GraphicsAdapterInfo'].append(k1.to_map() if k1 else None)
+
         result['HistoryUsers'] = []
         if self.history_users is not None:
             for k1 in self.history_users:
@@ -444,6 +464,12 @@ class GetUserDeviceResponseBodyDevice(DaraModel):
 
         if self.terminal_info_collect_time is not None:
             result['TerminalInfoCollectTime'] = self.terminal_info_collect_time
+
+        if self.tunnel_disabled_until is not None:
+            result['TunnelDisabledUntil'] = self.tunnel_disabled_until
+
+        if self.tunnel_status is not None:
+            result['TunnelStatus'] = self.tunnel_status
 
         if self.update_time is not None:
             result['UpdateTime'] = self.update_time
@@ -548,6 +574,12 @@ class GetUserDeviceResponseBodyDevice(DaraModel):
         if m.get('EdrStatus') is not None:
             self.edr_status = m.get('EdrStatus')
 
+        self.graphics_adapter_info = []
+        if m.get('GraphicsAdapterInfo') is not None:
+            for k1 in m.get('GraphicsAdapterInfo'):
+                temp_model = main_models.GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo()
+                self.graphics_adapter_info.append(temp_model.from_map(k1))
+
         self.history_users = []
         if m.get('HistoryUsers') is not None:
             for k1 in m.get('HistoryUsers'):
@@ -629,6 +661,12 @@ class GetUserDeviceResponseBodyDevice(DaraModel):
         if m.get('TerminalInfoCollectTime') is not None:
             self.terminal_info_collect_time = m.get('TerminalInfoCollectTime')
 
+        if m.get('TunnelDisabledUntil') is not None:
+            self.tunnel_disabled_until = m.get('TunnelDisabledUntil')
+
+        if m.get('TunnelStatus') is not None:
+            self.tunnel_status = m.get('TunnelStatus')
+
         if m.get('UpdateTime') is not None:
             self.update_time = m.get('UpdateTime')
 
@@ -652,7 +690,7 @@ class GetUserDeviceResponseBodyDeviceProcesses(DaraModel):
         self.cpu = cpu
         # The description of the running process.
         self.description = description
-        # The memory usage of the process. Unit: MB.
+        # The memory usage of the process, in MB.
         self.memory = memory
         # The name of the process.
         self.name = name
@@ -698,13 +736,36 @@ class GetUserDeviceResponseBodyDeviceProcesses(DaraModel):
 class GetUserDeviceResponseBodyDeviceNetInterfaceInfo(DaraModel):
     def __init__(
         self,
+        ip: str = None,
+        interface_name: str = None,
+        is_primary: bool = None,
         mac: str = None,
+        model: str = None,
         name: str = None,
+        status: str = None,
+        type: str = None,
     ):
+        # The IPv4 address of the network interface.
+        self.ip = ip
+        # The alias of the network interface in Windows.
+        self.interface_name = interface_name
+        # Indicates whether the network adapter is the primary network adapter. A value of true indicates that the network adapter is the primary network adapter, and a value of false indicates that it is not. If this field is not returned, you cannot determine whether the network adapter is the primary network adapter.
+        self.is_primary = is_primary
         # The MAC address of the network interface.
         self.mac = mac
-        # The name of the network interface. Windows returns the device description of the network interface, while macOS and Linux return the network interface name.
+        # The model of the NIC in macOS or Linux.
+        self.model = model
+        # The name of the network interface. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.
         self.name = name
+        # The connection status of the network adapter. Valid values:
+        # - **connected**: Connected.
+        # - **disconnected**: Disconnected.
+        self.status = status
+        # The type of the network interface. Valid values:
+        # - **wired**: Wired NIC.
+        # - **wifi**: Wireless NIC.
+        # - **virtual**: Virtual NIC.
+        self.type = type
 
     def validate(self):
         pass
@@ -714,21 +775,57 @@ class GetUserDeviceResponseBodyDeviceNetInterfaceInfo(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.ip is not None:
+            result['IP'] = self.ip
+
+        if self.interface_name is not None:
+            result['InterfaceName'] = self.interface_name
+
+        if self.is_primary is not None:
+            result['IsPrimary'] = self.is_primary
+
         if self.mac is not None:
             result['Mac'] = self.mac
 
+        if self.model is not None:
+            result['Model'] = self.model
+
         if self.name is not None:
             result['Name'] = self.name
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        if self.type is not None:
+            result['Type'] = self.type
 
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('IP') is not None:
+            self.ip = m.get('IP')
+
+        if m.get('InterfaceName') is not None:
+            self.interface_name = m.get('InterfaceName')
+
+        if m.get('IsPrimary') is not None:
+            self.is_primary = m.get('IsPrimary')
+
         if m.get('Mac') is not None:
             self.mac = m.get('Mac')
 
+        if m.get('Model') is not None:
+            self.model = m.get('Model')
+
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        if m.get('Type') is not None:
+            self.type = m.get('Type')
 
         return self
 
@@ -766,6 +863,63 @@ class GetUserDeviceResponseBodyDeviceHistoryUsers(DaraModel):
 
         if m.get('Username') is not None:
             self.username = m.get('Username')
+
+        return self
+
+class GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo(DaraModel):
+    def __init__(
+        self,
+        driver_version: str = None,
+        memory: str = None,
+        name: str = None,
+        type: str = None,
+    ):
+        # The version number of the graphics adapter driver.
+        self.driver_version = driver_version
+        # The video memory capacity or memory sharing method of the graphics adapter. For example, 8 GB indicates a video memory capacity of 8 GB, shared indicates shared memory, and unified indicates unified memory.
+        self.memory = memory
+        # The model of the graphics adapter.
+        self.name = name
+        # The type of the graphics adapter. Valid values:
+        # - **integrated**: Integrated graphics.
+        # - **discrete**: Discrete graphics.
+        self.type = type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.driver_version is not None:
+            result['DriverVersion'] = self.driver_version
+
+        if self.memory is not None:
+            result['Memory'] = self.memory
+
+        if self.name is not None:
+            result['Name'] = self.name
+
+        if self.type is not None:
+            result['Type'] = self.type
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('DriverVersion') is not None:
+            self.driver_version = m.get('DriverVersion')
+
+        if m.get('Memory') is not None:
+            self.memory = m.get('Memory')
+
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
+
+        if m.get('Type') is not None:
+            self.type = m.get('Type')
 
         return self
 

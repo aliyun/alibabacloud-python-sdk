@@ -12934,6 +12934,8 @@ class Client(OpenApiClient):
             query['SnSystem'] = request.sn_system
         if not DaraCore.is_null(request.sort_by):
             query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.tunnel_statuses):
+            query['TunnelStatuses'] = request.tunnel_statuses
         if not DaraCore.is_null(request.username):
             query['Username'] = request.username
         if not DaraCore.is_null(request.workshop):
@@ -13012,6 +13014,8 @@ class Client(OpenApiClient):
             query['SnSystem'] = request.sn_system
         if not DaraCore.is_null(request.sort_by):
             query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.tunnel_statuses):
+            query['TunnelStatuses'] = request.tunnel_statuses
         if not DaraCore.is_null(request.username):
             query['Username'] = request.username
         if not DaraCore.is_null(request.workshop):
