@@ -1,3 +1,6 @@
+2026-12-28 Version: 7.13.1
+- Generated python 2014-05-26 for Ecs.
+
 2026-12-28 Version: 7.13.0
 - Support API DescribeSnapshotWarmups.
 - Support API DisableSnapshotWarmup.

@@ -15,9 +15,13 @@ class DescribeSnapshotWarmupsResponseBody(DaraModel):
         request_id: str = None,
         snapshot_warmups: List[main_models.DescribeSnapshotWarmupsResponseBodySnapshotWarmups] = None,
     ):
+        # The maximum number of entries per page in a paging query.
         self.max_results = max_results
+        # The pagination token. Set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
+        # The request ID.
         self.request_id = request_id
+        # The snapshot warm-up information.
         self.snapshot_warmups = snapshot_warmups
 
     def validate(self):
@@ -80,15 +84,25 @@ class DescribeSnapshotWarmupsResponseBodySnapshotWarmups(DaraModel):
         status: str = None,
         zone_id: str = None,
     ):
+        # The available number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.
         self.available_performance_preserved_count = available_performance_preserved_count
+        # The time when the warm-up disabling was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
         self.disabled_time = disabled_time
+        # The time when the warm-up disabling started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
         self.disabling_time = disabling_time
+        # The time when the warm-up was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
         self.enabled_time = enabled_time
+        # The time when the warm-up was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
         self.enabling_time = enabling_time
+        # The maximum number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.
         self.max_concurrency_create_disk_count = max_concurrency_create_disk_count
+        # The warm-up retention period.
         self.retention_hours = retention_hours
+        # The snapshot ID.
         self.snapshot_id = snapshot_id
+        # The warm-up status.
         self.status = status
+        # The zone ID.
         self.zone_id = zone_id
 
     def validate(self):
