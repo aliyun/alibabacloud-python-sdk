@@ -26129,6 +26129,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.totp_authenticator_id):
+            query['TotpAuthenticatorId'] = request.totp_authenticator_id
         if not DaraCore.is_null(request.user_id):
             query['UserId'] = request.user_id
         req = open_api_util_models.OpenApiRequest(
@@ -26159,6 +26161,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.totp_authenticator_id):
+            query['TotpAuthenticatorId'] = request.totp_authenticator_id
         if not DaraCore.is_null(request.user_id):
             query['UserId'] = request.user_id
         req = open_api_util_models.OpenApiRequest(
