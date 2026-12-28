@@ -1,3 +1,12 @@
+2026-12-28 Version: 1.5.0
+- Support API BatchSaveDataPermissionCustomerIdentities.
+- Support API DeleteDataPermissionGranularityRows.
+- Support API ListDataPermissionCustomerIdentities.
+- Support API ListDataPermissionGranularityRows.
+- Support API ReplaceDataPermissionUserGranularityRows.
+- Support API UpsertDataPermissionGranularityRows.
+
+
 2026-12-21 Version: 1.4.0
 - Support API CancelEmbodiedOperatorTask.
 - Support API GetEmbodiedOperatorTask.

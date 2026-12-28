@@ -53,8 +53,6 @@ class CreateDashboardResponseBody(DaraModel):
 
         return self
 
-
-
 class CreateDashboardResponseBodyDashboard(DaraModel):
     def __init__(
         self,

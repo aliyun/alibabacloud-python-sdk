@@ -13,7 +13,7 @@ class LoadAgentSessionRequest(DaraModel):
         jsonrpc: str = None,
         params: Any = None,
     ):
-        # The client call identifier used to associate the current response. It does not provide idempotency guarantees.
+        # The client call identifier used to associate the current response. It does not provide idempotence guarantees.
         self.id = id
         # The JSON-RPC version. Set this parameter to `2.0`.
         self.jsonrpc = jsonrpc

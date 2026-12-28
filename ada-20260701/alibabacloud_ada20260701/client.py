@@ -46,6 +46,96 @@ class Client(OpenApiClient):
             return endpoint_map.get(region_id)
         return Utils.get_endpoint_rules(product_id, region_id, endpoint_rule, network, suffix)
 
+    def batch_save_data_permission_customer_identities_with_options(
+        self,
+        tmp_req: main_models.BatchSaveDataPermissionCustomerIdentitiesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchSaveDataPermissionCustomerIdentitiesResponse:
+        tmp_req.validate()
+        request = main_models.BatchSaveDataPermissionCustomerIdentitiesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.bindings):
+            request.bindings_shrink = Utils.array_to_string_with_specified_style(tmp_req.bindings, 'Bindings', 'json')
+        body = {}
+        if not DaraCore.is_null(request.bindings_shrink):
+            body['Bindings'] = request.bindings_shrink
+        if not DaraCore.is_null(request.connector_id):
+            body['ConnectorId'] = request.connector_id
+        if not DaraCore.is_null(request.integration_id):
+            body['IntegrationId'] = request.integration_id
+        if not DaraCore.is_null(request.user_source_id):
+            body['UserSourceId'] = request.user_source_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchSaveDataPermissionCustomerIdentities',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchSaveDataPermissionCustomerIdentitiesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def batch_save_data_permission_customer_identities_with_options_async(
+        self,
+        tmp_req: main_models.BatchSaveDataPermissionCustomerIdentitiesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchSaveDataPermissionCustomerIdentitiesResponse:
+        tmp_req.validate()
+        request = main_models.BatchSaveDataPermissionCustomerIdentitiesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.bindings):
+            request.bindings_shrink = Utils.array_to_string_with_specified_style(tmp_req.bindings, 'Bindings', 'json')
+        body = {}
+        if not DaraCore.is_null(request.bindings_shrink):
+            body['Bindings'] = request.bindings_shrink
+        if not DaraCore.is_null(request.connector_id):
+            body['ConnectorId'] = request.connector_id
+        if not DaraCore.is_null(request.integration_id):
+            body['IntegrationId'] = request.integration_id
+        if not DaraCore.is_null(request.user_source_id):
+            body['UserSourceId'] = request.user_source_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchSaveDataPermissionCustomerIdentities',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchSaveDataPermissionCustomerIdentitiesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def batch_save_data_permission_customer_identities(
+        self,
+        request: main_models.BatchSaveDataPermissionCustomerIdentitiesRequest,
+    ) -> main_models.BatchSaveDataPermissionCustomerIdentitiesResponse:
+        runtime = RuntimeOptions()
+        return self.batch_save_data_permission_customer_identities_with_options(request, runtime)
+
+    async def batch_save_data_permission_customer_identities_async(
+        self,
+        request: main_models.BatchSaveDataPermissionCustomerIdentitiesRequest,
+    ) -> main_models.BatchSaveDataPermissionCustomerIdentitiesResponse:
+        runtime = RuntimeOptions()
+        return await self.batch_save_data_permission_customer_identities_with_options_async(request, runtime)
+
     def cancel_agent_session_with_options(
         self,
         tmp_req: main_models.CancelAgentSessionRequest,
@@ -1025,6 +1115,100 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteDashboardResponse:
         runtime = RuntimeOptions()
         return await self.delete_dashboard_with_options_async(request, runtime)
+
+    def delete_data_permission_granularity_rows_with_options(
+        self,
+        tmp_req: main_models.DeleteDataPermissionGranularityRowsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDataPermissionGranularityRowsResponse:
+        tmp_req.validate()
+        request = main_models.DeleteDataPermissionGranularityRowsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.customer_user_ids):
+            request.customer_user_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.customer_user_ids, 'CustomerUserIds', 'json')
+        if not DaraCore.is_null(tmp_req.rows):
+            request.rows_shrink = Utils.array_to_string_with_specified_style(tmp_req.rows, 'Rows', 'json')
+        body = {}
+        if not DaraCore.is_null(request.customer_user_ids_shrink):
+            body['CustomerUserIds'] = request.customer_user_ids_shrink
+        if not DaraCore.is_null(request.granularity_id):
+            body['GranularityId'] = request.granularity_id
+        if not DaraCore.is_null(request.integration_id):
+            body['IntegrationId'] = request.integration_id
+        if not DaraCore.is_null(request.rows_shrink):
+            body['Rows'] = request.rows_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDataPermissionGranularityRows',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDataPermissionGranularityRowsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_data_permission_granularity_rows_with_options_async(
+        self,
+        tmp_req: main_models.DeleteDataPermissionGranularityRowsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDataPermissionGranularityRowsResponse:
+        tmp_req.validate()
+        request = main_models.DeleteDataPermissionGranularityRowsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.customer_user_ids):
+            request.customer_user_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.customer_user_ids, 'CustomerUserIds', 'json')
+        if not DaraCore.is_null(tmp_req.rows):
+            request.rows_shrink = Utils.array_to_string_with_specified_style(tmp_req.rows, 'Rows', 'json')
+        body = {}
+        if not DaraCore.is_null(request.customer_user_ids_shrink):
+            body['CustomerUserIds'] = request.customer_user_ids_shrink
+        if not DaraCore.is_null(request.granularity_id):
+            body['GranularityId'] = request.granularity_id
+        if not DaraCore.is_null(request.integration_id):
+            body['IntegrationId'] = request.integration_id
+        if not DaraCore.is_null(request.rows_shrink):
+            body['Rows'] = request.rows_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDataPermissionGranularityRows',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDataPermissionGranularityRowsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_data_permission_granularity_rows(
+        self,
+        request: main_models.DeleteDataPermissionGranularityRowsRequest,
+    ) -> main_models.DeleteDataPermissionGranularityRowsResponse:
+        runtime = RuntimeOptions()
+        return self.delete_data_permission_granularity_rows_with_options(request, runtime)
+
+    async def delete_data_permission_granularity_rows_async(
+        self,
+        request: main_models.DeleteDataPermissionGranularityRowsRequest,
+    ) -> main_models.DeleteDataPermissionGranularityRowsResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_data_permission_granularity_rows_with_options_async(request, runtime)
 
     def delete_skill_with_options(
         self,
@@ -2320,6 +2504,190 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_dashboards_with_options_async(request, runtime)
 
+    def list_data_permission_customer_identities_with_options(
+        self,
+        request: main_models.ListDataPermissionCustomerIdentitiesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDataPermissionCustomerIdentitiesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.connector_id):
+            query['ConnectorId'] = request.connector_id
+        if not DaraCore.is_null(request.group_id):
+            query['GroupId'] = request.group_id
+        if not DaraCore.is_null(request.integration_id):
+            query['IntegrationId'] = request.integration_id
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.mapping_status):
+            query['MappingStatus'] = request.mapping_status
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.user_source_id):
+            query['UserSourceId'] = request.user_source_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDataPermissionCustomerIdentities',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDataPermissionCustomerIdentitiesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_data_permission_customer_identities_with_options_async(
+        self,
+        request: main_models.ListDataPermissionCustomerIdentitiesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDataPermissionCustomerIdentitiesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.connector_id):
+            query['ConnectorId'] = request.connector_id
+        if not DaraCore.is_null(request.group_id):
+            query['GroupId'] = request.group_id
+        if not DaraCore.is_null(request.integration_id):
+            query['IntegrationId'] = request.integration_id
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.mapping_status):
+            query['MappingStatus'] = request.mapping_status
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.user_source_id):
+            query['UserSourceId'] = request.user_source_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDataPermissionCustomerIdentities',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDataPermissionCustomerIdentitiesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_data_permission_customer_identities(
+        self,
+        request: main_models.ListDataPermissionCustomerIdentitiesRequest,
+    ) -> main_models.ListDataPermissionCustomerIdentitiesResponse:
+        runtime = RuntimeOptions()
+        return self.list_data_permission_customer_identities_with_options(request, runtime)
+
+    async def list_data_permission_customer_identities_async(
+        self,
+        request: main_models.ListDataPermissionCustomerIdentitiesRequest,
+    ) -> main_models.ListDataPermissionCustomerIdentitiesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_data_permission_customer_identities_with_options_async(request, runtime)
+
+    def list_data_permission_granularity_rows_with_options(
+        self,
+        request: main_models.ListDataPermissionGranularityRowsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDataPermissionGranularityRowsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.customer_user_id):
+            query['CustomerUserId'] = request.customer_user_id
+        if not DaraCore.is_null(request.granularity_id):
+            query['GranularityId'] = request.granularity_id
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDataPermissionGranularityRows',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDataPermissionGranularityRowsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_data_permission_granularity_rows_with_options_async(
+        self,
+        request: main_models.ListDataPermissionGranularityRowsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDataPermissionGranularityRowsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.customer_user_id):
+            query['CustomerUserId'] = request.customer_user_id
+        if not DaraCore.is_null(request.granularity_id):
+            query['GranularityId'] = request.granularity_id
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDataPermissionGranularityRows',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDataPermissionGranularityRowsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_data_permission_granularity_rows(
+        self,
+        request: main_models.ListDataPermissionGranularityRowsRequest,
+    ) -> main_models.ListDataPermissionGranularityRowsResponse:
+        runtime = RuntimeOptions()
+        return self.list_data_permission_granularity_rows_with_options(request, runtime)
+
+    async def list_data_permission_granularity_rows_async(
+        self,
+        request: main_models.ListDataPermissionGranularityRowsRequest,
+    ) -> main_models.ListDataPermissionGranularityRowsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_data_permission_granularity_rows_with_options_async(request, runtime)
+
     def list_embodied_operator_tasks_with_options(
         self,
         request: main_models.ListEmbodiedOperatorTasksRequest,
@@ -3019,6 +3387,96 @@ class Client(OpenApiClient):
     ) -> main_models.PublishDashboardVersionResponse:
         runtime = RuntimeOptions()
         return await self.publish_dashboard_version_with_options_async(request, runtime)
+
+    def replace_data_permission_user_granularity_rows_with_options(
+        self,
+        tmp_req: main_models.ReplaceDataPermissionUserGranularityRowsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ReplaceDataPermissionUserGranularityRowsResponse:
+        tmp_req.validate()
+        request = main_models.ReplaceDataPermissionUserGranularityRowsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.rows):
+            request.rows_shrink = Utils.array_to_string_with_specified_style(tmp_req.rows, 'Rows', 'json')
+        body = {}
+        if not DaraCore.is_null(request.customer_user_id):
+            body['CustomerUserId'] = request.customer_user_id
+        if not DaraCore.is_null(request.granularity_id):
+            body['GranularityId'] = request.granularity_id
+        if not DaraCore.is_null(request.integration_id):
+            body['IntegrationId'] = request.integration_id
+        if not DaraCore.is_null(request.rows_shrink):
+            body['Rows'] = request.rows_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ReplaceDataPermissionUserGranularityRows',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ReplaceDataPermissionUserGranularityRowsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def replace_data_permission_user_granularity_rows_with_options_async(
+        self,
+        tmp_req: main_models.ReplaceDataPermissionUserGranularityRowsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ReplaceDataPermissionUserGranularityRowsResponse:
+        tmp_req.validate()
+        request = main_models.ReplaceDataPermissionUserGranularityRowsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.rows):
+            request.rows_shrink = Utils.array_to_string_with_specified_style(tmp_req.rows, 'Rows', 'json')
+        body = {}
+        if not DaraCore.is_null(request.customer_user_id):
+            body['CustomerUserId'] = request.customer_user_id
+        if not DaraCore.is_null(request.granularity_id):
+            body['GranularityId'] = request.granularity_id
+        if not DaraCore.is_null(request.integration_id):
+            body['IntegrationId'] = request.integration_id
+        if not DaraCore.is_null(request.rows_shrink):
+            body['Rows'] = request.rows_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ReplaceDataPermissionUserGranularityRows',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ReplaceDataPermissionUserGranularityRowsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def replace_data_permission_user_granularity_rows(
+        self,
+        request: main_models.ReplaceDataPermissionUserGranularityRowsRequest,
+    ) -> main_models.ReplaceDataPermissionUserGranularityRowsResponse:
+        runtime = RuntimeOptions()
+        return self.replace_data_permission_user_granularity_rows_with_options(request, runtime)
+
+    async def replace_data_permission_user_granularity_rows_async(
+        self,
+        request: main_models.ReplaceDataPermissionUserGranularityRowsRequest,
+    ) -> main_models.ReplaceDataPermissionUserGranularityRowsResponse:
+        runtime = RuntimeOptions()
+        return await self.replace_data_permission_user_granularity_rows_with_options_async(request, runtime)
 
     def reply_agent_session_with_options(
         self,
@@ -3755,3 +4213,89 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateSkillResponse:
         runtime = RuntimeOptions()
         return await self.update_skill_with_options_async(request, runtime)
+
+    def upsert_data_permission_granularity_rows_with_options(
+        self,
+        tmp_req: main_models.UpsertDataPermissionGranularityRowsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpsertDataPermissionGranularityRowsResponse:
+        tmp_req.validate()
+        request = main_models.UpsertDataPermissionGranularityRowsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.rows):
+            request.rows_shrink = Utils.array_to_string_with_specified_style(tmp_req.rows, 'Rows', 'json')
+        body = {}
+        if not DaraCore.is_null(request.granularity_id):
+            body['GranularityId'] = request.granularity_id
+        if not DaraCore.is_null(request.integration_id):
+            body['IntegrationId'] = request.integration_id
+        if not DaraCore.is_null(request.rows_shrink):
+            body['Rows'] = request.rows_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpsertDataPermissionGranularityRows',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpsertDataPermissionGranularityRowsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def upsert_data_permission_granularity_rows_with_options_async(
+        self,
+        tmp_req: main_models.UpsertDataPermissionGranularityRowsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpsertDataPermissionGranularityRowsResponse:
+        tmp_req.validate()
+        request = main_models.UpsertDataPermissionGranularityRowsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.rows):
+            request.rows_shrink = Utils.array_to_string_with_specified_style(tmp_req.rows, 'Rows', 'json')
+        body = {}
+        if not DaraCore.is_null(request.granularity_id):
+            body['GranularityId'] = request.granularity_id
+        if not DaraCore.is_null(request.integration_id):
+            body['IntegrationId'] = request.integration_id
+        if not DaraCore.is_null(request.rows_shrink):
+            body['Rows'] = request.rows_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpsertDataPermissionGranularityRows',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpsertDataPermissionGranularityRowsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def upsert_data_permission_granularity_rows(
+        self,
+        request: main_models.UpsertDataPermissionGranularityRowsRequest,
+    ) -> main_models.UpsertDataPermissionGranularityRowsResponse:
+        runtime = RuntimeOptions()
+        return self.upsert_data_permission_granularity_rows_with_options(request, runtime)
+
+    async def upsert_data_permission_granularity_rows_async(
+        self,
+        request: main_models.UpsertDataPermissionGranularityRowsRequest,
+    ) -> main_models.UpsertDataPermissionGranularityRowsResponse:
+        runtime = RuntimeOptions()
+        return await self.upsert_data_permission_granularity_rows_with_options_async(request, runtime)

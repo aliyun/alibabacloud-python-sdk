@@ -15,7 +15,7 @@ class ListAgentSessionsResponseBody(DaraModel):
     ):
         # The JSON-RPC response object. The business result is located in Result.
         self.json_rpc_response = json_rpc_response
-        # The server-side request ID used to troubleshoot this call.
+        # The server-side request ID. It is used to troubleshoot this call.
         self.request_id = request_id
 
     def validate(self):
@@ -53,11 +53,11 @@ class ListAgentSessionsResponseBodyJsonRpcResponse(DaraModel):
         jsonrpc: str = None,
         result: main_models.ListAgentSessionsResponseBodyJsonRpcResponseResult = None,
     ):
-        # The Id from the request, echoed as is.
+        # The Id in the request, echoed as is.
         self.id = id
         # The fixed value 2.0.
         self.jsonrpc = jsonrpc
-        # The paginated result.
+        # The paged result.
         self.result = result
 
     def validate(self):
@@ -103,7 +103,7 @@ class ListAgentSessionsResponseBodyJsonRpcResponseResult(DaraModel):
     ):
         # The effective page size for the current page.
         self.max_results = max_results
-        # The credential for querying the next page. Pass this value as is to Params.NextToken. Pagination ends when this value is not returned or is empty.
+        # The token for querying the next page. Pass it as is to Params.NextToken. Pagination ends when it is not returned or is empty.
         self.next_token = next_token
         # The array of session summaries for the current page. If no matching records are found, an empty array [] is returned. The type is any. The fields of array elements retain the original backend names. For the structure, see the supplementary description of response parameters.
         self.session_list = session_list

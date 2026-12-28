@@ -12,9 +12,9 @@ class ListAgentSessionsRequest(DaraModel):
         jsonrpc: str = None,
         params: main_models.ListAgentSessionsRequestParams = None,
     ):
-        # The correlation identifier for this call. This identifier is echoed in the response and does not provide idempotency guarantees.
+        # The correlation identifier for this call. It is echoed in the response and does not provide idempotency guarantees.
         self.id = id
-        # The JSON-RPC protocol version. Set this parameter to 2.0.
+        # The JSON-RPC protocol version. Set the value to `2.0`.
         self.jsonrpc = jsonrpc
         # The business parameter object. The public fields are only AgentName, MaxResults, and NextToken.
         # 
@@ -62,11 +62,11 @@ class ListAgentSessionsRequestParams(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # Optional. Filters sessions by agent name. The maximum length is 64 characters.
+        # Optional. Filters sessions by agent name. The maximum length is 64.
         self.agent_name = agent_name
         # The maximum number of entries per page. Valid values: 1 to 100. Default value: 50. Keep the page size and filter conditions consistent for subsequent pages.
         self.max_results = max_results
-        # The NextToken returned from the previous page. Do not pass this parameter on the first page. In the first phase, the default uses a native opaque cursor. Keep the same filter conditions and pass the token back as is.
+        # The NextToken returned in the previous response. Do not specify this parameter for the first page. In Phase 1, native opaque cursors are used by default. Keep the same filter conditions and pass the token back unchanged.
         self.next_token = next_token
 
     def validate(self):

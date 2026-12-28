@@ -2,6 +2,10 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from ._batch_save_data_permission_customer_identities_request import BatchSaveDataPermissionCustomerIdentitiesRequest
+from ._batch_save_data_permission_customer_identities_shrink_request import BatchSaveDataPermissionCustomerIdentitiesShrinkRequest
+from ._batch_save_data_permission_customer_identities_response_body import BatchSaveDataPermissionCustomerIdentitiesResponseBody
+from ._batch_save_data_permission_customer_identities_response import BatchSaveDataPermissionCustomerIdentitiesResponse
 from ._cancel_agent_session_request import CancelAgentSessionRequest
 from ._cancel_agent_session_shrink_request import CancelAgentSessionShrinkRequest
 from ._cancel_agent_session_response_body import CancelAgentSessionResponseBody
@@ -41,6 +45,10 @@ from ._delete_agent_session_response import DeleteAgentSessionResponse
 from ._delete_dashboard_request import DeleteDashboardRequest
 from ._delete_dashboard_response_body import DeleteDashboardResponseBody
 from ._delete_dashboard_response import DeleteDashboardResponse
+from ._delete_data_permission_granularity_rows_request import DeleteDataPermissionGranularityRowsRequest
+from ._delete_data_permission_granularity_rows_shrink_request import DeleteDataPermissionGranularityRowsShrinkRequest
+from ._delete_data_permission_granularity_rows_response_body import DeleteDataPermissionGranularityRowsResponseBody
+from ._delete_data_permission_granularity_rows_response import DeleteDataPermissionGranularityRowsResponse
 from ._delete_skill_request import DeleteSkillRequest
 from ._delete_skill_response_body import DeleteSkillResponseBody
 from ._delete_skill_response import DeleteSkillResponse
@@ -93,6 +101,12 @@ from ._list_dashboard_versions_response import ListDashboardVersionsResponse
 from ._list_dashboards_request import ListDashboardsRequest
 from ._list_dashboards_response_body import ListDashboardsResponseBody
 from ._list_dashboards_response import ListDashboardsResponse
+from ._list_data_permission_customer_identities_request import ListDataPermissionCustomerIdentitiesRequest
+from ._list_data_permission_customer_identities_response_body import ListDataPermissionCustomerIdentitiesResponseBody
+from ._list_data_permission_customer_identities_response import ListDataPermissionCustomerIdentitiesResponse
+from ._list_data_permission_granularity_rows_request import ListDataPermissionGranularityRowsRequest
+from ._list_data_permission_granularity_rows_response_body import ListDataPermissionGranularityRowsResponseBody
+from ._list_data_permission_granularity_rows_response import ListDataPermissionGranularityRowsResponse
 from ._list_embodied_operator_tasks_request import ListEmbodiedOperatorTasksRequest
 from ._list_embodied_operator_tasks_response_body import ListEmbodiedOperatorTasksResponseBody
 from ._list_embodied_operator_tasks_response import ListEmbodiedOperatorTasksResponse
@@ -113,6 +127,10 @@ from ._prompt_agent_session_response import PromptAgentSessionResponse
 from ._publish_dashboard_version_request import PublishDashboardVersionRequest
 from ._publish_dashboard_version_response_body import PublishDashboardVersionResponseBody
 from ._publish_dashboard_version_response import PublishDashboardVersionResponse
+from ._replace_data_permission_user_granularity_rows_request import ReplaceDataPermissionUserGranularityRowsRequest
+from ._replace_data_permission_user_granularity_rows_shrink_request import ReplaceDataPermissionUserGranularityRowsShrinkRequest
+from ._replace_data_permission_user_granularity_rows_response_body import ReplaceDataPermissionUserGranularityRowsResponseBody
+from ._replace_data_permission_user_granularity_rows_response import ReplaceDataPermissionUserGranularityRowsResponse
 from ._reply_agent_session_request import ReplyAgentSessionRequest
 from ._reply_agent_session_shrink_request import ReplyAgentSessionShrinkRequest
 from ._reply_agent_session_response_body import ReplyAgentSessionResponseBody
@@ -140,8 +158,15 @@ from ._update_dashboard_response import UpdateDashboardResponse
 from ._update_skill_request import UpdateSkillRequest
 from ._update_skill_response_body import UpdateSkillResponseBody
 from ._update_skill_response import UpdateSkillResponse
+from ._upsert_data_permission_granularity_rows_request import UpsertDataPermissionGranularityRowsRequest
+from ._upsert_data_permission_granularity_rows_shrink_request import UpsertDataPermissionGranularityRowsShrinkRequest
+from ._upsert_data_permission_granularity_rows_response_body import UpsertDataPermissionGranularityRowsResponseBody
+from ._upsert_data_permission_granularity_rows_response import UpsertDataPermissionGranularityRowsResponse
+from ._batch_save_data_permission_customer_identities_request import BatchSaveDataPermissionCustomerIdentitiesRequestBindings
+from ._batch_save_data_permission_customer_identities_response_body import BatchSaveDataPermissionCustomerIdentitiesResponseBodySyncResult
 from ._create_dashboard_response_body import CreateDashboardResponseBodyDashboard
 from ._create_transit_upload_policy_response_body import CreateTransitUploadPolicyResponseBodyPolicyInfo
+from ._delete_data_permission_granularity_rows_request import DeleteDataPermissionGranularityRowsRequestRows
 from ._execute_dashboard_queries_response_body import ExecuteDashboardQueriesResponseBodyExecutions
 from ._get_dashboard_response_body import GetDashboardResponseBodyDashboard
 from ._get_dashboard_response_body import GetDashboardResponseBodyQueries
@@ -155,14 +180,26 @@ from ._list_agent_sessions_response_body import ListAgentSessionsResponseBodyJso
 from ._list_agent_sessions_response_body import ListAgentSessionsResponseBodyJsonRpcResponse
 from ._list_dashboard_versions_response_body import ListDashboardVersionsResponseBodyVersions
 from ._list_dashboards_response_body import ListDashboardsResponseBodyDashboards
+from ._list_data_permission_customer_identities_response_body import ListDataPermissionCustomerIdentitiesResponseBodyItemsUserSourceBindings
+from ._list_data_permission_customer_identities_response_body import ListDataPermissionCustomerIdentitiesResponseBodyItems
+from ._list_data_permission_customer_identities_response_body import ListDataPermissionCustomerIdentitiesResponseBodySummary
+from ._list_data_permission_granularity_rows_response_body import ListDataPermissionGranularityRowsResponseBodyRowsMatchedPrincipals
+from ._list_data_permission_granularity_rows_response_body import ListDataPermissionGranularityRowsResponseBodyRows
+from ._list_data_permission_granularity_rows_response_body import ListDataPermissionGranularityRowsResponseBodySlots
 from ._list_embodied_operator_tasks_response_body import ListEmbodiedOperatorTasksResponseBodyItems
 from ._list_models_response_body import ListModelsResponseBodyModelsCapabilities
 from ._list_models_response_body import ListModelsResponseBodyModels
+from ._replace_data_permission_user_granularity_rows_request import ReplaceDataPermissionUserGranularityRowsRequestRows
 from ._submit_embodied_operator_task_request import SubmitEmbodiedOperatorTaskRequestInput
 from ._submit_embodied_operator_task_request import SubmitEmbodiedOperatorTaskRequestParameters
 from ._update_dashboard_response_body import UpdateDashboardResponseBodyDashboard
+from ._upsert_data_permission_granularity_rows_request import UpsertDataPermissionGranularityRowsRequestRows
 
 __all__ = [
+    BatchSaveDataPermissionCustomerIdentitiesRequest,
+    BatchSaveDataPermissionCustomerIdentitiesShrinkRequest,
+    BatchSaveDataPermissionCustomerIdentitiesResponseBody,
+    BatchSaveDataPermissionCustomerIdentitiesResponse,
     CancelAgentSessionRequest,
     CancelAgentSessionShrinkRequest,
     CancelAgentSessionResponseBody,
@@ -202,6 +239,10 @@ __all__ = [
     DeleteDashboardRequest,
     DeleteDashboardResponseBody,
     DeleteDashboardResponse,
+    DeleteDataPermissionGranularityRowsRequest,
+    DeleteDataPermissionGranularityRowsShrinkRequest,
+    DeleteDataPermissionGranularityRowsResponseBody,
+    DeleteDataPermissionGranularityRowsResponse,
     DeleteSkillRequest,
     DeleteSkillResponseBody,
     DeleteSkillResponse,
@@ -254,6 +295,12 @@ __all__ = [
     ListDashboardsRequest,
     ListDashboardsResponseBody,
     ListDashboardsResponse,
+    ListDataPermissionCustomerIdentitiesRequest,
+    ListDataPermissionCustomerIdentitiesResponseBody,
+    ListDataPermissionCustomerIdentitiesResponse,
+    ListDataPermissionGranularityRowsRequest,
+    ListDataPermissionGranularityRowsResponseBody,
+    ListDataPermissionGranularityRowsResponse,
     ListEmbodiedOperatorTasksRequest,
     ListEmbodiedOperatorTasksResponseBody,
     ListEmbodiedOperatorTasksResponse,
@@ -274,6 +321,10 @@ __all__ = [
     PublishDashboardVersionRequest,
     PublishDashboardVersionResponseBody,
     PublishDashboardVersionResponse,
+    ReplaceDataPermissionUserGranularityRowsRequest,
+    ReplaceDataPermissionUserGranularityRowsShrinkRequest,
+    ReplaceDataPermissionUserGranularityRowsResponseBody,
+    ReplaceDataPermissionUserGranularityRowsResponse,
     ReplyAgentSessionRequest,
     ReplyAgentSessionShrinkRequest,
     ReplyAgentSessionResponseBody,
@@ -301,8 +352,15 @@ __all__ = [
     UpdateSkillRequest,
     UpdateSkillResponseBody,
     UpdateSkillResponse,
+    UpsertDataPermissionGranularityRowsRequest,
+    UpsertDataPermissionGranularityRowsShrinkRequest,
+    UpsertDataPermissionGranularityRowsResponseBody,
+    UpsertDataPermissionGranularityRowsResponse,
+    BatchSaveDataPermissionCustomerIdentitiesRequestBindings,
+    BatchSaveDataPermissionCustomerIdentitiesResponseBodySyncResult,
     CreateDashboardResponseBodyDashboard,
     CreateTransitUploadPolicyResponseBodyPolicyInfo,
+    DeleteDataPermissionGranularityRowsRequestRows,
     ExecuteDashboardQueriesResponseBodyExecutions,
     GetDashboardResponseBodyDashboard,
     GetDashboardResponseBodyQueries,
@@ -316,10 +374,18 @@ __all__ = [
     ListAgentSessionsResponseBodyJsonRpcResponse,
     ListDashboardVersionsResponseBodyVersions,
     ListDashboardsResponseBodyDashboards,
+    ListDataPermissionCustomerIdentitiesResponseBodyItemsUserSourceBindings,
+    ListDataPermissionCustomerIdentitiesResponseBodyItems,
+    ListDataPermissionCustomerIdentitiesResponseBodySummary,
+    ListDataPermissionGranularityRowsResponseBodyRowsMatchedPrincipals,
+    ListDataPermissionGranularityRowsResponseBodyRows,
+    ListDataPermissionGranularityRowsResponseBodySlots,
     ListEmbodiedOperatorTasksResponseBodyItems,
     ListModelsResponseBodyModelsCapabilities,
     ListModelsResponseBodyModels,
+    ReplaceDataPermissionUserGranularityRowsRequestRows,
     SubmitEmbodiedOperatorTaskRequestInput,
     SubmitEmbodiedOperatorTaskRequestParameters,
-    UpdateDashboardResponseBodyDashboard
+    UpdateDashboardResponseBodyDashboard,
+    UpsertDataPermissionGranularityRowsRequestRows
 ]
