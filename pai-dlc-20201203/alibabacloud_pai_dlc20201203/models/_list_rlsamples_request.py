@@ -11,15 +11,18 @@ class ListRLSamplesRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
         start_time: str = None,
+        trajectory_kind: str = None,
     ):
-        # The end time of the query window in UTC RFC 3339 format. Default value: the current time.
+        # The end time of the query window in UTC RFC 3339 format. Default value: now.
         self.end_time = end_time
-        # The page number, starting from 1. This parameter must be specified together with PageSize. If neither parameter is specified, the default values PageNumber=1 and PageSize=10 are used.
+        # The page number. Pages start from 1. This parameter must be specified together with PageSize. If neither is specified, the default values PageNumber=1 and PageSize=10 are used.
         self.page_number = page_number
-        # The number of entries per page. Maximum value: 1000. This parameter must be specified together with PageNumber. If neither parameter is specified, the default value 10 is used.
+        # The number of entries per page. Maximum value: 1000. This parameter must be specified together with PageNumber. If neither is specified, the default value 10 is used.
         self.page_size = page_size
-        # The start time of the query window in UTC RFC 3339 format. Default value: 7 days before the end time.
+        # The start time of the query window in UTC RFC 3339 format. Default value: EndTime-7d.
         self.start_time = start_time
+        # 取值区分大小写。train 选择训练采样轨迹，eval 选择评估轨迹。省略或留空时返回两类轨迹。
+        self.trajectory_kind = trajectory_kind
 
     def validate(self):
         pass
@@ -41,6 +44,9 @@ class ListRLSamplesRequest(DaraModel):
         if self.start_time is not None:
             result['StartTime'] = self.start_time
 
+        if self.trajectory_kind is not None:
+            result['TrajectoryKind'] = self.trajectory_kind
+
         return result
 
     def from_map(self, m: dict = None):
@@ -56,6 +62,9 @@ class ListRLSamplesRequest(DaraModel):
 
         if m.get('StartTime') is not None:
             self.start_time = m.get('StartTime')
+
+        if m.get('TrajectoryKind') is not None:
+            self.trajectory_kind = m.get('TrajectoryKind')
 
         return self
 

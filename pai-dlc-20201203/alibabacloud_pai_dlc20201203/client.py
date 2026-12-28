@@ -2497,6 +2497,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.trajectory_kind):
+            query['TrajectoryKind'] = request.trajectory_kind
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -2530,6 +2532,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.trajectory_kind):
+            query['TrajectoryKind'] = request.trajectory_kind
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -4045,6 +4049,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.trajectory_kind):
+            query['TrajectoryKind'] = request.trajectory_kind
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -4082,6 +4088,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.start_time):
             query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.trajectory_kind):
+            query['TrajectoryKind'] = request.trajectory_kind
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -4607,6 +4615,86 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_tensorboards_with_options_async(request, headers, runtime)
+
+    def restart_job_with_options(
+        self,
+        request: main_models.RestartJobRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RestartJobResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.job_id):
+            body['JobId'] = request.job_id
+        if not DaraCore.is_null(request.reason):
+            body['Reason'] = request.reason
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RestartJob',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/restart',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RestartJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def restart_job_with_options_async(
+        self,
+        request: main_models.RestartJobRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RestartJobResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.job_id):
+            body['JobId'] = request.job_id
+        if not DaraCore.is_null(request.reason):
+            body['Reason'] = request.reason
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RestartJob',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/restart',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RestartJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def restart_job(
+        self,
+        request: main_models.RestartJobRequest,
+    ) -> main_models.RestartJobResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.restart_job_with_options(request, headers, runtime)
+
+    async def restart_job_async(
+        self,
+        request: main_models.RestartJobRequest,
+    ) -> main_models.RestartJobResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.restart_job_with_options_async(request, headers, runtime)
 
     def set_job_template_default_version_with_options(
         self,

@@ -9,11 +9,16 @@ class TokenSettings(DaraModel):
         self,
         enable_cross_account_access: bool = None,
         enable_log_download_job: bool = None,
+        share_type: str = None,
     ):
-        # Specifies whether cross-account access through sharing links is allowed.
+        # Specifies whether to allow cross-account access by using a shared link.
         self.enable_cross_account_access = enable_cross_account_access
-        # Specifies whether task logs can be downloaded through sharing links.
+        # Specifies whether to allow downloading task logs by using a shared link.
         self.enable_log_download_job = enable_log_download_job
+        # Specifies the purpose of the token. This parameter takes effect only when TargetType is set to tensorboard. Valid values:
+        # - Share: Used to share TensorBoard task information. It allows querying TensorBoard task details but does not allow access to the TensorBoard page. This is the default value.
+        # - Access: Used to log on to and access the TensorBoard page. The token can be used for logon within 15 minutes after it is issued, and the access validity period is 24 hours after issuance.
+        self.share_type = share_type
 
     def validate(self):
         pass
@@ -29,6 +34,9 @@ class TokenSettings(DaraModel):
         if self.enable_log_download_job is not None:
             result['EnableLogDownloadJob'] = self.enable_log_download_job
 
+        if self.share_type is not None:
+            result['ShareType'] = self.share_type
+
         return result
 
     def from_map(self, m: dict = None):
@@ -38,6 +46,9 @@ class TokenSettings(DaraModel):
 
         if m.get('EnableLogDownloadJob') is not None:
             self.enable_log_download_job = m.get('EnableLogDownloadJob')
+
+        if m.get('ShareType') is not None:
+            self.share_type = m.get('ShareType')
 
         return self
 

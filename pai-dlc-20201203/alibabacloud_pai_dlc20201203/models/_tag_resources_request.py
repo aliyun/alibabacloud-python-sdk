@@ -19,7 +19,7 @@ class TagResourcesRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource IDs. You can specify up to 50 resource IDs.
+        # The IDs of the resources. You can specify up to 50 resource IDs.
         # 
         # This parameter is required.
         self.resource_id = resource_id
@@ -83,7 +83,7 @@ class TagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. The key can be up to 128 characters in length, cannot start with aliyun or acs:, and cannot contain http:// or https://.
+        # The tag key of the resource. The tag key can be up to 128 characters in length, and cannot start with aliyun or acs: or contain http:// or https://.
         self.key = key
         # The tag value.
         self.value = value

@@ -19,15 +19,15 @@ class ListRLSamplesResponseBody(DaraModel):
     ):
         # The job ID.
         self.job_id = job_id
-        # The effective page number. If pagination parameters are not specified, the default value 1 is used.
+        # The actual page number returned. If pagination parameters are not specified, the default value 1 is used.
         self.page_number = page_number
-        # The effective number of entries per page. If pagination parameters are not specified, the default value 10 is used.
+        # The actual number of entries per page returned. If pagination parameters are not specified, the default value 10 is used.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
         # The list of trajectories on the current page.
         self.samples = samples
-        # The total number of trajectories within the query window before pagination. If Truncated is true, this value is a lower bound rather than the exact total count.
+        # The total number of trajectories within the query window before pagination. If Truncated is true, this value represents a lower bound rather than the exact total.
         self.total_count = total_count
 
     def validate(self):

@@ -275,6 +275,9 @@ from ._list_signals_response import ListSignalsResponse
 from ._list_tensorboards_request import ListTensorboardsRequest
 from ._list_tensorboards_response_body import ListTensorboardsResponseBody
 from ._list_tensorboards_response import ListTensorboardsResponse
+from ._restart_job_request import RestartJobRequest
+from ._restart_job_response_body import RestartJobResponseBody
+from ._restart_job_response import RestartJobResponse
 from ._set_job_template_default_version_request import SetJobTemplateDefaultVersionRequest
 from ._set_job_template_default_version_response_body import SetJobTemplateDefaultVersionResponseBody
 from ._set_job_template_default_version_response import SetJobTemplateDefaultVersionResponse
@@ -615,6 +618,9 @@ __all__ = [
     ListTensorboardsRequest,
     ListTensorboardsResponseBody,
     ListTensorboardsResponse,
+    RestartJobRequest,
+    RestartJobResponseBody,
+    RestartJobResponse,
     SetJobTemplateDefaultVersionRequest,
     SetJobTemplateDefaultVersionResponseBody,
     SetJobTemplateDefaultVersionResponse,

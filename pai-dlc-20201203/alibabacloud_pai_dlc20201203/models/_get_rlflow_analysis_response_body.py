@@ -10,6 +10,7 @@ from darabonba.model import DaraModel
 class GetRLFlowAnalysisResponseBody(DaraModel):
     def __init__(
         self,
+        eval_only: bool = None,
         found: bool = None,
         funnel: List[main_models.RLFlowFunnelStage] = None,
         inflight_by_milestone: List[main_models.RLFlowMilestoneCount] = None,
@@ -26,15 +27,17 @@ class GetRLFlowAnalysisResponseBody(DaraModel):
         turns: main_models.RLFlowTurns = None,
         waste: main_models.RLFlowWaste = None,
     ):
-        # Indicates whether trajectory data exists within the query window.
+        # Indicates whether the result uses the evaluation process. If TrajectoryKind is set to eval, this parameter is true even if no matching trajectories are found. If TrajectoryKind is omitted or left empty, this parameter is true only when the query window contains only evaluation trajectories.
+        self.eval_only = eval_only
+        # Indicates whether trajectory data exists within the window.
         self.found = found
-        # The 6-level funnel: traj → dispatch → run → push → selected → trained.
+        # The trajectory flow funnel with six levels: traj, dispatch, run, push, selected, and trained.
         self.funnel = funnel
         # The count of in-flight trajectories by milestone, sorted by Count in descending order.
         self.inflight_by_milestone = inflight_by_milestone
         # The job ID.
         self.job_id = job_id
-        # The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 or 1.
+        # The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 and 1.
         self.mega_step_offset = mega_step_offset
         # The server observation time in milliseconds, calculated as min(EndTime, now). This is the baseline for calculating in-flight idle time.
         self.now_ms = now_ms
@@ -42,17 +45,17 @@ class GetRLFlowAnalysisResponseBody(DaraModel):
         self.request_id = request_id
         # The Sankey diagram.
         self.sankey = sankey
-        # The time source of steps. A value of progress indicates that the time is extracted from the step markers in the task logs. A value of trace indicates that the time is grouped by global_step in the trace. An empty value indicates that no step data is available.
+        # The time source for steps. A value of progress indicates that the time is obtained from the step markers in the node logs. A value of trace indicates that the time is aligned with the global_step in the trace. An empty value indicates that no step data is available.
         self.step_source = step_source
         # The step production-consumption view.
         self.steps = steps
-        # The top 100 in-flight stuck points, sorted by IdleSec in descending order.
+        # The top 100 in-flight bottlenecks sorted by IdleSec in descending order.
         self.stuck = stuck
         # The total statistics.
         self.totals = totals
-        # The percentile statistics for the duration in seconds of 8 stages.
+        # The percentile statistics for the duration in seconds of eight stages.
         self.transitions = transitions
-        # The distribution of generation turns.
+        # The generation turn distribution.
         self.turns = turns
         # The oversampling waste.
         self.waste = waste
@@ -92,6 +95,9 @@ class GetRLFlowAnalysisResponseBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.eval_only is not None:
+            result['EvalOnly'] = self.eval_only
+
         if self.found is not None:
             result['Found'] = self.found
 
@@ -151,6 +157,9 @@ class GetRLFlowAnalysisResponseBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('EvalOnly') is not None:
+            self.eval_only = m.get('EvalOnly')
+
         if m.get('Found') is not None:
             self.found = m.get('Found')
 

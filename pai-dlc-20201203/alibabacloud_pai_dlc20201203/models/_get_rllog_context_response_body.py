@@ -17,17 +17,17 @@ class GetRLLogContextResponseBody(DaraModel):
         request_id: str = None,
         truncated: bool = None,
     ):
-        # The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor line, and Lines contains all lines in the window.
+        # The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor line, in which case Lines contains all lines in the window.
         self.anchor_index = anchor_index
         # The job ID.
         self.job_id = job_id
-        # The context log lines in ascending order of time.
+        # The context lines in ascending order of time.
         self.lines = lines
-        # The log location mode, which can be agent_collect_time for the exact path or raw_time_cluster for the fallback path.
+        # The log location method, which can be agent_collect_time for the exact path or raw_time_cluster for the fallback path.
         self.mode = mode
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the number of raw lines in the fallback path reaches the upper limit of 5,000.
+        # Specifies whether the number of original lines in the fallback path has reached the upper limit of 5,000.
         self.truncated = truncated
 
     def validate(self):

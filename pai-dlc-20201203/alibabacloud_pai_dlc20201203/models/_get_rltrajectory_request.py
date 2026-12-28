@@ -12,7 +12,7 @@ class GetRLTrajectoryRequest(DaraModel):
         sample_index: str = None,
         start_time: str = None,
     ):
-        # The end time of the query window in UTC RFC 3339 format. Default value: now.
+        # The end time of the query window in UTC RFC 3339 format. Default value: the current time.
         self.end_time = end_time
         # The sample UID.
         # 
@@ -22,7 +22,7 @@ class GetRLTrajectoryRequest(DaraModel):
         # 
         # This parameter is required.
         self.sample_index = sample_index
-        # The start time of the query window in UTC RFC 3339 format. Default value: EndTime-7d.
+        # The start time of the query window in UTC RFC 3339 format. Default value: 7 days before the end time.
         self.start_time = start_time
 
     def validate(self):

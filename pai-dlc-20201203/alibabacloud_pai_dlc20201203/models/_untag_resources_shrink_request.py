@@ -12,15 +12,15 @@ class UntagResourcesShrinkRequest(DaraModel):
         resource_type: str = None,
         tag_key_shrink: str = None,
     ):
-        # Specifies whether to disassociate all tags from the instance. Valid values:
+        # Specifies whether to remove all tags from the instance. Valid values:
         # 
-        # - true: Disassociates all tags from the instance.
+        # - true: Removes all tags from the instance.
         # 
-        # - false: Does not disassociate all tags from the instance.
+        # - false: Does not remove all tags from the instance.
         # 
         # Default value: false.
         self.all = all
-        # The resource IDs. A maximum of 50 items are supported.
+        # The IDs of the resources. A maximum of 50 sub-items are supported.
         # 
         # This parameter is required.
         self.resource_id_shrink = resource_id_shrink
@@ -28,7 +28,7 @@ class UntagResourcesShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tag keys. A maximum of 20 items are supported.
+        # The tag keys. A maximum of 20 sub-items are supported.
         self.tag_key_shrink = tag_key_shrink
 
     def validate(self):

@@ -1,3 +1,10 @@
+2026-12-28 Version: 1.15.0
+- Support API RestartJob.
+- Update API GetRLFlowAnalysis: add request parameters TrajectoryKind.
+- Update API GetRLFlowAnalysis: add response parameters Body.EvalOnly.
+- Update API ListRLSamples: add request parameters TrajectoryKind.
+
+
 2026-12-26 Version: 1.14.6
 - Update API GetJob: add response parameters Body.RunningDuration.
 

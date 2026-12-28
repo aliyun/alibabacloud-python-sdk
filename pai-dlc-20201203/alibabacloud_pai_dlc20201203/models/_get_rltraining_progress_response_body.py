@@ -36,11 +36,11 @@ class GetRLTrainingProgressResponseBody(DaraModel):
         self.config = config
         # The readiness of the eval buffer (tag=-1).
         self.eval = eval
-        # The fatal errors. Up to 5 errors are included, and sandbox business noise is excluded.
+        # The fatal errors. A maximum of 5 errors are returned, and sandbox business noise is excluded.
         self.fatal = fatal
-        # Indicates whether master-0 has logs within the window. If the value is false, other fields use default values.
+        # Indicates whether master-0 has logs within the query window. If the value is false, other fields use default values.
         self.found = found
-        # Indicates whether no fatal errors are found. If Fatal is empty, the value is true.
+        # Indicates whether no fatal errors are found. The value is true if the Fatal field is empty.
         self.health_ok = health_ok
         # The job ID.
         self.job_id = job_id
@@ -54,19 +54,19 @@ class GetRLTrainingProgressResponseBody(DaraModel):
         self.request_id = request_id
         # The rollout throughput.
         self.rollout = rollout
-        # The current server time in UNIX seconds, used by the frontend to calculate the time since the last log.
+        # The current server time in UNIX seconds, used by the frontend to calculate the time elapsed since the last log.
         self.server_now = server_now
-        # The soft alerts for slow inference. Up to 20 details are included.
+        # The soft alerts for slow inference. A maximum of 20 details are returned.
         self.slow = slow
         # The phase pipeline.
         self.stages = stages
-        # The step progress. Pace is calculated based on the difference between two adjacent step markers. ETA = (Total - Current) × Pace.
+        # The step progress. Pace is calculated by the difference between two adjacent step markers. ETA = (Total - Current) × Pace.
         self.step = step
         # The latest generation throughput in tokens per second.
         self.throughput = throughput
         # The training mode. Valid values: disagg (decoupled training and inference), colocate (co-located training and inference), or an empty string (unrecognized).
         self.train_mode = train_mode
-        # The internal status of the trainer, such as mini-batch, micro-batch, or parameter synchronization.
+        # The internal status of the trainer, including mini-batch, micro-batch, and parameter synchronization.
         self.trainer = trainer
 
     def validate(self):

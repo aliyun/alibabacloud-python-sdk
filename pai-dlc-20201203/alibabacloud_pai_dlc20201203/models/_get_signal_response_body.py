@@ -24,15 +24,15 @@ class GetSignalResponseBody(DaraModel):
     ):
         # The creation time.
         self.gmt_created = gmt_created
-        # The update time.
+        # The modification time.
         self.gmt_modified = gmt_modified
         # The job ID.
         self.job_id = job_id
-        # The **status description**, which includes a summary for each pod, such as the number of successful deliveries and the names of failed or pending pods.
+        # **Status description**, which includes a summary for each pod, such as the number of successful deliveries and the names of failed or pending pods.
         self.message = message
         # The list of pod names.
         self.pod_names = pod_names
-        # The **status reason code**, such as `Completed`, `SignalFailed`, or `StoppedByJobEnded`.
+        # **Status reason code**, such as `Completed`, `SignalFailed`, or `StoppedByJobEnded`.
         self.reason = reason
         # The request ID.
         self.request_id = request_id

@@ -20,15 +20,15 @@ class ListRLTrajectoriesResponseBody(DaraModel):
     ):
         # The job ID.
         self.job_id = job_id
-        # The effective page number. If pagination parameters are not specified, the default value 1 is used.
+        # The effective page number. If pagination parameters are not provided, the default value 1 is used.
         self.page_number = page_number
-        # The effective number of entries per page. If pagination parameters are not specified, the default value 10 is used.
+        # The effective number of entries per page. If pagination parameters are not provided, the default value 10 is used.
         self.page_size = page_size
         # The sample UID.
         self.prompt_uid = prompt_uid
         # The request ID.
         self.request_id = request_id
-        # The total number of trajectories under the UID before pagination. This is an exact value, unless Truncated is true, in which case it represents a lower bound.
+        # The total number of trajectories under the specified UID before pagination. This is an exact value and represents a lower bound only when Truncated is true.
         self.total_count = total_count
         # The list of trajectories on the current page, sorted in ascending order by SampleIndex.
         self.trajectories = trajectories

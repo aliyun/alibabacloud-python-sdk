@@ -20,17 +20,17 @@ class RLSample(DaraModel):
         self.latest_detail = latest_detail
         # The stage of the latest event.
         self.latest_stage = latest_stage
-        # The latest sample_status.
+        # The latest sample status.
         self.latest_status = latest_status
-        # The millisecond timestamp of the latest event.
+        # The timestamp of the latest event in milliseconds.
         self.latest_timestamp_ms = latest_timestamp_ms
         # The sample UID.
         self.prompt_uid = prompt_uid
-        # The trajectory ordinal number (numeric string).
+        # The trajectory index (numeric string).
         self.sample_index = sample_index
-        # The desired state. Valid values: trained (training completed) and empty string (in progress). The current frame does not perform oversampling, so discarded and cancelled do not occur.
+        # A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.
         self.terminal_state = terminal_state
-        # The number of trace rows for the trajectory, including B/C type allocations.
+        # The number of event records associated with the trajectory.
         self.trace_count = trace_count
 
     def validate(self):

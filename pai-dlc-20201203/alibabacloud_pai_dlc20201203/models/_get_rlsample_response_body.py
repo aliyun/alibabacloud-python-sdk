@@ -27,7 +27,7 @@ class GetRLSampleResponseBody(DaraModel):
         self.request_id = request_id
         # The trajectory index.
         self.sample_index = sample_index
-        # The total number of returned events.
+        # The number of returned events.
         self.total_count = total_count
 
     def validate(self):
