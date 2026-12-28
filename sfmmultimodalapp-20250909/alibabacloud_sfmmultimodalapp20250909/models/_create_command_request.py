@@ -177,8 +177,6 @@ class CreateCommandRequestToolParams(DaraModel):
 
         return self
 
-
-
 class CreateCommandRequestToolExamples(DaraModel):
     def __init__(
         self,

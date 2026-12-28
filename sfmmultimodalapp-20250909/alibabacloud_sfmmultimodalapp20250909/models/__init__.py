@@ -2,7 +2,13 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from ._model_config_function_calling_function_parameters_properties_value import ModelConfigFunctionCallingFunctionParametersPropertiesValue
+from ._app_info_list_model_config_function_calling_function_parameters_properties_value import AppInfoListModelConfigFunctionCallingFunctionParametersPropertiesValue
 from ._binding_config_agents_intent_few_shot_config_value import BindingConfigAgentsIntentFewShotConfigValue
+from ._create_audio_app_request import CreateAudioAppRequest
+from ._create_audio_app_shrink_request import CreateAudioAppShrinkRequest
+from ._create_audio_app_response_body import CreateAudioAppResponseBody
+from ._create_audio_app_response import CreateAudioAppResponse
 from ._create_command_request import CreateCommandRequest
 from ._create_command_shrink_request import CreateCommandShrinkRequest
 from ._create_command_response_body import CreateCommandResponseBody
@@ -94,6 +100,10 @@ from ._query_select_options_response import QuerySelectOptionsResponse
 from ._query_user_profile_request import QueryUserProfileRequest
 from ._query_user_profile_response_body import QueryUserProfileResponseBody
 from ._query_user_profile_response import QueryUserProfileResponse
+from ._update_audio_app_and_binding_request import UpdateAudioAppAndBindingRequest
+from ._update_audio_app_and_binding_shrink_request import UpdateAudioAppAndBindingShrinkRequest
+from ._update_audio_app_and_binding_response_body import UpdateAudioAppAndBindingResponseBody
+from ._update_audio_app_and_binding_response import UpdateAudioAppAndBindingResponse
 from ._update_command_request import UpdateCommandRequest
 from ._update_command_shrink_request import UpdateCommandShrinkRequest
 from ._update_command_response_body import UpdateCommandResponseBody
@@ -130,6 +140,12 @@ from ._update_profile_request import UpdateProfileRequest
 from ._update_profile_shrink_request import UpdateProfileShrinkRequest
 from ._update_profile_response_body import UpdateProfileResponseBody
 from ._update_profile_response import UpdateProfileResponse
+from ._create_audio_app_request import CreateAudioAppRequestModelConfigFunctionCallingFunctionParameters
+from ._create_audio_app_request import CreateAudioAppRequestModelConfigFunctionCallingFunction
+from ._create_audio_app_request import CreateAudioAppRequestModelConfigFunctionCalling
+from ._create_audio_app_request import CreateAudioAppRequestModelConfigMcpServers
+from ._create_audio_app_request import CreateAudioAppRequestModelConfigUserPromptParams
+from ._create_audio_app_request import CreateAudioAppRequestModelConfig
 from ._create_command_request import CreateCommandRequestToolExamples
 from ._create_command_request import CreateCommandRequestToolParams
 from ._create_memory_response_body import CreateMemoryResponseBodyDataMemoryNodes
@@ -151,6 +167,12 @@ from ._describe_mm_app_response_body import DescribeMmAppResponseBodyBindingConf
 from ._describe_mm_app_response_body import DescribeMmAppResponseBodyBindingConfigRagConfig
 from ._describe_mm_app_response_body import DescribeMmAppResponseBodyBindingConfig
 from ._describe_mm_app_response_body import DescribeMmAppResponseBodyConversationConfig
+from ._describe_mm_app_response_body import DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters
+from ._describe_mm_app_response_body import DescribeMmAppResponseBodyModelConfigFunctionCallingFunction
+from ._describe_mm_app_response_body import DescribeMmAppResponseBodyModelConfigFunctionCalling
+from ._describe_mm_app_response_body import DescribeMmAppResponseBodyModelConfigMcpServers
+from ._describe_mm_app_response_body import DescribeMmAppResponseBodyModelConfigUserPromptParams
+from ._describe_mm_app_response_body import DescribeMmAppResponseBodyModelConfigUserQueryParams
 from ._describe_mm_app_response_body import DescribeMmAppResponseBodyModelConfig
 from ._device_page_response_body import DevicePageResponseBodyDeviceList
 from ._interrupt_for_arbitration_request import InterruptForArbitrationRequestInterrupt
@@ -160,6 +182,12 @@ from ._list_command_response_body import ListCommandResponseBodyToolInfoList
 from ._list_domain_response_body import ListDomainResponseBodyDomainInfoListToolList
 from ._list_domain_response_body import ListDomainResponseBodyDomainInfoList
 from ._list_mm_app_response_body import ListMmAppResponseBodyAppInfoListConversationConfig
+from ._list_mm_app_response_body import ListMmAppResponseBodyAppInfoListModelConfigFunctionCallingFunctionParameters
+from ._list_mm_app_response_body import ListMmAppResponseBodyAppInfoListModelConfigFunctionCallingFunction
+from ._list_mm_app_response_body import ListMmAppResponseBodyAppInfoListModelConfigFunctionCalling
+from ._list_mm_app_response_body import ListMmAppResponseBodyAppInfoListModelConfigMcpServers
+from ._list_mm_app_response_body import ListMmAppResponseBodyAppInfoListModelConfigUserPromptParams
+from ._list_mm_app_response_body import ListMmAppResponseBodyAppInfoListModelConfigUserQueryParams
 from ._list_mm_app_response_body import ListMmAppResponseBodyAppInfoListModelConfig
 from ._list_mm_app_response_body import ListMmAppResponseBodyAppInfoList
 from ._list_published_mm_app_response_body import ListPublishedMmAppResponseBodyPublishedVersionInfoList
@@ -177,6 +205,12 @@ from ._query_select_options_response_body import QuerySelectOptionsResponseBodyS
 from ._query_select_options_response_body import QuerySelectOptionsResponseBodySelectOptions
 from ._query_user_profile_response_body import QueryUserProfileResponseBodyDataAttributes
 from ._query_user_profile_response_body import QueryUserProfileResponseBodyData
+from ._update_audio_app_and_binding_request import UpdateAudioAppAndBindingRequestModelConfigFunctionCallingFunctionParameters
+from ._update_audio_app_and_binding_request import UpdateAudioAppAndBindingRequestModelConfigFunctionCallingFunction
+from ._update_audio_app_and_binding_request import UpdateAudioAppAndBindingRequestModelConfigFunctionCalling
+from ._update_audio_app_and_binding_request import UpdateAudioAppAndBindingRequestModelConfigMcpServers
+from ._update_audio_app_and_binding_request import UpdateAudioAppAndBindingRequestModelConfigUserPromptParams
+from ._update_audio_app_and_binding_request import UpdateAudioAppAndBindingRequestModelConfig
 from ._update_command_request import UpdateCommandRequestToolExamples
 from ._update_command_request import UpdateCommandRequestToolParams
 from ._update_memory_response_body import UpdateMemoryResponseBodyData
@@ -209,7 +243,13 @@ from ._update_profile_request import UpdateProfileRequestAttributesOperations
 from ._update_profile_response_body import UpdateProfileResponseBodyData
 
 __all__ = [
+    ModelConfigFunctionCallingFunctionParametersPropertiesValue,
+    AppInfoListModelConfigFunctionCallingFunctionParametersPropertiesValue,
     BindingConfigAgentsIntentFewShotConfigValue,
+    CreateAudioAppRequest,
+    CreateAudioAppShrinkRequest,
+    CreateAudioAppResponseBody,
+    CreateAudioAppResponse,
     CreateCommandRequest,
     CreateCommandShrinkRequest,
     CreateCommandResponseBody,
@@ -301,6 +341,10 @@ __all__ = [
     QueryUserProfileRequest,
     QueryUserProfileResponseBody,
     QueryUserProfileResponse,
+    UpdateAudioAppAndBindingRequest,
+    UpdateAudioAppAndBindingShrinkRequest,
+    UpdateAudioAppAndBindingResponseBody,
+    UpdateAudioAppAndBindingResponse,
     UpdateCommandRequest,
     UpdateCommandShrinkRequest,
     UpdateCommandResponseBody,
@@ -337,6 +381,12 @@ __all__ = [
     UpdateProfileShrinkRequest,
     UpdateProfileResponseBody,
     UpdateProfileResponse,
+    CreateAudioAppRequestModelConfigFunctionCallingFunctionParameters,
+    CreateAudioAppRequestModelConfigFunctionCallingFunction,
+    CreateAudioAppRequestModelConfigFunctionCalling,
+    CreateAudioAppRequestModelConfigMcpServers,
+    CreateAudioAppRequestModelConfigUserPromptParams,
+    CreateAudioAppRequestModelConfig,
     CreateCommandRequestToolExamples,
     CreateCommandRequestToolParams,
     CreateMemoryResponseBodyDataMemoryNodes,
@@ -358,6 +408,12 @@ __all__ = [
     DescribeMmAppResponseBodyBindingConfigRagConfig,
     DescribeMmAppResponseBodyBindingConfig,
     DescribeMmAppResponseBodyConversationConfig,
+    DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters,
+    DescribeMmAppResponseBodyModelConfigFunctionCallingFunction,
+    DescribeMmAppResponseBodyModelConfigFunctionCalling,
+    DescribeMmAppResponseBodyModelConfigMcpServers,
+    DescribeMmAppResponseBodyModelConfigUserPromptParams,
+    DescribeMmAppResponseBodyModelConfigUserQueryParams,
     DescribeMmAppResponseBodyModelConfig,
     DevicePageResponseBodyDeviceList,
     InterruptForArbitrationRequestInterrupt,
@@ -367,6 +423,12 @@ __all__ = [
     ListDomainResponseBodyDomainInfoListToolList,
     ListDomainResponseBodyDomainInfoList,
     ListMmAppResponseBodyAppInfoListConversationConfig,
+    ListMmAppResponseBodyAppInfoListModelConfigFunctionCallingFunctionParameters,
+    ListMmAppResponseBodyAppInfoListModelConfigFunctionCallingFunction,
+    ListMmAppResponseBodyAppInfoListModelConfigFunctionCalling,
+    ListMmAppResponseBodyAppInfoListModelConfigMcpServers,
+    ListMmAppResponseBodyAppInfoListModelConfigUserPromptParams,
+    ListMmAppResponseBodyAppInfoListModelConfigUserQueryParams,
     ListMmAppResponseBodyAppInfoListModelConfig,
     ListMmAppResponseBodyAppInfoList,
     ListPublishedMmAppResponseBodyPublishedVersionInfoList,
@@ -384,6 +446,12 @@ __all__ = [
     QuerySelectOptionsResponseBodySelectOptions,
     QueryUserProfileResponseBodyDataAttributes,
     QueryUserProfileResponseBodyData,
+    UpdateAudioAppAndBindingRequestModelConfigFunctionCallingFunctionParameters,
+    UpdateAudioAppAndBindingRequestModelConfigFunctionCallingFunction,
+    UpdateAudioAppAndBindingRequestModelConfigFunctionCalling,
+    UpdateAudioAppAndBindingRequestModelConfigMcpServers,
+    UpdateAudioAppAndBindingRequestModelConfigUserPromptParams,
+    UpdateAudioAppAndBindingRequestModelConfig,
     UpdateCommandRequestToolExamples,
     UpdateCommandRequestToolParams,
     UpdateMemoryResponseBodyData,

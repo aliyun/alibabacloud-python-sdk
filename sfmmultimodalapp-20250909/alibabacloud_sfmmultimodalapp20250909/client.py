@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_sfmmultimodalapp20250909 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'SfmMultiModalApp'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = ''
         self.check_config(config)
         self._endpoint = self.get_endpoint('sfmmultimodalapp', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -39,6 +43,96 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(endpoint_map) and not DaraCore.is_null(endpoint_map.get(region_id)):
             return endpoint_map.get(region_id)
         return Utils.get_endpoint_rules(product_id, region_id, endpoint_rule, network, suffix)
+
+    def create_audio_app_with_options(
+        self,
+        tmp_req: main_models.CreateAudioAppRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAudioAppResponse:
+        tmp_req.validate()
+        request = main_models.CreateAudioAppShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.model_config):
+            request.model_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.model_config, 'ModelConfig', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_name):
+            query['AppName'] = request.app_name
+        if not DaraCore.is_null(request.model_config_shrink):
+            query['ModelConfig'] = request.model_config_shrink
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAudioApp',
+            version = '2025-09-09',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAudioAppResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_audio_app_with_options_async(
+        self,
+        tmp_req: main_models.CreateAudioAppRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAudioAppResponse:
+        tmp_req.validate()
+        request = main_models.CreateAudioAppShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.model_config):
+            request.model_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.model_config, 'ModelConfig', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_name):
+            query['AppName'] = request.app_name
+        if not DaraCore.is_null(request.model_config_shrink):
+            query['ModelConfig'] = request.model_config_shrink
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAudioApp',
+            version = '2025-09-09',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAudioAppResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_audio_app(
+        self,
+        request: main_models.CreateAudioAppRequest,
+    ) -> main_models.CreateAudioAppResponse:
+        runtime = RuntimeOptions()
+        return self.create_audio_app_with_options(request, runtime)
+
+    async def create_audio_app_async(
+        self,
+        request: main_models.CreateAudioAppRequest,
+    ) -> main_models.CreateAudioAppResponse:
+        runtime = RuntimeOptions()
+        return await self.create_audio_app_with_options_async(request, runtime)
 
     def create_command_with_options(
         self,
@@ -959,6 +1053,8 @@ class Client(OpenApiClient):
             query['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -993,6 +1089,8 @@ class Client(OpenApiClient):
             query['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -2431,6 +2529,100 @@ class Client(OpenApiClient):
     ) -> main_models.QueryUserProfileResponse:
         runtime = RuntimeOptions()
         return await self.query_user_profile_with_options_async(request, runtime)
+
+    def update_audio_app_and_binding_with_options(
+        self,
+        tmp_req: main_models.UpdateAudioAppAndBindingRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAudioAppAndBindingResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAudioAppAndBindingShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.model_config):
+            request.model_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.model_config, 'ModelConfig', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_id):
+            query['AppId'] = request.app_id
+        if not DaraCore.is_null(request.app_name):
+            query['AppName'] = request.app_name
+        if not DaraCore.is_null(request.model_config_shrink):
+            query['ModelConfig'] = request.model_config_shrink
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAudioAppAndBinding',
+            version = '2025-09-09',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAudioAppAndBindingResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_audio_app_and_binding_with_options_async(
+        self,
+        tmp_req: main_models.UpdateAudioAppAndBindingRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAudioAppAndBindingResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAudioAppAndBindingShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.model_config):
+            request.model_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.model_config, 'ModelConfig', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_id):
+            query['AppId'] = request.app_id
+        if not DaraCore.is_null(request.app_name):
+            query['AppName'] = request.app_name
+        if not DaraCore.is_null(request.model_config_shrink):
+            query['ModelConfig'] = request.model_config_shrink
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAudioAppAndBinding',
+            version = '2025-09-09',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAudioAppAndBindingResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_audio_app_and_binding(
+        self,
+        request: main_models.UpdateAudioAppAndBindingRequest,
+    ) -> main_models.UpdateAudioAppAndBindingResponse:
+        runtime = RuntimeOptions()
+        return self.update_audio_app_and_binding_with_options(request, runtime)
+
+    async def update_audio_app_and_binding_async(
+        self,
+        request: main_models.UpdateAudioAppAndBindingRequest,
+    ) -> main_models.UpdateAudioAppAndBindingResponse:
+        runtime = RuntimeOptions()
+        return await self.update_audio_app_and_binding_with_options_async(request, runtime)
 
     def update_command_with_options(
         self,

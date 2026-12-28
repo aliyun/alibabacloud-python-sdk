@@ -1,3 +1,36 @@
+2026-12-28 Version: 1.7.0
+- Support API CreateAudioApp.
+- Support API UpdateAudioAppAndBinding.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.AudioModel.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.EnableIntentRecognize.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.EnableTransition.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.FunctionCalling.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.IntentOnlySwitch.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.Language.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.McpServers.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.OpenFunctionCalling.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.OpenMcp.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.SearchModel.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.SearchStrategy.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.UserPromptParams.
+- Update API DescribeMmApp: add response parameters Body.ModelConfig.UserQueryParams.
+- Update API DevicePage: add request parameters WorkspaceId.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.AudioModel.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.EnableIntentRecognize.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.EnableTransition.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.FunctionCalling.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.IntentOnlySwitch.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.Language.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.McpServers.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.OpenFunctionCalling.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.OpenMcp.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.OpenMemory.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.SearchModel.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.SearchStrategy.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.UserPromptParams.
+- Update API ListMmApp: add response parameters Body.AppInfoList.$.ModelConfig.UserQueryParams.
+
+
 2026-07-31 Version: 1.6.0
 - Support API ListVoice.
 - Support API QuerySelectOptions.

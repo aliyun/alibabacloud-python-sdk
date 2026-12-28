@@ -11,11 +11,13 @@ class DevicePageRequest(DaraModel):
         device_name: str = None,
         page_number: int = None,
         page_size: int = None,
+        workspace_id: str = None,
     ):
         self.app_id = app_id
         self.device_name = device_name
         self.page_number = page_number
         self.page_size = page_size
+        self.workspace_id = workspace_id
 
     def validate(self):
         pass
@@ -37,6 +39,9 @@ class DevicePageRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.workspace_id is not None:
+            result['WorkspaceId'] = self.workspace_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -52,6 +57,9 @@ class DevicePageRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('WorkspaceId') is not None:
+            self.workspace_id = m.get('WorkspaceId')
 
         return self
 
