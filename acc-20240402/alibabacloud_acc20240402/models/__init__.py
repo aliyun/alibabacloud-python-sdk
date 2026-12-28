@@ -16,6 +16,9 @@ from ._get_image_cache_response import GetImageCacheResponse
 from ._list_image_caches_request import ListImageCachesRequest
 from ._list_image_caches_response_body import ListImageCachesResponseBody
 from ._list_image_caches_response import ListImageCachesResponse
+from ._match_image_cache_request import MatchImageCacheRequest
+from ._match_image_cache_response_body import MatchImageCacheResponseBody
+from ._match_image_cache_response import MatchImageCacheResponse
 from ._create_image_cache_request import CreateImageCacheRequestAcrRegistryInfos
 from ._create_image_cache_request import CreateImageCacheRequestImageRegistryCredentials
 from ._create_image_cache_request import CreateImageCacheRequestNetworkConfigEipInstance
@@ -46,6 +49,9 @@ __all__ = [
     ListImageCachesRequest,
     ListImageCachesResponseBody,
     ListImageCachesResponse,
+    MatchImageCacheRequest,
+    MatchImageCacheResponseBody,
+    MatchImageCacheResponse,
     CreateImageCacheRequestAcrRegistryInfos,
     CreateImageCacheRequestImageRegistryCredentials,
     CreateImageCacheRequestNetworkConfigEipInstance,

@@ -1,3 +1,7 @@
+2026-12-28 Version: 2.1.0
+- Support API MatchImageCache.
+
+
 2026-12-11 Version: 2.0.4
 - Generated python 2024-04-02 for acc.
 

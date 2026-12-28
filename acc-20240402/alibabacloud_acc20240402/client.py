@@ -453,3 +453,81 @@ class Client(OpenApiClient):
     ) -> main_models.ListImageCachesResponse:
         runtime = RuntimeOptions()
         return await self.list_image_caches_with_options_async(request, runtime)
+
+    def match_image_cache_with_options(
+        self,
+        request: main_models.MatchImageCacheRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.MatchImageCacheResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.image):
+            query['Image'] = request.image
+        if not DaraCore.is_null(request.platform):
+            query['Platform'] = request.platform
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'MatchImageCache',
+            version = '2024-04-02',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.MatchImageCacheResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def match_image_cache_with_options_async(
+        self,
+        request: main_models.MatchImageCacheRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.MatchImageCacheResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.image):
+            query['Image'] = request.image
+        if not DaraCore.is_null(request.platform):
+            query['Platform'] = request.platform
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'MatchImageCache',
+            version = '2024-04-02',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.MatchImageCacheResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def match_image_cache(
+        self,
+        request: main_models.MatchImageCacheRequest,
+    ) -> main_models.MatchImageCacheResponse:
+        runtime = RuntimeOptions()
+        return self.match_image_cache_with_options(request, runtime)
+
+    async def match_image_cache_async(
+        self,
+        request: main_models.MatchImageCacheRequest,
+    ) -> main_models.MatchImageCacheResponse:
+        runtime = RuntimeOptions()
+        return await self.match_image_cache_with_options_async(request, runtime)
