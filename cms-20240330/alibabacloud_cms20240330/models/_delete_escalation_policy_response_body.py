@@ -12,7 +12,7 @@ class DeleteEscalationPolicyResponseBody(DaraModel):
     ):
         # Id of the request
         self.request_id = request_id
-        # The ID of the deleted escalation policy, which is the same as the `uuid` in the request.
+        # The ID of the deleted escalation policy, which is the same as the uuid in the request.
         self.uuid = uuid
 
     def validate(self):

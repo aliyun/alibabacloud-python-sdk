@@ -18,7 +18,7 @@ class ListIncidentEventsResponseBody(DaraModel):
     ):
         # The list of events associated with the incident.
         self.event_list = event_list
-        # The maximum number of records returned for the current request.
+        # The maximum number of records returned for this request.
         self.max_results = max_results
         # The pagination token.
         self.next_token = next_token

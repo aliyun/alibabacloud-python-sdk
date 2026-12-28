@@ -11,7 +11,10 @@ class UpdateEscalationPolicyRequest(DaraModel):
         body: main_models.IncidentEscalationPolicyForModify = None,
         workspace: str = None,
     ):
+        # The update configuration for the incident escalation policy. For field definitions, see `IncidentEscalationPolicyForModify`.
         self.body = body
+        # The name of the workspace to which the incident escalation policy to be updated belongs.
+        # 
         # This parameter is required.
         self.workspace = workspace
 

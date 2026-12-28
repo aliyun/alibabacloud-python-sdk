@@ -13,11 +13,11 @@ class CountAlertRulesByFieldsResponseBody(DaraModel):
         request_id: str = None,
         total_count: str = None,
     ):
-        # The key is the name of the field used for grouping.
+        # The key is the name of the group-by field.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # The total number of rules that meet the query conditions.
+        # The total number of rules that match the query conditions.
         self.total_count = total_count
 
     def validate(self):

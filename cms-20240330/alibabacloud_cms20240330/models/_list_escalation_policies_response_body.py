@@ -19,7 +19,7 @@ class ListEscalationPoliciesResponseBody(DaraModel):
         self.escalation_policy_list = escalation_policy_list
         # The maximum number of entries returned in the current request.
         self.max_results = max_results
-        # The pagination token used to retrieve the next page. To retrieve the next page, pass this value to the nextToken request parameter. Pagination ends when the token is empty. Even if the number of entries on the current page reaches the value of maxResults, the next page may still be empty.
+        # The pagination token used to query the next page. To query the next page, pass this value to the nextToken request parameter. If the token is empty, the pagination ends. Even if the number of entries on the current page reaches the value of maxResults, the next page may still be empty.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id

@@ -11,7 +11,7 @@ class EnableSiteMonitorResponseBody(DaraModel):
         data: main_models.EnableSiteMonitorResponseBodyData = None,
         request_id: str = None,
     ):
-        # The result of the start operation, including the number of site monitoring tasks updated in this operation.
+        # The result of the start operation, including the number of site monitoring tasks updated.
         self.data = data
         # Id of the request
         self.request_id = request_id

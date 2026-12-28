@@ -18,7 +18,7 @@ class ListEventMetaCacheKeysResponseBody(DaraModel):
         self.data = data
         # The maximum number of results returned per page by the server for the current request.
         self.max_results = max_results
-        # The pagination cursor used to query the next page. If a value is returned, pass this value as is in the nextToken parameter of the next request. If the cursor is empty, the pagination for the current query ends.
+        # The pagination cursor used to query the next page. If a value is present, pass it exactly as the nextToken in the next request. If the cursor is empty, pagination for the current query ends.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id

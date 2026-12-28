@@ -24,21 +24,21 @@ class CountAlertRulesByFieldsRequest(DaraModel):
         status: str = None,
         workspace: str = None,
     ):
-        # The business source, which is the monitoring type. The valid values are the same as the app codes in CloudMonitor 2.0.
+        # The business source (monitoring type). The valid values are the same as the app codes of CloudMonitor 2.0.
         self.biz_source = biz_source
         # Filters alert rules by data source type. For example, `ENTITY_DS` indicates an entity data source.
         self.datasource_type = datasource_type
         # The keyword contained in the display name of the rule.
         self.display_name_key_word = display_name_key_word
-        # Specifies whether the rule is enabled.
+        # The enabled status of the rule.
         self.enabled = enabled
         # The names of the fields used for aggregation. Valid values: status, level, workspace, enabled, and bizSource.
         self.field_list = field_list
-        # The filter condition for rule tags.
+        # The tag filter conditions for rules.
         self.label_filter = label_filter
         # The filter list for notification recipients.
         self.notification_filter = notification_filter
-        # Filters alert rules by the scope of monitored resources. A value of `true` includes only rules that monitor all resources. A value of `false` includes only rules that monitor specific resources, and you must also specify observeResourceInstanceId. If observeResourceInstanceId is specified, this parameter is processed as `false`.
+        # Filters alert rules by the scope of monitored resources. A value of `true` includes only rules that monitor all resources. A value of `false` includes only rules that monitor specified resources, and you must also specify `observeResourceInstanceId`. If `observeResourceInstanceId` is specified, this parameter is processed as `false`.
         self.observe_resource_global_scope = observe_resource_global_scope
         # Filters alert rules by resource instance ID. If specified, only rules that do not monitor all resources and include this ID in the monitored resource list are included in the statistics.
         self.observe_resource_instance_id = observe_resource_instance_id

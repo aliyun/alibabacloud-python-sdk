@@ -13,7 +13,7 @@ class SyncAlertRulesByGroupResponseBody(DaraModel):
         data: List[main_models.SyncAlertRulesByGroupResponseBodyData] = None,
         request_id: str = None,
     ):
-        # The list of alert rules that are created or updated in the current synchronization.
+        # The list of alert rules created or updated in this synchronization.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -70,7 +70,7 @@ class SyncAlertRulesByGroupResponseBodyData(DaraModel):
         self.enabled = enabled
         # The name of the group to which the alert rule belongs.
         self.group = group
-        # The severity level of the alert rule. For example, `WARNING` indicates a warning alert.
+        # The severity level of the alert rule. For example, `WARNING` indicates a warning.
         self.level = level
         # The status of the alert rule. The initial status of a newly created rule is `Ok`.
         self.status = status

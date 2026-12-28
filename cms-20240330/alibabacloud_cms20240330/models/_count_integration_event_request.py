@@ -9,6 +9,7 @@ class CountIntegrationEventRequest(DaraModel):
         self,
         workspace: str = None,
     ):
+        # The name of the workspace where the integration access policy resides.
         self.workspace = workspace
 
     def validate(self):

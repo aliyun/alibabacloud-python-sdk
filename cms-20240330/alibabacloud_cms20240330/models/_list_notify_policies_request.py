@@ -14,17 +14,20 @@ class ListNotifyPoliciesRequest(DaraModel):
         order_desc: str = None,
         workspace: str = None,
     ):
-        # The maximum number of entries to return for this request.
+        # The maximum number of entries to return for the request.
         self.max_results = max_results
-        # The keyword for fuzzy filtering by policy name.
+        # The keyword used to fuzzy filter policy names.
         self.name = name
-        # The pagination token. Leave this parameter empty for the first request. For subsequent requests, pass the nextToken value returned from the previous response.
+        # The pagination token. Leave this parameter empty for the first page. For subsequent pages, pass the nextToken value returned from the previous page.
         self.next_token = next_token
-        # The field by which to sort the results. Valid values: createTime, updateTime, and name.
+        # The field by which to sort the results. Valid values include createTime, updateTime, and name.
         self.order_by = order_by
-        # Specifies whether to sort the results in descending order. A value of true indicates descending order, and a value of false indicates ascending order.
+        # Specifies the sort order of the query results. Valid values:
+        # 
+        # - `asc`: Ascending order.
+        # - `desc`: Descending order.
         self.order_desc = order_desc
-        # The workspace ID, which is used to isolate notification policy resources across different business workspaces.
+        # The workspace ID, which is used to isolate notification policy resources for different business workspaces.
         # 
         # This parameter is required.
         self.workspace = workspace

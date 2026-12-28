@@ -1,3 +1,31 @@
+2026-12-28 Version: 10.19.0
+- Support API CreateEvaluationTask.
+- Support API CreateLicenseKey.
+- Support API CreateMission.
+- Support API DeleteEvaluationTask.
+- Support API DeleteLicenseKey.
+- Support API DescribeProductMeta.
+- Support API DescribeSecurityGroupForIntranetSynthetic.
+- Support API DescribeVpcForIntranetSynthetic.
+- Support API GetAddonMetrics.
+- Support API GetEvaluationTask.
+- Support API GetLicenseKey.
+- Support API ImportAlertRules.
+- Support API InitCmsAlertResources.
+- Support API ListAvailableRegionsForSynthetics.
+- Support API ListDigitalEmployees.
+- Support API ListEndpointConnectors.
+- Support API ListEvaluationTasks.
+- Support API ListIntegrationPolicyCollectorJobTargets.
+- Support API ListLicenseKeys.
+- Support API ListNotifyStrategies.
+- Support API ListSiteMonitors.
+- Support API ListTasks.
+- Support API UnapplyAlertRuleTemplate.
+- Support API UpdateAlertRuleTemplateArmsSync.
+- Support API UpdateEvaluationTask.
+
+
 2026-12-25 Version: 10.18.0
 - Support API CreateDigitalEmployee.
 - Support API CreateEscalationPolicy.

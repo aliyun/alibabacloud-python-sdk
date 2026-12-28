@@ -9,7 +9,7 @@ class MockSystemEventRequest(DaraModel):
         self,
         body: str = None,
     ):
-        # The system event to simulate, passed as a JSON object text. Specify non-empty strings for `product` (the product code), `name` (the system event name, such as `Instance:StateChange`), and `resourceId` (the associated resource identifier), and provide a non-null `content` (event details) based on the selected event. `regionId` specifies the region ID associated with the event, and `instanceName` specifies the name of the associated instance.
+        # The system event to simulate, passed as a JSON object string. Specify non-empty strings for `product` (the product code), `name` (the system event name, such as `Instance:StateChange`), and `resourceId` (the associated resource identifier). Provide a non-null `content` (the event details) based on the selected event. `regionId` specifies the ID of the region associated with the event, and `instanceName` specifies the name of the associated instance.
         self.body = body
 
     def validate(self):

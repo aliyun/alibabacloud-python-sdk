@@ -11,7 +11,9 @@ class DisableSiteMonitorResponseBody(DaraModel):
         data: main_models.DisableSiteMonitorResponseBodyData = None,
         request_id: str = None,
     ):
+        # The result of disabling the site monitoring task, including the number of task records updated by this operation.
         self.data = data
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -47,6 +49,7 @@ class DisableSiteMonitorResponseBodyData(DaraModel):
         self,
         count: int = None,
     ):
+        # The number of site monitoring task records updated by this disable operation.
         self.count = count
 
     def validate(self):

@@ -29,7 +29,7 @@ class UpdateAlertRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The alert check interval, in seconds.
+        # The alert check interval. Unit: seconds.
         self.interval = interval
         # The labels.
         self.labels = labels
@@ -41,9 +41,9 @@ class UpdateAlertRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.query = query
-        # The alert sending configuration. If you do not specify this parameter, only alert events are generated.
+        # The alert sending configuration. If not specified, only alert events are generated.
         self.send = send
-        # The partition key of the alert rule. When specified, it is used together with `alertRuleId` to locate the rule to be updated. Use the existing partition key of the rule.
+        # The partition key to which the alert rule belongs. When specified, it is used together with `alertRuleId` to locate the rule to be updated. Use the existing partition key of the rule.
         self.partition_key = partition_key
 
     def validate(self):

@@ -9,6 +9,7 @@ class DisableEscalationPolicyRequest(DaraModel):
         self,
         workspace: str = None,
     ):
+        # The name of the workspace where the upgrade policy is located.
         self.workspace = workspace
 
     def validate(self):

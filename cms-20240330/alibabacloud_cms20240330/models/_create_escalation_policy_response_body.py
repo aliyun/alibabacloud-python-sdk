@@ -10,7 +10,9 @@ class CreateEscalationPolicyResponseBody(DaraModel):
         request_id: str = None,
         uuid: str = None,
     ):
+        # Id of the request
         self.request_id = request_id
+        # The unique identifier of the newly created event escalation policy.
         self.uuid = uuid
 
     def validate(self):

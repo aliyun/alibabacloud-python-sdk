@@ -14,8 +14,11 @@ class DescribeNotificationTargetsResponseBody(DaraModel):
         targets: List[main_models.DescribeNotificationTargetsResponseBodyTargets] = None,
         total_count: int = None,
     ):
+        # Id of the request
         self.request_id = request_id
+        # The list of notification targets returned in this query. Each target includes an identifier, a display name, and a list of channels.
         self.targets = targets
+        # The number of notification targets returned in this request, which is equal to the number of elements in `targets`.
         self.total_count = total_count
 
     def validate(self):
@@ -65,8 +68,11 @@ class DescribeNotificationTargetsResponseBodyTargets(DaraModel):
         identifier: str = None,
         name: str = None,
     ):
+        # The list of notification channels returned in this query. If `channelType` is specified, only channels of that type are returned for each target.
         self.channels = channels
+        # The identifier of the notification target. You can use this value to specify the receiving target when sending notifications.
         self.identifier = identifier
+        # The display name of the notification target.
         self.name = name
 
     def validate(self):
@@ -116,8 +122,11 @@ class DescribeNotificationTargetsResponseBodyTargetsChannels(DaraModel):
         channel_type: str = None,
         verified: bool = None,
     ):
+        # The notification address of the channel. Email channels return email addresses, SMS and call channels return phone numbers, and webhook channels return webhook URLs.
         self.address = address
+        # The type of the channel. The valid values are the same as the enum values of the `channelType` request parameter.
         self.channel_type = channel_type
+        # Indicates whether the channel address is verified. This field is returned only for email, SMS, and call channels. A value of `true` indicates that the address is verified. A value of `false` indicates that the address is not verified.
         self.verified = verified
 
     def validate(self):

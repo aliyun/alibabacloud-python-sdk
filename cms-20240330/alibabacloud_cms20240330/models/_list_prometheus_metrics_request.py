@@ -13,15 +13,15 @@ class ListPrometheusMetricsRequest(DaraModel):
         resource_group_id: str = None,
         start_time: int = None,
     ):
-        # The language. Default value: zh. Valid values: zh, en.
+        # The locale. Default value: zh. Valid values: zh, en.
         self.aliyun_lang = aliyun_lang
-        # The end time, in seconds. Default value: the current time. Limit: endTime - startTime <= 10 minutes.
+        # The end time in seconds. Default value: the current time. Limit: endTime - startTime <= 10 minutes.
         self.end_time = end_time
         # The maximum number of records to return. Maximum value: 3000.
         self.max_results = max_results
         # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The start time, in seconds. Default value: 10 minutes before the end time.
+        # The start time in seconds. Default value: 10 minutes before the end time.
         self.start_time = start_time
 
     def validate(self):

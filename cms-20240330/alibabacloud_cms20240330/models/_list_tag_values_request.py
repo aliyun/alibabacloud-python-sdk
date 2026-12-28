@@ -13,7 +13,11 @@ class ListTagValuesRequest(DaraModel):
         next_token: str = None,
         resource_type: str = None,
     ):
-        # The tag category used for filtering. Valid values: all for all tags, custom for custom tags, and system for system tags. Default value: all.
+        # The tag category used for filtering. Valid values:
+        # - all: All tags.
+        # - custom: Custom tags.
+        # - system: System tags.
+        # Default value: all.
         self.category = category
         # The tag key for which to list values.
         # 
@@ -21,7 +25,7 @@ class ListTagValuesRequest(DaraModel):
         self.key = key
         # The maximum number of tag values to return per page. Valid values: 1 to 100. Default value: 20.
         self.max_results = max_results
-        # The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value returned in the previous response as is, and keep the resourceType, key, and category parameters unchanged.
+        # The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value from the previous response as is, and keep the resourceType, key, and category parameters unchanged.
         self.next_token = next_token
         # The resource type for which to query tag values, such as Workspace.
         # 

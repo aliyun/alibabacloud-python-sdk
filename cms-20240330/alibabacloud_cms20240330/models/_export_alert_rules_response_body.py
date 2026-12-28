@@ -12,7 +12,7 @@ class ExportAlertRulesResponseBody(DaraModel):
         data: List[Any] = None,
         request_id: str = None,
     ):
-        # The list of exported alert rules. Each element is a JSON object that represents a rule. If no rules are found, an empty array is returned.
+        # The list of exported alert rules. Each element is a JSON object of a rule. If no rules are matched, an empty array is returned.
         self.data = data
         # Id of the request
         self.request_id = request_id

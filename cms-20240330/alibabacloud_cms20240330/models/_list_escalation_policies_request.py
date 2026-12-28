@@ -16,22 +16,19 @@ class ListEscalationPoliciesRequest(DaraModel):
         uuid: str = None,
         workspace: str = None,
     ):
-        # The sort order. Valid values: asc (ascending order) and desc (descending order). If this parameter is omitted, the results are sorted in descending order.
+        # The sort order. Valid values: asc for ascending order and desc for descending order. If this parameter is not specified, the results are sorted in descending order.
         self.direction = direction
-        # Filters policies by enabling status. Valid values:
-        # - true: Enabled.
-        # - false: Disabled.
-        # If this parameter is omitted, policies are not filtered by enabling status.
+        # Filters the results by the enabling status of the policy. A value of true indicates that the policy is enabled, and a value of false indicates that the policy is disabled. If this parameter is not specified, the policies are not filtered by enabling status.
         self.enable = enable
-        # The maximum number of entries to return per request. Default value: 20. If you specify a non-positive number, the value is treated as 20. If you specify a number greater than 100, the value is treated as 100.
+        # The maximum number of policies to return per request. Default value: 20. If you specify a non-positive number, the value 20 is used. If you specify a number greater than 100, the value 100 is used.
         self.max_results = max_results
-        # Filters alert escalation policies by name using fuzzy match.
+        # Filters the alert escalation policies by name using fuzzy match.
         self.name = name
-        # The pagination token. You can omit this parameter in the first request. To retrieve the next page, pass the nextToken value returned in the previous response.
+        # The pagination token. You can leave this parameter empty for the first query. To query the next page, pass the nextToken value returned in the previous response.
         self.next_token = next_token
-        # The field by which to sort the results. Valid values: createTime (creation time), updateTime (update time), and enable (enabling status). If this parameter is omitted, the results are sorted by creation time.
+        # The field by which to sort the results. Valid values: createTime for creation time, updateTime for update time, and enable for enabling status. If this parameter is not specified, the results are sorted by creation time.
         self.order_by = order_by
-        # The ID of the alert escalation policy. Filters alert escalation policies by ID using exact match.
+        # The ID of the alert escalation policy. Filters the alert escalation policies by ID using exact match.
         self.uuid = uuid
         # The name of the workspace to query.
         self.workspace = workspace

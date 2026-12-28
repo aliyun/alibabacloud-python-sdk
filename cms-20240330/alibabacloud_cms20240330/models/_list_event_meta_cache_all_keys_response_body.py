@@ -13,7 +13,7 @@ class ListEventMetaCacheAllKeysResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The lists of keys grouped by field type.
+        # The keys grouped by field type.
         self.data = data
         # The actual maximum number of cache keys applied to each type in the current query.
         self.max_results = max_results

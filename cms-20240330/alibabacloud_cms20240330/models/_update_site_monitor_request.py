@@ -18,17 +18,17 @@ class UpdateSiteMonitorRequest(DaraModel):
         option: str = None,
         task_name: str = None,
     ):
-        # The target address to probe. Specify a URL, domain name, or IP address based on the probe protocol of the task.
+        # The target address to monitor. Specify a URL, domain name, or IP address based on the probing protocol of the task.
         self.address = address
-        # The custom probe schedule, which specifies the probe days of the week, start and end hours, and time zone.
+        # The custom probing schedule, which specifies the probing days of the week, start and end hours, and time zone.
         self.custom_schedule = custom_schedule
-        # The time interval between two consecutive probes. Values from 1 to 60 are interpreted in minutes, and values from 1000 to 60000 are interpreted in milliseconds. The available values in milliseconds are limited by account permissions and probe types.
+        # The time interval between two consecutive probes. Values from 1 to 60 are interpreted as minutes, and values from 1000 to 60000 are interpreted as milliseconds. Available values in milliseconds are subject to account permissions and probe types.
         self.interval = interval
-        # The unit of the probe interval. min indicates minutes, and ms indicates milliseconds. When you update interval, the server determines the actual unit based on its value.
+        # The unit of the probing interval. min indicates minutes, and ms indicates milliseconds. When updating interval, the server determines the actual unit based on its value.
         self.interval_unit = interval_unit
         # The list of detection points used to perform probes. Each item describes the city, carrier, and network type of a detection point.
         self.isp_cities = isp_cities
-        # The extended configuration for the probe protocol, passed as a JSON string. The supported configuration items vary based on the probe protocol of the task.
+        # The extended configuration corresponding to the probing protocol, passed as a JSON string. The supported configuration items vary depending on the probing protocol of the task.
         self.option = option
         # The updated name of the site monitoring task.
         self.task_name = task_name
@@ -111,7 +111,7 @@ class UpdateSiteMonitorRequestIspCities(DaraModel):
         self.city = city
         # The code of the carrier to which the detection point belongs. isp and city are used together to match detection points.
         self.isp = isp
-        # The network type of the detection point, such as IDC (data center), LASTMILE (home broadband), and MOBILE (mobile network). The available types depend on the detection point and task type.
+        # The network type of the detection point, such as IDC (data center), LASTMILE (last mile), and MOBILE (mobile network). Available types depend on the detection point and task type.
         self.type = type
 
     def validate(self):
@@ -154,13 +154,13 @@ class UpdateSiteMonitorRequestCustomSchedule(DaraModel):
         start_hour: int = None,
         time_zone: str = None,
     ):
-        # The list of day numbers of the week on which probes are executed.
+        # The list of day numbers of the week when probes are executed.
         self.days = days
-        # The end hour of the probe period, using the time zone specified by timeZone.
+        # The end hour of the probing period, using the time zone specified by timeZone.
         self.end_hour = end_hour
-        # The start hour of the probe period, using the time zone specified by timeZone.
+        # The start hour of the probing period, using the time zone specified by timeZone.
         self.start_hour = start_hour
-        # The time zone of the probe schedule, used to interpret startHour and endHour.
+        # The time zone of the probing schedule, used to interpret startHour and endHour.
         self.time_zone = time_zone
 
     def validate(self):

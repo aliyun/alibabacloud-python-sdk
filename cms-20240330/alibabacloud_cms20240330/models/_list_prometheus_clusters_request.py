@@ -20,7 +20,7 @@ class ListPrometheusClustersRequest(DaraModel):
         self.max_results = max_results
         # The query token.
         self.next_token = next_token
-        # The name of the instance. Partial matching is supported.
+        # The name of the instance. Partial match is supported.
         self.prometheus_cluster_name = prometheus_cluster_name
         # The ID of the resource group.
         self.resource_group_id = resource_group_id

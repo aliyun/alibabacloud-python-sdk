@@ -13,7 +13,7 @@ class GetSiteMonitorResponseBody(DaraModel):
         request_id: str = None,
         site_monitor: main_models.GetSiteMonitorResponseBodySiteMonitor = None,
     ):
-        # The unique identifier of the API request, which can be used to locate the call.
+        # The unique identifier of the API request. You can use it to trace the call.
         self.request_id = request_id
         # The details of the site monitoring task, including the probing configuration, scheduling settings, and task status.
         self.site_monitor = site_monitor
@@ -65,35 +65,35 @@ class GetSiteMonitorResponseBodySiteMonitor(DaraModel):
         task_type: str = None,
         vpc_config: main_models.GetSiteMonitorResponseBodySiteMonitorVpcConfig = None,
     ):
-        # The target address for task probing. HTTP(S) probing uses a URL, and PING probing uses a domain name or an IP address.
+        # The target address for task probing. HTTP(S) probes use URLs, and PING probes use domain names or IP addresses.
         self.address = address
-        # The type of detection points used by the task. For example, `PC` indicates PC-based detection.
+        # The type of detection points used by the task. For example, PC indicates PC-based detection.
         self.agent_group = agent_group
-        # The scheduling configuration for executing probing on specified days of the week and daily time periods.
+        # The scheduling configuration for executing probes on specified days of the week and daily time slots.
         self.custom_schedule = custom_schedule
-        # The probing interval value configured for the task. The `intervalUnit` parameter returns the unit marker.
+        # The probing interval value configured for the task. The intervalUnit field returns the unit marker.
         self.interval = interval
-        # The unit marker of the probing interval returned by the API operation. `min` indicates minutes, and `ms` indicates milliseconds.
+        # The unit marker of the probing interval returned by the API. min indicates minutes, and ms indicates milliseconds.
         self.interval_unit = interval_unit
         # The list of detection points used by the task, including the city, carrier, and node type of each detection point.
         self.isp_cities = isp_cities
         # The extended probing configuration of the task, returned as a JSON string. The configuration items vary depending on the task type.
         self.option = option
-        # The region of the resource.
+        # The resource region.
         self.region_id = region_id
         # The resource group ID.
         self.resource_group_id = resource_group_id
         # The resource tags.
         self.tags = tags
-        # The returned ID of the site monitoring task, which corresponds to the `taskId` in the request path.
+        # The returned ID of the site monitoring task, which corresponds to the taskId in the request path.
         self.task_id = task_id
         # The name of the site monitoring task.
         self.task_name = task_name
-        # The status code of the site monitoring task. For example, `1` indicates that the task is enabled.
+        # The status code of the site monitoring task. For example, 1 indicates that the task is enabled.
         self.task_state = task_state
-        # The probing type of the site monitoring task. For example, `PING` indicates Ping probing.
+        # The probe type of the site monitoring task. For example, PING indicates a Ping probe.
         self.task_type = task_type
-        # The internal network probing configuration in a VPC, including the VPC, vSwitch, security group, and region.
+        # The internal network probing configuration for the VPC, including the VPC, vSwitch, security group, and region.
         self.vpc_config = vpc_config
 
     def validate(self):
@@ -332,7 +332,7 @@ class GetSiteMonitorResponseBodySiteMonitorIspCities(DaraModel):
         self.isp = isp
         # The name of the carrier to which the detection point belongs.
         self.isp_name = isp_name
-        # The node type of the detection point. For example, `IDC` indicates a data center detection node.
+        # The node type of the detection point. For example, IDC indicates a data center detection node.
         self.type = type
 
     def validate(self):
@@ -387,11 +387,11 @@ class GetSiteMonitorResponseBodySiteMonitorCustomSchedule(DaraModel):
         start_hour: int = None,
         time_zone: str = None,
     ):
-        # The list of day numbers of the week when probing is executed.
+        # The list of day numbers in a week when probes are executed.
         self.days = days
-        # The end hour of the daily probing period, interpreted in the time zone specified by `timeZone`.
+        # The end hour of the daily probing period, interpreted in the time zone specified by timeZone.
         self.end_hour = end_hour
-        # The start hour of the daily probing period, interpreted in the time zone specified by `timeZone`.
+        # The start hour of the daily probing period, interpreted in the time zone specified by timeZone.
         self.start_hour = start_hour
         # The time zone used for the daily probing period.
         self.time_zone = time_zone

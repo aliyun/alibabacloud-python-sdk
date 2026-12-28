@@ -11,9 +11,9 @@ class ListMissionsRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The name of the digital employee. If you specify a non-empty value, missions are exactly filtered by this name. If you omit this parameter or specify an empty string, missions are not filtered by digital employee.
+        # The name of the digital employee. If you specify a non-empty value, missions are filtered by exact match of the name. If you omit this parameter or specify an empty string, missions are not filtered by digital employee.
         self.digital_employee_name = digital_employee_name
-        # The maximum number of missions to return per page. Valid values: 1 to 100. Default value: 20.
+        # The maximum number of missions to return per page. Minimum value: 1. Maximum value: 100. Default value: 20.
         self.max_results = max_results
         # The pagination cursor. You can omit this parameter for the first query. To query the next page, pass the nextToken value from the previous response as is.
         self.next_token = next_token

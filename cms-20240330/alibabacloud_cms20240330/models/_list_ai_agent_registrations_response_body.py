@@ -16,15 +16,15 @@ class ListAiAgentRegistrationsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of enabled AI Agent registration records returned on the current page.
+        # The list of enabled AI agent registration records returned on the current page.
         self.agent_list = agent_list
         # The actual maximum number of records returned per page used by the server.
         self.max_results = max_results
-        # The pagination token used to query the next page. If a non-empty value is returned, pass it as is to the nextToken parameter in the next request. An empty string indicates that no more pages are available.
+        # The pagination token used to query the next page. If a non-empty value is returned, pass it as is to the `nextToken` parameter in the next request. An empty string indicates that no more pages are available.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
-        # The total number of registration records that meet the query conditions, returned in the first query. Subsequent pages return -1. You can use the total count returned on the first page.
+        # The total number of registration records that meet the query conditions, returned in the first query. Subsequent pages return `-1`. You can use the total count returned on the first page.
         self.total_count = total_count
 
     def validate(self):
@@ -91,21 +91,21 @@ class ListAiAgentRegistrationsResponseBodyAgentList(DaraModel):
         status: str = None,
         uuid: str = None,
     ):
-        # The primary feature description of the AI Agent.
+        # The main feature description of the AI agent.
         self.description = description
-        # The English feature description of the AI Agent.
+        # The English feature description of the AI agent.
         self.description_en = description_en
-        # The primary display name of the AI Agent.
+        # The primary display name of the AI agent.
         self.name = name
-        # The English display name of the AI Agent.
+        # The English display name of the AI agent.
         self.name_en = name_en
-        # The maximum rate for delivering events to the AI Agent, in events per minute.
+        # The maximum rate for delivering events to the AI agent, in events per minute.
         self.rate_limit_per_min = rate_limit_per_min
-        # The source of the AI Agent registration record. SYSTEM indicates a system-level registration.
+        # The source of the AI agent registration record. `SYSTEM` indicates a system-level registration.
         self.source = source
-        # The registration status of the AI Agent. ACTIVE indicates that the AI Agent is enabled.
+        # The registration status of the AI agent. `ACTIVE` indicates that the AI agent is enabled.
         self.status = status
-        # The unique identifier of the AI Agent.
+        # The unique identifier of the AI agent.
         self.uuid = uuid
 
     def validate(self):

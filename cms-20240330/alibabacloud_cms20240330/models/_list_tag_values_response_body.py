@@ -15,7 +15,7 @@ class ListTagValuesResponseBody(DaraModel):
     ):
         # The maximum number of tag values returned per page in this query.
         self.max_results = max_results
-        # The pagination token for the next page. To query the next page, pass this value as is to the nextToken parameter in the request. If no next page exists, the value is an empty string.
+        # The pagination token for the next page. To query the next page, pass this value as the nextToken parameter in the request. If no next page exists, the value is an empty string.
         self.next_token = next_token
         # The list of tag values returned on the current page. Each element corresponds to a value of the queried tag key.
         self.values = values

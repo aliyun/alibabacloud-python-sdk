@@ -16,9 +16,9 @@ class CreateThreadRequest(DaraModel):
     ):
         # The attribute content.
         self.attributes = attributes
-        # The session title.
+        # The title of the session.
         self.title = title
-        # The session properties.
+        # The session attributes.
         self.variables = variables
 
     def validate(self):
@@ -61,9 +61,9 @@ class CreateThreadRequestVariables(DaraModel):
         project: str = None,
         workspace: str = None,
     ):
-        # The Simple Log Service project name.
+        # The name of the Simple Log Service project.
         self.project = project
-        # The workspace name.
+        # The name of the workspace.
         self.workspace = workspace
 
     def validate(self):

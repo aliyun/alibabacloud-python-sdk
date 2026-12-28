@@ -11,9 +11,9 @@ class GetAddonAlertTemplatesRequest(DaraModel):
         aliyun_lang: str = None,
         environment_type: str = None,
     ):
-        # The add-on version.
+        # The version of the add-on.
         self.addon_version = addon_version
-        # The language. Valid values: zh, en. Default value: zh.
+        # The language. Default value: zh. Valid values: zh, en.
         self.aliyun_lang = aliyun_lang
         # The environment.
         self.environment_type = environment_type

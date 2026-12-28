@@ -10,7 +10,7 @@ class ProxyApiForMemberAccountResponseBody(DaraModel):
         data: str = None,
         request_id: str = None,
     ):
-        # The response content of the proxied API, returned as a JSON string. Exceptions captured during proxy execution are also serialized into this field.
+        # The response content of the proxied API, returned as a JSON string. Exceptions caught during proxy execution are also serialized into this field.
         self.data = data
         # Id of the request
         self.request_id = request_id

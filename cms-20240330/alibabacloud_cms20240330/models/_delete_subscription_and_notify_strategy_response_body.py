@@ -15,7 +15,7 @@ class DeleteSubscriptionAndNotifyStrategyResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the deletion operation is successful. A value of `true` indicates success, and a value of `false` indicates failure.
         self.success = success
-        # The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the uuid request parameter.
+        # The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the `uuid` request parameter.
         self.uuid = uuid
 
     def validate(self):

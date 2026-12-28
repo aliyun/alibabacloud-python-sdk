@@ -16,15 +16,15 @@ class ListMissionsResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The maximum number of results returned per page in this query.
+        # The maximum number of items returned per page in this query.
         self.max_results = max_results
         # The list of missions returned on the current page.
         self.missions = missions
-        # The pagination cursor for the next page. If more results are available, pass this value as is to the nextToken parameter in the next request. If no more results are available, an empty string is returned.
+        # The pagination cursor for the next page. If more results are available, pass this value as the nextToken parameter in the next request. If no more results are available, an empty string is returned.
         self.next_token = next_token
-        # The request ID. You can use this ID to locate and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate and troubleshoot call issues.
         self.request_id = request_id
-        # The total number of missions that meet the filter conditions and are visible to the caller across all pages.
+        # The total number of missions that meet the filter conditions and are visible to the caller, including all pages.
         self.total = total
 
     def validate(self):
@@ -91,7 +91,7 @@ class ListMissionsResponseBodyMissions(DaraModel):
         update_time: str = None,
         variables: Dict[str, Any] = None,
     ):
-        # The creation time of the mission in ISO 8601 format.
+        # The time when the mission was created. The time is in the ISO 8601 format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.create_time = create_time
@@ -99,17 +99,17 @@ class ListMissionsResponseBodyMissions(DaraModel):
         self.digital_employee_name = digital_employee_name
         # The display name of the mission.
         self.display_name = display_name
-        # The enabled status of the mission. A value of true indicates that the mission is enabled, and a value of false indicates that the mission is disabled.
+        # Indicates whether the mission is enabled. A value of true indicates that the mission is enabled. A value of false indicates that the mission is disabled.
         self.enabled = enabled
         # The resource name of the mission.
         self.name = name
-        # The notification policy of the mission, including the region, workspace, and human-in-the-loop (HIL) instant messaging notification channels.
+        # The notification policy of the mission, which includes the region, workspace, and human-in-the-loop (HIL) instant messaging notification channels.
         self.notification_policy = notification_policy
-        # The last updated time of the mission in ISO 8601 format.
+        # The time when the mission was last updated. The time is in the ISO 8601 format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.update_time = update_time
-        # The runtime variables of the mission. The variables are returned as an object consisting of variable names and string values.
+        # The runtime variables of the mission, returned as an object consisting of variable names and string values.
         self.variables = variables
 
     def validate(self):
@@ -185,9 +185,9 @@ class ListMissionsResponseBodyMissionsNotificationPolicy(DaraModel):
     ):
         # The HIL IM notification channels.
         self.hil_channels = hil_channels
-        # The ID of the region used for the notification policy. An empty string is returned if no region is configured.
+        # The ID of the region used by the notification policy. An empty string is returned if it is not configured.
         self.region = region
-        # The name of the workspace used for the notification policy. An empty string is returned if no workspace is configured.
+        # The name of the workspace used by the notification policy. An empty string is returned if it is not configured.
         self.workspace = workspace
 
     def validate(self):

@@ -24,37 +24,37 @@ class CreateSiteMonitorRequest(DaraModel):
         task_type: str = None,
         vpc_config: main_models.CreateSiteMonitorRequestVpcConfig = None,
     ):
-        # The address of the monitored object. For HTTP probing, you can specify an HTTP or HTTPS URL.
+        # The address of the monitored object. For HTTP detection, specify an HTTP or HTTPS URL.
         # 
         # This parameter is required.
         self.address = address
-        # The detection point group used by the probing task. For example, `PC` indicates the PC client, and `FC` indicates VPC internal network probing.
+        # The detection point group used by the detection task. For example, `PC` indicates the PC client, and `FC` indicates internal network detection in a VPC.
         self.agent_group = agent_group
-        # The custom probing period. You can set when to execute probing by day of the week, start and end hours, and time zone.
+        # The custom detection period. You can set when to perform detection by day of the week, start and end hours, and time zone.
         self.custom_schedule = custom_schedule
-        # The polling interval. For scheduled probing, the unit is determined by the server based on the value. For example, `1` indicates probing once per minute. For one-time public network probing, you can set this parameter to `0`. For VPC internal network probing, the interval must be a non-zero value.
+        # The detection interval. For scheduled detection, the unit is determined based on the numeric value. For example, `1` indicates detection once per minute. For one-time detection over the public network, you can set this parameter to `0`. For internal network detection in a VPC, the interval must be a non-zero value.
         self.interval = interval
-        # The unit of the polling interval. `min` indicates minutes, and `ms` indicates milliseconds. For scheduled probing, the actual unit is determined by the server based on the value of `interval`.
+        # The unit of the detection interval. `min` indicates minutes, and `ms` indicates milliseconds. For scheduled detection, the actual unit is determined by the server based on the value of interval.
         self.interval_unit = interval_unit
-        # The list of detection points used for probing. Each detection point can be specified by city, carrier, and network type.
+        # The list of detection points used for detection. Each detection point can be specified by city, carrier, and network type.
         self.isp_cities = isp_cities
-        # The advanced options corresponding to the probe type. Pass a JSON object string. The options vary depending on `taskType`.
+        # The advanced options corresponding to the detection type. Specify a JSON object string. The options vary depending on taskType.
         self.option = option
         # The resource group ID.
         self.resource_group_id = resource_group_id
         # The resource tags.
         self.tags = tags
-        # The labels of the site monitoring task. Pass a JSON object string consisting of string keys and values. When specifying a workspace, you must provide both `workspace` and `workspace_region`.
+        # The labels of the site monitoring task. Specify a JSON object string that consists of string keys and values. When you specify a workspace, you must provide both workspace and workspace_region.
         self.task_labels = task_labels
-        # The name of the site monitoring task to be created.
+        # The name of the site monitoring task to create.
         # 
         # This parameter is required.
         self.task_name = task_name
-        # The type of probe to execute, such as `HTTP`.
+        # The type of detection to perform, such as `HTTP`.
         # 
         # This parameter is required.
         self.task_type = task_type
-        # The network configuration used for VPC internal network probing. When performing internal network probing, you must provide the region, VPC, vSwitch, and security group at the same time.
+        # The network configuration used for internal network detection in a VPC. When you perform internal network detection, you must specify the region, VPC, vSwitch, and security group.
         self.vpc_config = vpc_config
 
     def validate(self):
@@ -180,13 +180,13 @@ class CreateSiteMonitorRequestVpcConfig(DaraModel):
         vpc_id: str = None,
         vswitch_id: str = None,
     ):
-        # The ID of the Alibaba Cloud region where the VPC resources used for internal network probing are located.
+        # The ID of the Alibaba Cloud region where the VPC resources used for internal network detection are located.
         self.region = region
-        # The ID of the security group used when connecting to the VPC for internal network probing.
+        # The ID of the security group used when connecting to the VPC for internal network detection.
         self.security_group_id = security_group_id
-        # The ID of the virtual private cloud (VPC) used for internal network probing.
+        # The ID of the virtual private cloud (VPC) used for internal network detection.
         self.vpc_id = vpc_id
-        # The ID of the vSwitch used when connecting to the VPC for internal network probing.
+        # The ID of the vSwitch used when connecting to the VPC for internal network detection.
         self.vswitch_id = vswitch_id
 
     def validate(self):
@@ -318,13 +318,13 @@ class CreateSiteMonitorRequestCustomSchedule(DaraModel):
         start_hour: int = None,
         time_zone: str = None,
     ):
-        # The list of days of the week when probing is executed. Specify the days by using day-of-week codes.
+        # The list of days of the week to perform detection, specified by using day-of-week codes.
         self.days = days
-        # The end time of the custom probing period, in hours.
+        # The end time of the custom detection period, in hours.
         self.end_hour = end_hour
-        # The start time of the custom probing period, in hours.
+        # The start time of the custom detection period, in hours.
         self.start_hour = start_hour
-        # The time zone used for the custom probing period.
+        # The time zone used for the custom detection period.
         self.time_zone = time_zone
 
     def validate(self):

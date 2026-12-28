@@ -12,7 +12,7 @@ class ListCustomRawEventTopNResponseBody(DaraModel):
         event_list: List[str] = None,
         request_id: str = None,
     ):
-        # The list of the most recent raw events reported for the custom event integration, sorted by receive time in descending order.
+        # The list of most recent raw events reported for the custom event integration, sorted by receive time in descending order.
         self.event_list = event_list
         # Id of the request
         self.request_id = request_id

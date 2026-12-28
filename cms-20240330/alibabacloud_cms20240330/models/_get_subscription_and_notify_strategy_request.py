@@ -10,11 +10,11 @@ class GetSubscriptionAndNotifyStrategyRequest(DaraModel):
         uuid: str = None,
         workspace: str = None,
     ):
-        # The ID of the subscription and notification policy to be queried, which corresponds to the `uuid` field of the policy object.
+        # The ID of the subscription and notification policy to query, which corresponds to the uuid field of the policy object.
         # 
         # This parameter is required.
         self.uuid = uuid
-        # The identifier of the workspace where the policy resides.
+        # The identifier of the workspace where the policy is located.
         # 
         # This parameter is required.
         self.workspace = workspace

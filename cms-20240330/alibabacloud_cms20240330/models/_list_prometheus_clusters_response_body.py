@@ -90,13 +90,13 @@ class ListPrometheusClustersResponseBodyPrometheusClusters(DaraModel):
         replicas: int = None,
         user_id: str = None,
     ):
-        # The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
+        # The time when the instance was created. The time is in UTC+0 and formatted as yyyy-MM-ddTHH:mmZ.
         self.create_time = create_time
         # The ETL hash algorithm.
         self.etl_version = etl_version
         # The billing method. Valid values:
-        # - POSTPAY: pay-as-you-go based on metric volume.
-        # - POSTPAY_GB: pay-as-you-go based on write volume.
+        # - POSTPAY: Pay-as-you-go based on the number of metrics.
+        # - POSTPAY_GB: Pay-as-you-go based on the amount of written data.
         self.payment_type = payment_type
         # The name of the Prometheus cluster.
         self.prometheus_cluster_name = prometheus_cluster_name

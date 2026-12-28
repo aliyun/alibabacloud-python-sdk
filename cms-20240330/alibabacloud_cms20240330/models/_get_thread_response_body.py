@@ -37,7 +37,7 @@ class GetThreadResponseBody(DaraModel):
         self.title = title
         # The update time.
         self.update_time = update_time
-        # The session variables.
+        # The session properties.
         self.variables = variables
         # The version.
         self.version = version

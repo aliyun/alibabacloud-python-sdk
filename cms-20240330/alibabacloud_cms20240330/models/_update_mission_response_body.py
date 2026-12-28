@@ -9,6 +9,7 @@ class UpdateMissionResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
+        # The unique identifier of the update request. You can use this ID to track and troubleshoot the call.
         self.request_id = request_id
 
     def validate(self):

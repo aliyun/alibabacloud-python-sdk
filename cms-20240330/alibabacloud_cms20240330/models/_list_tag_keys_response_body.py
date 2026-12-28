@@ -14,11 +14,11 @@ class ListTagKeysResponseBody(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The list of tag keys.
+        # The list of tag key information.
         self.keys = keys
-        # The maximum number of entries returned per page for this query.
+        # The maximum number of results returned per page for the current query.
         self.max_results = max_results
-        # The pagination token for the next query. Use this value as the nextToken in subsequent requests. An empty string indicates that no more results are available.
+        # The pagination token for the next page. Use this value as the nextToken in subsequent requests. An empty string indicates that no more results are available.
         self.next_token = next_token
 
     def validate(self):

@@ -20,17 +20,17 @@ class DescribeVswitchForIntranetSyntheticResponseBody(DaraModel):
     ):
         # The message returned by the API operation.
         self.message = message
-        # The page number of the query result. If `queryAll=true` and pagination information is returned, the value is 1.
+        # The page number of the query result. When `queryAll=true` and pagination information is returned, this value is 1.
         self.page_number = page_number
-        # The number of entries per page in a paged query. If `queryAll=true`, this value indicates the number of vSwitches returned in the current request.
+        # The number of entries per page in a paged query. When `queryAll=true`, this value is the number of vSwitches returned in the current response.
         self.page_size = page_size
         # Id of the request
         self.request_id = request_id
         # The processing status returned by the API operation. A value of `true` indicates success, and a value of `false` indicates failure.
         self.success = success
-        # The total number of vSwitches that meet the query conditions. If `queryAll=true`, this value indicates the number of vSwitches returned in the current request.
+        # The total number of vSwitches that meet the query conditions. When `queryAll=true`, this value is the number of vSwitches returned in the current response.
         self.total_count = total_count
-        # The list of vSwitches that meet the query conditions. Each item includes the vSwitch ID, name, zone, and internal network probing availability status.
+        # The list of vSwitches that meet the query conditions. Each item includes the vSwitch ID, name, zone, and availability status for internal network probing.
         self.vswitches = vswitches
 
     def validate(self):
@@ -105,13 +105,13 @@ class DescribeVswitchForIntranetSyntheticResponseBodyVswitches(DaraModel):
         vswitch_name: str = None,
         zone_id: str = None,
     ):
-        # Indicates whether the zone where the vSwitch resides supports internal network probing. A value of `true` indicates that internal network probing is supported, and a value of `false` indicates that internal network probing is not supported.
+        # Indicates whether the zone where the vSwitch resides supports internal network probing. A value of `true` indicates that internal network probing is supported. A value of `false` indicates that internal network probing is not supported.
         self.available = available
         # The ID of the vSwitch.
         self.vswitch_id = vswitch_id
         # The name of the vSwitch.
         self.vswitch_name = vswitch_name
-        # The ID of the zone where the vSwitch resides.
+        # The zone ID of the vSwitch.
         self.zone_id = zone_id
 
     def validate(self):

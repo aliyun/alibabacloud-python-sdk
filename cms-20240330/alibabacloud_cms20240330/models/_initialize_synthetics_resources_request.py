@@ -10,7 +10,7 @@ class InitializeSyntheticsResourcesRequest(DaraModel):
         workspace: str = None,
         workspace_region: str = None,
     ):
-        # The name of the CloudMonitor 2.0 workspace for which to initialize synthetic monitoring resources.
+        # The name of the CloudMonitor 2.0 workspace where you want to initialize the synthetic monitoring resources.
         self.workspace = workspace
         # The ID of the Alibaba Cloud region where the destination workspace resides.
         self.workspace_region = workspace_region

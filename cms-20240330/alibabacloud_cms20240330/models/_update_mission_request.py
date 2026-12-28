@@ -20,15 +20,25 @@ class UpdateMissionRequest(DaraModel):
         notification_policy: main_models.UpdateMissionRequestNotificationPolicy = None,
         variables: Dict[str, Any] = None,
     ):
+        # The execution blueprints of the long-term mission. You can configure cron-based scheduled triggers and event-based triggers. When passed, the blueprint list is updated based on the submitted list, and existing blueprints retain their original trigger types.
         self.blueprint = blueprint
+        # The runtime configuration of the long-term mission, including the execution plan, model configuration, and custom configuration. Omitted configuration sub-fields retain their original values.
         self.configuration = configuration
+        # The description of the long-term mission, which can summarize the mission objectives and inspection content.
         self.description = description
+        # The name of the digital employee currently bound to the long-term mission. Specify the original bound name to retain the binding during the update.
+        # 
         # This parameter is required.
         self.digital_employee_name = digital_employee_name
+        # The display name of the long-term mission.
         self.display_name = display_name
+        # The enablement status of the long-term task. Set to `true` to enable or `false` to disable. The setting is synchronized to subordinate blueprints. If omitted, the existing status is retained.
         self.enabled = enabled
+        # The notification settings for long-term tasks. You can specify CloudMonitor notification recipient IDs and the receiving targets for instant messaging connectors.
         self.notification = notification
+        # The notification policy for the long-term task, including the routing region, workspace, and instant messaging notification channels for human intervention.
         self.notification_policy = notification_policy
+        # The custom variables at the long-term task level. The variables are represented as a JSON object with string values. The original variables of the task are retained during updates.
         self.variables = variables
 
     def validate(self):
@@ -117,9 +127,11 @@ class UpdateMissionRequestNotificationPolicy(DaraModel):
         region: str = None,
         workspace: str = None,
     ):
-        # 按小写 provider 分组的 HIL 卡片接收目标；键为 provider（如 dingtalk、slack、wecom、msteams），不是 Connector 名称。未配置时不转发 HIL 卡片。
+        # The HIL IM notification channels.
         self.hil_channels = hil_channels
+        # The region ID associated with the notification policy. This parameter must be provided together with `workspace`.
         self.region = region
+        # The name of the CloudMonitor workspace associated with the notification policy. This parameter must be provided together with `region`.
         self.workspace = workspace
 
     def validate(self):
@@ -183,16 +195,25 @@ class UpdateMissionRequestNotification(DaraModel):
         webhook: List[str] = None,
         wechat: List[str] = None,
     ):
+        # The list of reserved notification recipient IDs for voice call notifications. Omit this channel in the current call.
         self.call = call
-        # 按小写 provider 分组的 IM 接收目标；键为 provider（如 dingtalk、slack、wecom、msteams），不是 Connector 名称。配置目标本身不触发任务结束自动群发。
+        # The IM connector notification targets.
         self.connector = connector
+        # The list of reserved notification recipient IDs for alert contact group notifications. Omit this channel in the current call.
         self.contact_group = contact_group
+        # The list of object IDs for CloudMonitor DingTalk chatbots.
         self.dingtalk = dingtalk
+        # The list of CloudMonitor contact IDs for email notifications. You must configure a valid email address for each contact.
         self.email = email
+        # The list of object IDs for CloudMonitor Lark chatbots.
         self.feishu = feishu
+        # The list of object IDs for CloudMonitor Slack chatbots.
         self.slack = slack
+        # The list of CloudMonitor contact IDs for text message notifications. You must configure a valid mobile phone number for each contact.
         self.sms = sms
+        # The list of object IDs for CloudMonitor custom alert webhooks.
         self.webhook = webhook
+        # The list of object IDs for CloudMonitor WeCom chatbots.
         self.wechat = wechat
 
     def validate(self):
@@ -293,10 +314,15 @@ class UpdateMissionRequestConfiguration(DaraModel):
         model_config: str = None,
         plan: str = None,
     ):
+        # The reserved credit limit for the long-term mission. Currently, this configuration is only saved and echoed back.
         self.credits = credits
+        # The custom configuration of the long-term mission. It is represented as a JSON object, and the values are strings. The service saves and returns the submitted configuration content.
         self.custom_config = custom_config
+        # Specifies whether to enable the logon-free sharing link for task report artifacts. Set to `true` to enable, and `false` to disable.
         self.enable_share_token = enable_share_token
+        # The model configuration, passed as a serialized JSON object string. When setting the model, both `provider` and `modelId` must be provided. You can also set only supported inference parameters such as `temperature`.
         self.model_config = model_config
+        # The Markdown plan that guides the execution of the long-term mission. If not empty, the length must be 256 to 40,960 bytes.
         self.plan = plan
 
     def validate(self):
@@ -350,8 +376,11 @@ class UpdateMissionRequestBlueprint(DaraModel):
         cron: List[main_models.UpdateMissionRequestBlueprintCron] = None,
         event: List[main_models.UpdateMissionRequestBlueprintEvent] = None,
     ):
+        # The reserved list of calendar-based scheduling blueprints. Passing a non-empty list returns `400 NotSupported`. Omit this field when updating by using this operation.
         self.calendar = calendar
+        # The list of blueprints executed on a schedule based on cron expressions. Each blueprint configures the execution content and scheduling parameters for the scheduled trigger.
         self.cron = cron
+        # The list of blueprints triggered by log or workspace events. Each blueprint can specify the event source, filter conditions, and execution content.
         self.event = event
 
     def validate(self):
@@ -430,19 +459,33 @@ class UpdateMissionRequestBlueprintEvent(DaraModel):
         variables: Dict[str, Any] = None,
         workspace: str = None,
     ):
+        # The concurrency policy for event triggers. `skip` skips the current trigger when the concurrency limit is reached. `queue` directly attempts to trigger in the current implementation.
         self.concurrency_policy = concurrency_policy
+        # The debounce window for event aggregation, in seconds. Events within the window are aggregated before triggering a task.
         self.debounce_seconds = debounce_seconds
+        # The description of the event-based blueprint.
         self.description = description
+        # The display name of the event-based blueprint.
         self.display_name = display_name
+        # The identifier of the event-based blueprint. The blueprint identifier must be unique within the same long-term mission.
         self.id = id
+        # The name of the SLS Logstore for the custom event source, provided in pairs with `project`. When updating an existing event-based blueprint, the original Logstore is retained.
         self.logstore = logstore
+        # The maximum number of concurrent tasks allowed for the event-based blueprint under the `skip` policy. When this concurrency limit is reached, new triggers are skipped.
         self.max_concurrency = max_concurrency
+        # The scheduling priority of the event task.
         self.priority = priority
+        # The name of the Simple Log Service (SLS) project for the custom event source, provided in pairs with `logstore`. When updating an existing event-based blueprint, the original project is retained.
         self.project = project
+        # The execution instruction passed to the digital employee when the event trigger is fired.
         self.prompt = prompt
+        # The Search Processing Language (SPL) filter statement for the event source, executed before triggering the digital employee. Use `*` as the input, followed by pipeline filter conditions. If left empty, all events are forwarded.
         self.spl = spl
+        # The timeout setting for the event-based blueprint, in seconds. Valid values: 60 to 7200. It is used to check unfinished tasks during manual triggering.
         self.timeout_seconds = timeout_seconds
+        # The custom variables passed to the event task. The variables are represented as a JSON object, and the variable values are strings.
         self.variables = variables
+        # The name of the CloudMonitor workspace where the default event source is located. This can be omitted when using a custom `project` and `logstore`. When updating an existing default event source, the original workspace is retained.
         self.workspace = workspace
 
     def validate(self):
@@ -559,17 +602,29 @@ class UpdateMissionRequestBlueprintCron(DaraModel):
         timeout_seconds: int = None,
         variables: Dict[str, Any] = None,
     ):
+        # The concurrent execution policy when cron triggers overlap. `skip` indicates that the current trigger is skipped, and `queue` indicates that the trigger is queued.
         self.concurrency_policy = concurrency_policy
+        # The cron expression used to specify the trigger time of the blueprint.
         self.cron_expression = cron_expression
+        # The trigger delay for the cron schedule, in seconds.
         self.delay = delay
+        # The description of the cron-based blueprint.
         self.description = description
+        # The display name of the cron-based blueprint.
         self.display_name = display_name
+        # The identifier of the cron-based blueprint. The blueprint identifier must be unique within the same long-term mission.
         self.id = id
+        # The scheduling priority of the cron task.
         self.priority = priority
+        # The execution instruction passed to the digital employee when the cron trigger is fired.
         self.prompt = prompt
+        # The reserved switch for immediate triggering. Omit this field in the current call.
         self.run_immediately = run_immediately
+        # The time zone offset used for the cron expression, in the `±HHMM` format.
         self.time_zone = time_zone
+        # The execution timeout duration for a single cron task, in seconds. Valid values: 60 to 7200.
         self.timeout_seconds = timeout_seconds
+        # The custom variables passed to the cron task. The variables are represented as a JSON object, and the variable values are strings.
         self.variables = variables
 
     def validate(self):
@@ -674,17 +729,29 @@ class UpdateMissionRequestBlueprintCalendar(DaraModel):
         timeout_seconds: int = None,
         variables: Dict[str, Any] = None,
     ):
+        # Reserved. The concurrent execution policy of the calendar-based blueprint.
         self.concurrency_policy = concurrency_policy
+        # Reserved. The trigger delay for the calendar schedule, in seconds.
         self.delay = delay
+        # Reserved. The description of the calendar-based blueprint.
         self.description = description
+        # Reserved. The display name of the calendar-based blueprint.
         self.display_name = display_name
+        # Reserved. The unique identifier of the calendar-based blueprint in the long-term mission.
         self.id = id
+        # Reserved. The scheduling priority of the calendar-based blueprint.
         self.priority = priority
+        # Reserved. The execution instruction passed to the digital employee when the calendar trigger is fired.
         self.prompt = prompt
+        # Reserved. The iCalendar recurrence rule expression for the calendar trigger.
         self.rrule = rrule
+        # Reserved. The switch for immediate triggering of the calendar schedule.
         self.run_immediately = run_immediately
+        # Reserved. The time zone offset for the calendar schedule, in the `±HHMM` format.
         self.time_zone = time_zone
+        # Reserved. The execution timeout setting for a single calendar schedule, in seconds.
         self.timeout_seconds = timeout_seconds
+        # Reserved. The custom variables passed to the calendar-based blueprint. The variables are represented as a JSON object, and the variable values are strings.
         self.variables = variables
 
     def validate(self):

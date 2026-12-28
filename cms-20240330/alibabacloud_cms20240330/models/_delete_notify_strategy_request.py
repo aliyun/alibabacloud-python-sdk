@@ -9,7 +9,7 @@ class DeleteNotifyStrategyRequest(DaraModel):
         self,
         workspace: str = None,
     ):
-        # The identifier of the workspace that contains the notification policy to delete.
+        # The identifier of the workspace to which the notification policy to be deleted belongs.
         self.workspace = workspace
 
     def validate(self):

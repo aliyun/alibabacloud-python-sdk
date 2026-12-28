@@ -13,7 +13,7 @@ class CountAlertHistoriesByTimeResponseBody(DaraModel):
         data: List[main_models.CountAlertHistoriesByTimeResponseBodyData] = None,
         request_id: str = None,
     ):
-        # The list of time series statistical data. Each element represents the data at a specific time point.
+        # The list of time series statistical data. Each element represents the data at a specific point in time.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -59,7 +59,7 @@ class CountAlertHistoriesByTimeResponseBodyData(DaraModel):
         ts: int = None,
         value: int = None,
     ):
-        # The value of the sub-grouping query field. If the value is null, it represents the total count at the time point.
+        # The value of the sub-grouping query field. If the value is null, it represents the total count at this point in time.
         self.sub_group_field_value = sub_group_field_value
         # The timestamp corresponding to the statistical data point.
         self.ts = ts

@@ -13,10 +13,11 @@ class UpdateThreadRequest(DaraModel):
         status: str = None,
         title: str = None,
     ):
+        # The properties.
         self.attributes = attributes
-        # The status of the session.
+        # The session status.
         self.status = status
-        # The title of the session.
+        # The session title.
         self.title = title
 
     def validate(self):

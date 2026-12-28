@@ -60,15 +60,15 @@ class SyncNotifyTargetFromV1ManuallyResponseBodyData(DaraModel):
         merged_robots: List[main_models.MergeRobot] = None,
         merged_webhooks: List[main_models.MergeWebhook] = None,
     ):
-        # The contact group conflicts detected during this synchronization. The key is the contact group identifier `identifier`, and the value is the list of conflict records for the identifier.
+        # The contact group conflicts detected during this synchronization. The key is the contact group identifier, and the value is the list of conflict records for that identifier.
         self.conflict_contact_groups = conflict_contact_groups
-        # The contact conflicts detected during this synchronization. The key is the contact identifier `identifier`, and the value is the list of conflict records for the identifier.
+        # The contact conflicts detected during this synchronization. The key is the contact identifier, and the value is the list of conflict records for that identifier.
         self.conflict_contacts = conflict_contacts
-        # The identifier conflicts of duty schedules. The key is the duty schedule identifier `identifier`, and the value is the list of source schedules that share the same identifier with existing schedules in CloudMonitor 2.0.
+        # The identifier conflicts of duty schedules. The key is the duty schedule identifier, and the value is the list of source schedules that share the same identifier with existing schedules in CloudMonitor 2.0.
         self.conflict_duties = conflict_duties
-        # The notification robot conflicts detected during this synchronization. The key is the configuration identifier `identifier`, and the value is the list of conflict-related records for the identifier.
+        # The notification robot conflicts detected during this synchronization. The key is the configuration identifier, and the value is the list of conflict-related records for that identifier.
         self.conflict_robots = conflict_robots
-        # The custom webhook conflicts detected during this synchronization. The key is the configuration identifier `identifier`, and the value is the list of conflict-related records for the identifier.
+        # The custom webhook conflicts detected during this synchronization. The key is the configuration identifier, and the value is the list of conflict-related records for that identifier.
         self.conflict_webhooks = conflict_webhooks
         # The list of contact groups merged into CloudMonitor 2.0 during this synchronization.
         self.merged_contact_groups = merged_contact_groups

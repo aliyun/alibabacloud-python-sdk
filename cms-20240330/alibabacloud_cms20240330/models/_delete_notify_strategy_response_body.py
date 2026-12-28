@@ -10,7 +10,7 @@ class DeleteNotifyStrategyResponseBody(DaraModel):
         notify_strategy_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the notification policy returned upon successful deletion. The value is the same as the notifyStrategyId request parameter.
+        # The ID of the notification policy returned upon successful deletion, which is the same as the notifyStrategyId request parameter.
         self.notify_strategy_id = notify_strategy_id
         # Id of the request
         self.request_id = request_id

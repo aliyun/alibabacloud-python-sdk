@@ -17,17 +17,17 @@ class CreateRcaTaskRequest(DaraModel):
     ):
         # alertRuleId
         self.alert_rule_id = alert_rule_id
-        # The name of the digital employee corresponding to `threadId`.
+        # The name of the digital employee corresponding to threadId.
         # 
         # This parameter is required.
         self.digital_employee_name = digital_employee_name
         # incidentUuid
         self.incident_uuid = incident_uuid
-        # The region ID of the root cause analysis task. When initiating analysis by alert, the operation queries alert rules in this region.
+        # The region ID of the root cause analysis task. When initiating analysis based on an alert, the operation queries alert rules in this region.
         # 
         # This parameter is required.
         self.rca_region_id = rca_region_id
-        # The ID of the digital employee conversation. Initiate a digital employee conversation first, and then pass the obtained conversation ID to this operation.
+        # The ID of the digital employee session. Initiate a digital employee session first, and then pass the obtained session ID to this operation.
         # 
         # This parameter is required.
         self.thread_id = thread_id

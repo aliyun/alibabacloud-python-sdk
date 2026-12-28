@@ -10,7 +10,9 @@ class CountIntegrationEventResponseBody(DaraModel):
         data: int = None,
         request_id: str = None,
     ):
+        # The number of access event records for the specified integration access policy over the last 24 hours. The value is `0` if no matching records are found or if the event count query fails.
         self.data = data
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):

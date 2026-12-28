@@ -16,7 +16,7 @@ class ListTagKeysRequest(DaraModel):
         self.category = category
         # The maximum number of tag keys to return for this query. Default value: 20. Maximum value: 100.
         self.max_results = max_results
-        # The paging token for the paged query. Leave this parameter empty for the first query. To query the next page, use the nextToken returned in the previous response and keep resourceType and category unchanged.
+        # The paging token for the paged query. Leave this parameter empty for the first request. To retrieve the next page, use the nextToken value returned in the previous response and keep the resourceType and category parameters unchanged.
         self.next_token = next_token
         # The resource type for which to query tag keys.
         # 

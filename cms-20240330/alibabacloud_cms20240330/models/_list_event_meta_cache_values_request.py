@@ -16,15 +16,15 @@ class ListEventMetaCacheValuesRequest(DaraModel):
     ):
         # The metadata field type to query. Valid values: `label`, `annotation`, and `resource.tag`. Default value: `label`.
         self.field_type = field_type
-        # The metadata key name for which to query the value list.
+        # The metadata key for which to query the list of values.
         self.key = key
-        # The keyword used for fuzzy matching of metadata values.
+        # The keyword used to fuzzy match metadata values.
         self.keyword = keyword
         # The maximum number of entries to return for a single request. Valid values: 1 to 200. Default value: 100.
         self.max_results = max_results
-        # The pagination cursor. Do not specify this parameter for the first request. To query subsequent pages, specify the nextToken value returned in the previous response.
+        # The pagination token. Do not specify this parameter for the first request. To query the next page, specify the `nextToken` value returned in the previous response.
         self.next_token = next_token
-        # The workspace ID. If this parameter is not specified, the query is performed across workspaces.
+        # The workspace ID. If not specified, the query is performed across workspaces.
         self.workspace = workspace
 
     def validate(self):

@@ -15,11 +15,11 @@ class ListEventMetaCacheKeysRequest(DaraModel):
     ):
         # The type of the event metadata field to query. Valid values: `label` (label, default), `annotation` (annotation), and `resource.tag` (resource tag).
         self.field_type = field_type
-        # The keyword used for fuzzy matching of key names. If omitted, all key names that meet other filter conditions are returned.
+        # The keyword used for fuzzy matching of key names. If omitted, key names that meet other filter conditions are returned.
         self.keyword = keyword
-        # The maximum number of key names to return per page. Valid values: 1 to 200. Default value: 100. If a value greater than 200 is specified, 200 is used.
+        # The maximum number of key names to return per page. Valid values: 1 to 200. Default value: 100. If a value greater than 200 is specified, it is treated as 200.
         self.max_results = max_results
-        # The pagination cursor. Omit this parameter for the first query. To query the next page, keep the filter conditions consistent and pass the nextToken value returned in the previous response as is.
+        # The pagination cursor. Omit this parameter for the first query. To query the next page, keep the filter conditions consistent and pass the nextToken value from the previous response exactly as it was returned.
         self.next_token = next_token
         # The ID of the workspace to query. If omitted, the query spans across workspaces within the current query scope.
         self.workspace = workspace

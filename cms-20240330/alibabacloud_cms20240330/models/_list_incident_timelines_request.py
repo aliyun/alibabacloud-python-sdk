@@ -18,35 +18,35 @@ class ListIncidentTimelinesRequest(DaraModel):
         type: str = None,
         workspace: str = None,
     ):
-        # Filters the timeline by the change type. Valid values:
+        # Filters the incident timeline records by change type. Valid values:
         # 
-        # - IncidentCreation: Creates an incident.
-        # - EventAssociation: Associates an event.
-        # - IncidentAcknowledgement: Acknowledges an incident.
-        # - IncidentResolution: Resolves an incident.
-        # - IncidentEscalation: Escalates an incident.
-        # - NotificationSuppression: Suppresses notifications.
-        # - IncidentReassignment: Reassigns the handler of an incident.
-        # - NoteCreation: Adds a note.
-        # - SeverityChange: Changes the severity level.
-        # - IncidentReopen: Reopens an incident.
-        # - IncidentClosure: Closes an incident.
+        # - IncidentCreation: incident creation
+        # - EventAssociation: event association
+        # - IncidentAcknowledgement: incident acknowledgement
+        # - IncidentResolution: incident resolution
+        # - IncidentEscalation: incident escalation
+        # - NotificationSuppression: notification suppression
+        # - IncidentReassignment: incident reassignment
+        # - NoteCreation: note creation
+        # - SeverityChange: severity change
+        # - IncidentReopen: incident reopening
+        # - IncidentClosure: incident closure
         self.change_type = change_type
-        # The end time of the query time range. The time is a UNIX timestamp in milliseconds and is inclusive. If you omit this parameter, the current server time is used. The maximum query time span is 30 days.
+        # The end time of the query time range. Use a millisecond-level UNIX timestamp. The end time is inclusive. If this parameter is omitted, the current server time is used. The maximum query time span is 30 days.
         self.end_time = end_time
         # The unique UUID of the incident.
         self.incident_uuid = incident_uuid
         # The maximum number of results to return.
         self.max_results = max_results
-        # The pagination token. You can omit this parameter when you query the first page. To query the next page, pass the nextToken value from the previous response.
+        # The pagination token. This parameter is optional when you query the first page. To query the next page, pass the nextToken value from the previous response.
         self.next_token = next_token
         # Filters the timeline by the contact ID of the operator.
         self.operator = operator
-        # The start time of the query time range. The time is a UNIX timestamp in milliseconds and is inclusive. If you omit this parameter, the start time is 30 days before the end time.
+        # The start time of the query time range. Use a millisecond-level UNIX timestamp. The start time is inclusive. If this parameter is omitted, the time 30 days before the end time is used.
         self.start_time = start_time
-        # Filters the timeline by the title of the record. Specify the text included in the title.
+        # Filters the timeline records by title. Specify the text contained in the title.
         self.title = title
-        # Filters the timeline by the operation source. A value of sys indicates a system operation, and a value of user indicates a user operation.
+        # Filters the incident timeline by operation source. sys indicates system operations, and user indicates user operations.
         self.type = type
         # The workspace ID.
         # 

@@ -16,15 +16,15 @@ class ListRcaTasksResponseBody(DaraModel):
         task_list: List[main_models.ListRcaTasksResponseBodyTaskList] = None,
         total: int = None,
     ):
-        # The maxResults setting returned for the current paged query. If a single task is queried by taskId, 1 is returned.
+        # The maxResults Settings value returned for the current paged query when paging is used. If you query a single node by taskId, 1 is returned.
         self.max_results = max_results
-        # The pagination cursor for the next page. If a value is returned, pass it as is to the nextToken parameter in the next request.
+        # The pagination cursor for the next page. If a value is returned, pass it as the nextToken parameter in the next request.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
-        # The list of root cause analysis tasks returned by this query. Each element corresponds to a task.
+        # The list of root cause analysis tasks returned in the current query. Each element represents a task.
         self.task_list = task_list
-        # The total number of tasks that meet the query conditions. If a single task is queried by taskId and found, 1 is returned.
+        # The total number of tasks that meet the query conditions. If you query a task by taskId and the task is found, the value 1 is returned.
         self.total = total
 
     def validate(self):
@@ -95,33 +95,33 @@ class ListRcaTasksResponseBodyTaskList(DaraModel):
         trigger_source: str = None,
         workspace: str = None,
     ):
-        # The alert identifier associated with a task that is directly triggered by an alert. The format is `alert rule ID:alert flow ID`. This field is empty in incident scenarios.
+        # The alert identifier associated with the task that is directly triggered by an alert. The format is alert rule ID:alert flow ID. This field is empty in incident scenarios.
         self.alert_id = alert_id
-        # The summary of the root cause analysis results, returned as a JSON string. hasDiagnosisReport indicates whether a diagnostic report is included. notificationContent is returned when text is available, and the content is the diagnostic report or analysis text.
+        # The summary of the root cause analysis results, returned as a JSON string. The hasDiagnosisReport field indicates whether a diagnostic report is included. The notificationContent field is returned when text is available, and the content is the diagnostic report or analysis text.
         self.analysis_result = analysis_result
         # The name of the digital employee that executes the root cause analysis task.
         self.digital_employee_name = digital_employee_name
         # The error message recorded when the root cause analysis task fails.
         self.error_message = error_message
-        # The incident identifier associated with the task. For tasks directly triggered by an alert, the associated identifier is in the format of `alert-<alert rule ID>:<alert flow ID>`.
+        # The incident identifier associated with the task. For tasks directly triggered by alerts, the associated identifier is in the format of alert-<alert rule ID>:<alert flow ID>.
         self.incident_uuid = incident_uuid
         # The region ID of the root cause analysis task.
         self.region_id = region_id
         # The status of the root cause analysis task. Valid values:
-        # - pending: Pending.
-        # - analyzing: Analyzing.
-        # - completed: Completed.
-        # - failed: Failed.
+        # - pending: The task is pending.
+        # - analyzing: The task is being analyzed.
+        # - completed: The task is completed.
+        # - failed: The task failed.
         self.status = status
-        # The ID of the root cause analysis task. You can use this value as the taskId request parameter to query the corresponding task.
+        # The ID of the root cause analysis task. You can use this value as the taskId request parameter to query the task.
         self.task_id = task_id
         # The ID of the session used by the digital employee to perform root cause analysis.
         self.thread_id = thread_id
-        # The creation time of the task. The value is a UNIX timestamp in milliseconds.
+        # The time when the task was created. The value is a UNIX timestamp in milliseconds.
         self.time = time
         # The trigger method of the task. Valid values:
-        # - manual: Manually triggered.
-        # - auto: Automatically triggered.
+        # - manual: The task is manually triggered.
+        # - auto: The task is automatically triggered.
         self.trigger_source = trigger_source
         # The name of the workspace to which the root cause analysis task belongs.
         self.workspace = workspace

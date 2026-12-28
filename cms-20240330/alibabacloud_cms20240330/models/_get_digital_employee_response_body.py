@@ -29,8 +29,9 @@ class GetDigitalEmployeeResponseBody(DaraModel):
         tool_policy: main_models.GetDigitalEmployeeResponseBodyToolPolicy = None,
         update_time: str = None,
     ):
+        # The attributes.
         self.attributes = attributes
-        # 数字员工渠道类型。
+        # The channel type of the digital employee.
         self.channel = channel
         # The creation time.
         # 
@@ -52,17 +53,19 @@ class GetDigitalEmployeeResponseBody(DaraModel):
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The ARN of the role.
         self.role_arn = role_arn
-        # 数字员工沙箱网络 ACL 策略配置。
+        # The sandbox network ACL policy configuration for the digital employee.
         self.sandbox_network_policy = sandbox_network_policy
-        # 数字员工状态：0 表示正常，1 表示禁用。
+        # The status of the digital employee. Valid values:
+        # - 0: Normal.
+        # - 1: Disabled.
         self.status = status
         # The tags.
         self.tags = tags
-        # 数字员工工具调用安全策略配置。
+        # The security policy configuration for tool invocation by the digital employee.
         self.tool_policy = tool_policy
         # The update time.
         # 
@@ -215,11 +218,11 @@ class GetDigitalEmployeeResponseBodyToolPolicy(DaraModel):
         global_: main_models.GetDigitalEmployeeResponseBodyToolPolicyGlobal = None,
         hooks: List[main_models.Hook] = None,
     ):
-        # Aliyun MCP 工具调用安全策略配置。
+        # The security policy configuration for Alibaba Cloud MCP tool invocation.
         self.aliyun = aliyun
-        # 数字员工全局工具自动放行策略配置。
+        # The global CLI auto-pass information.
         self.global_ = global_
-        # 完整的 Hook 配置列表，按数组顺序加载和执行；每个 Hook 配置一个处理器和一个事件，仅启用且匹配 scope、event 和工具名称时执行。同名 Hook 独立执行。空数组表示不加载数字员工 Hook。
+        # The hook configuration.
         self.hooks = hooks
 
     def validate(self):
@@ -273,7 +276,7 @@ class GetDigitalEmployeeResponseBodyToolPolicyGlobal(DaraModel):
         self,
         auto_pass_policy: List[main_models.AutoPassPolicy] = None,
     ):
-        # 自动放行规则列表。每项对应 SessionApprovalOptions 的一个选择：version 必填，fullCommand 与 commandPrefix 必须且只能选择一个；commandPrefix 仅包含一个选中的命令前缀。
+        # The CLI operations that are automatically allowed.
         self.auto_pass_policy = auto_pass_policy
 
     def validate(self):
@@ -312,13 +315,13 @@ class GetDigitalEmployeeResponseBodyToolPolicyAliyun(DaraModel):
         enable: bool = None,
         statements: List[main_models.GetDigitalEmployeeResponseBodyToolPolicyAliyunStatements] = None,
     ):
-        # 自动放行策略。条目为 RAM Action 字符串，格式为 product:ApiName、product:Prefix* 或 product:*。命中则自动放行，不走人工确认。为空或不配置时内置只读（Get*、List*、Describe*）自动放行；未命中一律走人工确认（HIL）。
+        # The auto-pass policy. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If an operation is matched, it is automatically allowed without manual confirmation. If this field is empty or not configured, built-in read-only actions (Get*, List*, and Describe*) are automatically allowed. Unmatched operations require human-in-the-loop (HIL) confirmation.
         self.auto_pass_policy = auto_pass_policy
-        # 显式拒绝策略，优先级最高。条目为 RAM Action 字符串，格式为 product:ApiName、product:Prefix* 或 product:*。为空或不配置时不主动拒绝任何操作。STAROps 命中直接拒绝；Pop 侧再做二次兜底。
+        # The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this field is empty or not configured, no operations are actively denied. If a STAROps operation is matched, it is directly denied. The POP side provides a secondary fallback.
         self.deny_policy = deny_policy
-        # 是否启用 Aliyun MCP 工具策略。缺省为启用，仅显式设置为 false 时关闭。
+        # Specifies whether to enable the Alibaba Cloud MCP tool policy. Default value: true. The policy is disabled only when explicitly set to false.
         self.enable = enable
-        # 已废弃，请改用 denyPolicy 与 autoPassPolicy。过渡期仍会回读。 原说明：Aliyun OpenAPI 工具策略语句列表。
+        # **[Deprecated]** Use denyPolicy and autoPassPolicy instead. This field is still read during the transition period. Original description: The list of Alibaba Cloud OpenAPI tool policy statements.
         self.statements = statements
 
     def validate(self):
@@ -375,13 +378,13 @@ class GetDigitalEmployeeResponseBodyToolPolicyAliyunStatements(DaraModel):
         decision: str = None,
         product: str = None,
     ):
-        # Aliyun OpenAPI Action 列表，格式为 product:ApiName、product:Prefix* 或 product:*。
+        # The list of Alibaba Cloud OpenAPI actions. The format is product:ApiName, product:Prefix*, or product:*.
         self.actions = actions
-        # 本条语句对应的 Aliyun OpenAPI API 版本。
+        # The Alibaba Cloud OpenAPI version corresponding to this statement.
         self.api_version = api_version
-        # 命中该 API 后的执行策略。
+        # The execution policy after the API is matched.
         self.decision = decision
-        # 本条语句对应的 Aliyun OpenAPI 产品名。
+        # The Alibaba Cloud OpenAPI product name corresponding to this statement.
         self.product = product
 
     def validate(self):
@@ -429,11 +432,11 @@ class GetDigitalEmployeeResponseBodySandboxNetworkPolicy(DaraModel):
         allow_fqdns: List[str] = None,
         enable_acl: bool = None,
     ):
-        # 允许访问的 CIDR 或 IP 列表，最多 50 个。
+        # The list of CIDR blocks or IP addresses that are allowed to be accessed. A maximum of 50 entries are supported.
         self.allow_cidrs = allow_cidrs
-        # 允许访问的 FQDN 列表，最多 50 个。
+        # The list of FQDNs that are allowed to be accessed. A maximum of 50 FQDNs are supported.
         self.allow_fqdns = allow_fqdns
-        # 是否启用沙箱网络 ACL。
+        # Specifies whether to enable the sandbox network ACL.
         self.enable_acl = enable_acl
 
     def validate(self):
@@ -523,11 +526,11 @@ class GetDigitalEmployeeResponseBodyKnowledgesBailian(DaraModel):
     ):
         # The attributes of the knowledge base.
         self.attributes = attributes
-        # The Model Studio index ID.
+        # The ID of the Model Studio index.
         self.index_id = index_id
         # The region of the Model Studio knowledge base.
         self.region = region
-        # The Model Studio workspace ID.
+        # The ID of the Model Studio workspace.
         self.workspace_id = workspace_id
 
     def validate(self):

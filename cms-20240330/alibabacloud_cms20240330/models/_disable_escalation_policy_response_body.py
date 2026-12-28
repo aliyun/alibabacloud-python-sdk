@@ -10,7 +10,9 @@ class DisableEscalationPolicyResponseBody(DaraModel):
         request_id: str = None,
         uuid: str = None,
     ):
+        # Id of the request
         self.request_id = request_id
+        # The ID of the successfully disabled upgrade policy, which is the same as the `uuid` in the request path.
         self.uuid = uuid
 
     def validate(self):

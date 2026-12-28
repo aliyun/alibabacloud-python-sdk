@@ -21,7 +21,7 @@ class DescribeIntranetRegionsResponseBody(DaraModel):
         self.regions = regions
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the region query is successful. A value of `true` indicates success, and `false` indicates failure.
+        # Indicates whether the region query was successful. `true` indicates success, and `false` indicates failure.
         self.success = success
 
     def validate(self):

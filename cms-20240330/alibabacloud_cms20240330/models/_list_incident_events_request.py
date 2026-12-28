@@ -27,19 +27,19 @@ class ListIncidentEventsRequest(DaraModel):
         title: str = None,
         workspace: str = None,
     ):
-        # The array index used for filtering.
+        # Filters by array index.
         self.array_index = array_index
-        # The dimension. Valid values: 1 (bill ID), 2 (order number), 3 (approval ticket), and 4 (invoice title).
+        # The dimension. Valid values: `1` (bill ID), `2` (order number), `3` (approval ticket), or `4` (invoice title).
         self.dimension = dimension
-        # The end time of the query time range, inclusive. Use a UNIX timestamp in milliseconds. The maximum time span between the start time and end time is 30 days.
+        # The end time of the query time range, inclusive. Use a UNIX timestamp in milliseconds. The maximum time range is 30 days.
         self.end_time = end_time
         # The field path.
         self.group_by = group_by
-        # The UUID of the associated incident used for filtering.
+        # Filters by the UUID of the associated incident.
         self.incident_uuid = incident_uuid
-        # Filters resources by labels. The available labels are described as follows:
+        # Filters resources by label. Existing labels are described as follows:
         # - metricCategory: the description of the metric category.
-        # - alertEnable: specifies whether to enable alerting.
+        # - alertEnable: specifies whether alerting is required.
         # - alertUnit: the recommended alert unit.
         # - unitFactor: the unit conversion factor.
         # - minAlertPeriod: the minimum alert period.
@@ -63,9 +63,9 @@ class ListIncidentEventsRequest(DaraModel):
         self.severity = severity
         # The start time of the query time range, inclusive. Use a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # Filters events by status. Valid values: `1` (alert event), `2` (one-time event), and `100` (alert recovery event).
+        # Filters by event status. Valid values: `1` (alert event), `2` (one-time event), or `100` (alert recovery event).
         self.status = status
-        # The text index used for filtering.
+        # Filters by text index.
         self.text_index = text_index
         # The session title.
         self.title = title

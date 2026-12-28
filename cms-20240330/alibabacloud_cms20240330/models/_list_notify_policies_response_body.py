@@ -16,7 +16,7 @@ class ListNotifyPoliciesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of entries returned for this request.
+        # The maximum number of entries returned for the request.
         self.max_results = max_results
         # The pagination token for the next page. This parameter is empty if no more data is available.
         self.next_token = next_token

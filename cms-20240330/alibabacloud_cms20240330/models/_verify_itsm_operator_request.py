@@ -13,10 +13,15 @@ class VerifyItsmOperatorRequest(DaraModel):
         session: str = None,
         workspace: str = None,
     ):
+        # The ID of the contact in the CloudMonitor Event Center, which is used to look up the mobile phone number that receives the verification code based on the contact.
         self.contact_id = contact_id
+        # The mobile phone number used for H5 verification. The number must be the same as the registered and verified mobile phone number of the contact. The country or region code is specified by `phoneCode`.
         self.phone = phone
+        # The country code of the phone number, such as 86, 852, or 65. If this parameter is not specified or is set to 86, the number is considered a phone number in the Chinese mainland. If the value is not 86, the downstream service concatenates the number in the 00<country code><phone number> format.
         self.phone_code = phone_code
+        # The H5 session credential in the event notification. This parameter must be passed together with `phone` when verification is performed by using a mobile phone number.
         self.session = session
+        # The workspace identifier of the CloudMonitor Event Center.
         self.workspace = workspace
 
     def validate(self):

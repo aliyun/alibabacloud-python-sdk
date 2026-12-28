@@ -16,7 +16,7 @@ class ListIncidentTimelinesResponseBody(DaraModel):
         timeline_list: List[main_models.IncidentTimelineForView] = None,
         total: int = None,
     ):
-        # The maximum number of records returned for the current request.
+        # The maximum number of records returned for this request.
         self.max_results = max_results
         # The pagination token used to retrieve the next page of results. To query the next page, pass this value as the nextToken request parameter.
         self.next_token = next_token

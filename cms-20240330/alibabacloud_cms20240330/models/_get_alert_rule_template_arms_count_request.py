@@ -12,7 +12,7 @@ class GetAlertRuleTemplateArmsCountRequest(DaraModel):
     ):
         # The optional language identifier. The number of templates is calculated based on the current account and the ARMS source region.
         self.lang = lang
-        # The ID of the source region where the ARMS alert rule templates to be queried are located. If this parameter is not specified, `cn-hangzhou` is used.
+        # The ID of the source region where the ARMS alert rule templates to be queried reside. If this parameter is omitted, `cn-hangzhou` is queried.
         self.sync_region_id = sync_region_id
 
     def validate(self):

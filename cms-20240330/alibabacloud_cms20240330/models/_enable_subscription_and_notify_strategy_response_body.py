@@ -11,9 +11,11 @@ class EnableSubscriptionAndNotifyStrategyResponseBody(DaraModel):
         success: bool = None,
         uuid: str = None,
     ):
+        # Id of the request
         self.request_id = request_id
+        # Indicates whether the enable operation was successful. A value of `true` indicates success, and a value of `false` indicates failure.
         self.success = success
-        # 已启用的 SNS uuid
+        # The ID of the subscription and notification policy enabled in this request, which is the same as the `uuid` in the request path.
         self.uuid = uuid
 
     def validate(self):

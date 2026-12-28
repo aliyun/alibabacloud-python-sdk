@@ -11,7 +11,9 @@ class VerifyItsmOperatorResponseBody(DaraModel):
         data: main_models.VerifyItsmOperatorResponseBodyData = None,
         request_id: str = None,
     ):
+        # The operator information returned after the verification code is verified. The information includes the operator name and operation token.
         self.data = data
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -48,7 +50,9 @@ class VerifyItsmOperatorResponseBodyData(DaraModel):
         operator: str = None,
         token: str = None,
     ):
+        # The name of the contact who passed the verification code check.
         self.operator = operator
+        # The operation token issued after the verification code is verified. This token is used to identify the operator in subsequent event operations.
         self.token = token
 
     def validate(self):

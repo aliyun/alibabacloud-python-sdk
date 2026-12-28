@@ -9,7 +9,7 @@ class ProxyApiForMemberAccountRequest(DaraModel):
         self,
         body: str = None,
     ):
-        # The request parameters passed to the proxied API. The request body uses a JSON object. The fields depend on the API specified by proxyApi.
+        # The request parameters passed to the proxied API. The request body is a JSON object, and its fields depend on the API specified by proxyApi.
         self.body = body
 
     def validate(self):

@@ -14,11 +14,11 @@ class ListEventMetaCacheValuesResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The value list.
+        # The list of values.
         self.data = data
         # The maximum number of entries returned for the current request.
         self.max_results = max_results
-        # The pagination cursor used to query the next page. If this parameter is empty, the query is complete.
+        # The pagination token used to query the next page. An empty value indicates that the query is complete.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id

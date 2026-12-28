@@ -2,6 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
+from alibabacloud_cms20240330 import models as main_models
 from darabonba.model import DaraModel
 
 class AlertRuleTemplate(DaraModel):
@@ -19,41 +22,45 @@ class AlertRuleTemplate(DaraModel):
         labels: str = None,
         namespace: str = None,
         product_category: str = None,
+        resource_group_id: str = None,
         rule_configs: str = None,
         scenes: str = None,
         schema_version: str = None,
         source_type: str = None,
         status: int = None,
         sub_type: str = None,
+        tags: List[main_models.Tag] = None,
         template_name: str = None,
         user_id: str = None,
         uuid: str = None,
     ):
         # The alert type.
         self.alert_type = alert_type
-        # The number of rules that have been applied from this template.
+        # The number of applied rules.
         self.apply_count = apply_count
         # The business type.
         self.biz_type = biz_type
-        # The data source, in JSON string format.
+        # The data source (JSON string).
         self.datasource = datasource
         # The template description.
         self.description = description
-        # The creation time, in UNIX millisecond timestamp format.
+        # The creation time (UNIX timestamp in milliseconds).
         self.gmt_create = gmt_create
-        # The last modified time, in UNIX millisecond timestamp format.
+        # The last modification time (UNIX timestamp in milliseconds).
         self.gmt_modified = gmt_modified
         # The template ID.
         self.id = id
-        # Indicates whether the template is a system template. Valid values: 1: yes. 0: no.
+        # Specifies whether the template is a system template. Valid values: 1: Yes. 0: No.
         self.is_system = is_system
-        # The labels, in JSON string format.
+        # The labels (JSON string).
         self.labels = labels
         # The namespace.
         self.namespace = namespace
         # The cloud service category.
         self.product_category = product_category
-        # The rule configurations, in JSON string format.
+        # The resource group to which the custom v2 template belongs, projected from labels. This field is not returned for system or runbook templates.
+        self.resource_group_id = resource_group_id
+        # The rule configurations (JSON string).
         self.rule_configs = rule_configs
         # The applicable scenarios.
         self.scenes = scenes
@@ -61,19 +68,24 @@ class AlertRuleTemplate(DaraModel):
         self.schema_version = schema_version
         # The source type.
         self.source_type = source_type
-        # The template status. Valid values: 1: enabled. 0: disabled.
+        # The template status. Valid values: 1: Enabled. 0: Disabled.
         self.status = status
         # The subtype.
         self.sub_type = sub_type
+        # The user tags for custom v2 templates, projected from labels. This field does not include tags with the _ prefix or acs:rm:rgId. This field is not returned for system or runbook templates.
+        self.tags = tags
         # The template name.
         self.template_name = template_name
-        # The ID of the user to whom the template belongs.
+        # The ID of the owner user.
         self.user_id = user_id
         # The template UUID.
         self.uuid = uuid
 
     def validate(self):
-        pass
+        if self.tags:
+            for v1 in self.tags:
+                 if v1:
+                    v1.validate()
 
     def to_map(self):
         result = dict()
@@ -116,6 +128,9 @@ class AlertRuleTemplate(DaraModel):
         if self.product_category is not None:
             result['productCategory'] = self.product_category
 
+        if self.resource_group_id is not None:
+            result['resourceGroupId'] = self.resource_group_id
+
         if self.rule_configs is not None:
             result['ruleConfigs'] = self.rule_configs
 
@@ -133,6 +148,11 @@ class AlertRuleTemplate(DaraModel):
 
         if self.sub_type is not None:
             result['subType'] = self.sub_type
+
+        result['tags'] = []
+        if self.tags is not None:
+            for k1 in self.tags:
+                result['tags'].append(k1.to_map() if k1 else None)
 
         if self.template_name is not None:
             result['templateName'] = self.template_name
@@ -183,6 +203,9 @@ class AlertRuleTemplate(DaraModel):
         if m.get('productCategory') is not None:
             self.product_category = m.get('productCategory')
 
+        if m.get('resourceGroupId') is not None:
+            self.resource_group_id = m.get('resourceGroupId')
+
         if m.get('ruleConfigs') is not None:
             self.rule_configs = m.get('ruleConfigs')
 
@@ -200,6 +223,12 @@ class AlertRuleTemplate(DaraModel):
 
         if m.get('subType') is not None:
             self.sub_type = m.get('subType')
+
+        self.tags = []
+        if m.get('tags') is not None:
+            for k1 in m.get('tags'):
+                temp_model = main_models.Tag()
+                self.tags.append(temp_model.from_map(k1))
 
         if m.get('templateName') is not None:
             self.template_name = m.get('templateName')

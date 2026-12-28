@@ -27,7 +27,7 @@ class ListThreadsResponseBody(DaraModel):
         self.thread_id = thread_id
         # The sessions.
         self.threads = threads
-        # The total number of entries.
+        # The total count.
         self.total = total
 
     def validate(self):

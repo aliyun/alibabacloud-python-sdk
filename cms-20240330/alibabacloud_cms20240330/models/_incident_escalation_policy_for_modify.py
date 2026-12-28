@@ -17,9 +17,9 @@ class IncidentEscalationPolicyForModify(DaraModel):
     ):
         # The description.
         self.description = description
-        # Indicates whether the policy is enabled.
+        # Specifies whether it is enabled.
         self.enable = enable
-        # The list of escalation stages. This list defines multiple progressive escalation steps. Each stage contains trigger conditions and notification targets.
+        # The list of upgrade stages that defines multiple progressive upgrade steps. Each stage includes trigger conditions and notification targets.
         self.escalation_stage_list = escalation_stage_list
         # The name.
         # 

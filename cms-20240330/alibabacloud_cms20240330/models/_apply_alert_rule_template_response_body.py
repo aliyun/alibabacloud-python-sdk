@@ -13,7 +13,7 @@ class ApplyAlertRuleTemplateResponseBody(DaraModel):
         data: main_models.ApplyAlertRuleTemplateResponseBodyData = None,
         request_id: str = None,
     ):
-        # The application result of the alert rule template. During synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.
+        # The application result of the alert rule template. For synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -60,7 +60,7 @@ class ApplyAlertRuleTemplateResponseBodyData(DaraModel):
     ):
         # The number of failures recorded during the template conversion phase.
         self.convert_failed = convert_failed
-        # The list of template information corresponding to the alert rules that are successfully created or updated. This list is empty when no rules are successfully created or updated.
+        # The list of template information corresponding to the successfully created or updated alert rules. This list is empty if no rules are successfully created or updated.
         self.data = data
         # The number of alert rules that failed to be applied.
         self.failed = failed
@@ -68,7 +68,7 @@ class ApplyAlertRuleTemplateResponseBodyData(DaraModel):
         self.messages = messages
         # The number of alert rules skipped during the current processing.
         self.skipped = skipped
-        # The number of alert rules that are successfully created.
+        # The number of successfully created alert rules.
         self.success = success
         # The total number of alert rules that enter the application process after conversion.
         self.total = total
