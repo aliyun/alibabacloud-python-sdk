@@ -10,7 +10,7 @@ class CreateTlsInspectRuleResponseBody(DaraModel):
         request_id: str = None,
         tls_inspect_rule_id: str = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The ID of the TLS inspection policy.
         self.tls_inspect_rule_id = tls_inspect_rule_id

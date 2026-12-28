@@ -70,9 +70,11 @@ class ListTlsInspectRulesResponseBodyTlsInspectRules(DaraModel):
         cert_verify_mode: str = None,
         domain_match_mode: str = None,
         domains: List[str] = None,
+        ech_action: str = None,
         exclude_built_in_domains: bool = None,
         handshake_fail_bypass_ttl: int = None,
         handshake_fail_policy: str = None,
+        inspect_mode: str = None,
         modify_time: int = None,
         product: str = None,
         sni_verify_mode: str = None,
@@ -91,25 +93,37 @@ class ListTlsInspectRulesResponseBodyTlsInspectRules(DaraModel):
         self.ca_cert_id = ca_cert_id
         # The server certificate verification mode of the policy. Valid values: enable (enables verification) and disable (disables verification).
         self.cert_verify_mode = cert_verify_mode
-        # The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS decryption only for the remaining domain names) and inclusion (performs TLS decryption only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not decrypt any domain names in inclusion mode.
+        # The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only for the remaining domain names) and inclusion (performs TLS offloading only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.
         self.domain_match_mode = domain_match_mode
-        # The list of custom domain names configured for the policy, which are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.
+        # The list of custom domain names configured for the policy. The domain names are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.
         self.domains = domains
-        # Specifies whether to add built-in domain names to the TLS decryption exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). This parameter takes effect only when DomainMatchMode is set to exclusion.
+        # The handling method of the policy for TLS connections that use Encrypted Client Hello (ECH). Valid values:
+        # - **block**: Blocks the connection.
+        # - **bypass**: Allows the connection and skips TLS inspection.
+        # When InspectMode is set to offload, only block is supported.
+        self.ech_action = ech_action
+        # Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values:
+        # - **true**: Excludes built-in domain names.
+        # - **false**: Does not automatically exclude built-in domain names.
+        # This parameter takes effect only when DomainMatchMode is set to exclusion.
         self.exclude_built_in_domains = exclude_built_in_domains
         # The bypass validity period after a TLS handshake failure, in seconds. Valid values: 0 to 3153600000. When HandshakeFailPolicy is set to businessFirst, this value must be greater than 0.
         self.handshake_fail_bypass_ttl = handshake_fail_bypass_ttl
-        # The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS decryption for subsequent requests within the bypass validity period).
+        # The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and skips TLS offloading for subsequent requests within the bypass validity period).
         self.handshake_fail_policy = handshake_fail_policy
+        # The TLS inspection mode. Valid values:
+        # - **offload**: TLS offload decryption inspection.
+        # - **certOnly**: Certificate inspection only. Service traffic is not decrypted.
+        self.inspect_mode = inspect_mode
         # The timestamp when the policy was modified.
         self.modify_time = modify_time
-        # The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent firewall).
+        # The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent Firewall).
         self.product = product
-        # The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when they are inconsistent), and strict (disconnects the session when they are inconsistent). The strict mode requires CertVerifyMode to be set to enable.
+        # The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when inconsistent), and strict (disconnects the session when inconsistent). The strict mode requires CertVerifyMode to be set to enable.
         self.sni_verify_mode = sni_verify_mode
         # The list of source IP addresses for all TLS inspection scopes under the current policy.
         self.source = source
-        # The number of TLS inspection policy quotas consumed by the current policy, which is the sum of the quotas consumed by each scope in the policy. The number of quotas consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.
+        # The number of TLS inspection policy specifications consumed by the current policy. This value is the sum of the specifications consumed by each scope in the policy. The number of specifications consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.
         self.spread_cnt = spread_cnt
         # The description of the TLS inspection policy.
         self.tls_inspect_rule_description = tls_inspect_rule_description
@@ -118,7 +132,6 @@ class ListTlsInspectRulesResponseBodyTlsInspectRules(DaraModel):
         # The Policy Name of the TLS inspection policy.
         self.tls_inspect_rule_name = tls_inspect_rule_name
         # The status of the policy. Valid values:
-        # 
         # - **enabled**: Enabled.
         # - **disabled**: Disabled.
         self.tls_inspect_rule_status = tls_inspect_rule_status
@@ -154,6 +167,9 @@ class ListTlsInspectRulesResponseBodyTlsInspectRules(DaraModel):
         if self.domains is not None:
             result['Domains'] = self.domains
 
+        if self.ech_action is not None:
+            result['EchAction'] = self.ech_action
+
         if self.exclude_built_in_domains is not None:
             result['ExcludeBuiltInDomains'] = self.exclude_built_in_domains
 
@@ -162,6 +178,9 @@ class ListTlsInspectRulesResponseBodyTlsInspectRules(DaraModel):
 
         if self.handshake_fail_policy is not None:
             result['HandshakeFailPolicy'] = self.handshake_fail_policy
+
+        if self.inspect_mode is not None:
+            result['InspectMode'] = self.inspect_mode
 
         if self.modify_time is not None:
             result['ModifyTime'] = self.modify_time
@@ -215,6 +234,9 @@ class ListTlsInspectRulesResponseBodyTlsInspectRules(DaraModel):
         if m.get('Domains') is not None:
             self.domains = m.get('Domains')
 
+        if m.get('EchAction') is not None:
+            self.ech_action = m.get('EchAction')
+
         if m.get('ExcludeBuiltInDomains') is not None:
             self.exclude_built_in_domains = m.get('ExcludeBuiltInDomains')
 
@@ -223,6 +245,9 @@ class ListTlsInspectRulesResponseBodyTlsInspectRules(DaraModel):
 
         if m.get('HandshakeFailPolicy') is not None:
             self.handshake_fail_policy = m.get('HandshakeFailPolicy')
+
+        if m.get('InspectMode') is not None:
+            self.inspect_mode = m.get('InspectMode')
 
         if m.get('ModifyTime') is not None:
             self.modify_time = m.get('ModifyTime')

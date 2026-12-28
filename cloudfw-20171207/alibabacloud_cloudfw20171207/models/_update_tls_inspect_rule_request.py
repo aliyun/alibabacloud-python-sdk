@@ -14,9 +14,11 @@ class UpdateTlsInspectRuleRequest(DaraModel):
         clear_domains: bool = None,
         domain_match_mode: str = None,
         domains: List[str] = None,
+        ech_action: str = None,
         exclude_built_in_domains: bool = None,
         handshake_fail_bypass_ttl: str = None,
         handshake_fail_policy: str = None,
+        inspect_mode: str = None,
         sni_verify_mode: str = None,
         tls_inspect_rule_description: str = None,
         tls_inspect_rule_id: str = None,
@@ -29,27 +31,33 @@ class UpdateTlsInspectRuleRequest(DaraModel):
         self.ca_cert_id = ca_cert_id
         # The server certificate verification mode. Valid values: enable (enables verification) and disable (disables verification). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to disable. If SniVerifyMode is set to strict, this parameter must be set to enable.
         self.cert_verify_mode = cert_verify_mode
-        # Specifies whether to clear the custom domain name list. Valid values:
-        # - true: Clears the list.
-        # - false: Does not actively clear the list, and updates it based on the Domains parameter.
-        # Default value: false. If this parameter is set to true, a non-empty Domains list must not be passed at the same time. This parameter does not modify DomainMatchMode or the built-in domain name exclusion settings.
+        # Specifies whether to clear the custom domain name list. Valid values: true (clears the list) and false (does not actively clear the list, and updates the list based on the Domains parameter). Default value: false. If this parameter is set to true, a non-empty Domains list must not be passed at the same time. This parameter does not modify DomainMatchMode or the built-in domain name exclusion settings.
         self.clear_domains = clear_domains
-        # The matching mode for Domains. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only on the remaining domain names) and inclusion (performs TLS offloading only on the domain names in the list). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to exclusion. An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.
+        # The matching mode for Domains. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only for the remaining domain names) and inclusion (performs TLS offloading only for the domain names in the list). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to exclusion. An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.
         self.domain_match_mode = domain_match_mode
-        # The list of custom domain names for TLS inspection. The domain names are included or excluded based on DomainMatchMode. If this parameter is not specified, the original list is retained. If an empty list is passed, the list is cleared. A maximum of 1,000 domain names are allowed, and exact duplicates are not permitted. If ClearDomains is set to true, a non-empty list must not be passed.
+        # The list of custom domain names for TLS inspection. The domain names are included or excluded based on DomainMatchMode. If this parameter is not specified, the original list is retained. If an empty list is passed, the list is cleared. A maximum of 1,000 domain names are supported, and exact duplicates are not allowed. If ClearDomains is set to true, a non-empty list must not be passed.
         self.domains = domains
-        # Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values:
-        # - true: Excludes built-in domain names.
-        # - false: Does not automatically exclude built-in domain names.
-        # If this parameter is not specified, the original value is retained. This parameter takes effect only when DomainMatchMode is set to exclusion.
+        # The processing method of the policy for TLS connections that use Encrypted Client Hello (ECH). Valid values:
+        # 
+        # - **block**: Blocks the connection (default).
+        # - **bypass**: Allows the connection and skips TLS inspection.
+        # 
+        # When InspectMode is set to offload, the only valid value is block.
+        self.ech_action = ech_action
+        # Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). If this parameter is not specified, the original value is retained. This parameter takes effect only when DomainMatchMode is set to exclusion.
         self.exclude_built_in_domains = exclude_built_in_domains
         # The bypass validity period after a TLS handshake failure, in seconds. Valid values: 0 to 3153600000. If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is processed as 0. If HandshakeFailPolicy is set to businessFirst, this value must be greater than 0.
         self.handshake_fail_bypass_ttl = handshake_fail_bypass_ttl
-        # The processing policy after a TLS handshake failure. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and skips TLS offloading for subsequent requests within the bypass validity period). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to securityFirst. If this parameter is set to businessFirst, HandshakeFailBypassTtl must be greater than 0.
+        # The processing policy after a TLS handshake failure. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS offloading for subsequent requests within the bypass validity period). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to securityFirst. If this parameter is set to businessFirst, HandshakeFailBypassTtl must be greater than 0.
         self.handshake_fail_policy = handshake_fail_policy
-        # The consistency verification mode between the SNI and the server certificate. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when inconsistent), and strict (disconnects the session when inconsistent). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to disable. If this parameter is set to strict, CertVerifyMode must be set to enable.
+        # The TLS inspection pattern. Valid values: 
+        # 
+        # - **offload**: TLS uninstall and decryption inspection (default).
+        # - **certOnly**: Inspects only the certificate and does not decrypt service traffic.
+        self.inspect_mode = inspect_mode
+        # The consistency verification mode between the Server Name Indication (SNI) and the server certificate. Valid values: disable (disables verification), enable (returns the Subject Alternative Name (SAN) information in the certificate to the client if they are inconsistent), and strict (disconnects the session if they are inconsistent). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to disable. If this parameter is set to strict, CertVerifyMode must be set to enable.
         self.sni_verify_mode = sni_verify_mode
-        # The description of the policy, which can be up to 256 bytes in length.
+        # The description of the policy. The maximum length is 256 bytes.
         self.tls_inspect_rule_description = tls_inspect_rule_description
         # The ID of the TLS inspection policy.
         # 
@@ -57,7 +65,7 @@ class UpdateTlsInspectRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.tls_inspect_rule_id = tls_inspect_rule_id
-        # The policy name, which can be up to 256 bytes in length.
+        # The Policy Name. The maximum length is 256 bytes.
         self.tls_inspect_rule_name = tls_inspect_rule_name
         # The status of the policy. Valid values:
         # 
@@ -88,6 +96,9 @@ class UpdateTlsInspectRuleRequest(DaraModel):
         if self.domains is not None:
             result['Domains'] = self.domains
 
+        if self.ech_action is not None:
+            result['EchAction'] = self.ech_action
+
         if self.exclude_built_in_domains is not None:
             result['ExcludeBuiltInDomains'] = self.exclude_built_in_domains
 
@@ -96,6 +107,9 @@ class UpdateTlsInspectRuleRequest(DaraModel):
 
         if self.handshake_fail_policy is not None:
             result['HandshakeFailPolicy'] = self.handshake_fail_policy
+
+        if self.inspect_mode is not None:
+            result['InspectMode'] = self.inspect_mode
 
         if self.sni_verify_mode is not None:
             result['SniVerifyMode'] = self.sni_verify_mode
@@ -131,6 +145,9 @@ class UpdateTlsInspectRuleRequest(DaraModel):
         if m.get('Domains') is not None:
             self.domains = m.get('Domains')
 
+        if m.get('EchAction') is not None:
+            self.ech_action = m.get('EchAction')
+
         if m.get('ExcludeBuiltInDomains') is not None:
             self.exclude_built_in_domains = m.get('ExcludeBuiltInDomains')
 
@@ -139,6 +156,9 @@ class UpdateTlsInspectRuleRequest(DaraModel):
 
         if m.get('HandshakeFailPolicy') is not None:
             self.handshake_fail_policy = m.get('HandshakeFailPolicy')
+
+        if m.get('InspectMode') is not None:
+            self.inspect_mode = m.get('InspectMode')
 
         if m.get('SniVerifyMode') is not None:
             self.sni_verify_mode = m.get('SniVerifyMode')

@@ -25,31 +25,33 @@ class AddAddressBookRequest(DaraModel):
         tag_list: List[main_models.AddAddressBookRequestTagList] = None,
         tag_relation: str = None,
     ):
-        # The ID of the ACK cluster connector. You can obtain the value from the following operation:
-        # - [DescribeAckClusterConnectors](~~DescribeAckClusterConnectors~~): Queries the list of ACK cluster connectors.
+        # The ID of the ACK cluster connector. You can obtain the value from the following API operation:
+        # - [DescribeAckClusterConnectors](~~DescribeAckClusterConnectors~~): Lists ACK cluster connectors.
         self.ack_cluster_connector_id = ack_cluster_connector_id
         # The list of ACK cluster pod labels.
         # 
-        # > A maximum of 10 labels are supported.
+        # > A maximum of 10 labels can be specified.
         self.ack_labels = ack_labels
         # The list of ACK cluster pod namespaces.
-        # > A maximum of 10 namespaces are supported.
+        # > A maximum of 10 namespaces can be specified.
         self.ack_namespaces = ack_namespaces
-        # The list of addresses in the address book. Separate multiple addresses with commas (,). For each address element, separate the address and the description with a space.
+        # The list of addresses in the address book. Separate multiple addresses with commas (,). In each address element, separate the address and the description with a space.
         # 
         # > This parameter is required when GroupType is set to `ip`, `port`, or `domain`.
         # 
-        # - When GroupType is set to `ip`, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block,10.0.0.X/24,192.0.XX.XX/24 Test CIDR block.
+        # - When GroupType is set to `ip`, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block, 10.0.0.X/24, 192.0.XX.XX/24 Test CIDR block.
         # 
-        # - When GroupType is set to `port`, enter ports or port ranges in the address list. Example: 80 HTTP port,100/200,3306 Database port.
+        # - When GroupType is set to `port`, enter ports or port ranges in the address list. Example: 80 HTTP port, 100/200, 3306 Database port.
         # 
-        # - When GroupType is set to `domain`, enter domain names in the address list. Example: example.com Test domain name,aliyundoc.com,www.aliyun.com Alibaba Cloud official website.
+        #   A single port is equivalent to a port range with the same start and end ports. For example, `80` and `80/80` represent the same port. Duplicate or equivalent formats in the same request are deduplicated, and only one is retained. Ports are stored in the `Start port/End port` format. When you query a single port, a range with the same start and end ports is returned. For example, if you enter `80`, DescribeAddressBook returns `80/80`.
+        # 
+        # - When GroupType is set to `domain`, enter domain names in the address list. Example: example.com Test domain name, aliyundoc.com, www.aliyun.com Alibaba Cloud official website.
         self.address_list = address_list
         # The list of member accounts for the asset address book.
         self.asset_member_uids = asset_member_uids
         # The asset address book, region, and resource type list.
         self.asset_region_resource_types = asset_region_resource_types
-        # Specifies whether the address book is automatically updated to include the public IP addresses of Elastic Compute Service (ECS) instances that match new labels.
+        # Specifies whether it is set to automatically add the public IP addresses of Elastic Compute Service (ECS) instances that match a new label to the address book.
         self.auto_add_tag_ecs = auto_add_tag_ecs
         # The description of the address book.
         # 
@@ -69,7 +71,7 @@ class AddAddressBookRequest(DaraModel):
         self.source_ip = source_ip
         # The list of ECS tags.
         self.tag_list = tag_list
-        # The relationship between multiple ECS tags to be matched.
+        # The relationship among multiple ECS tags to be matched.
         self.tag_relation = tag_relation
 
     def validate(self):
@@ -326,21 +328,21 @@ class AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6(DaraModel):
         nlb_ipv_6: bool = None,
         slb_ipv_6: bool = None,
     ):
-        # The AIGatewayEIPv6 asset type.
+        # The asset type: AIGatewayEIPv6.
         self.ai_gateway_eipv_6 = ai_gateway_eipv_6
-        # The AlbIPv6 asset type.
+        # The asset type: AlbIPv6.
         self.alb_ipv_6 = alb_ipv_6
-        # The ApigEIPv6 asset type.
+        # The asset type: ApigEIPv6.
         self.api_gateway_eipv_6 = api_gateway_eipv_6
-        # The EcsIPv6 asset type.
+        # The asset type: EcsIPv6.
         self.ecs_ipv_6 = ecs_ipv_6
-        # The EniEIPv6 asset type.
+        # The asset type: EniEIPv6.
         self.eni_eipv_6 = eni_eipv_6
-        # The GaEIPv6 asset type.
+        # The asset type: GaEIPv6.
         self.ga_eipv_6 = ga_eipv_6
-        # The NlbIPv6 asset type.
+        # The asset type: NlbIPv6.
         self.nlb_ipv_6 = nlb_ipv_6
-        # The SlbIPv6 asset type.
+        # The asset type: SlbIPv6.
         self.slb_ipv_6 = slb_ipv_6
 
     def validate(self):

@@ -70,6 +70,9 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
         direction: str = None,
         dst_ip: str = None,
         dst_port: int = None,
+        handle_msg: str = None,
+        handle_res: str = None,
+        handshake_msg: str = None,
         hit_content: str = None,
         hit_type: str = None,
         ip_protocol: str = None,
@@ -105,7 +108,7 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
         # - **SSH**
         # - **SSL**
         # - **VNC**
-        # - **ANY** (all application types)
+        # - **ANY**: All application types.
         self.application_name = application_name
         # The name of the attacked application.
         self.attack_app = attack_app
@@ -115,12 +118,12 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
         # - **3**: Brute-force attack.
         # - **4**: Scan.
         # - **5**: Other.
-        # - **6**: Information leak.
+        # - **6**: Information leakage.
         # - **7**: DoS attack.
         # - **8**: Overflow attack.
         # - **9**: Web attack.
         # - **10**: Trojan backdoor.
-        # - **11**: Virus and worm.
+        # - **11**: Virus or worm.
         # - **12**: Mining behavior.
         # - **13**: Reverse shell.
         self.attack_type = attack_type
@@ -132,9 +135,15 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
         self.dst_ip = dst_ip
         # The destination port.
         self.dst_port = dst_port
-        # The matched content.
+        # The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+        self.handle_msg = handle_msg
+        # The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+        self.handle_res = handle_res
+        # The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+        self.handshake_msg = handshake_msg
+        # The hit content.
         self.hit_content = hit_content
-        # The match type.
+        # The hit type.
         self.hit_type = hit_type
         # The protocol type.
         self.ip_protocol = ip_protocol
@@ -153,7 +162,7 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
         # - **2**: Virtual Patches.
         # - **4**: Threat intelligence.
         self.rule_source = rule_source
-        # The Server Name Indication (SNI) used when the TLS connection is established.
+        # The SNI used when the TLS connection is established.
         self.sni = sni
         # The queried source IP address. This indicates that the intrusion prevention event involves this source IP address.
         self.src_ip = src_ip
@@ -165,7 +174,7 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
         self.ssl_error_index = ssl_error_index
         # The cause of the TLS handshake failure, such as BAD_PACKET_LENGTH.
         self.ssl_error_msg = ssl_error_msg
-        # The TLS handshake result. For example, success indicates that the handshake is successful.
+        # The TLS handshake result. For example, success indicates a successful handshake.
         self.ssl_handshake_res = ssl_handshake_res
         # The TLS version, such as TLSv1.3.
         self.ssl_protocol = ssl_protocol
@@ -173,10 +182,10 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
         self.start_time = start_time
         # The document path.
         self.url = url
-        # The severity level of the intrusion prevention event. Valid values:
-        # - **1**: Low.
-        # - **2**: Medium.
-        # - **3**: High.
+        # The security level of the intrusion prevention event. Valid values:
+        # - **1**: Low risk.
+        # - **2**: Medium risk.
+        # - **3**: High risk.
         self.vul_level = vul_level
 
     def validate(self):
@@ -204,6 +213,15 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
 
         if self.dst_port is not None:
             result['DstPort'] = self.dst_port
+
+        if self.handle_msg is not None:
+            result['HandleMsg'] = self.handle_msg
+
+        if self.handle_res is not None:
+            result['HandleRes'] = self.handle_res
+
+        if self.handshake_msg is not None:
+            result['HandshakeMsg'] = self.handshake_msg
 
         if self.hit_content is not None:
             result['HitContent'] = self.hit_content
@@ -283,6 +301,15 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
 
         if m.get('DstPort') is not None:
             self.dst_port = m.get('DstPort')
+
+        if m.get('HandleMsg') is not None:
+            self.handle_msg = m.get('HandleMsg')
+
+        if m.get('HandleRes') is not None:
+            self.handle_res = m.get('HandleRes')
+
+        if m.get('HandshakeMsg') is not None:
+            self.handshake_msg = m.get('HandshakeMsg')
 
         if m.get('HitContent') is not None:
             self.hit_content = m.get('HitContent')

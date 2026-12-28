@@ -2286,12 +2286,16 @@ class Client(OpenApiClient):
             query['DomainMatchMode'] = request.domain_match_mode
         if not DaraCore.is_null(request.domains):
             query['Domains'] = request.domains
+        if not DaraCore.is_null(request.ech_action):
+            query['EchAction'] = request.ech_action
         if not DaraCore.is_null(request.exclude_built_in_domains):
             query['ExcludeBuiltInDomains'] = request.exclude_built_in_domains
         if not DaraCore.is_null(request.handshake_fail_bypass_ttl):
             query['HandshakeFailBypassTtl'] = request.handshake_fail_bypass_ttl
         if not DaraCore.is_null(request.handshake_fail_policy):
             query['HandshakeFailPolicy'] = request.handshake_fail_policy
+        if not DaraCore.is_null(request.inspect_mode):
+            query['InspectMode'] = request.inspect_mode
         if not DaraCore.is_null(request.sni_verify_mode):
             query['SniVerifyMode'] = request.sni_verify_mode
         if not DaraCore.is_null(request.tls_inspect_rule_description):
@@ -2332,12 +2336,16 @@ class Client(OpenApiClient):
             query['DomainMatchMode'] = request.domain_match_mode
         if not DaraCore.is_null(request.domains):
             query['Domains'] = request.domains
+        if not DaraCore.is_null(request.ech_action):
+            query['EchAction'] = request.ech_action
         if not DaraCore.is_null(request.exclude_built_in_domains):
             query['ExcludeBuiltInDomains'] = request.exclude_built_in_domains
         if not DaraCore.is_null(request.handshake_fail_bypass_ttl):
             query['HandshakeFailBypassTtl'] = request.handshake_fail_bypass_ttl
         if not DaraCore.is_null(request.handshake_fail_policy):
             query['HandshakeFailPolicy'] = request.handshake_fail_policy
+        if not DaraCore.is_null(request.inspect_mode):
+            query['InspectMode'] = request.inspect_mode
         if not DaraCore.is_null(request.sni_verify_mode):
             query['SniVerifyMode'] = request.sni_verify_mode
         if not DaraCore.is_null(request.tls_inspect_rule_description):
@@ -8426,6 +8434,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.firewall_type):
             query['FirewallType'] = request.firewall_type
+        if not DaraCore.is_null(request.handle_res):
+            query['HandleRes'] = request.handle_res
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.lang):
@@ -8484,6 +8494,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.firewall_type):
             query['FirewallType'] = request.firewall_type
+        if not DaraCore.is_null(request.handle_res):
+            query['HandleRes'] = request.handle_res
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.lang):
@@ -21990,6 +22002,8 @@ class Client(OpenApiClient):
             query['AssociationStatus'] = request.association_status
         if not DaraCore.is_null(request.current_page):
             query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.inspect_mode):
+            query['InspectMode'] = request.inspect_mode
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.source):
@@ -22034,6 +22048,8 @@ class Client(OpenApiClient):
             query['AssociationStatus'] = request.association_status
         if not DaraCore.is_null(request.current_page):
             query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.inspect_mode):
+            query['InspectMode'] = request.inspect_mode
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.source):
@@ -27274,12 +27290,16 @@ class Client(OpenApiClient):
             query['DomainMatchMode'] = request.domain_match_mode
         if not DaraCore.is_null(request.domains):
             query['Domains'] = request.domains
+        if not DaraCore.is_null(request.ech_action):
+            query['EchAction'] = request.ech_action
         if not DaraCore.is_null(request.exclude_built_in_domains):
             query['ExcludeBuiltInDomains'] = request.exclude_built_in_domains
         if not DaraCore.is_null(request.handshake_fail_bypass_ttl):
             query['HandshakeFailBypassTtl'] = request.handshake_fail_bypass_ttl
         if not DaraCore.is_null(request.handshake_fail_policy):
             query['HandshakeFailPolicy'] = request.handshake_fail_policy
+        if not DaraCore.is_null(request.inspect_mode):
+            query['InspectMode'] = request.inspect_mode
         if not DaraCore.is_null(request.sni_verify_mode):
             query['SniVerifyMode'] = request.sni_verify_mode
         if not DaraCore.is_null(request.tls_inspect_rule_description):
@@ -27326,12 +27346,16 @@ class Client(OpenApiClient):
             query['DomainMatchMode'] = request.domain_match_mode
         if not DaraCore.is_null(request.domains):
             query['Domains'] = request.domains
+        if not DaraCore.is_null(request.ech_action):
+            query['EchAction'] = request.ech_action
         if not DaraCore.is_null(request.exclude_built_in_domains):
             query['ExcludeBuiltInDomains'] = request.exclude_built_in_domains
         if not DaraCore.is_null(request.handshake_fail_bypass_ttl):
             query['HandshakeFailBypassTtl'] = request.handshake_fail_bypass_ttl
         if not DaraCore.is_null(request.handshake_fail_policy):
             query['HandshakeFailPolicy'] = request.handshake_fail_policy
+        if not DaraCore.is_null(request.inspect_mode):
+            query['InspectMode'] = request.inspect_mode
         if not DaraCore.is_null(request.sni_verify_mode):
             query['SniVerifyMode'] = request.sni_verify_mode
         if not DaraCore.is_null(request.tls_inspect_rule_description):

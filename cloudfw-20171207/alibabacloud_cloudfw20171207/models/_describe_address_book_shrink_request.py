@@ -16,29 +16,27 @@ class DescribeAddressBookShrinkRequest(DaraModel):
         page_size: str = None,
         query: str = None,
     ):
-        # The list of member accounts for the asset address book.
+        # The list of member accounts in the asset address book.
         self.asset_member_uids_shrink = asset_member_uids_shrink
-        # Queries address books that contain the specified port. This parameter takes effect only when the **GroupType** parameter is set to **port**.
+        # The port contained in the address books to query. This parameter takes effect only when the **GroupType** parameter is set to **port**.
         self.contain_port = contain_port
-        # The page number in a paged query.
+        # The Settings for the page number of the current page during paging in a paged query.
         # 
-        # Default value: 1, which indicates that the first page of data is returned.
+        # Default value: 1. This value indicates that data on the first page is returned.
         self.current_page = current_page
         # The type of the address book.
         # 
-        # > If you do not set this parameter, IP address books and ECS tag-based address books are queried.
+        # > If you do not specify this parameter, IP address books and ECS tag-based address books are queried.
         self.group_type = group_type
         # The unique ID of the address book.
         self.group_uuid = group_uuid
-        # The language type for the address book description. Valid values:
-        # - **en**: English.
-        # - **zh**: Chinese (default).
+        # The language of the address book description.
         self.lang = lang
-        # The number of address books on each page in a paged query.
+        # The Settings for the number of address books contained on each page during paging in a paged query.
         # 
-        # Default value: 10, which indicates that each page contains 10 results. Maximum value: 50.
+        # Default value: 10. This value indicates that 10 results are returned on each page. Maximum value: 50.
         self.page_size = page_size
-        # The search condition. Enter the address book information that you want to query.
+        # The search condition. Enter the information about the address book that you want to query.
         self.query = query
 
     def validate(self):

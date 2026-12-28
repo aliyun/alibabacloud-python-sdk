@@ -1,3 +1,17 @@
+2026-12-28 Version: 10.1.1
+- Update API CreateTlsInspectRule: add request parameters EchAction.
+- Update API CreateTlsInspectRule: add request parameters InspectMode.
+- Update API DescribeEventLog: add request parameters HandleRes.
+- Update API DescribeEventLog: add response parameters Body.DataList.$.HandleMsg.
+- Update API DescribeEventLog: add response parameters Body.DataList.$.HandleRes.
+- Update API DescribeEventLog: add response parameters Body.DataList.$.HandshakeMsg.
+- Update API ListTlsInspectRules: add request parameters InspectMode.
+- Update API ListTlsInspectRules: add response parameters Body.TlsInspectRules.$.EchAction.
+- Update API ListTlsInspectRules: add response parameters Body.TlsInspectRules.$.InspectMode.
+- Update API UpdateTlsInspectRule: add request parameters EchAction.
+- Update API UpdateTlsInspectRule: add request parameters InspectMode.
+
+
 2026-12-15 Version: 10.1.0
 - Support API CreateTlsInspectRule.
 - Support API DeleteTlsInspectRule.

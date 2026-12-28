@@ -12,6 +12,7 @@ class DescribeEventLogRequest(DaraModel):
         dst_ip: str = None,
         end_time: str = None,
         firewall_type: str = None,
+        handle_res: str = None,
         lang: str = None,
         log_type: str = None,
         page_size: str = None,
@@ -29,20 +30,20 @@ class DescribeEventLogRequest(DaraModel):
         # - **3**: Brute-force attack.
         # - **4**: Scan.
         # - **5**: Other.
-        # - **6**: Information leak.
+        # - **6**: Information leakage.
         # - **7**: DoS attack.
         # - **8**: Overflow attack.
         # - **9**: Web attack.
         # - **10**: Trojan backdoor.
-        # - **11**: Virus and worm.
+        # - **11**: Virus or worm.
         # - **12**: Mining behavior.
         # - **13**: Reverse shell.
         # 
-        # > If you do not specify this parameter, events of all attack types are queried.
+        # > If you do not specify this parameter, all attack types are queried.
         self.attack_type = attack_type
-        # The page number.
+        # The page number for a paged query.
         self.current_page = current_page
-        # The destination IP address to query. If you specify this parameter, the intrusion prevention events that involve this destination IP address are queried.
+        # The destination IP address to query. If you specify this parameter, the system queries intrusion prevention events that involve this destination IP address.
         self.dst_ip = dst_ip
         # The end time of the query. The value is a UNIX timestamp in seconds.
         # 
@@ -50,13 +51,15 @@ class DescribeEventLogRequest(DaraModel):
         self.end_time = end_time
         # The type of Cloud Firewall. Valid values:
         # - **VpcFirewall**: VPC firewall.
-        # - **InternetFirewall** (default): Internet border firewall.
+        # - **InternetFirewall** (default): Internet firewall.
         self.firewall_type = firewall_type
+        # Filters logs precisely by TLS handshake result. This parameter takes effect only when LogType is set to tls and is ignored for other types. Valid values: bypass, alert, and failed. If you do not specify this parameter, records of the bypass, alert, and failed types are returned. Normal traffic with a successful handshake (success) is not returned.
+        self.handle_res = handle_res
         # The language in which you want to receive messages.
         self.lang = lang
         # The log type.
         self.log_type = log_type
-        # The number of entries to return on each page.
+        # The number of entries to return per page.
         # 
         # Default value: **6**, which indicates that 6 entries are returned on each page. Maximum value: **10**.
         self.page_size = page_size
@@ -66,7 +69,7 @@ class DescribeEventLogRequest(DaraModel):
         # - **1**: Alert.
         # - **2**: Block.
         # 
-        # > If you do not specify this parameter, events in all defense statuses are queried.
+        # > If you do not specify this parameter, all defense statuses are queried.
         self.rule_result = rule_result
         # The tracing code.
         # 
@@ -74,7 +77,7 @@ class DescribeEventLogRequest(DaraModel):
         self.source_code = source_code
         # The source IP address of the visitor.
         self.source_ip = source_ip
-        # The source IP address to query. If you specify this parameter, the intrusion prevention events that involve this source IP address are queried.
+        # The source IP address to query. If you specify this parameter, the system queries intrusion prevention events that involve this source IP address.
         self.src_ip = src_ip
         # The TLS handshake result.
         self.ssl_handshake_res = ssl_handshake_res
@@ -105,6 +108,9 @@ class DescribeEventLogRequest(DaraModel):
 
         if self.firewall_type is not None:
             result['FirewallType'] = self.firewall_type
+
+        if self.handle_res is not None:
+            result['HandleRes'] = self.handle_res
 
         if self.lang is not None:
             result['Lang'] = self.lang
@@ -154,6 +160,9 @@ class DescribeEventLogRequest(DaraModel):
 
         if m.get('FirewallType') is not None:
             self.firewall_type = m.get('FirewallType')
+
+        if m.get('HandleRes') is not None:
+            self.handle_res = m.get('HandleRes')
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')

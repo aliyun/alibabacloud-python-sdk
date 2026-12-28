@@ -9,6 +9,7 @@ class ListTlsInspectRulesRequest(DaraModel):
         self,
         association_status: str = None,
         current_page: int = None,
+        inspect_mode: str = None,
         page_size: int = None,
         source: str = None,
         tls_inspect_rule_description: str = None,
@@ -17,13 +18,19 @@ class ListTlsInspectRulesRequest(DaraModel):
         tls_inspect_rule_status: str = None,
         tls_inspect_scope_id: str = None,
     ):
-        # The firewall association status of the TLS inspection policy. Valid values:
+        # The association status of the firewall for the TLS inspection policy. Valid values:
         # - **associated**: Associated.
         # - **unassociated**: Unassociated.
         self.association_status = association_status
-        # The page number for paging during a paged query. Default value: 1.
+        # The page number for the paging query. Default value: 1.
         self.current_page = current_page
-        # The Settings for paging in a paged query, specifying the number of entries to return on each page. Default value: 20, which indicates 20 entries per page. Maximum value: 50.
+        # The TLS inspection mode. Valid values:
+        # - **offload**: TLS offload decryption inspection (default).
+        # - **certOnly**: Certificate inspection only. Service traffic is not decrypted.
+        self.inspect_mode = inspect_mode
+        # The settings for the number of entries to return per page in a paging query.
+        # 
+        # Default value: 20, which indicates 20 entries per page. Maximum value: 50.
         self.page_size = page_size
         # The source address for TLS inspection.
         self.source = source
@@ -53,6 +60,9 @@ class ListTlsInspectRulesRequest(DaraModel):
 
         if self.current_page is not None:
             result['CurrentPage'] = self.current_page
+
+        if self.inspect_mode is not None:
+            result['InspectMode'] = self.inspect_mode
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
@@ -84,6 +94,9 @@ class ListTlsInspectRulesRequest(DaraModel):
 
         if m.get('CurrentPage') is not None:
             self.current_page = m.get('CurrentPage')
+
+        if m.get('InspectMode') is not None:
+            self.inspect_mode = m.get('InspectMode')
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')

@@ -16,7 +16,7 @@ class DescribeAddressBookResponseBody(DaraModel):
         request_id: str = None,
         total_count: str = None,
     ):
-        # The list of address books.
+        # The address books.
         self.acls = acls
         # The page number of the current page.
         self.page_no = page_no
@@ -105,23 +105,36 @@ class DescribeAddressBookResponseBodyAcls(DaraModel):
         self.ack_cluster_connector_id = ack_cluster_connector_id
         # The name of the ACK cluster connector.
         self.ack_cluster_connector_name = ack_cluster_connector_name
-        # The list of pod labels in the ACK cluster.
+        # The list of ACK cluster pod labels.
         self.ack_labels = ack_labels
-        # The list of pod namespaces in the ACK cluster.
+        # The list of ACK cluster pod namespaces.
         self.ack_namespaces = ack_namespaces
-        # The address list of the address book.
+        # The list of addresses in the address book.
+        # 
+        # When GroupType is `port`:
+        # 
+        # - Elements are uniformly formatted as `start port/end port`. A single port is returned as an identical range. For example, if you enter `443`, `443/443` is returned. If you enter `80`, `80/80` is returned, regardless of whether a range format was used during input.
+        # - Elements are returned in ascending order of start ports. **The order is not guaranteed to match the input order**. Multiple ranges with the same start port are returned adjacently, and their relative order is not guaranteed by the API.
+        # - Equivalent formats (such as `80` and `80/80`) are deduplicated, and only one entry is returned.
+        # 
+        # Input and readback comparison examples:
+        # 
+        # | Input AddressList | Returned AddressList |
+        # | --- | --- |
+        # | `443,8100/8110` | `["443/443","8100/8110"]` |
+        # | `8100/8110,443,9,1000,80,80/80,80/90` | `["9/9","80/80","80/90","443/443","1000/1000","8100/8110"]` |
+        # 
+        # When comparing port sets, callers must use set semantics (ignore element order and normalize single ports to the `start/end` format before comparison). Do not rely on element order or original formats. Otherwise, differences may be detected even when the content remains unchanged.
         self.address_list = address_list
         # The number of addresses in the address book.
         self.address_list_count = address_list_count
-        # The address list of the address book that includes descriptions for individual addresses.
+        # The list of addresses with single address descriptions in the address book.
         self.addresses = addresses
-        # The list of member accounts for the asset address book.
+        # The list of member accounts in the asset address book.
         self.asset_member_uids = asset_member_uids
         # The list of regions and resource types for the asset address book.
         self.asset_region_resource_types = asset_region_resource_types
-        # Indicates whether the public IP addresses of ECS instances that match new tags are automatically added to the address book. Valid values:
-        # - **0**: The public IP addresses are not automatically added.
-        # - **1**: The public IP addresses are automatically added.
+        # Specifies whether to automatically add the public IP addresses of ECS instances that match new tags to the address book. This includes newly purchased ECS instances with tags configured and ECS instances with modified tags.
         self.auto_add_tag_ecs = auto_add_tag_ecs
         # The description of the address book.
         self.description = description
@@ -133,13 +146,11 @@ class DescribeAddressBookResponseBodyAcls(DaraModel):
         self.group_uuid = group_uuid
         # The number of times the address book is referenced.
         self.reference_count = reference_count
-        # The region of the ACK cluster connector to which the address book belongs when GroupType is an ACK address book.
+        # The region of the ACK cluster connector to which the address book belongs when GroupType is set to an ACK address book.
         self.region_no = region_no
         # The list of ECS tags.
         self.tag_list = tag_list
-        # The relationship between multiple ECS tags. Valid values:
-        # - **or**: The relationship between multiple tags is OR. The public IP address of an ECS instance that matches any tag is added to the address book.
-        # - **and**: The relationship between multiple tags is AND. The public IP address of an ECS instance that matches all tags is added to the address book.
+        # The relationship between multiple ECS tags.
         self.tag_relation = tag_relation
 
     def validate(self):
@@ -342,7 +353,7 @@ class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypes(DaraModel):
         asset_region_id: str = None,
         resource_type: main_models.DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceType = None,
     ):
-        # The region ID of the asset.
+        # The ID of the asset region.
         self.asset_region_id = asset_region_id
         # The asset type.
         self.resource_type = resource_type
@@ -429,21 +440,21 @@ class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceTypeIpv
         nlb_ipv_6: bool = None,
         slb_ipv_6: bool = None,
     ):
-        # The asset type: AIGatewayEIPv6.
+        # The AIGatewayEIPv6 asset type.
         self.ai_gateway_eipv_6 = ai_gateway_eipv_6
-        # The asset type: AlbIPv6.
+        # The AlbIPv6 asset type.
         self.alb_ipv_6 = alb_ipv_6
-        # The asset type: ApigEIPv6.
+        # The ApigEIPv6 asset type.
         self.api_gateway_eipv_6 = api_gateway_eipv_6
-        # The asset type: EcsIPv6.
+        # The EcsIPv6 asset type.
         self.ecs_ipv_6 = ecs_ipv_6
-        # The asset type: EniEIPv6.
+        # The EniEIPv6 asset type.
         self.eni_eipv_6 = eni_eipv_6
-        # The asset type: GaEIPv6.
+        # The GaEIPv6 asset type.
         self.ga_eipv_6 = ga_eipv_6
-        # The asset type: NlbIPv6.
+        # The NlbIPv6 asset type.
         self.nlb_ipv_6 = nlb_ipv_6
-        # The asset type: SlbIPv6.
+        # The SlbIPv6 asset type.
         self.slb_ipv_6 = slb_ipv_6
 
     def validate(self):
@@ -529,39 +540,39 @@ class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceTypeIpv
         slb_eip: bool = None,
         slb_public_ip: bool = None,
     ):
-        # The asset type: AIGatewayEIP.
+        # The AIGatewayEIP asset type.
         self.ai_gateway_eip = ai_gateway_eip
-        # The asset type: AlbEIP.
+        # The AlbEIP asset type.
         self.alb_eip = alb_eip
-        # The asset type: ApigEIP.
+        # The ApigEIP asset type.
         self.api_gateway_eip = api_gateway_eip
-        # The asset type: BastionHostEgressIP.
+        # The BastionHostEgressIP asset type.
         self.bastion_host_egress_ip = bastion_host_egress_ip
-        # The asset type: BastionHostIP.
+        # The BastionHostIP asset type.
         self.bastion_host_ip = bastion_host_ip
-        # The asset type: BastionHostIngressIP.
+        # The BastionHostIngressIP asset type.
         self.bastion_host_ingress_ip = bastion_host_ingress_ip
-        # The asset type: EIP.
+        # The EIP asset type.
         self.eip = eip
-        # The asset type: EcsEIP.
+        # The EcsEIP asset type.
         self.ecs_eip = ecs_eip
-        # The asset type: EcsPublicIP.
+        # The EcsPublicIP asset type.
         self.ecs_public_ip = ecs_public_ip
-        # The asset type: EniEIP.
+        # The EniEIP asset type.
         self.eni_eip = eni_eip
-        # The asset type: GaEIP.
+        # The GaEIP asset type.
         self.ga_eip = ga_eip
-        # The asset type: HAVIP.
+        # The HAVIP asset type.
         self.havip = havip
-        # The asset type: NatEIP.
+        # The NatEIP asset type.
         self.nat_eip = nat_eip
-        # The asset type: NatPublicIP.
+        # The NatPublicIP asset type.
         self.nat_public_ip = nat_public_ip
-        # The asset type: NlbEIP.
+        # The NlbEIP asset type.
         self.nlb_eip = nlb_eip
-        # The asset type: SlbEIP.
+        # The SlbEIP asset type.
         self.slb_eip = slb_eip
-        # The asset type: SlbPublicIP.
+        # The SlbPublicIP asset type.
         self.slb_public_ip = slb_public_ip
 
     def validate(self):
@@ -686,9 +697,9 @@ class DescribeAddressBookResponseBodyAclsAddresses(DaraModel):
         address: str = None,
         note: str = None,
     ):
-        # The address information of the address book.
+        # The address information in the address book.
         self.address = address
-        # The description of the individual address.
+        # The single address description.
         self.note = note
 
     def validate(self):
@@ -723,9 +734,9 @@ class DescribeAddressBookResponseBodyAclsAckLabels(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the pod label in the ACK cluster.
+        # The key of the ACK cluster pod label.
         self.key = key
-        # The value of the pod label in the ACK cluster.
+        # The value of the ACK cluster pod label.
         self.value = value
 
     def validate(self):
