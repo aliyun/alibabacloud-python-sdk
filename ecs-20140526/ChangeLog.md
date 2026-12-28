@@ -1,3 +1,10 @@
+2026-12-28 Version: 7.13.0
+- Support API DescribeSnapshotWarmups.
+- Support API DisableSnapshotWarmup.
+- Support API EnableSnapshotWarmup.
+- Update API DeleteSnapshot: add request parameters DryRun.
+
+
 2026-12-15 Version: 7.12.1
 - Update API CreateImagePipeline: add request parameters InstanceTypeFamilyOptions.
 - Update API CreateImagePipeline: add request parameters ResourceRetentionOptions.

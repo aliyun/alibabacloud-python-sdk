@@ -654,6 +654,9 @@ from ._describe_snapshot_monitor_data_response import DescribeSnapshotMonitorDat
 from ._describe_snapshot_package_request import DescribeSnapshotPackageRequest
 from ._describe_snapshot_package_response_body import DescribeSnapshotPackageResponseBody
 from ._describe_snapshot_package_response import DescribeSnapshotPackageResponse
+from ._describe_snapshot_warmups_request import DescribeSnapshotWarmupsRequest
+from ._describe_snapshot_warmups_response_body import DescribeSnapshotWarmupsResponseBody
+from ._describe_snapshot_warmups_response import DescribeSnapshotWarmupsResponse
 from ._describe_snapshots_request import DescribeSnapshotsRequest
 from ._describe_snapshots_response_body import DescribeSnapshotsResponseBody
 from ._describe_snapshots_response import DescribeSnapshotsResponse
@@ -738,6 +741,9 @@ from ._disable_disk_encryption_by_default_response import DisableDiskEncryptionB
 from ._disable_network_interface_qo_srequest import DisableNetworkInterfaceQoSRequest
 from ._disable_network_interface_qo_sresponse_body import DisableNetworkInterfaceQoSResponseBody
 from ._disable_network_interface_qo_sresponse import DisableNetworkInterfaceQoSResponse
+from ._disable_snapshot_warmup_request import DisableSnapshotWarmupRequest
+from ._disable_snapshot_warmup_response_body import DisableSnapshotWarmupResponseBody
+from ._disable_snapshot_warmup_response import DisableSnapshotWarmupResponse
 from ._enable_disk_encryption_by_default_request import EnableDiskEncryptionByDefaultRequest
 from ._enable_disk_encryption_by_default_response_body import EnableDiskEncryptionByDefaultResponseBody
 from ._enable_disk_encryption_by_default_response import EnableDiskEncryptionByDefaultResponse
@@ -747,6 +753,9 @@ from ._enable_network_interface_qo_sresponse import EnableNetworkInterfaceQoSRes
 from ._enable_physical_connection_request import EnablePhysicalConnectionRequest
 from ._enable_physical_connection_response_body import EnablePhysicalConnectionResponseBody
 from ._enable_physical_connection_response import EnablePhysicalConnectionResponse
+from ._enable_snapshot_warmup_request import EnableSnapshotWarmupRequest
+from ._enable_snapshot_warmup_response_body import EnableSnapshotWarmupResponseBody
+from ._enable_snapshot_warmup_response import EnableSnapshotWarmupResponse
 from ._end_terminal_session_request import EndTerminalSessionRequest
 from ._end_terminal_session_response_body import EndTerminalSessionResponseBody
 from ._end_terminal_session_response import EndTerminalSessionResponse
@@ -1909,6 +1918,7 @@ from ._describe_snapshot_monitor_data_response_body import DescribeSnapshotMonit
 from ._describe_snapshot_monitor_data_response_body import DescribeSnapshotMonitorDataResponseBodyMonitorData
 from ._describe_snapshot_package_response_body import DescribeSnapshotPackageResponseBodySnapshotPackagesSnapshotPackage
 from ._describe_snapshot_package_response_body import DescribeSnapshotPackageResponseBodySnapshotPackages
+from ._describe_snapshot_warmups_response_body import DescribeSnapshotWarmupsResponseBodySnapshotWarmups
 from ._describe_snapshots_request import DescribeSnapshotsRequestFilter
 from ._describe_snapshots_request import DescribeSnapshotsRequestTag
 from ._describe_snapshots_response_body import DescribeSnapshotsResponseBodySnapshotsSnapshotTagsTag
@@ -2752,6 +2762,9 @@ __all__ = [
     DescribeSnapshotPackageRequest,
     DescribeSnapshotPackageResponseBody,
     DescribeSnapshotPackageResponse,
+    DescribeSnapshotWarmupsRequest,
+    DescribeSnapshotWarmupsResponseBody,
+    DescribeSnapshotWarmupsResponse,
     DescribeSnapshotsRequest,
     DescribeSnapshotsResponseBody,
     DescribeSnapshotsResponse,
@@ -2836,6 +2849,9 @@ __all__ = [
     DisableNetworkInterfaceQoSRequest,
     DisableNetworkInterfaceQoSResponseBody,
     DisableNetworkInterfaceQoSResponse,
+    DisableSnapshotWarmupRequest,
+    DisableSnapshotWarmupResponseBody,
+    DisableSnapshotWarmupResponse,
     EnableDiskEncryptionByDefaultRequest,
     EnableDiskEncryptionByDefaultResponseBody,
     EnableDiskEncryptionByDefaultResponse,
@@ -2845,6 +2861,9 @@ __all__ = [
     EnablePhysicalConnectionRequest,
     EnablePhysicalConnectionResponseBody,
     EnablePhysicalConnectionResponse,
+    EnableSnapshotWarmupRequest,
+    EnableSnapshotWarmupResponseBody,
+    EnableSnapshotWarmupResponse,
     EndTerminalSessionRequest,
     EndTerminalSessionResponseBody,
     EndTerminalSessionResponse,
@@ -4007,6 +4026,7 @@ __all__ = [
     DescribeSnapshotMonitorDataResponseBodyMonitorData,
     DescribeSnapshotPackageResponseBodySnapshotPackagesSnapshotPackage,
     DescribeSnapshotPackageResponseBodySnapshotPackages,
+    DescribeSnapshotWarmupsResponseBodySnapshotWarmups,
     DescribeSnapshotsRequestFilter,
     DescribeSnapshotsRequestTag,
     DescribeSnapshotsResponseBodySnapshotsSnapshotTagsTag,

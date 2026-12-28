@@ -50,7 +50,7 @@ class CreateDiskRequest(DaraModel):
         # 
         # > This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
         self.bursting_enabled = bursting_enabled
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken** value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken** value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
         # The disk description. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
         # 
@@ -61,16 +61,16 @@ class CreateDiskRequest(DaraModel):
         # - cloud: basic disk.
         # - cloud_efficiency: ultra disk.
         # - cloud_ssd: standard SSD.
-        # - cloud_essd: enterprise SSD.
+        # - cloud_essd: ESSD.
         # - cloud_auto: ESSD AutoPL disk.
         # - cloud_essd_entry: ESSD Entry disk.
-        # - cloud_regional_disk_auto: regional Enterprise SSD (ESSD).
+        # - cloud_regional_disk_auto: regional ESSD.
         # - elastic_ephemeral_disk_standard: standard elastic ephemeral disk.
-        # - elastic_ephemeral_disk_premium: Premium Edition elastic ephemeral disk.
+        # - elastic_ephemeral_disk_premium: premium elastic ephemeral disk.
         # 
         # Default value: cloud.
         self.disk_category = disk_category
-        # The disk name. The name must be 2 to 128 characters in length. It can contain letters and digits (0-9). It can also contain colons (:), underscores (_), periods (.), and hyphens (-). It must start with a letter.
+        # The disk name. The name must be 2 to 128 characters in length. It can contain letters (including English and Chinese characters) and digits (0-9). It can also contain colons (:), underscores (_), periods (.), and hyphens (-). It must start with a letter.
         # 
         # Default value: empty.
         self.disk_name = disk_name
@@ -83,44 +83,44 @@ class CreateDiskRequest(DaraModel):
         # 
         # Default value: false.
         self.encrypted = encrypted
-        # The ID of the subscription instance to which the disk is automatically attached. Specify this parameter to create a subscription disk and attach it to the specified subscription instance.
+        # The ID of the subscription instance to which the created subscription disk is automatically attached.
         # 
         # - After you specify the instance ID, the ResourceGroupId, Tag.N.Key, Tag.N.Value, ClientToken, and KMSKeyId parameters are ignored.
-        # - You cannot specify both ZoneId and InstanceId.
+        # - You cannot specify both ZoneId and InstanceId at the same time.
         # 
         # Default value: empty. An empty value indicates that a pay-as-you-go disk is created, and the region and zone of the disk are determined by RegionId and ZoneId.
         self.instance_id = instance_id
         # The ID of the Key Management Service (KMS) key used for the disk.
         # 
-        # > If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the disk is created.
+        # > If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
         # > - If the disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.
         # > - If the disk is created from a shared encrypted snapshot, the service key is used by default.
-        # > - If the disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+        # > - If the disk is created in a region where account-level default encryption for block storage is enabled, the specified account-level key is used by default.
         # > - In other cases, the service key is used by default.
         self.kmskey_id = kmskey_id
-        # Specifies whether to enable the multi-attach feature. Valid values:
+        # Specifies whether to enable the Multi-Attach feature. Valid values:
         # 
         # - Disabled: disables the feature.
-        # - Enabled: enables the feature. Only enterprise SSDs (not standard SSD) support the Settings of Enabled.
+        # - Enabled: enables the feature. Currently, only ESSDs support being set to `Enabled`.
         # 
         # Default value: Disabled.
         # 
-        # > Disks with the multi-attach feature enabled only support the pay-as-you-go Billable methods. Therefore, when `MultiAttach` is set to `Enabled`, you cannot specify the `InstanceId` parameter. You can invoke the [AttachDisk](https://help.aliyun.com/document_detail/25515.html) operation to attach the disk after it is created. Note that disks with the multi-attach feature enabled can only be attached as data disks.
+        # > Disks with the Multi-Attach feature enabled only support the pay-as-you-go billing method. Therefore, when `MultiAttach` is set to `Enabled`, you cannot configure the Settings for the `InstanceId` parameter. You can call [AttachDisk](https://help.aliyun.com/document_detail/25515.html) to attach the disk after it is created. Note that disks with the Multi-Attach feature enabled can only be attached as data disks.
         self.multi_attach = multi_attach
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # Settings for the performance level of the enterprise SSD (not applicable to standard SSD). Valid values:
+        # The performance level of the ESSD. Valid values:
         # 
-        # - PL0: A single disk delivers up to 10,000 random read/write IOPS.
-        # - PL1: A single disk delivers up to 50,000 random read/write IOPS.
-        # - PL2: A single disk delivers up to 100,000 random read/write IOPS.
-        # - PL3: A single disk delivers up to 1,000,000 random read/write IOPS.
+        # - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+        # - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
+        # - PL2: A single disk can deliver up to 100,000 random read/write IOPS.
+        # - PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.
         # 
         # Default value: PL1.
         # 
-        # For more information about how to select an enterprise SSD performance level, see [enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
+        # For more information about how to select an ESSD performance level, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
         self.performance_level = performance_level
-        # The provisioned read/write IOPS for the ESSD AutoPL disk. Valid values:
+        # The provisioned read/write IOPS for a single ESSD AutoPL disk. Valid values:
         # 
         # - Capacity (GiB) <= 3: Provisioned performance is not supported.
         # 
@@ -132,9 +132,9 @@ class CreateDiskRequest(DaraModel):
         # 
         # > This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
         self.provisioned_iops = provisioned_iops
-        # The access mode of the disk.
+        # The disk access mode.
         self.read_write_mode = read_write_mode
-        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+        # The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -142,36 +142,36 @@ class CreateDiskRequest(DaraModel):
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The disk size. Unit: GiB. You must specify this parameter. Valid values:
+        # The size of the disk. Unit: GiB. You must specify a value for this parameter. Valid values:
         # 
-        # - cloud: 5 to 2,000.
-        # - cloud_efficiency: 20 to 32,768.
-        # - cloud_ssd: 20 to 32,768.
-        # - cloud_essd: The valid values depend on the `PerformanceLevel` parameter.
-        #   - PL0: 1 to 65,536.
-        #   - PL1: 20 to 65,536.
-        #   - PL2: 461 to 65,536.
-        #   - PL3: 1,261 to 65,536.
+        # -   cloud: 5 to 2,000.
+        # -   cloud_efficiency: 20 to 32,768.
+        # -   cloud_ssd: 20 to 32,768.
+        # -   cloud_essd: The valid values vary based on the value of `PerformanceLevel`.
+        #     - PL0: 1 to 65,536.
+        #     - PL1: 20 to 65,536.
+        #     - PL2: 461 to 65,536.
+        #     - PL3: 1,261 to 65,536.
         # - cloud_auto: 1 to 65,536.
         # - cloud_essd_entry: 10 to 32,768.
         # - cloud_regional_disk_auto: 10 to 65,536.
         # - elastic_ephemeral_disk_standard: 64 to 8,192.
         # - elastic_ephemeral_disk_premium: 64 to 8,192.
         # 
-        # If you specify the `SnapshotId` parameter, the `SnapshotId` and `Size` parameters have the following limits:
+        # If you specify the `SnapshotId` parameter, the following limits apply to the `SnapshotId` and `Size` parameters:
         # 
-        # - If the snapshot size corresponding to `SnapshotId` is greater than the specified `Size` value, the created disk size is equal to the snapshot size.
-        # - If the snapshot size corresponding to `SnapshotId` is less than the specified `Size` value, the created disk size is equal to the specified `Size` value.
+        # - If the size of the snapshot specified by `SnapshotId` is greater than the value of `Size`, the size of the created disk is equal to the size of the specified snapshot.
+        # - If the size of the snapshot specified by `SnapshotId` is less than the value of `Size`, the size of the created disk is equal to the value of `Size`.
         self.size = size
         # The ID of the snapshot used to create the disk. Snapshots created on or before July 15, 2013 cannot be used to create disks. 
         # 
-        # The `SnapshotId` and `Size` parameters have the following limits:
+        # The SnapshotId and Size parameters have the following limits:
         # 
-        # - If the snapshot size corresponding to `SnapshotId` is greater than the specified `Size` value, the created disk size is equal to the snapshot size.
-        # - If the snapshot size corresponding to `SnapshotId` is less than the specified `Size` value, the created disk size is equal to the specified `Size` value.
+        # - If snapshot size of the snapshot specified by `SnapshotId` is greater than the value of `Size`, the created disk size is snapshot size of the specified snapshot.
+        # - If snapshot size of the snapshot specified by `SnapshotId` is less than the value of `Size`, the created disk size is the value of `Size`.
         # - You cannot use snapshots to create elastic ephemeral disks.
         self.snapshot_id = snapshot_id
-        # The ID of the dedicated block storage cluster. Specify this parameter if you want to create the disk in a specific dedicated block storage cluster.
+        # The ID of the dedicated block storage cluster. Specify this parameter if you want to create the disk in a specified dedicated block storage cluster.
         # 
         # > You can specify only one of the storage set parameters (`StorageSetId` and `StorageSetPartitionNumber`) and the dedicated block storage cluster parameter (`StorageClusterId`). If you specify both, the API call fails.
         self.storage_cluster_id = storage_cluster_id
@@ -179,16 +179,16 @@ class CreateDiskRequest(DaraModel):
         # 
         # > You can specify only one of the storage set parameters (`StorageSetId` and `StorageSetPartitionNumber`) and the dedicated block storage cluster parameter (`StorageClusterId`). If you specify both, the API call fails.
         self.storage_set_id = storage_set_id
-        # The number of partitions in the storage set. Valid values: greater than or equal to 2. The maximum value cannot exceed the privilege quota limit displayed after you call the [DescribeAccountAttributes](https://help.aliyun.com/document_detail/73772.html) operation.
+        # The number of partitions in the storage set. Valid values: greater than or equal to 2. The maximum value cannot exceed the privilege quota limit displayed after you call [DescribeAccountAttributes](https://help.aliyun.com/document_detail/73772.html).
         # 
         # Default value: 2.
         self.storage_set_partition_number = storage_set_partition_number
         # The tags of the disk.
         self.tag = tag
-        # The zone ID. Specify this parameter to create a pay-as-you-go disk in a specific zone.
+        # The zone ID. This parameter is required when you create a pay-as-you-go disk in a specified zone.
         # 
         # - If you do not specify InstanceId, ZoneId is required.
-        # - You cannot specify both ZoneId and InstanceId.
+        # - You cannot specify both ZoneId and InstanceId at the same time.
         # 
         # 
         # > You do not need to specify ZoneId for disks of the `cloud_regional_disk_auto` type.

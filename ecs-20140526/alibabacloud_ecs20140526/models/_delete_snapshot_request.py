@@ -7,6 +7,7 @@ from darabonba.model import DaraModel
 class DeleteSnapshotRequest(DaraModel):
     def __init__(
         self,
+        dry_run: bool = None,
         force: bool = None,
         owner_account: str = None,
         owner_id: int = None,
@@ -14,11 +15,13 @@ class DeleteSnapshotRequest(DaraModel):
         resource_owner_id: int = None,
         snapshot_id: str = None,
     ):
-        # Specifies whether to force delete a snapshot that has been used to create a disk. Valid values:
+        # Specifies whether to only perform a dry run for this request. Valid values: - true: sends a check request, and the operation is not actually performed. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned. - false (default): sends a normal request, and the request is directly executed after the check succeeds.
+        self.dry_run = dry_run
+        # Specifies whether to force delete a snapshot that has been used to create a cloud disk. Valid values:
         # 
-        # - true: Force deletes the snapshot. After the snapshot is force deleted, the disk cannot be reinitialized.
+        # - true: force deletes the snapshot. After the snapshot is force deleted, the cloud disk cannot be reinitialized.
         # 
-        # - false: Does not force delete the snapshot.
+        # - false: does not force delete the snapshot.
         # 
         # Default value: false.
         self.force = force
@@ -39,6 +42,9 @@ class DeleteSnapshotRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
+
         if self.force is not None:
             result['Force'] = self.force
 
@@ -61,6 +67,9 @@ class DeleteSnapshotRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
+
         if m.get('Force') is not None:
             self.force = m.get('Force')
 

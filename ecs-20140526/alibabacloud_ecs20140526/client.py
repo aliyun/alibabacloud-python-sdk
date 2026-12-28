@@ -11920,6 +11920,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteSnapshotResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.force):
             query['Force'] = request.force
         if not DaraCore.is_null(request.owner_account):
@@ -11958,6 +11960,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteSnapshotResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.force):
             query['Force'] = request.force
         if not DaraCore.is_null(request.owner_account):
@@ -24649,6 +24653,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_snapshot_package_with_options_async(request, runtime)
 
+    def describe_snapshot_warmups_with_options(
+        self,
+        request: main_models.DescribeSnapshotWarmupsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSnapshotWarmupsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.snapshot_id):
+            query['SnapshotId'] = request.snapshot_id
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSnapshotWarmups',
+            version = '2014-05-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSnapshotWarmupsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_snapshot_warmups_with_options_async(
+        self,
+        request: main_models.DescribeSnapshotWarmupsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSnapshotWarmupsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.snapshot_id):
+            query['SnapshotId'] = request.snapshot_id
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSnapshotWarmups',
+            version = '2014-05-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSnapshotWarmupsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_snapshot_warmups(
+        self,
+        request: main_models.DescribeSnapshotWarmupsRequest,
+    ) -> main_models.DescribeSnapshotWarmupsResponse:
+        runtime = RuntimeOptions()
+        return self.describe_snapshot_warmups_with_options(request, runtime)
+
+    async def describe_snapshot_warmups_async(
+        self,
+        request: main_models.DescribeSnapshotWarmupsRequest,
+    ) -> main_models.DescribeSnapshotWarmupsResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_snapshot_warmups_with_options_async(request, runtime)
+
     def describe_snapshots_with_options(
         self,
         request: main_models.DescribeSnapshotsRequest,
@@ -27537,6 +27635,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.disable_network_interface_qo_swith_options_async(request, runtime)
 
+    def disable_snapshot_warmup_with_options(
+        self,
+        request: main_models.DisableSnapshotWarmupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DisableSnapshotWarmupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.snapshot_id):
+            query['SnapshotId'] = request.snapshot_id
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DisableSnapshotWarmup',
+            version = '2014-05-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DisableSnapshotWarmupResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def disable_snapshot_warmup_with_options_async(
+        self,
+        request: main_models.DisableSnapshotWarmupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DisableSnapshotWarmupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.snapshot_id):
+            query['SnapshotId'] = request.snapshot_id
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DisableSnapshotWarmup',
+            version = '2014-05-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DisableSnapshotWarmupResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def disable_snapshot_warmup(
+        self,
+        request: main_models.DisableSnapshotWarmupRequest,
+    ) -> main_models.DisableSnapshotWarmupResponse:
+        runtime = RuntimeOptions()
+        return self.disable_snapshot_warmup_with_options(request, runtime)
+
+    async def disable_snapshot_warmup_async(
+        self,
+        request: main_models.DisableSnapshotWarmupRequest,
+    ) -> main_models.DisableSnapshotWarmupResponse:
+        runtime = RuntimeOptions()
+        return await self.disable_snapshot_warmup_with_options_async(request, runtime)
+
     def enable_disk_encryption_by_default_with_options(
         self,
         request: main_models.EnableDiskEncryptionByDefaultRequest,
@@ -27818,6 +28002,100 @@ class Client(OpenApiClient):
     ) -> main_models.EnablePhysicalConnectionResponse:
         runtime = RuntimeOptions()
         return await self.enable_physical_connection_with_options_async(request, runtime)
+
+    def enable_snapshot_warmup_with_options(
+        self,
+        request: main_models.EnableSnapshotWarmupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EnableSnapshotWarmupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.max_concurrency_create_disk_count):
+            query['MaxConcurrencyCreateDiskCount'] = request.max_concurrency_create_disk_count
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.retention_hours):
+            query['RetentionHours'] = request.retention_hours
+        if not DaraCore.is_null(request.snapshot_id):
+            query['SnapshotId'] = request.snapshot_id
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EnableSnapshotWarmup',
+            version = '2014-05-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EnableSnapshotWarmupResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def enable_snapshot_warmup_with_options_async(
+        self,
+        request: main_models.EnableSnapshotWarmupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EnableSnapshotWarmupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.max_concurrency_create_disk_count):
+            query['MaxConcurrencyCreateDiskCount'] = request.max_concurrency_create_disk_count
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.retention_hours):
+            query['RetentionHours'] = request.retention_hours
+        if not DaraCore.is_null(request.snapshot_id):
+            query['SnapshotId'] = request.snapshot_id
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EnableSnapshotWarmup',
+            version = '2014-05-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EnableSnapshotWarmupResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def enable_snapshot_warmup(
+        self,
+        request: main_models.EnableSnapshotWarmupRequest,
+    ) -> main_models.EnableSnapshotWarmupResponse:
+        runtime = RuntimeOptions()
+        return self.enable_snapshot_warmup_with_options(request, runtime)
+
+    async def enable_snapshot_warmup_async(
+        self,
+        request: main_models.EnableSnapshotWarmupRequest,
+    ) -> main_models.EnableSnapshotWarmupResponse:
+        runtime = RuntimeOptions()
+        return await self.enable_snapshot_warmup_with_options_async(request, runtime)
 
     def end_terminal_session_with_options(
         self,

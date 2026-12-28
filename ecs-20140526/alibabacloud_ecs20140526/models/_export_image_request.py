@@ -18,9 +18,11 @@ class ExportImageRequest(DaraModel):
         resource_owner_id: int = None,
         role_name: str = None,
     ):
-        # Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and the image is not exported. A value of false indicates that the image is exported.
+        # Specifies whether to only precheck the request. Valid values:
+        # - true: The system only checks the request and does not export the image.
+        # - false: The system exports the image.
         self.dry_run = dry_run
-        # The export format of the image file. Valid values:
+        # The format of the exported image file. Valid values:
         # - raw
         # - vhd
         # - qcow2

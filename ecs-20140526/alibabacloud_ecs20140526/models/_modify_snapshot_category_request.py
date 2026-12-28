@@ -17,7 +17,7 @@ class ModifySnapshotCategoryRequest(DaraModel):
     ):
         # The snapshot type.
         # 
-        # - Archive: Archive snapshot
+        # - Archive: archive snapshot
         self.category = category
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -25,7 +25,7 @@ class ModifySnapshotCategoryRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The retention period of the snapshot in days. The retention period starts from the time when the snapshot is created, which is specified by CreationTime. A standard snapshot must be retained for at least 14 days after it is created before it can be archived.
         # 
-        # Archive snapshots have a retention period limit and must be retained in the archive state for at least 60 days. When you calculate the retention period of an archive snapshot, the period during which the snapshot was retained as a standard snapshot is deducted. If you delete an archive snapshot before it is retained for 60 days, you are charged for 60 days of archive storage. For more information, see [Snapshot billing](https://help.aliyun.com/document_detail/56159.html).
+        # Archive snapshots have a retention period limit and must be retained as archive snapshots for at least 60 days. When calculating the retention period of an archive snapshot, the time during which the snapshot was retained as a standard snapshot is deducted. If you delete an archive snapshot before it is retained for 60 days, you are charged for 60 days of archive storage. For more information, see [Snapshot billing](https://help.aliyun.com/document_detail/56159.html).
         # 
         # Valid values: 74 to 65536.
         # 
