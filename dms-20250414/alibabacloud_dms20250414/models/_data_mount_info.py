@@ -12,13 +12,13 @@ class DataMountInfo(DaraModel):
         prefix: str = None,
         read_only: bool = None,
     ):
-        # The name of the mount directory. The actual mount path is prefixed with /Workspace/data/.
+        # The directory where data is mounted. The actual mount directory is prefixed with /Workspace/data/.
         self.mount_folder_name = mount_folder_name
-        # The name of the OSS bucket.
+        # The OSS bucket.
         self.oss_bucket = oss_bucket
-        # The prefix. If this parameter is not specified, the root directory is used.
+        # The path prefix. The root directory is queried by default.
         self.prefix = prefix
-        # Whether to mount the data volume as read-only.
+        # Specifies whether the data volume is read-only.
         # 
         # Default value: false.
         self.read_only = read_only

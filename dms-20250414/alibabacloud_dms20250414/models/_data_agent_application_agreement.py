@@ -13,15 +13,10 @@ class DataAgentApplicationAgreement(DaraModel):
         status: str = None,
         workspace_id: str = None,
     ):
-        # The expiration time of the agreement in ISO 8601 UTC string format. This field is omitted if the agreement is unsigned. The agreement expires when this time is reached. The default validity period is 10 calendar years from the signing date.
         self.expires_at = expires_at
-        # The region of the workspace to which the agreement belongs.
         self.region_id = region_id
-        # The signing time in ISO 8601 UTC string format. This field is omitted if the agreement is unsigned. Repeated signing within the validity period retains the original time, and re-signing after expiration updates the time.
         self.signed_at = signed_at
-        # The agreement status. Valid values: NOT_SIGNED (unsigned), EXPIRED (expired), and SIGNED (signed and valid). Both NOT_SIGNED and EXPIRED are business statuses returned upon a successful query.
         self.status = status
-        # The stable identifier of the workspace to which the agreement belongs.
         self.workspace_id = workspace_id
 
     def validate(self):

@@ -23,39 +23,35 @@ class OneMetaKnowledgeBaseDocument(DaraModel):
     ):
         # The document description.
         self.description = description
-        # The number of chunks.
+        # The number of knowledge chunks.
         self.docs_count = docs_count
-        # The name of the document loader.
+        # The document loader name.
         self.document_loader_name = document_loader_name
-        # The file extension.
+        # The document extension type.
         self.file_ext = file_ext
-        # The file size, in bytes.
+        # The document size in bytes.
         self.file_size = file_size
-        # When the document was created.
+        # The document creation time.
         self.gmt_create = gmt_create
-        # When the document was last modified.
+        # The document modification time.
         self.gmt_modified = gmt_modified
         # The knowledge base ID.
         self.kb_uuid = kb_uuid
-        # Keywords extracted from the document.
+        # The document keywords.
         self.keywords = keywords
         # The document name.
         self.name = name
-        # The document status. Valid values are:
+        # The document status. Valid values:
         # 
-        # - **0**: Complete.
-        # 
-        # - **-1**: Unprocessed.
-        # 
-        # - **-2**: Parsing.
-        # 
-        # - **-3**: Failed.
-        # 
-        # - **-4**: Canceled.
+        # - **0**: The document is parsed.
+        # - **-1**: The document is not parsed.
+        # - **-2**: The document is being parsed.
+        # - **-3**: The document parsing failed.
+        # - **-4**: The document parsing is canceled.
         self.state = state
-        # The summary of the document.
+        # The document summary.
         self.summary = summary
-        # The name of the text splitter.
+        # The document tokenizer name.
         self.text_splitter_name = text_splitter_name
 
     def validate(self):

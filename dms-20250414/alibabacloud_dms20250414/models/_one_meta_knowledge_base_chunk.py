@@ -13,15 +13,15 @@ class OneMetaKnowledgeBaseChunk(DaraModel):
         doc_name: str = None,
         id: str = None,
     ):
-        # The time when the chunk was last modified.
+        # The knowledge chunk modification time.
         self.chunk_mtime = chunk_mtime
-        # The title of the chunk.
+        # The knowledge chunk title.
         self.chunk_title = chunk_title
-        # The content of the chunk.
+        # The knowledge chunk content.
         self.content = content
-        # The name of the document.
+        # The document name.
         self.doc_name = doc_name
-        # The unique identifier for the chunk.
+        # The knowledge chunk ID.
         self.id = id
 
     def validate(self):

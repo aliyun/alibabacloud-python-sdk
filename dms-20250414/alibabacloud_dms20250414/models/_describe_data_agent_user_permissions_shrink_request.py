@@ -11,11 +11,11 @@ class DescribeDataAgentUserPermissionsShrinkRequest(DaraModel):
         user_key: str = None,
         workspace_id: str = None,
     ):
-        # The query scopes specified by database and table pairs. If this parameter is not specified, the entire workspace is queried. You can specify up to 1,000 database and table scopes, and the total number of table names across all scopes cannot exceed 1,000.
+        # The query scope specified by database and table pairs. If not specified, the entire workspace is queried. You can specify up to 1,000 database and table pairs, and the total number of table names across all pairs cannot exceed 1,000.
         self.database_scopes_shrink = database_scopes_shrink
-        # The UID of the account to be queried or the principal identifier of the role. The maximum length is 128 characters. Account identifier example: `209074723538726xxx`. Role identifier example: `209074723538726xxx:rolexxx`. Full name rules override role wildcard rules.
+        # The UID of the account to query or the principal identifier of the role, up to 128 characters in length. Example account identifier: `209074723538726xxx`. Example role identifier: `209074723538726xxx:rolexxx`. Full name rules override role wildcard rules.
         self.user_key = user_key
-        # The ID of the public workspace. The maximum length is 64 characters.
+        # The public workspace ID. The maximum length is 64 characters.
         self.workspace_id = workspace_id
 
     def validate(self):

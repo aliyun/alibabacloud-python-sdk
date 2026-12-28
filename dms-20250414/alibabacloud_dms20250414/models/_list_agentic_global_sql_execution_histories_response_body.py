@@ -25,9 +25,7 @@ class ListAgenticGlobalSqlExecutionHistoriesResponseBody(DaraModel):
         self.error_message = error_message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # - true: The request is successful.
-        # - false: The request fails.
+        # Indicates whether the request is successful. true indicates success, and false indicates failure.
         self.success = success
         # The total number of entries that meet the conditions.
         self.total_count = total_count
@@ -108,6 +106,7 @@ class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData(DaraModel):
         error: str = None,
         executed_sql: str = None,
         execution_status: str = None,
+        network_type: str = None,
         original_sql: str = None,
         query_id: str = None,
         returned_rows: int = None,
@@ -120,50 +119,45 @@ class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData(DaraModel):
         self.actor_id = actor_id
         # The name of the actor.
         self.actor_name = actor_name
-        # The type of the actor. Valid values:
-        # - HUMAN: User.
-        # - AGENT: Agent.
+        # The type of the actor. HUMAN indicates a user, and AGENT indicates an agent.
         self.actor_type = actor_type
         # The number of affected rows.
         self.affected_rows = affected_rows
-        # The ID of the user to whom the agent belongs, starting with usr_.
+        # The ID of the user to which the agent belongs, starting with usr_.
         self.agent_owner_id = agent_owner_id
         # The API ID of the data service.
         self.api_id = api_id
         # The name of the data service API.
         self.api_name = api_name
-        # The catalog UUID to which this execution belongs.
+        # The catalog UUID to which the current execution belongs.
         self.catalog_uuid = catalog_uuid
-        # The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when the IP address is not recorded.
+        # The IP address of the client that initiates the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.
         self.client_ip = client_ip
         # The execution duration of the SQL statement.
         self.cost = cost
         # The search name of the database.
         self.database_search_name = database_search_name
-        # The database UUID to which this execution belongs.
+        # The database UUID to which the current execution belongs.
         self.database_uuid = database_uuid
-        # The error message returned when the execution fails.
+        # The error message when the execution fails.
         self.error = error
-        # The actual SQL statement executed.
+        # The actually executed SQL statement.
         self.executed_sql = executed_sql
-        # The execution status. Valid values:
-        # - SUCCESS: The execution is successful.
-        # - FAILED: The execution fails.
-        # - BLOCKED: The execution is intercepted or not actually executed.
+        # The execution status. SUCCESS indicates success, FAILED indicates failure, and BLOCKED indicates that the execution was blocked or not actually executed.
         self.execution_status = execution_status
+        # The client network type of the current execution. Valid values: public, private, and internal. This field is empty when not recorded or unidentifiable, and is not inferred from the client IP address.
+        self.network_type = network_type
         # The original SQL statement.
         self.original_sql = original_sql
-        # The query ID of this execution.
+        # The query ID of the current execution.
         self.query_id = query_id
         # The number of returned rows.
         self.returned_rows = returned_rows
-        # The execution scenario. Valid values:
-        # - AGENT_QUERY: The agent directly executes the SQL statement.
-        # - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+        # The execution scenario. AGENT_QUERY indicates that the agent directly executes the SQL statement, and WORKFLOW_QUERY indicates that the SQL statement is asynchronously executed through a workflow.
         self.scenario = scenario
         # The SQL type.
         self.sql_type = sql_type
-        # The execution start time. Format: yyyy-MM-dd HH:mm:ss.
+        # The execution start time, in the yyyy-MM-dd HH:mm:ss format.
         self.start_time = start_time
         # The workflow ID. This field may be empty in non-workflow scenarios.
         self.workflow_id = workflow_id
@@ -220,6 +214,9 @@ class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData(DaraModel):
 
         if self.execution_status is not None:
             result['ExecutionStatus'] = self.execution_status
+
+        if self.network_type is not None:
+            result['NetworkType'] = self.network_type
 
         if self.original_sql is not None:
             result['OriginalSql'] = self.original_sql
@@ -290,6 +287,9 @@ class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData(DaraModel):
 
         if m.get('ExecutionStatus') is not None:
             self.execution_status = m.get('ExecutionStatus')
+
+        if m.get('NetworkType') is not None:
+            self.network_type = m.get('NetworkType')
 
         if m.get('OriginalSql') is not None:
             self.original_sql = m.get('OriginalSql')

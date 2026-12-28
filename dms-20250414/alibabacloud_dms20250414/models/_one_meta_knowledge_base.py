@@ -18,25 +18,27 @@ class OneMetaKnowledgeBase(DaraModel):
         state: int = None,
         tag: str = None,
     ):
-        # The creator of the knowledge base.
+        # The creator.
         self.creator = creator
-        # The description of the knowledge base.
+        # The knowledge base description.
         self.description = description
-        # The domain of the knowledge base.
+        # The knowledge base scope.
         self.domain = domain
-        # Additional information about the knowledge base.
+        # The additional information of the knowledge base.
         self.extra_info = extra_info
-        # The time when the knowledge base was created.
+        # The creation time.
         self.gmt_create = gmt_create
-        # The time when the knowledge base was last modified.
+        # The update time.
         self.gmt_modified = gmt_modified
-        # The UUID of the knowledge base.
+        # The knowledge base UUID.
         self.kb_uuid = kb_uuid
-        # The name of the knowledge base.
+        # The knowledge base name.
         self.name = name
-        # The state of the knowledge base. Valid values include 0 (No data) and 1 (Available).
+        # The knowledge base status. Valid values:
+        # - 0: No data
+        # - 1: Available
         self.state = state
-        # The tag of the knowledge base.
+        # The knowledge base tags.
         self.tag = tag
 
     def validate(self):

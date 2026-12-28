@@ -1,3 +1,8 @@
+2026-12-28 Version: 5.1.1
+- Update API ListAgenticGlobalSqlExecutionHistories: add response parameters Body.Data.$.NetworkType.
+- Update API ListAgenticSqlExecutionHistories: add response parameters Body.Data.$.NetworkType.
+
+
 2026-12-22 Version: 5.1.0
 - Support API DescribeDataAgentUserPermissions.
 

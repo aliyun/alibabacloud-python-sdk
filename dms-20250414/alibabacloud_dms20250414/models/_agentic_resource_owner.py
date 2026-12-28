@@ -22,37 +22,33 @@ class AgenticResourceOwner(DaraModel):
         owner_principal_type: str = None,
         resource_type: str = None,
     ):
-        # The instance alias. This display property comes from the catalog to which the resource belongs and is used only for frontend display to align with the data permission list. It is populated only in the My Assets or Managed Resources query scenarios and is null in other scenarios.
+        # 实例别名，来自资源所属 Catalog 的展示属性，仅用于前端展示，与数据权限列表对齐。仅「我的资产 / 负责的资源」查询场景回填，其余场景为 null
         self.catalog_alias = catalog_alias
-        # The instance data source type, used only for frontend display. It is populated only in the My Assets or Managed Resources query scenarios and is null in other scenarios.
+        # 实例数据源类型，仅用于前端展示。仅「我的资产 / 负责的资源」查询场景回填，其余场景为 null
         self.catalog_data_source_type = catalog_data_source_type
-        # The instance environment type, used only for frontend display. It is populated only in the My Assets or Managed Resources query scenarios and is null in other scenarios.
+        # 实例环境类型，仅用于前端展示。仅「我的资产 / 负责的资源」查询场景回填，其余场景为 null
         self.catalog_env_type = catalog_env_type
-        # The instance host, used only for frontend display. Built-in sample data sources are masked as ******. It is populated only in the My Assets or Managed Resources query scenarios and is null in other scenarios.
+        # 实例 host，仅用于前端展示；内置示例数据源会脱敏为 ******。仅「我的资产 / 负责的资源」查询场景回填，其余场景为 null
         self.catalog_host = catalog_host
-        # The instance port, used only for frontend display. Built-in sample data sources are masked as ******. It is populated only in the My Assets or Managed Resources query scenarios and is null in other scenarios.
+        # 实例 port，仅用于前端展示；内置示例数据源会脱敏为 ******。仅「我的资产 / 负责的资源」查询场景回填，其余场景为 null
         self.catalog_port = catalog_port
-        # The UUID of the catalog to which the resource belongs.
+        # 资源所属 Catalog 的 uuid
         self.catalog_uuid = catalog_uuid
-        # The UUID of the instance data source to which the resource belongs. It is used only for frontend display and instance locating. Non-sensitive connection information is not masked. It is populated only in the My Assets or Managed Resources query scenarios and is null in other scenarios.
+        # 资源所属实例数据源 uuid，仅用于前端展示与实例定位，非敏感连接信息不脱敏。仅「我的资产 / 负责的资源」查询场景回填，其余场景为 null
         self.data_source_uuid = data_source_uuid
-        # The fully qualified name of the database. It has a value only when ResourceType is DATABASE and is populated by the downstream service, which facilitates direct frontend display. For MySQL, it is the database name itself. For PostgreSQL or SQL Server, it is in the format of DatabaseName.SchemaName.
+        # 库限定名，仅 ResourceType=DATABASE 且下游回填时有值，便于前端直接展示。MySQL 系为库名本身，PostgreSQL / SQL Server 系为 库名.Schema 名
         self.database_qualified_name = database_qualified_name
-        # The UUID of the database. It has a value only when ResourceType is DATABASE.
+        # 库 uuid，仅 ResourceType=DATABASE 时有值
         self.database_uuid = database_uuid
-        # The principal ID of the operator who registered the ownership relationship. The downstream service does not return this field in the My Assets query scenario, and the value is null.
+        # 登记该归属关系的操作人主体 id。查「我的资产」场景下游不返回该字段，为 null
         self.grant_by = grant_by
-        # The source channel of the ownership. CONSOLE indicates manual registration in the console. Other values indicate that the ownership is written by the built-in system. The downstream service does not return this field in the My Assets query scenario, and the value is null.
+        # 归属来源渠道。CONSOLE=控制台人工登记；其余值由系统内建归属写入。查「我的资产」场景下游不返回该字段，为 null
         self.grant_from = grant_from
-        # The principal ID of the owner. This is the internal principal ID of the gateway with a usr_ or agt_ prefix, not the Alibaba Cloud UID.
+        # Owner 主体 id（usr_ / agt_ 前缀的网关内部主体 id，非阿里云 uid）
         self.owner_principal_id = owner_principal_id
-        # The principal type of the owner. Valid values:
-        # - USER: Human user.
-        # - AGENT: Managed agent.
+        # Owner 主体类型。USER=人类用户；AGENT=托管 Agent
         self.owner_principal_type = owner_principal_type
-        # The ownership level. Valid values:
-        # - INSTANCE: Instance-level ownership. The coordinate includes only CatalogUuid.
-        # - DATABASE: Database-level ownership. The coordinate includes CatalogUuid and DatabaseUuid.
+        # 归属层级。INSTANCE=实例级归属（坐标只有 CatalogUuid）；DATABASE=库级归属（坐标为 CatalogUuid + DatabaseUuid）
         self.resource_type = resource_type
 
     def validate(self):
