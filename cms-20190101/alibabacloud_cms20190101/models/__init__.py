@@ -14,6 +14,9 @@ from ._notification_strategy import NotificationStrategy
 from ._notification_template import NotificationTemplate
 from ._pushing_target import PushingTarget
 from ._subscription import Subscription
+from ._active_contact_channel_request import ActiveContactChannelRequest
+from ._active_contact_channel_response_body import ActiveContactChannelResponseBody
+from ._active_contact_channel_response import ActiveContactChannelResponse
 from ._add_tags_request import AddTagsRequest
 from ._add_tags_response_body import AddTagsResponseBody
 from ._add_tags_response import AddTagsResponse
@@ -88,6 +91,9 @@ from ._cursor_request import CursorRequest
 from ._cursor_shrink_request import CursorShrinkRequest
 from ._cursor_response_body import CursorResponseBody
 from ._cursor_response import CursorResponse
+from ._delete_alert_strategy_relation_request import DeleteAlertStrategyRelationRequest
+from ._delete_alert_strategy_relation_response_body import DeleteAlertStrategyRelationResponseBody
+from ._delete_alert_strategy_relation_response import DeleteAlertStrategyRelationResponse
 from ._delete_contact_request import DeleteContactRequest
 from ._delete_contact_response_body import DeleteContactResponseBody
 from ._delete_contact_response import DeleteContactResponse
@@ -184,6 +190,9 @@ from ._describe_alert_log_histogram_response import DescribeAlertLogHistogramRes
 from ._describe_alert_log_list_request import DescribeAlertLogListRequest
 from ._describe_alert_log_list_response_body import DescribeAlertLogListResponseBody
 from ._describe_alert_log_list_response import DescribeAlertLogListResponse
+from ._describe_alert_strategy_relation_attribute_request import DescribeAlertStrategyRelationAttributeRequest
+from ._describe_alert_strategy_relation_attribute_response_body import DescribeAlertStrategyRelationAttributeResponseBody
+from ._describe_alert_strategy_relation_attribute_response import DescribeAlertStrategyRelationAttributeResponse
 from ._describe_alerting_metric_rule_resources_request import DescribeAlertingMetricRuleResourcesRequest
 from ._describe_alerting_metric_rule_resources_response_body import DescribeAlertingMetricRuleResourcesResponseBody
 from ._describe_alerting_metric_rule_resources_response import DescribeAlertingMetricRuleResourcesResponse
@@ -244,6 +253,9 @@ from ._describe_hybrid_monitor_slsgroup_response import DescribeHybridMonitorSLS
 from ._describe_hybrid_monitor_task_list_request import DescribeHybridMonitorTaskListRequest
 from ._describe_hybrid_monitor_task_list_response_body import DescribeHybridMonitorTaskListResponseBody
 from ._describe_hybrid_monitor_task_list_response import DescribeHybridMonitorTaskListResponse
+from ._describe_intelligent_guard_task_instance_request import DescribeIntelligentGuardTaskInstanceRequest
+from ._describe_intelligent_guard_task_instance_response_body import DescribeIntelligentGuardTaskInstanceResponseBody
+from ._describe_intelligent_guard_task_instance_response import DescribeIntelligentGuardTaskInstanceResponse
 from ._describe_log_monitor_attribute_request import DescribeLogMonitorAttributeRequest
 from ._describe_log_monitor_attribute_response_body import DescribeLogMonitorAttributeResponseBody
 from ._describe_log_monitor_attribute_response import DescribeLogMonitorAttributeResponse
@@ -325,6 +337,9 @@ from ._describe_monitoring_agent_statuses_response import DescribeMonitoringAgen
 from ._describe_monitoring_config_request import DescribeMonitoringConfigRequest
 from ._describe_monitoring_config_response_body import DescribeMonitoringConfigResponseBody
 from ._describe_monitoring_config_response import DescribeMonitoringConfigResponse
+from ._describe_notification_strategy_list_request import DescribeNotificationStrategyListRequest
+from ._describe_notification_strategy_list_response_body import DescribeNotificationStrategyListResponseBody
+from ._describe_notification_strategy_list_response import DescribeNotificationStrategyListResponse
 from ._describe_product_resource_tag_key_list_request import DescribeProductResourceTagKeyListRequest
 from ._describe_product_resource_tag_key_list_response_body import DescribeProductResourceTagKeyListResponseBody
 from ._describe_product_resource_tag_key_list_response import DescribeProductResourceTagKeyListResponse
@@ -457,6 +472,9 @@ from ._modify_site_monitor_response import ModifySiteMonitorResponse
 from ._open_cms_service_request import OpenCmsServiceRequest
 from ._open_cms_service_response_body import OpenCmsServiceResponseBody
 from ._open_cms_service_response import OpenCmsServiceResponse
+from ._put_alert_strategy_relation_request import PutAlertStrategyRelationRequest
+from ._put_alert_strategy_relation_response_body import PutAlertStrategyRelationResponseBody
+from ._put_alert_strategy_relation_response import PutAlertStrategyRelationResponse
 from ._put_contact_request import PutContactRequest
 from ._put_contact_response_body import PutContactResponseBody
 from ._put_contact_response import PutContactResponse
@@ -741,6 +759,8 @@ from ._describe_hybrid_monitor_task_list_response_body import DescribeHybridMoni
 from ._describe_hybrid_monitor_task_list_response_body import DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigStatistics
 from ._describe_hybrid_monitor_task_list_response_body import DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfig
 from ._describe_hybrid_monitor_task_list_response_body import DescribeHybridMonitorTaskListResponseBodyTaskList
+from ._describe_intelligent_guard_task_instance_response_body import DescribeIntelligentGuardTaskInstanceResponseBodyDataGuardStatus
+from ._describe_intelligent_guard_task_instance_response_body import DescribeIntelligentGuardTaskInstanceResponseBodyData
 from ._describe_log_monitor_attribute_response_body import DescribeLogMonitorAttributeResponseBodyLogMonitorAggregates
 from ._describe_log_monitor_attribute_response_body import DescribeLogMonitorAttributeResponseBodyLogMonitorValueFilter
 from ._describe_log_monitor_attribute_response_body import DescribeLogMonitorAttributeResponseBodyLogMonitor
@@ -987,6 +1007,9 @@ __all__ = [
     NotificationTemplate,
     PushingTarget,
     Subscription,
+    ActiveContactChannelRequest,
+    ActiveContactChannelResponseBody,
+    ActiveContactChannelResponse,
     AddTagsRequest,
     AddTagsResponseBody,
     AddTagsResponse,
@@ -1061,6 +1084,9 @@ __all__ = [
     CursorShrinkRequest,
     CursorResponseBody,
     CursorResponse,
+    DeleteAlertStrategyRelationRequest,
+    DeleteAlertStrategyRelationResponseBody,
+    DeleteAlertStrategyRelationResponse,
     DeleteContactRequest,
     DeleteContactResponseBody,
     DeleteContactResponse,
@@ -1157,6 +1183,9 @@ __all__ = [
     DescribeAlertLogListRequest,
     DescribeAlertLogListResponseBody,
     DescribeAlertLogListResponse,
+    DescribeAlertStrategyRelationAttributeRequest,
+    DescribeAlertStrategyRelationAttributeResponseBody,
+    DescribeAlertStrategyRelationAttributeResponse,
     DescribeAlertingMetricRuleResourcesRequest,
     DescribeAlertingMetricRuleResourcesResponseBody,
     DescribeAlertingMetricRuleResourcesResponse,
@@ -1217,6 +1246,9 @@ __all__ = [
     DescribeHybridMonitorTaskListRequest,
     DescribeHybridMonitorTaskListResponseBody,
     DescribeHybridMonitorTaskListResponse,
+    DescribeIntelligentGuardTaskInstanceRequest,
+    DescribeIntelligentGuardTaskInstanceResponseBody,
+    DescribeIntelligentGuardTaskInstanceResponse,
     DescribeLogMonitorAttributeRequest,
     DescribeLogMonitorAttributeResponseBody,
     DescribeLogMonitorAttributeResponse,
@@ -1298,6 +1330,9 @@ __all__ = [
     DescribeMonitoringConfigRequest,
     DescribeMonitoringConfigResponseBody,
     DescribeMonitoringConfigResponse,
+    DescribeNotificationStrategyListRequest,
+    DescribeNotificationStrategyListResponseBody,
+    DescribeNotificationStrategyListResponse,
     DescribeProductResourceTagKeyListRequest,
     DescribeProductResourceTagKeyListResponseBody,
     DescribeProductResourceTagKeyListResponse,
@@ -1430,6 +1465,9 @@ __all__ = [
     OpenCmsServiceRequest,
     OpenCmsServiceResponseBody,
     OpenCmsServiceResponse,
+    PutAlertStrategyRelationRequest,
+    PutAlertStrategyRelationResponseBody,
+    PutAlertStrategyRelationResponse,
     PutContactRequest,
     PutContactResponseBody,
     PutContactResponse,
@@ -1714,6 +1752,8 @@ __all__ = [
     DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigStatistics,
     DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfig,
     DescribeHybridMonitorTaskListResponseBodyTaskList,
+    DescribeIntelligentGuardTaskInstanceResponseBodyDataGuardStatus,
+    DescribeIntelligentGuardTaskInstanceResponseBodyData,
     DescribeLogMonitorAttributeResponseBodyLogMonitorAggregates,
     DescribeLogMonitorAttributeResponseBodyLogMonitorValueFilter,
     DescribeLogMonitorAttributeResponseBodyLogMonitor,

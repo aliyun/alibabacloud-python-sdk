@@ -13,11 +13,11 @@ class DescribeSiteMonitorExecutionPackageRequest(DaraModel):
         task_id: str = None,
         transaction_id: str = None,
     ):
-        # The end time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.
+        # The end time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.
         self.end_time = end_time
         # The source IP address of the detection point used for the task execution.
         self.probe_ip = probe_ip
-        # The start time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.
+        # The start time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.
         self.start_time = start_time
         # The ID of the site monitoring task to query.
         self.task_id = task_id

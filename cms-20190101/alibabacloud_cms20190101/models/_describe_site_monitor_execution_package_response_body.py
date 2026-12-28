@@ -16,9 +16,9 @@ class DescribeSiteMonitorExecutionPackageResponseBody(DaraModel):
     ):
         # The data returned for the packet capture query, which includes a list of download links for the packet capture files.
         self.data = data
-        # The ID of the request, which is used to troubleshoot issues.
+        # The ID of the request. You can use the ID to troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the API request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.
+        # Indicates whether the request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.
         self.success = success
 
     def validate(self):
@@ -96,7 +96,7 @@ class DescribeSiteMonitorExecutionPackageResponseBodyDataUrls(DaraModel):
         self,
         url: str = None,
     ):
-        # The download link for the packet capture file.
+        # The download link for a packet capture file.
         self.url = url
 
     def validate(self):

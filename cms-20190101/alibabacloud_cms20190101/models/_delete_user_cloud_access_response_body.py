@@ -12,9 +12,9 @@ class DeleteUserCloudAccessResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business return code. `200` is returned if the deletion is successful.
+        # The business return code. `200` is returned if the deletion succeeds.
         self.code = code
-        # The operation result message. `success` is returned if the deletion is successful, and an error message is returned if the deletion fails.
+        # The operation result message. `success` is returned if the deletion succeeds, and an error message is returned if the deletion fails.
         self.message = message
         # Id of the request
         self.request_id = request_id

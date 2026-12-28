@@ -23,18 +23,31 @@ class NotificationStrategy(DaraModel):
         user_id: str = None,
         uuid: str = None,
     ):
+        # The creation time.
         self.create_time = create_time
+        # The description.
         self.description = description
+        # The escalation settings.
         self.escalation_setting = escalation_setting
+        # The filter settings.
         self.filter_setting = filter_setting
+        # The grouping settings.
         self.grouping_setting = grouping_setting
+        # The name.
+        # 
         # This parameter is required.
         self.name = name
+        # The associated product.
         self.product = product
+        # The push settings.
         self.pushing_setting = pushing_setting
+        # The routing settings.
         self.route_setting = route_setting
+        # The update time.
         self.update_time = update_time
+        # The user ID.
         self.user_id = user_id
+        # The universally unique identifier (UUID) of the notification policy.
         self.uuid = uuid
 
     def validate(self):
@@ -142,6 +155,7 @@ class NotificationStrategyRouteSetting(DaraModel):
         self,
         routes: List[main_models.NotificationStrategyRouteSettingRoutes] = None,
     ):
+        # The list of routing branches.
         self.routes = routes
 
     def validate(self):
@@ -178,7 +192,9 @@ class NotificationStrategyRouteSettingRoutes(DaraModel):
         conditions: List[main_models.NotificationStrategyRouteSettingRoutesConditions] = None,
         escalation_uuid: str = None,
     ):
+        # The routing conditions.
         self.conditions = conditions
+        # The route notification configuration.
         self.escalation_uuid = escalation_uuid
 
     def validate(self):
@@ -222,8 +238,11 @@ class NotificationStrategyRouteSettingRoutesConditions(DaraModel):
         op: str = None,
         value: str = None,
     ):
+        # The field.
         self.field = field
+        # The comparison operator.
         self.op = op
+        # The comparison value.
         self.value = value
 
     def validate(self):
@@ -266,9 +285,13 @@ class NotificationStrategyPushingSetting(DaraModel):
         target_uuids: List[str] = None,
         template_uuid: str = None,
     ):
+        # The push message format.
         self.pushing_data_format = pushing_data_format
+        # The data range.
         self.range = range
+        # The list of push target UUIDs.
         self.target_uuids = target_uuids
+        # The UUID of the template.
         self.template_uuid = template_uuid
 
     def validate(self):
@@ -318,10 +341,15 @@ class NotificationStrategyGroupingSetting(DaraModel):
         silence_sec: int = None,
         times: int = None,
     ):
+        # Specifies whether to enable direct forwarding of raw alert data.
         self.enable_raw_alert_dispatching = enable_raw_alert_dispatching
+        # The grouping items.
         self.grouping_items = grouping_items
+        # The check period in minutes.
         self.period_min = period_min
+        # The silence duration in seconds.
         self.silence_sec = silence_sec
+        # The number of triggers.
         self.times = times
 
     def validate(self):
@@ -382,7 +410,9 @@ class NotificationStrategyGroupingSettingGroupingItems(DaraModel):
         keys: List[str] = None,
         type: str = None,
     ):
+        # The grouping keys.
         self.keys = keys
+        # The grouping type.
         self.type = type
 
     def validate(self):
@@ -417,7 +447,9 @@ class NotificationStrategyFilterSetting(DaraModel):
         black_list: List[List[main_models.NotificationStrategyFilterSettingBlackList]] = None,
         white_list: List[List[main_models.NotificationStrategyFilterSettingWhiteList]] = None,
     ):
+        # The blacklist.
         self.black_list = black_list
+        # The whitelist.
         self.white_list = white_list
 
     def validate(self):
@@ -484,10 +516,16 @@ class NotificationStrategyFilterSettingWhiteList(DaraModel):
         op: str = None,
         value: str = None,
     ):
+        # The filter field.
+        # 
         # This parameter is required.
         self.field = field
+        # The filter type.
+        # 
         # This parameter is required.
         self.op = op
+        # The filter data.
+        # 
         # This parameter is required.
         self.value = value
 
@@ -530,10 +568,16 @@ class NotificationStrategyFilterSettingBlackList(DaraModel):
         op: str = None,
         value: str = None,
     ):
+        # The filter field.
+        # 
         # This parameter is required.
         self.field = field
+        # The filter type.
+        # 
         # This parameter is required.
         self.op = op
+        # The filter data.
+        # 
         # This parameter is required.
         self.value = value
 
@@ -579,11 +623,17 @@ class NotificationStrategyEscalationSetting(DaraModel):
         range: str = None,
         retrigger_min: int = None,
     ):
+        # The auto-resolve duration in minutes.
         self.auto_resolve_min = auto_resolve_min
+        # The custom notification channels.
         self.custom_channels = custom_channels
+        # The minimum escalation level.
         self.escalation_level = escalation_level
+        # The UUID of the escalation rule.
         self.escalation_uuid = escalation_uuid
+        # The data range.
         self.range = range
+        # The retrigger interval in minutes.
         self.retrigger_min = retrigger_min
 
     def validate(self):
@@ -651,9 +701,13 @@ class NotificationStrategyEscalationSettingCustomChannels(DaraModel):
         severities: List[str] = None,
         template_uuid: str = None,
     ):
+        # The channel type.
+        # 
         # This parameter is required.
         self.channel_type = channel_type
+        # The severity list.
         self.severities = severities
+        # The UUID of the notification template.
         self.template_uuid = template_uuid
 
     def validate(self):

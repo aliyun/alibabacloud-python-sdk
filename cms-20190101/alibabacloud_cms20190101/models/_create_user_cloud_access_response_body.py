@@ -14,10 +14,15 @@ class CreateUserCloudAccessResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
+        # The business status code for this call. `200` indicates that the call succeeded.
         self.code = code
+        # The third-party cloud access record returned after a successful call.
         self.data = data
+        # The result message for this call. `success` is returned if the call succeeds.
         self.message = message
+        # Id of the request
         self.request_id = request_id
+        # Indicates whether the call succeeded. `true` indicates success, and `false` indicates failure.
         self.success = success
 
     def validate(self):
@@ -78,13 +83,21 @@ class CreateUserCloudAccessResponseBodyData(DaraModel):
         kms_key_region: str = None,
         kms_main_key_id: str = None,
     ):
+        # The description provided when the access record was created.
         self.cloud_access_desc = cloud_access_desc
+        # The ID assigned by CloudMonitor to the new access record.
         self.cloud_access_id = cloud_access_id
+        # The desensitized display value of the third-party cloud AccessKey ID.
         self.cloud_access_key_id_digest = cloud_access_key_id_digest
+        # The desensitized display value of the third-party cloud AccessKey Secret.
         self.cloud_access_secret_digest = cloud_access_secret_digest
+        # The identifier of the third-party cloud vendor specified when the access record was created.
         self.cloud_type = cloud_type
+        # The identifier of the third-party cloud user corresponding to this access record.
         self.cloud_user_id = cloud_user_id
+        # The region ID of the Alibaba Cloud KMS master key used when the access record was created.
         self.kms_key_region = kms_key_region
+        # The desensitized value of the Alibaba Cloud KMS master key ID used when the access record was created.
         self.kms_main_key_id = kms_main_key_id
 
     def validate(self):

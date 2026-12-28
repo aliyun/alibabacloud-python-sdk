@@ -10,7 +10,7 @@ class ReportSyntheticFileUploadedResponseBody(DaraModel):
         file_report_result: bool = None,
         request_id: str = None,
     ):
-        # The report result of the site monitoring CA certificate file. A value of `true` indicates that the uploaded file passed the check and was transferred and registered. A value of `false` indicates that the file check, transfer, or registration failed.
+        # The report result of the CA certificate file for site monitoring. A value of `true` indicates that the uploaded file passed the check and was stored and registered. A value of `false` indicates that the file check, storage, or registration failed.
         self.file_report_result = file_report_result
         # Id of the request
         self.request_id = request_id

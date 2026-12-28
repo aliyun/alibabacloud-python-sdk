@@ -91,6 +91,80 @@ class Client(OpenApiClient):
             return endpoint_map.get(region_id)
         return Utils.get_endpoint_rules(product_id, region_id, endpoint_rule, network, suffix)
 
+    def active_contact_channel_with_options(
+        self,
+        request: main_models.ActiveContactChannelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ActiveContactChannelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.active_code):
+            query['ActiveCode'] = request.active_code
+        if not DaraCore.is_null(request.channel):
+            query['Channel'] = request.channel
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ActiveContactChannel',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ActiveContactChannelResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def active_contact_channel_with_options_async(
+        self,
+        request: main_models.ActiveContactChannelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ActiveContactChannelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.active_code):
+            query['ActiveCode'] = request.active_code
+        if not DaraCore.is_null(request.channel):
+            query['Channel'] = request.channel
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ActiveContactChannel',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ActiveContactChannelResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def active_contact_channel(
+        self,
+        request: main_models.ActiveContactChannelRequest,
+    ) -> main_models.ActiveContactChannelResponse:
+        runtime = RuntimeOptions()
+        return self.active_contact_channel_with_options(request, runtime)
+
+    async def active_contact_channel_async(
+        self,
+        request: main_models.ActiveContactChannelRequest,
+    ) -> main_models.ActiveContactChannelResponse:
+        runtime = RuntimeOptions()
+        return await self.active_contact_channel_with_options_async(request, runtime)
+
     def add_tags_with_options(
         self,
         request: main_models.AddTagsRequest,
@@ -2238,6 +2312,76 @@ class Client(OpenApiClient):
     ) -> main_models.CursorResponse:
         runtime = RuntimeOptions()
         return await self.cursor_with_options_async(request, runtime)
+
+    def delete_alert_strategy_relation_with_options(
+        self,
+        request: main_models.DeleteAlertStrategyRelationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAlertStrategyRelationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.alert_name):
+            query['AlertName'] = request.alert_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAlertStrategyRelation',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAlertStrategyRelationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_alert_strategy_relation_with_options_async(
+        self,
+        request: main_models.DeleteAlertStrategyRelationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAlertStrategyRelationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.alert_name):
+            query['AlertName'] = request.alert_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAlertStrategyRelation',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAlertStrategyRelationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_alert_strategy_relation(
+        self,
+        request: main_models.DeleteAlertStrategyRelationRequest,
+    ) -> main_models.DeleteAlertStrategyRelationResponse:
+        runtime = RuntimeOptions()
+        return self.delete_alert_strategy_relation_with_options(request, runtime)
+
+    async def delete_alert_strategy_relation_async(
+        self,
+        request: main_models.DeleteAlertStrategyRelationRequest,
+    ) -> main_models.DeleteAlertStrategyRelationResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_alert_strategy_relation_with_options_async(request, runtime)
 
     def delete_contact_with_options(
         self,
@@ -4819,6 +4963,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_alert_log_list_with_options_async(request, runtime)
 
+    def describe_alert_strategy_relation_attribute_with_options(
+        self,
+        request: main_models.DescribeAlertStrategyRelationAttributeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAlertStrategyRelationAttributeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.alert_name):
+            query['AlertName'] = request.alert_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAlertStrategyRelationAttribute',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAlertStrategyRelationAttributeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_alert_strategy_relation_attribute_with_options_async(
+        self,
+        request: main_models.DescribeAlertStrategyRelationAttributeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAlertStrategyRelationAttributeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.alert_name):
+            query['AlertName'] = request.alert_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAlertStrategyRelationAttribute',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAlertStrategyRelationAttributeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_alert_strategy_relation_attribute(
+        self,
+        request: main_models.DescribeAlertStrategyRelationAttributeRequest,
+    ) -> main_models.DescribeAlertStrategyRelationAttributeResponse:
+        runtime = RuntimeOptions()
+        return self.describe_alert_strategy_relation_attribute_with_options(request, runtime)
+
+    async def describe_alert_strategy_relation_attribute_async(
+        self,
+        request: main_models.DescribeAlertStrategyRelationAttributeRequest,
+    ) -> main_models.DescribeAlertStrategyRelationAttributeResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_alert_strategy_relation_attribute_with_options_async(request, runtime)
+
     def describe_alerting_metric_rule_resources_with_options(
         self,
         request: main_models.DescribeAlertingMetricRuleResourcesRequest,
@@ -6482,6 +6696,92 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeHybridMonitorTaskListResponse:
         runtime = RuntimeOptions()
         return await self.describe_hybrid_monitor_task_list_with_options_async(request, runtime)
+
+    def describe_intelligent_guard_task_instance_with_options(
+        self,
+        request: main_models.DescribeIntelligentGuardTaskInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeIntelligentGuardTaskInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.guard_type):
+            query['GuardType'] = request.guard_type
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeIntelligentGuardTaskInstance',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeIntelligentGuardTaskInstanceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_intelligent_guard_task_instance_with_options_async(
+        self,
+        request: main_models.DescribeIntelligentGuardTaskInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeIntelligentGuardTaskInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.guard_type):
+            query['GuardType'] = request.guard_type
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeIntelligentGuardTaskInstance',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeIntelligentGuardTaskInstanceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_intelligent_guard_task_instance(
+        self,
+        request: main_models.DescribeIntelligentGuardTaskInstanceRequest,
+    ) -> main_models.DescribeIntelligentGuardTaskInstanceResponse:
+        runtime = RuntimeOptions()
+        return self.describe_intelligent_guard_task_instance_with_options(request, runtime)
+
+    async def describe_intelligent_guard_task_instance_async(
+        self,
+        request: main_models.DescribeIntelligentGuardTaskInstanceRequest,
+    ) -> main_models.DescribeIntelligentGuardTaskInstanceResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_intelligent_guard_task_instance_with_options_async(request, runtime)
 
     def describe_log_monitor_attribute_with_options(
         self,
@@ -8732,6 +9032,88 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeMonitoringConfigResponse:
         runtime = RuntimeOptions()
         return await self.describe_monitoring_config_with_options_async(request, runtime)
+
+    def describe_notification_strategy_list_with_options(
+        self,
+        request: main_models.DescribeNotificationStrategyListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeNotificationStrategyListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.page):
+            query['Page'] = request.page
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.uuid):
+            query['Uuid'] = request.uuid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeNotificationStrategyList',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeNotificationStrategyListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_notification_strategy_list_with_options_async(
+        self,
+        request: main_models.DescribeNotificationStrategyListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeNotificationStrategyListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.page):
+            query['Page'] = request.page
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.uuid):
+            query['Uuid'] = request.uuid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeNotificationStrategyList',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeNotificationStrategyListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_notification_strategy_list(
+        self,
+        request: main_models.DescribeNotificationStrategyListRequest,
+    ) -> main_models.DescribeNotificationStrategyListResponse:
+        runtime = RuntimeOptions()
+        return self.describe_notification_strategy_list_with_options(request, runtime)
+
+    async def describe_notification_strategy_list_async(
+        self,
+        request: main_models.DescribeNotificationStrategyListRequest,
+    ) -> main_models.DescribeNotificationStrategyListResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_notification_strategy_list_with_options_async(request, runtime)
 
     def describe_product_resource_tag_key_list_with_options(
         self,
@@ -12308,6 +12690,80 @@ class Client(OpenApiClient):
     ) -> main_models.OpenCmsServiceResponse:
         runtime = RuntimeOptions()
         return await self.open_cms_service_with_options_async(request, runtime)
+
+    def put_alert_strategy_relation_with_options(
+        self,
+        request: main_models.PutAlertStrategyRelationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.PutAlertStrategyRelationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.alert_name):
+            query['AlertName'] = request.alert_name
+        if not DaraCore.is_null(request.strategy_uuid):
+            query['StrategyUuid'] = request.strategy_uuid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'PutAlertStrategyRelation',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PutAlertStrategyRelationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def put_alert_strategy_relation_with_options_async(
+        self,
+        request: main_models.PutAlertStrategyRelationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.PutAlertStrategyRelationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.alert_name):
+            query['AlertName'] = request.alert_name
+        if not DaraCore.is_null(request.strategy_uuid):
+            query['StrategyUuid'] = request.strategy_uuid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'PutAlertStrategyRelation',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PutAlertStrategyRelationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def put_alert_strategy_relation(
+        self,
+        request: main_models.PutAlertStrategyRelationRequest,
+    ) -> main_models.PutAlertStrategyRelationResponse:
+        runtime = RuntimeOptions()
+        return self.put_alert_strategy_relation_with_options(request, runtime)
+
+    async def put_alert_strategy_relation_async(
+        self,
+        request: main_models.PutAlertStrategyRelationRequest,
+    ) -> main_models.PutAlertStrategyRelationResponse:
+        runtime = RuntimeOptions()
+        return await self.put_alert_strategy_relation_with_options_async(request, runtime)
 
     def put_contact_with_options(
         self,

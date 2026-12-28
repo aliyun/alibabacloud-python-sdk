@@ -18,7 +18,7 @@ class DeleteResourceReportTaskResponseBody(DaraModel):
         self.message = message
         # The ID of the API request.
         self.request_id = request_id
-        # Indicates whether the deletion was successful. A value of `true` indicates that the deletion was successful, and a value of `false` indicates that the deletion failed.
+        # Indicates whether the deletion is successful. A value of `true` indicates that the deletion is successful, and a value of `false` indicates that the deletion fails.
         self.success = success
 
     def validate(self):

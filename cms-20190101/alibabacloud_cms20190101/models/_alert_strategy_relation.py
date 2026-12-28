@@ -10,7 +10,9 @@ class AlertStrategyRelation(DaraModel):
         alert_name: str = None,
         strategy_uuid: str = None,
     ):
+        # The name of the alert rule.
         self.alert_name = alert_name
+        # The UUID of the notification policy.
         self.strategy_uuid = strategy_uuid
 
     def validate(self):

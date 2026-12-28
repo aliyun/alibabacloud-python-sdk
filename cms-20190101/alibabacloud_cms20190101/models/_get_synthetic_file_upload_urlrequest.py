@@ -11,8 +11,12 @@ class GetSyntheticFileUploadURLRequest(DaraModel):
         file_type: int = None,
         region_id: str = None,
     ):
+        # The original name of the file to be uploaded, which can include an extension.
+        # 
         # This parameter is required.
         self.file_name = file_name
+        # The type code of the file to be uploaded. The server recognizes `0` (`NOOP`), `1` (CA certificate), and `2` (user certificate).
+        # 
         # This parameter is required.
         self.file_type = file_type
         self.region_id = region_id

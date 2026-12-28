@@ -1,3 +1,12 @@
+2026-12-28 Version: 4.3.0
+- Support API ActiveContactChannel.
+- Support API DeleteAlertStrategyRelation.
+- Support API DescribeAlertStrategyRelationAttribute.
+- Support API DescribeIntelligentGuardTaskInstance.
+- Support API DescribeNotificationStrategyList.
+- Support API PutAlertStrategyRelation.
+
+
 2026-12-25 Version: 4.2.0
 - Support API CreateUserCloudAccess.
 - Support API DeleteResourceReportTask.

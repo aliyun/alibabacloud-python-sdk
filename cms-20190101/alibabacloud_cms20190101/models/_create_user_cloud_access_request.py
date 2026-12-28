@@ -15,17 +15,29 @@ class CreateUserCloudAccessRequest(DaraModel):
         kms_key_region: str = None,
         kms_main_key_id: str = None,
     ):
+        # The description of the third-party cloud access record. The description must not contain an AccessKey ID or AccessKey Secret.
         self.cloud_access_desc = cloud_access_desc
+        # The AccessKey ID issued by the third-party cloud, paired with CloudAccessSecret.
+        # 
         # This parameter is required.
         self.cloud_access_key = cloud_access_key
+        # The AccessKey Secret of the third-party cloud, paired with CloudAccessKey.
+        # 
         # This parameter is required.
         self.cloud_access_secret = cloud_access_secret
+        # The identifier of the third-party cloud vendor. `aws` indicates Amazon Web Services.
+        # 
         # This parameter is required.
         self.cloud_type = cloud_type
+        # The identifier of the third-party cloud user, used to distinguish different access identities.
+        # 
         # This parameter is required.
         self.cloud_user_id = cloud_user_id
+        # The region ID of the Alibaba Cloud KMS master key. The CloudMonitor monitoring service invokes KMS in this region to generate a data key (DK).
+        # 
         # This parameter is required.
         self.kms_key_region = kms_key_region
+        # The key ID of the Alibaba Cloud KMS master key used to protect the data key (DK). The data key (DK) is used to encrypt the third-party cloud access keys.
         self.kms_main_key_id = kms_main_key_id
 
     def validate(self):
