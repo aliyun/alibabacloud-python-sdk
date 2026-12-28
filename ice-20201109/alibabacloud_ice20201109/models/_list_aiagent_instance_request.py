@@ -19,9 +19,9 @@ class ListAIAgentInstanceRequest(DaraModel):
         self.aiagent_id = aiagent_id
         # The end time of the query in ISO 8601 format. Default value: none.
         self.end_time = end_time
-        # The page number. Default value: 1. Valid values: 1 to 100.
+        # The page number. Valid values: 1 to 100. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Default value: 10. Valid values: 0 to 100.
+        # The number of entries per page. Valid values: 0 to 100. Default value: 10.
         self.page_size = page_size
         # The start time of the query in ISO 8601 format. Default value: none.
         self.start_time = start_time

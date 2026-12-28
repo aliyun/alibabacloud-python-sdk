@@ -14,7 +14,7 @@ class ListCustomizedVoicesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The returned result.
+        # The returned data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -65,7 +65,7 @@ class ListCustomizedVoicesResponseBodyData(DaraModel):
     ):
         # The list of personalized voices.
         self.customized_voice_list = customized_voice_list
-        # The total number of entries.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -114,7 +114,7 @@ class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList(DaraModel):
         voice_id: str = None,
         voice_name: str = None,
     ):
-        # The ID of the demo audio media asset.
+        # The media asset ID of the demo audio.
         self.demo_audio_media_id = demo_audio_media_id
         # The gender. Valid values:
         # - female: Female.
@@ -128,8 +128,9 @@ class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList(DaraModel):
         # - navigation: Navigation.
         self.scenario = scenario
         # The voice type. Valid values:
-        #   - Basic: Basic edition.
-        #   - Standard: Standard edition.
+        #   - Basic: Basic Edition.
+        #   - Standard: Standard Edition.
+        #   - CosyVoice: CosyVoice Edition.
         self.type = type
         # The voice description.
         self.voice_desc = voice_desc

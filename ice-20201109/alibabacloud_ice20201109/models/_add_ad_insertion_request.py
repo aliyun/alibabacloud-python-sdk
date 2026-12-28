@@ -18,36 +18,36 @@ class AddAdInsertionRequest(DaraModel):
         personalization_threshold: int = None,
         slate_ad_url: str = None,
     ):
-        # Specifies whether to pass through ad markers. Default value: OFF.
+        # Specifies whether ad marker passthrough is enabled. Valid values: ON and OFF. Default value: OFF.
         self.ad_marker_passthrough = ad_marker_passthrough
-        # The URL of the ad decision server. The URL supports the HTTP and HTTPS protocols. It can be up to 2,048 characters in length.
+        # The ad decision server URL. It supports the HTTP and HTTPS protocols and can be up to 2,048 characters in length.
         # 
         # This parameter is required.
         self.ads_url = ads_url
-        # The CDN prefix for ad segments. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.
+        # The CDN prefix for ad segments. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.
         self.cdn_ad_segment_url_prefix = cdn_ad_segment_url_prefix
-        # The CDN prefix for video content segments. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.
+        # The CDN prefix for video content segments. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.
         self.cdn_content_segment_url_prefix = cdn_content_segment_url_prefix
-        # The client token that is used to ensure idempotence. The token must be unique for each request to prevent duplicate submissions. It can be up to 200 characters in length.
+        # The client token that is used to ensure idempotency. Each submission must use a unique token to prevent duplicate form submissions. It can be up to 200 characters in length.
         self.client_token = client_token
-        # The dynamic configuration aliases. The value is a JSON string. You can add up to 20 player_params.{name} entries. The name part can be up to 150 characters in length. Under each player_params.xxx, you can add up to 50 key-value pairs. The key can be up to 150 characters in length, and the value can be up to 500 characters in length. Example:
+        # The dynamic configuration aliases. This parameter is a JSON string. You can add up to 20 player_params.{name} entries. The name part can be up to 150 characters in length. Under each player_params.xxx, you can add up to 50 key-value pairs. The key can be up to 150 characters in length, and the value can be up to 500 characters in length. Example:
         # {
         #   "player_params.{name}": {
         #     "{key}": "{value}"
         #   }
         # }
         self.config_aliases = config_aliases
-        # The prefix of the content URL. The URL supports the HTTP and HTTPS protocols. It can be up to 512 characters in length.
+        # The content URL prefix. It supports the HTTP and HTTPS protocols and can be up to 512 characters in length.
         # 
         # This parameter is required.
         self.content_url_prefix = content_url_prefix
-        # The name of the configuration. The name must be unique within the same account. It can be up to 128 characters in length and must match the regular expression [A-Za-z0-9_-]+.
+        # The configuration name. The name must be unique within the same account. It can be up to 128 characters in length and can contain only letters, digits, underscores (_), and hyphens (-).
         # 
         # This parameter is required.
         self.name = name
-        # The personalization threshold. Unit: seconds. Default value: 8.
+        # The personalization configuration threshold. Unit: seconds. Default value: 8.
         self.personalization_threshold = personalization_threshold
-        # The URL of the slate ad. The URL supports the HTTP and HTTPS protocols and only MP4 files (.mp4). It can be up to 2,048 characters in length.
+        # The slate ad URL. It supports the HTTP and HTTPS protocols and only MP4 files (.mp4). It can be up to 2,048 characters in length.
         self.slate_ad_url = slate_ad_url
 
     def validate(self):

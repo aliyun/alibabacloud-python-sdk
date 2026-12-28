@@ -13,7 +13,7 @@ class ListAIAgentInstanceResponseBody(DaraModel):
         instances: List[main_models.ListAIAgentInstanceResponseBodyInstances] = None,
         request_id: str = None,
     ):
-        # The list of agent instance structs.
+        # The list of agent instances.
         self.instances = instances
         # The request ID.
         self.request_id = request_id
@@ -64,17 +64,17 @@ class ListAIAgentInstanceResponseBodyInstances(DaraModel):
     ):
         # The template configuration used by the agent instance.
         self.agent_config = agent_config
-        # The URL of the conversation call log file for the agent. The file contains the CallLog struct in JSON format.
+        # The URL of the agent conversation call log file. The file contains the CallLog struct in JSON format.
         self.call_log_url = call_log_url
-        # The runtime configuration required for the agent.
+        # The configuration required for the agent runtime.
         self.runtime_config = runtime_config
         # The instance status. Valid values:
         # 
-        # - Created: The call is initiated, but the connection between the two parties is not established.
+        # - Created: The call is initiated but the connection between both ends is not established.
         # 
-        # - Executing: The call is being executed, and the connection between the two parties is established.
+        # - Executing: The call is in progress and the connection between both ends is established.
         # 
-        # - Finished: The call is finished.
+        # - Finished: The call is ended.
         self.status = status
         # The template configuration used by the agent instance.
         self.template_config = template_config

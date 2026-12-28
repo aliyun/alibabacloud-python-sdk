@@ -23,29 +23,31 @@ class Channel(DaraModel):
         playback_mode: str = None,
         state: int = None,
     ):
-        # Specifies whether to enable access control.
+        # Specifies whether access control is enabled.
         self.access_policy = access_policy
-        # The token for accessing the channel.
+        # The authentication token for channel playback.
+        # This field takes effect when access control is enabled (AccessPolicy is set to **true**). The token carried in the playback request must exactly match this field. Otherwise, authentication fails. If AccessPolicy is set to **false**, no validation is performed.
+        # Limits: The value cannot be empty. It supports only uppercase and lowercase letters, digits, and the following characters: - . : + @ = % _. The length cannot exceed 64 characters.
         self.access_token = access_token
-        # The ARN of the channel.
+        # The ARN of the resource.
         self.arn = arn
-        # The name of the channel.
+        # The channel name.
         self.channel_name = channel_name
-        # The tier of the channel.
+        # The channel tier.
         self.channel_tier = channel_tier
-        # The source location of the filler slate.
+        # The filler source location name.
         self.filler_source_location_name = filler_source_location_name
-        # The source name of the filler slate.
+        # The filler source name.
         self.filler_source_name = filler_source_name
         # The creation time.
         self.gmt_create = gmt_create
-        # The modification time.
+        # The modification date.
         self.gmt_modified = gmt_modified
-        # The output configurations.
+        # The output configuration list.
         self.out_put_config_list = out_put_config_list
         # The playback mode.
         self.playback_mode = playback_mode
-        # The state of the channel.
+        # The channel state.
         self.state = state
 
     def validate(self):
@@ -152,7 +154,7 @@ class ChannelOutPutConfigList(DaraModel):
         playback_url: str = None,
         source_group_name: str = None,
     ):
-        # The name of the channel.
+        # The channel name.
         self.channel_name = channel_name
         # The format.
         self.format = format
@@ -162,7 +164,7 @@ class ChannelOutPutConfigList(DaraModel):
         self.manifest_settings = manifest_settings
         # The playback URL.
         self.playback_url = playback_url
-        # The name of the source group.
+        # The source group name.
         self.source_group_name = source_group_name
 
     def validate(self):

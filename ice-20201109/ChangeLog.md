@@ -1,3 +1,7 @@
+2026-12-28 Version: 6.21.0
+- Support API DeleteCustomizedVoice.
+
+
 2026-12-07 Version: 6.20.5
 - Update API GetCustomizedVoice: add response parameters Body.Data.CustomizedVoice.ModelId.
 - Update API GetCustomizedVoice: add response parameters Body.Data.CustomizedVoice.Type.

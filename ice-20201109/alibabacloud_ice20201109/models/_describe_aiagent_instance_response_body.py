@@ -60,19 +60,19 @@ class DescribeAIAgentInstanceResponseBodyInstance(DaraModel):
     ):
         # The template configuration of the agent.
         self.agent_config = agent_config
-        # The PSTN call details. This parameter may be empty if the call has not ended.
+        # The PSTN call details. This may be empty if the call has not ended.
         self.call_info = call_info
         # The URL of the call log.
         self.call_log_url = call_log_url
         # The creation time (UTC).
         self.gmt_create = gmt_create
-        # The modification time (UTC).
+        # The update time (UTC).
         self.gmt_modified = gmt_modified
         # The runtime configuration of the agent.
         self.runtime_config = runtime_config
         # The unique identifier of the conversation. Default value: none.
         self.session_id = session_id
-        # The status of the agent instance, such as Finished and Executing.
+        # The status of the agent instance, such as Finished or Executing.
         self.status = status
         # The template configuration of the agent.
         self.template_config = template_config

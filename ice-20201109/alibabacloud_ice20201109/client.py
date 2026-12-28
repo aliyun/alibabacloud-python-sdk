@@ -5802,6 +5802,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_custom_template_with_options_async(request, runtime)
 
+    def delete_customized_voice_with_options(
+        self,
+        request: main_models.DeleteCustomizedVoiceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCustomizedVoiceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.voice_id):
+            query['VoiceId'] = request.voice_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCustomizedVoice',
+            version = '2020-11-09',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCustomizedVoiceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_customized_voice_with_options_async(
+        self,
+        request: main_models.DeleteCustomizedVoiceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCustomizedVoiceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.voice_id):
+            query['VoiceId'] = request.voice_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCustomizedVoice',
+            version = '2020-11-09',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCustomizedVoiceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_customized_voice(
+        self,
+        request: main_models.DeleteCustomizedVoiceRequest,
+    ) -> main_models.DeleteCustomizedVoiceResponse:
+        runtime = RuntimeOptions()
+        return self.delete_customized_voice_with_options(request, runtime)
+
+    async def delete_customized_voice_async(
+        self,
+        request: main_models.DeleteCustomizedVoiceRequest,
+    ) -> main_models.DeleteCustomizedVoiceResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_customized_voice_with_options_async(request, runtime)
+
     def delete_customized_voice_job_with_options(
         self,
         request: main_models.DeleteCustomizedVoiceJobRequest,

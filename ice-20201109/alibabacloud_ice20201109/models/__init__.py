@@ -268,6 +268,9 @@ from ._delete_channel_response import DeleteChannelResponse
 from ._delete_custom_template_request import DeleteCustomTemplateRequest
 from ._delete_custom_template_response_body import DeleteCustomTemplateResponseBody
 from ._delete_custom_template_response import DeleteCustomTemplateResponse
+from ._delete_customized_voice_request import DeleteCustomizedVoiceRequest
+from ._delete_customized_voice_response_body import DeleteCustomizedVoiceResponseBody
+from ._delete_customized_voice_response import DeleteCustomizedVoiceResponse
 from ._delete_customized_voice_job_request import DeleteCustomizedVoiceJobRequest
 from ._delete_customized_voice_job_response_body import DeleteCustomizedVoiceJobResponseBody
 from ._delete_customized_voice_job_response import DeleteCustomizedVoiceJobResponse
@@ -1469,6 +1472,7 @@ from ._create_vod_packaging_configuration_request import CreateVodPackagingConfi
 from ._create_yike_user_response_body import CreateYikeUserResponseBodyUserInfo
 from ._decrypt_kmsdata_key_response_body import DecryptKMSDataKeyResponseBodyDataKey
 from ._delete_avatar_training_job_response_body import DeleteAvatarTrainingJobResponseBodyData
+from ._delete_customized_voice_response_body import DeleteCustomizedVoiceResponseBodyData
 from ._delete_live_record_files_response_body import DeleteLiveRecordFilesResponseBodyDeleteFileInfoList
 from ._delete_live_snapshot_files_response_body import DeleteLiveSnapshotFilesResponseBodyDeleteFileResultList
 from ._describe_aiagent_instance_response_body import DescribeAIAgentInstanceResponseBodyInstance
@@ -2400,6 +2404,9 @@ __all__ = [
     DeleteCustomTemplateRequest,
     DeleteCustomTemplateResponseBody,
     DeleteCustomTemplateResponse,
+    DeleteCustomizedVoiceRequest,
+    DeleteCustomizedVoiceResponseBody,
+    DeleteCustomizedVoiceResponse,
     DeleteCustomizedVoiceJobRequest,
     DeleteCustomizedVoiceJobResponseBody,
     DeleteCustomizedVoiceJobResponse,
@@ -3601,6 +3608,7 @@ __all__ = [
     CreateYikeUserResponseBodyUserInfo,
     DecryptKMSDataKeyResponseBodyDataKey,
     DeleteAvatarTrainingJobResponseBodyData,
+    DeleteCustomizedVoiceResponseBodyData,
     DeleteLiveRecordFilesResponseBodyDeleteFileInfoList,
     DeleteLiveSnapshotFilesResponseBodyDeleteFileResultList,
     DescribeAIAgentInstanceResponseBodyInstance,
