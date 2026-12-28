@@ -17,13 +17,14 @@ class ModifyWebLockCreateConfigRequest(DaraModel):
         lang: str = None,
         local_backup_dir: str = None,
         mode: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         uuid: str = None,
     ):
         # The defense mode. Valid values:
         # 
-        # - **block**: Blocks requests.
-        # - **audit**: Generates alerts.
+        # - **block**: Block.
+        # - **audit**: Alert.
         # 
         # This parameter is required.
         self.defence_mode = defence_mode
@@ -31,13 +32,13 @@ class ModifyWebLockCreateConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.dir = dir
-        # The directory that does not require web tamper-proofing (excluded directory).
-        # > If the defense pattern **Mode** is set to **blacklist**, you must configure this parameter.
+        # The directory to exclude from web tamper-proofing.
+        # > You must configure this parameter when the defense pattern **Mode** is set to **blacklist**.
         self.exclusive_dir = exclusive_dir
-        # The files that do not require web tamper-proofing (excluded files).
-        # > If the defense pattern **Mode** is set to **blacklist**, you must configure this parameter.
+        # The files to exclude from web tamper-proofing.
+        # > You must configure this parameter when the defense pattern **Mode** is set to **blacklist**.
         self.exclusive_file = exclusive_file
-        # The file types that do not require web tamper-proofing (excluded file types). Separate multiple file types with a semicolon. Valid values:
+        # The file types to exclude from web tamper-proofing. Separate multiple file types with semicolons. Valid values:
         # - php
         # - jsp
         # - asp
@@ -53,12 +54,12 @@ class ModifyWebLockCreateConfigRequest(DaraModel):
         # - gif
         # - png
         # 
-        # > If the defense pattern **Mode** is set to **blacklist**, you must configure this parameter.
+        # > You must configure this parameter when the defense pattern **Mode** is set to **blacklist**.
         self.exclusive_file_type = exclusive_file_type
-        # The files that require protection.
-        # > If the defense pattern **Mode** is set to **whitelist**, you must configure this parameter.
+        # The files to protect.
+        # > You must configure this parameter when the defense pattern **Mode** is set to **whitelist**.
         self.inclusive_file = inclusive_file
-        # The file types that require web tamper-proofing. Separate multiple file types with a semicolon. Valid values:
+        # The file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:
         # - php
         # - jsp
         # - asp
@@ -74,7 +75,7 @@ class ModifyWebLockCreateConfigRequest(DaraModel):
         # - gif
         # - png
         # 
-        # > If the defense pattern **Mode** is set to **whitelist**, you must configure this parameter.
+        # > You must configure this parameter when the defense pattern **Mode** is set to **whitelist**.
         self.inclusive_file_type = inclusive_file_type
         # The language of the request and response. Valid values:
         # - **zh**: Chinese
@@ -84,11 +85,14 @@ class ModifyWebLockCreateConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.local_backup_dir = local_backup_dir
-        # The protection mode of the directory. Valid values:
+        # The protection mode for the directory. Valid values:
         # - **whitelist**: Whitelist mode. Protects the added protected directories and file types.
-        # - **blacklist**: Blacklist mode. Protects all subdirectories, file types, and specified files under the added protected directory that are not excluded.
+        # - **blacklist**: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
         self.mode = mode
-        # The source IP address.
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The IP address of the access source.
         self.source_ip = source_ip
         # The UUID of the server for which you want to add a protected directory.
         # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
@@ -134,6 +138,9 @@ class ModifyWebLockCreateConfigRequest(DaraModel):
         if self.mode is not None:
             result['Mode'] = self.mode
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -173,6 +180,9 @@ class ModifyWebLockCreateConfigRequest(DaraModel):
 
         if m.get('Mode') is not None:
             self.mode = m.get('Mode')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

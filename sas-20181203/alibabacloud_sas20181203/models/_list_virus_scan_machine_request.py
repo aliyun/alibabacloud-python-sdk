@@ -13,16 +13,18 @@ class ListVirusScanMachineRequest(DaraModel):
         resource_directory_account_id: int = None,
         uuid: str = None,
     ):
-        # The current page number for a paging query.
+        # The page number of the current page for paging in a paged query.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The number of entries per page for a paging query.
+        # The number of entries to display on the current page for paging in a paged query.
         # 
         # This parameter is required.
         self.page_size = page_size
         # The asset information to query, such as the asset name or IP address.
         self.remark = remark
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The UUID of the asset instance.
         self.uuid = uuid

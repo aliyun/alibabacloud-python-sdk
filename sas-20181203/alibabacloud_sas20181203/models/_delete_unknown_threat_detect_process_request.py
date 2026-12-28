@@ -12,8 +12,9 @@ class DeleteUnknownThreatDetectProcessRequest(DaraModel):
         process_id_list: List[str] = None,
         resource_directory_account_id: int = None,
     ):
-        # The list of process IDs. This parameter is required. If it is not provided, the service returns InvalidId (HTTP 400) with the error message: Id must not be null idList must not be null!
+        # The list of process IDs. This parameter is required. If it is not provided, the service returns an InvalidId fault (HTTP 400), and the error message is Id must not be null idList must not be null!
         self.process_id_list = process_id_list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

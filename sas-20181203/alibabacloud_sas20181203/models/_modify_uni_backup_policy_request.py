@@ -16,10 +16,11 @@ class ModifyUniBackupPolicyRequest(DaraModel):
         policy_id: int = None,
         policy_name: str = None,
         policy_status: str = None,
+        resource_directory_account_id: int = None,
         retention: int = None,
         speed_limiter: int = None,
     ):
-        # The username of the database account.
+        # The name of the database account.
         self.account_name = account_name
         # The password of the database account.
         self.account_password = account_password
@@ -28,28 +29,31 @@ class ModifyUniBackupPolicyRequest(DaraModel):
         # - **start**: the backup start time.
         # - **interval**: the interval.
         # - **type**: the unit of the interval.
-        # - **days**: the days of the week on which the backup is performed.
+        # - **days**: the days of the week when the backup is performed.
         self.full_plan = full_plan
         # The incremental backup policy. The value is in JSON format and contains the following fields:
         # - **start**: the backup start time.
         # - **interval**: the interval.
         # - **type**: the unit of the interval.
-        # - **days**: the days of the week on which the backup is performed.
+        # - **days**: the days of the week when the backup is performed.
         self.inc_plan = inc_plan
-        # The ID of the anti-ransomware backup policy for databases.
-        # >You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
+        # The ID of the database anti-ransomware backup policy.
+        # > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.policy_id = policy_id
-        # The name of the anti-ransomware backup policy for databases.
+        # The name of the database anti-ransomware backup policy.
         self.policy_name = policy_name
         # The status of the policy. Valid values:
         # - **enabled**: The policy is enabled.
         # - **disabled**: The policy is disabled.
         self.policy_status = policy_status
-        # The number of days for which backup snapshots are retained.
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The retention period of backup snapshots, in days.
         self.retention = retention
-        # The network bandwidth throttling for backup network bandwidth. Unit: bytes.
+        # The network bandwidth throttling for backups. Unit: bytes.
         self.speed_limiter = speed_limiter
 
     def validate(self):
@@ -81,6 +85,9 @@ class ModifyUniBackupPolicyRequest(DaraModel):
         if self.policy_status is not None:
             result['PolicyStatus'] = self.policy_status
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.retention is not None:
             result['Retention'] = self.retention
 
@@ -111,6 +118,9 @@ class ModifyUniBackupPolicyRequest(DaraModel):
 
         if m.get('PolicyStatus') is not None:
             self.policy_status = m.get('PolicyStatus')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Retention') is not None:
             self.retention = m.get('Retention')

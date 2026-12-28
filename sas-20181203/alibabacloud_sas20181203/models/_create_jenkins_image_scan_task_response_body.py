@@ -11,9 +11,9 @@ class CreateJenkinsImageScanTaskResponseBody(DaraModel):
         data: main_models.CreateJenkinsImageScanTaskResponseBodyData = None,
         request_id: str = None,
     ):
-        # The response data.
+        # The returned data.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -56,13 +56,13 @@ class CreateJenkinsImageScanTaskResponseBodyData(DaraModel):
     ):
         # The number of scan authorizations.
         self.image_scan_capacity = image_scan_capacity
-        # The repository ID.
+        # The ID of the repository.
         self.repo_id = repo_id
         # The repository instance ID.
         self.repo_instance_id = repo_instance_id
         # The region ID.
         self.repo_region_id = repo_region_id
-        # The scan node ID.
+        # The ID of the scan task.
         self.task_id = task_id
         # The UUID of the image asset.
         self.uuid = uuid

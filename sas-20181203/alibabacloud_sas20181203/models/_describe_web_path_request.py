@@ -12,14 +12,16 @@ class DescribeWebPathRequest(DaraModel):
         resource_directory_account_id: int = None,
         type: str = None,
     ):
-        # The page number of the current page in a paged query. Paging is used to display results.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The maximum number of entries per page in a paged query. Paging is used to display results.
+        # The maximum number of entries returned per page in a paging query.
         self.page_size = page_size
+        # The ID of the member account (Alibaba Cloud account) in the resource directory.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The alert configuration type. Valid values:
         # 
-        # - **web_path**.
+        # - **web_path**
         self.type = type
 
     def validate(self):

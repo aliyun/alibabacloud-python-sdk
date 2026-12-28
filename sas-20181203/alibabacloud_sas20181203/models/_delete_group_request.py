@@ -11,11 +11,13 @@ class DeleteGroupRequest(DaraModel):
         resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
-        # Specifies the ID of the server group to delete.
+        # The ID of the server group to delete.
         # > To delete a server group, you must provide the server group ID. You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the ID.
         # 
         # This parameter is required.
         self.group_id = group_id
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip

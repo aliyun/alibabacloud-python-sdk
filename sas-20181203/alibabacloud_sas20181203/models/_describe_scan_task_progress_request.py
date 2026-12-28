@@ -10,9 +10,11 @@ class DescribeScanTaskProgressRequest(DaraModel):
         resource_directory_account_id: int = None,
         task_id: int = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The ID of the virus scan task to query.
-        # > You can call the [StartVirusScanTask](~~StartVirusScanTask~~) operation to retrieve this parameter.
+        # The ID of the virus scan task.
+        # > You can call the [StartVirusScanTask](~~StartVirusScanTask~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.task_id = task_id

@@ -13,9 +13,9 @@ class DescribeContainerServiceK8sClustersResponseBody(DaraModel):
         k_8s_clusters: List[main_models.DescribeContainerServiceK8sClustersResponseBodyK8sClusters] = None,
         request_id: str = None,
     ):
-        # The information about the clusters.
+        # The cluster information.
         self.k_8s_clusters = k_8s_clusters
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

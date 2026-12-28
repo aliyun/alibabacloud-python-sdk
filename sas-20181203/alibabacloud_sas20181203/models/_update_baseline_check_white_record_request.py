@@ -14,6 +14,7 @@ class UpdateBaselineCheckWhiteRecordRequest(DaraModel):
         reason: str = None,
         record_id: int = None,
         remove_container_uuids: List[str] = None,
+        resource_directory_account_id: int = None,
         source: str = None,
         target_type: str = None,
     ):
@@ -29,8 +30,11 @@ class UpdateBaselineCheckWhiteRecordRequest(DaraModel):
         self.reason = reason
         # The ID of the whitelist record.
         self.record_id = record_id
-        # The list of UUIDs of the assets whose container names need to be removed from the whitelist.
+        # The UUIDs of the assets whose container names need to be removed from the whitelist.
         self.remove_container_uuids = remove_container_uuids
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The data source. Valid values:
         # - **default**: Server
         # - **agentless**: agentless
@@ -63,6 +67,9 @@ class UpdateBaselineCheckWhiteRecordRequest(DaraModel):
         if self.remove_container_uuids is not None:
             result['RemoveContainerUuids'] = self.remove_container_uuids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -87,6 +94,9 @@ class UpdateBaselineCheckWhiteRecordRequest(DaraModel):
 
         if m.get('RemoveContainerUuids') is not None:
             self.remove_container_uuids = m.get('RemoveContainerUuids')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

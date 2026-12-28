@@ -11,13 +11,17 @@ class OperateApplicationRequest(DaraModel):
     def __init__(
         self,
         container_web_defense_application_dtos: List[main_models.OperateApplicationRequestContainerWebDefenseApplicationDTOS] = None,
+        resource_directory_account_id: int = None,
         rule_id: int = None,
     ):
-        # The container application that is protected from being tampered with.
+        # The list of applications for container tamper-proofing.
         # 
         # This parameter is required.
         self.container_web_defense_application_dtos = container_web_defense_application_dtos
-        # The ID of the rule.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The rule ID.
         # 
         # This parameter is required.
         self.rule_id = rule_id
@@ -38,6 +42,9 @@ class OperateApplicationRequest(DaraModel):
             for k1 in self.container_web_defense_application_dtos:
                 result['ContainerWebDefenseApplicationDTOS'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_id is not None:
             result['RuleId'] = self.rule_id
 
@@ -50,6 +57,9 @@ class OperateApplicationRequest(DaraModel):
             for k1 in m.get('ContainerWebDefenseApplicationDTOS'):
                 temp_model = main_models.OperateApplicationRequestContainerWebDefenseApplicationDTOS()
                 self.container_web_defense_application_dtos.append(temp_model.from_map(k1))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleId') is not None:
             self.rule_id = m.get('RuleId')
@@ -64,22 +74,21 @@ class OperateApplicationRequestContainerWebDefenseApplicationDTOS(DaraModel):
         id: int = None,
         tag: str = None,
     ):
-        # The ID of the cluster to which the container belongs.
-        # 
-        # >  You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the cluster ID.
+        # The ID of the container cluster to query.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # Specifies whether to apply the configuration to the asset. Valid values:
+        # The configuration identifier of the application. Valid values:
         # 
-        # *   **add**: applied
-        # *   **del**: not applied
+        # - **add**: Applies to the asset.
+        # - **del**: Does not apply to the asset.
         # 
         # This parameter is required.
         self.flag = flag
-        # The application ID. If the application is newly added, you do not need to specify this parameter.
+        # The unique identifier of the application. This parameter is not required when you add an application.
         self.id = id
-        # The value of the application tag.
+        # The tag value of the application.
         # 
         # This parameter is required.
         self.tag = tag

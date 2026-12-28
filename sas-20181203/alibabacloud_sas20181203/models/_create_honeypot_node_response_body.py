@@ -17,7 +17,7 @@ class CreateHoneypotNodeResponseBody(DaraModel):
     ):
         # The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
         self.code = code
-        # The information about the created honeypot management node.
+        # The honeypot management node information.
         self.honeypot_node = honeypot_node
         # The HTTP status code.
         self.http_status_code = http_status_code

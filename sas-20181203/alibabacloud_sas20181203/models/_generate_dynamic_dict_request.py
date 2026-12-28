@@ -13,14 +13,15 @@ class GenerateDynamicDictRequest(DaraModel):
         resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
-        # The keyword of the dictionary.
+        # The custom keywords for weak passwords.
         self.arg_keywords = arg_keywords
-        # The domain name for custom weak passwords.
+        # The custom domain names for weak passwords.
         self.domains = domains
-        # The company name for custom weak passwords.
+        # The custom company names for weak passwords.
         self.names = names
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The source IP address of the request.
+        # The source IP address.
         self.source_ip = source_ip
 
     def validate(self):

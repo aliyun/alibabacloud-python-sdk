@@ -8,21 +8,25 @@ class ModifyWebPathRequest(DaraModel):
     def __init__(
         self,
         config: str = None,
+        resource_directory_account_id: int = None,
         target: str = None,
         type: str = None,
     ):
-        # The configuration of the web directory. The value of this parameter is in the JSON format and contains the following fields:
+        # The web path configuration information in JSON format. The JSON string contains the following fields:
         # 
-        # *   **webPathType**: the type of the web directory
-        # *   **webPath**: the web directory
+        # - **webPathType**: the web path type.
+        # - **webPath**: the web path.
         self.config = config
-        # The protected asset to which the web directory belongs. The value of this parameter is in the JSON format and contains the following fields:
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The asset protected by web directory protection in JSON format. The JSON string contains the following fields:
         # 
-        # *   **target**: the protected asset.
-        # *   **targetType**: the type of the asset. Set the value to uuid.
-        # *   **flag**: the type of the operation.
+        # - **target**: the protected asset.
+        # - **targetType**: the asset type. Set the value to uuid.
+        # - **flag**: the operation type.
         self.target = target
-        # The type of the configuration item. Set the value to **web_path**.
+        # The configuration type. Set the value to **web_path**.
         self.type = type
 
     def validate(self):
@@ -36,6 +40,9 @@ class ModifyWebPathRequest(DaraModel):
         if self.config is not None:
             result['Config'] = self.config
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.target is not None:
             result['Target'] = self.target
 
@@ -48,6 +55,9 @@ class ModifyWebPathRequest(DaraModel):
         m = m or dict()
         if m.get('Config') is not None:
             self.config = m.get('Config')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Target') is not None:
             self.target = m.get('Target')

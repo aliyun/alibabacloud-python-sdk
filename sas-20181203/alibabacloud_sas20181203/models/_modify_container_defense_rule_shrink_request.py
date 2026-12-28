@@ -22,32 +22,32 @@ class ModifyContainerDefenseRuleShrinkRequest(DaraModel):
     ):
         # The description of the rule.
         self.description = description
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The action specified in the rule. Valid values:
+        # The action of the rule. Valid values:
         # 
-        # - **1**: alert
+        # - **1**: Alert.
         # 
-        # - **2**: block
+        # - **2**: Block.
         self.rule_action = rule_action
         # The ID of the rule.
-        # 
-        # > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to query the IDs of rules.
+        # > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
+        # > Note: This parameter is actually required. If it is not provided, the API returns a 400 error.
         self.rule_id = rule_id
         # The name of the rule.
         self.rule_name = rule_name
-        # The status of the rule. Valid values:
+        # The status of the rule switch. Valid values:
         # 
-        # - **1**: enabled
-        # 
-        # - **0**: disabled
+        # - **1**: Enabled.
+        # - **0**: Disabled.
         self.rule_switch = rule_switch
         # The type of the rule. Valid values:
-        # 
-        # - 1: system rule
-        # 
-        # - 2: custom rule
+        # - 1: System rule
+        # - 2: User rule
         self.rule_type = rule_type
-        # The effective scope of the rule.
+        # The list of effective scopes for the rule.
+        # > Note: This parameter is actually required. If it is not provided, the API returns a 400 error.
         self.scope = scope
         # The whitelist.
         self.whitelist_shrink = whitelist_shrink
@@ -137,15 +137,13 @@ class ModifyContainerDefenseRuleShrinkRequestScope(DaraModel):
     ):
         # Specifies whether to include all namespaces. Valid values:
         # 
-        # - **0**: no
-        # 
-        # - **1**: yes
+        # - **0**: No.
+        # - **1**: Yes.
         self.all_namespace = all_namespace
-        # The ID of the cluster on which the rule takes effect.
-        # 
-        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+        # The ID of the cluster where the rule takes effect.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
         self.cluster_id = cluster_id
-        # The namespaces.
+        # The list of namespaces.
         self.namespaces = namespaces
 
     def validate(self):

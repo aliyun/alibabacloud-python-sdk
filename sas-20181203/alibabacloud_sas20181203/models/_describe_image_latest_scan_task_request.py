@@ -10,10 +10,12 @@ class DescribeImageLatestScanTaskRequest(DaraModel):
         digest: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The digest of the image.
+        # The digest value of the image.
         # 
         # This parameter is required.
         self.digest = digest
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

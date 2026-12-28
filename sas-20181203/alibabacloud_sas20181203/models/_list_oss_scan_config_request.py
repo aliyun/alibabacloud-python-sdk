@@ -13,12 +13,14 @@ class ListOssScanConfigRequest(DaraModel):
         resource_directory_account_id: int = None,
         source: str = None,
     ):
-        # The current page number for the paging query.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
         # The policy name.
         self.name = name
-        # The number of entries per page for the paging query.
+        # The number of entries to return per page in a paging query.
         self.page_size = page_size
+        # The ID of the member account in the resource folder (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The business source. Valid values:
         # - **OSS**: OSS.

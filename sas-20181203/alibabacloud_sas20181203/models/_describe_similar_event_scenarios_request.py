@@ -12,10 +12,12 @@ class DescribeSimilarEventScenariosRequest(DaraModel):
         security_event_id: int = None,
         source_ip: str = None,
     ):
+        # The ID of the member account in the resource directory, which is an Alibaba Cloud account.
+        # >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The ID of the alert event.
-        # > You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain this parameter.
+        # >You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to retrieve this parameter.
         # 
         # This parameter is required.
         self.security_event_id = security_event_id

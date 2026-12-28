@@ -15,31 +15,35 @@ class UpdateAttackPathWhitelistRequest(DaraModel):
         path_name: str = None,
         path_type: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         whitelist_name: str = None,
         whitelist_type: str = None,
     ):
         # The list of cloud service assets in the attack path.
         self.attack_path_asset_list = attack_path_asset_list
         # The ID of the attack path whitelist.
-        # > You can call [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) to query the ID of the attack path whitelist.
+        # > You can call the [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) operation to query the ID of the attack path whitelist.
         # 
         # This parameter is required.
         self.attack_path_whitelist_id = attack_path_whitelist_id
         # The path name.
         # 
-        # > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name.
+        # > You can call the [ListAvailableAttackPath](~~ListAvailableAttackPath~~) operation to query the path name.
         self.path_name = path_name
         # The path type.
-        # > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
+        # > You can call the [ListAvailableAttackPath](~~ListAvailableAttackPath~~) operation to query the path type.
         self.path_type = path_type
         # The remark.
         self.remark = remark
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The name of the whitelist.
         self.whitelist_name = whitelist_name
         # The whitelist type. Valid values:
         # 
-        # - **ALL_ASSET**: All assets.
-        # - **PART_ASSET**: Partial assets.
+        # - **ALL_ASSET**: all assets
+        # - **PART_ASSET**: partial assets
         self.whitelist_type = whitelist_type
 
     def validate(self):
@@ -70,6 +74,9 @@ class UpdateAttackPathWhitelistRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.whitelist_name is not None:
             result['WhitelistName'] = self.whitelist_name
 
@@ -98,6 +105,9 @@ class UpdateAttackPathWhitelistRequest(DaraModel):
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('WhitelistName') is not None:
             self.whitelist_name = m.get('WhitelistName')
 
@@ -118,27 +128,27 @@ class UpdateAttackPathWhitelistRequestAttackPathAssetList(DaraModel):
     ):
         # The subtype of the cloud service asset.
         # 
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud service asset.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
         self.asset_sub_type = asset_sub_type
         # The type of the cloud service asset.
         # 
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
         self.asset_type = asset_type
         # Instance ID of the cloud service asset instance.
         # 
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query instance ID of the cloud service asset instance.
         self.instance_id = instance_id
         # The node type. Valid values:
-        # - **start**: The start node.
-        # - **end**: The end node.
+        # - **start**: start node
+        # - **end**: end node
         self.node_type = node_type
         # The region ID of the cloud service asset instance.
         # 
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud service asset instance.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud service asset instance.
         self.region_id = region_id
         # The vendor of the cloud service asset.
         # 
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud service asset.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud service asset.
         self.vendor = vendor
 
     def validate(self):

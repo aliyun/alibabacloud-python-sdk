@@ -12,12 +12,14 @@ class DescribeDomainSecureAlarmListRequest(DaraModel):
         resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
-        # The identifier of the request source. Set this parameter to sas.
+        # The identifier of the request source. Set the value to sas.
         self.from_ = from_
-        # The language type of the request and response messages. Valid values:
+        # The language of the request and response.
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The IP address of the access source.
         self.source_ip = source_ip

@@ -155,7 +155,7 @@ class ListFileProtectClientEventResponseBodyEventList(DaraModel):
         self.first_time = first_time
         # The time when the event was handled. The value is a UNIX timestamp in milliseconds.
         self.handle_time = handle_time
-        # The ID of the event.
+        # The event ID.
         self.id = id
         # The name of the server instance.
         self.instance_name = instance_name
@@ -171,22 +171,22 @@ class ListFileProtectClientEventResponseBodyEventList(DaraModel):
         # - **WRITE**: File write.
         # - **READ**: File read.
         # - **RENAME**: File rename.
-        # - **CHOWN**: Change of file owner and group.
+        # - **CHOWN**: File owner and group change.
         self.operation = operation
-        # The type of the operating system. Valid values:
+        # The operating system type. Valid values:
         # 
         # - **windows**: Windows.
         # - **linux**: Linux.
         self.platform = platform
         # The path of the process.
         self.proc_path = proc_path
-        # The permissions of the process.
+        # The process permissions.
         self.proc_permission = proc_permission
         # The process ID of the event.
         self.process_id = process_id
         # The remarks.
         self.remark = remark
-        # The action of the rule. Valid values:
+        # The rule action. Valid values:
         # 
         # - **block**: Block.
         # 
@@ -194,7 +194,7 @@ class ListFileProtectClientEventResponseBodyEventList(DaraModel):
         self.rule_action = rule_action
         # The name of the rule.
         self.rule_name = rule_name
-        # The status of the event. Valid values:
+        # The event status. Valid values:
         # 
         # - 0: Unhandled. 
         # - 1: Handled.

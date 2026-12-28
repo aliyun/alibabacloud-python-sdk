@@ -10,11 +10,11 @@ class DescribeCustomizedStrategyTargetsRequest(DaraModel):
         lang: str = None,
         source_ip: str = None,
     ):
-        # The language type for requests and responses. Valid values:
+        # The language of the request and response. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
 
     def validate(self):

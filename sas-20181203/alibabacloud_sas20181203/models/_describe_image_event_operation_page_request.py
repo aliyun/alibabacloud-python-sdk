@@ -17,28 +17,30 @@ class DescribeImageEventOperationPageRequest(DaraModel):
         resource_directory_account_id: int = None,
         source: str = None,
     ):
-        # The number of the page to return in a paged query.
+        # The page number of the current page in a paged query with paging.
         self.current_page = current_page
-        # The keyword of the alert metric.
+        # The keyword of the alert item.
         self.event_key = event_key
-        # The name of the alert metric.
+        # The name of the alert item.
         self.event_name = event_name
-        # The alerting type. Valid values:
-        # - **sensitiveFile**: sensitive file tampering.
+        # The alerting Alarm Metric. Valid values:
+        # - **sensitiveFile**: Sensitive files.
         self.event_type = event_type
         # The ID of the alert handling rule.
         self.id = id
-        # The language of the content in the request and response. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese
+        # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The maximum number of entries to return on each page in a paged query.
+        # The maximum number of entries to return on each page in a paged query with paging.
         self.page_size = page_size
+        # The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source of the alert handling rule. Valid values:
-        # - **default**: image
-        # - **agentless**: agentless detection.
+        # - **default**: Image.
+        # - **agentless**: Agentless detection.
         self.source = source
 
     def validate(self):

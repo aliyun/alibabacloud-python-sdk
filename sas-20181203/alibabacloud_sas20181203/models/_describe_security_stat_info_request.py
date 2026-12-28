@@ -15,9 +15,10 @@ class DescribeSecurityStatInfoRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The ID of the member account. This parameter is used for the multi-account security control feature of Security Center to query the security information of other member accounts in the resource directory.
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The source IP address.
+        # The source IP address of the request.
         self.source_ip = source_ip
 
     def validate(self):

@@ -12,15 +12,17 @@ class DescribeReportRecipientStatusRequest(DaraModel):
         resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
-        # The language type of the request and response. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
-        # The email addresses of the contacts. Separate multiple email addresses with commas (,).
+        # The email addresses of the contacts. Separate multiple email addresses with commas.
         # 
         # This parameter is required.
         self.recipients = recipients
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The IP address of the access source.
         self.source_ip = source_ip

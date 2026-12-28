@@ -17,16 +17,19 @@ class ListImageRiskRequest(DaraModel):
     ):
         # The name of the application.
         self.app_name = app_name
-        # The ID of the container cluster to query. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
+        # The ID of the container cluster to query.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to retrieve the value of this parameter.
         self.cluster_id = cluster_id
-        # The page number of the current page in a paging query.
+        # The page number of the current page when paging in a paged query.
         self.current_page = current_page
         # The name of the image.
         self.image_name = image_name
         # The namespace of the image.
         self.namespace = namespace
-        # The maximum number of entries to return on each page in a paging query. Default value: 20.
+        # The maximum number of entries to return on each page when paging in a paged query. Default value: 20.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

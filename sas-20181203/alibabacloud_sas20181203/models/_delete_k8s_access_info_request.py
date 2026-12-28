@@ -14,18 +14,20 @@ class DeleteK8sAccessInfoRequest(DaraModel):
         id: int = None,
         resource_directory_account_id: int = None,
     ):
-        # **[Deprecated]** This parameter is deprecated and can be ignored.
+        # **[Deprecated]** This parameter is deprecated. You can ignore it.
         self.aliyun_yundun_gateway_api_name = aliyun_yundun_gateway_api_name
-        # **[Deprecated]** This parameter is deprecated and can be ignored.
+        # **[Deprecated]** This parameter is deprecated. You can ignore it.
         self.aliyun_yundun_gateway_pop_name = aliyun_yundun_gateway_pop_name
-        # **[Deprecated]** This parameter is deprecated and can be ignored.
+        # **[Deprecated]** This parameter is deprecated. You can ignore it.
         self.aliyun_yundun_gateway_project_name = aliyun_yundun_gateway_project_name
-        # The cluster ID. To delete a multi-cloud installation, you must provide both the folder ClusterId and the record Id. If this parameter is omitted, the legacy self-managed path is retained.
+        # Both the directory cluster ID and the record ID are required to delete a multi-cloud installation. If omitted, the legacy self-managed path is retained.
         self.cluster_id = cluster_id
-        # The default value generated when connecting to Kubernetes. You can obtain the ID by calling the [GenerateK8sAccessInfo](https://help.aliyun.com/document_detail/2623602.html) operation.
+        # The default value generated for Kubernetes access. You can obtain the ID by calling the [GenerateK8sAccessInfo](https://help.aliyun.com/document_detail/2623602.html) operation.
         # 
         # This parameter is required.
         self.id = id
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

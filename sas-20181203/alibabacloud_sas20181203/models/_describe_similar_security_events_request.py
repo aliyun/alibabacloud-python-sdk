@@ -15,20 +15,22 @@ class DescribeSimilarSecurityEventsRequest(DaraModel):
         source_ip: str = None,
         task_id: int = None,
     ):
-        # Specifies the page number of the returned page to query. Default value: **1**.
+        # Specifies the page number of the returned results. Default value: **1**, which indicates that the first page is returned.
         self.current_page = current_page
         # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The number of alert events to return on each page during a paged query. Default value: **20**.
+        # The number of alert events to return on each page. Default value: **20**, which indicates that 20 alert events are returned on each page.
         self.page_size = page_size
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The source IP address.
+        # The IP address of the access source.
         self.source_ip = source_ip
-        # The ID of the query task. You can call the [CreateSimilarSecurityEventsQueryTask](~~CreateSimilarSecurityEventsQueryTask~~) operation to obtain the task ID.
+        # The ID of the query task. You can call the [CreateSimilarSecurityEventsQueryTask](~~CreateSimilarSecurityEventsQueryTask~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.task_id = task_id

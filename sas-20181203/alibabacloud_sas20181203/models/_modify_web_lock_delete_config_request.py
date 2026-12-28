@@ -9,19 +9,23 @@ class ModifyWebLockDeleteConfigRequest(DaraModel):
         self,
         id: int = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         uuid: str = None,
     ):
-        # The ID of the protected directory to delete.
+        # The ID of the protected directory to be deleted.
         # > You can call the [DescribeWebLockConfigList](~~DescribeWebLockConfigList~~) operation to obtain the ID of the protected directory.
         # 
         # This parameter is required.
         self.id = id
-        # The language type for requests and responses. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource directory (folder). The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The IP address of the access source.
         self.source_ip = source_ip
         # The UUID of the server from which you want to delete the protected directory.
@@ -44,6 +48,9 @@ class ModifyWebLockDeleteConfigRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -59,6 +66,9 @@ class ModifyWebLockDeleteConfigRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

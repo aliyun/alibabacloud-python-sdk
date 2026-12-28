@@ -12,28 +12,30 @@ class ModifyVulConfigRequest(DaraModel):
         dry_run: bool = None,
         type: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         # Specifies whether to enable or disable vulnerability detection. Valid values:
         # 
         # - **on**: Enables vulnerability detection.
         # - **off**: Disables vulnerability detection.
         # 
-        # > If the type is set to real risk, valid values:
-        # > - **real**: Real risk vulnerabilities.
+        # > If the type is real risk, valid values:
+        # > - **real**: Real-risk vulnerabilities.
         # > - **all**: All vulnerabilities.
         self.config = config
-        # Specifies whether to perform only a dry run of the request. Valid values: true: performs only a dry run without performing the actual operation. false: performs the actual request. Default value: false.
+        # Specifies whether to perform only a dry run. Valid values:
+        # - true: Performs only a dry run and does not perform the actual operation.
+        # - false: Performs the actual operation.
         self.dry_run = dry_run
         # The type of vulnerability to modify. Valid values:
         # 
-        # - **cve**: Linux software vulnerability
-        # - **sys**: Windows system vulnerability
-        # - **cms**: Web-CMS vulnerability
-        # - **emg**: emergency vulnerability
-        # - **app**: application vulnerability
-        # - **yum**: YUM/APT source configuration
-        # - **scanMode**: real risk
+        # - **cve**: Linux vulnerability.
+        # - **sys**: Windows vulnerability.
+        # - **cms**: Web-CMS vulnerability.
+        # - **emg**: Emergency vulnerability.
+        # - **app**: Application vulnerability.
+        # - **yum**: YUM/APT source configuration.
+        # - **scanMode**: Real risk.
         self.type = type
 
     def validate(self):

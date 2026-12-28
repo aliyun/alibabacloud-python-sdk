@@ -16,17 +16,17 @@ class DescribeImageBuildRiskListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
+        # The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
         self.code = code
         # The returned data.
         self.data = data
-        # The error message.
+        # The details of the error code.
         self.message = message
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # - **true**: The request is successful.
-        # - **false**: The request fails.
+        # The status of the API call. Valid values:
+        # - **true**: The API call is successful.
+        # - **false**: The API call fails.
         self.success = success
 
     def validate(self):
@@ -83,7 +83,7 @@ class DescribeImageBuildRiskListResponseBodyData(DaraModel):
     ):
         # The summary list of build risks.
         self.list = list
-        # The paged query parameters.
+        # The paging query parameter for the paged query.
         self.page_info = page_info
 
     def validate(self):
@@ -130,12 +130,12 @@ class DescribeImageBuildRiskListResponseBodyDataPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The page number of the current page in paging. Default value: **1**.
+        # The page number of the current page for paging in a paged query. Default value: **1**.
         self.current_page = current_page
-        # The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-        # > Specify a value for PageSize.
+        # The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+        # > Do not leave this parameter empty.
         self.page_size = page_size
-        # The total number of entries.
+        # The total number of entries returned.
         self.total_count = total_count
 
     def validate(self):
@@ -193,14 +193,17 @@ class DescribeImageBuildRiskListResponseBodyDataList(DaraModel):
         self.risk_class = risk_class
         # The name of the build risk rule category.
         self.risk_class_name = risk_class_name
-        # The key of the build risk rule. You can obtain the **RiskKey** by calling the [DescribeImageBuildRiskList](~~~~) operation.
+        # The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the **RiskKey**.
         self.risk_key = risk_key
         # The name of the build risk rule.
         self.risk_key_name = risk_key_name
         # The risk level. Valid values:
-        # - **high**: High risk.
-        # - **medium**: Medium risk.
-        # - **low**: Low risk.
+        # 
+        # - **high**: high risk
+        # 
+        # - **medium**: medium risk
+        # 
+        # - **low**: low risk
         self.risk_level = risk_level
         # The number of unprocessed images.
         self.unprocessed_num = unprocessed_num

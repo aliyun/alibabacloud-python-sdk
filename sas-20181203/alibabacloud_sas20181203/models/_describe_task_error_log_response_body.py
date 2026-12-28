@@ -57,7 +57,7 @@ class DescribeTaskErrorLogResponseBodyLogs(DaraModel):
         self,
         text: str = None,
     ):
-        # The text content of the log.
+        # The text content of the log entry.
         self.text = text
 
     def validate(self):

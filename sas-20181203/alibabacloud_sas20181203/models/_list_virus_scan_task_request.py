@@ -25,49 +25,45 @@ class ListVirusScanTaskRequest(DaraModel):
         status_list: List[int] = None,
         task_id: str = None,
     ):
-        # Specifies the number of the page to return. Default value: **1**.
+        # The number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # The end time of the task to query. The value is a timestamp in milliseconds.
+        # The end time of the task to query. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # The public IP address.
         self.internet_ip = internet_ip
-        # The internal IP address.
+        # The private IP address.
         self.intranet_ip = intranet_ip
-        # Specifies the language of the request and response. Default value: **zh**.
-        # Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
         # The name of the server.
         self.machine_name = machine_name
-        # The Settings for paging in a paged query. Specifies the number of nodes to return on each page. Default value: **20**, which indicates that each page contains 20 nodes.
+        # The number of tasks to include on each page during paging. Default value: **20**, which indicates 20 tasks per page.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # Specifies whether the task to query is the main virus scan task.
         self.root_task = root_task
-        # The ID of the root task.
-        # > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
+        # The ID of the root task. You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
         self.root_task_id = root_task_id
-        # Specifies the scan type of the virus scan task to query.
-        # Valid values:
+        # The scan type of the virus scan task to query. Valid values:
         # 
-        # - **system**: automatic system scan
-        # - **user**: custom scan
+        # - **system**: Automatic system scan.
+        # - **user**: User-defined scan.
         self.scan_type = scan_type
-        # The start time of the task to query. The value is a timestamp in milliseconds.
+        # The start time of the task to query. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The execution status of the virus scan task.
-        # Valid values:
-        # - **1**: scanning
-        # - **2**: completed
-        # - **3**: failed
-        # - **4**: timed out
+        # The execution status of the virus scan task. Valid values:
+        # - **1**: Scanning.
+        # - **2**: Completed.
+        # - **3**: Failed.
+        # - **4**: Timed out.
         self.status = status
-        # The list of statuses used for filtering.
+        # The list of statuses for filtering.
         self.status_list = status_list
-        # Specifies the ID of the virus scan task to query.
-        # > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
+        # The ID of the virus scan task to query. You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
         self.task_id = task_id
 
     def validate(self):

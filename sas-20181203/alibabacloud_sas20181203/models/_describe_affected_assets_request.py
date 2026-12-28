@@ -14,14 +14,14 @@ class DescribeAffectedAssetsRequest(DaraModel):
     ):
         # The current page number.
         self.current = current
-        # The severity level. Separate multiple values with commas (,). Valid values:
-        # - serious: urgent
-        # - suspicious: suspicious
-        # - remind: reminder.
+        # The urgency levels. Separate multiple values with commas. Valid values:
+        # - serious: Urgent.
+        # - suspicious: Suspicious.
+        # - remind: Reminder.
         self.levels = levels
-        # The maximum number of entries per page in a paginated query. Default value: 20. If this parameter is left empty, 20 entries are returned.
-        # >Do not leave PageSize empty.
+        # Specifies the maximum number of entries to return on each page for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Specify a value for this paging parameter.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

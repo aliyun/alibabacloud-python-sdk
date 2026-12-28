@@ -22,24 +22,24 @@ class ModifyAntiBruteForceRuleRequest(DaraModel):
         span: int = None,
         uuid_list: List[str] = None,
     ):
-        # Specifies whether the added defense rule against brute-force attacks is set as the default policy Settings. Valid values:
+        # Specifies whether the added defense rule against brute-force attacks is set as the default policy in Settings. Valid values:
         # 
         # - **true**: Sets the rule as the default policy.
         # 
         # - **false**: Does not set the rule as the default policy.
         self.default_rule = default_rule
-        # The threshold for the number of account logon failures. Valid values:
+        # The threshold for the number of logon failures. Valid values:
         # 
-        # - **2**: 2
-        # - **3**: 3
-        # - **4**: 4
-        # - **5**: 5
-        # - **10**: 10
-        # - **50**: 50
-        # - **80**: 80
-        # - **100**: 100
+        # - **2**: 2 times
+        # - **3**: 3 times
+        # - **4**: 4 times
+        # - **5**: 5 times
+        # - **10**: 10 times
+        # - **50**: 50 times
+        # - **80**: 80 times
+        # - **100**: 100 times
         self.fail_count = fail_count
-        # The duration for which account logon is prohibited, in minutes. Valid values:
+        # The duration for which logons are prohibited, in minutes. Valid values:
         # 
         # - **5**: 5 minutes
         # - **15**: 15 minutes
@@ -50,7 +50,7 @@ class ModifyAntiBruteForceRuleRequest(DaraModel):
         # - **720**: 12 hours
         # - **1440**: 24 hours
         # - **10080**: 7 days
-        # - **52560000**: Permanent (100 years)
+        # - **52560000**: permanent (100 years)
         self.forbidden_time = forbidden_time
         # The ID of the defense rule against brute-force attacks.
         # 
@@ -58,13 +58,15 @@ class ModifyAntiBruteForceRuleRequest(DaraModel):
         self.id = id
         # The name of the defense rule against brute-force attacks.
         self.name = name
-        # The protocol types supported for interception by the defense rule against brute-force attacks.
+        # The protocol types that the defense rule against brute-force attacks supports blocking.
         self.protocol_type = protocol_type
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The source IP address.
         self.source_ip = source_ip
-        # The time threshold for account logon failures, in minutes. Valid values:
+        # The time threshold for logon failures, in minutes. Valid values:
         # 
         # - **1**: 1 minute
         # - **2**: 2 minutes
@@ -164,17 +166,17 @@ class ModifyAntiBruteForceRuleRequestProtocolType(DaraModel):
         sql_server: str = None,
         ssh: str = None,
     ):
-        # Specifies whether to modify the Remote Desktop Protocol (RDP) interception method. Default value: on. Valid values:
-        #   - **on**: Enable
-        #   - **off**: Disable
+        # Specifies whether to modify the Remote Desktop Protocol (RDP) blocking method. Default value: on. Valid values:
+        #   - **on**: Enabled.
+        #   - **off**: Disabled.
         self.rdp = rdp
-        # Specifies whether to modify the SQL Server interception method. Default value: off. Valid values:
-        #   - **on**: Enable
-        #   - **off**: Disable
+        # Specifies whether to modify the SQL Server blocking method. Default value: off. Valid values:
+        #   - **on**: Enabled.
+        #   - **off**: Disabled.
         self.sql_server = sql_server
-        # Specifies whether to modify the SSH interception method. Default value: on. Valid values:
-        #   - **on**: Enable
-        #   - **off**: Disable
+        # Specifies whether to modify the SSH blocking method. Default value: on. Valid values:
+        #   - **on**: Enabled.
+        #   - **off**: Disabled.
         self.ssh = ssh
 
     def validate(self):

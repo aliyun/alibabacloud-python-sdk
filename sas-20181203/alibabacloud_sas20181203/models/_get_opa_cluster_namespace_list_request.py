@@ -13,14 +13,17 @@ class GetOpaClusterNamespaceListRequest(DaraModel):
         page_size: int = None,
         resource_directory_account_id: int = None,
     ):
-        # The ID of the cluster to query. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this value.
+        # The ID of the cluster to query.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
         self.cluster_id = cluster_id
-        # The number of the current page in a paging query.
+        # The page number of the current page during paging for a paged query.
         self.current_page = current_page
         # The namespace name.
         self.name_space_name = name_space_name
-        # The maximum number of entries to return per page in a paging query. Default value: **20**.
+        # The maximum number of entries to return on each page during paging for a paged query. Default value: **20**.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

@@ -15,28 +15,28 @@ class DescribeWhiteListAssetRequest(DaraModel):
         strategy_id: int = None,
         type: int = None,
     ):
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The maximum asset ID of the most recent query.
+        # The maximum asset ID returned in the last query.
         self.last_max_id = last_max_id
-        # The number of entries per page. Maximum value: **500**. Default value: **500**. This value indicates that 500 entries are displayed on each page.
+        # The number of Asset entries to return on each page during a paged query. Maximum value: **500**. Default value: **500**, which indicates that 500 logon configuration entries are displayed on each page during paging.
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+        # The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
         self.source_ip = source_ip
         # The ID of the policy.
-        # 
-        # >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the ID.
+        # > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain this parameter.
         self.strategy_id = strategy_id
-        # The policy type of the asset that you want to query. Valid values:
-        # 
-        # *   **1**: learning policy
-        # *   **2**: application policy
+        # The type of the policy to which the queried assets belong. Valid values:
+        # - **1**: learning policy
+        # - **2**: application policy
         # 
         # This parameter is required.
         self.type = type

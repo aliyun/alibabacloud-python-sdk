@@ -11,9 +11,10 @@ class UpdateHoneypotRequest(DaraModel):
         honeypot_name: str = None,
         lang: str = None,
         meta: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The ID of the honeypot.
-        # > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value.
+        # > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
         # 
         # This parameter is required.
         self.honeypot_id = honeypot_id
@@ -24,8 +25,11 @@ class UpdateHoneypotRequest(DaraModel):
         # - **en**: English
         self.lang = lang
         # The custom configuration of the honeypot.
-        # > The value of this parameter is derived from the **Template** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
+        # > This field is derived from the **Template** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
         self.meta = meta
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -47,6 +51,9 @@ class UpdateHoneypotRequest(DaraModel):
         if self.meta is not None:
             result['Meta'] = self.meta
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -62,6 +69,9 @@ class UpdateHoneypotRequest(DaraModel):
 
         if m.get('Meta') is not None:
             self.meta = m.get('Meta')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

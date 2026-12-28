@@ -11,12 +11,14 @@ class DescribeUniBackupPolicyDetailRequest(DaraModel):
         resource_directory_account_id: int = None,
     ):
         # The ID of the database anti-ransomware backup policy.
-        # > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain the value of this parameter.
+        # > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
         # 
         # If DescribeUniBackupPolicies returns an empty list, activate the anti-ransomware feature of Security Center first. Make sure that the Security Center agent is installed on the ECS instance and the database is discovered. Then, call CreateUniBackupPolicy to create a backup policy.
         # 
         # This parameter is required.
         self.policy_id = policy_id
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

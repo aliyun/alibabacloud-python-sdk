@@ -57,7 +57,7 @@ class DescribeImageBaselineDetailResponseBodyBaselineDetail(DaraModel):
         prompt: str = None,
         result_id: str = None,
     ):
-        # The hardening suggestions for the baseline check risk item.
+        # The hardening suggestions for the risk items of the baseline check.
         self.advice = advice
         # The alias of the baseline main item category.
         self.baseline_class_alias = baseline_class_alias
@@ -69,7 +69,7 @@ class DescribeImageBaselineDetailResponseBodyBaselineDetail(DaraModel):
         self.baseline_name_alias = baseline_name_alias
         # The description of the baseline risk item.
         self.description = description
-        # The risk level of the check item. Valid values:
+        # The risk level of the check item.
         # 
         # - **high**: High. Indicates a high risk level.
         # 

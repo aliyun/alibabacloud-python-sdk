@@ -14,22 +14,23 @@ class UpdateStrictEventNameRequest(DaraModel):
         operator: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The list of strict mode alerts to be updated. This is a full list. Strict mode alerts not included in this list will be subjected to the opposite operation.
-        # > You can call [DescribeStrictEventName](~~DescribeStrictEventName~~) to obtain the list of all strict mode alerts.
+        # The list of strict mode alerts to be modified. This is a full list. Strict mode alerts not included in the list will be subjected to the opposite operation.
+        # > You can call the [DescribeStrictEventName](~~DescribeStrictEventName~~) operation to obtain the list of all strict mode alerts.
         # > -
         self.event_name_list = event_name_list
         # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # Specifies the action to perform on the alerts. Valid values:
-        # 
+        # The action operator for the rule. Valid values:
         # - *on*: enables alerts.
         # - *off*: disables alerts.
         # 
         # This parameter is required.
         self.operator = operator
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

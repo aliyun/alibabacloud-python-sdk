@@ -10,11 +10,13 @@ class DescribeVulDefendCountStatisticsRequest(DaraModel):
         resource_directory_account_id: int = None,
         vul_type: str = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The type of vulnerability to query. Valid values:
+        # The type of the vulnerability to query. Valid values:
         # 
         # - app: application vulnerability
-        # - emg: emergency vulnerability.
+        # - emg: emergency vulnerability
         self.vul_type = vul_type
 
     def validate(self):

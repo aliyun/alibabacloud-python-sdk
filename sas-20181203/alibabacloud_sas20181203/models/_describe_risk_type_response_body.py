@@ -13,9 +13,9 @@ class DescribeRiskTypeResponseBody(DaraModel):
         request_id: str = None,
         risk_types: List[main_models.DescribeRiskTypeResponseBodyRiskTypes] = None,
     ):
-        # The ID of the request, which is used to locate and troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
-        # An array that consists of the information about baseline types.
+        # The baseline types.
         self.risk_types = risk_types
 
     def validate(self):
@@ -62,12 +62,12 @@ class DescribeRiskTypeResponseBodyRiskTypes(DaraModel):
     ):
         # The alias of the baseline type.
         self.alias = alias
-        # The baseline type flag of the current user version. Valid values:
+        # Indicates whether the current user edition has permissions on the category. Valid values:
         # 
-        # - **true**: Have access
-        # - **false**: No permissions
+        # - **true**: Yes.
+        # - **false**: No.
         self.auth_flag = auth_flag
-        # An array that consists of the information about baseline subtypes.
+        # The baseline subtypes.
         self.sub_types = sub_types
         # The name of the baseline type.
         self.type_name = type_name
@@ -129,14 +129,14 @@ class DescribeRiskTypeResponseBodyRiskTypesSubTypes(DaraModel):
     ):
         # The alias of the baseline subtype.
         self.alias = alias
-        # The baseline subtype permission flag of the current user version. Valid values:
+        # Indicates whether the current user edition has permissions on the baseline. Valid values:
         # 
-        # - **true**: Have access
-        # - **false**: No permissions
+        # - **true**: Yes.
+        # - **false**: No.
         self.auth_flag = auth_flag
-        # An array that consists of the check details about the baseline subtype.
+        # The check details of the baseline subtype.
         self.check_details = check_details
-        # The operating system type of the server. Valid values:
+        # The supported operating systems. Valid values:
         # 
         # - **windows**
         # - **linux**
@@ -204,13 +204,13 @@ class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails(DaraModel):
         check_item: str = None,
         rules: List[main_models.DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules] = None,
     ):
-        # The description of the baseline.
+        # The description of the check item for the baseline subtype.
         self.check_desc = check_desc
-        # The ID of the baseline.
+        # The unique ID of the check item for the baseline subtype.
         self.check_id = check_id
-        # The baseline.
+        # The check item of the baseline subtype.
         self.check_item = check_item
-        # An array that consists of the rule details about the baseline.
+        # The rule details of the check item for the baseline subtype.
         self.rules = rules
 
     def validate(self):
@@ -267,16 +267,15 @@ class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules(DaraModel):
         rule_desc: str = None,
         rule_id: str = None,
     ):
-        # Indicates whether the baseline can be edited. Valid values:
-        # 
-        # *   **0**: no
-        # *   **1**: yes
+        # Specifies whether the check item of the baseline subtype can be edited. Valid values:
+        # - **0**: No.
+        # - **1**: Yes.
         self.optional = optional
-        # An array that consists of the parameters in the rule for the baseline.
+        # The rule parameters of the check item for the baseline subtype.
         self.param_list = param_list
-        # The description of the rule for the baseline.
+        # The description of the check item rule for the baseline subtype.
         self.rule_desc = rule_desc
-        # The ID of the rule for the baseline.
+        # The ID of the check item rule for the baseline subtype.
         self.rule_id = rule_id
 
     def validate(self):
@@ -336,22 +335,22 @@ class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParamList(Da
         param_name: str = None,
         param_type: int = None,
     ):
-        # If the value of paramType is 1, this parameter is empty. If the value of paramType is 2, this parameter provides the options that can be selected for paramType.
+        # This value is empty when ParamType is set to 1. When ParamType is set to 2, this value indicates the available options.
         self.enum_value = enum_value
-        # The maximum value of the parameter.
+        # The maximum value of the rule parameter for the check item of the baseline subtype.
         self.max_value = max_value
-        # The minimum value of the parameter.
+        # The minimum value of the rule parameter for the check item of the baseline subtype.
         self.min_value = min_value
-        # The default value of the parameter.
+        # The default value of the configurable parameter for the custom check item.
         self.param_default_value = param_default_value
-        # The description of the parameter.
+        # The description of the rule parameter for the check item of the baseline subtype.
         self.param_desc = param_desc
-        # The name of the parameter.
+        # The name of the rule parameter for the check item of the baseline subtype.
         self.param_name = param_name
-        # The configuration type of the parameter. Valid values:
+        # The configuration type of the rule parameter for the check item of the baseline subtype. Valid values:
         # 
-        # *   **1**: input
-        # *   **2**: selection
+        # - **1**: input
+        # - **2**: selection
         self.param_type = param_type
 
     def validate(self):

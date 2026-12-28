@@ -12,10 +12,12 @@ class DeleteClientUserDefineRuleRequest(DaraModel):
         id_list: List[int] = None,
         resource_directory_account_id: int = None,
     ):
-        # The list of IDs of the user logon rules to delete.
+        # The IDs of the user-defined rules to delete.
         # 
         # This parameter is required.
         self.id_list = id_list
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

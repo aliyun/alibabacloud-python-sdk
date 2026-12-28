@@ -11,8 +11,10 @@ class GetPropertyScheduleConfigRequest(DaraModel):
         type: str = None,
         uuid: str = None,
     ):
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The type of Asset Fingerprints for which the automatic collection frequency is configured. Valid values:
+        # The type of the Asset Fingerprints for which the automatic collection frequency is configured. Valid values:
         # 
         # - **scheduler_port_period**: listening ports
         # - **scheduler_process_period**: running processes

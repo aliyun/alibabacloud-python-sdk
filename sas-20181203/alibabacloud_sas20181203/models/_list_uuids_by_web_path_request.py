@@ -13,19 +13,21 @@ class ListUuidsByWebPathRequest(DaraModel):
         type: str = None,
         web_path: str = None,
     ):
-        # The page number of the current page in a paging query.
+        # The page number of the current page for paging in a paged query.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The maximum number of entries to return on each page in a paging query.
+        # The maximum number of entries per page for paging in a paged query.
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The ID of the member accounts in the resource directory folder, which is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The type of the web path. Valid values:
+        # The web path type. Valid values:
         # 
-        # - **def**: Automatically identified by the system.
-        # - **customize**: Manually added.
+        # - **def**: automatically identified by the system
+        # - **customize**: manually added
         self.type = type
         # The web path.
         self.web_path = web_path

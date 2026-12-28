@@ -8,23 +8,25 @@ class SaveWhiteListStrategyRequest(DaraModel):
     def __init__(
         self,
         lang: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         strategy_id: int = None,
         strategy_name: str = None,
         study_time: int = None,
     ):
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
-        # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
         self.source_ip = source_ip
-        # The ID of the application whitelist policy.
-        # 
-        # >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query the ID.
+        # The policy ID.
+        # > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query this parameter.
         self.strategy_id = strategy_id
-        # The name of the application whitelist policy.
+        # The policy name.
         # 
         # This parameter is required.
         self.strategy_name = strategy_name
@@ -44,6 +46,9 @@ class SaveWhiteListStrategyRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -62,6 +67,9 @@ class SaveWhiteListStrategyRequest(DaraModel):
         m = m or dict()
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

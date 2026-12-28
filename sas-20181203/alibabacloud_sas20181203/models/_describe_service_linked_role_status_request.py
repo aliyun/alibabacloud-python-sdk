@@ -10,11 +10,13 @@ class DescribeServiceLinkedRoleStatusRequest(DaraModel):
         resource_directory_account_id: int = None,
         service_linked_role: str = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The service-linked role. Default value: **AliyunServiceRoleForSas**. Valid values:
         # 
         # - **AliyunServiceRoleForSas**: the service-linked role for Security Center. Security Center uses this role to access your resources in other Alibaba Cloud services.
-        # - **AliyunServiceRoleForSasCspm**: the service-linked role for Cloud Security Posture Management (CSPM). CSPM uses this role to access your resources in other Alibaba Cloud services.
+        # - **AliyunServiceRoleForSasCspm**: the service-linked role for Cloud Security Posture Management (CSPM) of Security Center. CSPM uses this role to access your resources in other Alibaba Cloud services.
         self.service_linked_role = service_linked_role
 
     def validate(self):

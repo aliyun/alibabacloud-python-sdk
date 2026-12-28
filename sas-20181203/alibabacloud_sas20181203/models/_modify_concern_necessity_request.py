@@ -9,13 +9,10 @@ class ModifyConcernNecessityRequest(DaraModel):
         self,
         concern_necessity: str = None,
     ):
-        # The list of vulnerability fix necessity levels.
-        # 
-        # - asap: High
-        # 
-        # - later: Medium
-        # 
-        # - nntf: Low
+        # The list of vulnerability priorities. Valid values:
+        # - asap: High.
+        # - later: Medium.
+        # - nntf: Low.
         self.concern_necessity = concern_necessity
 
     def validate(self):

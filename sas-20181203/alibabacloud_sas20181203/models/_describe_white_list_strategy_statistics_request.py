@@ -14,17 +14,19 @@ class DescribeWhiteListStrategyStatisticsRequest(DaraModel):
         source_ip: str = None,
         strategy_ids: str = None,
     ):
-        # Specifies the page number of the page to return. Default value: **1**.
+        # The page number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # Specifies the maximum number of entries to return on each page during paging. In a paged query, the maximum value is 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
+        # The maximum number of entries to return on each page during paging for a paged query. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
         # 
-        # > Specify a value for the PageSize parameter.
+        # > Do not leave this parameter empty.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
         self.source_ip = source_ip

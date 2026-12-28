@@ -11,10 +11,12 @@ class ListMultiUserInstancesRequest(DaraModel):
         next_token: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The number of entries to return per page. Maximum value: 100. Valid values: 10 to 100. Default value: 10.
+        # The number of entries per page for paging in a paged query. Maximum value: 100. Valid values: 10 to 100. Default value: 10.
         self.max_results = max_results
-        # The token for paged queries. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.
+        # The paging token used for a paged query. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.
         self.next_token = next_token
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

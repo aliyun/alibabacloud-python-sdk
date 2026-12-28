@@ -9,12 +9,12 @@ class DescribeVulTargetStatisticsRequest(DaraModel):
         self,
         type: str = None,
     ):
-        # The type of vulnerability to query. Valid values:
+        # The type of the vulnerability to query. Valid values:
         # 
-        # - **cve**: Linux software vulnerability
-        # - **sys**: Windows system vulnerability
+        # - **cve**: Linux vulnerability
+        # - **sys**: Windows vulnerability
         # - **cms**: Web-CMS vulnerability
-        # - **emg**: emergency vulnerability.
+        # - **emg**: Emergency vulnerability
         self.type = type
 
     def validate(self):

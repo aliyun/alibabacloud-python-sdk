@@ -13,7 +13,7 @@ class DescribeImageLatestScanTaskResponseBody(DaraModel):
         request_id: str = None,
         task: List[main_models.DescribeImageLatestScanTaskResponseBodyTask] = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The task information.
         self.task = task
@@ -73,40 +73,40 @@ class DescribeImageLatestScanTaskResponseBodyTask(DaraModel):
         self.create = create
         # The number of completed image tasks.
         self.finish = finish
-        # The time when the task ended. This parameter is returned only when the task status is Finished. Otherwise, an empty value is returned. This value is a UNIX timestamp. Unit: milliseconds.
+        # The end time of the task. This parameter has a value only when the task status is Finished. Otherwise, an empty value is returned. The value is a UNIX timestamp in milliseconds.
         self.finish_time = finish_time
-        # The task ID.
+        # The ID of the task.
         self.id = id
         # The time when the task was last modified. Format: yyyy-MM-ddTHH:mm:ss.
         self.modified = modified
-        # The task name.
+        # The name of the task.
         self.name = name
-        # The creation method. The task can be created from the console or by calling an API operation. Valid values:
+        # The creation method. The task can be created in the console or by calling an API operation. Valid values:
         # 
         # - **console_batch**: console
-        # - **openapi**: API
+        # - **openapi**: OpenAPI
         self.source = source
-        # The time when the task started. This value is a UNIX timestamp. Unit: milliseconds.
+        # The start time of the task. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The task status. Valid values:
+        # The status of the task. Valid values:
         # 
-        # - **PROCESSING**: The task is being executed.
+        # - **PROCESSING**: The task is running.
         # - **START**: The task is starting.
-        # - **MESSAGE_SEND**: The scan is being distributed.
+        # - **MESSAGE_SEND**: The detection task is being distributed.
         # - **PRE_ANALYZER**: The image is being pre-checked.
-        # - **SUCCESS**: The task is executed.
+        # - **SUCCESS**: The task succeeded.
         # - **FAIL**: The task failed.
         # - **TIMOUT**: The task timed out.
         self.status = status
         # The digest of the target image.
         self.target = target
-        # The scan target type. Valid values:
+        # The type of the scan target. Valid values:
         # 
         # - **IMAGE**: image
         self.target_type = target_type
         # The ID of the scan task.
         self.task_id = task_id
-        # The task type. Valid values:
+        # The type of the task. Valid values:
         # - **IMAGE_SCAN**: image scan
         self.task_type = task_type
 

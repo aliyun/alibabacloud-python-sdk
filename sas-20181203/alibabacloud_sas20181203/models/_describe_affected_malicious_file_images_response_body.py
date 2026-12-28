@@ -18,7 +18,7 @@ class DescribeAffectedMaliciousFileImagesResponseBody(DaraModel):
         self.affected_malicious_file_images_response = affected_malicious_file_images_response
         # The pagination information.
         self.page_info = page_info
-        # The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -74,9 +74,9 @@ class DescribeAffectedMaliciousFileImagesResponseBodyPageInfo(DaraModel):
     ):
         # The number of images with malicious samples returned on the current page.
         self.count = count
-        # The page number of the current page when using paging. Minimum value: **1**. Default value: **1**.
+        # Specifies the page number of the current page returned for a paging query. Pages start from **1**. Default value: **1**.
         self.current_page = current_page
-        # The maximum number of entries per page when using paging. Default value: **20**.
+        # Specifies the maximum number of entries to return on each page in a paging query. Default value: **20**.
         self.page_size = page_size
         # The total number of images in which malicious samples are detected.
         self.total_count = total_count
@@ -154,25 +154,25 @@ class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImages
         target_type: str = None,
         uuid: str = None,
     ):
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster_id = cluster_id
-        # The name of the cluster.
+        # The cluster name.
         self.cluster_name = cluster_name
-        # The ID of the container.
+        # The container ID.
         self.container_id = container_id
-        # The digest of the image.
+        # The image digest.
         self.digest = digest
         # The download URL of the malicious sample.
         self.download_url = download_url
-        # The file path of the image.
+        # The path of the image file.
         self.file_path = file_path
         # The timestamp of the first scan.
         self.first_scan_timestamp = first_scan_timestamp
         # The highlighted text.
         self.high_light = high_light
-        # The ID of the alert event.
+        # The alert event ID.
         self.id = id
-        # The name of the image.
+        # The image name.
         self.image = image
         # The UUID of the image.
         self.image_uuid = image_uuid
@@ -186,12 +186,12 @@ class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImages
         self.latest_scan_timestamp = latest_scan_timestamp
         # The timestamp of the latest verification.
         self.latest_verify_timestamp = latest_verify_timestamp
-        # The layer of the image.
+        # The image layer.
         self.layer = layer
-        # The severity level of the malicious image sample. Valid values:
-        # - **serious**: urgent
-        # - **suspicious**: suspicious
-        # - **remind**: reminder.
+        # The priority level of the malicious image sample. Valid values:
+        # - **serious**: Urgent
+        # - **suspicious**: Suspicious
+        # - **remind**: Reminder
         self.level = level
         # The MD5 hash of the malicious file.
         self.malicious_md_5 = malicious_md_5
@@ -208,21 +208,21 @@ class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImages
         # The region ID of the image repository.
         self.repo_region_id = repo_region_id
         # The processing status of the malicious image sample. Valid values:
-        # - **0**: unhandled
-        # - **1**: handled
-        # - **2**: verifying
-        # - **3**: added to whitelist.
+        # - **0**: Unhandled
+        # - **1**: Handled
+        # - **2**: Verifying
+        # - **3**: Whitelisted
         self.status = status
-        # The tag of the image.
+        # The image tag.
         self.tag = tag
-        # The ID of the scan target.
+        # The ID of the scanned object.
         self.target_id = target_id
-        # The name of the scan target.
+        # The name of the scanned object.
         self.target_name = target_name
         # The object type of the scan target. Valid values:
         # 
-        # - **ECS_IMAGE**: image.
-        # - **ECS_SNAPSHOT**: snapshot.
+        # - **ECS_IMAGE**: Image
+        # - **ECS_SNAPSHOT**: Snapshot
         self.target_type = target_type
         # The UUID of the server.
         self.uuid = uuid

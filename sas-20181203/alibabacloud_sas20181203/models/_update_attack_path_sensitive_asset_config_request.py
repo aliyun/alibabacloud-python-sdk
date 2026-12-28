@@ -12,6 +12,7 @@ class UpdateAttackPathSensitiveAssetConfigRequest(DaraModel):
         self,
         attack_path_asset_list: List[main_models.UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList] = None,
         attack_path_sensitive_asset_config_id: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of cloud service assets in the attack path.
         # 
@@ -21,6 +22,9 @@ class UpdateAttackPathSensitiveAssetConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.attack_path_sensitive_asset_config_id = attack_path_sensitive_asset_config_id
+        # The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.attack_path_asset_list:
@@ -41,6 +45,9 @@ class UpdateAttackPathSensitiveAssetConfigRequest(DaraModel):
         if self.attack_path_sensitive_asset_config_id is not None:
             result['AttackPathSensitiveAssetConfigId'] = self.attack_path_sensitive_asset_config_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -53,6 +60,9 @@ class UpdateAttackPathSensitiveAssetConfigRequest(DaraModel):
 
         if m.get('AttackPathSensitiveAssetConfigId') is not None:
             self.attack_path_sensitive_asset_config_id = m.get('AttackPathSensitiveAssetConfigId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 
@@ -67,31 +77,31 @@ class UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList(DaraModel):
     ):
         # The subtype of the cloud service asset.
         # 
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud service asset.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
         # 
         # This parameter is required.
         self.asset_sub_type = asset_sub_type
         # The type of the cloud service asset.
         # 
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
         # 
         # This parameter is required.
         self.asset_type = asset_type
         # Instance ID of the cloud service asset instance.
         # 
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query instance ID of the cloud service asset instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
         # The region ID of the cloud service asset instance.
         # 
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud service asset instance.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud service asset instance.
         # 
         # This parameter is required.
         self.region_id = region_id
         # The vendor of the cloud service asset.
         # 
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud service asset.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud service asset.
         # 
         # This parameter is required.
         self.vendor = vendor

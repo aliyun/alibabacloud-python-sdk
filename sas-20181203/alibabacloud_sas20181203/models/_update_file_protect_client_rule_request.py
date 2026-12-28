@@ -16,6 +16,7 @@ class UpdateFileProtectClientRuleRequest(DaraModel):
         file_types: List[str] = None,
         id: int = None,
         proc_paths: List[str] = None,
+        resource_directory_account_id: int = None,
         rule_action: str = None,
         rule_name: str = None,
         status: int = None,
@@ -28,11 +29,11 @@ class UpdateFileProtectClientRuleRequest(DaraModel):
         # 
         # - 2: suspicious
         # 
-        # - 3: high-risk.
+        # - 3: high-risk
         self.alert_level = alert_level
         # The list of users excluded from file protection.
         self.exclude_users = exclude_users
-        # The list of operations performed on the file.
+        # The list of operations performed on files.
         # 
         # This parameter is required.
         self.file_ops = file_ops
@@ -42,21 +43,24 @@ class UpdateFileProtectClientRuleRequest(DaraModel):
         self.file_paths = file_paths
         # The list of protected file types.
         self.file_types = file_types
-        # The unique ID.
+        # The unique identifier.
         # 
         # This parameter is required.
         self.id = id
-        # The list of process listening paths. Wildcards are supported.
+        # The list of paths monitored by the process. Wildcards are supported.
         # 
         # This parameter is required.
         self.proc_paths = proc_paths
-        # The action of the rule. Valid values:
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The rule action. Valid values:
         # 
-        # - **block**: Block.
+        # - **block**: Blocks the request.
         # 
-        # - **monitor**: Monitor.
+        # - **monitor**: Monitors the request.
         # 
-        # - **pass**: Allow.
+        # - **pass**: Allows the request.
         # 
         # This parameter is required.
         self.rule_action = rule_action
@@ -67,7 +71,7 @@ class UpdateFileProtectClientRuleRequest(DaraModel):
         # The status of the rule. Valid values:
         # 
         # - **0**: disabled
-        # - **1**: enabled.
+        # - **1**: enabled
         # 
         # This parameter is required.
         self.status = status
@@ -100,6 +104,9 @@ class UpdateFileProtectClientRuleRequest(DaraModel):
 
         if self.proc_paths is not None:
             result['ProcPaths'] = self.proc_paths
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.rule_action is not None:
             result['RuleAction'] = self.rule_action
@@ -134,6 +141,9 @@ class UpdateFileProtectClientRuleRequest(DaraModel):
 
         if m.get('ProcPaths') is not None:
             self.proc_paths = m.get('ProcPaths')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleAction') is not None:
             self.rule_action = m.get('RuleAction')

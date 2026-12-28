@@ -12,6 +12,7 @@ class ModifyInterceptionTargetRequest(DaraModel):
         app_name: str = None,
         image_list: List[str] = None,
         namespace: str = None,
+        resource_directory_account_id: int = None,
         tag_list: List[str] = None,
         target_id: int = None,
         target_name: str = None,
@@ -28,7 +29,10 @@ class ModifyInterceptionTargetRequest(DaraModel):
         # 
         # This parameter is required.
         self.namespace = namespace
-        # The list of labels.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The list of tags.
         # >You can call the [DescribeContainerTags](~~DescribeContainerTags~~) operation to obtain this parameter.
         self.tag_list = tag_list
         # The ID of the network object.
@@ -41,7 +45,7 @@ class ModifyInterceptionTargetRequest(DaraModel):
         # This parameter is required.
         self.target_name = target_name
         # The target type. Valid values:
-        # - **IMAGE**: image.
+        # - **IMAGE**: image
         # 
         # This parameter is required.
         self.target_type = target_type
@@ -62,6 +66,9 @@ class ModifyInterceptionTargetRequest(DaraModel):
 
         if self.namespace is not None:
             result['Namespace'] = self.namespace
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.tag_list is not None:
             result['TagList'] = self.tag_list
@@ -87,6 +94,9 @@ class ModifyInterceptionTargetRequest(DaraModel):
 
         if m.get('Namespace') is not None:
             self.namespace = m.get('Namespace')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TagList') is not None:
             self.tag_list = m.get('TagList')

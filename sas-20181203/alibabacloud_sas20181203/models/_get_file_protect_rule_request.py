@@ -12,6 +12,8 @@ class GetFileProtectRuleRequest(DaraModel):
     ):
         # The rule ID.
         self.id = id
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

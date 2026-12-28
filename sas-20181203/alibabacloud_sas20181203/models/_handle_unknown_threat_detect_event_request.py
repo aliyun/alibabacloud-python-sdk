@@ -16,8 +16,10 @@ class HandleUnknownThreatDetectEventRequest(DaraModel):
     ):
         # The list of event IDs.
         self.event_id_list = event_id_list
-        # The handling remarks.
+        # The handling remark.
         self.handle_remark = handle_remark
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The event handling status. Valid values:
         # 

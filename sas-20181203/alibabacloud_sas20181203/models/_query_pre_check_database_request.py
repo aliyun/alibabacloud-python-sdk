@@ -8,20 +8,24 @@ class QueryPreCheckDatabaseRequest(DaraModel):
     def __init__(
         self,
         instance_uuid: str = None,
+        resource_directory_account_id: int = None,
         task_id: str = None,
         uni_region_id: str = None,
     ):
         # The unique identifier of the database backup client on the server.
         # > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
         # 
-        # You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with error code -106.
+        # You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with the error code -106.
         self.instance_uuid = instance_uuid
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The ID of the database precheck task.
         # > You can call the [StartPreCheckDatabase](~~StartPreCheckDatabase~~) operation to obtain this parameter.
         # 
-        # You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with error code -106.
+        # You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with the error code -106.
         # 
-        # Call DescribeUniBackupDatabase to obtain InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required for this operation.
+        # Call DescribeUniBackupDatabase to obtain the InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required for this operation.
         self.task_id = task_id
         # The region ID of the database server.
         # 
@@ -39,6 +43,9 @@ class QueryPreCheckDatabaseRequest(DaraModel):
         if self.instance_uuid is not None:
             result['InstanceUuid'] = self.instance_uuid
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.task_id is not None:
             result['TaskId'] = self.task_id
 
@@ -51,6 +58,9 @@ class QueryPreCheckDatabaseRequest(DaraModel):
         m = m or dict()
         if m.get('InstanceUuid') is not None:
             self.instance_uuid = m.get('InstanceUuid')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TaskId') is not None:
             self.task_id = m.get('TaskId')

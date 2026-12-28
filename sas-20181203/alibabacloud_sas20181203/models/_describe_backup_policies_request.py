@@ -14,26 +14,28 @@ class DescribeBackupPoliciesRequest(DaraModel):
         resource_directory_account_id: int = None,
         status: str = None,
     ):
-        # The page number of the first page to return. Default value: 1, which indicates that results are returned starting from page 1.
+        # The page number of the page to return. Default value: 1.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The identification information of the server that is protected by the anti-ransomware policy you want to query. You can enter the IP address or instance ID of the server.
+        # The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.
         self.machine_remark = machine_remark
-        # The name of the anti-ransomware mitigation policy that you want to query.
+        # The name of the anti-ransomware mitigation policies to query.
         self.name = name
-        # The number of backup policies per page in a paged query. Default value: 10, which indicates that each page contains 10 mitigation policies.
+        # The number of backup policy items to return on each page when you configure the settings for paged queries. Default value: 10, which indicates that 10 mitigation policies are returned on each page.
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The status of the anti-ransomware mitigation policy.
+        # The status of the anti-ransomware mitigation policies. Valid values:
         # 
-        # - **enabled**: The policy is manually enabled.
+        # - **enabled**: The mitigation policy is manually enabled.
         # 
-        # - **disabled**: The policy is manually disabled. After the policy is disabled, running backup nodes are stopped.
+        # - **disabled**: The mitigation policy is manually disabled. After the mitigation policy is disabled, running backup nodes are stopped.
         # 
-        # - **closed**: The anti-ransomware capacity is exceeded, and the system disables the policy.
+        # - **closed**: The mitigation policy is disabled by the system because the anti-ransomware capacity is exceeded.
         self.status = status
 
     def validate(self):

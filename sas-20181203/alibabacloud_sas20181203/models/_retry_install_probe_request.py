@@ -8,11 +8,14 @@ class RetryInstallProbeRequest(DaraModel):
     def __init__(
         self,
         probe_id: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # The probe ID.
-        # 
-        # >  You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to query the IDs of probes.
+        # The ID of the probe.
+        # > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
         self.probe_id = probe_id
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -25,12 +28,18 @@ class RetryInstallProbeRequest(DaraModel):
         if self.probe_id is not None:
             result['ProbeId'] = self.probe_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('ProbeId') is not None:
             self.probe_id = m.get('ProbeId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

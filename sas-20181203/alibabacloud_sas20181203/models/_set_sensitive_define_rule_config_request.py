@@ -9,22 +9,25 @@ class SetSensitiveDefineRuleConfigRequest(DaraModel):
         self,
         config: str = None,
         enable_new_rule: int = None,
+        resource_directory_account_id: int = None,
         source: str = None,
     ):
-        # The configurations of the custom check rule. The value is in the JSON format. Valid values of keys:
-        # 
-        # *   **classKey**: the category keyword of the check rule.
-        # *   **ruleList**: the keyword of the check rule.
+        # The custom rule configuration. The key can be set to the following values:
+        # - **classKey**: the keyword of the check item category.
+        # - **ruleList**: the keyword of the rule.
         self.config = config
-        # Specifies whether to enable the new ruled for automatic check only on agentless detection. Valid values:
+        # Specifies whether to enable automatic checks for new rules. This parameter takes effect only for agentless checks. Valid values:
         # 
-        # *   **0**: no.
-        # *   **1**: yes.
+        # - **0**: disabled.
+        # 
+        # - **1**: enabled.
         self.enable_new_rule = enable_new_rule
-        # The source of the check rules. Valid values:
-        # 
-        # *   **image**: image.
-        # *   **agentless**: agentless detection.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The source of the sensitive file check item. Valid values:
+        # - **image**: image.
+        # - **agentless**: agentless.
         self.source = source
 
     def validate(self):
@@ -41,6 +44,9 @@ class SetSensitiveDefineRuleConfigRequest(DaraModel):
         if self.enable_new_rule is not None:
             result['EnableNewRule'] = self.enable_new_rule
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -53,6 +59,9 @@ class SetSensitiveDefineRuleConfigRequest(DaraModel):
 
         if m.get('EnableNewRule') is not None:
             self.enable_new_rule = m.get('EnableNewRule')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

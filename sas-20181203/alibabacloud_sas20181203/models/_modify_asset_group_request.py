@@ -11,15 +11,15 @@ class ModifyAssetGroupRequest(DaraModel):
         source_ip: str = None,
         uuids: str = None,
     ):
-        # The ID of the new group to which you want to assign the servers.
-        # > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the group IDs of servers.
+        # The ID of the new server group.
+        # > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the ID of the server group.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
-        # The UUIDs of the servers whose group you want to modify. Separate multiple UUIDs with commas (,).
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+        # The UUIDs of the servers whose groups you want to change. Separate multiple UUIDs with commas (,).
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of the servers.
         # 
         # This parameter is required.
         self.uuids = uuids

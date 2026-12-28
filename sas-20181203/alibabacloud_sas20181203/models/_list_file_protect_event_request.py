@@ -26,9 +26,9 @@ class ListFileProtectEventRequest(DaraModel):
     ):
         # The list of alert notification levels.
         self.alert_levels = alert_levels
-        # The page number of the current page in a paged query.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The end timestamp.
+        # The timestamp of the end time.
         self.end_time = end_time
         # The ID of the asset instance.
         self.instance_id = instance_id
@@ -40,18 +40,20 @@ class ListFileProtectEventRequest(DaraModel):
         self.intranet_ip = intranet_ip
         # The type of operation performed on the file. Valid values:
         # 
-        # - **DELETE**: Deletes a file.
-        # - **WRITE**: Writes to a file.
-        # - **READ**: Reads a file.
-        # - **RENAME**: Renames a file.
-        # - **CHOWN**: Changes the owner and group of a file.
+        # - **DELETE**: File deletion.
+        # - **WRITE**: File writing.
+        # - **READ**: File reading.
+        # - **RENAME**: File renaming.
+        # - **CHOWN**: Changing the file owner and associated group.
         self.operation = operation
-        # The maximum number of entries to return on each page in a paged query.
+        # The maximum number of entries per page in a paging query.
         self.page_size = page_size
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The rule name.
         self.rule_name = rule_name
-        # The start timestamp.
+        # The timestamp of the start time.
         self.start_time = start_time
         # The event status. Valid values:
         # 
@@ -61,7 +63,7 @@ class ListFileProtectEventRequest(DaraModel):
         # - 3: Ignored.
         self.status = status
         # The UUID of the server to query.
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+        # >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         self.uuid = uuid
 
     def validate(self):

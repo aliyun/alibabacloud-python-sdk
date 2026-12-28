@@ -64,7 +64,7 @@ class DescribeContainerScanConfigResponseBodyData(DaraModel):
     ):
         # The total number of applications in the cluster.
         self.all_count = all_count
-        # The container application name.
+        # The names of the container applications.
         self.app_names = app_names
         # The number of selected applications.
         self.choose_count = choose_count

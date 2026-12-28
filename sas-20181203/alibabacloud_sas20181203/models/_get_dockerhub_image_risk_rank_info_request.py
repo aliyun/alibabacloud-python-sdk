@@ -12,10 +12,12 @@ class GetDockerhubImageRiskRankInfoRequest(DaraModel):
         resource_directory_account_id: int = None,
         types: List[str] = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The types of image dimensions for which to collect statistics.
+        # The types of image dimensions to calculate statistics for.
         # 
-        # > This parameter is required. You must specify at least one valid value. If no value is specified or all specified values are invalid, the API returns HTTP 400 and the error code -101.
+        # > This parameter is required. You must specify at least one valid value. If this parameter is not specified or all specified values are invalid, the API returns HTTP 400 and the error code -101.
         self.types = types
 
     def validate(self):

@@ -11,12 +11,11 @@ class DescribeWebLockProcessBlockStatisticsRequest(DaraModel):
         page_size: int = None,
         resource_directory_account_id: int = None,
     ):
-        # The number of the page to return. Default value: 1.
+        # Specifies the page number of the returned results. Default value: 1.
         self.current_page = current_page
-        # The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page.
-        # 
-        # >  We recommend that you do not leave this parameter empty.
+        # Specifies the maximum number of entries to return on each page for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.
         self.page_size = page_size
+        # The ID of the member account in the resource directory (Alibaba Cloud account). You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

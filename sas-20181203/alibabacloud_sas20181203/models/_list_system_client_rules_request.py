@@ -21,23 +21,25 @@ class ListSystemClientRulesRequest(DaraModel):
     ):
         # The rule aggregation ID.
         self.aggregation_ids = aggregation_ids
-        # The page number of the current page in a paging query.
+        # The page number of the current page for paging in a paged query.
         # 
         # This parameter is required.
         self.current_page = current_page
         # Specifies whether to query only container images. Valid values:
-        # - **0**: No.
-        # - **1**: Yes.
+        # - **0**: No
+        # - **1**: Yes
         self.is_container = is_container
-        # Specifies the language type for requests and responses. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The maximum number of entries per page in a paging query.
+        # The maximum number of entries to return on each page for paging in a paged query.
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The name of the system rule.
         self.rule_name = rule_name
@@ -45,9 +47,9 @@ class ListSystemClientRulesRequest(DaraModel):
         self.rule_types = rule_types
         # The type of the operating system. Valid values:
         # 
-        # - **2**: Windows.
-        # - **1**: Linux.
-        # - **0**: All.
+        # - **2**: Windows
+        # - **1**: Linux
+        # - **0**: All
         self.system_type = system_type
 
     def validate(self):

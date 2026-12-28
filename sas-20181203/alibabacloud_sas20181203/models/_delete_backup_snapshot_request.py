@@ -15,12 +15,14 @@ class DeleteBackupSnapshotRequest(DaraModel):
         resource_directory_account_id: int = None,
         retain_latest_snapshot: bool = None,
     ):
-        # The backup regions.
+        # The list of backup regions.
         self.backup_region_id_list = backup_region_id_list
-        # The backup snapshots.
+        # The list of backup snapshots.
         self.backup_snapshot_list = backup_snapshot_list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # Specifies whether to retain the latest snapshot. Valid values:
+        # Specifies whether to retain the latest snapshot.
         # - **true**: Yes.
         # - **false**: No.
         self.retain_latest_snapshot = retain_latest_snapshot
@@ -83,7 +85,7 @@ class DeleteBackupSnapshotRequestBackupSnapshotList(DaraModel):
     ):
         # The ID of the backup client.
         # 
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
+        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query this parameter.
         # 
         # This parameter is required.
         self.client_id = client_id
@@ -93,28 +95,28 @@ class DeleteBackupSnapshotRequestBackupSnapshotList(DaraModel):
         self.instance_id = instance_id
         # The region of the Security Center instance. Valid values:
         # 
-        # - **cn-hangzhou**: China (Hangzhou)
+        # - **cn-hangzhou**: Hangzhou
         # - **ap-southeast-1**: Singapore
-        # - **cn-beijing**: China (Beijing)
+        # - **cn-beijing**: Beijing
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the snapshot to delete.
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
+        # The ID of the snapshot to be deleted.
+        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query this parameter.
         # 
         # This parameter is required.
         self.snapshot_id = snapshot_id
         # The type of the data source. Valid values:
         # 
-        # - **ECS_FILE**: backup snapshots of ECS files.
-        # - **OSS**: backup snapshots of Alibaba Cloud OSS.
-        # - **NAS**: backup snapshots of Alibaba Cloud NAS.
-        # - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore.
+        # - **ECS_FILE**: backup snapshots of ECS files
+        # - **OSS**: backup snapshots of Alibaba Cloud OSS
+        # - **NAS**: backup snapshots of Alibaba Cloud NAS
+        # - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore
         # 
         # This parameter is required.
         self.source_type = source_type
         # The ID of the backup vault for the restoration task.
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
+        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query this parameter.
         # 
         # This parameter is required.
         self.vault_id = vault_id

@@ -13,25 +13,29 @@ class OperateImageBaselineWhitelistRequest(DaraModel):
         image_uuid: str = None,
         lang: str = None,
         operation: str = None,
+        resource_directory_account_id: int = None,
         scan_range: List[str] = None,
     ):
-        # The list of baseline sub-item keys.
+        # The list of keys for baseline sub-items.
         # 
         # This parameter is required.
         self.baseline_item_key_list = baseline_item_key_list
-        # The image UUID.
+        # The UUID of the image.
         self.image_uuid = image_uuid
-        # The language type for the request and response. Default value: **zh**. Valid values:
+        # Specifies the language type for requests and responses. Default value: **zh**. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The operation type. Valid values:
+        # The type of operation. Valid values:
         # 
-        # - **add**: increase.
-        # - **del**: delete.
+        # - **add**: Add.
+        # - **del**: Delete.
         # 
         # This parameter is required.
         self.operation = operation
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The collection of scan ranges.
         self.scan_range = scan_range
 
@@ -55,6 +59,9 @@ class OperateImageBaselineWhitelistRequest(DaraModel):
         if self.operation is not None:
             result['Operation'] = self.operation
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.scan_range is not None:
             result['ScanRange'] = self.scan_range
 
@@ -73,6 +80,9 @@ class OperateImageBaselineWhitelistRequest(DaraModel):
 
         if m.get('Operation') is not None:
             self.operation = m.get('Operation')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ScanRange') is not None:
             self.scan_range = m.get('ScanRange')

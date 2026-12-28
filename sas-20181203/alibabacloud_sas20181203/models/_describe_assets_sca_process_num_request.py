@@ -15,11 +15,13 @@ class DescribeAssetsScaProcessNumRequest(DaraModel):
     ):
         # The type of the application process. Default value: java. Valid values:
         # 
-        # - **java**: Java process.
-        # - **php**: PHP process.
+        # - **java**: Java processes.
+        # - **php**: PHP processes.
         self.biz_type = biz_type
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The UUIDs of the servers.
+        # The list of server UUIDs.
         # 
         # This parameter is required.
         self.uuid_list = uuid_list

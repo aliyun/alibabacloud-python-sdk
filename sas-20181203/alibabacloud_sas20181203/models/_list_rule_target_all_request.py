@@ -10,12 +10,11 @@ class ListRuleTargetAllRequest(DaraModel):
         cluster_id: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The ID of the container cluster.
-        # 
-        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to query the IDs of container clusters.
+        # The ID of the container cluster to query. You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
+        # The ID of the resource folder member accounts (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

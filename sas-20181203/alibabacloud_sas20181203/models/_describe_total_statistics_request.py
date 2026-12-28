@@ -12,15 +12,17 @@ class DescribeTotalStatisticsRequest(DaraModel):
         remark: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The source of the data request. Default value: **aqs**. Valid values:
+        # The request source of the data. Default value: **aqs**. Valid values:
         # - **sas**: The data request source is Security Center.
         # - **aqs**: The data request source is Server Guard.
         self.from_ = from_
         # The ID of the asset group to query.
-        # > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain the value of this parameter.
+        # > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain this parameter.
         self.group_id = group_id
-        # The name or public IP address of the asset.
+        # The asset name or public IP address.
         self.remark = remark
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

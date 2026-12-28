@@ -14,11 +14,12 @@ class UpdateHoneypotProbeRequest(DaraModel):
         lang: str = None,
         ping: bool = None,
         probe_id: str = None,
+        resource_directory_account_id: int = None,
         service_ip_list: List[str] = None,
     ):
         # The ARP check type.
         self.arp = arp
-        # The probe name.
+        # The name of the probe.
         self.display_name = display_name
         # The language of the request and response. Default value: **zh**. Valid values:
         # 
@@ -27,11 +28,14 @@ class UpdateHoneypotProbeRequest(DaraModel):
         self.lang = lang
         # The ping detection type.
         self.ping = ping
-        # The probe ID.
-        # >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+        # The ID of the probe.
+        # > Call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.probe_id = probe_id
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The list of listening IP addresses.
         self.service_ip_list = service_ip_list
 
@@ -58,6 +62,9 @@ class UpdateHoneypotProbeRequest(DaraModel):
         if self.probe_id is not None:
             result['ProbeId'] = self.probe_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.service_ip_list is not None:
             result['ServiceIpList'] = self.service_ip_list
 
@@ -79,6 +86,9 @@ class UpdateHoneypotProbeRequest(DaraModel):
 
         if m.get('ProbeId') is not None:
             self.probe_id = m.get('ProbeId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ServiceIpList') is not None:
             self.service_ip_list = m.get('ServiceIpList')

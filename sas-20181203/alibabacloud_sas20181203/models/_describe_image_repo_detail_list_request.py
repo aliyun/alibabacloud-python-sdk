@@ -15,27 +15,29 @@ class DescribeImageRepoDetailListRequest(DaraModel):
         sort_field: str = None,
         sort_order: str = None,
     ):
-        # Specifies the conditions for searching assets. This parameter is in JSON format and includes the following fields:
-        # - **name**: The search field.
-        # - **value**: The value of the search field.
-        # - **logicalExp**: The logical relationship among multiple search field values. Valid values:
-        #     - **OR**: Indicates an OR relationship among multiple search field values.
-        #     - **AND**: Indicates an AND relationship among multiple search field values.
+        # Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:
+        # - **name**: the search criterion.
+        # - **value**: the value of the search criterion.
+        # - **logicalExp**: the logical relationship among multiple search criterion values. Valid values:
+        #     - **OR**: The logical relationship among multiple search criterion values is **OR**.
+        #     - **AND**: The logical relationship among multiple search criterion values is **AND**.
         # > You can call the [DescribeImageRepoCriteria](~~DescribeImageRepoCriteria~~) operation to query the supported search conditions.
         self.criteria = criteria
-        # The page number of the page to return. Default value: **1**.
+        # The number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # Specifies the logical relationship among multiple search conditions. Valid values:
-        # - **OR**: Indicates an OR relationship among multiple search conditions.
-        # - **AND**: Indicates an AND relationship among multiple search conditions.
+        # Sets the logical relationship among multiple search conditions. Valid values:
+        # - **OR**: The logical relationship among multiple conditions is **OR**.
+        # - **AND**: The logical relationship among multiple conditions is **AND**.
         self.logical_exp = logical_exp
-        # The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.
-        # > Specify a value for this parameter.
+        # The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+        # > Do not leave PageSize empty.
         self.page_size = page_size
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.
         self.sort_field = sort_field
-        # The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.
+        # The sort order. Valid values: ASC and DESC. If SortField is specified, the default value is DESC.
         self.sort_order = sort_order
 
     def validate(self):

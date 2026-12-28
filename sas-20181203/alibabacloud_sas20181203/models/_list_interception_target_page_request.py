@@ -21,22 +21,24 @@ class ListInterceptionTargetPageRequest(DaraModel):
     ):
         # The application name of the network object.
         self.app_name = app_name
-        # Specifies the page number from which to display the query results. Default value: **1**.
+        # The number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # The list of images contained in the network object.
+        # The list of images included in the network object.
         self.image_list = image_list
         # The namespace of the network object.
         self.namespace = namespace
-        # Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-        # > Do not leave this parameter empty.
+        # The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+        # > Specify a value for PageSize.
         self.page_size = page_size
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The list of tags contained in the network object.
+        # The list of tags included in the network object.
         self.tag_list = tag_list
         # The name of the network object.
         self.target_name = target_name
         # The object type. Valid values:
-        # - IMAGE: Image.
+        # - IMAGE: image
         self.target_type = target_type
 
     def validate(self):

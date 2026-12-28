@@ -12,8 +12,10 @@ class InstallAegisForLingjunRequest(DaraModel):
         resource_directory_account_id: int = None,
         uuids: List[str] = None,
     ):
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The list of UUIDs that uniquely identify the Lingjun bare metal instances.
+        # The list of UUIDs that uniquely identify Lingjun bare metal instances.
         self.uuids = uuids
 
     def validate(self):

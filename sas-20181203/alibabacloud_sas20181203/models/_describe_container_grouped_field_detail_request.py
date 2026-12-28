@@ -11,21 +11,23 @@ class DescribeContainerGroupedFieldDetailRequest(DaraModel):
         group_field: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The conditions for searching assets. This parameter is in JSON format. Separate multiple conditions with commas (,). Example: `[{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]`.
-        # > You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. Call [DescribeCriteria](~~DescribeCriteria~~) to query the supported search conditions.
+        # Specifies the conditions for searching assets. This parameter is in JSON format. Separate multiple conditions with commas (,). Example: `[{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]`.
+        # > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
         # 
         # This parameter is required.
         self.criteria = criteria
-        # The search item. Valid values:
-        # - **pod**: pod.
-        # - **appName**: application name.
-        # - **clusterId**: cluster ID.
-        # - **namespace**: namespace.
-        # - **image**: image.
-        # - **containerScan**: container scan.
+        # The search field. Valid values:
+        # - **pod**: Pod.
+        # - **appName**: Application name.
+        # - **clusterId**: Cluster ID.
+        # - **namespace**: Namespace.
+        # - **image**: Image.
+        # - **containerScan**: Container scan.
         # 
         # This parameter is required.
         self.group_field = group_field
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

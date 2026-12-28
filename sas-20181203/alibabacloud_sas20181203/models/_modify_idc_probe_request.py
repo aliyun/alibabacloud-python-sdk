@@ -29,16 +29,18 @@ class ModifyIdcProbeRequest(DaraModel):
         # The Linux port.
         self.linux_port = linux_port
         # The unit of the scan interval. Valid values:
-        # - **day**: days.
-        # - **hour**: hours.
+        # - **day**: Day.
+        # - **hour**: Hour.
         self.period_unit = period_unit
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The usage status. Valid values:
         # 
-        # - **0**: enabled.
-        # - **1**: disabled.
+        # - **0**: Enabled.
+        # - **1**: Disabled.
         self.status = status
-        # The UUIDs of the servers. Separate multiple UUIDs with commas.
+        # The UUIDs of the servers. Separate multiple UUIDs with commas (,).
         # > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         # 
         # This parameter is required.

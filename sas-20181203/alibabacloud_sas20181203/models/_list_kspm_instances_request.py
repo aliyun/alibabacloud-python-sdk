@@ -20,26 +20,28 @@ class ListKspmInstancesRequest(DaraModel):
     ):
         # The list of asset type information for Kubernetes assets.
         self.cloud_asset_types = cloud_asset_types
-        # Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:
+        # Sets the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:
         # 
         # - **name**: the search field.
         # - **value**: the value of the search field.
-        # - **logicalExp**: the logical relationship between multiple conditions. Valid values:
-        #     - **OR**: The conditions have an **OR** logical relationship.
-        #     - **AND**: The conditions have an **AND** logical relationship.
-        # > You can search by region, instance name, instance ID, alert status, risk status, and tags.
+        # - **logicalExp**: the logical relationship between multiple search conditions. Valid values:
+        #     - **OR**: The conditions are connected by the OR operator.
+        #     - **AND**: The conditions are connected by the AND operator.
+        # > You can search for assets by region, instance name, instance ID, alert status, risk status, and tag.
         self.criteria = criteria
         # The page number of the page to return. Default value: 1.
         self.current_page = current_page
-        # Specifies the logical relationship between multiple search conditions. Valid values:
+        # Sets the logical relationship between multiple search conditions. Valid values:
         # 
-        # - **OR**: The search conditions have an **OR** logical relationship.
-        # - **AND**: The search conditions have an **AND** logical relationship.
+        # - **OR**: The conditions are connected by the OR operator.
+        # - **AND**: The conditions are connected by the AND operator.
         self.logical_exp = logical_exp
-        # The maximum number of entries to return on each page in a paged query. Default value: 20.
+        # The maximum number of entries to return on each page for paging in a paged query. Default value: 20.
         self.page_size = page_size
         # The ID of the region where the instance resides.
         self.region_id = region_id
+        # The ID of the member accounts of the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
@@ -113,36 +115,36 @@ class ListKspmInstancesRequestCloudAssetTypes(DaraModel):
         asset_type: int = None,
         vendor: int = None,
     ):
-        # The subtype of the product. The asset type and subtype. Valid values:
+        # The subtype of the asset. Valid values:
         # 
         # - **0**: Workload
-        #     * **0**: Pod
-        #     * **1**: DaemonSet
-        #     * **2**: StatefulSet
+        #     *  **0**: Pod
+        #     *  **1**: DaemonSet
+        #     *  **2**: StatefulSet
         # - **1**: Service
-        #     * **0**: Service
+        #     *  **0**: Service
         # - **2**: Namespace
-        #     * **0**: Namespace
+        #     *  **0**: Namespace
         # - **3**: Authorization
-        #     * **0**: Role
-        #     * **1**: ClusterRole
-        #     * **2**: ClusterRoleBinding
-        #     * **3**: RoleBinding
-        #     * **4**: ServiceAccount
+        #     *  **0**: Role
+        #     *  **1**: ClusterRole
+        #     *  **2**: ClusterRoleBinding
+        #     *  **3**: RoleBinding
+        #     *  **4**: ServiceAccount
         # - **4**: Storage
-        #     * **0**: PersistentVolume
-        #     * **1**: PersistentVolumeClaim
-        #     * **2**: StorageClass
+        #     *  **0**: PersistentVolume
+        #     *  **1**: PersistentVolumeClaim
+        #     *  **2**: StorageClass
         # - **5**: Container
-        #     * **0**: Image
+        #     *  **0**: Image
         # - **6**: Network
-        #     * **0**: Route
-        #     * **0**: Ingress
+        #     *  **0**: Route
+        #     *  **0**: Ingress
         # - **7**: Configuration
-        #     * **0**: ConfigMap
+        #     *  **0**: ConfigMap
         # - **8**: Policies
-        #     * **0**: LimitRanges
-        #     * **1**: ResourceQuota
+        #     *  **0**: LimitRanges
+        #     *  **1**: ResourceQuota
         self.asset_sub_type = asset_sub_type
         # The type of the asset. Valid values:
         # 

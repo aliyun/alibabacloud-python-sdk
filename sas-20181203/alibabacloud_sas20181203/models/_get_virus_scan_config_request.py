@@ -10,6 +10,8 @@ class GetVirusScanConfigRequest(DaraModel):
         resource_directory_account_id: int = None,
         task_type: str = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The task type. Valid values:
         # - **VIRUS_VUL_SCHEDULE_SCAN**: Virus scan.

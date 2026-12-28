@@ -16,7 +16,7 @@ class DescribeImageBaselineItemListResponseBody(DaraModel):
     ):
         # The list of image baseline data.
         self.baseline_item_infos = baseline_item_infos
-        # The pagination information of the query results.
+        # The pagination information of the query result.
         self.page_info = page_info
         # The ID of the request.
         self.request_id = request_id
@@ -72,13 +72,13 @@ class DescribeImageBaselineItemListResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries on the current page in a paged query.
+        # The number of entries returned on the current page in a paging query.
         self.count = count
-        # The page number of the current page in a paged query.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The maximum number of entries per page in a paged query.
+        # The maximum number of entries returned per page in a paging query.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -131,27 +131,27 @@ class DescribeImageBaselineItemListResponseBodyBaselineItemInfos(DaraModel):
         status: int = None,
         white_list: int = None,
     ):
-        # The alias of the baseline category.
+        # The alias of the primary baseline category.
         self.baseline_class_alias = baseline_class_alias
-        # The key of the baseline category.
+        # The key of the primary baseline category.
         self.baseline_class_key = baseline_class_key
         # The alias of the baseline sub-item.
         self.baseline_item_alias = baseline_item_alias
         # The key of the baseline sub-item.
         self.baseline_item_key = baseline_item_key
-        # The alias of the baseline name.
+        # The alias of the primary baseline name.
         self.baseline_name_alias = baseline_name_alias
-        # The key of the baseline name.
+        # The key of the primary baseline name.
         self.baseline_name_key = baseline_name_key
         # The fix status of the baseline risk. Valid values:
         # - **0**: unfixed
         # - **1**: fixed
         # - **2**: pending verification
-        # - **3**: fix failed.
+        # - **3**: fix failed
         self.status = status
         # The whitelist status of the baseline check item. Valid values:
         # - **0**: not whitelisted
-        # - **1**: whitelisted.
+        # - **1**: whitelisted
         self.white_list = white_list
 
     def validate(self):

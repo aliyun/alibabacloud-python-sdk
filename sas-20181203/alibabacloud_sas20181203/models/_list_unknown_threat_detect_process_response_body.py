@@ -72,11 +72,11 @@ class ListUnknownThreatDetectProcessResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries on the current page.
+        # The number of entries returned on the current page.
         self.count = count
         # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The maximum number of entries per page in a paging query.
+        # The maximum number of entries returned per page in a paging query.
         self.page_size = page_size
         # The total number of entries.
         self.total_count = total_count

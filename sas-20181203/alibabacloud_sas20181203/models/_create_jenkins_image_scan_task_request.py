@@ -21,28 +21,30 @@ class CreateJenkinsImageScanTaskRequest(DaraModel):
         token: str = None,
         uuid: str = None,
     ):
-        # The image summary.
+        # The digest of the image.
         self.digest = digest
-        # The image creation time.
+        # The time when the image was created.
         self.image_create = image_create
-        # The image ID.
+        # The ID of the image.
         self.image_id = image_id
-        # The image size. Unit: bytes.
+        # The size of the image. Unit: bytes.
         self.image_size = image_size
-        # The image update time. The value is a UNIX timestamp. Unit: milliseconds.
+        # The time when the image was updated. The value is a UNIX timestamp in milliseconds.
         self.image_update = image_update
-        # The Jenkins environment context. Leave this parameter empty or set it to the fixed value: **release**.
+        # The Jenkins environment context. You can leave this parameter empty or set it to the fixed value **release**.
         self.jenkins_env = jenkins_env
         # The namespace.
         self.namespace = namespace
-        # The repository name.
+        # The name of the repository.
         self.repo_name = repo_name
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The access source IP address.
+        # The source IP address of the request.
         self.source_ip = source_ip
-        # The image label.
+        # The tag of the image.
         self.tag = tag
-        # The access token for the Jenkins image repository. Obtain the token from the homepage of the Chinese documentation center > Security Center > User Guide > Container Protection > CI/CD Access Settings. You can also invoke CreateJenkinsImageRegistry to create a CI/CD image repository and obtain the token from the response parameter Data.Token. For an existing repository, invoke PageImageRegistry to query the token.
+        # The access token for the Jenkins image registry. You can obtain the token from the documentation center by navigating to Home > Security Center > User Guide > Container Protection > CI/CD Integration Settings. Alternatively, call the CreateJenkinsImageRegistry operation to create a CI/CD image registry and obtain the token from the Data.Token response parameter. For an existing registry, call the PageImageRegistry operation to query the token.
         self.token = token
         # The UUID of the image asset.
         self.uuid = uuid

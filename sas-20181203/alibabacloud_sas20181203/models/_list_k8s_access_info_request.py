@@ -20,12 +20,14 @@ class ListK8sAccessInfoRequest(DaraModel):
         self.aliyun_yundun_gateway_pop_name = aliyun_yundun_gateway_pop_name
         # **[Deprecated]** This parameter is deprecated and can be ignored.
         self.aliyun_yundun_gateway_project_name = aliyun_yundun_gateway_project_name
-        # Optional. If you specify this parameter, only the standalone installation records for the current multi-cloud lifecycle under the trusted tenant are queried.
+        # Optional. If you specify this parameter, the system queries only the independent installation records for the current multi-cloud lifecycle under the trusted tenant.
         self.cluster_id = cluster_id
-        # The language of the request and response messages. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # The language of the request and response. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

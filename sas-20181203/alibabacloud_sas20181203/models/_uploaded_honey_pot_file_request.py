@@ -13,12 +13,13 @@ class UploadedHoneyPotFileRequest(DaraModel):
         honeypot_image_name: str = None,
         lang: str = None,
         node_id: str = None,
+        resource_directory_account_id: int = None,
         template_extra: str = None,
     ):
         # The FileKey used to upload the file.
         # > Format: HONEYPOT_FILE/{timestamp}_{custom file name}
         # 
-        # You must obtain this value by calling GetHoneyPotUploadPolicyInfo and using the returned Data.Key. Do not construct this value based on the format. Obtain the upload policy first, use the policy to upload the file, and then call this operation to register the upload result.
+        # You must obtain this value from GetHoneyPotUploadPolicyInfo by using the returned Data.Key. Do not construct this value based on the format. Obtain the upload policy first, use the policy to upload the file, and then call this operation to register the upload result.
         # 
         # This parameter is required.
         self.file_key = file_key
@@ -32,19 +33,22 @@ class UploadedHoneyPotFileRequest(DaraModel):
         self.file_type = file_type
         # The name of the honeypot image.
         # 
-        # Valid values must be obtained by calling ListAvailableHoneypot. Use the value of the HoneypotImageName field in the response.
+        # To obtain a valid value, call ListAvailableHoneypot and use the HoneypotImageName field in the response.
         # 
         # This parameter is required.
         self.honeypot_image_name = honeypot_image_name
-        # The language of the request and response. Default value: **zh**. Valid values:
+        # The language type for sending requests and receiving messages. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
         # The ID of the honeypot management node.
         # > Call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
-        # Note: This parameter is required. If it is not provided, the API returns InvalidParam(400). Call ListHoneypotNode to obtain a valid NodeId.
+        # Note: This parameter is actually required. If you do not specify this parameter, the API returns InvalidParam(400). Call ListHoneypotNode to obtain a valid NodeId.
         self.node_id = node_id
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The template prompt for the uploaded file.
         # 
         # This parameter is required.
@@ -76,6 +80,9 @@ class UploadedHoneyPotFileRequest(DaraModel):
         if self.node_id is not None:
             result['NodeId'] = self.node_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.template_extra is not None:
             result['TemplateExtra'] = self.template_extra
 
@@ -100,6 +107,9 @@ class UploadedHoneyPotFileRequest(DaraModel):
 
         if m.get('NodeId') is not None:
             self.node_id = m.get('NodeId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TemplateExtra') is not None:
             self.template_extra = m.get('TemplateExtra')

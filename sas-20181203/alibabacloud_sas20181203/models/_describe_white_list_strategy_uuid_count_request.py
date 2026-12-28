@@ -17,15 +17,17 @@ class DescribeWhiteListStrategyUuidCountRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address of the request. You do not need to specify this parameter because the system automatically retrieves the value.
         self.source_ip = source_ip
-        # The ID of the policy.
-        # > You can call the [DescribeWhiteListStrategyStatistics](~~DescribeWhiteListStrategyStatistics~~) operation to query the value of this parameter.
+        # The policy ID.
+        # > You can call the [DescribeWhiteListStrategyStatistics](~~DescribeWhiteListStrategyStatistics~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.strategy_id = strategy_id
-        # The type of the policy. Valid values:
+        # The policy type. Valid values:
         # - **1**: learning policy
         # - **2**: application policy
         # 

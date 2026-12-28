@@ -10,20 +10,24 @@ class UpdateCustomizeReportStatusRequest(DaraModel):
         pinned_time: int = None,
         report_id: int = None,
         report_status: int = None,
+        resource_directory_account_id: int = None,
     ):
-        # The time when the report is pinned. Unit: milliseconds.
+        # The pin time. Unit: milliseconds.
         self.pinned_time = pinned_time
         # The report ID.
-        # >You can call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to obtain this parameter.
+        # >You can call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to retrieve this parameter.
         # 
         # This parameter is required.
         self.report_id = report_id
-        # The status of the report. Valid values:
-        #  - **0**: disabled
-        #  - **1**: enabled
+        # The report status. Valid values:
+        #  - **0**: Disabled.
+        #  - **1**: Enabled.
         # 
         # This parameter is required.
         self.report_status = report_status
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -42,6 +46,9 @@ class UpdateCustomizeReportStatusRequest(DaraModel):
         if self.report_status is not None:
             result['ReportStatus'] = self.report_status
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -54,6 +61,9 @@ class UpdateCustomizeReportStatusRequest(DaraModel):
 
         if m.get('ReportStatus') is not None:
             self.report_status = m.get('ReportStatus')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -11,16 +11,18 @@ class GetHoneypotProbeRequest(DaraModel):
         probe_id: str = None,
         resource_directory_account_id: int = None,
     ):
-        # Specifies the language type for requests and responses. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
         # The ID of the probe.
-        # >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+        # >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to query this parameter.
         # 
         # This parameter is required.
         self.probe_id = probe_id
+        # The ID of the Resource folder member accounts (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

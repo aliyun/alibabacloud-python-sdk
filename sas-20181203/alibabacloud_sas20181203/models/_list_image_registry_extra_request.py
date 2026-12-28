@@ -11,10 +11,12 @@ class ListImageRegistryExtraRequest(DaraModel):
         resource_directory_account_id: int = None,
     ):
         # The ID of the image registry.
-        # >You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
+        # > You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.registry_id = registry_id
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

@@ -10,11 +10,10 @@ class ModifyImageFixCycleConfigResponseBody(DaraModel):
         data: bool = None,
         request_id: str = None,
     ):
-        # Indicates whether the configurations of the scheduled image fix are modified.
+        # The processing result.
         # 
-        # - **true**
-        # 
-        # - **false**
+        # - **true**: The processing succeeded.
+        # - **false**: The processing failed.
         self.data = data
         # The request ID.
         self.request_id = request_id

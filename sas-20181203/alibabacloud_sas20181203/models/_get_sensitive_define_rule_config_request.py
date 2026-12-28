@@ -11,17 +11,19 @@ class GetSensitiveDefineRuleConfigRequest(DaraModel):
         resource_directory_account_id: int = None,
         source: str = None,
     ):
-        # Specifies the language for the request and response. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
+        # The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source of the sensitive file check items. Valid values:
         # - **image**: Image.
         # - **agentless**: Agentless.
         # 
-        # This parameter is optional. If this parameter is omitted or set to a value other than **agentless**, the system processes the request based on the image source (default) and returns only the check item configurations for the image source, not all sources.
+        # This parameter is optional. If you do not specify this parameter or set it to a value other than **agentless**, the source defaults to **image**. In this case, only the check item configurations from the image source are returned.
         self.source = source
 
     def validate(self):

@@ -18,7 +18,7 @@ class ListUnknownThreatDetectEventResponseBody(DaraModel):
         self.data = data
         # The pagination information.
         self.page_info = page_info
-        # Id of the request
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -76,7 +76,7 @@ class ListUnknownThreatDetectEventResponseBodyPageInfo(DaraModel):
         self.count = count
         # The page number of the current page for paging in a paged query.
         self.current_page = current_page
-        # The maximum number of entries returned on each page for paging in a paged query.
+        # The maximum number of entries returned per page for paging in a paged query.
         self.page_size = page_size
         # The total number of entries.
         self.total_count = total_count
@@ -149,9 +149,9 @@ class ListUnknownThreatDetectEventResponseBodyData(DaraModel):
         # The description of the analysis result.
         self.analyze_desc = analyze_desc
         # The analysis result. Valid values:
-        # - **black**: Malicious process
-        # - **white**: Normal process
-        # - **abnormal**: Abnormal process
+        # - **black**: Malicious process.
+        # - **white**: Normal process.
+        # - **abnormal**: Abnormal process.
         self.analyze_result = analyze_result
         # The process chain.
         self.cmd_chain = cmd_chain
@@ -161,7 +161,7 @@ class ListUnknownThreatDetectEventResponseBodyData(DaraModel):
         self.count = count
         # The timestamp when the event first occurred.
         self.first_time = first_time
-        # The remarks on the handling.
+        # The remarks for the handling action.
         self.handle_remark = handle_remark
         # The type of action taken to handle the alert event.
         self.handle_type = handle_type
@@ -177,7 +177,7 @@ class ListUnknownThreatDetectEventResponseBodyData(DaraModel):
         self.intranet_ip = intranet_ip
         # The timestamp when the event was last detected.
         self.last_time = last_time
-        # The MD5 hash value of the file.
+        # The MD5 hash of the file.
         self.md_5 = md_5
         # The command line of the parent process.
         self.parent_cmdline = parent_cmdline
@@ -189,7 +189,7 @@ class ListUnknownThreatDetectEventResponseBodyData(DaraModel):
         self.pid = pid
         # The path of the process.
         self.process_path = process_path
-        # The SHA-256 hash value of the file.
+        # The SHA-256 hash of the file.
         self.sha_256 = sha_256
         # The status of the event. Valid values:
         # 

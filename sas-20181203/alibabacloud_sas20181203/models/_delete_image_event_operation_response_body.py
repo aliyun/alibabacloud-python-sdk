@@ -14,17 +14,17 @@ class DeleteImageEventOperationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code of the API call.
+        # The status code.
         self.code = code
         # The returned data.
         self.data = data
-        # The message returned in the response.
+        # The returned message.
         self.message = message
         # The unique ID of the request.
         self.request_id = request_id
-        # Indicates whether the API call was successful. Valid values:
-        # - **true**: The call was successful.
-        # - **false**: The call failed.
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):

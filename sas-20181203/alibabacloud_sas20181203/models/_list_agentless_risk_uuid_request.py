@@ -20,7 +20,7 @@ class ListAgentlessRiskUuidRequest(DaraModel):
         target_name: str = None,
         target_type: int = None,
     ):
-        # The page number of the current page for paging.
+        # The page number of the current page for the paging query.
         self.current_page = current_page
         # The ID of the asset instance.
         self.instance_id = instance_id
@@ -32,20 +32,22 @@ class ListAgentlessRiskUuidRequest(DaraModel):
         self.intranet_ip = intranet_ip
         # The language of the report. Valid values:
         # 
-        # - `zh`: Chinese
-        # - `en`: English
+        # - `zh`: Chinese.
+        # - `en`: English.
         # 
-        # If this parameter is not specified or is left empty, a Chinese report is returned by default.
+        # If this parameter is not specified or is left empty, the report is returned in Chinese by default.
         self.lang = lang
         # The instance name.
         self.machine_name = machine_name
-        # The maximum number of entries to return on each page for paging.
+        # The maximum number of entries to return on each page for the paging query.
         self.page_size = page_size
+        # The ID of the member account in the Resource Directory (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # Specifies whether a risk exists. Valid values:
+        # Specifies whether risks exist. Valid values:
         # 
-        # - **true**: A risk exists.
-        # - **false**: No risk exists.
+        # - **true**: Risks exist.
+        # - **false**: No risks exist.
         self.risk = risk
         # The name of the scan target.
         self.target_name = target_name

@@ -13,9 +13,9 @@ class CreateUserSettingRequest(DaraModel):
     ):
         # The list of alert notification levels.
         self.alert_levels = alert_levels
-        # The number of days to retain false positive alerts.
+        # The number of days to retain invalid alerts.
         self.invalid_warning_keep_days = invalid_warning_keep_days
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
 
     def validate(self):

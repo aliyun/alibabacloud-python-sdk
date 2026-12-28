@@ -14,7 +14,7 @@ class DescribeCloudVendorAccountAKListResponseBody(DaraModel):
         page_info: main_models.DescribeCloudVendorAccountAKListResponseBodyPageInfo = None,
         request_id: str = None,
     ):
-        # The list of AK information.
+        # The list of AKs.
         self.cloud_vendor_account_aks = cloud_vendor_account_aks
         # The pagination information.
         self.page_info = page_info
@@ -74,9 +74,9 @@ class DescribeCloudVendorAccountAKListResponseBodyPageInfo(DaraModel):
     ):
         # The number of entries returned on the current page.
         self.count = count
-        # The page number of the current page during paging.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The maximum number of entries returned per page during paging.
+        # The maximum number of entries returned per page in a paging query.
         self.page_size = page_size
         # The total number of entries.
         self.total_count = total_count
@@ -147,14 +147,14 @@ class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs(DaraMode
         self.auth_modules = auth_modules
         # The account ID.
         # 
-        # > The account ID of the connected cloud service provider.
+        # > The account ID of the connected cloud provider.
         self.ctdr_cloud_user_id = ctdr_cloud_user_id
         # The extended information.
         # 
-        # > Used to record the extended information of different vendors.
-        # > Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the vendor is **OracleCloud**, this parameter contains the following keys: **fingerprint**, which indicates the fingerprint; **tenancy**, which indicates the tenant; and **domain**, which indicates the region to which the connected account belongs.
+        # > Used to record the extended information of different providers.
+        # > Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the provider is **OracleCloud**, this parameter contains the following keys: **fingerprint**, which indicates the fingerprint; **tenancy**, which indicates the tenant; and **domain**, which indicates the region to which the connected account belongs.
         self.extend_info = extend_info
-        # The exception message of the AK.
+        # The error message of the AK.
         self.message = message
         # The ID of the AK parameter.
         self.secret_id = secret_id
@@ -168,9 +168,9 @@ class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs(DaraMode
         # - **0**: Enabled.
         # - **1**: Disabled.
         self.status = status
-        # The cloud service provider. Valid values:
+        # The cloud asset provider. Valid values:
         # - **Tencent**: Tencent Cloud.
-        # - **HUAWEICLOUD**: Huawei Cloud.
+        # - **HUAWEICLOUD**: HUAWEI CLOUD.
         # - **Azure**: Azure.
         # - **AWS**: AWS.
         # - **VOLCENGINE**: Volcengine.
@@ -304,7 +304,7 @@ class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAuthModul
         trail_message: str = None,
         trail_status: str = None,
     ):
-        # The exception message of the module.
+        # The error message of the module.
         self.message = message
         # The code of the module. Valid values:
         # - **HOST**: Host.
@@ -327,12 +327,12 @@ class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAuthModul
         # The error message for log audit access.
         self.trail_message = trail_message
         # The accessed state of log audit. Valid values:
-        # - **init**: Initialization.
-        # - **verify**: Authenticate.
+        # - **init**: Initializing.
+        # - **verify**: Verifying.
         # - **enable**: Enabled.
         # - **disable**: Disabled.
-        # - **error**: Error.
-        # - **timeout**: Timed out.
+        # - **error**: Abnormal.
+        # - **timeout**: Verification timed out.
         self.trail_status = trail_status
 
     def validate(self):

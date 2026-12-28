@@ -10,10 +10,11 @@ class GetInterceptionTargetDetailRequest(DaraModel):
         resource_directory_account_id: int = None,
         target_id: int = None,
     ):
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The ID of the network object.
-        # 
-        # > You can call the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to query the IDs of network objects.
+        # > You can call the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.target_id = target_id

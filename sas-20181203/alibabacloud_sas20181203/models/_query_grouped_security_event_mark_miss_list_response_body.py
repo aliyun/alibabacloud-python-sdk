@@ -17,20 +17,19 @@ class QueryGroupedSecurityEventMarkMissListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code returned. The status code **200** indicates that the request is successful. Other status codes indicate that the request fails. You can identify the cause of the failure based on the status code.
+        # The status code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
         self.code = code
-        # An array that consists of the whitelist rules.
+        # The collection of whitelist rules.
         self.list = list
-        # The error message returned.
+        # The detailed information about the error code.
         self.message = message
         # The pagination information.
         self.page_info = page_info
-        # The ID of the request, which is used to locate and troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # 
-        # *   **true**: yes
-        # *   **false**: no
+        # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -102,13 +101,13 @@ class QueryGroupedSecurityEventMarkMissListResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of whitelist rules on the current page.
         self.count = count
-        # The page number of the returned page.
+        # The page number of the current page during paging in a paged query.
         self.current_page = current_page
-        # The number of entries returned per page. Default value: **20**.
+        # The number of whitelist rules returned per page in a paged query. Default value: **20**, which indicates that 20 whitelist rules are displayed on each page during paging.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of whitelist rules returned.
         self.total_count = total_count
 
     def validate(self):
@@ -164,36 +163,36 @@ class QueryGroupedSecurityEventMarkMissListResponseBodyList(DaraModel):
         operate: str = None,
         uuids: str = None,
     ):
-        # The ID of the user.
+        # The user ID.
         self.ali_uid = ali_uid
         # The handling method. Valid values:
         # 
-        # *   **auto_add_white**: Automatically Added to Whitelist
-        # *   **defense_not_notification**: Defense Without Notification
+        # - **auto_add_white**: automatic whitelisting
+        # - **defense_not_notification**: defense only without notification
         self.disposal_way = disposal_way
-        # The name of the alert event. The value indicates a subtype.
+        # The name of the alert event (subtype).
         self.event_name = event_name
-        # The name of the alert event. The value indicates a type.
+        # The original name of the alert event (parent type).
         self.event_name_original = event_name_original
-        # The subtype of the alert event.
+        # The alerting event type (child class).
         self.event_type = event_type
-        # The type of the alert event.
+        # The original alerting event type (parent type).
         self.event_type_original = event_type_original
-        # The field that is used in the whitelist rule.
+        # The whitelisted field.
         self.field = field
-        # The value of the field.
+        # The whitelisted value.
         self.field_value = field_value
-        # The alias of the field.
+        # The alias of the whitelisted field.
         self.filed_alias_name = filed_alias_name
         # The operator. Valid values:
         # 
-        # *   **contains**: contains
-        # *   **notContains**: does not contain
-        # *   **strEqual**: equals
-        # *   **strNotEqual**: does not equal
-        # *   **regex**: regular expression
+        # - **contains**: contains
+        # - **notContains**: does not contain
+        # - **strEqual**: equal to
+        # - **strNotEqual**: not equal to
+        # - **regex**: regular expression
         self.operate = operate
-        # The UUIDs of assets. Multiple UUIDs are separated by commas (,).
+        # The asset IDs. Separate multiple asset IDs with commas (,).
         self.uuids = uuids
 
     def validate(self):

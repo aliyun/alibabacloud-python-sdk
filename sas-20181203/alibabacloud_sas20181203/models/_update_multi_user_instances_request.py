@@ -11,9 +11,13 @@ class UpdateMultiUserInstancesRequest(DaraModel):
     def __init__(
         self,
         member_instances: List[main_models.UpdateMultiUserInstancesRequestMemberInstances] = None,
+        resource_directory_account_id: int = None,
     ):
         # The member instances.
         self.member_instances = member_instances
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.member_instances:
@@ -31,6 +35,9 @@ class UpdateMultiUserInstancesRequest(DaraModel):
             for k1 in self.member_instances:
                 result['MemberInstances'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -40,6 +47,9 @@ class UpdateMultiUserInstancesRequest(DaraModel):
             for k1 in m.get('MemberInstances'):
                 temp_model = main_models.UpdateMultiUserInstancesRequestMemberInstances()
                 self.member_instances.append(temp_model.from_map(k1))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 
@@ -70,44 +80,45 @@ class UpdateMultiUserInstancesRequestMemberInstances(DaraModel):
         # The anti-ransomware capacity allocated to the member. Unit: GB.
         self.anti_ransomware_capacity = anti_ransomware_capacity
         # The billing method. Valid values:
-        # - **PREPAID**: subscription
-        # - **POSTPAID** (default): pay-as-you-go
+        # - **PREPAID**: subscription.
+        # - **POSTPAID**: pay-as-you-go.
+        # Default value: POSTPAID.
         self.charge_type = charge_type
-        # The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans/month.
+        # The number of cloud platform configuration check scans allocated to the member. Unit: scans per month.
         self.cspm_capacity = cspm_capacity
         # The number of cloud platform configuration check instance authorizations allocated to the member accounts.
         self.cspm_instance_capacity = cspm_instance_capacity
-        # The number of cloud honeypot authorizations allocated to the member.
+        # The number of honeypot authorizations allocated to the member.
         self.honeypot_capacity = honeypot_capacity
         # The number of image scan authorizations allocated to the member.
         self.image_scan_capacity = image_scan_capacity
-        # The instance ID of the Security Center instance purchased by the member accounts.
+        # The Security Center instance ID purchased by the member accounts.
         self.instance_id = instance_id
         # The operation type. Valid values:  
         # - **ADD**: add 
         # - **CHANGE**: change
         # - **DEL**: delete
         self.opt_type = opt_type
-        # The number of application protection quotas allocated to the member. Unit: quotas/month.
+        # The number of application protection authorizations allocated to the member. Unit: authorizations per month.
         self.rasp_capacity = rasp_capacity
         # The number of malicious file detection SDK authorizations allocated to the member.
         self.sdk_capacity = sdk_capacity
         # The log storage capacity allocated to the member. Unit: GB.
         self.sls_capacity = sls_capacity
         # The instance status of the member accounts. Valid values:
-        # - **1**: valid.
-        # - **2**: invalid.
+        # - **1**: valid
+        # - **2**: invalid
         self.status = status
         # The threat analysis capacity allocated to the member. Unit: GB.
         self.threat_analysis_capacity = threat_analysis_capacity
-        # The log ingestion traffic for threat analysis and response allocated to the member. Unit: GB/day.
+        # The log ingestion traffic for Cloud Threat Detection and Response (CTDR) allocated to the member. Unit: GB per day.
         self.threat_analysis_flow = threat_analysis_flow
         # The Security Center edition to be bound. Valid values:  
-        # - **1**: Free Edition. 
-        # - **3**: Enterprise Edition.
-        # - **5**: Premium Edition.
-        # - **6**: Anti-virus Edition.    
-        # - **7**: Ultimate Edition.
+        # - **1**: Free Edition 
+        # - **3**: Enterprise Edition
+        # - **5**: Premium Edition
+        # - **6**: Anti-virus Edition    
+        # - **7**: Ultimate Edition
         self.version = version
         # The authorization usage information of the member accounts.
         self.version_summary = version_summary
@@ -251,18 +262,18 @@ class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary(DaraModel):
         ecs_count: int = None,
         version: int = None,
     ):
-        # The number of authorized cores allocated to the member.
+        # The number of core authorizations allocated to the member.
         self.core_count = core_count
-        # The number of authorized instances allocated to the member.
+        # The number of ECS instance authorizations allocated to the member.
         self.ecs_count = ecs_count
         # The Security Center edition of the member accounts. Valid values:  
-        # - **1**: Free Edition. 
-        # - **3**: Enterprise Edition.
-        # - **5**: Premium Edition.
-        # - **6**: Anti-virus Edition.    
-        # - **7**: Ultimate Edition.   
-        # - **8**: Multiple editions.   
-        # - **10**: Value-added services only.
+        # - **1**: Free Edition 
+        # - **3**: Enterprise Edition
+        # - **5**: Premium Edition
+        # - **6**: Anti-virus Edition    
+        # - **7**: Ultimate Edition   
+        # - **8**: Multi-edition   
+        # - **10**: Value-added services only
         self.version = version
 
     def validate(self):

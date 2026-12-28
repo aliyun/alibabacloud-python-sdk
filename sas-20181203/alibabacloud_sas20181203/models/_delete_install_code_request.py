@@ -15,6 +15,8 @@ class DeleteInstallCodeRequest(DaraModel):
         # 
         # This parameter is required.
         self.captcha_code = captcha_code
+        # The ID of the member accounts in the resource folder. The member account is an Alibaba Cloud account.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

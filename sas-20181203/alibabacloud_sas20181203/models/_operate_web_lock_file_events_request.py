@@ -12,10 +12,11 @@ class OperateWebLockFileEventsRequest(DaraModel):
         deal_all: int = None,
         event_ids: List[int] = None,
         operation_code: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # Specifies whether to handle all alert events. Valid values:
-        # - **1**: yes
-        # - **0**: no.
+        # Specifies whether to process all events. Valid values:
+        # - **1**: Yes.
+        # - **0**: No.
         # 
         # This parameter is required.
         self.deal_all = deal_all
@@ -23,16 +24,19 @@ class OperateWebLockFileEventsRequest(DaraModel):
         # 
         # This parameter is required.
         self.event_ids = event_ids
-        # The method to handle the alert event. Valid values:
+        # Specifies the processing method for the alert event. Valid values:
         # 
-        # - **mark_mis_info**: marks the alert as a false positive
-        # - **rm_mark_mis_info**: unmarks the false positive
-        # - **offline_handled**: handled offline
-        # - **whitelist**: adds to the whitelist
-        # - **rm_whitelist**: removes from the whitelist.
+        # - **mark_mis_info**: Marks the event as a false positive.
+        # - **rm_mark_mis_info**: Unmarks the false positive.
+        # - **offline_handled**: Indicates that the event is processed offline.
+        # - **whitelist**: Adds the event to the whitelist.
+        # - **rm_whitelist**: Removes the event from the whitelist.
         # 
         # This parameter is required.
         self.operation_code = operation_code
+        # The ID of the Resource Directory member account (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -51,6 +55,9 @@ class OperateWebLockFileEventsRequest(DaraModel):
         if self.operation_code is not None:
             result['OperationCode'] = self.operation_code
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -63,6 +70,9 @@ class OperateWebLockFileEventsRequest(DaraModel):
 
         if m.get('OperationCode') is not None:
             self.operation_code = m.get('OperationCode')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

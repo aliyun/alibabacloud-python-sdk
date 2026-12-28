@@ -15,17 +15,18 @@ class DescribeSecurityEventOperationStatusRequest(DaraModel):
         source_ip: str = None,
         task_id: int = None,
     ):
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The list of security alert event IDs.
+        # The IDs of the security alert events.
         # > Both TaskId and SecurityEventIds.N are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).
         # 
         # This parameter is required.
         self.security_event_ids = security_event_ids
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
         # The ID of the task that handles the security alert event. You can obtain the value by calling the [HandleSecurityEvents](~~HandleSecurityEvents~~) operation. The TaskId returned in the response is the value of this parameter.
-        # 
         # > Both TaskId and SecurityEventIds are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).
         # 
         # This parameter is required.

@@ -30,7 +30,7 @@ class ListFileProtectClientEventRequest(DaraModel):
         self.alert_levels = alert_levels
         # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The end timestamp.
+        # The end time. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # The path of the file.
         self.file_path = file_path
@@ -40,7 +40,7 @@ class ListFileProtectClientEventRequest(DaraModel):
         self.instance_name = instance_name
         # The public IP address.
         self.internet_ip = internet_ip
-        # The internal IP address.
+        # The private IP address.
         self.intranet_ip = intranet_ip
         # The type of operation performed on the file. Valid values:
         # 
@@ -48,18 +48,20 @@ class ListFileProtectClientEventRequest(DaraModel):
         # - **WRITE**: File write.
         # - **READ**: File read.
         # - **RENAME**: File rename.
-        # - **CHOWN**: Change of file owner and group.
+        # - **CHOWN**: File owner and group change.
         self.operation = operation
         # The maximum number of entries to return per page in a paging query.
         self.page_size = page_size
         # The path of the process.
         self.proc_path = proc_path
+        # The ID of the member account in the resource folder (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The name of the configured rule.
+        # The name of the rule.
         self.rule_name = rule_name
         # The start time. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The status of the event. Valid values:
+        # The event status. Valid values:
         # - **0**: Unhandled.
         # - **1**: Handled.
         # - **2**: Whitelisted.

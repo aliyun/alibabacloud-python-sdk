@@ -12,23 +12,26 @@ class ModifyStrategyTargetRequest(DaraModel):
         target: str = None,
         type: str = None,
     ):
-        # The ID of the baseline check policy. The ID is returned after the policy is created. The value of this parameter is in the JSON format and contains the following field:
+        # The ID of the policy returned after you save the policy. This parameter is in JSON format and must contain the following field:
         # 
-        # *   **strategyId**: the ID of the policy
+        # - **strategyId**: the policy ID.
         # 
         # This parameter is required.
         self.config = config
-        # The source IP address of the request.
+        # The source IP address.
         self.source_ip = source_ip
-        # The information about the asset group to which the policy is applied. The value of this parameter is in the JSON format and contains the following fields:
+        # The asset group to which the policy applies. This parameter is in JSON format and contains the following fields:
         # 
-        # *   **TargetType**: the type of the asset to which the policy is applied. Set the value to **groupId**, which indicates that the policy is applied to an asset group.
-        # *   **BindUuidCount**: the number of servers to which the policy is applied.
-        # *   **Target**: the ID of the asset group.
+        # - **TargetType**: the type of the target to which the policy applies. Set the value to **groupId**, which indicates that the policy applies to assets based on their groups.
+        # - **BindUuidCount**: the number of bound servers.
+        # - **Target**: the ID of the asset group.
+        # - **Flag**: the operation. Valid values:
+        #     - **del**: delete.
+        #     - **add**: add.
         # 
         # This parameter is required.
         self.target = target
-        # The type of the configuration. Set the value to **hc_strategy**.
+        # The configuration type. Set the value to **hc_strategy**.
         # 
         # This parameter is required.
         self.type = type

@@ -15,19 +15,21 @@ class DisableBruteForceRecordRequest(DaraModel):
         resource_owner_id: int = None,
         uuid: str = None,
     ):
-        # The IP address blocked against brute-force attacks.
+        # The IP address blocked for brute-force attacks.
         # 
         # This parameter is required.
         self.block_ip = block_ip
-        # The direction of the IP address blocked by the brute-force attacks blocking policy of the server. Valid values:
+        # The direction of the IP address blocked by the blocking policy against brute-force attacks for the server. Valid values:
         # - **in**: inbound
         # - **out**: outbound
         self.bound = bound
-        # The ID of the IP blocking record against brute-force attacks.
-        # > You can invoke the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to obtain this parameter.
+        # The ID of the IP blocking record for brute-force attacks.
+        # > Call the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to obtain this parameter.
         self.id = id
         # The port number.
         self.port = port
+        # The ID of the member account in the Resource Directory (Alibaba Cloud account).
+        # > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The UUID of the server.

@@ -20,7 +20,9 @@ class ModifyBinarySecurityPolicyRequest(DaraModel):
         # 
         # This parameter is required.
         self.clusters = clusters
-        # The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
+        # The policy name.
+        # 
+        # This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).
         self.name = name
         # The policy content in JSON format. Valid keys:
         # - **policyMode**: the policy type. Default value: requireAttestor.
@@ -28,8 +30,12 @@ class ModifyBinarySecurityPolicyRequest(DaraModel):
         # 
         # This parameter is required.
         self.policy = policy
-        # The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
+        # The remark.
+        # 
+        # This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).
         self.remark = remark
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The source IP address.
@@ -39,7 +45,7 @@ class ModifyBinarySecurityPolicyRequest(DaraModel):
         # - **enabled**: enables the mitigation policies.
         # - **disabled**: disables the mitigation policies.
         # 
-        # This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
+        # This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).
         self.status = status
 
     def validate(self):

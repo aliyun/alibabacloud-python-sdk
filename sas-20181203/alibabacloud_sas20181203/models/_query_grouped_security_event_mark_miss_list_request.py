@@ -14,33 +14,36 @@ class QueryGroupedSecurityEventMarkMissListRequest(DaraModel):
         lang: str = None,
         page_size: int = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
-        # The number of the page to return. Default value: **1**.
+        # The page number of the page to return. Default value: **1**.
         self.current_page = current_page
         # The handling method. Valid values:
         # 
-        # *   **1**: Automatically Added to Whitelist
-        # *   **2**: Defense Without Notification
+        # - **1**: automatic whitelisting
+        # - **2**: defense only without notification
         self.disposal_way = disposal_way
-        # The name of the alert event. The value indicates a subtype.
+        # The name of the alert event (subtype).
         self.event_name = event_name
-        # The ID of the request source. Set the value to sas.
+        # The source of the request. Set the value to sas.
         self.from_ = from_
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
-        # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The number of entries to return on each page. Default value: **20**.
+        # The number of whitelist rules to return on each page during paging. Default value: **20**, which indicates that 20 whitelist rules are displayed on each page in a paged query.
         self.page_size = page_size
-        # The condition that is used to query alert events by asset. You can specify a value of the following types:
+        # The asset search criterion. Valid values:
         # 
-        # *   The IP address of the asset.
-        # *   The public IP address of the asset.
-        # *   The private IP address of the asset.
-        # *   The name of the asset.
+        # - asset IP address
+        # - public IP address
+        # - internal IP address
+        # - asset name
         self.remark = remark
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address of the request.
         self.source_ip = source_ip
 
@@ -73,6 +76,9 @@ class QueryGroupedSecurityEventMarkMissListRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -100,6 +106,9 @@ class QueryGroupedSecurityEventMarkMissListRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

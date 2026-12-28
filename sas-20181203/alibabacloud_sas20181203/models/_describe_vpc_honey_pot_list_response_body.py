@@ -82,7 +82,7 @@ class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList(DaraModel):
     ):
         # The CIDR block of the VPC.
         self.cidr_block = cidr_block
-        # The time to create a VPC-connected instance. Unit: milliseconds.
+        # The time when the system starts to create a VPC-connected instance. Unit: milliseconds.
         self.create_time = create_time
         # The status of the server corresponding to the cloud honeypot instance. Valid values:
         # - **Pending**: Creating.
@@ -97,11 +97,11 @@ class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList(DaraModel):
         # - **true**: Enabled.
         # - **false**: Disabled.
         self.honey_pot_existence = honey_pot_existence
-        # The cloud honeypot instance status. Valid values:
+        # The instance status of the cloud honeypot. Valid values:
         # - **pending**: Creating.
-        # - **deleting**: In delete state.
-        # - **off**: Shutdown.
-        # - **suspending**: In pause state.
+        # - **deleting**: delete
+        # - **off**: shutdown
+        # - **suspending**: pause
         # - **on**: Enabled.
         self.honey_pot_instance_status = honey_pot_instance_status
         # The ID of the vSwitch to which the ENI used by the cloud honeypot belongs.
@@ -111,10 +111,10 @@ class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList(DaraModel):
         # The name of the VPC where the cloud honeypot instance resides.
         self.vpc_name = vpc_name
         # The region ID of the VPC where the cloud honeypot instance resides.
-        # > For the mappings between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
+        # > For the mappings between region IDs and region names, refer to [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
         self.vpc_region_id = vpc_region_id
         # The status of the VPC-connected instance. Valid values:
-        # - **Available**: Active (running normally).
+        # - **Available**: active (Normal operating status).
         # - **Pending**: Configuring.
         self.vpc_status = vpc_status
         # The list of vSwitches in the VPC.
@@ -268,11 +268,11 @@ class DescribeVpcHoneyPotListResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page during paging for a paged query.
+        # The paging information indicating the number of entries returned on the current page in a paged query.
         self.count = count
-        # The page number of the current page during paging for a paged query.
+        # The paging information indicating the page number of the current page in a paged query.
         self.current_page = current_page
-        # The maximum number of entries returned per page during paging for a paged query.
+        # The paging information indicating the maximum number of entries returned on each page in a paged query.
         self.page_size = page_size
         # The total number of entries.
         self.total_count = total_count

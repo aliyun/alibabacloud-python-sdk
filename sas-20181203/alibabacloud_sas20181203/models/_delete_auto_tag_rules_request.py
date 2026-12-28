@@ -10,9 +10,11 @@ class DeleteAutoTagRulesRequest(DaraModel):
         resource_directory_account_id: int = None,
         rule_id_list: str = None,
     ):
+        # The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The rule IDs. Separate multiple IDs with commas (,).
-        # > You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain the value of this parameter.
+        # The IDs of the rules. Separate multiple IDs with commas.
+        # > You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to query the IDs.
         # 
         # This parameter is required.
         self.rule_id_list = rule_id_list

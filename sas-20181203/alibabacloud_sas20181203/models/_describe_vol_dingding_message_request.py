@@ -11,11 +11,13 @@ class DescribeVolDingdingMessageRequest(DaraModel):
         resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
-        # Specifies the language type for requests and message reception. Default value: **zh**. Valid values:
+        # Specifies the language type for requests and received messages. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip

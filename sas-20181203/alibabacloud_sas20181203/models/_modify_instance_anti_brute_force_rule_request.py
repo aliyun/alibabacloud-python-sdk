@@ -8,19 +8,21 @@ class ModifyInstanceAntiBruteForceRuleRequest(DaraModel):
     def __init__(
         self,
         new_rule_id: int = None,
+        resource_directory_account_id: int = None,
         resource_owner_id: int = None,
         source_ip: str = None,
         uuid: str = None,
     ):
-        # The ID of the anti-brute-force attacks rule.
+        # The ID of the rule against brute-force attacks.
         # 
         # This parameter is required.
         self.new_rule_id = new_rule_id
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
-        # The UUID of the server for which you want to modify the anti-brute-force attacks rule.
-        # You can invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
+        # The UUID of the server for which you want to modify the rule against brute-force attacks. You can invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
         # 
         # This parameter is required.
         self.uuid = uuid
@@ -35,6 +37,9 @@ class ModifyInstanceAntiBruteForceRuleRequest(DaraModel):
             result = _map
         if self.new_rule_id is not None:
             result['NewRuleId'] = self.new_rule_id
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
@@ -51,6 +56,9 @@ class ModifyInstanceAntiBruteForceRuleRequest(DaraModel):
         m = m or dict()
         if m.get('NewRuleId') is not None:
             self.new_rule_id = m.get('NewRuleId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')

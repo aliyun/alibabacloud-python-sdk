@@ -18,25 +18,25 @@ class DescribeCloudVendorAccountAKListRequest(DaraModel):
     ):
         # The unique ID of the AK.
         self.auth_ids = auth_ids
-        # The page number of the current page during paging. Default value: 1.
+        # The page number of the current page in a paging query. Default value: 1.
         self.current_page = current_page
         # The language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The maximum number of entries to return on each page during paging. Default value: 20.
+        # The maximum number of entries to return on each page in a paging query. Default value: 20.
         self.page_size = page_size
         # The status of the AK. Valid values:
         # 
         # - **0**: Enabled.
         # - **1**: Disabled.
         self.status = status
-        # The username of the sub-account of the cloud service provider to which the AK belongs.
+        # The username of the sub-account of the cloud provider to which the AK belongs.
         self.sub_account_name = sub_account_name
-        # The cloud service provider. Valid values:
+        # The cloud asset provider. Valid values:
         # - **Tencent**: Tencent Cloud.
-        # - **HUAWEICLOUD**: Huawei Cloud.
+        # - **HUAWEICLOUD**: HUAWEI CLOUD.
         # - **Azure**: Azure.
         # - **AWS**: AWS.
         # - **VOLCENGINE**: Volcengine.

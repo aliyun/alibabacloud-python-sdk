@@ -10,9 +10,9 @@ class RefreshRegistryTokenResponseBody(DaraModel):
         data: str = None,
         request_id: str = None,
     ):
-        # The returned token.
+        # The token result.
         self.data = data
-        # The ID of the request, which is used to locate and troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

@@ -14,18 +14,22 @@ class PageImageRegistryRequest(DaraModel):
         registry_name_like: str = None,
         registry_type_in_list: List[str] = None,
         registry_type_not_in_list: List[str] = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
-        # The page number of the current page in a paged query.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The maximum number of entries per page in a paged query. Default value: 20.
+        # The maximum number of entries to return on each page in a paging query. Default value: 20.
         self.page_size = page_size
-        # The image repository name. Fuzzy match is supported.
+        # The name of the image repository. Fuzzy match is supported.
         self.registry_name_like = registry_name_like
-        # The list of image repository types to include.
+        # The list of image repository types.
         self.registry_type_in_list = registry_type_in_list
         # The list of image repository types to exclude.
         self.registry_type_not_in_list = registry_type_not_in_list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address of the request.
         self.source_ip = source_ip
 
@@ -52,6 +56,9 @@ class PageImageRegistryRequest(DaraModel):
         if self.registry_type_not_in_list is not None:
             result['RegistryTypeNotInList'] = self.registry_type_not_in_list
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -73,6 +80,9 @@ class PageImageRegistryRequest(DaraModel):
 
         if m.get('RegistryTypeNotInList') is not None:
             self.registry_type_not_in_list = m.get('RegistryTypeNotInList')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

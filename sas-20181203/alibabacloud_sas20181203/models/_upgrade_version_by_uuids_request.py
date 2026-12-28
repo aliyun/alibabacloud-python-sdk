@@ -9,14 +9,18 @@ from darabonba.model import DaraModel
 class UpgradeVersionByUuidsRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         upgrade_version: str = None,
         uuid_list: List[str] = None,
     ):
-        # The target version to which the agent is upgraded.
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # Specifies the target version for the upgrade.
         # 
         # This parameter is required.
         self.upgrade_version = upgrade_version
-        # The UUIDs of the assets to be checked.
+        # Specifies the list of UUIDs of the assets to be checked.
         # 
         # This parameter is required.
         self.uuid_list = uuid_list
@@ -29,6 +33,9 @@ class UpgradeVersionByUuidsRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.upgrade_version is not None:
             result['UpgradeVersion'] = self.upgrade_version
 
@@ -39,6 +46,9 @@ class UpgradeVersionByUuidsRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('UpgradeVersion') is not None:
             self.upgrade_version = m.get('UpgradeVersion')
 

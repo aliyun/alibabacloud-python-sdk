@@ -10,9 +10,9 @@ class DescribeSasPmAgentListRequest(DaraModel):
         lang: str = None,
         uuids: str = None,
     ):
-        # The language type for the request and response. Default value: **zh**. Valid values:
+        # Sets the language type for requests and received messages. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
         # The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).
         # 

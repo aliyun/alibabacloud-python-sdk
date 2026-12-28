@@ -13,10 +13,16 @@ class DescribePropertyPortItemRequest(DaraModel):
         port: str = None,
         resource_directory_account_id: int = None,
     ):
+        # The page number of the current page in a paging query.
         self.current_page = current_page
+        # Specifies whether to forcibly refresh the data to be queried.
         self.force_flush = force_flush
+        # The maximum number of entries per page in a paging query.
         self.page_size = page_size
+        # The port number.
         self.port = port
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

@@ -10,10 +10,12 @@ class GetHoneyPotUploadPolicyInfoRequest(DaraModel):
         lang: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The language of the request and response. Valid values:
+        # The language of the request and response messages. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

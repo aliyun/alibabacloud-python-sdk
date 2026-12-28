@@ -10,15 +10,17 @@ class GetLocalDefaultRegionRequest(DaraModel):
         resource_directory_account_id: int = None,
         vendor: str = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The cloud asset vendor. Valid values:
         # 
         # - **Tencent**: Tencent Cloud.
-        # - **HUAWEICLOUD**: Huawei Cloud.
+        # - **HUAWEICLOUD**: HUAWEI CLOUD.
         # - **Azure**: Azure.
         # - **AWS**: AWS.
         # 
-        # This parameter is required in practice. If this parameter is not specified, the API returns an HTTP 400 error (code: -101).
+        # This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error (code: -101).
         self.vendor = vendor
 
     def validate(self):

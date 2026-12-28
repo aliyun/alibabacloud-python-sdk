@@ -15,20 +15,21 @@ class DescribeBinarySecurityPoliciesRequest(DaraModel):
         source_ip: str = None,
         status: str = None,
     ):
-        # The page number.
+        # The page number of the current page returned in a paging query.
         self.current_page = current_page
-        # The name of the policy.
+        # The policy name.
         self.name = name
-        # The number of entries per page.
+        # The maximum number of entries per page returned in a paging query.
         self.page_size = page_size
+        # The ID of the member account in the resource folder, which is an Alibaba Cloud account.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The source IP address.
         self.source_ip = source_ip
-        # The status of the policy. Valid values:
-        # 
-        # *   **enabled**
-        # *   **disabled**
+        # The policy status. Valid values:
+        # - **enabled**: Enabled.
+        # - **disabled**: Disabled.
         self.status = status
 
     def validate(self):

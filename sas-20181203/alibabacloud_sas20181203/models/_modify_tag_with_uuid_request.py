@@ -8,43 +8,44 @@ class ModifyTagWithUuidRequest(DaraModel):
     def __init__(
         self,
         machine_types: str = None,
+        resource_directory_account_id: int = None,
         tag_id: str = None,
         tag_list: str = None,
         target: str = None,
         uuid_list: str = None,
     ):
-        # The type of the asset to query. If you do not specify this parameter, the tags of all asset types are queried. Valid values:
+        # The type of the asset to be modified. Valid values:
+        # - **ecs**: servers, including Alibaba Cloud and non-Alibaba Cloud servers.
+        # - **cloud_product**: cloud services.
         # 
-        # *   **ecs**: server
-        # *   **cloud_product**: Alibaba Cloud service
+        # > If you do not specify this parameter, the default asset type is **ecs**.
         self.machine_types = machine_types
-        # The ID of the tag that you want to manage.
+        # The ID of the member account (Alibaba Cloud account) in the resource folder.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The ID of the tag to be modified.
         # 
-        # >  You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the IDs of tags.
+        # > You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the ID of the asset tag.
         self.tag_id = tag_id
-        # The names of the tags that you want to manage. Separate multiple tag names with commas (,).
+        # The list of names of the tags to be modified. Separate multiple tag names with commas (,).
         # 
-        # >  You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the names of tags.
+        # > You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the list of names of the asset tags.
         # 
         # This parameter is required.
         self.tag_list = tag_list
-        # The details of the server for which you want to manage the tag. The value of this parameter is in the JSON format and contains the following fields:
+        # The configuration information of the servers for host asset tag management. This parameter is in JSON format and includes the following fields:
         # 
-        # *   **Target**: the UUID of the server that you want to add or remove.
-        # 
-        # *   **targetType**: the method by which the server is added. Valid values:
-        # 
-        #     *   **uuid**: by server
-        #     *   **groupId**: by server group
-        # 
-        # *   **flag**: the operation that you want to perform on the server. Valid values:
-        # 
-        #     *   **del**: removes the tag from the server.
-        #     *   **add**: adds the tag to the server.
+        # - **Target**: the UUID of the server to be added or removed.
+        # - **targetType**: the add mode for effective assets. Valid values:
+        #     - **uuid**: Add by single server.
+        #     - **groupId**: Add by server group.
+        # - **flag**: the specific operation on the asset. Valid values:
+        #     - **del**: Remove the server from the rule.
+        #     - **add**: Add the server to the rule.
         self.target = target
-        # The UUIDs of the servers.
+        # The list of UUIDs of the asset instances under the tag to be modified. Separate multiple UUIDs with commas (,).
         # 
-        # >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the list of UUIDs of the asset instances under the asset tag. If this parameter is left empty, all asset instances under the tag specified by the **TagList** parameter are cleared.
         self.uuid_list = uuid_list
 
     def validate(self):
@@ -57,6 +58,9 @@ class ModifyTagWithUuidRequest(DaraModel):
             result = _map
         if self.machine_types is not None:
             result['MachineTypes'] = self.machine_types
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.tag_id is not None:
             result['TagId'] = self.tag_id
@@ -76,6 +80,9 @@ class ModifyTagWithUuidRequest(DaraModel):
         m = m or dict()
         if m.get('MachineTypes') is not None:
             self.machine_types = m.get('MachineTypes')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TagId') is not None:
             self.tag_id = m.get('TagId')

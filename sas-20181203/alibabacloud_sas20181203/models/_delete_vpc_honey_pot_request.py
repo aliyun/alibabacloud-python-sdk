@@ -10,10 +10,12 @@ class DeleteVpcHoneyPotRequest(DaraModel):
         resource_directory_account_id: int = None,
         vpc_id: str = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The VPC ID of the honeypot instance to be deleted.
+        # The VPC ID of the honeypot instance to delete.
         # 
-        # > You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain the VPC ID of the honeypot instance.
+        # > You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to retrieve the VPC ID of the honeypot instance.
         # 
         # This parameter is required.
         self.vpc_id = vpc_id

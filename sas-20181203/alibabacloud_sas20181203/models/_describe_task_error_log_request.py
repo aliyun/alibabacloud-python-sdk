@@ -12,10 +12,12 @@ class DescribeTaskErrorLogRequest(DaraModel):
     ):
         # The ID of the image fix task.
         # 
-        # > Call the [DescribeImageFixTask](~~DescribeImageFixTask~~) operation to query image vulnerability fix tasks and obtain the BuildTaskId.
+        # > You can obtain the BuildTaskId by calling the [DescribeImageFixTask](~~DescribeImageFixTask~~) operation to query image vulnerability fix tasks.
         # 
         # This parameter is required.
         self.build_task_id = build_task_id
+        # The ID of the member account of the resource directory (Alibaba Cloud account).
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

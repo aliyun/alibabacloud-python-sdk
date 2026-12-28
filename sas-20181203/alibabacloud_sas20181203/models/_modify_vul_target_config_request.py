@@ -8,25 +8,29 @@ class ModifyVulTargetConfigRequest(DaraModel):
     def __init__(
         self,
         config: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         type: str = None,
         uuid: str = None,
     ):
         # Specifies whether to enable or disable vulnerability detection. Valid values:
         # 
-        # - **on**: Enable vulnerability detection.
-        # - **off**: Disable vulnerability detection.
+        # - **on**: Enables vulnerability detection.
+        # - **off**: Disables vulnerability detection.
         # 
         # This parameter is required.
         self.config = config
-        # The IP address of the access source.
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The source IP address.
         self.source_ip = source_ip
         # The type of vulnerability detection to configure. Valid values:
         # 
         # - **cve**: Linux software vulnerability
         # - **sys**: Windows system vulnerability
         # - **cms**: Web-CMS vulnerability
-        # - **emg**: urgent vulnerability.
+        # - **emg**: Emergency vulnerability
         # 
         # This parameter is required.
         self.type = type
@@ -46,6 +50,9 @@ class ModifyVulTargetConfigRequest(DaraModel):
         if self.config is not None:
             result['Config'] = self.config
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -61,6 +68,9 @@ class ModifyVulTargetConfigRequest(DaraModel):
         m = m or dict()
         if m.get('Config') is not None:
             self.config = m.get('Config')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

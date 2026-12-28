@@ -9,7 +9,7 @@ class DescribeConcernNecessityRequest(DaraModel):
         self,
         lang: str = None,
     ):
-        # The language type of the request and response messages. Valid values:
+        # The language of the request and response messages. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang

@@ -16,7 +16,7 @@ class DescribePropertyScaItemResponseBody(DaraModel):
     ):
         # The pagination information.
         self.page_info = page_info
-        # The middleware Asset Fingerprints entries.
+        # The middleware information in Asset Fingerprints.
         self.property_items = property_items
         # The ID of the request.
         self.request_id = request_id
@@ -134,13 +134,13 @@ class DescribePropertyScaItemResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of middleware Asset Fingerprints entries returned on the current page.
+        # The number of Asset Fingerprints middleware entries returned on the current page for the asset.
         self.count = count
-        # The current page number during paging in a paged query.
+        # The page number of the current page returned in a paged query during paging.
         self.current_page = current_page
-        # The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.
+        # The number of Asset Fingerprints middleware entries returned on each page in a paged query during paging.
         self.page_size = page_size
-        # The total number of middleware Asset Fingerprints entries returned.
+        # The total number of Asset Fingerprints middleware entries returned for the asset.
         self.total_count = total_count
 
     def validate(self):

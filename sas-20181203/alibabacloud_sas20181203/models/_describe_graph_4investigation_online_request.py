@@ -14,25 +14,27 @@ class DescribeGraph4InvestigationOnlineRequest(DaraModel):
         resource_directory_account_id: int = None,
         vertex_id: str = None,
     ):
-        # The ID of the alert event. You can call [DescribeSuspEvents](~~DescribeSuspEvents~~) to obtain the alert event ID. The value is in the data.SuspEvents[index].UniqueInfo path.
+        # The ID of the alert event. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain the alert event ID. The value path is data.SuspEvents[index].UniqueInfo.
         # 
         # This parameter is required. If this parameter is not specified, the API returns error code -101.
         self.anomaly_id = anomaly_id
-        # The UUID of the asset associated with the alert event. You can call [DescribeSuspEvents](~~DescribeSuspEvents~~) to obtain the asset UUID. The value is in the data.SuspEvents[index].Uuid path.
+        # The UUID of the asset associated with the alert event. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain the asset UUID. The value path is data.SuspEvents[index].Uuid.
         # 
         # This parameter is required. If this parameter is not specified, the API returns error code -101.
         self.anomaly_uuid = anomaly_uuid
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The namespace of the graph. Set this parameter to hundun_dc_online.
+        # The namespace of the graph. Set the value to hundun_dc_online.
         # 
         # This parameter is required.
         self.namespace = namespace
+        # The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The vertex ID. You do not need to specify this parameter.
+        # The ID of the vertex. You do not need to specify this parameter.
         self.vertex_id = vertex_id
 
     def validate(self):

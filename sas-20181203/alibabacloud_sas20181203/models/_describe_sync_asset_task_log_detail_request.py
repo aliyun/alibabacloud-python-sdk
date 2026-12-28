@@ -15,14 +15,15 @@ class DescribeSyncAssetTaskLogDetailRequest(DaraModel):
         start_time: int = None,
         task_name: str = None,
     ):
-        # Specifies the page number of the page to return. Default value: 1.
+        # The page number of the page to return. Default value: 1.
         self.current_page = current_page
         # The timestamp of the end time.
         self.end_time = end_time
-        # Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.
+        # Specifies the maximum number of entries to return on each page in a paged query. The default page size for paging is 20. If this parameter is left empty, 20 entries are returned by default. We recommend that you specify a value for this parameter.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The ID of the IDC scan task to query. You can call the [DescribeSyncAssetTaskList](https://help.aliyun.com/document_detail/141932.html) operation to obtain the ID of the abnormal task. This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
+        # The ID of the IDC scan task to query. You can call the [DescribeSyncAssetTaskList](https://help.aliyun.com/document_detail/141932.html) operation to obtain the ID of the abnormal task. This parameter is required. If you do not specify this parameter, the API returns HTTP 400 and the error code -101.
         self.root_task_id = root_task_id
         # The timestamp of the start time.
         self.start_time = start_time

@@ -9,13 +9,11 @@ class ModifyAutoDelConfigRequest(DaraModel):
         self,
         days: int = None,
     ):
-        # The automatic deletion time for expired vulnerabilities. Valid values:
+        # Sets the automatic deletion time for invalid vulnerabilities. Valid values:
         # 
-        # - 7
-        # - 30
-        # - 90
-        # 
-        # Unit: days.
+        # - 7 days
+        # - 30 days
+        # - 90 days
         self.days = days
 
     def validate(self):

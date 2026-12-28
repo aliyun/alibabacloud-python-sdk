@@ -11,26 +11,30 @@ class ModifyInterceptionRuleShrinkRequest(DaraModel):
         dst_target_shrink: str = None,
         intercept_type: int = None,
         order_index: int = None,
+        resource_directory_account_id: int = None,
         rule_id: int = None,
         rule_name: str = None,
         rule_switch: int = None,
         src_target_shrink: str = None,
     ):
         # The ID of the container cluster.
-        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
+        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to retrieve this parameter.
         self.cluster_id = cluster_id
         # The destination object. The metric description is as follows:
         # 
-        # - targetId: the ID of the destination object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
+        # - targetId: the ID of the destination object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to retrieve this parameter.
         # - ports: the list of destination port ranges.
         self.dst_target_shrink = dst_target_shrink
-        # The interception mode. Valid values:
+        # The Block Mode. Valid values:
         # - **1**: Block Mode
-        # - **2**: Alert mode
-        # - **3**: Allow mode.
+        # - **2**: alert mode
+        # - **3**: allow mode
         self.intercept_type = intercept_type
-        # The priority of the rule. The priority ranges from 1 to 1000. A smaller number indicates a higher priority.
+        # The priority of the rule. Valid values: 1 to 1000. A smaller value indicates a higher priority.
         self.order_index = order_index
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The rule ID.
         # 
         # This parameter is required.
@@ -40,11 +44,11 @@ class ModifyInterceptionRuleShrinkRequest(DaraModel):
         # The switch status of the rule. Valid values:
         # 
         # - **1**: enabled
-        # - **0**: disabled.
+        # - **0**: disabled
         self.rule_switch = rule_switch
         # The source rule object. The metric description is as follows:
         # 
-        # - targetId: the ID of the source object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
+        # - targetId: the ID of the source object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to retrieve this parameter.
         self.src_target_shrink = src_target_shrink
 
     def validate(self):
@@ -66,6 +70,9 @@ class ModifyInterceptionRuleShrinkRequest(DaraModel):
 
         if self.order_index is not None:
             result['OrderIndex'] = self.order_index
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.rule_id is not None:
             result['RuleId'] = self.rule_id
@@ -94,6 +101,9 @@ class ModifyInterceptionRuleShrinkRequest(DaraModel):
 
         if m.get('OrderIndex') is not None:
             self.order_index = m.get('OrderIndex')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleId') is not None:
             self.rule_id = m.get('RuleId')

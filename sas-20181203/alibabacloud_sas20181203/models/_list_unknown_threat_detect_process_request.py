@@ -28,13 +28,13 @@ class ListUnknownThreatDetectProcessRequest(DaraModel):
         self.analyze_result = analyze_result
         # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The end time of the time range when the process was first detected. The value is a timestamp in milliseconds.
+        # The end time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.
         self.first_time_end = first_time_end
-        # The start time of the time range when the process was first detected. The value is a timestamp in milliseconds.
+        # The start time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.
         self.first_time_start = first_time_start
         # The MD5 hash of the file.
         self.md_5 = md_5
-        # The maximum number of entries per page in a paging query.
+        # The maximum number of entries to return on each page in a paging query.
         self.page_size = page_size
         # The file path.
         self.path = path
@@ -42,12 +42,16 @@ class ListUnknownThreatDetectProcessRequest(DaraModel):
         self.process_path = process_path
         # The server name or IP address.
         self.remark = remark
+        # The ID of the member account (Alibaba Cloud account) in the resource directory.
+        # >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The SHA-256 hash of the file.
         self.sha_256 = sha_256
         # The tag.
         self.tag = tag
-        # The UUID of the server to query.
+        # The UUID of the server to be queried.
+        # 
+        # This parameter is required. If you do not specify this parameter, the service returns an InvalidUuid error (HTTP 400) with the error message "Invalid Uuid! uuid must not be null!".
         self.uuid = uuid
 
     def validate(self):

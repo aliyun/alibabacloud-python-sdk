@@ -13,21 +13,21 @@ class DescribeBackUpExportInfoRequest(DaraModel):
         page_size: int = None,
         resource_directory_account_id: int = None,
     ):
-        # The page number of the current page in a paged query. Default value: 1.
+        # The page number of the current page for paging queries. Default value: 1.
         self.current_page = current_page
-        # The type of archive data to export. Valid values:
-        # 
-        # - **suspiciousExport**: security alerts.
+        # The type of archived data to export. Valid values:
+        # - **suspiciousExport**: Security alerts.
         # 
         # This parameter is required.
         self.export_type = export_type
-        # The language type for requests and responses. Valid values:
-        # 
+        # The language of the request and response. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The maximum number of entries to return on each page in a paged query. Default value: 1.
+        # The maximum number of entries to return on each page for paging queries. Default value: 1.
         self.page_size = page_size
+        # The ID of the member account (Alibaba Cloud account) in the resource directory.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

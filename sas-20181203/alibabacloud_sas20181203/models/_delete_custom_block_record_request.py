@@ -16,6 +16,8 @@ class DeleteCustomBlockRecordRequest(DaraModel):
         # 
         # This parameter is required.
         self.id = id
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
 

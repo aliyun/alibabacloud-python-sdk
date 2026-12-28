@@ -75,12 +75,12 @@ class ListOssBucketResponseBodyData(DaraModel):
         # - Archive: Archive.
         # - ColdArchive: Cold Archive.
         self.storage_class = storage_class
-        # Specifies whether detection is supported. Valid values:
+        # Indicates whether detection is supported. Valid values:
         # 
         # - true: Supported.
         # - false: Not supported.
         self.support = support
-        # Specifies whether configuration is supported. Valid values:
+        # Indicates whether configuration is supported. Valid values:
         # 
         # * true: Supported.
         # * false: Not supported.

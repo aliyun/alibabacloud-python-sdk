@@ -16,25 +16,25 @@ class DescribeWebLockFileEventsRequest(DaraModel):
         ts_begin: int = None,
         ts_end: int = None,
     ):
-        # The number of the page to return. Default value: **1**.
+        # The page number of the returned results. Default value: **1**.
         self.current_page = current_page
-        # Specifies whether the event on web tamper proofing is handled. Valid values:
-        # 
-        # *   **n**: The event on web tamper proofing is handled.
-        # *   **y**: The event on web tamper proofing is not handled.
+        # Specifies whether the web tamper-proofing events to query are handled. Valid values:
+        # - **n**: unhandled
+        # - **y**: handled
         self.dealed = dealed
-        # The number of entries to return on each page. Default value: **10**.
+        # The number of tamper-proofing events to return per page in a paged query. Default value: **10**, which indicates that 10 check results are displayed per page during paging.
         self.page_size = page_size
-        # The name of the process.
+        # The process name.
         self.process_name = process_name
-        # The name of the asset.
-        # 
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the names of assets.
+        # The asset name.
+        # > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the asset name.
         self.remark = remark
+        # The ID of the member accounts in the resource directory folder (Alibaba Cloud account).
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The beginning of the time range to query. The value is a UNIX timestamp.
+        # The start timestamp of the query.
         self.ts_begin = ts_begin
-        # The end of the time range to query. The value is a UNIX timestamp.
+        # The end timestamp of the query.
         self.ts_end = ts_end
 
     def validate(self):

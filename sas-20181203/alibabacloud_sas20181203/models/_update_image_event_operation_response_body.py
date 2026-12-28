@@ -14,15 +14,15 @@ class UpdateImageEventOperationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code returned by the API request.
+        # The status code returned.
         self.code = code
         # The returned data.
         self.data = data
         # The message returned for the request.
         self.message = message
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The status of the request response. Valid values:
+        # The status of the response. Valid values:
         # 
         # - **true**: The request was successful.
         # - **false**: The request failed.
@@ -79,7 +79,7 @@ class UpdateImageEventOperationResponseBodyData(DaraModel):
         self,
         id: int = None,
     ):
-        # The ID of the alert handling rule, which is the same as the alert handling rule ID in the request parameters.
+        # The ID of the alert handling rule, which is the same as the ID specified in the request.
         self.id = id
 
     def validate(self):

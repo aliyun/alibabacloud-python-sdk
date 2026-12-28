@@ -23,9 +23,11 @@ class ModifyContainerPluginRuleRequest(DaraModel):
         # - **en**: English
         self.lang = lang
         # The action mode of the rule. Valid values:
-        # - **1**: alert
-        # - **2**: block
+        # - **1**: Alert
+        # - **2**: Block
         self.mode = mode
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The rule ID.
         # > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to query the value of this parameter.
@@ -35,8 +37,8 @@ class ModifyContainerPluginRuleRequest(DaraModel):
         # The rule name.
         self.rule_name = rule_name
         # The rule type. Valid values:
-        # - **0**: custom
-        # - **1**: built-in
+        # - **0**: Custom
+        # - **1**: Built-in
         self.rule_type = rule_type
         # The list of rule items.
         self.selected_policy = selected_policy

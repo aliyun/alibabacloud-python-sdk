@@ -12,9 +12,15 @@ class DescribeUserBaselineAuthorizationRequest(DaraModel):
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
+        # The language of the request and response messages. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
+        # The source IP address.
         self.source_ip = source_ip
 
     def validate(self):

@@ -14,12 +14,16 @@ class DeleteHoneypotProbeBindRequest(DaraModel):
     ):
         # The unique ID of the service binding record.
         self.bind_id = bind_id
-        # Specifies the language of the request and response messages. Default value: **zh**. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The probe ID. >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+        # The probe ID.
+        # You can invoke the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+        # Note: This parameter is required. If you do not specify this parameter, the API returns an InvalidParam fault (HTTP 400) with the error message "The parameter probeId should not be null".
         self.probe_id = probe_id
+        # The ID of the member accounts of the resource folder (Alibaba Cloud account).
+        # You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

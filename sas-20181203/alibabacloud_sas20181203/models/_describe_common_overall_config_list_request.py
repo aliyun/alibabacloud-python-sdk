@@ -13,10 +13,13 @@ class DescribeCommonOverallConfigListRequest(DaraModel):
         source_ip: str = None,
         type_list: List[str] = None,
     ):
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip
-        # The list of configuration types. A single query supports a maximum of 50 configuration types.
+        # The list of configuration types.
+        # > A single query supports a maximum of 50 configuration types.
         # 
         # This parameter is required.
         self.type_list = type_list

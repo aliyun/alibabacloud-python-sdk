@@ -20,24 +20,26 @@ class DescribeImageBaselineCheckSummaryRequest(DaraModel):
         scan_range: List[str] = None,
     ):
         # The ID of the container cluster to query.
-        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
         self.cluster_id = cluster_id
-        # The query condition of the baseline.
+        # The query condition for baselines.
         self.criteria = criteria
-        # The query type of the baselines to query. Valid values:
+        # The query type for the baselines to query. Valid values:
         # 
         # - **BaselineNameAlias**: baseline name
         # 
-        # - **BaselineClassAlias**: baseline category.
+        # - **BaselineClassAlias**: baseline category
         self.criteria_type = criteria_type
-        # The page number to display from the returned results. Minimum value: **1**. Default value: **1**, which indicates that the first page is displayed.
+        # The page number of the page to return. Pages start from page **1**. Default value: **1**.
         self.current_page = current_page
-        # The language type for requests and responses. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
-        # The maximum number of entries per page in a paged query. Default value: **20**.
+        # The maximum number of entries to return on each page during paging in a paged query. Default value: **20**.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The risk level of the baselines to query. Separate multiple levels with commas (,). Valid values:
         # 
@@ -45,9 +47,9 @@ class DescribeImageBaselineCheckSummaryRequest(DaraModel):
         # 
         # - **medium**: medium risk
         # 
-        # - **low**: low risk.
+        # - **low**: low risk
         self.risk_level = risk_level
-        # The collection of scan ranges.
+        # The scan ranges.
         self.scan_range = scan_range
 
     def validate(self):

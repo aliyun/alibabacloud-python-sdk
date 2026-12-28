@@ -10,10 +10,12 @@ class ListUserVpcRequest(DaraModel):
         k_8s_region_id: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The region.
+        # The region ID.
         # 
         # This parameter is required.
         self.k_8s_region_id = k_8s_region_id
+        # The ID of the member accounts in the resource directory folder. The member accounts are Alibaba Cloud accounts.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

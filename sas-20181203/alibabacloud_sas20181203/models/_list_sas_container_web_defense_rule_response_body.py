@@ -131,7 +131,7 @@ class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleList(Dara
         rule_name: str = None,
         rule_status: int = None,
     ):
-        # The user ID.
+        # The ID of the user.
         self.ali_uid = ali_uid
         # The number of configured applications.
         self.apptotal_count = apptotal_count
@@ -146,7 +146,6 @@ class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleList(Dara
         # The name of the rule.
         self.rule_name = rule_name
         # The status of the rule. Valid values:
-        # 
         # - **1**: Enabled.
         # - **0**: Disabled.
         self.rule_status = rule_status

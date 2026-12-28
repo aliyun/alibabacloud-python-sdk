@@ -16,19 +16,21 @@ class InstallCloudMonitorRequest(DaraModel):
         resource_directory_account_id: int = None,
         uuid_list: List[str] = None,
     ):
-        # The AccessKey ID required to install the CloudMonitor agent. You can call the [DescribeMonitoringAgentAccessKey](https://help.aliyun.com/document_detail/114948.html) operation to obtain this parameter.
+        # The AccessKey required to install the CloudMonitor agent. You can call the [DescribeMonitoringAgentAccessKey](https://help.aliyun.com/document_detail/114948.html) operation to obtain this parameter.
         # 
         # > This parameter is required only when you install the CloudMonitor agent on a non-Alibaba Cloud server.
         self.agent_access_key = agent_access_key
-        # The AccessKey Secret required to install the CloudMonitor agent. You can call the [DescribeMonitoringAgentAccessKey](https://help.aliyun.com/document_detail/114948.html) operation to obtain this parameter.
+        # The AccessKey secret required to install the CloudMonitor agent. You can call the [DescribeMonitoringAgentAccessKey](https://help.aliyun.com/document_detail/114948.html) operation to obtain this parameter.
         # > This parameter is required only when you install the CloudMonitor agent on a non-Alibaba Cloud server.
         self.agent_secret_key = agent_secret_key
-        # The version of the CloudMonitor agent to be installed. You can obtain the latest CloudMonitor agent version from [CloudMonitor agent overview](https://help.aliyun.com/document_detail/183431.html).
+        # The version of the CloudMonitor agent to be installed. You can obtain the latest CloudMonitor agent version from [Agent overview](https://help.aliyun.com/document_detail/183431.html).
         # 
         # This parameter is required.
         self.argus_version = argus_version
         # The list of instance IDs of the servers on which you want to install the CloudMonitor agent. Separate multiple IDs with commas (,).
         self.instance_id_list = instance_id_list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The list of UUIDs of the servers on which you want to install the CloudMonitor agent. Separate multiple UUIDs with commas (,).
         self.uuid_list = uuid_list

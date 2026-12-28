@@ -12,14 +12,18 @@ class ResetLogShipperRequest(DaraModel):
         self,
         hot_ttl: int = None,
         log_meta_list: List[main_models.ResetLogShipperRequestLogMetaList] = None,
+        resource_directory_account_id: int = None,
         ttl: int = None,
     ):
-        # The global data retention period in the hot storage tier.
+        # The global retention period of data in the hot storage tier.
         # 
-        # > Valid values: greater than or equal to 7 days and less than the log retention period.
+        # > The value must be greater than or equal to 7 days and less than the log retention period.
         self.hot_ttl = hot_ttl
-        # The configuration information for log analysis in Security Center.
+        # The configuration information of the log analysis feature in Security Center.
         self.log_meta_list = log_meta_list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The global log retention period in days.
         # 
         # > This parameter is supported only in the pay-as-you-go billing mode for logs.
@@ -44,6 +48,9 @@ class ResetLogShipperRequest(DaraModel):
             for k1 in self.log_meta_list:
                 result['LogMetaList'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.ttl is not None:
             result['Ttl'] = self.ttl
 
@@ -59,6 +66,9 @@ class ResetLogShipperRequest(DaraModel):
             for k1 in m.get('LogMetaList'):
                 temp_model = main_models.ResetLogShipperRequestLogMetaList()
                 self.log_meta_list.append(temp_model.from_map(k1))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Ttl') is not None:
             self.ttl = m.get('Ttl')
@@ -76,13 +86,13 @@ class ResetLogShipperRequestLogMetaList(DaraModel):
         # The Logstore to be configured.
         # > You can call the [DescribeLogMeta](~~DescribeLogMeta~~) operation to obtain the value of this parameter.
         self.config_log_store = config_log_store
-        # The data retention period in the hot storage tier of the Logstore.
+        # The retention period of data in the hot storage tier of the Logstore.
         # 
-        # > Valid values: greater than or equal to 7 days and less than the log retention period. Specifying the data retention period in the hot storage tier for a single Logstore overrides the global settings.
+        # > The value must be greater than or equal to 7 days and less than the log retention period. Specifying the retention period of data in the hot storage tier for a single Logstore overrides the global settings.
         self.hot_ttl = hot_ttl
         # The current enabling status. Valid values:
-        # - **disabled**: The feature is disabled.
-        # - **enabled**: The feature is enabled.
+        # - **disabled**: Disabled.
+        # - **enabled**: Enabled.
         self.status = status
         # The log retention period of the Logstore in days.
         # 

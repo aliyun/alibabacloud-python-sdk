@@ -11,7 +11,9 @@ class DescribeUserBaselineAuthorizationResponseBody(DaraModel):
         request_id: str = None,
         user_baseline_authorization: main_models.DescribeUserBaselineAuthorizationResponseBodyUserBaselineAuthorization = None,
     ):
+        # The ID of the request.
         self.request_id = request_id
+        # The authorization information for cloud baseline configuration checks.
         self.user_baseline_authorization = user_baseline_authorization
 
     def validate(self):
@@ -47,6 +49,9 @@ class DescribeUserBaselineAuthorizationResponseBodyUserBaselineAuthorization(Dar
         self,
         status: int = None,
     ):
+        # The authorization status for cloud platform configuration checks. Valid values:
+        # - **0**: Authorization disabled. You cannot use the cloud platform configuration check feature when authorization is disabled.
+        # - **1**: Authorization enabled. You can use the cloud platform configuration check feature only when authorization is enabled.
         self.status = status
 
     def validate(self):

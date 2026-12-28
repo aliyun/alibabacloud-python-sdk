@@ -18,7 +18,7 @@ class ListVulAutoRepairConfigResponseBody(DaraModel):
         success: bool = None,
         vul_auto_repair_config_list: List[main_models.ListVulAutoRepairConfigResponseBodyVulAutoRepairConfigList] = None,
     ):
-        # The status code. A value of **200** indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.
+        # The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
@@ -28,12 +28,12 @@ class ListVulAutoRepairConfigResponseBody(DaraModel):
         self.page_info = page_info
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
+        # Indicates whether the request was successful. Valid values:
         # 
-        # - **true**: The request is successful.
-        # - **false**: The request fails.
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
-        # The list of configurations for automatically fixable vulnerabilities.
+        # The list of auto-fixable vulnerability configurations.
         self.vul_auto_repair_config_list = vul_auto_repair_config_list
 
     def validate(self):
@@ -114,15 +114,15 @@ class ListVulAutoRepairConfigResponseBodyVulAutoRepairConfigList(DaraModel):
     ):
         # The alias of the vulnerability.
         self.alias_name = alias_name
-        # The ID of the configuration for the automatically fixable vulnerability.
+        # The ID of the auto-fixable vulnerability configuration.
         self.id = id
         # The name of the vulnerability.
         self.name = name
         # The reason why the vulnerability can be automatically fixed.
         self.reason = reason
         # The vulnerability type. Valid values:
-        # - **cve**: Linux vulnerability.
-        # - **sys**: Windows vulnerability.
+        # - **cve**: Linux vulnerability
+        # - **sys**: Windows vulnerability
         self.type = type
 
     def validate(self):
@@ -177,13 +177,13 @@ class ListVulAutoRepairConfigResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of configurations for automatically fixable vulnerabilities on the current page.
+        # The number of auto-fixable vulnerability configurations returned on the current page.
         self.count = count
         # The current page number during paging in a paged query.
         self.current_page = current_page
-        # The number of configurations for automatically fixable vulnerabilities to return on each page during paging in a paged query. Default value: **10**, which indicates that 10 configurations for automatically fixable vulnerabilities are displayed on each page.
+        # The number of auto-fixable vulnerability configurations returned per page during paging in a paged query. Default value: **10**, which indicates that 10 auto-fixable vulnerability configurations are displayed per page.
         self.page_size = page_size
-        # The total number of configurations for automatically fixable vulnerabilities.
+        # The total number of auto-fixable vulnerability configurations returned.
         self.total_count = total_count
 
     def validate(self):

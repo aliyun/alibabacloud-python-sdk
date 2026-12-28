@@ -16,16 +16,18 @@ class DescribeBruteForceRecordsRequest(DaraModel):
         resource_owner_id: int = None,
         status: int = None,
     ):
-        # The IP address blocked in defense against brute-force attacks.
+        # The IP address blocked by the prevention policy for brute-force attacks.
         self.block_ip = block_ip
-        # The page number of the current page in a paging query.
+        # The page number of the current page for paging in a paged query.
         self.current_page = current_page
         # The instance ID of the server to query.
         self.instance_id = instance_id
-        # The maximum number of entries to return per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned. Specify a value for this parameter.
+        # The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Specify this parameter.
         self.page_size = page_size
         # The name or IP address of the server to query.
         self.remark = remark
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The status of the defense rule against brute-force attacks. Valid values:

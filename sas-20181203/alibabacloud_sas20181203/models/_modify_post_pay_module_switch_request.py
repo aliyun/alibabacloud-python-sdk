@@ -17,19 +17,20 @@ class ModifyPostPayModuleSwitchRequest(DaraModel):
         post_pay_instance_id: str = None,
         post_pay_module_switch: str = None,
         post_pay_module_switch_obj: main_models.ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj = None,
+        resource_directory_account_id: int = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # Specifies whether to only precheck the request. Valid values: true (only prechecks the request and does not perform the actual operation) and false (performs the actual operation).
+        # Specifies whether to only precheck the request. Valid values: true: Only prechecks the request without performing the actual operation. false: Performs the actual operation.
         self.dry_run = dry_run
-        # The switch configurations for the EDR module.
+        # The switch configuration for the EDR module.
         self.edr_module_switch = edr_module_switch
-        # Specifies whether to use the free trial. Default value: false. You cannot modify this parameter.
+        # Specifies whether to use the free trial. Default value: false. This parameter cannot be modified.
         self.free_trial = free_trial
         # Specifies whether to automatically bind new assets to host and container protection. Valid values:
         # 
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.post_paid_host_auto_bind = post_paid_host_auto_bind
         # The edition to which new assets are automatically bound for host and container protection. Valid values:
         # - **1**: Free Edition 
@@ -40,29 +41,32 @@ class ModifyPostPayModuleSwitchRequest(DaraModel):
         self.post_paid_host_auto_bind_version = post_paid_host_auto_bind_version
         # The pay-as-you-go instance ID. This parameter is required.
         # 
-        # > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain the value of this parameter.
+        # > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain this parameter.
         self.post_pay_instance_id = post_pay_instance_id
         # The switch status of pay-as-you-go modules. The value is a JSON string. Valid values:
         # - Key:
-        #   - **VUL**: vulnerability fixing module
-        #   - **CSPM**: cloud security posture management module
-        #   - **AGENTLESS**: agentless detection module
-        #   - **SERVERLESS**: serverless security module
-        #   - **CTDR**: threat analysis and response module
-        #   - **POST_HOST**: host and container security module
-        #   - **SDK**: malicious file detection SDK module
-        #   - **RASP**: application protection module
-        #   - **CTDR_STORAGE**: log management module
-        #   - **ANTI_RANSOMWARE**: anti-ransomware management
-        # - Value: 0 indicates disabled, and 1 indicates enabled.
+        #   - **VUL**: Vulnerability fixing module
+        #   - **CSPM**: Cloud Security Posture Management (CSPM) module
+        #   - **AGENTLESS**: Agentless detection module
+        #   - **SERVERLESS**: Serverless security module
+        #   - **CTDR**: Cloud Threat Detection and Response (CTDR) module
+        #   - **POST_HOST**: Host and container security module
+        #   - **SDK**: Malicious file detection SDK module
+        #   - **RASP**: Application protection module
+        #   - **CTDR_STORAGE**: Log management module
+        #   - **ANTI_RANSOMWARE**: Anti-ransomware management
+        # - Value: 0: Disabled. 1: Enabled.
         # 
         # > The values of modules that are not specified remain unchanged.
         # 
-        # <notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
+        # <notice>This parameter has the same meaning as PostPayModuleSwitchObj. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
         self.post_pay_module_switch = post_pay_module_switch
         # The switches of pay-as-you-go modules.
-        # >Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
+        # >Notice: This parameter has the same meaning as PostPayModuleSwitch. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
         self.post_pay_module_switch_obj = post_pay_module_switch_obj
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.edr_module_switch:
@@ -102,6 +106,9 @@ class ModifyPostPayModuleSwitchRequest(DaraModel):
         if self.post_pay_module_switch_obj is not None:
             result['PostPayModuleSwitchObj'] = self.post_pay_module_switch_obj.to_map()
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -135,6 +142,9 @@ class ModifyPostPayModuleSwitchRequest(DaraModel):
             temp_model = main_models.ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj()
             self.post_pay_module_switch_obj = temp_model.from_map(m.get('PostPayModuleSwitchObj'))
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         return self
 
 class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj(DaraModel):
@@ -157,64 +167,64 @@ class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj(DaraModel):
         web_lock: int = None,
     ):
         # The agentless detection module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.agentless = agentless
         # The AI digital human module.
         self.ai_digital = ai_digital
         # The anti-ransomware module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.anti_ransomware = anti_ransomware
         # The basic service module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         # 
-        # >Notice: You cannot manually modify the switch of the basic service module. If any other module is in the enabling status, this module is in the enabling status. If all other modules are shutdown, this module is shutdown.</notice>
+        # >Notice: The switch for the basic service module cannot be manually modified. The module is enabled when other modules are enabled, and the module is disabled when all other modules are disabled.</notice>
         self.basic_service = basic_service
         # The cloud security configuration check module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.cspm = cspm
         # The Agentic cloud security configuration check module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.cspm_instance = cspm_instance
-        # The threat analysis and response module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # The Cloud Threat Detection and Response (CTDR) module. Valid values:
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.ctdr = ctdr
         # The log management module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.ctdr_storage = ctdr_storage
         # The image scan module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.image_scan = image_scan
         # The host and container security module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.post_host = post_host
         # The application protection module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.rasp = rasp
         # The malicious file detection SDK module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.sdk = sdk
-        # The serverless security module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # The Serverless security module. Valid values:
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.serverless = serverless
         # The vulnerability fixing module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.vul = vul
         # The file tamper-proofing module. Valid values:
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.web_lock = web_lock
 
     def validate(self):
@@ -327,7 +337,7 @@ class ModifyPostPayModuleSwitchRequestEdrModuleSwitch(DaraModel):
         auto_bind: int = None,
         edr_host_usage: int = None,
     ):
-        # Specifies whether to enable automatic binding of new assets to EDR. Valid values: 0 (disabled) and 1 (enabled).
+        # Specifies whether to enable automatic binding of new assets to EDR. Valid values: 0: Disabled. 1: Enabled.
         self.auto_bind = auto_bind
         # The authorized quota for EDR hosts.
         self.edr_host_usage = edr_host_usage

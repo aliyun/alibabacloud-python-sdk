@@ -12,6 +12,7 @@ class UpdateHoneypotPresetRequest(DaraModel):
         lang: str = None,
         meta: str = None,
         preset_name: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The name of the honeypot image.
         self.honeypot_image_name = honeypot_image_name
@@ -20,18 +21,21 @@ class UpdateHoneypotPresetRequest(DaraModel):
         # 
         # This parameter is required.
         self.honeypot_preset_id = honeypot_preset_id
-        # The language of the request and response. Default value: **zh**. Valid values:
+        # Specifies the language type for requests and responses. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The custom parameters of the honeypot template. The value is a JSON string. It includes the following fields:
-        # - **portrait_option**: social tracing
-        # - **burp**: Burp countermeasure
-        # - **trojan_git**: Git countermeasure
+        # The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:
+        # - **portrait_option**: Social tracing
+        # - **burp**: Burp countermeasures
+        # - **trojan_git**: Git countermeasures
         self.meta = meta
         # The custom name of the honeypot template.
         self.preset_name = preset_name
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -56,6 +60,9 @@ class UpdateHoneypotPresetRequest(DaraModel):
         if self.preset_name is not None:
             result['PresetName'] = self.preset_name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -74,6 +81,9 @@ class UpdateHoneypotPresetRequest(DaraModel):
 
         if m.get('PresetName') is not None:
             self.preset_name = m.get('PresetName')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -16,6 +16,8 @@ class ListFileProtectPluginStatusRequest(DaraModel):
         self.current_page = current_page
         # The maximum number of entries to return on each page in a paging query.
         self.page_size = page_size
+        # The ID of the member account of the resource directory (Alibaba Cloud account).
+        # > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The ID of the switch associated with the rule.
         self.switch_id = switch_id

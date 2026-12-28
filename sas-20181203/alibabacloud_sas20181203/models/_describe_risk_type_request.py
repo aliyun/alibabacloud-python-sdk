@@ -11,17 +11,15 @@ class DescribeRiskTypeRequest(DaraModel):
         source: str = None,
         source_ip: str = None,
     ):
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
-        # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
         # The data source. Valid values:
-        # 
-        # *   **default**: host baseline
-        # *   **agentless**: agentless baseline
+        # - **default**: server baseline
+        # - **agentless**: agentless baseline
         self.source = source
-        # The source IP address of the request.
+        # The source IP address.
         self.source_ip = source_ip
 
     def validate(self):

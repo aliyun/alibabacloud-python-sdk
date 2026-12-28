@@ -13,8 +13,10 @@ class GetAgentlessTaskCountBatchRequest(DaraModel):
         target_type: int = None,
         uuid_list: List[str] = None,
     ):
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The object type for detection. Valid values:
+        # The detection object type. Valid values:
         # 
         # - **1**: host snapshot
         # - **2**: host image

@@ -27,17 +27,17 @@ class OperateAgentClientInstallRequest(DaraModel):
         # 
         # - **windows**: Windows
         self.os = os
-        # The region where the server resides. This includes but is not limited to the following regions:
+        # The region where the server resides. Valid values include but are not limited to:
         # 
-        # - cn-hangzhou: Hangzhou
+        # - cn-hangzhou: China (Hangzhou)
         # 
-        # - cn-beijing: Beijing
+        # - cn-beijing: China (Beijing)
         # 
-        # - cn-shanghai: Shanghai
+        # - cn-shanghai: China (Shanghai)
         # 
-        # - cn-zhangjiakou: Zhangjiakou
+        # - cn-zhangjiakou: China (Zhangjiakou)
         # 
-        # - cn-shenzhen: Shenzhen
+        # - cn-shenzhen: China (Shenzhen)
         self.region = region
         # The list of UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).
         # 

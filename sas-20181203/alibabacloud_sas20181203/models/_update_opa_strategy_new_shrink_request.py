@@ -18,6 +18,7 @@ class UpdateOpaStrategyNewShrinkRequest(DaraModel):
         label: List[str] = None,
         malicious_image: bool = None,
         registry_scope_shrink: str = None,
+        resource_directory_account_id: int = None,
         rule_action: int = None,
         scopes: List[main_models.UpdateOpaStrategyNewShrinkRequestScopes] = None,
         strategy_id: int = None,
@@ -28,27 +29,30 @@ class UpdateOpaStrategyNewShrinkRequest(DaraModel):
     ):
         # The details of the alert content included in the policy.
         self.alarm_detail_shrink = alarm_detail_shrink
-        # The ID of the cluster.
+        # The cluster ID.
         # 
-        # >Notice: This parameter is deprecated. Use the Scopes parameter to specify the effective cluster scope.</notice>
+        # >Notice: **[Deprecated]** Use the Scopes parameter to specify the effective cluster scope.</notice>
         self.cluster_id = cluster_id
-        # The name of the cluster.
-        # >Notice: This parameter is deprecated.</notice>
+        # The cluster name.
+        # >Notice: **[Deprecated]**</notice>
         self.cluster_name = cluster_name
-        # The description of the policy.
+        # The policy description.
         self.description = description
         # The list of image names included in the policy.
         self.image_name = image_name
         # The list of image tags included in the policy.
         self.label = label
-        # Specifies whether the policy applies to malicious images from the Internet. Valid values:
+        # Specifies whether the policy supports malicious images from the Internet. Valid values:
         # 
         # - **true**: Supported.
         # - **false**: Not supported.
         self.malicious_image = malicious_image
         # The ACR image sources to which the restriction rules apply. If omitted during creation, no source filtering is applied. If omitted during an update, the original configuration is retained.
         self.registry_scope_shrink = registry_scope_shrink
-        # The action to perform when the policy is matched. Valid values:
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The action to perform when the policy is triggered. Valid values:
         # 
         # - **1**: Alert.
         # - **2**: Block.
@@ -56,15 +60,15 @@ class UpdateOpaStrategyNewShrinkRequest(DaraModel):
         self.rule_action = rule_action
         # The scope.
         self.scopes = scopes
-        # The ID of the policy.
-        # >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+        # The policy ID.
+        # > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain the value of this parameter.
         self.strategy_id = strategy_id
         # The policy name.
         self.strategy_name = strategy_name
-        # The ID of the policy template.
-        # >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+        # The policy template ID.
+        # > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain the value of this parameter.
         self.strategy_template_id = strategy_template_id
-        # Specifies whether the policy applies to unscanned images. Valid values:
+        # Specifies whether the policy supports unscanned images. Valid values:
         # 
         # - **true**: Supported.
         # - **false**: Not supported.
@@ -106,6 +110,9 @@ class UpdateOpaStrategyNewShrinkRequest(DaraModel):
 
         if self.registry_scope_shrink is not None:
             result['RegistryScope'] = self.registry_scope_shrink
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.rule_action is not None:
             result['RuleAction'] = self.rule_action
@@ -158,6 +165,9 @@ class UpdateOpaStrategyNewShrinkRequest(DaraModel):
         if m.get('RegistryScope') is not None:
             self.registry_scope_shrink = m.get('RegistryScope')
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('RuleAction') is not None:
             self.rule_action = m.get('RuleAction')
 
@@ -192,8 +202,8 @@ class UpdateOpaStrategyNewShrinkRequestScopes(DaraModel):
         cluster_id: str = None,
         namespace_list: List[str] = None,
     ):
-        # The policy instance ID in the cluster.
-        # > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
+        # The instance ID of the policy in the cluster.
+        # > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain the value of this parameter.
         self.ack_policy_instance_id = ack_policy_instance_id
         # Specifies whether to include all namespaces. Valid values:
         # 
@@ -201,11 +211,11 @@ class UpdateOpaStrategyNewShrinkRequestScopes(DaraModel):
         # - **1**: Yes.
         self.all_namespace = all_namespace
         # The ID of the container cluster.
-        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
         self.cluster_id = cluster_id
         # The list of namespaces.
         # 
-        # >Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
+        # >Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
         self.namespace_list = namespace_list
 
     def validate(self):

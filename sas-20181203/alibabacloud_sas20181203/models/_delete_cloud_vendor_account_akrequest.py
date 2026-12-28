@@ -13,7 +13,7 @@ class DeleteCloudVendorAccountAKRequest(DaraModel):
         auth_modules: List[str] = None,
         resource_directory_account_id: int = None,
     ):
-        # The unique ID of the AccessKey (AK).
+        # The unique ID of the AK.
         # 
         # > You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the AuthId.
         # > -
@@ -22,6 +22,7 @@ class DeleteCloudVendorAccountAKRequest(DaraModel):
         self.auth_id = auth_id
         # The list of modules associated with the AK.
         self.auth_modules = auth_modules
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

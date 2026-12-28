@@ -72,11 +72,11 @@ class ListUnknownThreatDetectStrategyResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries on the current page.
+        # The number of entries returned on the current page.
         self.count = count
-        # The page number of the current page in a paged query. This is used for paging.
+        # The page number of the current page when paging in a paged query.
         self.current_page = current_page
-        # The maximum number of entries per page in a paged query. This is used for paging.
+        # The maximum number of entries returned per page when paging in a paged query.
         self.page_size = page_size
         # The total number of entries returned.
         self.total_count = total_count
@@ -132,9 +132,9 @@ class ListUnknownThreatDetectStrategyResponseBodyData(DaraModel):
     ):
         # The asset selection identifier.
         self.asset_selection_type = asset_selection_type
-        # The number of days after the model is initially created before learning ends.
+        # The number of days the model continues to learn after it is initially created.
         self.duration_days_after_init = duration_days_after_init
-        # The number of days after which the model ends when no new processes are added.
+        # The number of days after which the model stops if no new processes are added.
         self.duration_days_after_stop = duration_days_after_stop
         # The policy ID.
         self.id = id

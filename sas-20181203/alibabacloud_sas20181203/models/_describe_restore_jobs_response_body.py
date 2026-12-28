@@ -133,7 +133,7 @@ class DescribeRestoreJobsResponseBodyRestoreJobs(DaraModel):
         self.error_type = error_type
         # The estimated completion timestamp of the ongoing restoration task. Unit: seconds.
         self.eta = eta
-        # The directories excluded from the files to be restored. These directories are specified when the anti-ransomware protection policy is created, which are the directories that do not need to be protected.
+        # The directories excluded from the restored files. These directories are specified when the anti-ransomware protection policy is created and represent the directories that do not need to be protected.
         self.excludes = excludes
         # The exit code of the restoration task.
         self.exit_code = exit_code
@@ -141,7 +141,7 @@ class DescribeRestoreJobsResponseBodyRestoreJobs(DaraModel):
         self.gmt_create = gmt_create
         # The time when the restoration task was updated.
         self.gmt_modified = gmt_modified
-        # The original directory of the files to be restored. This directory is specified when the anti-ransomware protection policy is created, which is the directory to be protected.
+        # The original directory of the restored files. This directory is specified when the anti-ransomware protection policy is created and represents the directory to be protected.
         self.includes = includes
         # The instance ID of the server whose data needs to be restored.
         self.instance_id = instance_id
@@ -165,21 +165,21 @@ class DescribeRestoreJobsResponseBodyRestoreJobs(DaraModel):
         self.restore_id = restore_id
         # The name of the restoration task.
         self.restore_name = restore_name
-        # The type of the files to be restored. Valid values:
+        # The type of the restored file. Valid values:
         # 
-        # - **ECS_FILE**: files from Elastic Compute Service (ECS) servers.
+        # - **ECS_FILE**: Files from Elastic Compute Service (ECS) servers.
         # 
-        # - **FILE**: files from on-premises servers.
+        # - **FILE**: Files from local servers.
         self.restore_type = restore_type
         # The hash value of the snapshot that stores the backup data when the server data is backed up.
         self.snapshot_hash = snapshot_hash
-        # The ID of the snapshot hash value that stores the backup data when the server data is backed up.
+        # The ID of the snapshot that stores the backup data when the server data is backed up.
         self.snapshot_id = snapshot_id
         # The restoration version of the server data, which is the backup version.
         self.snapshot_version = snapshot_version
         # The restored content.
         self.source = source
-        # The ID of the anti-ransomware client that generates the backup data.
+        # The ID of the anti-ransomware client that generated the backup data.
         self.source_client_id = source_client_id
         # The data restoration speed. Unit: bytes/s.
         self.speed = speed
@@ -197,11 +197,11 @@ class DescribeRestoreJobsResponseBodyRestoreJobs(DaraModel):
         # 
         # - **PARTIAL_COMPLETE**: The restoration task is partially completed.
         # 
-        # - **CREATED**: The restoration task is created but has not started.
+        # - **CREATED**: The restoration task is created but not started.
         # 
         # - **EXPIRED**: The restoration task is not updated.
         # 
-        # - **QUEUED**: The restoration task is queued.
+        # - **QUEUED**: The restoration task is queued for startup.
         # 
         # - **CLIENT_DELETED**: The anti-ransomware client is deleted, and the task failed.
         self.status = status
@@ -486,9 +486,9 @@ class DescribeRestoreJobsResponseBodyPageInfo(DaraModel):
     ):
         # The number of restoration tasks returned on the current page.
         self.count = count
-        # The current page number.
+        # The current page number in a paging query.
         self.current_page = current_page
-        # The number of restoration tasks displayed on each page. Default value: **10**, which indicates that 10 restoration tasks are displayed per page.
+        # The number of restoration tasks to return per page in a paging query. Default value: **10**, which indicates that 10 restoration tasks are displayed on each page.
         self.page_size = page_size
         # The total number of restoration tasks returned.
         self.total_count = total_count

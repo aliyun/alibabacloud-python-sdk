@@ -15,18 +15,20 @@ class DescribeAntiBruteForceRulesRequest(DaraModel):
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
-        # Specifies the number of the page to return. Default value: **1**.
+        # Specifies the page number from which to display the query results. Default value: **1**, which indicates that the first page is displayed.
         self.current_page = current_page
         # The ID of the rule against brute-force attacks.
-        # >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to obtain this parameter.
+        # >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to retrieve this parameter.
         self.id = id
         # The name of the rule against brute-force attacks.
         self.name = name
-        # The maximum number of entries to display per page during paging in a paged query.
+        # The maximum number of entries to return on each page in a paging query.
         self.page_size = page_size
+        # The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
 
     def validate(self):

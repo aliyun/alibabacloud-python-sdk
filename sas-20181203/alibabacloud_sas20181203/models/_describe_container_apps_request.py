@@ -13,19 +13,19 @@ class DescribeContainerAppsRequest(DaraModel):
         page_size: int = None,
         resource_directory_account_id: int = None,
     ):
-        # The ID of the container cluster. Note: This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 error with the error code -101. Automated tools must treat this parameter as required and specify it before making the call.
+        # The ID of the container cluster. Note: This parameter is required. If it is not provided, the service returns an HTTP 400 error with error code -101. Automated tools must treat this parameter as required and provide it before the call.
         self.cluster_id = cluster_id
-        # The page number for a paging query.
+        # The page number for paging during a paged query.
         # 
         # This parameter is required.
         self.current_page = current_page
         # The application value to query. Fuzzy match is supported.
         self.field_value = field_value
-        # Specifies the maximum number of entries to return on each page for a paging query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
-        # > Specify a value for PageSize.
+        # The maximum number of entries to return on each page for paging in a paged query. The default value is 20. If this parameter is left empty, 20 entries are returned by default. > Specify a value for PageSize.
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account). > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

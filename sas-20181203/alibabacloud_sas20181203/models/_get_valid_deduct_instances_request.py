@@ -20,6 +20,8 @@ class GetValidDeductInstancesRequest(DaraModel):
         # - **sas_cspm_dp_cn**: CSPM resource plan
         # - **sas_viruspackage_dp_cn**: Anti-virus Edition resource plan
         self.modules = modules
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The status of the resource plan. Default value: valid. This parameter cannot be modified.
         self.status = status

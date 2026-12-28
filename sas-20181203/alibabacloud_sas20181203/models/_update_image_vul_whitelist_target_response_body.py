@@ -14,23 +14,23 @@ class UpdateImageVulWhitelistTargetResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of a failure.
+        # The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
         self.code = code
-        # The processing result. Valid values:
+        # The processing result.
         # 
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # - **true**: The operation succeeded.
+        # - **false**: The operation failed.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The returned message of the request result.
+        # The returned message.
         self.message = message
-        # The unique request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the API call was successful. Valid values:
+        # Indicates whether the call was successful. Valid values:
         # 
-        # - **true**: The API call was successful.
-        # - **false**: The API call failed.
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

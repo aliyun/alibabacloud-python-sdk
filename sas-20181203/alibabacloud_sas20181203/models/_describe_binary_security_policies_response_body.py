@@ -14,11 +14,11 @@ class DescribeBinarySecurityPoliciesResponseBody(DaraModel):
         page_info: main_models.DescribeBinarySecurityPoliciesResponseBodyPageInfo = None,
         request_id: str = None,
     ):
-        # The information about security policies.
+        # The security policy information.
         self.binary_security_policies = binary_security_policies
         # The pagination information.
         self.page_info = page_info
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -72,13 +72,13 @@ class DescribeBinarySecurityPoliciesResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on each page.
+        # The total number of entries returned in a paging query.
         self.count = count
-        # The page number.
+        # The page number of the current page returned in a paging query.
         self.current_page = current_page
-        # The number of entries per page.
+        # The maximum number of entries per page returned in a paging query.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of entries returned in a paging query.
         self.total_count = total_count
 
     def validate(self):
@@ -128,21 +128,19 @@ class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies(DaraModel
         remark: str = None,
         status: str = None,
     ):
-        # The information about clusters.
+        # The cluster information.
         self.clusters = clusters
-        # The name of the policy.
+        # The policy name.
         self.name = name
-        # The content of the policy. The value is in the JSON format. A key supports the following values:
-        # 
-        # *   **policyMode**: the type of the policy. Default value: requireAttestor.
-        # *   **requiredAttestors**: the required witnesses.
+        # The policy content in JSON format. Valid keys:
+        # - **policyMode**: the policy type. Default value: requireAttestor.
+        # - **requiredAttestors**: the required attestors.
         self.policy = policy
-        # The description.
+        # The remark.
         self.remark = remark
-        # The status of the policy. Valid values:
-        # 
-        # *   **enabled**
-        # *   **disabled**
+        # The policy status. Valid values:
+        # - **enabled**: Enabled.
+        # - **disabled**: Disabled.
         self.status = status
 
     def validate(self):
@@ -203,7 +201,7 @@ class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPoliciesClusters(D
         cluster_id: str = None,
         namespaces: List[str] = None,
     ):
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster_id = cluster_id
         # The namespaces.
         self.namespaces = namespaces

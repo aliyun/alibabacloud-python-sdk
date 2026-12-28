@@ -14,6 +14,7 @@ class PublicCreateImageScanTaskRequest(DaraModel):
         repo_ids: str = None,
         repo_names: str = None,
         repo_namespaces: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         tags: str = None,
     ):
@@ -29,12 +30,15 @@ class PublicCreateImageScanTaskRequest(DaraModel):
         # - **harbor**
         # - **quay**
         self.registry_types = registry_types
-        # The IDs of the image repositories. Separate multiple image repository IDs with commas (,).
+        # The IDs of the image repositories. Separate multiple repository IDs with commas (,).
         self.repo_ids = repo_ids
-        # The names of the image repositories. Separate multiple image repository names with commas (,).
+        # The names of the image repositories. Separate multiple repository names with commas (,).
         self.repo_names = repo_names
         # The namespaces of the image repositories. Separate multiple namespaces with commas (,).
         self.repo_namespaces = repo_namespaces
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The IP address of the access source.
         self.source_ip = source_ip
         # The tags of the images. Separate multiple tags with commas (,).
@@ -69,6 +73,9 @@ class PublicCreateImageScanTaskRequest(DaraModel):
         if self.repo_namespaces is not None:
             result['RepoNamespaces'] = self.repo_namespaces
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -99,6 +106,9 @@ class PublicCreateImageScanTaskRequest(DaraModel):
 
         if m.get('RepoNamespaces') is not None:
             self.repo_namespaces = m.get('RepoNamespaces')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

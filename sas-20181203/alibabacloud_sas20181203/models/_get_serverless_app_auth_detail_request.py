@@ -13,16 +13,16 @@ class GetServerlessAppAuthDetailRequest(DaraModel):
         resource_directory_account_id: int = None,
         vendor_type: str = None,
     ):
-        # The SAE application ID. You can call the [ListMachineApps](~~ListMachineApps~~) operation to obtain the ID. This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.
+        # The ID of the Serverless App Engine (SAE) application. You can call the [ListMachineApps](~~ListMachineApps~~) operation to obtain the application ID. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.
         self.app_id = app_id
-        # The region ID of the application.
-        # 
-        # This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.
+        # The region ID of the application. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.
         self.app_region_id = app_region_id
         # The server type. Valid values:
         # - **RunD**
         # - **ECI**
         self.machine_type = machine_type
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The cloud service to which the application belongs. Valid values:
         # - **ASK**

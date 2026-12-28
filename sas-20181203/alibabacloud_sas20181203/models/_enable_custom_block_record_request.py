@@ -12,16 +12,18 @@ class EnableCustomBlockRecordRequest(DaraModel):
         resource_directory_account_id: int = None,
         resource_owner_id: int = None,
     ):
-        # The IP address blocked to prevent brute-force attacks.
+        # The IP address for preventing brute-force attacks.
         # 
         # This parameter is required.
         self.block_ip = block_ip
-        # The direction of the blocked IP address in the server brute-force attacks blocking policy. Valid values:
-        # - **in**: Inbound.
-        # - **out**: Outbound.
+        # The direction in which IP addresses are blocked by the server brute-force attacks blocking policy. Valid values:
+        # - **in**: inbound
+        # - **out**: outbound
         # 
         # This parameter is required.
         self.bound = bound
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
 

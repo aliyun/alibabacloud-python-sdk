@@ -14,7 +14,7 @@ class ListUnknownThreatDetectStrategyRequest(DaraModel):
         resource_directory_account_id: int = None,
         study_mode: str = None,
     ):
-        # The page number of the current page when using paged query. This is used for paging.
+        # The page number of the current page when paging in a paged query.
         # 
         # This parameter is required.
         self.current_page = current_page
@@ -22,10 +22,12 @@ class ListUnknownThreatDetectStrategyRequest(DaraModel):
         self.id = id
         # The policy name.
         self.name = name
-        # The number of entries to display on each page when using paged query. This is used for paging.
+        # The number of entries to return on the current page when paging in a paged query.
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The ID of the member accounts (Alibaba Cloud accounts) in the resource directory folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The whitelist mode. Valid values:
         # 

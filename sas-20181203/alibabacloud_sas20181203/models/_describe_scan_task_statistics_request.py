@@ -10,12 +10,13 @@ class DescribeScanTaskStatisticsRequest(DaraModel):
         levels: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The severities of the alert events handled by the virus detection task. Separate multiple severities with commas (,). The severities decrease in descending order. Valid values:
-        # 
-        # *   **serious**
-        # *   **suspicious**
-        # *   **remind**
+        # The urgency levels of the virus detection alert events to query. Separate multiple urgency levels with commas (,). The urgency levels are listed in descending order. Valid values:
+        # - **serious**: urgent
+        # - **suspicious**: suspicious
+        # - **remind**: reminder
         self.levels = levels
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

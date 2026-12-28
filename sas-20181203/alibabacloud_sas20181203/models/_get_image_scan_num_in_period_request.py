@@ -10,10 +10,12 @@ class GetImageScanNumInPeriodRequest(DaraModel):
         past_day: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The number of days.
+        # The number of days to query.
         # 
         # This parameter is required.
         self.past_day = past_day
+        # The ID of the member accounts in the resource folder. This is an Alibaba Cloud account.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

@@ -17,6 +17,7 @@ class UpdateFileProtectEventStatusRequest(DaraModel):
         internet_ip: str = None,
         intranet_ip: str = None,
         operation: str = None,
+        resource_directory_account_id: int = None,
         rule_name: str = None,
         select_all_across_pages: bool = None,
         start_time: int = None,
@@ -39,24 +40,27 @@ class UpdateFileProtectEventStatusRequest(DaraModel):
         self.intranet_ip = intranet_ip
         # The type of operation performed on the file. Valid values:
         # 
-        # - **DELETE**: Deletes a file.
-        # - **WRITE**: Writes to a file.
-        # - **READ**: Reads a file.
-        # - **RENAME**: Renames a file.
-        # - **CHOWN**: Changes the file owner and associated file group.
+        # - **DELETE**: Deletes the file.
+        # - **WRITE**: Writes to the file.
+        # - **READ**: Reads the file.
+        # - **RENAME**: Renames the file.
+        # - **CHOWN**: Changes the owner and associated group of the file.
         self.operation = operation
-        # The rule name.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The name of the rule.
         self.rule_name = rule_name
         # Specifies whether to select all items across pages. Valid values:
-        # - **true**: Selected.
-        # - **false**: Not selected.
+        # - **true**: Yes.
+        # - **false**: No.
         self.select_all_across_pages = select_all_across_pages
         # The start timestamp of the query.
         self.start_time = start_time
-        # The event handling status.
+        # The processing status of the event. Valid values:
         # - **0**: Unhandled
         # - **1**: Manually handled
-        # - **2**: Added to whitelist
+        # - **2**: Whitelisted
         # - **3**: Ignored
         self.status = status
         # The UUID of the server.
@@ -93,6 +97,9 @@ class UpdateFileProtectEventStatusRequest(DaraModel):
 
         if self.operation is not None:
             result['Operation'] = self.operation
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.rule_name is not None:
             result['RuleName'] = self.rule_name
@@ -136,6 +143,9 @@ class UpdateFileProtectEventStatusRequest(DaraModel):
 
         if m.get('Operation') is not None:
             self.operation = m.get('Operation')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleName') is not None:
             self.rule_name = m.get('RuleName')

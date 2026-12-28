@@ -20,16 +20,16 @@ class ListUnknownThreatDetectEventRequest(DaraModel):
         uuid: str = None,
     ):
         # The analysis result. Valid values:
-        # - **black**: Abnormal process
-        # - **white**: Normal process
+        # - **black**: Abnormal process.
+        # - **white**: Normal process.
         self.analyze_result = analyze_result
         # The page number of the current page for paging in a paged query.
         self.current_page = current_page
         # The unique identifier of the file.
         self.hash_key = hash_key
         # The language of the request and response. Default value: **zh**. Valid values:
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
         # The maximum number of entries to return on each page for paging in a paged query.
         self.page_size = page_size
@@ -37,8 +37,10 @@ class ListUnknownThreatDetectEventRequest(DaraModel):
         self.parent_process_path = parent_process_path
         # The path of the process.
         self.process_path = process_path
-        # The keyword used to filter results by instance name or IP address.
+        # Filters alerts by instance name or IP address.
         self.remark = remark
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The status of the event. Valid values:
         # 

@@ -13,10 +13,18 @@ class DescribePropertyUserItemRequest(DaraModel):
         resource_directory_account_id: int = None,
         user: str = None,
     ):
+        # The page number of the current page for paging in a paged query.
         self.current_page = current_page
+        # Specifies whether to forcibly refresh the data to be queried. Valid values:
+        # - **true**: Forcibly refreshes the data.
+        # - **false**: Does not forcibly refresh the data.
         self.force_flush = force_flush
+        # The maximum number of entries per page for paging in a paged query.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
+        # The account information of Asset Fingerprints.
         self.user = user
 
     def validate(self):

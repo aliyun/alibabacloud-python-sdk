@@ -11,11 +11,13 @@ class ListUnfinishedOnceTaskRequest(DaraModel):
         target: str = None,
         task_type: str = None,
     ):
+        # The ID of the member account in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The value of the target object. This parameter is required for all task types. If this parameter is not provided, the service returns HTTP 400 with the error code -101 (ILLEGAL_PARAM). The semantic meaning of the value depends on the task type:
+        # The value of the target object. This parameter is required for all TaskType values. If this parameter is not provided, the service returns HTTP 400 with the error code -101 (ILLEGAL_PARAM). The semantics of the value vary based on TaskType:
         # 
-        # - If TaskType is IMAGE_SCAN, provide the image digest.
-        # - If TaskType is ASSETS_COLLECTION, provide the machine UUID.
+        # - If TaskType is set to IMAGE_SCAN, provide the image digest.
+        # - If TaskType is set to ASSETS_COLLECTION, provide the machine UUID.
         self.target = target
         # The task type. Valid values:
         # - **ASSETS_COLLECTION**: asset collection task

@@ -17,10 +17,10 @@ class ListMaliciousFileWhitelistConfigsRequest(DaraModel):
     ):
         # The page number of the returned page. Pages start from 1. Default value: 1.
         self.current_page = current_page
-        # The alert name. Valid values:
-        # - ALL: all alert types
+        # The alerting name. Valid values:
+        # - ALL: all Alarm Metric types
         self.event_name = event_name
-        # The event IDs.
+        # The event ID.
         # 
         # >Notice: **[Deprecated]**</notice>
         self.id_list = id_list
@@ -28,8 +28,10 @@ class ListMaliciousFileWhitelistConfigsRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The maximum number of entries to return on each page in a paging query. Default value: 20.
+        # Specifies the maximum number of entries to return on each page during paging in a paged query. Default value: 20.
         self.page_size = page_size
+        # The ID of the member accounts of the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The business source. This parameter can be left empty. Default value: agentless.
         self.source = source

@@ -13,9 +13,9 @@ class DescribeSasPmAgentListResponseBody(DaraModel):
         request_id: str = None,
         sas_pm_agent_list: List[main_models.DescribeSasPmAgentListResponseBodySasPmAgentList] = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The query result list.
+        # The list of query results.
         self.sas_pm_agent_list = sas_pm_agent_list
 
     def validate(self):
@@ -67,26 +67,26 @@ class DescribeSasPmAgentListResponseBodySasPmAgentList(DaraModel):
         self.aliyun_assist_id = aliyun_assist_id
         # The globally unique ID of CloudMonitor.
         self.aliyun_monitor_id = aliyun_monitor_id
-        # The installation execution result of Cloud Assistant. Valid values:
+        # The execution result of the Cloud Assistant installation. Valid values:
         # - **0**: SUCCESS
         # - **1**: MISSING_PARAM
         # - **2**: UNKNOWN_SYSTEM
         # - **3**: DOWNLOAD_FAILED
-        # - **4**: INSTALL_FAILED.
+        # - **4**: INSTALL_FAILED
         self.assist_install_result = assist_install_result
         # The installation status of Cloud Assistant. Valid values:
-        # - **0**: Installing.
-        # - **1**: Installed.
-        # - **2**: Installation failed.
-        # - **3**: Installation timed out.
+        # - **0**: Installing
+        # - **1**: Installed
+        # - **2**: Installation failed
+        # - **3**: Installation timed out
         self.assist_install_status = assist_install_status
-        # The installation execution result of CloudMonitor. Valid values:
-        # - **0**: Failed.
-        # - **1**: Succeeded.
+        # The execution result of the CloudMonitor installation. Valid values:
+        # - **0**: Failed
+        # - **1**: Succeeded
         self.monitor_install_result = monitor_install_result
         # The installation status of CloudMonitor. Valid values:
-        # - **0**: Failed.
-        # - **1**: Succeeded.
+        # - **0**: Failed
+        # - **1**: Succeeded
         self.monitor_install_status = monitor_install_status
         # The UUID of the server.
         self.uuid = uuid

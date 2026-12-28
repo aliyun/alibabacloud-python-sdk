@@ -16,36 +16,34 @@ class DescribeContainerTagsRequest(DaraModel):
         page_size: int = None,
         resource_directory_account_id: int = None,
     ):
-        # The name of the application.
+        # The application name.
         self.app_name = app_name
-        # The ID of the cluster to which the container belongs.
-        # 
-        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+        # The ID of the container cluster to query.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the parameter value.
         self.cluster_id = cluster_id
         # The number of the page to return. Default value: **1**.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The name of the attribute that is used for the query. Valid values:
+        # The search field. Valid values:
         # 
-        # - **namespace**: the namespace
-        # 
-        # - **appName**: the application name
-        # 
-        # - **image**: the image
-        # 
-        # - **tag**: the tag
+        # - **namespace**: The namespace.
+        # - **appName**: The application name.
+        # - **image**: The image.
+        # - **tag**: The tag.
         # 
         # This parameter is required.
         self.field_name = field_name
-        # The value of the attribute that is used for the query.
+        # The value corresponding to the search field.
         self.field_value = field_value
         # The namespace.
         self.namespace = namespace
-        # The number of entries to return on each page. Default value: 200.
+        # The maximum number of entries to return on each page during paging for a paged query. Default value: 200.
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The ID of the member accounts (Alibaba Cloud account) in the Resource Directory (folder).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter value.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

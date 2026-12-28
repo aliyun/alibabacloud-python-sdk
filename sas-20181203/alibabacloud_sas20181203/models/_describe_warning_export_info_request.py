@@ -15,6 +15,8 @@ class DescribeWarningExportInfoRequest(DaraModel):
         # 
         # This parameter is required.
         self.export_id = export_id
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

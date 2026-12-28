@@ -22,7 +22,7 @@ class AddImageEventOperationResponseBody(DaraModel):
         self.message = message
         # The unique request ID.
         self.request_id = request_id
-        # Indicates whether the API call was successful. Valid values:
+        # Specifies whether the API call was successful. Valid values:
         # 
         # - **true**: The API call was successful.
         # - **false**: The API call failed.
@@ -85,24 +85,24 @@ class AddImageEventOperationResponseBodyData(DaraModel):
         operation_code: str = None,
         scenarios: str = None,
     ):
-        # The rule conditions in JSON format. Valid keys:
+        # The rule conditions. The value is in JSON format. Valid keys:
         # - **condition**: The matching condition.
         # - **type**: The matching type.
         # - **value**: The matching value.
         self.conditions = conditions
-        # The alert item keyword.
+        # The keyword of the alert item.
         self.event_key = event_key
-        # The alert item name.
+        # The name of the alert item.
         self.event_name = event_name
-        # The alerting type. Valid values:
-        # - **sensitiveFile**: Sensitive files.
+        # The Alarm Metric for alerting. Valid values:
+        # - **sensitiveFile**: Sensitive file.
         self.event_type = event_type
         # The primary key of the alert handling rule.
         self.id = id
         # The operation code. Valid values:
         # - **whitelist**: Whitelist.
         self.operation_code = operation_code
-        # The rule scope in JSON format. Valid keys:
+        # The rule scope. The value is in JSON format. Valid keys:
         # - **type**: The scope type.
         # - **value**: The scope value.
         self.scenarios = scenarios

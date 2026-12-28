@@ -13,6 +13,8 @@ class GetMaliciousFileWhitelistConfigRequest(DaraModel):
         # The ID of the whitelist rule for sensitive file alerts in agentless detection.
         # > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter configId should not be null.
         self.config_id = config_id
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

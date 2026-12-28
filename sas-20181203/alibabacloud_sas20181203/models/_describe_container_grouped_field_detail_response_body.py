@@ -13,7 +13,7 @@ class DescribeContainerGroupedFieldDetailResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -69,26 +69,26 @@ class DescribeContainerGroupedFieldDetailResponseBodyData(DaraModel):
         self.alarm_count = alarm_count
         # The application name.
         self.app_name = app_name
-        # The version of the current online server in the cluster.
+        # The current version of the online servers in the cluster.
         self.cluster_current_version = cluster_current_version
         # The cluster ID.
         self.cluster_id = cluster_id
         # The cluster name.
         self.cluster_name = cluster_name
-        # The cluster status. Valid values:
+        # The cluster state. Valid values:
         # - STARTING: Starting.
-        # - START_FAILED: Failed to start.
-        # - BOOTSTRAPPING: Initializing bootstrap actions.
+        # - START_FAILED: Start failed.
+        # - BOOTSTRAPPING: Bootstrapping.
         # - RUNNING: Running.
         # - TERMINATING: Terminating.
         # - TERMINATED: Terminated.
         # - TERMINATED_WITH_ERRORS: Terminated due to an exception.
-        # - TERMINATE_FAILED: Failed to terminate.
+        # - TERMINATE_FAILED: Termination failed.
         self.cluster_state = cluster_state
         # The cluster type. Valid values:
-        # - **Kubernetes**: dedicated Kubernetes cluster.
-        # - **ManagedKubernetes**: standard managed cluster (edge cluster).
-        # - **Ask**: standard serverless cluster.
+        # - **Kubernetes**: Dedicated Serverless cluster.
+        # - **ManagedKubernetes**: Managed Serverless cluster (edge cluster).
+        # - **Ask**: Serverless Serverless cluster.
         self.cluster_type = cluster_type
         # The number of containers.
         self.container_count = container_count
@@ -100,11 +100,11 @@ class DescribeContainerGroupedFieldDetailResponseBodyData(DaraModel):
         self.namespace = namespace
         # The node name.
         self.node_name = node_name
-        # The POD name.
+        # The pod name.
         self.pod = pod
-        # The number of PODs.
+        # The number of pods.
         self.pod_count = pod_count
-        # The IP address of the POD.
+        # The pod IP address.
         self.pod_ip = pod_ip
         # The region ID.
         self.region_id = region_id

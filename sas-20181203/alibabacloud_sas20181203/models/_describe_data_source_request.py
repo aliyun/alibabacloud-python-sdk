@@ -12,15 +12,17 @@ class DescribeDataSourceRequest(DaraModel):
         resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
-        # The type of the data source. Set the value to DingTalk.
+        # The type of the data source to retrieve. Set the value to DingTalk.
         self.config_type = config_type
-        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The source IP address.
+        # The IP address of the access source.
         self.source_ip = source_ip
 
     def validate(self):

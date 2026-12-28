@@ -10,9 +10,9 @@ class GetModuleConfigRequest(DaraModel):
         current_page: str = None,
         page_size: str = None,
     ):
-        # The number of the page to return.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The number of entries to return on each page. Default value: **10**.
+        # The number of asset fingerprint entries for account assets to return on each page in a paging query. Default value: **10**, which indicates that 10 entries are returned on each page.
         self.page_size = page_size
 
     def validate(self):

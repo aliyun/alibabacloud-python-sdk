@@ -15,28 +15,29 @@ class ModifyWebLockStartRequest(DaraModel):
         inclusive_file_type: str = None,
         local_backup_dir: str = None,
         mode: str = None,
+        resource_directory_account_id: int = None,
         uuid: str = None,
     ):
-        # The protection mode. Valid values:
+        # Specifies the Defense mode (pattern). Valid values:
         # 
         # - **block**: block
         # - **audit**: alerting
         # 
         # This parameter is required.
         self.defence_mode = defence_mode
-        # Specifies the protected directory. Separate multiple directories with commas (,).
+        # Specifies the protected directories. Separate multiple directories with commas (,).
         # 
-        # When the server stores the directory, a slash (/) is automatically appended to the end of the directory path. Use a path format with a trailing slash to avoid matching inconsistencies.
+        # When stored on the server, a forward slash (/) is automatically appended to the end of the directory path. We recommend that you use a unified path format with a trailing slash to avoid matching inconsistencies.
         # 
         # This parameter is required.
         self.dir = dir
-        # Specifies the directory addresses for which web tamper-proofing protection is not required, which are excluded directories.
-        # > If the protection mode **Mode** is set to **blacklist**, you must configure this parameter.
+        # Specifies the folder paths for which web tamper-proofing is not required (excluded folders).
+        # > You must configure this parameter when the Defense mode (pattern) **Mode** is set to **blacklist**.
         self.exclusive_dir = exclusive_dir
-        # Specifies the files for which web tamper-proofing protection is not required, which are excluded files.
-        # > If the protection mode **Mode** is set to **blacklist**, you must configure this parameter.
+        # Specifies the files for which web tamper-proofing is not enabled (excluded files).
+        # > You must configure this parameter when the Defense mode (pattern) **Mode** is set to **blacklist**.
         self.exclusive_file = exclusive_file
-        # Specifies the file types for which web tamper-proofing protection is not required, which are excluded file types. Separate multiple file types with semicolons. Valid values:
+        # Specifies the file types for which web tamper-proofing is not required (excluded file types). Separate multiple file types with semicolons. Valid values:
         # - php
         # - jsp
         # - asp
@@ -52,9 +53,9 @@ class ModifyWebLockStartRequest(DaraModel):
         # - gif
         # - png
         # 
-        # > If the protection mode **Mode** is set to **blacklist**, you must configure this parameter.
+        # > You must configure this parameter when the Defense mode (pattern) **Mode** is set to **blacklist**.
         self.exclusive_file_type = exclusive_file_type
-        # Specifies the file types that require web tamper-proofing protection. Separate multiple file types with semicolons. Valid values:
+        # Specifies the file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:
         # - php
         # - jsp
         # - asp
@@ -70,21 +71,24 @@ class ModifyWebLockStartRequest(DaraModel):
         # - gif
         # - png
         # 
-        # > If the protection mode **Mode** is set to **whitelist**, you must configure this parameter.
+        # > You must configure this parameter when the Defense mode (pattern) **Mode** is set to **whitelist**.
         self.inclusive_file_type = inclusive_file_type
-        # Configures the local backup path to securely back up the protected directory.  
-        # The format of the protected directory address may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:
+        # Configures the local backup path to securely back up the protected directories.  
+        # The format of the protected directory path may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:
         #  - Linux server: /usr/local/aegis/bak
         #  - Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak
         # 
         # This parameter is required.
         self.local_backup_dir = local_backup_dir
-        # Specifies the protection type. Valid values:
-        # - **whitelist**: whitelist mode. Protects the added protected directories and file types.
-        # - **blacklist**: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
+        # Specifies the protection mode. Valid values:
+        # - **whitelist**: whitelist mode, which protects the added protected directories and file types
+        # - **blacklist**: blacklist mode, which protects all subdirectories, file types, and specified files that are not excluded under the added protected directories
         # 
         # This parameter is required.
         self.mode = mode
+        # The ID of the Resource Directory (folder) member accounts (Alibaba Cloud accounts).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # Specifies the UUID of the server to be protected.
         # 
         # This parameter is required.
@@ -122,6 +126,9 @@ class ModifyWebLockStartRequest(DaraModel):
         if self.mode is not None:
             result['Mode'] = self.mode
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid is not None:
             result['Uuid'] = self.uuid
 
@@ -152,6 +159,9 @@ class ModifyWebLockStartRequest(DaraModel):
 
         if m.get('Mode') is not None:
             self.mode = m.get('Mode')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuid') is not None:
             self.uuid = m.get('Uuid')

@@ -14,10 +14,12 @@ class DescribeHybridProxyListRequest(DaraModel):
     ):
         # The name of the proxy cluster.
         self.cluster_name = cluster_name
-        # The number of the page to return in a paged query.
+        # The page number of the current page during paging in a paged query.
         self.current_page = current_page
-        # The maximum number of entries to return on each page in a paged query. Default value: 20.
+        # The maximum number of entries to return on each page during paging in a paged query. Default value: 20.
         self.page_size = page_size
+        # The ID of the member accounts of the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

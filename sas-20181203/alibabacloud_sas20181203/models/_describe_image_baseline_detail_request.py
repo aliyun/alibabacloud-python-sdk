@@ -13,16 +13,18 @@ class DescribeImageBaselineDetailRequest(DaraModel):
         resource_directory_account_id: int = None,
     ):
         # The key of the baseline sub-item.
-        # > You can call the [DescribeImageBaselineItemList](~~DescribeImageBaselineItemList~~) operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey field in the response.
-        # This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
+        # > You can call the [DescribeImageBaselineItemList](~~DescribeImageBaselineItemList~~) operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey parameter in the response.
+        # This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
         self.baseline_item_key = baseline_item_key
-        # The image UUID.
+        # The UUID of the image.
         self.image_uuid = image_uuid
         # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

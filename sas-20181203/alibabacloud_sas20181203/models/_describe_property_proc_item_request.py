@@ -13,14 +13,16 @@ class DescribePropertyProcItemRequest(DaraModel):
         page_size: int = None,
         resource_directory_account_id: int = None,
     ):
-        # The current page number for a paging query.
+        # The page number of the current page returned during paging for a paged query.
         self.current_page = current_page
         # Specifies whether to forcibly refresh the data to be queried.
         self.force_flush = force_flush
         # The process name.
         self.name = name
-        # The maximum number of entries to return per page for a paging query.
+        # The maximum number of entries to return per page during paging for a paged query.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

@@ -12,19 +12,21 @@ class ModifyBackupPolicyStatusRequest(DaraModel):
         resource_directory_account_id: int = None,
         status: str = None,
     ):
-        # The ID of the protection policy to start or shutdown.
+        # The ID of the mitigation policy that you want to enable or disable.
         # 
         # This parameter is required.
         self.id = id
-        # The version of the policy to enable or disable. Set the value to **2.0.0**, which indicates that the version of the policy to enable or disable is 2.0.0.
+        # The version of the policy that you want to enable or disable. Set the value to **2.0.0**, which indicates version 2.0.0.
         self.policy_version = policy_version
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # Specifies whether to enable or disable the protection policy. Valid values:
+        # Specifies whether to enable or disable the mitigation policy. Valid values:
         # 
-        # - **enabled**: enables the protection policy. After the policy is enabled, the anti-ransomware feature protects your server data by backing up data on specified servers based on the protection policy.
-        # - **disabled**: disables the protection policy. After the policy is disabled, running backup nodes are stopped.
+        # - **enabled**: Enables the mitigation policy. After the policy is enabled, the anti-ransomware feature protects your server data by backing up data on specified servers based on the policy.
+        # - **disabled**: Disables the mitigation policy. After the policy is disabled, running backup tasks are stopped.
         # 
-        # > Backup nodes consume network bandwidth when you execute them. We recommend that you enable the policy and execute data backup nodes during off-peak hours.
+        # > Executing backup tasks consumes network bandwidth. Enable the policy during off-peak hours to run data backup tasks.
         # 
         # This parameter is required.
         self.status = status

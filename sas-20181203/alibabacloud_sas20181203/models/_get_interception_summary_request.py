@@ -13,11 +13,11 @@ class GetInterceptionSummaryRequest(DaraModel):
         exclude_cluster_types: List[str] = None,
         resource_directory_account_id: int = None,
     ):
-        # Specifies the ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.
-        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+        # The ID of the cluster to query. This parameter applies only to the InterceptionCountInDays response parameter. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the cluster ID.
         self.cluster_id = cluster_id
         # The list of excluded cluster types.
         self.exclude_cluster_types = exclude_cluster_types
+        # The ID of the member accounts of the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

@@ -11,11 +11,12 @@ class UpdateUnknownThreatDetectStrategyRequest(DaraModel):
         duration_days_after_stop: int = None,
         id: str = None,
         name: str = None,
+        resource_directory_account_id: int = None,
         study_mode: str = None,
     ):
-        # Specifies the number of days the model continues to learn after initial creation.
+        # The number of days to continue learning after the model is initially created.
         self.duration_days_after_init = duration_days_after_init
-        # Specifies the number of days without new processes before the model stops.
+        # The number of days after which the model stops if no new processes are added.
         self.duration_days_after_stop = duration_days_after_stop
         # The ID of the policy to delete.
         # 
@@ -23,6 +24,9 @@ class UpdateUnknownThreatDetectStrategyRequest(DaraModel):
         self.id = id
         # The Policy Name.
         self.name = name
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The whitelist mode. Valid values:
         # 
         # - **hash**: process hash
@@ -49,6 +53,9 @@ class UpdateUnknownThreatDetectStrategyRequest(DaraModel):
         if self.name is not None:
             result['Name'] = self.name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.study_mode is not None:
             result['StudyMode'] = self.study_mode
 
@@ -67,6 +74,9 @@ class UpdateUnknownThreatDetectStrategyRequest(DaraModel):
 
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StudyMode') is not None:
             self.study_mode = m.get('StudyMode')

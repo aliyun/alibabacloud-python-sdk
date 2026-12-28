@@ -20,22 +20,23 @@ class UpdateHoneypotProbeBindRequest(DaraModel):
         page_size: int = None,
         ports: str = None,
         probe_id: str = None,
+        resource_directory_account_id: int = None,
         service_ip_list: List[str] = None,
         set_status: int = None,
     ):
-        # The unique ID of the service binding.
+        # The unique ID of the bound service.
         self.bind_id = bind_id
         # The list of bound ports.
         self.bind_port_list = bind_port_list
         # The service binding type. Valid values:
         # 
-        # - **forward_honey**: Forwards traffic to a honeypot.
-        # - **scan_port**: Listens for scans.
+        # - **forward_honey**: Forward to a honeypot.
+        # - **scan_port**: Listen for scans.
         self.bind_type = bind_type
-        # The page number of the page to return. Pages start from page **1**. Default value: **1**.
+        # The page number of the returned page. Pages start from page **1**. Default value: **1**.
         self.current_page = current_page
         # The ID of the honeypot.
-        # > You can call the [ListHoneypot](~~ListHoneypot~~) operation to retrieve the value.
+        # > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
         self.honeypot_id = honeypot_id
         # The ID of the probe service port.
         self.id = id
@@ -43,15 +44,18 @@ class UpdateHoneypotProbeBindRequest(DaraModel):
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The maximum number of entries to return on each page in a paged query. Default value: **20**. If you leave this paging parameter empty, 20 entries are returned by default.
-        # > Do not leave this parameter empty.
+        # The maximum number of entries to return on each page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned during paging.
+        # > Specify a value for PageSize.
         self.page_size = page_size
         # The listening port range.
         self.ports = ports
         # The ID of the probe.
-        # > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to retrieve the value of this parameter.
+        # > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
         self.probe_id = probe_id
-        # The list of listener IP addresses.
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The list of listening IP addresses.
         self.service_ip_list = service_ip_list
         # The status setting of the listening port.
         self.set_status = set_status
@@ -99,6 +103,9 @@ class UpdateHoneypotProbeBindRequest(DaraModel):
         if self.probe_id is not None:
             result['ProbeId'] = self.probe_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.service_ip_list is not None:
             result['ServiceIpList'] = self.service_ip_list
 
@@ -142,6 +149,9 @@ class UpdateHoneypotProbeBindRequest(DaraModel):
         if m.get('ProbeId') is not None:
             self.probe_id = m.get('ProbeId')
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('ServiceIpList') is not None:
             self.service_ip_list = m.get('ServiceIpList')
 
@@ -166,7 +176,7 @@ class UpdateHoneypotProbeBindRequestBindPortList(DaraModel):
         # - **true**: Yes.
         # - **false**: No.
         self.bind_port = bind_port
-        # The ending listening port of the probe.
+        # The end listening port of the probe.
         self.end_port = end_port
         # Specifies whether the port is fixed. Valid values:
         # 
@@ -180,7 +190,7 @@ class UpdateHoneypotProbeBindRequestBindPortList(DaraModel):
         # - **tcp**
         # - **udp**
         self.proto = proto
-        # The starting listening port of the probe.
+        # The start listening port of the probe.
         self.start_port = start_port
         # The destination port.
         self.target_port = target_port

@@ -11,6 +11,8 @@ class DescribeContainerServiceK8sClustersRequest(DaraModel):
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The source IP address.

@@ -13,34 +13,38 @@ class UpdateMaliciousFileWhitelistConfigRequest(DaraModel):
         field_value: str = None,
         operator: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         source: str = None,
         target_type: str = None,
         target_value: str = None,
     ):
-        # The rule ID. This parameter is optional. If you do not specify this parameter, a whitelist rule is created.
+        # The rule ID. This parameter is optional. If you do not specify this parameter, a new whitelist rule is created.
         self.config_id = config_id
         # The alerting name. Valid values:
-        # - ALL: all Alarm Metric.
+        # - ALL: all Alarm Metric
         self.event_name = event_name
         # The field to be whitelisted.
         self.field = field
         # The value of the field to be whitelisted.
         self.field_value = field_value
-        # The operator used for rule matching. Valid values:
-        # - strEqual: string equals.
+        # The operator used for rule evaluation. Valid values:
+        # - strEqual: string equality
         self.operator = operator
-        # The remarks.
+        # The remark.
         self.remark = remark
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The business source. Valid values:
-        # - agentless: agentless detection.
+        # - agentless: agentless detection
         self.source = source
-        # The type of the target scope. Valid values:
+        # The type of the target to which the rule applies. Valid values:
         # - ALL: all assets
-        # - SELECTION_KEY: assets selected by using the asset selection component.
+        # - SELECTION_KEY: assets selected by using the asset selection component
         self.target_type = target_type
-        # The target scope. Valid values:
+        # The scope of the target to which the rule applies. Valid values:
         # - ALL: all assets
-        # - Other values: the key of the asset scope selected by using the asset selection component.
+        # - Other values: the key of the asset scope selected by using the asset selection component
         self.target_value = target_value
 
     def validate(self):
@@ -68,6 +72,9 @@ class UpdateMaliciousFileWhitelistConfigRequest(DaraModel):
 
         if self.remark is not None:
             result['Remark'] = self.remark
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.source is not None:
             result['Source'] = self.source
@@ -99,6 +106,9 @@ class UpdateMaliciousFileWhitelistConfigRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

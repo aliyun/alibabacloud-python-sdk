@@ -21,10 +21,13 @@ class DeleteFileProtectClientRuleRequest(DaraModel):
     ):
         # The alert notification level. Valid values:
         # 
-        # - 0: no alert
-        # - 1: reminder
-        # - 2: suspicious
-        # - 3: high-risk
+        # - 0: Does not generate an alert.
+        # 
+        # - 1: Reminder.
+        # 
+        # - 2: Suspicious.
+        # 
+        # - 3: High-risk.
         self.alert_level = alert_level
         # The list of excluded policy IDs.
         self.exclude_id_list = exclude_id_list
@@ -34,19 +37,21 @@ class DeleteFileProtectClientRuleRequest(DaraModel):
         self.id_list = id_list
         # The operating system type. Valid values:
         # 
-        # - **windows**: Windows
-        # - **linux**: Linux
+        # - **windows**: Windows.
+        # - **linux**: Linux.
         self.platform = platform
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The action to be performed by the policy. Valid values:
         # 
-        # - **monitor**: alert
-        # - **block**: block
-        # - **pass**: allow
+        # - **monitor**: Generates an alert.
+        # - **block**: Blocks the request.
+        # - **pass**: Allows the request.
         self.rule_action = rule_action
-        # The name of the rule.
+        # The name of the configuration rule.
         self.rule_name = rule_name
-        # Specifies whether to select all items.
+        # Specifies whether to select all.
         # 
         # This parameter is required.
         self.select_all = select_all

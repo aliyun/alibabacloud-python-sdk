@@ -12,47 +12,50 @@ class ModifyNoticeConfigRequest(DaraModel):
         dry_run: bool = None,
         focus_level: str = None,
         project: str = None,
+        resource_directory_account_id: int = None,
         route: int = None,
         source_ip: str = None,
         time_limit: int = None,
     ):
         # The notification configuration type. Default value: SMS, email, and internal message. Valid values:
-        # - **cms**: CloudMonitor push.
+        # 
+        # - **cms**: CloudMonitor push notification.
         self.biz_type = biz_type
         # The client token that is used to ensure the idempotence of the request. Use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         # Specifies whether to only precheck the request. Valid values:
-        # - true: The request is prechecked, but the actual operation is not performed.
-        # - false: The request is prechecked and the actual operation is performed.
-        # Default value: false.
+        # - true: Only prechecks the request without performing the actual operation.
+        # - false: Performs the actual operation.
         self.dry_run = dry_run
         # The focus level. Separate multiple levels with commas.
         # 
-        # Valid values when **Project** is **yundun_soar_incident_generate** or **yundun_soar_incident_update**:
+        # When Project is **yundun_soar_incident_generate** or **yundun_soar_incident_update**, valid values:
+        # 
         # - **CRITICAL**: Critical.
         # - **HIGH**: High.
         # - **MEDIUM**: Medium.
         # - **LOW**: Low.
         # - **INFO**: Info.
         # 
-        # Valid values when **Project** is **yundun_sas_antiransomware_task**:
+        # When Project is **yundun_sas_antiransomware_task**, valid values:
+        # 
         # - **Success**: Execution succeeded.
         # - **Failed**: Execution failed.
         self.focus_level = focus_level
         # ### Project identity
         # 
-        # #### When the BizType field is empty: valid values
+        # #### When the BizType field is empty: Valid values
         # - **yundun_security_Weekreport**: Security weekly report (email only).
         # - **sas_healthcheck**: Baseline check.
         # - **yundun_defennce_antiRansomware_overflow**: Anti-ransomware storage quota exceeded.
         # - **yundun_sas_cloudsiem_log**: Threat analysis log quota exceeded reminder.
-        # - **sas_suspicious**: Security alerting.
-        # - **yundun_aegis_AV_true**: Precise defense.
+        # - **sas_suspicious**: Security alert.
+        # - **yundun_aegis_AV_true**: Precision defense.
         # - **yundun_sas_ak_leakage AccessKey**: AccessKey leak intelligence.
         # - **yundun_sas_config_alert**: Cloud platform configuration check.
         # - **yundun_sas_vul_Emergency**: Emergency vulnerability intelligence.
         # - **yundun_webguard_event**: Web tamper-proofing.
-        # - **yundun_sas_cloud_native_firewall**: Container firewall anomaly alerting notification (email only).
+        # - **yundun_sas_cloud_native_firewall**: Container firewall anomaly alert notification (email only).
         # - **yundun_sas_cloud_native_firewall_Defense**: Container firewall proactive defense notification (email only).
         # - **yundun_IP_Blocking**: Malicious IP blocking alerting notification.
         # - **yundun_sas_anti_virus_config**: Virus scan notification.
@@ -65,7 +68,7 @@ class ModifyNoticeConfigRequest(DaraModel):
         # 
         # ---
         # 
-        # #### When the BizType field is `cms`: valid values
+        # #### When the BizType field is cms: Valid values
         # - **Vul_event**: Vulnerability result details.
         # - **Hc_summary**: Baseline check result summary.
         # - **Cspm_summary**: Cloud Security Posture Management (CSPM) result summary.
@@ -74,32 +77,35 @@ class ModifyNoticeConfigRequest(DaraModel):
         # - **Filedetect_event**: Malicious file SDK result details.
         # - **Rasp_event**: Application protection result details.
         self.project = project
-        # ### Notification method
+        # The ID of the member account in the resource folder (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # ### Notification methods
         # 
         # #### When BizType is empty
-        # - 0: disabled
-        # - 1: SMS enabled
-        # - 2: email enabled
-        # - 4: internal message enabled
-        # - 3: SMS and email enabled
-        # - 5: SMS and internal message enabled
-        # - 6: email and internal message enabled
-        # - 7: SMS, email, and internal message enabled
+        # - 0: Disabled.
+        # - 1: SMS notifications enabled.
+        # - 2: Email notifications enabled.
+        # - 4: Internal message notifications enabled.
+        # - 3: SMS and email notifications enabled.
+        # - 5: SMS and internal message notifications enabled.
+        # - 6: Email and internal message notifications enabled.
+        # - 7: SMS, email, and internal message notifications enabled.
         # 
-        # #### When BizType is `cms`
-        # - 0: CloudMonitor push disabled
-        # - 1: CloudMonitor push enabled
+        # #### When BizType is cms
+        # - 0: cms push notifications disabled.
+        # - 1: cms push notifications enabled.
         self.route = route
         # The source IP address.
         self.source_ip = source_ip
         # ### Notification time limit
         # 
-        # #### When the BizType field is empty: valid values
+        # #### When the BizType field is empty: Valid values
         # - **0**: No limit.
         # - **1**: Send notifications between 08:00 and 22:00.
         # 
-        # #### When the BizType field is `cms`: description
-        # Specifies the limit on the push frequency, in seconds. The minimum value is **60**.
+        # #### When the BizType field is cms: Description
+        # Specifies the push frequency limit in seconds. The minimum value is **60**.
         self.time_limit = time_limit
 
     def validate(self):
@@ -124,6 +130,9 @@ class ModifyNoticeConfigRequest(DaraModel):
 
         if self.project is not None:
             result['Project'] = self.project
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.route is not None:
             result['Route'] = self.route
@@ -152,6 +161,9 @@ class ModifyNoticeConfigRequest(DaraModel):
 
         if m.get('Project') is not None:
             self.project = m.get('Project')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Route') is not None:
             self.route = m.get('Route')

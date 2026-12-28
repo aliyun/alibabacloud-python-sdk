@@ -13,22 +13,26 @@ class ListTargetByBatchRequest(DaraModel):
         page_size: int = None,
         resource_directory_account_id: int = None,
     ):
-        # The ID of the release batch. This parameter is required. If this parameter is not specified, the service returns a 503 ServiceUnavailable error.
+        # The release batch ID.
+        # 
+        # This parameter is required. If this parameter is not provided, the service returns a 503 ServiceUnavailable error.
         self.batch_id = batch_id
-        # The page number of the current page in a paging query.
+        # The current page number for paging in a paged query.
         # 
         # This parameter is required.
         self.current_page = current_page
         # The asset selection dimension. Valid values:
         # 
-        # - **0**: Machine instance.
-        # - **1**: Machine group.
-        # - **2**: VPC-connected instance ID.
+        # - **0**: Server instance
+        # - **1**: Server group
+        # - **2**: VPC-connected instance ID
         self.operation_base = operation_base
-        # The maximum number of entries to return on each page in a paging query.
+        # The maximum number of entries per page for paging in a paged query.
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

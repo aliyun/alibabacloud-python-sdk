@@ -11,9 +11,11 @@ class GetHoneypotStatisticsRequest(DaraModel):
         resource_directory_account_id: int = None,
     ):
         # The language of the request and response. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
+        # The ID of the member accounts of the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

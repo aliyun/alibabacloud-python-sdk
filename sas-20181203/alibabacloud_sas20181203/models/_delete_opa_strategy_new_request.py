@@ -12,6 +12,8 @@ class DeleteOpaStrategyNewRequest(DaraModel):
         resource_directory_account_id: int = None,
         strategy_ids: List[int] = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The list of policy IDs.
         self.strategy_ids = strategy_ids

@@ -27,8 +27,10 @@ class DescribePluginSummaryRequest(DaraModel):
         # 
         # - yundunmonitor: YundunMonitor.
         # 
-        # > This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
+        # > This parameter is required. If it is not provided, the API returns HTTP 400 and the error code -101.
         self.plugin_name = plugin_name
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

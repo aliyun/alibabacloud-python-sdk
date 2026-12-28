@@ -16,16 +16,18 @@ class DescribeWebLockBindListRequest(DaraModel):
         status: str = None,
         uuid: str = None,
     ):
-        # The page number of the current page returned for a paging query. Pages start from 1. Default value: 1.
+        # The page number of the current page returned in a paging query. Pages start from 1. Default value: 1.
         self.current_page = current_page
         # The language of the request and response. Valid values:
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # The maximum number of entries to return on each page for a paging query. Default value: 20.
+        # The maximum number of entries to return on each page in a paging query. Default value: 20.
         self.page_size = page_size
-        # The fuzzy match keyword for the server, which can be the server name or IP address.
+        # The keyword used to fuzzy match servers. It can be the server name or IP address.
         self.remark = remark
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip

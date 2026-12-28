@@ -14,18 +14,18 @@ class SetSensitiveDefineRuleConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code.
+        # The status code returned by the request.
         self.code = code
         # The returned data.
         self.data = data
-        # The returned message.
+        # The message returned by the request.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: yes.
+        # - **false**: no.
         self.success = success
 
     def validate(self):
@@ -79,7 +79,7 @@ class SetSensitiveDefineRuleConfigResponseBodyData(DaraModel):
         self,
         id: int = None,
     ):
-        # The custom primary key.
+        # The primary key of the custom configuration.
         self.id = id
 
     def validate(self):

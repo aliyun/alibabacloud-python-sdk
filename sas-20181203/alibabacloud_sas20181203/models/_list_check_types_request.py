@@ -23,9 +23,11 @@ class ListCheckTypesRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned per page during paging.
+        # The maximum number of entries to return on each page in a paged query. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default during paging.
         # > Specify a value for this parameter.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The ID of the baseline.
         # 
@@ -37,7 +39,7 @@ class ListCheckTypesRequest(DaraModel):
         # - **true**: yes
         self.show_checks = show_checks
         # The source of the data. Valid values:
-        # - **default**: host baseline
+        # - **default**: server baseline
         # - **agentless**: agentless baseline
         self.source = source
         # The UUID of the server.

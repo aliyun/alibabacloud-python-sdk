@@ -10,6 +10,8 @@ class DescribeDefaultKeyInfoRequest(DaraModel):
         resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
+        # The ID of the member account in the resource folder (Alibaba Cloud account).
+        # >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip

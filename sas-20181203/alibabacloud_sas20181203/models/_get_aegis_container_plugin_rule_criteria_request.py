@@ -11,12 +11,14 @@ class GetAegisContainerPluginRuleCriteriaRequest(DaraModel):
         resource_directory_account_id: int = None,
         value: str = None,
     ):
-        # The language type for requesting and receiving messages. Valid values:
+        # The language of the request and response messages. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The matching condition value of the plugin.
+        # The value of the matching condition for the plug-in.
         self.value = value
 
     def validate(self):

@@ -11,13 +11,13 @@ class DescribeStrategyTargetRequest(DaraModel):
         source_ip: str = None,
         type: str = None,
     ):
-        # The ID of the baseline check policy.
+        # The ID of the baseline check policy to query.
         # 
         # This parameter is required.
         self.config = config
-        # The source IP address of the request.
+        # The source IP address.
         self.source_ip = source_ip
-        # The type of the policy. Set the value to hc_strategy, which indicates baseline check policies.
+        # Specifies the query type. Set this parameter to the fixed value hc_strategy to query baseline policies.
         # 
         # This parameter is required.
         self.type = type

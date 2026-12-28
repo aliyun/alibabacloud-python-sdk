@@ -16,16 +16,15 @@ class SetImageSensitiveFileStatusResponseBody(DaraModel):
     ):
         # The HTTP status code.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
-        # The returned message.
+        # The message returned for the request.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Specifies whether the call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -79,7 +78,7 @@ class SetImageSensitiveFileStatusResponseBodyData(DaraModel):
         self,
         id: int = None,
     ):
-        # The primary key ID of the database.
+        # The database primary key ID.
         self.id = id
 
     def validate(self):

@@ -10,6 +10,7 @@ class FinishGuidTaskRequest(DaraModel):
         resource_directory_account_id: int = None,
         task_type_name: str = None,
     ):
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The name of the task type.
         # 

@@ -20,13 +20,13 @@ class DescribeOnceTaskLeafRecordPageRequest(DaraModel):
         task_id: str = None,
         task_type: str = None,
     ):
-        # The number of the current page when paging in a paged query.
+        # The number of the current page in a paging query.
         # 
         # This parameter is required.
         self.current_page = current_page
         # The timestamp of the end time.
         self.end_time = end_time
-        # Specifies the maximum number of entries to return on each page when paging in a paged query. Default value: 20.
+        # The maximum number of entries to return per page in a paging query. Default value: 20.
         # 
         # This parameter is required.
         self.page_size = page_size
@@ -34,6 +34,8 @@ class DescribeOnceTaskLeafRecordPageRequest(DaraModel):
         # 
         # This parameter is required.
         self.relate_info = relate_info
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source of the request.
         self.source = source
@@ -41,11 +43,11 @@ class DescribeOnceTaskLeafRecordPageRequest(DaraModel):
         self.start_time = start_time
         # The list of statuses.
         self.status_list = status_list
-        # The ID of the task to query.
+        # The ID of the task to retrieve.
         self.task_id = task_id
         # The task type. Valid values:
-        # - **IMAGE_SCAN**: Image scanning.
-        # - **IMAGE_REGISTRY_PULL**: Image asset synchronization.
+        # - **IMAGE_SCAN**: image scanning.
+        # - **IMAGE_REGISTRY_PULL**: image asset synchronization.
         # 
         # This parameter is required.
         self.task_type = task_type

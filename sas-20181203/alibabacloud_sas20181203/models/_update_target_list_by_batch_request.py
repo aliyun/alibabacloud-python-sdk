@@ -12,8 +12,10 @@ class UpdateTargetListByBatchRequest(DaraModel):
         self,
         batch_id: int = None,
         operation_list: List[main_models.UpdateTargetListByBatchRequestOperationList] = None,
+        resource_directory_account_id: int = None,
     ):
-        # The ID of the release batch.
+        # The ID of the publish batch.
+        # > You must first call [AddPublishBatch](~~AddPublishBatch~~) to create a publish batch and obtain the returned BatchId. The account must also have the BigCustomer qualification, which can be verified by checking the Data.BigCustomer field returned by [GetCurrentVersionPublish](~~GetCurrentVersionPublish~~).
         # 
         # This parameter is required.
         self.batch_id = batch_id
@@ -21,6 +23,9 @@ class UpdateTargetListByBatchRequest(DaraModel):
         # 
         # This parameter is required.
         self.operation_list = operation_list
+        # The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.operation_list:
@@ -41,6 +46,9 @@ class UpdateTargetListByBatchRequest(DaraModel):
             for k1 in self.operation_list:
                 result['OperationList'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -53,6 +61,9 @@ class UpdateTargetListByBatchRequest(DaraModel):
             for k1 in m.get('OperationList'):
                 temp_model = main_models.UpdateTargetListByBatchRequestOperationList()
                 self.operation_list.append(temp_model.from_map(k1))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 
@@ -75,7 +86,7 @@ class UpdateTargetListByBatchRequestOperationList(DaraModel):
         # The UUID of the server.
         # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         self.uuid = uuid
-        # The VPC-connected instance ID.
+        # The ID of the VPC-connected instance.
         self.vpc_instance_id = vpc_instance_id
 
     def validate(self):

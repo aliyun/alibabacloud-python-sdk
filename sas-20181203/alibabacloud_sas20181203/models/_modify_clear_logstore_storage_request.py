@@ -15,13 +15,15 @@ class ModifyClearLogstoreStorageRequest(DaraModel):
     ):
         # The request source identifier. Set the value to **sas**.
         self.from_ = from_
-        # Specifies the language for the request and response. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The name of the Logstore for user log storage.
+        # The name of the Logstore for user logs.
         self.user_log_store = user_log_store
         # The user project.
         self.user_project = user_project

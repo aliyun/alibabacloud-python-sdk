@@ -19,6 +19,8 @@ class GetAegisContainerPluginRuleRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The rule type. Valid values:
         # - **0**: Custom

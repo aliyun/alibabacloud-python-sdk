@@ -11,13 +11,15 @@ class DescribeIdcAssetCriteriaRequest(DaraModel):
         status: int = None,
         value: str = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # Indicates whether the corresponding IP address is valid. Valid values:
-        # - **0**: valid
-        # - **1**: ignored
-        # - **2**: invalid
-        # - **3**: expired
-        # - **4**: probe does not exist.
+        # - **0**: Valid.
+        # - **1**: Ignored.
+        # - **2**: Invalid.
+        # - **3**: Expired.
+        # - **4**: The probe does not exist.
         self.status = status
         # The fuzzy match value entered when querying assets.
         self.value = value

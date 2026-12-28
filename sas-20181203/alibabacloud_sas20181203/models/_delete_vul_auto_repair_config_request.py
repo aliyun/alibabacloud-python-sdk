@@ -14,11 +14,13 @@ class DeleteVulAutoRepairConfigRequest(DaraModel):
         resource_directory_account_id: int = None,
         type: str = None,
     ):
-        # The alias of the vulnerability.
+        # The vulnerability alias.
         self.alias_name = alias_name
         # The list of configuration IDs to delete.
-        # > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve the configuration IDs.
+        # > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve configuration IDs.
         self.config_id_list = config_id_list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The vulnerability type. Valid values: 
         # - cve: Linux software vulnerability. 

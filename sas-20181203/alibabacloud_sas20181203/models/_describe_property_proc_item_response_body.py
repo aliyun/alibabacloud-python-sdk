@@ -18,7 +18,7 @@ class DescribePropertyProcItemResponseBody(DaraModel):
         self.page_info = page_info
         # The process information.
         self.property_items = property_items
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -109,11 +109,11 @@ class DescribePropertyProcItemResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page for a paging query.
+        # The number of entries returned on the current page during paging for a paged query.
         self.count = count
-        # The current page number for a paging query.
+        # The page number of the current page returned during paging for a paged query.
         self.current_page = current_page
-        # The maximum number of entries to return per page for a paging query.
+        # The maximum number of entries to return per page during paging for a paged query.
         self.page_size = page_size
         # The total number of entries.
         self.total_count = total_count

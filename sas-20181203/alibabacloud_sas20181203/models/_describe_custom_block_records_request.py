@@ -14,18 +14,20 @@ class DescribeCustomBlockRecordsRequest(DaraModel):
         resource_owner_id: int = None,
         status: int = None,
     ):
-        # The IP address to be blocked to prevent brute-force attacks.
+        # The IP address to block to prevent brute-force attacks.
         self.block_ip = block_ip
-        # Specifies the page number of the returned results. Default value: **1**.
+        # Specifies the page number from which to display the query results. Default value: **1**.
         self.current_page = current_page
-        # Settings for paging. Specifies the number of records to return on each page during a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
+        # Settings for paging in a paged query: the number of record entries to display per page. Default value: **20**, which indicates that 20 records are displayed per page.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The status of the defense rule against brute-force attacks. Valid values:
-        # - **0**: invalid
-        # - **1**: enabled
-        # - **2**: failed
+        # - **0**: Inactive.
+        # - **1**: Enabled.
+        # - **2**: Failed.
         self.status = status
 
     def validate(self):

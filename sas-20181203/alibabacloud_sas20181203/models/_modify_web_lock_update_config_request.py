@@ -18,27 +18,28 @@ class ModifyWebLockUpdateConfigRequest(DaraModel):
         lang: str = None,
         local_backup_dir: str = None,
         mode: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         uuid: str = None,
     ):
         # The defense mode. Valid values:
         # 
-        # - **block**: Block.
-        # - **audit**: Alert.
+        # - **block**: block
+        # - **audit**: alert
         # 
         # This parameter is required.
         self.defence_mode = defence_mode
-        # The full path of the directory that you want to protect.
+        # The protected directory, which is the full path of the directory that you want to protect.
         # 
         # This parameter is required.
         self.dir = dir
-        # The directory that does not require web tamper-proofing protection (excluded directory).
-        # > This parameter is required when the protection pattern **Mode** is set to **blacklist**.
+        # The directory that does not require web tamper-proofing (namely, the excluded directory).
+        # > If you set the defense pattern **Mode** to **blacklist**, you must configure this parameter.
         self.exclusive_dir = exclusive_dir
-        # The file that does not require web tamper-proofing protection (excluded file).
-        # > This parameter is required when the protection pattern **Mode** is set to **blacklist**.
+        # The files that do not require web tamper-proofing (namely, the excluded files).
+        # > If you set the defense pattern **Mode** to **blacklist**, you must configure this parameter.
         self.exclusive_file = exclusive_file
-        # The file types that do not require web tamper-proofing protection (excluded file types). Separate multiple file types with semicolons (;). Valid values:
+        # The file types that do not require web tamper-proofing (namely, the excluded file types). Separate multiple file types with semicolons. Valid values:
         # - php
         # - jsp
         # - asp
@@ -54,17 +55,17 @@ class ModifyWebLockUpdateConfigRequest(DaraModel):
         # - gif
         # - png
         # 
-        # > This parameter is required when the protection pattern **Mode** is set to **blacklist**.
+        # > If you set the defense pattern **Mode** to **blacklist**, you must configure this parameter.
         self.exclusive_file_type = exclusive_file_type
         # The ID of the protected directory configuration that you want to modify.
         # > You can call the [DescribeWebLockConfigList](~~DescribeWebLockConfigList~~) operation to obtain the ID of the protected directory.
         # 
         # This parameter is required.
         self.id = id
-        # The file that requires protection.
-        # > This parameter is required when the protection pattern **Mode** is set to **whitelist**.
+        # The files that require protection.
+        # > If you set the defense pattern **Mode** to **whitelist**, you must configure this parameter.
         self.inclusive_file = inclusive_file
-        # The file types that require web tamper-proofing protection. Separate multiple file types with semicolons (;). Valid values:
+        # The file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:
         # - php
         # - jsp
         # - asp
@@ -80,26 +81,29 @@ class ModifyWebLockUpdateConfigRequest(DaraModel):
         # - gif
         # - png
         # 
-        # > This parameter is required when the protection pattern **Mode** is set to **whitelist**.
+        # > If you set the defense pattern **Mode** to **whitelist**, you must configure this parameter.
         self.inclusive_file_type = inclusive_file_type
         # The language of the request and response. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
-        # The local backup path for securely backing up the protected directory.  
-        # The format of the directory path may differ between Linux servers and Windows servers. Make sure that you enter the correct format. Refer to the following directory formats:
+        # The local backup path used to securely back up the protected directory.  
+        # The format of the protected directory path may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:
         #  - Linux server: /usr/local/aegis/bak
-        #  - Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak.
+        #  - Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak
         # 
         # This parameter is required.
         self.local_backup_dir = local_backup_dir
-        # The protection pattern. Valid values:
-        # - **whitelist**: whitelist mode. Protects only the specified directories and file types.
-        # - **blacklist**: blacklist mode. Protects all subdirectories, file types, and files under the specified directory except those that are excluded.
+        # The defense pattern. Valid values:
+        # - **whitelist**: whitelist mode, which protects the added protected directories and file types.
+        # - **blacklist**: blacklist mode, which protects every non-excluded subdirectory, file type, and specified file under the added protected directory.
         self.mode = mode
-        # The IP address of the access source.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The source IP address.
         self.source_ip = source_ip
-        # The UUID of the server whose protected directory you want to modify.
+        # The UUID of the server for which you want to modify the protected directory.
         # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
         # 
         # This parameter is required.
@@ -146,6 +150,9 @@ class ModifyWebLockUpdateConfigRequest(DaraModel):
         if self.mode is not None:
             result['Mode'] = self.mode
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -188,6 +195,9 @@ class ModifyWebLockUpdateConfigRequest(DaraModel):
 
         if m.get('Mode') is not None:
             self.mode = m.get('Mode')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

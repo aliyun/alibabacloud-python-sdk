@@ -16,28 +16,35 @@ class UpdatePostPaidBindRelRequest(DaraModel):
         client_token: str = None,
         dry_run: bool = None,
         product_code: str = None,
+        resource_directory_account_id: int = None,
         update_if_necessary: bool = None,
     ):
         # Specifies whether to enable automatic binding for newly added assets. Valid values:
-        # - **0**: Disable.
-        # - **1**: Enable.
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.auto_bind = auto_bind
-        # Specifies the protection edition to automatically bind to newly added assets. Valid values:
+        # The edition to automatically bind to newly added assets. Valid values:
         # - **1**: Free Edition 
         # - **3**: Enterprise Edition
         # - **5**: Premium Edition
         # - **6**: Anti-virus Edition    
         # - **7**: Ultimate Edition
         self.auto_bind_version = auto_bind_version
-        # Specifies the action parameters for the binding operation.
+        # The action parameters for binding.
         self.bind_action = bind_action
-        # The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # Specifies whether to perform a dry run on the request. true: performs a dry run and does not perform the actual operation. false: performs the actual operation. Default value: false.
+        # Specifies whether to perform a dry run on the request. Valid values:
+        # - true: performs a dry run only and does not perform the actual operation.
+        # - false: performs the actual operation.
+        # Default value: false.
         self.dry_run = dry_run
-        # Specifies the abbreviated name of the cloud service. Valid values:
+        # The abbreviation of the cloud service. Valid values:
         # - **sas**: Security Center
         self.product_code = product_code
+        # The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # Specifies whether to forcibly upgrade the edition.
         self.update_if_necessary = update_if_necessary
 
@@ -72,6 +79,9 @@ class UpdatePostPaidBindRelRequest(DaraModel):
         if self.product_code is not None:
             result['ProductCode'] = self.product_code
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.update_if_necessary is not None:
             result['UpdateIfNecessary'] = self.update_if_necessary
 
@@ -100,6 +110,9 @@ class UpdatePostPaidBindRelRequest(DaraModel):
         if m.get('ProductCode') is not None:
             self.product_code = m.get('ProductCode')
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('UpdateIfNecessary') is not None:
             self.update_if_necessary = m.get('UpdateIfNecessary')
 
@@ -117,11 +130,11 @@ class UpdatePostPaidBindRelRequestBindAction(DaraModel):
         # - **true**: Yes.
         # - **false**: No.
         self.bind_all = bind_all
-        # Specifies the type of free quota used for the binding action.
+        # The type of free quota used for the binding action.
         self.free_type = free_type
-        # Specifies the list of server UUIDs.
+        # The list of server UUIDs.
         self.uuid_list = uuid_list
-        # Specifies the Security Center protection edition to bind. Valid values:  
+        # The Security Center protection edition to bind. Valid values:  
         # - **1**: Free Edition 
         # - **3**: Enterprise Edition
         # - **5**: Premium Edition

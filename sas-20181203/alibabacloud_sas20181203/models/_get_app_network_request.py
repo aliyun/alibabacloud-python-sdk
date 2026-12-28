@@ -14,16 +14,18 @@ class GetAppNetworkRequest(DaraModel):
     ):
         # The ID of the container cluster to query.
         # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
-        # This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
+        # This parameter is required. If it is not provided, the API returns HTTP 400 with error code -101.
         self.cluster_id = cluster_id
-        # The end timestamp. Unit: milliseconds.
+        # The timestamp of the end time. Unit: milliseconds.
         # 
-        # > Both **StartTime** and **EndTime** are required, and **StartTime** must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+        # > Both **StartTime** and **EndTime** are required. **StartTime** must be earlier than **EndTime**, and the interval between them cannot exceed 7 days. If either parameter is missing or the requirements are not met, the API returns HTTP 400 with error code -101.
         self.end_time = end_time
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The start timestamp. Unit: milliseconds.
+        # The timestamp of the start time. Unit: milliseconds.
         # 
-        # > Both **StartTime** and **EndTime** are required, and **StartTime** must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+        # > Both **StartTime** and **EndTime** are required. **StartTime** must be earlier than **EndTime**, and the interval between them cannot exceed 7 days. If either parameter is missing or the requirements are not met, the API returns HTTP 400 with error code -101.
         self.start_time = start_time
 
     def validate(self):

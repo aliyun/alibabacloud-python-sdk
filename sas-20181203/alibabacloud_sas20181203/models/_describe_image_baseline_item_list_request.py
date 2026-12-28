@@ -24,26 +24,28 @@ class DescribeImageBaselineItemListRequest(DaraModel):
         self.baseline_class_key = baseline_class_key
         # The key of the baseline name.
         self.baseline_name_key = baseline_name_key
-        # The page number of the current page in a paged query.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
         # The UUID of the image.
         # 
         # This parameter is required.
         self.image_uuid = image_uuid
-        # The language type for the request and response messages. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
-        # The number of entries per page in a paged query.
+        # The number of entries to return per page in a paging query.
         self.page_size = page_size
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The scan scope collection.
+        # The scan ranges.
         self.scan_range = scan_range
         # The fix status of the baseline risk. Valid values:
         # - **0**: unfixed
         # - **1**: fixed
         # - **2**: pending verification
-        # - **3**: fix failed.
+        # - **3**: fix failed
         self.status = status
         # The list of image UUIDs.
         self.uuids = uuids

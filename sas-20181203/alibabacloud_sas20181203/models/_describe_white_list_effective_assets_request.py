@@ -16,30 +16,28 @@ class DescribeWhiteListEffectiveAssetsRequest(DaraModel):
         source_ip: str = None,
         strategy_id: int = None,
     ):
-        # The page number. Default value: **1**. Pages start from page 1.
+        # The page number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
-        # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # Specifies whether to return the number of **untrusted programs**. Valid values:
-        # 
-        # *   **0**: no
-        # *   **1**: yes
+        # Specifies whether to return the number of unusual behaviors related to **abnormal startup of untrusted programs** on the assets. Valid values:
+        # - **0**: No
+        # - **1**: Yes
         self.need_statistics = need_statistics
-        # The number of entries per page. Maximum value: **1000**. Default value: 20. If you leave this parameter empty, 20 data entries are returned per page.
-        # 
-        # >  We recommend that you do not leave this parameter empty.
+        # The maximum number of entries to return on each page in a paging query. Maximum value: **1000**. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.
+        # > Specify a value for this parameter.
         self.page_size = page_size
-        # The condition that is used to query assets. You can enter an IP address, a public IP address, an private IP address, or an asset name for fuzzy match.
+        # The search condition for assets. You can enter an IP address, public IP address, private IP address, or asset name for fuzzy match.
         self.remark = remark
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+        # The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
         self.source_ip = source_ip
         # The ID of the policy.
-        # 
-        # >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the ID.
+        # > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the value of this parameter.
         self.strategy_id = strategy_id
 
     def validate(self):

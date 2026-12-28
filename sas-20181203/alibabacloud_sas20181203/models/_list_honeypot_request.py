@@ -17,7 +17,7 @@ class ListHoneypotRequest(DaraModel):
         page_size: int = None,
         resource_directory_account_id: int = None,
     ):
-        # The page number of the current page when paging is used.
+        # The page number of the current page in paging queries.
         self.current_page = current_page
         # The honeypot IDs.
         self.honeypot_ids = honeypot_ids
@@ -27,8 +27,10 @@ class ListHoneypotRequest(DaraModel):
         self.node_id = node_id
         # The name of the honeypot management node.
         self.node_name = node_name
-        # The maximum number of entries to return on each page when paging is used.
+        # The maximum number of entries to return on each page in paging queries.
         self.page_size = page_size
+        # The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

@@ -15,32 +15,34 @@ class DescribeAssetsSecurityEventSummaryRequest(DaraModel):
         source_ip: str = None,
     ):
         # The ID of the container cluster to query.
-        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to retrieve this parameter.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
         self.cluster_id = cluster_id
         # The container search field. Valid values:
         # 
-        # - **instanceId**: instance ID of the container instance
-        # - **clusterId**: instance ID of the cluster
-        # - **regionId**: the region of the container
-        # - **clusterName**: the name of the cluster
-        # - **image**: the name of the image
-        # - **imageRepoName**: the name of the image repository
-        # - **imageRepoNamespace**: the namespace of the image repository
-        # - **imageRepoTag**: the tag of the image repository
-        # - **imageDigest**: the digest of the image
-        # - **clusterType**: the type of the cluster
+        # - **instanceId**: the container instance ID
+        # - **clusterId**: the cluster ID
+        # - **regionId**: the container region
+        # - **clusterName**: the cluster name
+        # - **image**: the image name
+        # - **imageRepoName**: the image repository name
+        # - **imageRepoNamespace**: the image repository namespace
+        # - **imageRepoTag**: the image repository tag
+        # - **imageDigest**: the image digest
+        # - **clusterType**: the cluster type
         # - **hostIp**: the public IP address
         # - **pod**: the pod
-        # - **podIp**: the IP address of the pod
-        # - **containerId**: instance ID of the container
+        # - **podIp**: the pod IP address
+        # - **containerId**: the container ID
         # - **vulStatus**: whether the container has vulnerabilities
         # - **alarmStatus**: whether the container has security alerts
         # - **riskStatus**: whether the container has risks
         # - **riskLevel**: the risk level of the container
-        # - **containerScope**: the type of the container
+        # - **containerScope**: the container type
         self.container_field_name = container_field_name
         # The value of the container search field.
         self.container_field_value = container_field_value
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
         # The source IP address.

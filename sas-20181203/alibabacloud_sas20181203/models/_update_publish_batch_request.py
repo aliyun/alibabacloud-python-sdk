@@ -11,12 +11,13 @@ class UpdatePublishBatchRequest(DaraModel):
         batch_name: str = None,
         interval: int = None,
         operation_base: int = None,
+        resource_directory_account_id: int = None,
     ):
-        # The ID of the release batch.
+        # The release batch ID.
         self.batch_id = batch_id
-        # The name of the release batch.
+        # The release batch name.
         self.batch_name = batch_name
-        # The interval between release batches.
+        # The release batch interval.
         self.interval = interval
         # The asset selection dimension. Valid values:
         # 
@@ -24,6 +25,9 @@ class UpdatePublishBatchRequest(DaraModel):
         # - **1**: machine group
         # - **2**: VPC-connected instance ID
         self.operation_base = operation_base
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -45,6 +49,9 @@ class UpdatePublishBatchRequest(DaraModel):
         if self.operation_base is not None:
             result['OperationBase'] = self.operation_base
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -60,6 +67,9 @@ class UpdatePublishBatchRequest(DaraModel):
 
         if m.get('OperationBase') is not None:
             self.operation_base = m.get('OperationBase')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

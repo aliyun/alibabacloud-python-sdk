@@ -16,13 +16,13 @@ class DescribeVulTargetStatisticsResponseBody(DaraModel):
         target_stats: List[main_models.DescribeVulTargetStatisticsResponseBodyTargetStats] = None,
         total_count: int = None,
     ):
-        # The page number of the current page when paging is used in a paged query.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The maximum number of entries per page when paging is used in a paged query.
+        # The maximum number of entries returned per page in a paging query.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The statistics of vulnerability configurations.
+        # The statistical results of the vulnerability configurations.
         self.target_stats = target_stats
         # The total number of entries returned.
         self.total_count = total_count
@@ -89,16 +89,16 @@ class DescribeVulTargetStatisticsResponseBodyTargetStats(DaraModel):
     ):
         # The list of target servers for the assets.
         self.targets = targets
-        # The total number of assets returned.
+        # The total number of queried assets.
         self.total_count = total_count
-        # The number of servers on which the configuration takes effect.
+        # The number of servers to which the configuration applies.
         self.uuid_count = uuid_count
-        # The type of vulnerability to query. Valid values:
+        # The type of the vulnerability to query. Valid values:
         # 
-        # - cve: Linux software vulnerability
-        # - sys: Windows system vulnerability
+        # - cve: Linux vulnerability
+        # - sys: Windows vulnerability
         # - cms: Web-CMS vulnerability
-        # - emg: emergency vulnerability.
+        # - emg: Emergency vulnerability
         self.vul_type = vul_type
 
     def validate(self):
@@ -154,17 +154,17 @@ class DescribeVulTargetStatisticsResponseBodyTargetStatsTargets(DaraModel):
         target: str = None,
         target_type: str = None,
     ):
-        # The type of configuration effect. Valid values:
+        # The configuration application type. Valid values:
         # 
-        # - **add**: The configuration takes effect on the server.
-        # - **del**: The configuration does not take effect on the server.
+        # - **add**: Applies to the server.
+        # - **del**: Does not apply to the server.
         self.flag = flag
-        # The group ID or UUID of the asset on which the configuration takes effect.
+        # The group ID or UUID of the asset to which the configuration applies.
         self.target = target
         # The target type. Valid values:
         # 
-        # - **uuid**: asset.
-        # - **groupId**: server group.
+        # - **uuid**: asset
+        # - **groupId**: server group
         self.target_type = target_type
 
     def validate(self):

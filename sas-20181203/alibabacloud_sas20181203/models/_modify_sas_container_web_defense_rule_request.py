@@ -11,11 +11,15 @@ class ModifySasContainerWebDefenseRuleRequest(DaraModel):
     def __init__(
         self,
         path_conf_dtolist: List[main_models.ModifySasContainerWebDefenseRuleRequestPathConfDTOList] = None,
+        resource_directory_account_id: int = None,
         rule_id: int = None,
         rule_name: str = None,
     ):
-        # The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.
+        # The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns HTTP 400 with error code -101.
         self.path_conf_dtolist = path_conf_dtolist
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The rule ID.
         # 
         # This parameter is required.
@@ -39,6 +43,9 @@ class ModifySasContainerWebDefenseRuleRequest(DaraModel):
             for k1 in self.path_conf_dtolist:
                 result['PathConfDTOList'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_id is not None:
             result['RuleId'] = self.rule_id
 
@@ -54,6 +61,9 @@ class ModifySasContainerWebDefenseRuleRequest(DaraModel):
             for k1 in m.get('PathConfDTOList'):
                 temp_model = main_models.ModifySasContainerWebDefenseRuleRequestPathConfDTOList()
                 self.path_conf_dtolist.append(temp_model.from_map(k1))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleId') is not None:
             self.rule_id = m.get('RuleId')
@@ -96,8 +106,8 @@ class ModifySasContainerWebDefenseRuleRequestPathConfDTOList(DaraModel):
         self.exclude_file_path = exclude_file_path
         # The excluded file type.
         self.exclude_file_type = exclude_file_type
-        # The Defense mode. Valid values:
-        # - **0**: Basic pattern (whitelist). 
+        # The defense mode. Valid values:
+        # - **0**: Basic pattern (whitelist).
         # - **1**: Complex pattern (blacklist).
         # 
         # This parameter is required.
@@ -108,7 +118,7 @@ class ModifySasContainerWebDefenseRuleRequestPathConfDTOList(DaraModel):
         self.include_file_type = include_file_type
         # The path ID.
         self.path_conf_id = path_conf_id
-        # The list of whitelisted processes.
+        # The process whitelist.
         self.process_path_list = process_path_list
 
     def validate(self):

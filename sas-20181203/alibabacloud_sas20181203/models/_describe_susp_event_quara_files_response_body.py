@@ -21,7 +21,7 @@ class DescribeSuspEventQuaraFilesResponseBody(DaraModel):
         self.count = count
         # The current page number of the returned file list.
         self.current_page = current_page
-        # The maximum number of quarantined files returned per page.
+        # The maximum number of quarantined files returned on each page.
         self.page_size = page_size
         # The list of quarantined files.
         self.quara_files = quara_files
@@ -113,15 +113,15 @@ class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles(DaraModel):
         self.event_type = event_type
         # The ID of the quarantined file.
         self.id = id
-        # The instance ID of the asset.
+        # The asset instance ID.
         self.instance_id = instance_id
-        # The name of the server where the quarantined file resides.
+        # The name of the server where the quarantined file is located.
         self.instance_name = instance_name
-        # The public IP address of the server where the quarantined file resides.
+        # The public IP address of the server where the quarantined file is located.
         self.internet_ip = internet_ip
-        # The private IP address of the server where the quarantined file resides.
+        # The private IP address of the server where the quarantined file is located.
         self.intranet_ip = intranet_ip
-        # The public IP address of the server where the quarantined file resides.
+        # The public IP address of the server where the quarantined file is located.
         self.ip = ip
         # The download URL of the quarantined file.
         self.link = link
@@ -135,8 +135,8 @@ class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles(DaraModel):
         # - **quaraFailed**: Quarantine failed.
         # - **quaraDone**: Quarantine succeeded.
         # - **quaraing**: Quarantining.
-        # - **rollbackFailed**: Restore failed.
-        # - **rollbackDone**: Restore succeeded.
+        # - **rollbackFailed**: Restoration failed.
+        # - **rollbackDone**: Restoration succeeded.
         # - **rollbacking**: Restoring.
         self.status = status
         # The unique identifier of the event.

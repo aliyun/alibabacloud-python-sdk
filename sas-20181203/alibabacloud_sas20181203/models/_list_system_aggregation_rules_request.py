@@ -18,20 +18,22 @@ class ListSystemAggregationRulesRequest(DaraModel):
         rule_types: List[int] = None,
         system_type: int = None,
     ):
-        # The ID of the rule aggregation.
+        # The IDs of the rule clusters.
         self.aggregation_ids = aggregation_ids
-        # The page number of the current page for a paging query.
+        # The page number of the current page returned during paging in a paged query.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The maximum number of entries returned per page for a paging query.
+        # The maximum number of entries returned per page during paging in a paged query.
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The rule name.
         self.rule_name = rule_name

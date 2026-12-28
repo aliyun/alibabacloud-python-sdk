@@ -18,15 +18,15 @@ class DescribePropertyScaProcessDetailRequest(DaraModel):
     ):
         # The type of the application process. Default value: **java**. Valid values:
         # 
-        # - **java**: Java process
-        # - **php**: PHP process
+        # - **java**: java process
+        # - **php**: php process
         self.biz_type = biz_type
         # The startup parameter.
         # > Only prefix match is supported. Fuzzy match is not supported.
         self.cmdline = cmdline
         # The page number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # The maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 10. If this parameter is left empty, 10 entries are returned by default.
+        # The maximum number of entries to return on each page during paging in a paged query. Default value: 10. If the PageSize parameter is left empty, 10 entries are returned by default.
         # > Specify a value for this parameter.
         self.page_size = page_size
         # The process ID.
@@ -34,6 +34,8 @@ class DescribePropertyScaProcessDetailRequest(DaraModel):
         self.pid = pid
         # The asset information to query. You can set this parameter to the asset name, public IP address, or private IP address. Fuzzy match is supported.
         self.remark = remark
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The UUID of the server.
         # >- You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.

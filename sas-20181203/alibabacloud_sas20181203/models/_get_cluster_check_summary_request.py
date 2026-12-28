@@ -14,6 +14,8 @@ class GetClusterCheckSummaryRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

@@ -16,7 +16,7 @@ class GetSensitiveDefineRuleConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code returned for the request.
+        # The status code returned by the request.
         self.code = code
         # The details of the returned data.
         self.data = data
@@ -84,7 +84,7 @@ class GetSensitiveDefineRuleConfigResponseBodyData(DaraModel):
         rule_tree: List[main_models.GetSensitiveDefineRuleConfigResponseBodyDataRuleTree] = None,
         selected_count: int = None,
     ):
-        # Specifies whether automatic checking is enabled for new rules. This takes effect only for agentless checks. Valid values:
+        # Specifies whether automatic checks are enabled for new rules. This takes effect only for agentless checks. Valid values:
         # 
         # - **0**: Disabled.
         # 
@@ -216,7 +216,7 @@ class GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList(DaraModel):
         self.rule_key = rule_key
         # The name of the rule.
         self.rule_name = rule_name
-        # Specifies whether the rule is selected. Valid values:
+        # Specifies whether the item is selected. Valid values:
         # - **true**: Selected.
         # - **false**: Not selected.
         self.selected = selected

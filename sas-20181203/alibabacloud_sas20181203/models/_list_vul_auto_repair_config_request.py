@@ -16,19 +16,21 @@ class ListVulAutoRepairConfigRequest(DaraModel):
     ):
         # The alias of the vulnerability.
         self.alias_name = alias_name
-        # The page number of the returned page. Default value: **1**.
+        # The number of the page to return. Default value: **1**, which indicates the first page.
         self.current_page = current_page
         # The language of the request and response. Default value: **zh**. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The settings for the number of automatically fixable vulnerability configurations to return on each page in a paged query. Default value: **10**, which indicates that 10 automatically fixable vulnerability configurations are displayed on each page.
+        # Specifies the number of auto-fixable vulnerability configurations to return per page. Default value: **10**, which indicates that 10 auto-fixable vulnerability configurations are returned per page.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The vulnerability type. Valid values:
         # 
-        # - **cve**: Linux software vulnerability.
-        # - **sys**: Windows system vulnerability.
+        # - **cve**: Linux software vulnerability
+        # - **sys**: Windows system vulnerability
         self.type = type
 
     def validate(self):

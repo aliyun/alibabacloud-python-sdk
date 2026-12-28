@@ -13,9 +13,9 @@ class DescribeWhiteListAssetResponseBody(DaraModel):
         assets: List[main_models.DescribeWhiteListAssetResponseBodyAssets] = None,
         request_id: str = None,
     ):
-        # The information about the servers.
+        # The list of server information.
         self.assets = assets
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -63,12 +63,11 @@ class DescribeWhiteListAssetResponseBodyAssets(DaraModel):
         selected: int = None,
         uuid: str = None,
     ):
-        # Indicates whether the server can be selected. Valid values:
-        # 
-        # *   **0**: no
-        # *   **1**: yes
+        # Specifies whether the server can be selected. Valid values:
+        # - **0**: no
+        # - **1**: yes
         self.allow_selected = allow_selected
-        # The group ID of the server.
+        # The ID of the server group to which the server belongs.
         self.group_id = group_id
         # The ID of the server.
         self.id = id
@@ -76,10 +75,9 @@ class DescribeWhiteListAssetResponseBodyAssets(DaraModel):
         self.machine_ip = machine_ip
         # The name of the server.
         self.machine_name = machine_name
-        # Indicates whether the server is selected. Valid values:
-        # 
-        # *   **0**: no
-        # *   **1**: yes
+        # Specifies whether the server is selected by the policy. Valid values:
+        # - **0**: no
+        # - **1**: yes
         self.selected = selected
         # The UUID of the server.
         self.uuid = uuid

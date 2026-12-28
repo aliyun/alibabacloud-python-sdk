@@ -17,14 +17,16 @@ class JoinWebLockProcessWhiteListRequest(DaraModel):
         # 
         # This parameter is required. If it is not provided, the service returns HTTP 400, error code -101, and the error message "illegal parameter, param is processPath".
         # 
-        # Note: The required flag in the schema is set to false, which does not match the actual behavior. You must provide this parameter when you call the operation.
+        # Note: The required flag in the schema is set to false, which is inconsistent with the actual behavior. You must provide this parameter when you call the operation.
         self.process_paths = process_paths
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The list of server UUIDs to be added to the tamper-proofing process whitelist. Separate multiple UUIDs with commas (,).
+        # The UUIDs of the servers to be added to the tamper-proofing process whitelist. Separate multiple UUIDs with commas (,).
         # 
         # This parameter is required. If it is not provided, the service returns HTTP 400, error code -101, and the error message "illegal parameter, param is uuids".
         # 
-        # Note: The required flag in the schema is set to false, which does not match the actual behavior. You must provide this parameter when you call the operation.
+        # Note: The required flag in the schema is set to false, which is inconsistent with the actual behavior. You must provide this parameter when you call the operation.
         self.uuids = uuids
 
     def validate(self):

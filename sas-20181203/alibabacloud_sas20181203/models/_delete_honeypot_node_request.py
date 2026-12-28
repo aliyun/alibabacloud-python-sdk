@@ -17,10 +17,12 @@ class DeleteHoneypotNodeRequest(DaraModel):
         # - en: English
         self.lang = lang
         # The ID of the management node.
-        # > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
+        # >You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.node_id = node_id
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

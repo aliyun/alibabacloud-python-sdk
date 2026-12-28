@@ -22,6 +22,7 @@ class UpdateFileProtectClientEventRequest(DaraModel):
         operation: str = None,
         proc_path: str = None,
         remark: List[str] = None,
+        resource_directory_account_id: int = None,
         rule_name: str = None,
         select_all: bool = None,
         start_time: int = None,
@@ -30,7 +31,7 @@ class UpdateFileProtectClientEventRequest(DaraModel):
     ):
         # The list of alert notification levels.
         self.alert_levels = alert_levels
-        # The end time. The value is a UNIX timestamp.
+        # The end time.
         self.end_time = end_time
         # The list of excluded event IDs.
         self.exclude_id_list = exclude_id_list
@@ -60,8 +61,11 @@ class UpdateFileProtectClientEventRequest(DaraModel):
         self.proc_path = proc_path
         # The remark.
         # 
-        # This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
+        # This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns an HTTP 500 error with the error code -100.
         self.remark = remark
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The name of the rule.
         self.rule_name = rule_name
         # Specifies whether to select all events.
@@ -70,7 +74,7 @@ class UpdateFileProtectClientEventRequest(DaraModel):
         self.select_all = select_all
         # The start time. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The event status. Valid values:
+        # The status of the event. Valid values:
         # - **0**: Unhandled.
         # - **1**: Handled.
         # - **2**: Whitelisted.
@@ -124,6 +128,9 @@ class UpdateFileProtectClientEventRequest(DaraModel):
 
         if self.remark is not None:
             result['Remark'] = self.remark
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.rule_name is not None:
             result['RuleName'] = self.rule_name
@@ -182,6 +189,9 @@ class UpdateFileProtectClientEventRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleName') is not None:
             self.rule_name = m.get('RuleName')

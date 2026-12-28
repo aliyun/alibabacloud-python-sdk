@@ -10,21 +10,25 @@ class UninstallBackupClientRequest(DaraModel):
     def __init__(
         self,
         policy_version: str = None,
+        resource_directory_account_id: int = None,
         uuid: str = None,
         uuid_list: List[str] = None,
     ):
-        # The version of the protection policy. You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query the version. Valid values:
+        # The version of the mitigation policies. You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query the version. Valid values:
         # 
-        # - **1.0.0**: The version of the protection policy is 1.0.0.
-        # - **2.0.0**: The version of the protection policy is 2.0.0.
+        # - **1.0.0**: The version of the mitigation policies is 1.0.0.
+        # - **2.0.0**: The version of the mitigation policies is 2.0.0.
         # 
         # This parameter is required.
         self.policy_version = policy_version
-        # The UUID of the server from which you want to uninstall the anti-ransomware client.
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The UUID of the server from which to uninstall the anti-ransomware client.
         # 
         # > UuidList.N and UUID cannot both be empty.
         self.uuid = uuid
-        # The list of UUIDs of the servers from which you want to uninstall the anti-ransomware client.
+        # The UUIDs of the servers from which to uninstall the anti-ransomware client.
         # 
         # > UuidList and UUID cannot both be empty.
         self.uuid_list = uuid_list
@@ -40,6 +44,9 @@ class UninstallBackupClientRequest(DaraModel):
         if self.policy_version is not None:
             result['PolicyVersion'] = self.policy_version
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuid is not None:
             result['Uuid'] = self.uuid
 
@@ -52,6 +59,9 @@ class UninstallBackupClientRequest(DaraModel):
         m = m or dict()
         if m.get('PolicyVersion') is not None:
             self.policy_version = m.get('PolicyVersion')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuid') is not None:
             self.uuid = m.get('Uuid')

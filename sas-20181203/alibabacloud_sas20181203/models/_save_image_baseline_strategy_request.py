@@ -10,35 +10,34 @@ class SaveImageBaselineStrategyRequest(DaraModel):
         baseline_item_list: str = None,
         image_vul_clean: int = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
         source: str = None,
         strategy_id: int = None,
         strategy_name: str = None,
     ):
-        # The baseline items.
-        # 
-        # > You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) API to obtain the value of this parameter.
+        # The list of baseline sub-items.
+        # >You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.baseline_item_list = baseline_item_list
-        # The baseline risk retention period, in days.
+        # The retention period of baseline risks. Unit: days.
         self.image_vul_clean = image_vul_clean
-        # The language of the request and response. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese.
-        # 
         # - **en**: English.
         self.lang = lang
-        # The data source. If you do not specify this parameter, the operation queries image baseline strategies by default. Valid values:
-        # 
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The data source. If this parameter is left empty, image baseline policies are queried by default. Valid values:
         # - **default**: image
-        # 
         # - **agentless**: agentless
         self.source = source
-        # The ID of the baseline check strategy.
-        # 
-        # > You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) API to obtain the value of this parameter.
+        # The ID of the baseline check policy.
+        # >You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) operation to obtain this parameter.
         self.strategy_id = strategy_id
-        # The name of the baseline check strategy.
+        # The name of the baseline check policy.
         self.strategy_name = strategy_name
 
     def validate(self):
@@ -57,6 +56,9 @@ class SaveImageBaselineStrategyRequest(DaraModel):
 
         if self.lang is not None:
             result['Lang'] = self.lang
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.source is not None:
             result['Source'] = self.source
@@ -79,6 +81,9 @@ class SaveImageBaselineStrategyRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

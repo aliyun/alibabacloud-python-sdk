@@ -19,6 +19,7 @@ class UpdateFileProtectRemarkRequest(DaraModel):
         intranet_ip: str = None,
         operation: str = None,
         remark: List[str] = None,
+        resource_directory_account_id: int = None,
         rule_name: str = None,
         select_all_across_pages: bool = None,
         start_time: int = None,
@@ -42,15 +43,18 @@ class UpdateFileProtectRemarkRequest(DaraModel):
         self.intranet_ip = intranet_ip
         # The type of operation performed on the file. Valid values:
         # 
-        # - **DELETE**: Delete the file.
-        # - **WRITE**: Write to the file.
-        # - **READ**: Read the file.
-        # - **RENAME**: Rename the file.
-        # - **CHOWN**: Change the file owner and file group.
+        # - **DELETE**: File deletion.
+        # - **WRITE**: File write.
+        # - **READ**: File read.
+        # - **RENAME**: File rename.
+        # - **CHOWN**: File owner and group change.
         self.operation = operation
         # The remarks.
         self.remark = remark
-        # The rule name.
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The name of the rule.
         self.rule_name = rule_name
         # Specifies whether to select all items across pages. Valid values:
         # - **true**: Yes.
@@ -99,6 +103,9 @@ class UpdateFileProtectRemarkRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_name is not None:
             result['RuleName'] = self.rule_name
 
@@ -144,6 +151,9 @@ class UpdateFileProtectRemarkRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleName') is not None:
             self.rule_name = m.get('RuleName')

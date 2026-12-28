@@ -79,32 +79,32 @@ class DescribeWebLockConfigListResponseBodyConfigList(DaraModel):
         # The protection pattern. Valid values:
         # 
         # - **block**: Block
-        # - **audit**: Alert
+        # - **audit**: Alerting
         self.defence_mode = defence_mode
         # The web tamper-proofing protected directory.
         self.dir = dir
-        # The directories excluded from tamper-proofing protection.
-        # > This parameter is returned when the protection pattern **Mode** is set to **blacklist**.
+        # The directories excluded from web tamper-proofing.
+        # > This parameter is returned only when the protection pattern **Mode** is set to **blacklist**.
         self.exclusive_dir = exclusive_dir
-        # The files excluded from tamper-proofing protection.
-        # > This parameter is returned when the protection pattern **Mode** is set to **blacklist**.
+        # The files excluded from web tamper-proofing.
+        # > This parameter is returned only when the protection pattern **Mode** is set to **blacklist**.
         self.exclusive_file = exclusive_file
-        # The file types excluded from tamper-proofing protection.
-        # > This parameter is returned when the protection pattern **Mode** is set to **blacklist**.
+        # The file types excluded from web tamper-proofing.
+        # > This parameter is returned only when the protection pattern **Mode** is set to **blacklist**.
         self.exclusive_file_type = exclusive_file_type
         # The ID of the protected directory configuration.
         self.id = id
-        # The files protected by tamper-proofing.
-        # > This parameter is returned when the protection pattern **Mode** is set to **whitelist**.
+        # The files protected by web tamper-proofing.
+        # > This parameter is returned only when the protection pattern **Mode** is set to **whitelist**.
         self.inclusive_file = inclusive_file
-        # The file types protected by tamper-proofing.
-        # > This parameter is returned when the protection pattern **Mode** is set to **whitelist**.
+        # The file types protected by web tamper-proofing.
+        # > This parameter is returned only when the protection pattern **Mode** is set to **whitelist**.
         self.inclusive_file_type = inclusive_file_type
         # The local backup path used to securely back up the protected directory.
         self.local_backup_dir = local_backup_dir
         # The web tamper-proofing protection pattern. Valid values:
-        # - **whitelist**: Whitelist mode. Protects the added protected directories and file types.
-        # - **blacklist**: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
+        # - **whitelist**: whitelist mode. Protects the added protected directories and file types.
+        # - **blacklist**: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directories.
         self.mode = mode
         # The UUID of the server protected by web tamper-proofing.
         self.uuid = uuid

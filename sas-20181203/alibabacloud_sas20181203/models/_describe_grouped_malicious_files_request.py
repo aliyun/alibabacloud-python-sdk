@@ -27,14 +27,13 @@ class DescribeGroupedMaliciousFilesRequest(DaraModel):
         resource_directory_account_id: int = None,
         scan_range: List[str] = None,
     ):
-        # The ID of the cluster to which the server whose abnormal events you want to query belongs.
+        # The cluster ID of the server for which you want to query exception events.
         self.cluster_id = cluster_id
-        # The page number of the page to return. Pages start from page **1**. Default value: **1**.
+        # The page number of the returned page. Pages start from **1**. Default value: **1**.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The name of the malicious file to query.
-        # > Fuzzy search is supported.
+        # The name of the malicious file to query. Fuzzy match is supported.
         self.fuzzy_malicious_name = fuzzy_malicious_name
         # The digest of the image.
         self.image_digest = image_digest
@@ -46,28 +45,24 @@ class DescribeGroupedMaliciousFilesRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The severity levels of the malicious samples in images to query. You can specify multiple values separated by commas (,). Valid values:
+        # The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:
         # - **serious**: Urgent
         # - **suspicious**: Suspicious
         # - **remind**: Reminder
         self.levels = levels
-        # The MD5 hash of the malicious file.
+        # The MD5 hash value of the malicious file.
         self.malicious_md_5 = malicious_md_5
-        # The maximum number of entries to return on each page during paging in a paged query. Default value: **20**.
+        # The maximum number of entries to return on each page. Default value: **20**.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The ID of the image repository.
-        # > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the repository ID from the **RepoId** response parameter.
+        # The ID of the image repository. You can obtain the repository ID by calling the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry and using the value of the **RepoId** response parameter.
         self.repo_id = repo_id
-        # The ID of the Container Registry instance.
-        # > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the instance ID from the **InstanceId** response parameter.
+        # The ID of the Container Registry instance. You can obtain the instance ID by calling the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry and using the value of the **InstanceId** response parameter.
         self.repo_instance_id = repo_instance_id
-        # The name of the image repository.
-        # > Fuzzy search is supported.
+        # The name of the image repository. Fuzzy match is supported.
         self.repo_name = repo_name
-        # The name of the namespace to which the image repository belongs.
-        # > Fuzzy search is supported.
+        # The name of the namespace for the image repository. Fuzzy match is supported.
         self.repo_namespace = repo_namespace
         # The region ID of the image repository. Valid values:
         # - **cn-beijing**: China (Beijing)
@@ -83,8 +78,9 @@ class DescribeGroupedMaliciousFilesRequest(DaraModel):
         # - **eu-central-1**: Germany (Frankfurt)
         # - **eu-west-1**: UK (London)
         self.repo_region_id = repo_region_id
+        # The ID of the member account in the resource directory (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The scan scopes.
+        # The scan ranges.
         self.scan_range = scan_range
 
     def validate(self):

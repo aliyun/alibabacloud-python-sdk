@@ -35,9 +35,9 @@ class DescribeImageListWithBaselineNameRequest(DaraModel):
         # The ID of the container cluster to query.
         # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
         self.cluster_id = cluster_id
-        # The name of the cluster.
+        # The cluster name.
         self.cluster_name = cluster_name
-        # The ID of the container.
+        # The container ID.
         self.container_id = container_id
         # The query condition for the baseline.
         self.criteria = criteria
@@ -48,7 +48,7 @@ class DescribeImageListWithBaselineNameRequest(DaraModel):
         self.criteria_type = criteria_type
         # The page number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # The name of the container image.
+        # The container image name.
         self.image = image
         # The SHA-256 value of the image digest.
         self.image_digest = image_digest
@@ -59,7 +59,7 @@ class DescribeImageListWithBaselineNameRequest(DaraModel):
         self.lang = lang
         # The namespace.
         self.namespace = namespace
-        # The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page for paging.
+        # The number of details of image baseline check results to display on each page when you configure the Settings for paging in a paged query. Default value: **10**, which indicates that 10 details of image baseline check results are displayed on each page.
         self.page_size = page_size
         # The pod.
         self.pod = pod
@@ -69,8 +69,10 @@ class DescribeImageListWithBaselineNameRequest(DaraModel):
         self.repo_name = repo_name
         # The namespace of the image repository.
         self.repo_namespace = repo_namespace
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The scan scopes.
+        # The scan ranges.
         self.scan_range = scan_range
 
     def validate(self):

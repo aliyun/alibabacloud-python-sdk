@@ -14,16 +14,19 @@ class DescribeSyncAssetTaskListRequest(DaraModel):
         start_time: int = None,
         task_name: str = None,
     ):
-        # Specifies the page number of the page to return. Default value: 1.
+        # Specifies the page number of the returned page. Default value: 1.
         self.current_page = current_page
-        # The end timestamp of the IDC scan task to query, in milliseconds.
+        # The end timestamp of the IDC scan task to query. Unit: milliseconds.
         self.end_time = end_time
-        # Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.
+        # Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+        # > Specify a value for PageSize.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The start timestamp of the IDC scan task to query, in milliseconds.
+        # The start timestamp of the IDC scan task to query. Unit: milliseconds.
         self.start_time = start_time
-        # The name of the task.
+        # The task name.
         self.task_name = task_name
 
     def validate(self):

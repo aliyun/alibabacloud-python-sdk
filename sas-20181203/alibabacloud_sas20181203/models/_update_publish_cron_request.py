@@ -12,6 +12,7 @@ class UpdatePublishCronRequest(DaraModel):
         cron_time: int = None,
         cron_type: str = None,
         duration: int = None,
+        resource_directory_account_id: int = None,
     ):
         # The cron expression for the upgrade start time.
         # 
@@ -36,6 +37,9 @@ class UpdatePublishCronRequest(DaraModel):
         # 
         # This parameter is required.
         self.duration = duration
+        # The ID of the member account in the resource folder. This is an Alibaba Cloud account.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -60,6 +64,9 @@ class UpdatePublishCronRequest(DaraModel):
         if self.duration is not None:
             result['Duration'] = self.duration
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -78,6 +85,9 @@ class UpdatePublishCronRequest(DaraModel):
 
         if m.get('Duration') is not None:
             self.duration = m.get('Duration')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

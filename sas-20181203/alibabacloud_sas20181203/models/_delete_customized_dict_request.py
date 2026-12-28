@@ -10,6 +10,8 @@ class DeleteCustomizedDictRequest(DaraModel):
         resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
+        # The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip

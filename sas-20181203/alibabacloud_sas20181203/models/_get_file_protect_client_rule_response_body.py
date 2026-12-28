@@ -64,40 +64,45 @@ class GetFileProtectClientRuleResponseBodyData(DaraModel):
     ):
         # The alert notification level. Valid values:
         # 
-        # - 0: no alert
-        # - 1: reminder
-        # - 2: suspicious
-        # - 3: high-risk
+        # - 0: No alert.
+        # 
+        # - 1: Notice.
+        # 
+        # - 2: Suspicious.
+        # 
+        # - 3: High risk.
         self.alert_level = alert_level
         # The list of excluded users.
         self.exclude_users = exclude_users
-        # The operations performed on files.
+        # The operations performed on the file.
         self.file_ops = file_ops
         # The monitored file paths. Wildcards are supported.
         self.file_paths = file_paths
-        # The protected file types.
+        # The types of protected files.
         self.file_types = file_types
         # The rule ID.
         self.id = id
         # The operating system type. Valid values:
         # 
-        # - **windows**: Windows
-        # - **linux**: Linux
+        # - **windows**: Windows.
+        # - **linux**: Linux.
         self.platform = platform
         # The process paths. Wildcards are supported.
         self.proc_paths = proc_paths
-        # The behavior of the rule on the client. Valid values:
+        # The action of the rule on the client. Valid values:
         # 
-        # - monitor: alert
-        # - block: block
-        # - pass: allow
+        # - monitor: Alert.
+        # 
+        # - block: Block.
+        # 
+        # - pass: Allow.
         self.rule_action = rule_action
         # The rule name.
         self.rule_name = rule_name
         # The rule status. Valid values:
         # 
-        # - **0**: disabled
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.status = status
         # The ID of the switch associated with the rule.
         self.switch_id = switch_id

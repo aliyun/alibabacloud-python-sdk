@@ -10,10 +10,12 @@ class GetSasContainerWebDefenseRuleRequest(DaraModel):
         resource_directory_account_id: int = None,
         rule_id: int = None,
     ):
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The rule ID.
-        # > You can call the [ListSasContainerWebDefenseRule](~~ListSasContainerWebDefenseRule~~) operation to obtain this parameter.
-        # This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
+        # > You can call the [ListSasContainerWebDefenseRule](~~ListSasContainerWebDefenseRule~~) operation to obtain the value of this parameter.
+        # This parameter is required. If you do not specify this parameter, the API returns HTTP 400 and the error code -101.
         self.rule_id = rule_id
 
     def validate(self):

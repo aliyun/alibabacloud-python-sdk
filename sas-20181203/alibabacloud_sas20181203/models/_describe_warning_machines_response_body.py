@@ -17,17 +17,17 @@ class DescribeWarningMachinesResponseBody(DaraModel):
         total_count: int = None,
         warning_machines: List[main_models.DescribeWarningMachinesResponseBodyWarningMachines] = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of server entries returned on the current page in a paging query.
         self.count = count
-        # The page number of the returned page.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The number of entries returned per page. Default value: **10**.
+        # The number of server entries returned per page in a paging query. Default value: **10**, which indicates that 10 server entries are returned per page.
         self.page_size = page_size
-        # The ID of the request, which is used to locate and troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of returned server entries.
         self.total_count = total_count
-        # The information about the servers.
+        # The details of the servers.
         self.warning_machines = warning_machines
 
     def validate(self):
@@ -110,59 +110,61 @@ class DescribeWarningMachinesResponseBodyWarningMachines(DaraModel):
         status: int = None,
         uuid: str = None,
     ):
-        # The type of cloud product assets.
-        # > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the types of cloud product assets.
+        # The type of the cloud service asset.
+        # 
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
         self.asset_type = asset_type
-        # The edition of Security Center that is authorized to protect the asset. Valid values:
+        # The authorization version of the asset. Valid values:
         # 
-        # *   **1**: Basic edition
-        # *   **6**: Anti-virus edition
-        # *   **5**: Advanced edition
-        # *   **3**: Enterprise edition
-        # *   **7**: Ultimate edition
-        # *   **10**: Value-added Plan edition
+        # - **1**: Free Edition
+        # - **6**: Anti-virus Edition
+        # - **5**: Advanced Edition
+        # - **3**: Enterprise Edition
+        # - **7**: Ultimate Edition
+        # - **10**: Value-added Service Edition
         self.auth_version = auth_version
-        # Indicates whether Security Center is authorized to protect the asset. Valid values:
+        # Specifies whether the asset is bound to an authorization. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: The asset is bound to an authorization.
+        # - **false**: The asset is not bound to an authorization.
         self.bind = bind
         # The container ID.
         self.container_id = container_id
-        # The name of the container.
+        # The container name.
         self.container_name = container_name
-        # The number of **high-risk** items on the server.
+        # The number of **high-risk** check items on the server.
         self.high_warning_count = high_warning_count
-        # The server ID.
+        # The instance ID of the server.
         self.instance_id = instance_id
-        # The name of the server.
+        # The name of the server instance.
         self.instance_name = instance_name
         # The public IP address of the server.
         self.internet_ip = internet_ip
         # The private IP address of the server.
         self.intranet_ip = intranet_ip
-        # The number of **low-risk** items on the server.
+        # The number of **low-risk** check items on the server.
         self.low_warning_count = low_warning_count
-        # The number of **medium-risk** items on the server.
+        # The number of **medium-risk** check items on the server.
         self.medium_warning_count = medium_warning_count
-        # Indicates whether the agent is online. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Specifies whether the client is online. Valid values:
+        # - **true**: Online.
+        # - **false**: Offline.
         self.online = online
-        # The number of the check items that passed the baseline check on the server.
+        # The number of check items that the server passed.
         self.pass_count = pass_count
-        # Indicates whether a port on the server is accessible over the Internet. Valid values:
+        # Specifies whether the server has ports exposed to the Internet. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: The server has ports exposed to the Internet.
+        # 
+        # - **false**: The server does not have ports exposed to the Internet.
         self.port_open = port_open
-        # The ID of the region in which the server is deployed.
+        # The region ID of the server.
         self.region_id = region_id
-        # The verification status of the risk item after the risk item is fixed. Valid values:
+        # The verification status of the risk item after the baseline check risk item is fixed. Valid values:
         # 
-        # *   **1**: complete
-        # *   **2**: verifying
+        # - **1**: Completed 
+        # 
+        # - **2**: Verifying
         self.status = status
         # The UUID of the server on which the baseline check is performed.
         self.uuid = uuid

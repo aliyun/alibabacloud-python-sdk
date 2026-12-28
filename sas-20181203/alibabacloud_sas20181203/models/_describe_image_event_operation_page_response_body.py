@@ -22,12 +22,12 @@ class DescribeImageEventOperationPageResponseBody(DaraModel):
         self.data = data
         # The message returned.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the API call was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - **true**: The API call was successful.
-        # - **false**: The API call failed.
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):
@@ -84,7 +84,7 @@ class DescribeImageEventOperationPageResponseBodyData(DaraModel):
     ):
         # The list of alert handling rules.
         self.list = list
-        # The paged query parameters.
+        # The query parameter for paging in a paged query.
         self.page_info = page_info
 
     def validate(self):
@@ -131,9 +131,9 @@ class DescribeImageEventOperationPageResponseBodyDataPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of the page to return in a paged query.
+        # The page number of the current page in a paged query with paging.
         self.current_page = current_page
-        # The maximum number of entries to return on each page in a paged query.
+        # The maximum number of entries to return on each page in a paged query with paging.
         self.page_size = page_size
         # The total number of entries returned.
         self.total_count = total_count
@@ -183,32 +183,32 @@ class DescribeImageEventOperationPageResponseBodyDataList(DaraModel):
         scenarios: str = None,
         source: str = None,
     ):
-        # The rule conditions in JSON format. Valid keys:
-        # - **condition**: the matching condition.
-        # - **type**: the matching type.
-        # - **value**: the matching value.
+        # The rule conditions. The value is in JSON format. Valid keys:
+        # - **condition**: The matching condition.
+        # - **type**: The matching type.
+        # - **value**: The matching value.
         self.conditions = conditions
-        # The keyword of the alert metric.
+        # The keyword of the alert item.
         self.event_key = event_key
-        # The name of the alert metric.
+        # The name of the alert item.
         self.event_name = event_name
-        # The alerting type. Valid values:
-        # - **sensitiveFile**: sensitive file tampering.
+        # The alerting Alarm Metric. Valid values:
+        # - **sensitiveFile**: Sensitive files.
         self.event_type = event_type
         # The primary key of the alert handling rule.
         self.id = id
         # The remarks.
         self.note = note
         # The operation code. Valid values:
-        # - **whitelist**: whitelist.
+        # - **whitelist**: Whitelist.
         self.operation_code = operation_code
-        # The rule scope in JSON format. Valid keys:
-        # - **type**: the scope type.
-        # - **value**: the scope value.
+        # The rule scope. The value is in JSON format. Valid keys:
+        # - **type**: The scope type.
+        # - **value**: The scope value.
         self.scenarios = scenarios
         # The source of the alert handling rule. Valid values:
-        # - **default**: image
-        # - **agentless**: agentless.
+        # - **default**: Image.
+        # - **agentless**: Agentless.
         self.source = source
 
     def validate(self):

@@ -19,8 +19,10 @@ class DescribeWebLockConfigListRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member account in the resource directory, which is an Alibaba Cloud account.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
         # The UUID of the server whose protection settings you want to query.
         # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.

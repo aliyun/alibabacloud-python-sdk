@@ -18,14 +18,13 @@ class ModifyCycleTaskRequest(DaraModel):
         task_name: str = None,
         task_type: str = None,
     ):
-        # The ID of the configuration.
-        # >Call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to obtain this parameter.
+        # The ID of the configuration. You can call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to query the value of this parameter.
         # 
         # This parameter is required.
         self.config_id = config_id
         # Specifies whether to enable the task. Valid values:
-        # - **1**: enabled.
-        # - **0**: disabled.
+        # - **1**: enabled
+        # - **0**: disabled
         self.enable = enable
         # The first execution time.
         self.first_date_str = first_date_str
@@ -34,22 +33,22 @@ class ModifyCycleTaskRequest(DaraModel):
         # The extended information field.
         self.param = param
         # The unit of the scan cycle. Valid values:
-        # - **day**: day.
-        # - **hour**: hour.
+        # - **day**: day
+        # - **hour**: hour
         self.period_unit = period_unit
-        # The task end time, in hours.
+        # The end time of the task, in hours.
         self.target_end_time = target_end_time
-        # The task start time, in hours.
+        # The start time of the task, in hours.
         self.target_start_time = target_start_time
-        # The node name. Valid values:
-        # - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
-        # - **IMAGE_SCAN**: image scan.
-        # - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
+        # The name of the node. Valid values:
+        # - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning
+        # - **IMAGE_SCAN**: image scanning
+        # - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning
         self.task_name = task_name
-        # The node type. Valid values:
-        # - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
-        # - **IMAGE_SCAN**: image scan.
-        # - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
+        # The type of the node. Valid values:
+        # - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning
+        # - **IMAGE_SCAN**: image scanning
+        # - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning
         self.task_type = task_type
 
     def validate(self):

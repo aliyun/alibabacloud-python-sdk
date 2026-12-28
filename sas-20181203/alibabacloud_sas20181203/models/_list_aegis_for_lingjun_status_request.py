@@ -12,10 +12,9 @@ class ListAegisForLingjunStatusRequest(DaraModel):
         resource_directory_account_id: int = None,
         uuids: List[str] = None,
     ):
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The list of UUIDs that uniquely identify Lingjun bare metal instances.
-        # 
-        # This parameter is required. If this parameter is not provided, the service returns an HTTP 400 fault with the error message "illegal parameter, param is uuids".
+        # The list of universally unique identifiers (UUIDs) of Lingjun bare metal instances. This parameter is required. If this parameter is not specified, the service returns HTTP 400 with the error message: illegal parameter, param is uuids.
         self.uuids = uuids
 
     def validate(self):

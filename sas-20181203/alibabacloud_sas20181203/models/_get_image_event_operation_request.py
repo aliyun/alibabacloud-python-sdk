@@ -17,6 +17,8 @@ class GetImageEventOperationRequest(DaraModel):
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

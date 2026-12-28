@@ -77,19 +77,19 @@ class DescribeSyncAssetTaskListResponseBodyTaskRecords(DaraModel):
         task_status: str = None,
         task_type: str = None,
     ):
-        # The number of assets discovered by the task.
+        # The number of assets discovered by this task.
         self.asset_count = asset_count
         # The scanned CIDR blocks. Multiple values are separated by commas (,).
         self.ip_segments = ip_segments
         # The progress percentage.
         self.process_rate = process_rate
-        # The ID of the root task.
+        # The root task ID.
         self.root_task_id = root_task_id
         # The actual end timestamp of the task.
         self.task_end_time = task_end_time
-        # The name of the task.
+        # The task name.
         self.task_name = task_name
-        # The actual start timestamp of the task, in milliseconds.
+        # The actual start timestamp of the task. Unit: milliseconds.
         self.task_start_time = task_start_time
         # The status of the IDC probe scan task. Valid values:
         # - **INIT**: pending
@@ -99,7 +99,7 @@ class DescribeSyncAssetTaskListResponseBodyTaskRecords(DaraModel):
         # - **FAIL**: failed
         # - **TIMEOUT**: timed out
         self.task_status = task_status
-        # The type of the task. The value is fixed as **IDC_PROBE_SCAN**, which indicates an IDC scan task.
+        # The task type. The value is fixed as **IDC_PROBE_SCAN**, which indicates an IDC scan task.
         self.task_type = task_type
 
     def validate(self):
@@ -178,11 +178,11 @@ class DescribeSyncAssetTaskListResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of IDC scan tasks on the current page.
+        # The number of IDC scan tasks displayed on the current page.
         self.count = count
-        # The current page number during paging in a paged query.
+        # The current page number during paging for a paged query.
         self.current_page = current_page
-        # The number of IDC scan nodes returned per page in a paged query. Default value: 20, which indicates that 20 configurations for automatically fixable vulnerabilities are displayed on each page during paging.
+        # The number of IDC scan nodes returned per page during paging for a paged query. Default value: 20, which indicates that 20 auto-fixable vulnerability configurations are displayed on each page.
         self.page_size = page_size
         # The total number of IDC scan tasks returned.
         self.total_count = total_count

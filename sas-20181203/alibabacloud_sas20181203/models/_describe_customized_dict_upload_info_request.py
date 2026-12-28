@@ -10,8 +10,10 @@ class DescribeCustomizedDictUploadInfoRequest(DaraModel):
         resource_directory_account_id: int = None,
         source_ip: str = None,
     ):
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The source IP address.
+        # The IP address of the access source.
         self.source_ip = source_ip
 
     def validate(self):

@@ -9,16 +9,20 @@ class ReceiveFunctionTrialRewardByAliUidRequest(DaraModel):
         self,
         function_name: str = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The name of the trial feature. Valid values:
-        # - **trail_honeypot_reward**: Cloud honeypot.
-        # - **trail_file_detect_api_reward**: Malicious file detection SDK.
+        # - **trail_honeypot_reward**: cloud honeypot
+        # - **trail_file_detect_api_reward**: malicious file detection SDK
         self.function_name = function_name
-        # The language of the request and response messages. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -34,6 +38,9 @@ class ReceiveFunctionTrialRewardByAliUidRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -43,6 +50,9 @@ class ReceiveFunctionTrialRewardByAliUidRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

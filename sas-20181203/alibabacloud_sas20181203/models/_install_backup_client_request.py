@@ -14,20 +14,22 @@ class InstallBackupClientRequest(DaraModel):
         uuid: str = None,
         uuid_list: List[str] = None,
     ):
-        # The version of the mitigation policies. Valid values:
+        # The version of the protection policy. Valid values:
         # 
-        # - **1.0.0**: Version 1.0.0.
-        # - **2.0.0**: Version 2.0.0.
+        # - **1.0.0**: Protection policy version 1.0.0.
+        # - **2.0.0**: Protection policy version 2.0.0.
         # 
         # This parameter is required.
         self.policy_version = policy_version
+        # The ID of the member account in the resource folder (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The UUID of the server on which to install the anti-ransomware client.
+        # The UUID of the server on which you want to install the anti-ransomware client.
         # 
         # > > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this value. UuidList and Uuid cannot both be empty.
         self.uuid = uuid
-        # The UUIDs of the servers to be protected.
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+        # The list of UUIDs of the servers that require protection.
+        # > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         self.uuid_list = uuid_list
 
     def validate(self):

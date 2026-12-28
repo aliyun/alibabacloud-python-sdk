@@ -18,22 +18,22 @@ class ListClusterInterceptionConfigRequest(DaraModel):
         resource_directory_account_id: int = None,
     ):
         # The status of the container firewall for the cluster. Valid values:
-        # - **-1**: unknown
-        # - **0**: abnormal
-        # - **1**: normal
-        # - **2**: normal and pending confirmation
+        # - **-1**: Unknown.
+        # - **0**: Abnormal.
+        # - **1**: Normal.
+        # - **2**: Normal and pending confirmation.
         self.cluster_cnnfstatus = cluster_cnnfstatus
-        # The ID of the container cluster.
-        # > You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to query the value of this parameter.
+        # The ID of the container cluster. You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to obtain the value of this parameter.
         self.cluster_id = cluster_id
         # The name of the cluster.
         self.cluster_name = cluster_name
-        # The number of the page to return. Default value: 1.
+        # The page number of the page to return. Default value: 1.
         self.current_page = current_page
-        # The cluster types to exclude.
+        # The list of excluded cluster types.
         self.exclude_cluster_types = exclude_cluster_types
-        # The maximum number of entries to return per page during paging in a paged query. Default value: 20.
+        # The maximum number of entries to return on each page during paging for a paged query. Default value: 20.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

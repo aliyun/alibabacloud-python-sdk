@@ -24,6 +24,8 @@ class ListSupportAttackPathAssetRequest(DaraModel):
         # The path type.
         # > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
         self.path_type = path_type
+        # The ID of the member accounts of the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The support type. Valid values:
         # - **event**: attack path alert events

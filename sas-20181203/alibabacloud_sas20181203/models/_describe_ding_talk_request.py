@@ -12,10 +12,11 @@ class DescribeDingTalkRequest(DaraModel):
         resource_directory_account_id: int = None,
         rule_action_name: str = None,
     ):
-        # The page number of the current page to display in a paged query.
+        # The page number of the current page during paging.
         self.current_page = current_page
-        # The maximum number of notifications to display per page in a paged query. Default value: **20**, which indicates that up to 20 entries are displayed per page.
+        # The maximum number of notifications displayed per page during paging. Default value: **20**, which indicates that 20 entries are displayed per page.
         self.page_size = page_size
+        # The ID of the member account in the resource directory. This is an Alibaba Cloud account ID. You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The notification name.
         self.rule_action_name = rule_action_name

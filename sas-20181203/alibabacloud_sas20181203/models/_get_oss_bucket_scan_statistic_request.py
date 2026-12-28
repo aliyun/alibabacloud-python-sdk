@@ -15,10 +15,12 @@ class GetOssBucketScanStatisticRequest(DaraModel):
     ):
         # The list of bucket names.
         self.bucket_name_list = bucket_name_list
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The data source. Valid values:
-        # - **API**: API detection.
-        # - **OSS**: OSS detection.
+        # - **API**: API detection
+        # - **OSS**: OSS detection
         self.source = source
 
     def validate(self):

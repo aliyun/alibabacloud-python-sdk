@@ -11,7 +11,7 @@ class GetCanTrySasRequest(DaraModel):
         lang: str = None,
         resource_directory_account_id: int = None,
     ):
-        # Specifies whether the request is initiated from the ECS console. Valid values:
+        # Specifies whether the request is initiated from the Elastic Compute Service (ECS) console. Valid values:
         # - **true**: Yes.
         # - **false**: No.
         self.from_ecs = from_ecs
@@ -21,6 +21,8 @@ class GetCanTrySasRequest(DaraModel):
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
