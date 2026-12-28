@@ -14,14 +14,14 @@ class ListCenInterRegionTrafficQosQueuesResponseBody(DaraModel):
         request_id: str = None,
         traffic_qos_queues: List[main_models.ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues] = None,
     ):
-        # The token that determines the start point of the next query. Valid values:
+        # The token for the next query. Valid values:
         # 
-        # - If **NextToken** is empty, no next query exists.
-        # - If a value is returned for **NextToken**, the value indicates the token that is used for the next query.
+        # - If **NextToken** is empty, no next query is available.
+        # - If **NextToken** returns a value, the value is the token used for the next query.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The queue information of the traffic scheduling policy.
+        # The queues of the traffic scheduling policy.
         self.traffic_qos_queues = traffic_qos_queues
 
     def validate(self):
@@ -81,15 +81,15 @@ class ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues(DaraModel):
     ):
         # The inter-region bandwidth allocated to the current queue when the bandwidth guarantee type is set to absolute value mode.
         # 
-        # For example, a value of **1** indicates that traffic packets matching the current queue can use up to 1 Mbit/s of inter-region bandwidth.
+        # For example, **1** indicates that traffic packets that match the current queue can use at most 1 Mbit/s of the inter-region bandwidth.
         self.bandwidth = bandwidth
         # The DSCP values matched by the current queue.
         self.dscps = dscps
-        # The actual effective bandwidth value of the current queue.
+        # The actual effective bandwidth of the current queue.
         self.effective_bandwidth = effective_bandwidth
-        # The percentage of inter-region bandwidth that the current queue can use when the bandwidth guarantee type is set to percentage mode.
+        # The percentage of the inter-region bandwidth that can be used by the current queue when the bandwidth guarantee type is set to percentage mode.
         # 
-        # For example, a value of **1** indicates that traffic packets matching the current queue can use up to 1% of the inter-region bandwidth.
+        # For example, **1** indicates that traffic packets that match the current queue can use at most 1% of the inter-region bandwidth.
         self.remain_bandwidth_percent = remain_bandwidth_percent
         # The status of the queue. Valid values:
         # 
@@ -107,7 +107,7 @@ class ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues(DaraModel):
         self.traffic_qos_queue_name = traffic_qos_queue_name
         # The ID of the inter-region connection.
         self.transit_router_attachment_id = transit_router_attachment_id
-        # The ID of the transit router instance.
+        # The ID of the transit router instance used for forward routing.
         self.transit_router_id = transit_router_id
 
     def validate(self):

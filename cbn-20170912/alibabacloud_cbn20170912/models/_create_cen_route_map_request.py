@@ -46,9 +46,9 @@ class CreateCenRouteMapRequest(DaraModel):
     ):
         # The match mode of the AS path list. Valid values:
         # 
-        # - **Include**: fuzzy match. A route meets the match condition if the AS path in the match condition overlaps with the AS path of the route. 
+        # - **Include**: fuzzy match. A route is matched if the AS path in the match condition overlaps with the AS path of the evaluated route. 
         # 
-        # - **Complete**: exact match. A route meets the match condition only if the AS path in the match condition is exactly the same as the AS path of the route.
+        # - **Complete**: exact match. A route is matched only if the AS path in the match condition is exactly the same as the AS path of the evaluated route.
         self.as_path_match_mode = as_path_match_mode
         # The Cloud Enterprise Network (CEN) instance ID.
         # 
@@ -62,83 +62,85 @@ class CreateCenRouteMapRequest(DaraModel):
         self.cen_region_id = cen_region_id
         # The match mode of the prefix list. Valid values:
         # 
-        # - **Include**: fuzzy match. A route meets the match condition if the route prefix in the match condition contains the prefix of the route.
+        # - **Include**: fuzzy match. A route is matched if the route prefix in the match condition contains the route prefix of the evaluated route.
         # 
-        #  For example, if the match condition is 10.10.0.0/16, a route with the prefix 10.10.1.0/24 meets the condition.
+        #  For example, a policy with 10.10.0.0/16 can fuzzy match the route 10.10.1.0/24.
         # 
-        # - **Complete**: exact match. A route meets the match condition only if the route prefix in the match condition is exactly the same as the prefix of the route. 
+        # - **Complete**: exact match. A route is matched only if the route prefix in the match condition is exactly the same as the route prefix of the evaluated route. 
         # 
-        #  For example, if the match condition is 10.10.0.0/16, only a route with the prefix 10.10.0.0/16 meets the condition.
+        #  For example, a policy with 10.10.0.0/16 can only exact match the route 10.10.0.0/16.
         self.cidr_match_mode = cidr_match_mode
         # The match mode of the community. Valid values:
         # 
-        # - **Include**: fuzzy match. A route meets the match condition if the community in the match condition overlaps with the community of the route. 
+        # - **Include**: fuzzy match. A route is matched if the community in the match condition overlaps with the community of the evaluated route. 
         # 
-        # - **Complete**: exact match. A route meets the match condition only if the community in the match condition is exactly the same as the community of the route.
+        # - **Complete**: exact match. A route is matched only if the community in the match condition is exactly the same as the community of the evaluated route.
         # 
-        # - **Contain**: contain match. A route meets the match condition only if the community of the route contains all communities specified in the match condition.
+        # - **Contain**: contain match. A route is matched only if the community of the evaluated route contains all communities specified in the match condition.
         self.community_match_mode = community_match_mode
-        # The action mode of the community. Valid values:
+        # The execution mode of the community. Valid values:
         # 
         # - **Additive**: adds a community to the route.
         # 
-        # - **Replace**: replaces the existing community of the route.
+        # - **Replace**: replaces the original community of the route.
         # 
-        # This parameter specifies the action to be performed after a route meets the match conditions.
+        # This parameter specifies the action to perform after a route meets the match conditions.
         self.community_operate_mode = community_operate_mode
-        # The description of the route map. The description must be 1 to 256 characters in length, and cannot start with http:// or https://. The description can be left empty.
+        # The description of the route map.
+        # 
+        # The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.
         self.description = description
         # The list of destination instance types to be matched. The following instance types are supported:
         # 
-        # - **VPC**: VPC instance.
+        # - **VPC**: VPC instances.
         # 
-        # - **VBR**: VBR instance.
+        # - **VBR**: VBR instances.
         # 
-        # - **CCN**: CCN instance.
+        # - **CCN**: CCN instances.
         # 
-        # - **VPN**: IPsec connection.
+        # - **VPN**: IPsec connections.
         # 
-        #     > If an IPsec connection or SSL server is associated with a VPN gateway instance and connected to a transit router instance through the VPC associated with the VPN gateway instance, this parameter does not take effect. This parameter takes effect only when an IPsec connection is directly associated with a transit router instance.
+        #     > If an IPsec connection or SSL server is bound to a VPN gateway instance and connected to a transit router instance through the VPC associated with the VPN gateway instance, this parameter does not take effect. This parameter takes effect only when an IPsec connection is directly bound to a transit router instance.
         # 
         # You can enter multiple instance types.
         # 
-        # > The destination instance type list takes effect only when the application direction of the route map is set to RegionOut and the destination instance types are the types of instances in the local region.
+        # > The destination instance type list takes effect only when the application direction of the route map is outbound from the regional gateway and the destination instance types belong to instances in the local region.
         self.destination_child_instance_types = destination_child_instance_types
-        # The prefix list to be matched.
+        # The prefix list of the routes to be matched.
         # 
-        # The CIDR blocks in the prefix list must be in CIDR format. You can enter up to 64 CIDR blocks.
+        # The IP address ranges in the prefix list use the CIDR format. You can enter up to 64 IP address ranges.
         # 
         # Both IPv4 and IPv6 formats are supported.
         self.destination_cidr_blocks = destination_cidr_blocks
-        # The list of destination instance IDs to be matched. You can enter the IDs of the following types of instances:
+        # The list of destination instance IDs to be matched. You can enter the following types of instance IDs:
         # 
-        # - Virtual Private Cloud (VPC) instance IDs
-        # - Virtual Border Router (VBR) instance IDs
-        # - Cloud Connect Network (CCN) instance IDs
-        # - Smart Access Gateway (SAG) instance IDs
+        # - VPC instance IDs
+        # - VBR instance IDs
+        # - CCN instance IDs
+        # - SAG instance IDs
         # - IPsec connection IDs
         # 
         # You can enter up to 64 instance IDs.
         # 
-        # > The destination instance ID list takes effect only when the application direction of the route map is set to RegionOut and the destination instance IDs are the IDs of instances in the local region.
+        # > The destination instance ID list takes effect only when the application direction of the route map is outbound from the regional gateway and the destination instance IDs belong to instances in the local region.
         self.destination_instance_ids = destination_instance_ids
         # Specifies whether to use the exclude match mode for the destination instance ID list. Valid values:
         # 
-        # - **false** (default): no. A route meets the match condition if the destination instance ID of the route is in **DestinationInstanceIds.N**.
+        # - **false** (default): no. A route is matched if the destination instance ID of the route is in **DestinationInstanceIds.N**.
         # 
-        # - **true**: yes. A route meets the match condition if the destination instance ID of the route is not in **DestinationInstanceIds.N**.
+        # - **true**: yes. A route is matched if the destination instance ID of the route is not in **DestinationInstanceIds.N**.
         self.destination_instance_ids_reverse_match = destination_instance_ids_reverse_match
         # The list of destination region IDs to be matched. You can enter up to 64 region IDs.
         self.destination_region_ids = destination_region_ids
         # The list of destination route table IDs to be matched. You can enter up to 64 route table IDs.
         # 
-        # > The destination route table ID list takes effect only when the application direction of the route map is set to RegionOut and the destination route table IDs are the IDs of route tables of network instances in the local region.
+        # > The destination route table ID list takes effect only when the application direction of the route map is outbound from the regional gateway and the destination route table IDs belong to route tables of network instances in the local region.
         self.destination_route_table_ids = destination_route_table_ids
-        # The action to be performed when a route meets all match conditions. Valid values:
+        # The action to perform when all conditions are met. Valid values:
         # 
-        # - **Permit**: permits the matched route.
+        # - **Permit**: allows the matched routes.
         # 
-        # - **Deny**: denies the matched route.
+        # - **Deny**: denies the matched routes.
         # 
         # This parameter is required.
         self.map_result = map_result
@@ -147,17 +149,17 @@ class CreateCenRouteMapRequest(DaraModel):
         # - **IPv4**: matches only IPv4 routes.
         # - **IPv6**: matches only IPv6 routes.
         # 
-        # If this parameter is left empty, all types of routes are matched.
+        # This parameter can be left empty, which indicates that all types of routes are matched.
         self.match_address_type = match_address_type
-        # The AS path list to be matched.
+        # The AS path list of the routes to be matched.
         # 
         # You can enter up to 64 AS numbers.
         # 
-        # > Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means only AS number lists are supported, and sets and sub-lists are not supported.
+        # > Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means only AS number lists are supported, and sets and sublists are not supported.
         self.match_asns = match_asns
-        # The community set to be matched.
+        # The community set of the routes to be matched.
         # 
-        # Each community must be in the format of n:m, where n and m are integers from **1** to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
+        # Each community is in the format of n:m, where n and m range from **1** to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
         # 
         # You can enter up to 64 communities.
         # 
@@ -165,13 +167,13 @@ class CreateCenRouteMapRequest(DaraModel):
         self.match_community_set = match_community_set
         # Policy priority of the next route map to be associated.
         # 
-        # - You can set this parameter only when **MapResult** is set to **Permit**. Only permitted routes are matched against the next associated route map.
-        # - The next route map to be associated must be applied to the same region and in the same direction as the current route map.
-        # - Policy priority of the next route map to be associated must be lower than that of the current route map.
+        # - You can set this parameter only when **MapResult** is set to **Permit**. Only allowed routes are matched against the next associated route map.
+        # - The next route map to be associated must be in the same region and have the same application direction as the current route map.
+        # - Policy priority of the next associated route map must be lower than that of the current route map.
         self.next_priority = next_priority
-        # The community set to be operated.
+        # The community set to be applied.
         # 
-        # Each community must be in the format of n:m, where n and m are integers from **1** to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
+        # Each community is in the format of n:m, where n and m range from **1** to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
         # 
         # You can enter up to 32 communities.
         # 
@@ -179,57 +181,57 @@ class CreateCenRouteMapRequest(DaraModel):
         self.operate_community_set = operate_community_set
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The priority of the route to be modified.
+        # The new priority of the route.
         # 
         # Valid values: **1** to **100**. The default priority of a route is **50**. A smaller value indicates a higher priority.
         # 
-        # This parameter specifies the action to be performed after a route meets the match conditions.
+        # This parameter specifies the action to perform after a route meets the match conditions.
         self.preference = preference
-        # The AS path to be prepended when the regional gateway receives or performs publish route entry.
+        # The AS path to be prepended when the regional gateway receives or publishes a route entry.
         # 
-        # The requirements for configuring the prepended AS path vary based on the application direction of the policy:
+        # The requirements for configuring the prepended AS path vary based on the application direction of the routing policy:
         # 
-        # - If the application direction is RegionIn, you must configure the source instance ID list and source region in the match conditions, and the source region must be the same as the region where the policy is applied.
+        # - When the application direction is inbound to the regional gateway, you must configure the source instance ID list and source region in the match conditions, and the source region must be the same as the region where the routing policy is applied.
         # 
-        # - If the application direction is RegionOut, you must configure the destination instance ID list in the match conditions.
+        # - When the application direction is outbound from the regional gateway, you must configure the destination instance ID list in the match conditions.
         # 
         # 
-        # This parameter specifies the action to be executed after routing meets the match conditions. You can enter up to 32 AS numbers.
+        # This parameter specifies the action to execute after routing meets the match conditions. You can enter up to 32 AS numbers.
         self.prepend_as_path = prepend_as_path
-        # The policy priority of the route map. Valid values: **1** to **100**. A smaller value indicates a higher priority.
+        # The policy priority. Valid values: **1** to **100**. A smaller value indicates a higher priority.
         # 
-        # > The policy priority of each route map applied to the same region in the same direction must be unique. When the policy is executed, the system matches routing against the conditional statements of the policy with the smallest priority value first. Therefore, specify the policy priority based on the expected match order.
+        # > The priority of each routing policy in the same region and application direction must be unique. When a routing policy is executed, the system matches routing against the conditional statements of the routing policy with the smallest priority value first. Specify the priority based on the expected match order.
         # 
         # This parameter is required.
         self.priority = priority
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The list of route types to be matched. The following route types are supported:
+        # The list of routing types to be matched. The following routing types are supported:
         # 
-        # - **System**: system routing, which is automatically generated by the system.
+        # - **System**: system route, which is automatically generated by the system.
         # 
-        # - **Custom**: custom routing, which is manually added by a user.
+        # - **Custom**: custom route, which is manually added by users.
         # 
-        # - **BGP**: BGP routing, which is propagated through the BGP routable protocol.
+        # - **BGP**: BGP route, which is propagated through the BGP routing protocol.
         # 
-        # You can enter multiple route types.
+        # You can enter multiple routing types.
         self.route_types = route_types
         # The list of source instance types to be matched. The following instance types are supported:
         # 
-        # - **VPC**: VPC instance.
+        # - **VPC**: VPC instances.
         # 
-        # - **VBR**: border router instance.
+        # - **VBR**: Border router instances.
         # 
-        # - **CCN**: CCN instance.
+        # - **CCN**: CCN instances.
         # 
-        # - **VPN**: VPN gateway instance or IPsec connection.
+        # - **VPN**: VPN gateway instances or IPsec connections.
         # 
-        #     - If an IPsec connection or SSL server is attached to a VPN gateway instance, the VPC associated with the VPN gateway instance must be connected to a forward router instance, and the VPN gateway instance must run the BGP dynamic routing routable protocol for this parameter to take effect.
-        #     - If an IPsec connection is directly attached to a forward router instance, this parameter takes effect.
+        #     - If an IPsec connection or SSL server is attached to a VPN gateway instance, the VPC associated with the VPN gateway instance must be connected to a forwarding router instance, and the VPN gateway instance must run the BGP dynamic routing protocol for this parameter to take effect.
+        #     - If an IPsec connection is directly attached to a forwarding router instance, this parameter takes effect.
         # 
         # You can enter multiple instance types.
         self.source_child_instance_types = source_child_instance_types
-        # The list of source instance IDs to be matched. You can enter the IDs of the following types of instances:
+        # The list of source instance IDs to be matched. You can enter the following types of instance IDs:
         # 
         # - Virtual Private Cloud (VPC) instance IDs
         # - Virtual Border Router (VBR) instance IDs
@@ -241,9 +243,9 @@ class CreateCenRouteMapRequest(DaraModel):
         self.source_instance_ids = source_instance_ids
         # Specifies whether to use the exclude match mode for the source instance ID list. Valid values:
         # 
-        # - **false** (default): no. A route meets the match condition if the source instance ID of the route is in **SourceInstanceIds.N**.
+        # - **false** (default): no. A route is matched if the source instance ID of the route is in **SourceInstanceIds.N**.
         # 
-        # - **true**: yes. A route meets the match condition if the source instance ID of the route is not in **SourceInstanceIds.N**.
+        # - **true**: yes. A route is matched if the source instance ID of the route is not in **SourceInstanceIds.N**.
         self.source_instance_ids_reverse_match = source_instance_ids_reverse_match
         # The list of source region IDs to be matched. You can enter up to 64 region IDs.
         # 
@@ -257,9 +259,13 @@ class CreateCenRouteMapRequest(DaraModel):
         self.transit_router_route_table_id = transit_router_route_table_id
         # The application direction of the route map. Valid values:
         # 
-        # - **RegionIn**: the direction in which routes are transmitted to the regional gateway of the CEN instance. For example, routes are advertised from a network instance in a region to the regional gateway in the same region, or routes are advertised from another region to the regional gateway.
+        # - **RegionIn**: the direction in which routes are transmitted to the regional gateway of the CEN instance.
         # 
-        # - **RegionOut**: the direction in which routes are transmitted from the regional gateway of the CEN instance. For example, routes are advertised from the regional gateway to a network instance in the same region, or to a regional gateway in another region.
+        #  For example, routes are advertised from a network instance in the local region to the regional gateway in the local region, or routes from other regions are advertised to the regional gateway in the local region.
+        # 
+        # - **RegionOut**: the direction in which routes are transmitted from the regional gateway of the CEN instance.
+        # 
+        #  For example, routes are advertised from the regional gateway in the local region to a network instance in the local region, or to a regional gateway in another region.
         # 
         # This parameter is required.
         self.transmit_direction = transmit_direction

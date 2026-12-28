@@ -16,16 +16,16 @@ class ListTrafficMarkingPoliciesResponseBody(DaraModel):
         total_count: int = None,
         traffic_marking_policies: List[main_models.ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPolicies] = None,
     ):
-        # The number of entries per page for a paged query.
+        # The number of entries returned on each page.
         self.max_results = max_results
-        # The pagination token.
+        # The pagination token that is used to start the next query.
         # 
-        # - If **NextToken** is empty, no subsequent query exists.
-        # - If **NextToken** is returned, the value indicates the token for the next query.
+        # - If **NextToken** is empty, no next query is available.
+        # - If **NextToken** is returned, the value is the token that is used to start the next query.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
         # The list of traffic marking policies.
         self.traffic_marking_policies = traffic_marking_policies
@@ -106,16 +106,15 @@ class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPolicies(DaraModel):
         self.traffic_marking_policy_id = traffic_marking_policy_id
         # The name of the traffic marking policy.
         self.traffic_marking_policy_name = traffic_marking_policy_name
-        # The status of the traffic marking policy.
-        # 
-        # - **Creating**: The policy is being created.
-        # - **Active**: The policy is active.
-        # - **Modifying**: The policy is being modified.
-        # - **Deleting**: The policy is being deleted.
+        # The status of the traffic marking policy. Valid values:
+        # - **Creating**: The traffic marking policy is being created.
+        # - **Active**: The traffic marking policy is available.
+        # - **Modifying**: The traffic marking policy is being modified.
+        # - **Deleting**: The traffic marking policy is being deleted.
         self.traffic_marking_policy_status = traffic_marking_policy_status
         # The list of traffic classification rules.
         self.traffic_match_rules = traffic_match_rules
-        # The ID of the transit router instance.
+        # The ID of the transit router instance, which is used to forward traffic and handle routing.
         self.transit_router_id = transit_router_id
 
     def validate(self):
@@ -203,21 +202,21 @@ class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRu
         traffic_match_rule_name: str = None,
         traffic_match_rule_status: str = None,
     ):
-        # The address type. Valid values: IPv4, IPv6, or empty.
+        # The address family. Valid values: IPv4, IPv6, or empty.
         self.address_family = address_family
-        # The destination CIDR block of the traffic packet. IPv4 and IPv6 addresses are supported.
+        # The destination CIDR block of the traffic packet. Both IPv4 and IPv6 addresses are supported.
         self.dst_cidr = dst_cidr
         # The destination port range to be matched by the traffic classification rule.
         self.dst_port_range = dst_port_range
         # The DSCP value of the traffic packet.
         # 
-        # >If the **MatchDscp** value is -1, any DSCP value is matched.
+        # > If the value of **MatchDscp** is -1, it indicates that any DSCP value is matched.
         self.match_dscp = match_dscp
         # The protocol type of the traffic packet.
         # 
-        # > The traffic marking policy supports matching multiple protocol types. For details about each protocol type, refer to the relevant documentation.
+        # > A traffic marking policy supports matching multiple protocol types. For details about each protocol type, refer to the relevant documentation.
         self.protocol = protocol
-        # The source CIDR block of the traffic packet. IPv4 and IPv6 addresses are supported.
+        # The source CIDR block of the traffic packet. Both IPv4 and IPv6 addresses are supported.
         self.src_cidr = src_cidr
         # The source port range to be matched by the traffic classification rule.
         self.src_port_range = src_port_range
@@ -227,11 +226,10 @@ class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRu
         self.traffic_match_rule_id = traffic_match_rule_id
         # The name of the traffic classification rule.
         self.traffic_match_rule_name = traffic_match_rule_name
-        # The status of the traffic classification rule.
-        # 
-        # - **Creating**: The rule is being created.
-        # - **Active**: The rule is active.
-        # - **Deleting**: The rule is being deleted.
+        # The status of the traffic classification rule. Valid values:
+        # - **Creating**: The traffic classification rule is being created.
+        # - **Active**: The traffic classification rule is available.
+        # - **Deleting**: The traffic classification rule is being deleted.
         self.traffic_match_rule_status = traffic_match_rule_status
 
     def validate(self):

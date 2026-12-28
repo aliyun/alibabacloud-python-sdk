@@ -21,11 +21,11 @@ class ModifyCenBandwidthPackageAttributeRequest(DaraModel):
         self.cen_bandwidth_package_id = cen_bandwidth_package_id
         # The new description of the bandwidth plan instance.  
         # 
-        # The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.
+        # The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.
         self.description = description
         # The new name of the bandwidth plan instance.
         # 
-        # The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.
+        # The name can be empty or 1 to 128 characters in length. It cannot start with http:// or https://.
         self.name = name
         self.owner_account = owner_account
         self.owner_id = owner_id

@@ -18,7 +18,7 @@ class ListTagResourcesResponseBody(DaraModel):
         # 
         # - If **NextToken** is empty, no next query is required.
         # 
-        # - If **NextToken** has a return value, the value indicates the token for the next query.
+        # - If **NextToken** is returned, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

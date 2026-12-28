@@ -16,17 +16,17 @@ class UpdateRouteMapRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can generate the parameter value on your client to ensure that it is unique among different requests. The client token can contain only ASCII characters.
+        # You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
         self.client_token = client_token
         # The description of the route map.
         # 
         # The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.
         self.description = description
-        # Specifies whether to perform a dry run on the request. Valid values:
-        # - **true**: performs a dry run and does not update the route map. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # - **false** (default): performs a dry run and updates the route map if the request passes the dry run.
+        # Specifies whether to only precheck the request. Valid values:
+        # - **true**: prechecks the request without updating the route map. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the `DryRunOperation` error code.
+        # - **false** (default): sends the request. If the request passes the precheck, the system updates the route map.
         self.dry_run = dry_run
         # The name of the route map.
         # 
@@ -34,7 +34,7 @@ class UpdateRouteMapRequest(DaraModel):
         self.name = name
         # Policy priority of the route map. Valid values: **1** to **100**. A smaller value indicates a higher priority.
         # 
-        # > Policy priority of each route map within an Alibaba Cloud account must be unique. When a route map is executed, the system starts to match route map rules from the route map with the smallest priority value based on policy priority of the route map rules. Therefore, when you specify policy priority of a route map, make sure that policy priority meets the expected matching order.
+        # > Policy priority of each route map within an Alibaba Cloud account must be unique. When a route map is executed, the system starts to match route map rules from the route map with the smallest priority value based on policy priority of the route map rules. Therefore, when you specify policy priority of a route map, make sure that policy priority meets your expected matching order.
         self.priority = priority
         # The ID of the route map.
         # 

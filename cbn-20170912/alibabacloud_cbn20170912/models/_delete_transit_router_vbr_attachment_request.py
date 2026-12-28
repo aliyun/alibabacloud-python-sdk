@@ -18,18 +18,19 @@ class DeleteTransitRouterVbrAttachmentRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+        # You can generate a parameter value on your client to ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may be different for each API request.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is different.
         self.client_token = client_token
-        # Specifies whether to perform a dry run, including permission and instance status verification. Valid values:
+        # Specifies whether to perform a dry run on the request, including permission and instance status checks. Valid values:
         # 
-        # - **false** (default): Sends a normal request. If the request passes the check, the VBR connection is deleted.
-        # - **true**: Sends a check request. Only the verification is performed, and the VBR connection is not deleted. The system checks whether the required parameters are specified and whether the request format is valid. If the check fails, the corresponding error is returned. If the check succeeds, the corresponding request ID is returned.
+        # - **false** (default): sends a normal request. If the request passes the check, the VBR connection is directly deleted.
+        # - **true**: sends a check request. Only the check is performed, and the VBR connection is not deleted. Check items include whether required parameters are specified and the request format. If the check fails, the corresponding error is returned. If the check succeeds, the corresponding request ID is returned.
         self.dry_run = dry_run
         # Specifies whether to force delete the VBR connection. Valid values:
-        # - **false** (default): Before the VBR connection is deleted, the system checks whether related resource dependencies exist, such as associated forwarding and routing learning. If dependencies exist, the deletion is not allowed and the corresponding error is returned.
-        # - **true**: When the VBR connection is deleted, all related dependencies are also deleted.
+        # 
+        # - **false** (default): checks whether related resource dependencies exist, such as associated forwarding and route learning, before deleting the VBR connection. If related dependencies exist, the deletion is not allowed and the corresponding error is returned.
+        # - **true**: deletes all related dependencies by default when the VBR connection is deleted.
         self.force = force
         self.owner_account = owner_account
         self.owner_id = owner_id

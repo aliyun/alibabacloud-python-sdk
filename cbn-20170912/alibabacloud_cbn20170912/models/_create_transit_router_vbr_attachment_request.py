@@ -26,15 +26,16 @@ class CreateTransitRouterVbrAttachmentRequest(DaraModel):
         vbr_id: str = None,
         vbr_owner_id: int = None,
     ):
-        # Specifies whether to enable the Enterprise Edition transit router instance that can forward traffic to automatically publish route entry and routing information to the VBR instance.
+        # Specifies whether to enable the Enterprise Edition transit router instance to automatically publish route entry to the VBR instance, allowing it to forward traffic and perform routing.
         # 
-        # Valid values:
         # - **false** (default): no.
         # - **true**: yes.
         self.auto_publish_route_enabled = auto_publish_route_enabled
-        # The Cloud Enterprise Network (CEN) instance ID. This parameter is required when TransitRouterId is not specified. The system performs automatic creation of an Enterprise Edition transit router instance that can forward and perform routing in the region specified by RegionId.
+        # The instance ID of the Cloud Enterprise Network (CEN). This parameter is required if TransitRouterId is not specified. The system will perform automatic creation of an Enterprise Edition transit router instance in the region specified by RegionId to forward traffic and handle routing.
         self.cen_id = cen_id
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
+        # The client token that is used to ensure the idempotence of the request.
+        # 
+        # You can generate the value from your client to ensure that the value is unique among different requests. The client token can contain only ASCII characters.
         # 
         # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
@@ -47,7 +48,7 @@ class CreateTransitRouterVbrAttachmentRequest(DaraModel):
         self.owner_id = owner_id
         # The region ID of the VBR. This parameter is required and must be used in combination with VbrId and CenId or TransitRouterId.
         # 
-        # You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to query region IDs.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -63,13 +64,13 @@ class CreateTransitRouterVbrAttachmentRequest(DaraModel):
         # 
         # The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
         self.transit_router_attachment_name = transit_router_attachment_name
-        # The Enterprise Edition transit router instance ID. This parameter is required when CenId is not specified. It is used to create a VBR connection on an existing Enterprise Edition transit router instance that can forward and perform routing.
+        # The instance ID of the Enterprise Edition transit router. This parameter is required if CenId is not specified. This parameter is used to create a VBR connection on an existing Enterprise Edition transit router instance to forward traffic and handle routing.
         self.transit_router_id = transit_router_id
-        # The VBR instance ID.
+        # The instance ID of the VBR instance.
         # 
         # This parameter is required.
         self.vbr_id = vbr_id
-        # The Alibaba Cloud account ID to which the VBR instance belongs. The default value is the Alibaba Cloud account ID of the current logon.
+        # The Alibaba Cloud account ID to which the VBR instance belongs. Default value: the Alibaba Cloud account ID of the current logon.
         # 
         # > This parameter is required if you want to load a cross-account network instance.
         self.vbr_owner_id = vbr_owner_id

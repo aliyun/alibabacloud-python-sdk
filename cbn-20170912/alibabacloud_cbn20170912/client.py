@@ -13298,6 +13298,116 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_transit_routers_with_options_async(request, runtime)
 
+    def list_vpc_related_transit_router_attachments_with_options(
+        self,
+        request: main_models.ListVpcRelatedTransitRouterAttachmentsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListVpcRelatedTransitRouterAttachmentsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.owner_account):
+            query['OwnerAccount'] = request.owner_account
+        if not DaraCore.is_null(request.owner_id):
+            query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_id):
+            query['ResourceId'] = request.resource_id
+        if not DaraCore.is_null(request.resource_owner_account):
+            query['ResourceOwnerAccount'] = request.resource_owner_account
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.tr_instance_id):
+            query['TrInstanceId'] = request.tr_instance_id
+        if not DaraCore.is_null(request.transit_router_attachment_id):
+            query['TransitRouterAttachmentId'] = request.transit_router_attachment_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListVpcRelatedTransitRouterAttachments',
+            version = '2017-09-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListVpcRelatedTransitRouterAttachmentsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_vpc_related_transit_router_attachments_with_options_async(
+        self,
+        request: main_models.ListVpcRelatedTransitRouterAttachmentsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListVpcRelatedTransitRouterAttachmentsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.owner_account):
+            query['OwnerAccount'] = request.owner_account
+        if not DaraCore.is_null(request.owner_id):
+            query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_id):
+            query['ResourceId'] = request.resource_id
+        if not DaraCore.is_null(request.resource_owner_account):
+            query['ResourceOwnerAccount'] = request.resource_owner_account
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.tr_instance_id):
+            query['TrInstanceId'] = request.tr_instance_id
+        if not DaraCore.is_null(request.transit_router_attachment_id):
+            query['TransitRouterAttachmentId'] = request.transit_router_attachment_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListVpcRelatedTransitRouterAttachments',
+            version = '2017-09-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListVpcRelatedTransitRouterAttachmentsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_vpc_related_transit_router_attachments(
+        self,
+        request: main_models.ListVpcRelatedTransitRouterAttachmentsRequest,
+    ) -> main_models.ListVpcRelatedTransitRouterAttachmentsResponse:
+        runtime = RuntimeOptions()
+        return self.list_vpc_related_transit_router_attachments_with_options(request, runtime)
+
+    async def list_vpc_related_transit_router_attachments_async(
+        self,
+        request: main_models.ListVpcRelatedTransitRouterAttachmentsRequest,
+    ) -> main_models.ListVpcRelatedTransitRouterAttachmentsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_vpc_related_transit_router_attachments_with_options_async(request, runtime)
+
     def modify_cen_attribute_with_options(
         self,
         request: main_models.ModifyCenAttributeRequest,

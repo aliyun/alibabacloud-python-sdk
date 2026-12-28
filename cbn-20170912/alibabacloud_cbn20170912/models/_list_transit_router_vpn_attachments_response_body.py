@@ -16,10 +16,17 @@ class ListTransitRouterVpnAttachmentsResponseBody(DaraModel):
         total_count: int = None,
         transit_router_attachments: List[main_models.ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachments] = None,
     ):
+        # The number of entries returned per page in a paging query.
         self.max_results = max_results
+        # The token that is used for the next query. Valid values:
+        # - If **NextToken** is empty, no next query is required.
+        # - If **NextToken** is returned, the value indicates the token that is used to start the next query.
         self.next_token = next_token
+        # The request ID.
         self.request_id = request_id
+        # The total number of entries.
         self.total_count = total_count
+        # The list of VPN connections.
         self.transit_router_attachments = transit_router_attachments
 
     def validate(self):
@@ -94,21 +101,55 @@ class ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachments(DaraMo
         vpn_region_id: str = None,
         zones: List[main_models.ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachmentsZones] = None,
     ):
+        # Specifies whether to allow the transit router instance, which is used to forward traffic and manage routing, to automatically publish route entry to the IPsec connection. Valid values:
+        # 
+        # - **true**: Yes.
+        # - **false**: No.
         self.auto_publish_route_enabled = auto_publish_route_enabled
+        # The instance ID of the Cloud Enterprise Network (CEN).
         self.cen_id = cen_id
+        # The billing method of the VPN connection.
+        # 
+        # Set the value to POSTPAY, which indicates pay-as-you-go.
         self.charge_type = charge_type
+        # The time when the VPN connection was created.
+        # 
+        # The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.
         self.creation_time = creation_time
+        # The payer of the network instance. Valid values:
+        # 
+        # - **PayByCenOwner**: The Alibaba Cloud account to which the CEN instance belongs pays the fees.
+        # - **PayByResourceOwner**: The Alibaba Cloud account to which the network instance belongs pays the fees.
         self.order_type = order_type
+        # The resource type of the VPN connection.
+        # 
+        # Set the value to **VPN**, which indicates that the transit router is connected to an IPsec connection.
         self.resource_type = resource_type
+        # The status of the VPN connection. Valid values:
+        # 
+        # - **Attached**: Attached.
+        # - **Attaching**: Attaching.
+        # - **Detaching**: Detaching.
         self.status = status
+        # The list of tags.
         self.tags = tags
+        # The description of the VPN connection.
         self.transit_router_attachment_description = transit_router_attachment_description
+        # The ID of the VPN connection.
         self.transit_router_attachment_id = transit_router_attachment_id
+        # The name of the VPN connection.
         self.transit_router_attachment_name = transit_router_attachment_name
+        # The instance ID of the transit router, which is used to forward traffic and manage routing.
         self.transit_router_id = transit_router_id
+        # The ID of the IPsec connection.
         self.vpn_id = vpn_id
+        # The ID of the Alibaba Cloud account to which the IPsec connection belongs.
         self.vpn_owner_id = vpn_owner_id
+        # The region ID of the IPsec connection.
+        # 
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         self.vpn_region_id = vpn_region_id
+        # The list of zones where the VPN connection is deployed.
         self.zones = zones
 
     def validate(self):
@@ -243,6 +284,9 @@ class ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachmentsZones(D
         self,
         zone_id: str = None,
     ):
+        # The zone ID.
+        # 
+        # You can call the [DescribeZones](https://help.aliyun.com/document_detail/36064.html) operation to query the information about the zone that corresponds to the zone ID.
         self.zone_id = zone_id
 
     def validate(self):
@@ -271,7 +315,9 @@ class ListTransitRouterVpnAttachmentsResponseBodyTransitRouterAttachmentsTags(Da
         key: str = None,
         value: str = None,
     ):
+        # The tag key.
         self.key = key
+        # The tag value.
         self.value = value
 
     def validate(self):

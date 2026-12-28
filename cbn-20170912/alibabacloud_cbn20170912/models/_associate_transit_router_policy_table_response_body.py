@@ -12,7 +12,7 @@ class AssociateTransitRouterPolicyTableResponseBody(DaraModel):
     ):
         # The ID of the association between the policy route table and the network instance connection.
         self.association_id = association_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

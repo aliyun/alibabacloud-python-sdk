@@ -30,17 +30,19 @@ class DetachCenChildInstanceRequest(DaraModel):
         self.child_instance_id = child_instance_id
         # The ID of the Alibaba Cloud account to which the network instance belongs.
         self.child_instance_owner_id = child_instance_owner_id
-        # The region ID of the network instance. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+        # The region ID of the network instance.
+        # 
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.child_instance_region_id = child_instance_region_id
         # The type of the network instance. Valid values:
         # 
-        # - **VPC**: virtual private cloud (VPC).
+        # - **VPC**: VPC.
         # 
-        # - **VBR**: virtual border router (VBR).
+        # - **VBR**: VBR.
         # 
-        # - **CCN**: Cloud Connect Network (CCN).
+        # - **CCN**: Cloud Connect Network.
         # 
         # This parameter is required.
         self.child_instance_type = child_instance_type

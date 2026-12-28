@@ -24,20 +24,20 @@ class UpdateRouteMapRuleShrinkRequest(DaraModel):
         self.client_token = client_token
         # The detailed description of the rule. The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.
         self.description = description
-        # Specifies whether to only precheck the request. Valid values:
+        # Specifies whether to precheck only this request. Valid values:
         # 
-        # - **true**: prechecks the request without updating the route map rule. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
-        # - **false** (default): sends the request. If the request passes the precheck, the route map rule is updated.
+        # - **true**: prechecks the request without updating the route map rule. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the DryRunOperation error code.
+        # - **false** (default): sends the request. If the request passes the precheck, the system updates the route map rule.
         self.dry_run = dry_run
-        # The match conditions of the route map rule. The system executes the actions defined in **SetActions** only after a route meets all the match conditions defined in this parameter.
+        # The match conditions of the route map rule. The system performs the actions defined in **SetActions** only when a route meets all the match conditions defined in this parameter.
         self.match_conditions_shrink = match_conditions_shrink
         # The name of the rule for easy identification. The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
         self.name = name
         # The priority of the rule. A smaller value indicates a higher priority.
         self.priority = priority
-        # The ID of the route map rule to be updated.
+        # The ID of the route map rule to update.
         self.route_map_rule_id = route_map_rule_id
-        # The actions to be executed for the route map rule. After a route meets all the match conditions defined in **MatchConditions**, the system processes the route based on the actions defined in this parameter.
+        # The actions to perform for the route map rule. After a route meets all the match conditions defined in **MatchConditions**, the system processes the route based on the actions defined in this parameter.
         self.set_actions_shrink = set_actions_shrink
 
     def validate(self):

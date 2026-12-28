@@ -22,16 +22,29 @@ class ListTransitRouterVpnAttachmentsRequest(DaraModel):
         transit_router_attachment_id: str = None,
         transit_router_id: str = None,
     ):
+        # The instance ID of the Cloud Enterprise Network (CEN).
         self.cen_id = cen_id
+        # The number of entries to return per page in a paging query. Default value: **20**.
         self.max_results = max_results
+        # The token that determines whether a next query is required. Valid values:
+        # - If this is your first query or no next query is to be sent, ignore this parameter.
+        # - If a next query is to be sent, set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
+        # The region ID of the transit router.
+        # 
+        # You can call the [DescribeChildInstanceRegions](https://help.aliyun.com/document_detail/132080.html) operation to query region IDs.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
+        # The tags of the CEN instance.
+        # 
+        # You can query up to 20 tags at a time.
         self.tag = tag
+        # The ID of the VPN connection.
         self.transit_router_attachment_id = transit_router_attachment_id
+        # The instance ID of the transit router, which is used to forward traffic and manage routing.
         self.transit_router_id = transit_router_id
 
     def validate(self):
@@ -128,7 +141,17 @@ class ListTransitRouterVpnAttachmentsRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key of the resource.
+        # 
+        # The tag key cannot be an empty string. The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. The tag key cannot contain `http://` or `https://`.
+        # 
+        # You can specify up to 20 tag keys at a time.
         self.key = key
+        # The tag value of the resource.
+        # 
+        # The tag value can be an empty string or a string up to 128 characters in length. The tag value cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # 
+        # Each tag key corresponds to one tag value. You can specify up to 20 tag values at a time.
         self.value = value
 
     def validate(self):

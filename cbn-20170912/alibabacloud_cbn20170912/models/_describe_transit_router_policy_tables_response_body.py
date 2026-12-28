@@ -20,8 +20,8 @@ class DescribeTransitRouterPolicyTablesResponseBody(DaraModel):
         self.max_results = max_results
         # The token that is used to retrieve the next page of results. Valid values:
         # 
-        # If NextToken is empty, no next query is to be sent.
-        # If NextToken is returned, the value indicates the token that is used to start the next query.
+        # If NextToken is empty, no subsequent query is available.
+        # If NextToken is returned, the value is the token used to start the next query.
         self.next_token = next_token
         # The policy route tables.
         self.policy_tables = policy_tables
@@ -97,7 +97,9 @@ class DescribeTransitRouterPolicyTablesResponseBodyPolicyTables(DaraModel):
     ):
         # The attachments associated with the policy route table.
         self.attachments = attachments
-        # The time when the policy route table was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.
+        # The time when the policy route table was created.
+        # 
+        # The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.creation_time = creation_time
@@ -105,7 +107,7 @@ class DescribeTransitRouterPolicyTablesResponseBodyPolicyTables(DaraModel):
         self.description = description
         # The name of the policy route table.
         self.name = name
-        # The ID of the policy route table instance.
+        # The policy routing table instance ID.
         self.policy_table_id = policy_table_id
         # The region ID.
         self.region_id = region_id

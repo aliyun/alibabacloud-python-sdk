@@ -14,13 +14,13 @@ class DescribeChildInstanceRegionsRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The supported language. Valid values: Chinese: zh-CN (default) English: en-US Japanese: ja.
+        # The supported language. Valid values: zh-CN (Chinese, default), en-US (English), and ja (Japanese).
         self.accept_language = accept_language
         self.owner_account = owner_account
         self.owner_id = owner_id
         # The type of the network instance. Valid values:
         # 
-        # - **VPC**: virtual private cloud (VPC) instance.
+        # - **VPC**: VPC-connected instance.
         # 
         # - **VBR**: virtual border router (VBR) instance.
         # 

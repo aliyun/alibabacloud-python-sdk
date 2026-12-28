@@ -16,11 +16,11 @@ class DescribeTransitRouterPolicyTableAssociationsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The associate relationships between the policy routing table and network connectivity instances.
+        # The associate relationships between the policy route table and network connectivity instances.
         self.associations = associations
-        # The number of entries returned per page.
+        # The number of entries returned per page in a paged query.
         self.max_results = max_results
-        # The token for the next query.
+        # The token for the next query in a paged query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -91,7 +91,7 @@ class DescribeTransitRouterPolicyTableAssociationsResponseBodyAssociations(DaraM
         self.association_id = association_id
         # The ID of the network instance connection.
         self.attachment_id = attachment_id
-        # The policy routing table instance ID.
+        # The instance ID of the policy route table.
         self.policy_table_id = policy_table_id
         # The status of the association. Valid values:
         # 

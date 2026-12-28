@@ -26,9 +26,9 @@ class DescribeCensRequest(DaraModel):
         self.filter = filter
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The number of the page to return. Default value: **1**.
+        # The page number. Default value: **1**.
         self.page_number = page_number
-        # The number of entries to return per page during paging in a paged query. Valid values: **1** to **50**. Default value: **10**.
+        # The number of entries to return on each page in a paging query. Valid values: **1** to **50**. Default value: **10**.
         self.page_size = page_size
         # The ID of the resource group to which the CEN instance belongs.
         self.resource_group_id = resource_group_id
@@ -138,7 +138,7 @@ class DescribeCensRequestTag(DaraModel):
         self.key = key
         # The tag value of the resource.
         # 
-        # The tag value can be an empty string or a string up to 128 characters in length. It cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # The tag value can be an empty string or a string of up to 128 characters. It cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         # 
         # Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
         self.value = value
@@ -180,15 +180,15 @@ class DescribeCensRequestFilter(DaraModel):
         # - **CenId**: the instance ID of the CEN.
         # - **Name**: the name of the CEN instance.
         # 
-        # By default, multiple filter conditions have an **AND** relationship. A CEN instance is matched only when it meets all the filter conditions.
+        # By default, multiple filter conditions are connected by the **AND** operator. A CEN instance is matched only when it meets all the filter conditions.
         # 
         # You can specify up to 5 filter conditions at a time.
         self.key = key
         # The value of the filter condition.
         # 
-        # Specify the filter value based on the **Key**. You can specify multiple filter values for a single **Key**. Multiple filter values have an **OR** relationship. A CEN instance is matched if it meets any of the filter values.
+        # Specify the filter value based on the **Key**. You can specify multiple filter values for a single **Key**. Multiple filter values are connected by the **OR** operator. A CEN instance is matched when it meets any of the filter values.
         # 
-        # You can specify up to 5 filter values for a single filter condition.
+        # You can specify up to 5 filter values for each filter condition.
         self.value = value
 
     def validate(self):

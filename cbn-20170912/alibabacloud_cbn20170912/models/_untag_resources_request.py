@@ -19,19 +19,19 @@ class UntagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag_key: List[str] = None,
     ):
-        # Specifies whether to remove all tags. Valid values:
-        # - **true**: yes.
-        # - **false** (default): no.
+        # Specifies whether to delete all tags. Valid values:
+        # - **true**: Yes.
+        # - **false**: No. This is the default value.
         # 
-        # > This parameter takes effect only when **TagKey.N** is left empty.
+        # > This parameter takes effect only when **TagKey.N** is empty.
         self.all = all
         self.owner_account = owner_account
         self.owner_id = owner_id
         # The region ID of the resource.
         # 
-        # This parameter is not required when the resource type is Cen or BandwidthPackage. This parameter is required for other resource types.
+        # This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for other resource types.
         self.region_id = region_id
-        # The resource ID. **N** ranges from **1** to **50**.
+        # The resource ID. Valid values of **N** are **1** to **50**.
         # 
         # This parameter is required.
         self.resource_id = resource_id
@@ -49,7 +49,7 @@ class UntagResourcesRequest(DaraModel):
         # 
         # **TransitRouterVbrAttachment**: VBR connection instance.
         # 
-        # **TransitRouterPeerAttachment**: cross-region connection instance.
+        # **TransitRouterPeerAttachment**: inter-region connection instance.
         # 
         # **TransitRouterVpnAttachment**: VPN connection instance.
         # 
@@ -65,7 +65,7 @@ class UntagResourcesRequest(DaraModel):
         # 
         # A tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         # 
-        # If you specify multiple tag keys, they are evaluated by using the **OR** logical operator. **N** ranges from **1** to **20**.
+        # If you specify multiple tag keys, the relationship between them is **OR**. Valid values of **N**: **1** to **20**.
         self.tag_key = tag_key
 
     def validate(self):

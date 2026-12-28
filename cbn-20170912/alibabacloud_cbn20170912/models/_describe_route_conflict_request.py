@@ -19,7 +19,7 @@ class DescribeRouteConflictRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The instance ID of the network instance to query.
+        # The ID of the network instance to query.
         # 
         # This parameter is required.
         self.child_instance_id = child_instance_id
@@ -29,17 +29,17 @@ class DescribeRouteConflictRequest(DaraModel):
         # 
         # This parameter is required.
         self.child_instance_region_id = child_instance_region_id
-        # The route table ID of the network instance to query.
+        # The ID of the route table of the network instance to query.
         # 
         # This parameter is required.
         self.child_instance_route_table_id = child_instance_route_table_id
         # The type of the network instance. Valid values:
         # 
-        # - **VPC**: VPC.
+        # - **VPC**: virtual private cloud (VPC).
         # 
-        # - **VBR**: VBR.
+        # - **VBR**: virtual border router (VBR).
         # 
-        # - **CCN**: Cloud Connect Network.
+        # - **CCN**: Cloud Connect Network (CCN).
         # 
         # This parameter is required.
         self.child_instance_type = child_instance_type
@@ -49,7 +49,7 @@ class DescribeRouteConflictRequest(DaraModel):
         self.owner_id = owner_id
         # The page number. Default value: **1**.
         self.page_number = page_number
-        # The number of entries to return per page in a paged query. This parameter is used for paging. Default value: **10**. Valid values: **1** to **50**.
+        # The number of entries to return on each page. Default value: **10**. Valid values: **1** to **50**.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

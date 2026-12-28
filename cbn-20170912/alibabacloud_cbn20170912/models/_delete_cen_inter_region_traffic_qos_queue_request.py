@@ -17,18 +17,18 @@ class DeleteCenInterRegionTrafficQosQueueRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+        # You can generate the parameter value on your client to ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the **RequestId** as the **ClientToken**. The **RequestId** of each API request may be different.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may be different for each API request.
         self.client_token = client_token
-        # Specifies whether to perform a dry run. Valid values:
+        # Specifies whether to only precheck the request. Valid values:
         # 
-        # - **true**: Sends a check request without deleting the queue from the traffic scheduling policy. The system checks the required parameters, request format, and business limits. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
-        # - **false** (default): Sends a normal request. After the check passes, the queue is directly deleted from the traffic scheduling policy.
+        # - **true**: Sends a precheck request and does not delete the queue from the traffic scheduling policy. The system checks whether required parameters are specified, the request format is valid, and business limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+        # - **false** (default): Sends a normal request and directly deletes the queue from the traffic scheduling policy after the request passes the precheck.
         self.dry_run = dry_run
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The queue ID.
+        # The ID of the queue.
         # 
         # This parameter is required.
         self.qos_queue_id = qos_queue_id

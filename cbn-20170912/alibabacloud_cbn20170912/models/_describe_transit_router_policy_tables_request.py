@@ -16,15 +16,20 @@ class DescribeTransitRouterPolicyTablesRequest(DaraModel):
         tag: List[main_models.DescribeTransitRouterPolicyTablesRequestTag] = None,
         transit_router_id: str = None,
     ):
-        # The filter conditions. You can specify up to 5 filter conditions at a time.
+        # The filter conditions.
+        # 
+        # You can specify up to 5 filter conditions at a time.
         self.filter = filter
         # The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
         self.max_results = max_results
         # The token that is used to retrieve the next page of results. Valid values:
         # 
-        # If this is your first query or no next query is to be sent, ignore this parameter.
-        # If a next query is to be sent, set the value to the NextToken value that is returned from the last API invocation.
+        # If this is your first request or no subsequent request is to be sent, you do not need to specify this parameter.
+        # If a subsequent request is to be sent, set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
+        # The tag information.
+        # 
+        # You can specify up to 20 tags at a time.
         self.tag = tag
         # The ID of the Enterprise Edition transit router.
         self.transit_router_id = transit_router_id
@@ -96,7 +101,17 @@ class DescribeTransitRouterPolicyTablesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key of the resource.
+        # 
+        # The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+        # 
+        # You can specify up to 20 tag keys at a time.
         self.key = key
+        # The tag value of the resource.
+        # 
+        # The tag value can be an empty string or a string up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+        # 
+        # Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
         self.value = value
 
     def validate(self):
@@ -134,15 +149,15 @@ class DescribeTransitRouterPolicyTablesRequestFilter(DaraModel):
         # The filter condition. Valid values:
         # 
         # PolicyTableId: the ID of the Cloud Enterprise Network (CEN) instance.
-        # By default, multiple filter conditions are evaluated by using the AND operator. A result is returned only if all filter conditions are met.
+        # By default, multiple filter conditions are connected by the AND operator. A resource matches the filter conditions only if it meets all of them.
         # 
         # You can specify up to 5 filter conditions at a time.
         self.key = key
         # The value of the filter condition.
         # 
-        # Specify the value based on the key. You can specify multiple values for a key. Multiple values are evaluated by using the OR operator. If one of the values is met, the filter condition is met.
+        # Specify the filter value based on the Key parameter. You can specify multiple filter values for a single key. Multiple filter values are connected by the OR operator. A resource matches the filter condition if it meets any of the filter values.
         # 
-        # You can specify up to 5 values for each filter condition.
+        # You can specify up to 5 filter values for a single filter condition.
         self.value = value
 
     def validate(self):

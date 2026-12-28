@@ -14,14 +14,14 @@ class DescribeTransitRouterPolicyTableAssociationsRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The filter conditions. You can specify up to five filter conditions at a time.
+        # The information about the filter conditions. You can specify up to five filter conditions at a time.
         self.filter = filter
-        # The number of entries to return per page. Valid values: 1 to 100.
+        # The number of entries to return per page in a paged query. Valid values: 1 to 100.
         self.max_results = max_results
         # The token for the next query. Valid values:
         # 
-        # - If **NextToken** is empty, no subsequent query is available.
-        # - If a value is returned for **NextToken**, the value is the token for the next query.
+        # - If **NextToken** is empty, it indicates that no next query is available.
+        # - If **NextToken** returns a value, the value indicates the token used to start the next query.
         self.next_token = next_token
 
     def validate(self):
@@ -72,19 +72,19 @@ class DescribeTransitRouterPolicyTableAssociationsRequestFilter(DaraModel):
     ):
         # The filter condition. Valid values:
         # 
-        # - **PolicyTableId**: the policy routing table ID.
-        # - **AttachmentId**: the network connectivity instance ID.
-        # - **AssociationId**: the policy routing table associate relationship instance ID.
+        # - **PolicyTableId**: the ID of the policy route table.
+        # - **AttachmentId**: the instance ID of the network connectivity instance.
+        # - **AssociationId**: the ID of the instance to associate with the policy route table.
         # 
-        # By default, multiple filter conditions are connected by the **AND** logical operator. A result is returned only when all filter conditions are met.
+        # By default, multiple filter conditions are evaluated by using the **AND** operator. Only the resources that match all filter conditions are returned.
         # 
         # You can specify up to five filter conditions at a time.
         self.key = key
         # The value of the filter condition.
         # 
-        # Specify the filter value based on the **Key** parameter. You can specify multiple filter values for a single **Key**. Multiple filter values are connected by the **OR** logical operator. A result is returned when any of the filter values is met.
+        # Specify the value based on the **Key**. You can specify multiple values for a **Key**. Multiple values are evaluated by using the **OR** operator. If a resource matches one of the values, the resource matches the filter condition.
         # 
-        # You can specify up to five filter values for a single filter condition.
+        # You can specify up to five values for a filter condition.
         self.value = value
 
     def validate(self):

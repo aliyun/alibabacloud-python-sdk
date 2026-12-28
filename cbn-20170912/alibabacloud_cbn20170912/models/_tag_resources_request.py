@@ -21,7 +21,9 @@ class TagResourcesRequest(DaraModel):
     ):
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the resource. This parameter is not required when the resource type is Cen or BandwidthPackage, but is required for other resource types.
+        # The region ID of the resource.
+        # 
+        # This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for all other resource types.
         self.region_id = region_id
         # The list of resources.
         # 
@@ -31,25 +33,25 @@ class TagResourcesRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The resource type. Valid values:
         # 
-        # **Cen**: CEN instance.
+        # **Cen**: CEN instance
         # 
-        # **BandwidthPackage**: bandwidth plan instance.
+        # **BandwidthPackage**: bandwidth plan instance
         # 
-        # **TransitRouter**: transit router instance.
+        # **TransitRouter**: transit router instance
         # 
-        # **TransitRouterVpcAttachment**: VPC connection instance.
+        # **TransitRouterVpcAttachment**: VPC connection instance
         # 
-        # **TransitRouterVbrAttachment**: VBR connection instance.
+        # **TransitRouterVbrAttachment**: VBR connection instance
         # 
-        # **TransitRouterPeerAttachment**: cross-region connection instance.
+        # **TransitRouterPeerAttachment**: inter-region connection instance
         # 
-        # **TransitRouterVpnAttachment**: VPN connection instance.
+        # **TransitRouterVpnAttachment**: VPN connection instance
         # 
-        # **TransitRouterRouteTable**: route table instance.
+        # **TransitRouterRouteTable**: route table instance
         # 
-        # **Flowlog**: flow log instance.
+        # **Flowlog**: flow log instance
         # 
-        # **TransitRouterMulticastDomain**: multicast domain instance.
+        # **TransitRouterMulticastDomain**: multicast domain instance
         # 
         # This parameter is required.
         self.resource_type = resource_type
@@ -134,9 +136,17 @@ class TagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. You can specify multiple tag keys. Valid values of **N**: **1** to **20**. The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag key.
+        # 
+        # You can specify multiple tag keys. Valid values of **N**: **1** to **20**.
+        # 
+        # The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value. Each tag key corresponds to a tag value. Valid values of **N**: **1** to **20**. The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag value.
+        # 
+        # Each tag key corresponds to a tag value. Valid values of **N**: **1** to **20**.
+        # 
+        # The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

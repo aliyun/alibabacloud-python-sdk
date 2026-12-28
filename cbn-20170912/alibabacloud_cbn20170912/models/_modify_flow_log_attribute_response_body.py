@@ -10,13 +10,13 @@ class ModifyFlowLogAttributeResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the call is successful.
+        # Indicates whether the call was successful.
         # 
-        # - **true**: successful.
+        # - **true**: The call was successful.
         # 
-        # - **false**: failed.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

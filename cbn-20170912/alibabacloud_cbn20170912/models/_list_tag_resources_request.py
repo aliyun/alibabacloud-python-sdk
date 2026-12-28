@@ -25,7 +25,7 @@ class ListTagResourcesRequest(DaraModel):
         # 
         # - If this is the first query or no next query is required, leave this parameter empty.
         # 
-        # - If a next query is required, set the value to the NextToken value returned from the previous API call.
+        # - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -33,39 +33,39 @@ class ListTagResourcesRequest(DaraModel):
         self.page_size = page_size
         # The region ID of the resource instance.
         # 
-        # This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for other resource types.
+        # This parameter is not required when the resource type is Cen or BandwidthPackage, but is required for other resource types.
         self.region_id = region_id
-        # The ID of the CEN instance.
+        # The list of resource IDs.
         # 
-        # You can specify up to 20 CEN instance IDs at a time.
+        # You can specify up to 20 resource IDs at a time.
         self.resource_id = resource_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The resource type. Valid values:
         # 
-        # **Cen**: CEN instance
+        # **Cen**: CEN instance.
         # 
-        # **BandwidthPackage**: bandwidth plan instance
+        # **BandwidthPackage**: bandwidth plan.
         # 
-        # **TransitRouter**: transit router instance
+        # **TransitRouter**: transit router.
         # 
-        # **TransitRouterVpcAttachment**: VPC connection instance
+        # **TransitRouterVpcAttachment**: VPC connection.
         # 
-        # **TransitRouterVbrAttachment**: VBR connection instance
+        # **TransitRouterVbrAttachment**: VBR connection.
         # 
-        # **TransitRouterPeerAttachment**: inter-region connection instance
+        # **TransitRouterPeerAttachment**: inter-region connection.
         # 
-        # **TransitRouterVpnAttachment**: VPN connection instance
+        # **TransitRouterVpnAttachment**: VPN connection.
         # 
-        # **TransitRouterRouteTable**: route table instance
+        # **TransitRouterRouteTable**: route table.
         # 
-        # **Flowlog**: flow log instance
+        # **Flowlog**: flow log.
         # 
-        # **TransitRouterMulticastDomain**: multicast domain instance
+        # **TransitRouterMulticastDomain**: multicast domain.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tag information of the CEN instance.
+        # The list of tags attached to the resource.
         # 
         # You can query up to 20 tags at a time.
         self.tag = tag

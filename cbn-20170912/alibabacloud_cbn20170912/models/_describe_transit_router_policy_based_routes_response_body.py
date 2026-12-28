@@ -18,14 +18,14 @@ class DescribeTransitRouterPolicyBasedRoutesResponseBody(DaraModel):
     ):
         # The number of entries returned on each page. Default value: **20**.
         self.max_results = max_results
-        # The token that is used to retrieve the next page of results. Valid values:
+        # The token for the next query. Valid values:
         # 
-        # - If **NextToken** is empty, no more results are available.
+        # - If **NextToken** is empty, no next query is available.
         # - If **NextToken** returns a value, the value is the token used to start the next query.
         self.next_token = next_token
-        # The policy-based route rules.
+        # The list of policy-based route rules.
         self.policy_based_routes = policy_based_routes
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of entries.
         self.total_count = total_count
@@ -113,14 +113,14 @@ class DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes(DaraMo
         # 
         # The port range format is described as follows:
         # 
-        # - 80: specifies port 80.
-        # - 80/80: specifies port 80.
-        # - 1/200: specifies ports 1 to 200.
-        # - -1/-1: specifies all ports.
+        # - 80: indicates port 80.
+        # - 80/80: indicates port 80.
+        # - 1/200: indicates ports 1 to 200.
+        # - -1/-1: indicates all ports.
         self.dest_port_range = dest_port_range
         # The destination CIDR block.
         self.destination_cidr = destination_cidr
-        # The Differentiated Services Code Point (DSCP) value of the traffic packets to match. Valid values: **0** to **63**.
+        # The Differentiated Services Code Point (DSCP) value of the traffic packet to match. Valid values: **0** to **63**.
         # 
         # The input format is described as follows:
         # 
@@ -134,13 +134,13 @@ class DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes(DaraMo
         self.name = name
         # The instance ID of the policy-based routing rule.
         self.policy_based_route_id = policy_based_route_id
-        # The instance ID of the policy routing table.
+        # The instance ID of the policy-based routing table.
         self.policy_table_id = policy_table_id
         # The priority of the policy-based route. Valid values: **1** to **100**.
         # 
         # The priority of each policy-based route in a transit router policy route table must be unique. A smaller value indicates a higher priority.
         self.priority = priority
-        # The protocol type of the traffic packets.
+        # The protocol type of the traffic packet.
         # 
         # Traffic classification rules support matching traffic of various protocol types, such as **HTTP**, **HTTPS**, **TCP**, **UDP**, **SSH**, and **Telnet**. For more protocol types, log on to the [Cloud Enterprise Network (CEN) console](https://cen.console.aliyun.com/cen/list).
         self.protocol = protocol
@@ -152,16 +152,16 @@ class DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes(DaraMo
         # 
         # The port range format is described as follows:
         # 
-        # - 80: specifies port 80.
-        # - 80/80: specifies port 80.
-        # - 1/200: specifies ports 1 to 200.
-        # - -1/-1: specifies all ports.
+        # - 80: indicates port 80.
+        # - 80/80: indicates port 80.
+        # - 1/200: indicates ports 1 to 200.
+        # - -1/-1: indicates all ports.
         self.source_port_range = source_port_range
         # The status of the policy-based route. Valid values:
         # 
-        # - **Creating**: creating
-        # - **Active**: available
-        # - **Deleting**: deleting
+        # - **Creating**: The route is being created.
+        # - **Active**: The route is available.
+        # - **Deleting**: The route is being deleted.
         self.status = status
         # The target route table.
         self.target_route_table_id = target_route_table_id

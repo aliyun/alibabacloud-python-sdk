@@ -27,20 +27,20 @@ class UpdateRouteMapRuleRequest(DaraModel):
         self.client_token = client_token
         # The detailed description of the rule. The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.
         self.description = description
-        # Specifies whether to only precheck the request. Valid values:
+        # Specifies whether to precheck only this request. Valid values:
         # 
-        # - **true**: prechecks the request without updating the route map rule. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
-        # - **false** (default): sends the request. If the request passes the precheck, the route map rule is updated.
+        # - **true**: prechecks the request without updating the route map rule. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the DryRunOperation error code.
+        # - **false** (default): sends the request. If the request passes the precheck, the system updates the route map rule.
         self.dry_run = dry_run
-        # The match conditions of the route map rule. The system executes the actions defined in **SetActions** only after a route meets all the match conditions defined in this parameter.
+        # The match conditions of the route map rule. The system performs the actions defined in **SetActions** only when a route meets all the match conditions defined in this parameter.
         self.match_conditions = match_conditions
         # The name of the rule for easy identification. The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
         self.name = name
         # The priority of the rule. A smaller value indicates a higher priority.
         self.priority = priority
-        # The ID of the route map rule to be updated.
+        # The ID of the route map rule to update.
         self.route_map_rule_id = route_map_rule_id
-        # The actions to be executed for the route map rule. After a route meets all the match conditions defined in **MatchConditions**, the system processes the route based on the actions defined in this parameter.
+        # The actions to perform for the route map rule. After a route meets all the match conditions defined in **MatchConditions**, the system processes the route based on the actions defined in this parameter.
         self.set_actions = set_actions
 
     def validate(self):
@@ -120,48 +120,48 @@ class UpdateRouteMapRuleRequestSetActions(DaraModel):
         next_priority: int = None,
         route_action: str = None,
     ):
-        # The AS path to be prepended when the regional gateway receives or publishes a route.
+        # The AS path to prepend when the regional gateway receives or publishes a route entry.
         # 
-        # This parameter is mutually exclusive with **AsPathReplace** and cannot be specified at the same time.
+        # This parameter is mutually exclusive with **AsPathReplace**. You cannot specify both parameters at the same time.
         # 
-        # This parameter specifies the action to be executed after a route passes the match conditions.
+        # This parameter specifies the action to execute after a route meets the match conditions.
         self.as_path_prepend = as_path_prepend
-        # The AS path to be replaced when the regional gateway receives or publishes a route. The original AS path of the route is replaced with the list of AS numbers specified in this parameter.
+        # The AS path to replace when the regional gateway receives or publishes a route entry. The original AS path of the route is replaced with the list of AS numbers specified in this parameter.
         # 
-        # This parameter is mutually exclusive with **AsPathPrepend** and cannot be specified at the same time.
+        # This parameter is mutually exclusive with **AsPathPrepend**. You cannot specify both parameters at the same time.
         # 
-        # This parameter specifies the action to be executed after a route passes the match conditions.
+        # This parameter specifies the action to execute after a route meets the match conditions.
         self.as_path_replace = as_path_replace
-        # The community set to be added to the route.
+        # The community set to add to the route.
         # 
-        # Each community is in the format of n:m, where n and m range from **1** to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
+        # Each community is in the format of n:m, where n and m range from **1** to **65535**. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.
         # 
-        # This parameter is mutually exclusive with **CommunityReplace** and cannot be specified at the same time.
+        # This parameter is mutually exclusive with **CommunityReplace**. You cannot specify both parameters at the same time.
         # 
-        # This parameter specifies the action to be executed after a route meets the match conditions.
+        # This parameter specifies the action to perform after a route meets the match conditions.
         # 
         # > Incorrect community configurations may prevent routes from being advertised to the on-premises data center.
         self.community_add = community_add
-        # The community set used to replace the original community of the route.
+        # The community set to replace the original community of the route.
         # 
-        # Each community is in the format of n:m, where n and m range from **1** to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
+        # Each community is in the format of n:m, where n and m range from **1** to **65535**. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.
         # 
-        # This parameter is mutually exclusive with **CommunityAdd** and cannot be specified at the same time.
+        # This parameter is mutually exclusive with **CommunityAdd**. You cannot specify both parameters at the same time.
         # 
-        # This parameter specifies the action to be executed after a route meets the match conditions.
+        # This parameter specifies the action to perform after a route meets the match conditions.
         # 
         # > Incorrect community configurations may prevent routes from being advertised to the on-premises data center.
         self.community_replace = community_replace
-        # Policy priority of the associated next route map rule.
+        # Policy priority of the next associated route map rule.
         # 
-        # - You can set policy priority of the associated route map rule only when **RouteAction** is set to **Permit**. Only the routes that are permitted can continue to match the associated next route map rule.
-        # - Policy priority of the associated next route map rule must be lower than that of the current route map rule.
+        # - You can set policy priority of the associated route map rule only when **RouteAction** is set to **Permit**. Only the routes that are permitted can continue to match the next associated route map rule.
+        # - Policy priority of the next associated route map rule must be lower than policy priority of the current route map rule.
         self.next_priority = next_priority
-        # The policy action after all conditions are met. Valid values:
+        # The action to perform when all conditions are met. Valid values:
         # 
-        # - **Permit**: permits the matched routes to pass.
+        # - **Permit**: permits the matched routes.
         # 
-        # - **Deny**: denies the matched routes from passing.
+        # - **Deny**: denies the matched routes.
         self.route_action = route_action
 
     def validate(self):
@@ -236,137 +236,137 @@ class UpdateRouteMapRuleRequestMatchConditions(DaraModel):
         source_region_ids: List[str] = None,
         source_route_table_ids: List[str] = None,
     ):
-        # The route prefix list for fuzzy match. You can enter up to 64 IP address prefixes.
+        # The route prefix list for fuzzy match. You can specify up to 64 IP address segments.
         # 
         # A match is successful if the route prefix in the match condition contains the route prefix of the matched route.
         # 
-        # For example, a policy defined with 10.0.0.0/8 can fuzzy match a route with the prefix 10.10.10.0/24.
+        # For example, a policy defined with 10.0.0.0/8 can fuzzy match a route with 10.10.10.0/24.
         # 
-        # IP address prefixes use the CIDR format and support IPv4 and IPv6.
+        # IP address segments use the CIDR format and support IPv4 and IPv6.
         # 
-        # This parameter is mutually exclusive with **AddressPrefixesMatch** and cannot be specified at the same time.
+        # This parameter is mutually exclusive with **AddressPrefixesMatch**. You cannot specify both parameters at the same time.
         self.address_prefixes_include = address_prefixes_include
-        # The route prefix list for exact match. You can enter up to 64 IP address prefixes.
+        # The route prefix list for exact match. You can specify up to 64 IP address segments.
         # 
-        # A match is successful only if the route prefix in the match condition is exactly the same as the route prefix of the matched route.
+        # A match is successful only when the route prefix in the match condition is exactly the same as the route prefix of the matched route.
         # 
-        # For example, a policy defined with 10.0.0.0/8 can only exactly match a route with the prefix 10.0.0.0/8.
+        # For example, a policy defined with 10.0.0.0/8 can exactly match only a route with 10.0.0.0/8.
         # 
-        # IP address prefixes use the CIDR format and support IPv4 and IPv6.
+        # IP address segments use the CIDR format and support IPv4 and IPv6.
         # 
-        # This parameter is mutually exclusive with **AddressPrefixesInclude** and cannot be specified at the same time.
+        # This parameter is mutually exclusive with **AddressPrefixesInclude**. You cannot specify both parameters at the same time.
         self.address_prefixes_match = address_prefixes_match
-        # The list of AS paths for fuzzy match. You can enter up to 64 AS numbers.
+        # The list of AS paths for fuzzy match. You can specify up to 64 AS numbers.
         # 
-        # A match is successful if the AS path in the match condition overlaps with the AS path of the matched route.
+        # A route is considered a match if the AS path in the match condition overlaps with the AS path of the matched route.
         # 
-        # This parameter is mutually exclusive with **AsPathsMatch** and cannot be specified at the same time.
+        # This parameter is mutually exclusive with **AsPathsMatch**. You cannot specify both parameters at the same time.
         # 
         # > Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means that only a list of AS numbers is supported, and sets and sublists are not supported.
         self.as_paths_include = as_paths_include
-        # The list of AS paths for exact match. You can enter up to 64 AS numbers.
+        # The list of AS paths for exact match. You can specify up to 64 AS numbers.
         # 
-        # A match is successful only if the AS path in the match condition is exactly the same as the AS path of the matched route.
+        # A route is considered a match only when the AS path in the match condition is exactly the same as the AS path of the matched route.
         # 
-        # This parameter is mutually exclusive with **AsPathsInclude** and cannot be specified at the same time.
+        # This parameter is mutually exclusive with **AsPathsInclude**. You cannot specify both parameters at the same time.
         # 
         # > Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. This means that only a list of AS numbers is supported, and sets and sublists are not supported.
         self.as_paths_match = as_paths_match
-        # The community set for fuzzy match. You can enter up to 64 communities.
+        # The community set for fuzzy match. You can specify up to 64 communities.
         # 
-        # A match is successful if the community in the match condition overlaps with the community of the matched route.
+        # A route is considered a match if the community in the match condition overlaps with the community of the matched route.
         # 
-        # Each community is in the format of n:m, where n and m range from **1** to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
+        # Each community is in the format of n:m, where n and m range from **1** to **65535**. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.
         # 
-        # This parameter is mutually exclusive with **CommunitySetMatch** and cannot be specified at the same time.
+        # This parameter is mutually exclusive with **CommunitySetMatch**. You cannot specify both parameters at the same time.
         # 
         # > Incorrect community configurations may prevent routes from being advertised to the on-premises data center.
         self.community_set_include = community_set_include
-        # The community set for exact match. You can enter up to 64 communities.
+        # The community set for exact match. You can specify up to 64 communities.
         # 
-        # A match is successful only if the community in the match condition is exactly the same as the community of the matched route.
+        # A route is considered a match only when the community in the match condition is exactly the same as the community of the matched route.
         # 
-        # Each community is in the format of n:m, where n and m range from **1** to **65535**. Communities must comply with RFC 1997. Large communities (RFC 8092) are not supported.
+        # Each community is in the format of n:m, where n and m range from **1** to **65535**. The community must comply with RFC 1997. Large communities (RFC 8092) are not supported.
         # 
-        # This parameter is mutually exclusive with **CommunitySetInclude** and cannot be specified at the same time.
+        # This parameter is mutually exclusive with **CommunitySetInclude**. You cannot specify both parameters at the same time.
         # 
         # > Incorrect community configurations may prevent routes from being advertised to the on-premises data center.
         self.community_set_match = community_set_match
-        # The list of destination instance IDs to be matched. You can enter instance IDs of the following types:
+        # The list of destination instance IDs to match. You can specify the following types of instance IDs:
         # 
-        # - Virtual Private Cloud (VPC) instance IDs
-        # - Virtual Border Router (VBR) instance IDs
+        # - Virtual private cloud (VPC) instance IDs
+        # - Virtual border router (VBR) instance IDs
         # 
-        # You can enter up to 64 instance IDs.
+        # You can specify up to 64 instance IDs.
         # 
         # > The list of destination instance IDs takes effect only when the direction of the route map is outbound.
         self.destination_instance_ids = destination_instance_ids
-        # Specifies whether to use the exclude match mode for the list of destination instance IDs. Valid values:
+        # Specifies whether to use the reverse match mode for the list of destination instance IDs. Valid values:
         # 
-        # - **false** (default): no. A match is successful if the destination instance ID propagated by the route is included in **DestinationInstanceIds.N**.
+        # - **false** (default): no. A route is considered a match if the destination instance ID of the route is included in **DestinationInstanceIds.N**.
         # 
-        # - **true**: yes. A match is successful if the destination instance ID propagated by the route is not included in **DestinationInstanceIds.N**.
+        # - **true**: yes. A route is considered a match if the destination instance ID of the route is not included in **DestinationInstanceIds.N**.
         self.destination_instance_ids_reverse_match = destination_instance_ids_reverse_match
-        # The list of destination instance types to be matched. The following instance types are supported:
+        # The list of destination instance types to match. The following instance types are supported:
         # 
         # - **VPC**: VPC instance.
         # 
         # - **VBR**: VBR instance.
         # 
         # 
-        # You can enter multiple instance types.
+        # You can specify multiple instance types.
         # 
         # > The list of destination instance types takes effect only when the direction of the route map is outbound.
         self.destination_instance_types = destination_instance_types
-        # The list of destination region IDs to be matched. You can enter up to 64 region IDs.
+        # The list of destination region IDs to match. You can specify up to 64 region IDs.
         self.destination_region_ids = destination_region_ids
-        # The list of destination route table IDs to be matched. You can enter up to 64 route table IDs.
+        # The list of destination route table IDs to match. You can specify up to 64 route table IDs.
         # 
         # > The list of destination route table IDs takes effect only when the direction of the route map is outbound.
         self.destination_route_table_ids = destination_route_table_ids
-        # The IP address type of the routes to be matched. Valid values:
+        # The IP address type of the routes to match. Valid values:
         # 
         # - **IPv4**: matches only IPv4 routes.
         # - **IPv6**: matches only IPv6 routes.
         # 
-        # This parameter can be left empty, which indicates that all types of routes are matched.
+        # If you leave this parameter empty, routes of all types are matched.
         self.match_address_type = match_address_type
-        # The list of route types to be matched. The following route types are supported:
+        # The list of route types to match. The following route types are supported:
         # 
         # - **System**: system route, which is automatically generated by the system.
         # 
-        # - **Custom**: custom route, which is manually added by the user.
+        # - **Custom**: custom route, which is manually added by a user.
         # 
-        # - **BGP**: BGP route, which is propagated through the BGP routable protocol.
+        # - **BGP**: BGP route, which is propagated through the BGP routing protocol.
         # 
-        # You can enter multiple route types.
+        # You can specify multiple route types.
         self.route_types = route_types
-        # The list of source instance IDs to be matched. You can enter instance IDs of the following types:
+        # The list of source instance IDs to match. You can specify the following types of instance IDs:
         # 
-        # - Virtual Private Cloud (VPC) instance IDs
-        # - Virtual Border Router (VBR) instance IDs
+        # - Virtual private cloud (VPC) instance IDs
+        # - Virtual border router (VBR) instance IDs
         # 
         # 
-        # You can enter up to 64 instance IDs.
+        # You can specify up to 64 instance IDs.
         self.source_instance_ids = source_instance_ids
-        # Specifies whether to use the exclude match mode for the list of source instance IDs. Valid values:
+        # Specifies whether to use the reverse match mode for the list of source instance IDs. Valid values:
         # 
-        # - **false** (default): no. A match is successful if the source instance ID propagated by the route is included in **SourceInstanceIds.N**.
+        # - **false** (default): no. A route is considered a match if the source instance ID of the route is included in **SourceInstanceIds.N**.
         # 
-        # - **true**: yes. A match is successful if the source instance ID propagated by the route is not included in **SourceInstanceIds.N**.
+        # - **true**: yes. A route is considered a match if the source instance ID of the route is not included in **SourceInstanceIds.N**.
         self.source_instance_ids_reverse_match = source_instance_ids_reverse_match
-        # The list of source instance types to be matched. The following instance types are supported:
+        # The list of source instance types to match. The following instance types are supported:
         # 
         # - **VPC**: VPC instance.
         # 
         # - **VBR**: VBR instance.
         # 
         # 
-        # You can enter multiple instance types.
+        # You can specify multiple instance types.
         self.source_instance_types = source_instance_types
-        # The list of source region IDs to be matched. You can enter up to 64 region IDs.
+        # The list of source region IDs to match. You can specify up to 64 region IDs.
         self.source_region_ids = source_region_ids
-        # The list of source route table IDs to be matched. You can enter up to 64 route table IDs.
+        # The list of source route table IDs to match. You can specify up to 64 route table IDs.
         self.source_route_table_ids = source_route_table_ids
 
     def validate(self):

@@ -107,23 +107,24 @@ class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments(DaraM
     ):
         # Specifies whether the Enterprise Edition transit router automatically advertises routes of the inter-region connection to the peer region. Valid values:
         # 
-        # - **false** (default): no.
-        # - **true**: yes.
+        # - **false** (default): No.
+        # - **true**: Yes.
         self.auto_publish_route_enabled = auto_publish_route_enabled
         # The bandwidth of the inter-region connection. Unit: Mbit/s.
         # 
-        # - If **BandwidthType** is set to **BandwidthPackage**, this parameter indicates the bandwidth available for the inter-region connection.
+        # 
+        # - If **BandwidthType** is set to **BandwidthPackage**, this parameter indicates the bandwidth that is available for the inter-region connection.
         # - If **BandwidthType** is set to **DataTransfer**, this parameter indicates the bandwidth limit of the inter-region connection.
         self.bandwidth = bandwidth
         # The bandwidth allocation method. Valid values:
         # 
         # - **BandwidthPackage**: Bandwidth is allocated from a bandwidth plan.
         # 
-        # - **DataTransfer**: No bandwidth is allocated to the inter-region connection. You are charged based on the data transfer.
+        # - **DataTransfer**: No bandwidth is allocated to the inter-region connection, and you are charged based on the data transfer.
         self.bandwidth_type = bandwidth_type
         # The ID of the bandwidth plan that is associated with the inter-region connection.
         self.cen_bandwidth_package_id = cen_bandwidth_package_id
-        # The Cloud Enterprise Network (CEN) instance ID.
+        # The CEN instance ID.
         self.cen_id = cen_id
         # The time when the inter-region connection was created.
         # 
@@ -131,12 +132,12 @@ class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments(DaraM
         self.creation_time = creation_time
         # The default link type. Valid values:
         # 
-        # - **Gold** (default): gold.
-        # - **Platinum**: platinum.
+        # - **Gold** (default): Gold.
+        # - **Platinum**: Platinum.
         self.default_link_type = default_link_type
         # The connected areas of the bandwidth plan.
         self.geographic_span_id = geographic_span_id
-        # The instance ID of the peer transit router, which is used to forward traffic and manage routing.
+        # The peer transit router instance ID. The transit router is used to forward routing traffic.
         self.peer_transit_router_id = peer_transit_router_id
         # The ID of the Alibaba Cloud account to which the peer transit router belongs.
         self.peer_transit_router_owner_id = peer_transit_router_owner_id
@@ -146,10 +147,10 @@ class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments(DaraM
         self.region_id = region_id
         # The type of the resource that is associated with the connection. Valid values:
         # 
-        # - **VPC**: virtual private cloud (VPC).
+        # - **VPC**: Virtual private cloud (VPC).
         # - **CCN**: Cloud Connect Network (CCN).
-        # - **VBR**: virtual border router (VBR).
-        # - **TR**: transit router.
+        # - **VBR**: Virtual border router (VBR).
+        # - **TR**: Transit router.
         self.resource_type = resource_type
         # The status of the inter-region connection. Valid values:
         # 
@@ -166,7 +167,7 @@ class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachments(DaraM
         self.transit_router_attachment_id = transit_router_attachment_id
         # The name of the inter-region connection.
         self.transit_router_attachment_name = transit_router_attachment_name
-        # The instance ID of the Enterprise Edition transit router, which is used to forward traffic and manage routing.
+        # The Enterprise Edition transit router instance ID. The transit router is used to forward routing traffic.
         self.transit_router_id = transit_router_id
 
     def validate(self):

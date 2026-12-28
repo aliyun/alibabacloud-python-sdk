@@ -18,14 +18,14 @@ class ListRouteMapsResponseBody(DaraModel):
     ):
         # The number of entries returned on each page. Default value: **20**.
         self.max_results = max_results
-        # The token that is used to retrieve the next page of results. Valid values:
+        # The token for the next query. Valid values:
         # 
-        # - If NextToken is empty, no subsequent query is to be sent.
-        # - If NextToken is returned, the value indicates the token used to start the next query.
+        # - If **NextToken** is empty, no next query is available.
+        # - If **NextToken** returns a value, the value is the token for the next query.
         self.next_token = next_token
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The information about the route maps.
+        # The route map information.
         self.route_maps = route_maps
         # The total number of entries.
         self.total_count = total_count
@@ -98,15 +98,16 @@ class ListRouteMapsResponseBodyRouteMaps(DaraModel):
     ):
         # The time when the route map was created.
         # 
-        # The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mmZ` format. The time is displayed in UTC.
+        # The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.creation_time = creation_time
         # The description of the route map.
         self.description = description
-        # The direction of the route map. Valid values: 
-        # - **Inbound**: inbound.
-        # - **Outbound**: outbound.
+        # The direction of the route map. Valid values:
+        # 
+        # - Inbound: inbound.
+        # - Outbound: outbound.
         self.direction = direction
         # The name of the route map.
         self.name = name
@@ -118,14 +119,15 @@ class ListRouteMapsResponseBodyRouteMaps(DaraModel):
         self.route_map_id = route_map_id
         # The status of the route map. Valid values:
         # 
-        # - **Creating**: creating.
-        # - **Updating**: updating.
-        # - **Active**: active.
-        # - **Deleting**: deleting.
+        # - **Creating**: The route map is being created.
+        # - **Updating**: The route map is being updated.
+        # - **Active**: The route map is available.
+        # - **Deleting**: The route map is being deleted.
         self.status = status
         # The list of tags.
         self.tag = tag
         # The version number of the route map configuration.
+        # 
         # The version number increases each time the route map and its associated route map rules are modified.
         self.version = version
 

@@ -17,9 +17,9 @@ class DescribeCensResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.cens = cens
-        # The page number of the returned page.
+        # The page number.
         self.page_number = page_number
-        # The number of entries returned per page during paging in a paged query.
+        # The number of entries returned per page in a paging query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id

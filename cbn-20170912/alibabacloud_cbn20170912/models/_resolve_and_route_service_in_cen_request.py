@@ -25,7 +25,7 @@ class ResolveAndRouteServiceInCenRequest(DaraModel):
         # 
         # This parameter is required.
         self.access_region_ids = access_region_ids
-        # The instance ID of the CEN.
+        # The instance ID of the Cloud Enterprise Network (CEN).
         # 
         # This parameter is required.
         self.cen_id = cen_id

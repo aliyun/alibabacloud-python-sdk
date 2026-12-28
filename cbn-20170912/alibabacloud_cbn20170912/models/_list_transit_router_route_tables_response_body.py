@@ -19,7 +19,7 @@ class ListTransitRouterRouteTablesResponseBody(DaraModel):
         # The number of entries returned per page.
         self.max_results = max_results
         # The token for the next query. Valid values:
-        # - If **NextToken** is empty, no next query is to be sent.
+        # - If **NextToken** is empty, no subsequent query is available.
         # - If **NextToken** returns a value, the value is the token for the next query.
         self.next_token = next_token
         # The request ID.
@@ -97,19 +97,19 @@ class ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTables(DaraModel
     ):
         # The time when the route table was created.
         # 
-        # The time is displayed in ISO 8601 standard format in UTC. Format: YYYY-MM-DDThh:mmZ.
+        # The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.
         self.create_time = create_time
         # The region ID of the Enterprise Edition transit router.
         self.region_id = region_id
-        # The route table feature options.
+        # The route table options.
         self.route_table_options = route_table_options
         # The list of tags.
         self.tags = tags
-        # The instance ID of the transit router, which is used to forward routing information.
+        # The instance ID of the transit router, which provides forward routing capabilities.
         self.transit_router_id = transit_router_id
         # The description of the route table.
         self.transit_router_route_table_description = transit_router_route_table_description
-        # The route table ID.
+        # The ID of the route table.
         self.transit_router_route_table_id = transit_router_route_table_id
         # The name of the route table.
         self.transit_router_route_table_name = transit_router_route_table_name
@@ -253,7 +253,7 @@ class ListTransitRouterRouteTablesResponseBodyTransitRouterRouteTablesRouteTable
         multi_region_ecmp: str = None,
     ):
         # The multi-region equal-cost multi-path (ECMP) routing feature. Valid values:
-        # - **disable**: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (in alphabetical order) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.
+        # - **disable**: disables multi-region ECMP routing. After you disable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, the transit router with the smallest region ID (sorted alphabetically) is preferred as the next hop. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you disable this feature.
         # - **enable**: enables multi-region ECMP routing. After you enable this feature, if routes with the same prefix are learned from different regions and have the same route attributes, ECMP routing is formed. This changes the traffic latency and the bandwidth consumed between regions. Make sure that you fully evaluate the impact before you enable this feature.
         self.multi_region_ecmp = multi_region_ecmp
 

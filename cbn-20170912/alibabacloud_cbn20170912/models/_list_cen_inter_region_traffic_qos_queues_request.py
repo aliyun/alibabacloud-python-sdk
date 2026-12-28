@@ -22,14 +22,14 @@ class ListCenInterRegionTrafficQosQueuesRequest(DaraModel):
         transit_router_attachment_id: str = None,
         transit_router_id: str = None,
     ):
-        # Filters results by the actual effective bandwidth value. Only positive integers are allowed. Unit: Mbit/s.
+        # Filters results by the actual effective bandwidth. Only positive integers are allowed. Unit: Mbit/s.
         self.effective_bandwidth_filter = effective_bandwidth_filter
-        # The number of entries per page for a paged query. Valid values: 1 to 100. Default value: 20.
+        # The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
         self.max_results = max_results
-        # The token that determines the start point of the next query. Valid values:
+        # The token for the next query.
         # 
-        # - If **NextToken** is empty, no next query exists.
-        # - If a value is returned for **NextToken**, the value indicates the token that is used for the next query.
+        # - If **NextToken** is empty, no next query is available.
+        # - If **NextToken** returns a value, the value is the token used for the next query.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -39,17 +39,17 @@ class ListCenInterRegionTrafficQosQueuesRequest(DaraModel):
         self.traffic_qos_policy_id = traffic_qos_policy_id
         # The description of the traffic scheduling policy queue.
         # 
-        # The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.
+        # The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.
         self.traffic_qos_queue_description = traffic_qos_queue_description
         # The ID of the traffic scheduling policy queue.
         self.traffic_qos_queue_id = traffic_qos_queue_id
         # The name of the traffic scheduling policy queue.
         # 
-        # The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.
+        # The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
         self.traffic_qos_queue_name = traffic_qos_queue_name
         # The ID of the inter-region connection.
         self.transit_router_attachment_id = transit_router_attachment_id
-        # The ID of the transit router instance.
+        # The ID of the transit router instance used for forward routing.
         self.transit_router_id = transit_router_id
 
     def validate(self):
@@ -152,9 +152,9 @@ class ListCenInterRegionTrafficQosQueuesRequestEffectiveBandwidthFilter(DaraMode
         gte: int = None,
         lte: int = None,
     ):
-        # The actual effective bandwidth is greater than or equal to the specified bandwidth value.
+        # The minimum actual effective bandwidth.
         self.gte = gte
-        # The actual effective bandwidth is less than or equal to the specified bandwidth value.
+        # The maximum actual effective bandwidth.
         self.lte = lte
 
     def validate(self):
