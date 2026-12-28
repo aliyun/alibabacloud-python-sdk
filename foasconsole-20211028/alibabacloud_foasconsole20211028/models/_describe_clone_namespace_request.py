@@ -12,7 +12,7 @@ class DescribeCloneNamespaceRequest(DaraModel):
         page_size: int = None,
         region: str = None,
     ):
-        # The ID of the target workspace.
+        # The ID of the target workspace for which to query the cloning history.
         # 
         # This parameter is required.
         self.instance_id = instance_id

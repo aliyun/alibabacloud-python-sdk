@@ -30,13 +30,13 @@ class FlussInstance(DaraModel):
         v_switches: List[main_models.FlussVswitch] = None,
         vpc_id: str = None,
     ):
-        # The running state information of the cluster.
+        # The running status information of the cluster.
         self.cluster_state = cluster_state
         # The status of the Fluss cluster.
         self.cluster_status = cluster_status
-        # The console access URL of the Fluss instance.
+        # The console URL of the Fluss instance.
         self.console_url = console_url
-        # The disk size of a single TabletServer node, in GiB.
+        # The disk capacity of a single TabletServer node, in GiB.
         self.disk_size = disk_size
         # Specifies whether multi-zone high availability is enabled.
         self.ha = ha
@@ -46,21 +46,21 @@ class FlussInstance(DaraModel):
         self.instance_name = instance_name
         # The order status of the instance.
         self.order_state = order_state
-        # The ID of the region where the instance resides.
+        # The region ID of the instance.
         self.region_id = region_id
-        # The creation time of the instance, represented as a UNIX timestamp in milliseconds.
+        # The time when the instance was created. The value is a UNIX timestamp in milliseconds.
         self.resource_create_time = resource_create_time
-        # The time when the instance expires, represented as a UNIX timestamp in milliseconds.
+        # The time when the instance expires. The value is a UNIX timestamp in milliseconds.
         self.resource_expired_time = resource_expired_time
-        # The TabletServer node specifications.
+        # The node specifications of the TabletServer.
         self.tablet_server_model = tablet_server_model
         # The number of TabletServer nodes.
         self.tablet_server_num = tablet_server_num
         # The type of TabletServer node specifications.
         self.tablet_server_type = tablet_server_type
-        # The upper limit of elastic compute resources for the lake-stream synchronization service, in CUs.
+        # The maximum number of elastic compute resources for the tiering service, in CUs.
         self.tiering_post_cu = tiering_post_cu
-        # The base compute resource count for the lake-stream synchronization service, in CUs.
+        # The baseline compute resource count for the lake-stream synchronization service, in CUs.
         self.tiering_pre_cu = tiering_pre_cu
         # The UID of the Alibaba Cloud account to which the instance belongs.
         self.uid = uid

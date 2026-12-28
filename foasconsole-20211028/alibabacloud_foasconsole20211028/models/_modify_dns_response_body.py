@@ -13,7 +13,7 @@ class ModifyDnsResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The returned data for the domain name configuration modification.
+        # The returned data for the domain name configuration update.
         self.result = result
         # Indicates whether the request is successful.
         self.success = success

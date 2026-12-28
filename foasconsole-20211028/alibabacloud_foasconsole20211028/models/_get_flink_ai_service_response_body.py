@@ -12,7 +12,7 @@ class GetFlinkAiServiceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data transfer object of the Flink AI service.
+        # The data transfer object for the Flink AI service.
         self.flink_ai_service_dto = flink_ai_service_dto
         # The request ID.
         self.request_id = request_id
@@ -56,17 +56,24 @@ class GetFlinkAiServiceResponseBody(DaraModel):
 class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO(DaraModel):
     def __init__(
         self,
+        billing_mode: str = None,
         deletion_protection: bool = None,
         flink_ai_instance_status: str = None,
         main_instance_id: str = None,
         region: str = None,
         resource_create_time: int = None,
     ):
-        # Indicates whether deletion protection is enabled.
+        # The billing method. Valid values:
+        # 
+        #  * POSTPAID: Pay-as-you-go by token.
+        # 
+        #  * POSTPAID_CREDIT: Pay-as-you-go by credit.
+        self.billing_mode = billing_mode
+        # Indicates whether release protection is enabled.
         self.deletion_protection = deletion_protection
         # The status of the Flink AI instance. Valid values:
         # - CLOSED: Closed or not activated.
-        # - WAITING: Waiting for activation after successful payment.
+        # - WAITING: Waiting (waiting for activation after successful payment).
         # - OPENING: Activating.
         # - RUNNING: Activated.
         # - CLOSING: Closing.
@@ -76,7 +83,7 @@ class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO(DaraModel):
         self.main_instance_id = main_instance_id
         # The region ID.
         self.region = region
-        # The activation time of the AI service. The value is a UNIX timestamp in milliseconds.
+        # The activation time of the AI service, in timestamp format (milliseconds).
         self.resource_create_time = resource_create_time
 
     def validate(self):
@@ -87,6 +94,9 @@ class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.billing_mode is not None:
+            result['BillingMode'] = self.billing_mode
+
         if self.deletion_protection is not None:
             result['DeletionProtection'] = self.deletion_protection
 
@@ -106,6 +116,9 @@ class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('BillingMode') is not None:
+            self.billing_mode = m.get('BillingMode')
+
         if m.get('DeletionProtection') is not None:
             self.deletion_protection = m.get('DeletionProtection')
 

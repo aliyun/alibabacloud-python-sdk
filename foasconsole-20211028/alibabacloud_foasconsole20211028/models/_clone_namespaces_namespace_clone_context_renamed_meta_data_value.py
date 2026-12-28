@@ -12,7 +12,7 @@ class CloneNamespacesNamespaceCloneContextRenamedMetaDataValue(DaraModel):
     ):
         # The original name of the metadata object.
         self.original_name = original_name
-        # The new name of the metadata object in the target namespace.
+        # The new name of the metadata object in the target project namespace.
         self.new_name = new_name
 
     def validate(self):

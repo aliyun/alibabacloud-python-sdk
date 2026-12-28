@@ -15,13 +15,13 @@ class FlussResourceSpec(DaraModel):
     ):
         # The disk capacity of a single TabletServer node, in GiB.
         self.disk_size_in_gb = disk_size_in_gb
-        # The node specifications of the TabletServer.
+        # The TabletServer node specifications.
         self.slave_model = slave_model
         # The number of TabletServer nodes.
         self.slave_num = slave_num
-        # The maximum number of elastic compute resources for the lake-stream synchronization service, in CUs.
+        # The maximum amount of elastic compute resources for the lake-streaming synchronization service, in CUs.
         self.tiering_post_cu = tiering_post_cu
-        # The baseline resource count of the lake-stream synchronization service, in CUs.
+        # The baseline compute resource count for the lake-streaming synchronization service, in CUs.
         self.tiering_pre_cu = tiering_pre_cu
 
     def validate(self):

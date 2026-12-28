@@ -18,7 +18,7 @@ class DescribeCloneNamespaceResponseBody(DaraModel):
         total_count: int = None,
         total_page: int = None,
     ):
-        # The list of namespace cloning records.
+        # The list of project namespace cloning records.
         self.clone_namespaces = clone_namespaces
         # The current page number.
         self.page_index = page_index
@@ -118,19 +118,19 @@ class DescribeCloneNamespaceResponseBodyCloneNamespaces(DaraModel):
     ):
         # The reason for the cloning failure.
         self.failure = failure
-        # The namespace cloning configuration.
+        # The project namespace cloning configuration.
         self.namespace_clone_conf = namespace_clone_conf
         # The renaming and job status information during the cloning process.
         self.namespace_clone_context = namespace_clone_context
-        # The ID of the namespace cloning record.
+        # The ID of the project namespace cloning record.
         self.namespace_clone_id = namespace_clone_id
         # The cloning progress for each resource kind.
         self.namespace_clone_progress = namespace_clone_progress
-        # The ID of the source workspace instance.
+        # The instance ID of the source workspace.
         self.source_instance_id = source_instance_id
         # The name of the source workspace.
         self.source_instance_name = source_instance_name
-        # The name of the source namespace.
+        # The name of the source project namespace.
         self.source_namespace = source_namespace
         # The ID of the source workspace.
         self.source_workspace = source_workspace
@@ -138,11 +138,11 @@ class DescribeCloneNamespaceResponseBodyCloneNamespaces(DaraModel):
         self.state = state
         # The current status.
         self.status = status
-        # The ID of the target workspace instance.
+        # The instance ID of the target workspace.
         self.target_instance_id = target_instance_id
         # The name of the target workspace.
         self.target_instance_name = target_instance_name
-        # The name of the target namespace.
+        # The name of the target project namespace.
         self.target_namespace = target_namespace
         # The ID of the target workspace.
         self.target_workspace = target_workspace
@@ -318,7 +318,7 @@ class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProgressClo
         self.failures = failures
         # The resource count of successfully cloned resources.
         self.success = success
-        # The total number of cloned resources for the resource kind.
+        # The total number of resources for the resource kind.
         self.total = total
 
     def validate(self):
@@ -474,9 +474,9 @@ class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStat
         target_id: str = None,
         target_name: str = None,
     ):
-        # The ID of the job in the target namespace.
+        # The ID of the job in the target project namespace.
         self.target_id = target_id
-        # The name of the job in the target namespace.
+        # The name of the job in the target project namespace.
         self.target_name = target_name
 
     def validate(self):
@@ -511,9 +511,9 @@ class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStat
         target_id: str = None,
         target_name: str = None,
     ):
-        # The ID of the job in the target namespace.
+        # The ID of the job in the target project namespace.
         self.target_id = target_id
-        # The name of the job in the target namespace.
+        # The name of the job in the target project namespace.
         self.target_name = target_name
 
     def validate(self):

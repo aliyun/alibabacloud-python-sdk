@@ -10,7 +10,7 @@ class BuyLxCommodityRequest(DaraModel):
         self,
         buy_lx_commodity_request: main_models.BuyLxCommodityRequestBuyLxCommodityRequest = None,
     ):
-        # The parameters for ordering Lingxiao resources.
+        # The request parameters for purchasing Lingxiao resources.
         self.buy_lx_commodity_request = buy_lx_commodity_request
 
     def validate(self):
@@ -47,7 +47,7 @@ class BuyLxCommodityRequestBuyLxCommodityRequest(DaraModel):
     ):
         # The commodity name.
         self.commodity_name = commodity_name
-        # The order quantity.
+        # The purchase quantity.
         # 
         # This parameter is required.
         self.commodity_num = commodity_num
@@ -57,7 +57,7 @@ class BuyLxCommodityRequestBuyLxCommodityRequest(DaraModel):
         self.commodity_type = commodity_type
         # The number of cycles.
         self.duration = duration
-        # The subscription cycle.
+        # The billing cycle.
         self.pricing_cycle = pricing_cycle
 
     def validate(self):

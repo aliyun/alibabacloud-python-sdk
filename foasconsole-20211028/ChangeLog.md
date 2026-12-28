@@ -1,3 +1,8 @@
+2026-12-28 Version: 2.6.1
+- Update API GetFlinkAiService: add response parameters Body.FlinkAiServiceDTO.BillingMode.
+- Update API OpenFlinkAiService: add request parameters BillingMode.
+
+
 2026-12-09 Version: 2.6.0
 - Support API BuyLxCommodity.
 - Support API CancelCloneNamespace.

@@ -23,29 +23,17 @@ class TokenUsageDetailDTO(DaraModel):
         usage_type: str = None,
         workspace: str = None,
     ):
-        # The associated items of the intelligent assistant, such as jobs and deployments.
         self.biz_objects = biz_objects
-        # namespace
         self.namespace = namespace
-        # The time when the request is initiated, in epoch milliseconds.
         self.occurred_at = occurred_at
-        # The inspection configuration.
         self.scope_config = scope_config
-        # The inspection type.
         self.scope_type = scope_type
-        # The session ID shared across multiple requests in the same session.
         self.session_id = session_id
-        # The request status.
         self.status = status
-        # The number of jobs covered by the inspection.
         self.total_jobs = total_jobs
-        # The number of tokens consumed by this request.
         self.total_tokens = total_tokens
-        # The request trigger type, such as cron or manual.
         self.trigger_source = trigger_source
-        # The token consumption scenario.
         self.usage_type = usage_type
-        # workspace
         self.workspace = workspace
 
     def validate(self):
@@ -151,9 +139,7 @@ class TokenUsageDetailDTOScopeConfig(DaraModel):
         deployment_ids: List[str] = None,
         tags: Dict[str, List[str]] = None,
     ):
-        # The list of deployments selected for inspection.
         self.deployment_ids = deployment_ids
-        # The tag configuration selected for inspection.
         self.tags = tags
 
     def validate(self):
@@ -191,11 +177,8 @@ class TokenUsageDetailDTOBizObjects(DaraModel):
         kind: str = None,
         name: str = None,
     ):
-        # The ID of the associated item.
         self.id = id
-        # The type of the associated item.
         self.kind = kind
-        # The name of the associated item.
         self.name = name
 
     def validate(self):

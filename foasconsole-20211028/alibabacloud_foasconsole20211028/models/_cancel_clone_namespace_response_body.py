@@ -18,7 +18,7 @@ class CancelCloneNamespaceResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request to stop the cloning task was successfully submitted.
+        # Indicates whether the request to stop cloning was successfully submitted.
         self.result = result
 
     def validate(self):

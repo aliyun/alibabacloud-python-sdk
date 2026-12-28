@@ -19,16 +19,17 @@ class ModifyInstanceSpecRequest(DaraModel):
         resource_spec: main_models.ModifyInstanceSpecRequestResourceSpec = None,
         use_promotion_code: bool = None,
     ):
-        # Specifies whether the workspace has cross-zone high-availability resources.
+        # Specifies whether the workspace has zone-disaster recovery resources.
         self.ha = ha
-        # The description of the cross-zone high-availability resources.
+        # The description of zone-disaster recovery resources.
         self.ha_resource_spec = ha_resource_spec
-        # The vSwitch group in the secondary zone for cross-zone high availability.
+        # The vSwitch group in the secondary zone for zone-disaster recovery.
         self.ha_vswitch_ids = ha_vswitch_ids
         # The instance ID of the order.
         # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The coupon code used for this workspace specification change.
         self.promotion_code = promotion_code
         # The region ID.
         # 
@@ -38,6 +39,9 @@ class ModifyInstanceSpecRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_spec = resource_spec
+        # Specifies whether to use a coupon for this workspace specification change. Valid values:
+        # - true: Uses a coupon.
+        # - false: Does not use a coupon.
         self.use_promotion_code = use_promotion_code
 
     def validate(self):

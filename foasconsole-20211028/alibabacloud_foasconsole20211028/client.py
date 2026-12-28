@@ -1761,11 +1761,11 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.GetFlinkAiServiceResponse:
         request.validate()
-        body = {}
+        query = {}
         if not DaraCore.is_null(request.region):
-            body['Region'] = request.region
+            query['Region'] = request.region
         req = open_api_util_models.OpenApiRequest(
-            body = Utils.parse_to_map(body)
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'GetFlinkAiService',
@@ -1789,11 +1789,11 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.GetFlinkAiServiceResponse:
         request.validate()
-        body = {}
+        query = {}
         if not DaraCore.is_null(request.region):
-            body['Region'] = request.region
+            query['Region'] = request.region
         req = open_api_util_models.OpenApiRequest(
-            body = Utils.parse_to_map(body)
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'GetFlinkAiService',
@@ -3001,11 +3001,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.OpenFlinkAiServiceResponse:
         request.validate()
-        body = {}
+        query = {}
+        if not DaraCore.is_null(request.billing_mode):
+            query['BillingMode'] = request.billing_mode
         if not DaraCore.is_null(request.region):
-            body['Region'] = request.region
+            query['Region'] = request.region
         req = open_api_util_models.OpenApiRequest(
-            body = Utils.parse_to_map(body)
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'OpenFlinkAiService',
@@ -3029,11 +3031,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.OpenFlinkAiServiceResponse:
         request.validate()
-        body = {}
+        query = {}
+        if not DaraCore.is_null(request.billing_mode):
+            query['BillingMode'] = request.billing_mode
         if not DaraCore.is_null(request.region):
-            body['Region'] = request.region
+            query['Region'] = request.region
         req = open_api_util_models.OpenApiRequest(
-            body = Utils.parse_to_map(body)
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'OpenFlinkAiService',

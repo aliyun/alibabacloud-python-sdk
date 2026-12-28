@@ -23,7 +23,7 @@ class CloneNamespaceRequest(DaraModel):
         target_instance_id: str = None,
         target_namespace: str = None,
     ):
-        # Specifies whether to clone stream jobs with their state.
+        # Specifies whether to clone stream jobs with state.
         self.clone_deployment_with_state = clone_deployment_with_state
         # The clone type.
         self.clone_type = clone_type
@@ -41,7 +41,7 @@ class CloneNamespaceRequest(DaraModel):
         self.region = region
         # The clone mode for running stream jobs. Valid values: SKIP, DO_NOT_SKIP.
         self.running_stream_deployment_clone_mode = running_stream_deployment_clone_mode
-        # The list of resource types to clone.
+        # The list of resource types selected for cloning.
         self.selected_clone_types = selected_clone_types
         # The ID of the source workspace.
         # 
