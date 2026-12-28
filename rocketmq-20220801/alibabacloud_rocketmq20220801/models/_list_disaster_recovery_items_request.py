@@ -12,13 +12,13 @@ class ListDisasterRecoveryItemsRequest(DaraModel):
         page_size: int = None,
         topic_name: str = None,
     ):
-        # The filter condition. Filters by topicName.
+        # The filter condition used to filter results by topic name.
         self.filter = filter
-        # The page number of the results to return.
+        # The page number of the returned results.
         self.page_number = page_number
-        # The maximum number of results to return per page.
+        # The number of entries to return per page.
         self.page_size = page_size
-        # The topic name.
+        # The name of the topic.
         self.topic_name = topic_name
 
     def validate(self):

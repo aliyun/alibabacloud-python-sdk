@@ -19,21 +19,21 @@ class ListConsumerGroupsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The fault code.
+        # The error code.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
-        # The dynamic fault code.
+        # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic fault message.
+        # The dynamic error message.
         self.dynamic_message = dynamic_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The fault message.
+        # The error message.
         self.message = message
-        # The request ID. Each request has a unique ID, which is active for troubleshooting and locating issues.
+        # The ID of the request. Each request ID is unique and can be used for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the operation is execute successfully.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -108,13 +108,13 @@ class ListConsumerGroupsResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The paging data.
+        # The paginated data.
         self.list = list
         # The current page number.
         self.page_number = page_number
-        # The paging size.
+        # The number of entries per page.
         self.page_size = page_size
-        # The total number of returned results.
+        # The total number of returned entries.
         self.total_count = total_count
 
     def validate(self):
@@ -168,6 +168,7 @@ class ListConsumerGroupsResponseBodyDataList(DaraModel):
         self,
         consumer_group_id: str = None,
         create_time: str = None,
+        create_timestamp: int = None,
         instance_id: str = None,
         max_receive_tps: int = None,
         message_model: str = None,
@@ -176,27 +177,32 @@ class ListConsumerGroupsResponseBodyDataList(DaraModel):
         status: str = None,
         topic_name: str = None,
         update_time: str = None,
+        update_timestamp: int = None,
     ):
-        # The consumer group ID.
+        # The ID of the consumer group.
         self.consumer_group_id = consumer_group_id
-        # The creation time of the consumer group, in the format of YYYY-MM-DD HH:mm:ss.
+        # The time when the consumer group was created. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
+        # The creation timestamp.
+        self.create_timestamp = create_timestamp
         # The instance ID.
         self.instance_id = instance_id
-        # The maximum TPS for consuming messages.
+        # The maximum transactions per second (TPS) for message consumption.
         self.max_receive_tps = max_receive_tps
-        # The consumption pattern.
+        # The consumption mode.
         self.message_model = message_model
         # The region ID of the instance.
         self.region_id = region_id
-        # The remarks of the consumer group.
+        # The remarks for the consumer group.
         self.remark = remark
         # The status of the consumer group.
         self.status = status
-        # The topic name for the lite type.
+        # The topic name of the lite type.
         self.topic_name = topic_name
-        # The last update time of the consumer group, in the format of YYYY-MM-DD HH:mm:ss.
+        # The time when the consumer group was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.update_time = update_time
+        # The update timestamp.
+        self.update_timestamp = update_timestamp
 
     def validate(self):
         pass
@@ -211,6 +217,9 @@ class ListConsumerGroupsResponseBodyDataList(DaraModel):
 
         if self.create_time is not None:
             result['createTime'] = self.create_time
+
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
 
         if self.instance_id is not None:
             result['instanceId'] = self.instance_id
@@ -236,6 +245,9 @@ class ListConsumerGroupsResponseBodyDataList(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
+
         return result
 
     def from_map(self, m: dict = None):
@@ -245,6 +257,9 @@ class ListConsumerGroupsResponseBodyDataList(DaraModel):
 
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
+
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
 
         if m.get('instanceId') is not None:
             self.instance_id = m.get('instanceId')
@@ -269,6 +284,9 @@ class ListConsumerGroupsResponseBodyDataList(DaraModel):
 
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
+
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
 
         return self
 

@@ -15,12 +15,12 @@ class ListMigrationOperationsShrinkRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The business status of the operation.
+        # The operation business status.
         self.business_status_shrink = business_status_shrink
         # The filter conditions for the query.
         # 
         # >
-        # > - Supports filtering based on the operationKey, which is the topic name.
+        # > - Supports filtering by operationKey, which is the topic name.
         self.filter = filter
         # The instance ID.
         self.instance_id = instance_id
@@ -30,11 +30,11 @@ class ListMigrationOperationsShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.operation_type = operation_type
-        # The page number.
+        # The page number of the returned results.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries to return per page.
         # 
         # This parameter is required.
         self.page_size = page_size

@@ -12,13 +12,13 @@ class ListTopicsShrinkRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The filter condition for the query. If not specified, all topics in the instance are returned.
+        # The filter condition for the query. If this parameter is not specified, all topics of the instance are queried.
         self.filter = filter
-        # The message type of the topic.
+        # The message types of the topics.
         self.message_types_shrink = message_types_shrink
-        # The page number of the results to return.
+        # The page number of the returned results.
         self.page_number = page_number
-        # The maximum number of results to display per page.
+        # The number of entries to return on each page.
         self.page_size = page_size
 
     def validate(self):

@@ -12,13 +12,13 @@ class ListDisasterRecoveryPlansRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The filter condition. Filters backup plans by backup name or backup description.
+        # The filter conditions used to filter backup plans by backup name or backup description.
         self.filter = filter
         # The instance ID.
         self.instance_id = instance_id
-        # The page number of the page to return.
+        # The page number.
         self.page_number = page_number
-        # The maximum number of entries to return on each page.
+        # The number of entries to return on each page.
         self.page_size = page_size
 
     def validate(self):

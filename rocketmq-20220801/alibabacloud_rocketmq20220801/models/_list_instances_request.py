@@ -17,34 +17,34 @@ class ListInstancesRequest(DaraModel):
         storage_secret_key: str = None,
         tags: str = None,
     ):
-        # The filter condition for the query. If you do not specify this parameter, all instances are queried.
+        # The filter condition for the query. If this parameter is not specified, all instances are queried.
         self.filter = filter
-        # The paging number. Specifies the page of results to return.
+        # The page number of the returned results.
         # 
         # Valid values: 1 to 100000000.
         # 
-        # If you set this parameter to a value less than 1, the system uses 1 as the default value. If you set this parameter to a value greater than 100000000, the system uses 100000000 as the default value.
+        # If the specified value is less than 1, the system defaults to 1. If the specified value is greater than 100000000, the system defaults to 100000000.
         self.page_number = page_number
-        # The paging size. The maximum number of results to return on each page.
+        # The number of entries to return on each page.
         # 
         # Valid values: 10 to 200.
         # 
-        # If you set this parameter to a value less than 10, the system uses 10 as the default value. If you set this parameter to a value greater than 200, the system uses 200 as the default value.
+        # If the specified value is less than 10, the system defaults to 10. If the specified value is greater than 200, the system defaults to 200.
         self.page_size = page_size
         # The ID of the resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
-        # The primary series encoding of the instance.
+        # The primary series code of the instance.
         # 
         # Valid values:
         # - standard: Standard Edition.
         # - ultimate: Platinum Edition.
         # - professional: Professional Edition.
-        # - dedicated: Dedicated Edition.
+        # - dedicated: Exclusive Edition.
         # - shared: Shared Edition.
         self.series_codes = series_codes
         # The storage encryption key.
         self.storage_secret_key = storage_secret_key
-        # The list of resource labels that are used to filter instances.
+        # The list of resource tags used to filter instances.
         self.tags = tags
 
     def validate(self):

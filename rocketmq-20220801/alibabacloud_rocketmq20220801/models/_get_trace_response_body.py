@@ -21,7 +21,7 @@ class GetTraceResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The response data.
+        # The returned result.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -31,9 +31,9 @@ class GetTraceResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The error message.
         self.message = message
-        # The request ID. Each request ID is unique and can be used for troubleshooting.
+        # The request ID. Each request ID is unique and can be used for troubleshooting and issue resolution.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the execution was successful.
         self.success = success
 
     def validate(self):
@@ -239,6 +239,7 @@ class GetTraceResponseBodyDataProducerInfoRecords(DaraModel):
     def __init__(
         self,
         arrive_time: str = None,
+        arrive_timestamp: int = None,
         client_host: str = None,
         dlq_origin_message_id: str = None,
         dlq_origin_topic: str = None,
@@ -246,27 +247,35 @@ class GetTraceResponseBodyDataProducerInfoRecords(DaraModel):
         produce_duration: int = None,
         produce_status: str = None,
         produce_time: str = None,
+        produce_timestamp: int = None,
         recall_time: str = None,
+        recall_timestamp: int = None,
         user_name: str = None,
     ):
-        # The arrival time. Format: YYYY-MM-DD HH:mm:ss.
+        # The arrival time, in the YYYY-MM-DD HH:mm:ss format.
         self.arrive_time = arrive_time
+        # The timestamp when the message arrived.
+        self.arrive_timestamp = arrive_timestamp
         # The hostname.
         self.client_host = client_host
-        # The message ID in the dead-letter queue.
+        # The dead-letter queue message ID.
         self.dlq_origin_message_id = dlq_origin_message_id
         # The dead-letter queue topic.
         self.dlq_origin_topic = dlq_origin_topic
         # The message source.
         self.message_source = message_source
-        # The send duration.
+        # The duration taken to send the message.
         self.produce_duration = produce_duration
-        # The send status.
+        # The sending status.
         self.produce_status = produce_status
-        # The time when the message was sent. Format: YYYY-MM-DD HH:mm:ss.
+        # The time when the message was sent, in the YYYY-MM-DD HH:mm:ss format.
         self.produce_time = produce_time
-        # The time when the recall request was initiated. This field is not empty when the messageSource is recall.
+        # The timestamp when the message was sent.
+        self.produce_timestamp = produce_timestamp
+        # The time when the recall request was initiated. This field is not empty when messageSource is set to recall.
         self.recall_time = recall_time
+        # The recall timestamp.
+        self.recall_timestamp = recall_timestamp
         # The producer name.
         self.user_name = user_name
 
@@ -280,6 +289,9 @@ class GetTraceResponseBodyDataProducerInfoRecords(DaraModel):
             result = _map
         if self.arrive_time is not None:
             result['arriveTime'] = self.arrive_time
+
+        if self.arrive_timestamp is not None:
+            result['arriveTimestamp'] = self.arrive_timestamp
 
         if self.client_host is not None:
             result['clientHost'] = self.client_host
@@ -302,8 +314,14 @@ class GetTraceResponseBodyDataProducerInfoRecords(DaraModel):
         if self.produce_time is not None:
             result['produceTime'] = self.produce_time
 
+        if self.produce_timestamp is not None:
+            result['produceTimestamp'] = self.produce_timestamp
+
         if self.recall_time is not None:
             result['recallTime'] = self.recall_time
+
+        if self.recall_timestamp is not None:
+            result['recallTimestamp'] = self.recall_timestamp
 
         if self.user_name is not None:
             result['userName'] = self.user_name
@@ -314,6 +332,9 @@ class GetTraceResponseBodyDataProducerInfoRecords(DaraModel):
         m = m or dict()
         if m.get('arriveTime') is not None:
             self.arrive_time = m.get('arriveTime')
+
+        if m.get('arriveTimestamp') is not None:
+            self.arrive_timestamp = m.get('arriveTimestamp')
 
         if m.get('clientHost') is not None:
             self.client_host = m.get('clientHost')
@@ -336,8 +357,14 @@ class GetTraceResponseBodyDataProducerInfoRecords(DaraModel):
         if m.get('produceTime') is not None:
             self.produce_time = m.get('produceTime')
 
+        if m.get('produceTimestamp') is not None:
+            self.produce_timestamp = m.get('produceTimestamp')
+
         if m.get('recallTime') is not None:
             self.recall_time = m.get('recallTime')
+
+        if m.get('recallTimestamp') is not None:
+            self.recall_timestamp = m.get('recallTimestamp')
 
         if m.get('userName') is not None:
             self.user_name = m.get('userName')
@@ -350,6 +377,7 @@ class GetTraceResponseBodyDataMessageInfo(DaraModel):
         body: str = None,
         born_host: str = None,
         born_time: str = None,
+        born_timestamp: int = None,
         instance_id: str = None,
         lite_topic_name: str = None,
         message_group: str = None,
@@ -360,23 +388,26 @@ class GetTraceResponseBodyDataMessageInfo(DaraModel):
         region_id: str = None,
         store_host: str = None,
         store_time: str = None,
+        store_timestamp: int = None,
         topic_name: str = None,
         transaction_id: str = None,
         user_properties: Dict[str, str] = None,
     ):
         # The message body.
         self.body = body
-        # The host that generated the message.
+        # The source host of the message.
         self.born_host = born_host
-        # The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
+        # The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.
         self.born_time = born_time
+        # The time when the message was generated.
+        self.born_timestamp = born_timestamp
         # The instance ID.
         self.instance_id = instance_id
         # The lite topic name.
         self.lite_topic_name = lite_topic_name
-        # The message group. This field was previously known as the sharding key and is specific to ordered messages.
+        # The previous sharding key, which is exclusive to ordered messages.
         self.message_group = message_group
-        # The message ID.
+        # The ID of the message.
         self.message_id = message_id
         # The message key.
         self.message_keys = message_keys
@@ -386,10 +417,12 @@ class GetTraceResponseBodyDataMessageInfo(DaraModel):
         self.message_type = message_type
         # The region ID.
         self.region_id = region_id
-        # The log broker where the message is stored.
+        # The log broker host.
         self.store_host = store_host
-        # The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.
+        # The log broker storage time, in the YYYY-MM-DD HH:mm:ss format.
         self.store_time = store_time
+        # The log broker storage time.
+        self.store_timestamp = store_timestamp
         # The topic name.
         self.topic_name = topic_name
         # The transaction ID.
@@ -413,6 +446,9 @@ class GetTraceResponseBodyDataMessageInfo(DaraModel):
 
         if self.born_time is not None:
             result['bornTime'] = self.born_time
+
+        if self.born_timestamp is not None:
+            result['bornTimestamp'] = self.born_timestamp
 
         if self.instance_id is not None:
             result['instanceId'] = self.instance_id
@@ -444,6 +480,9 @@ class GetTraceResponseBodyDataMessageInfo(DaraModel):
         if self.store_time is not None:
             result['storeTime'] = self.store_time
 
+        if self.store_timestamp is not None:
+            result['storeTimestamp'] = self.store_timestamp
+
         if self.topic_name is not None:
             result['topicName'] = self.topic_name
 
@@ -465,6 +504,9 @@ class GetTraceResponseBodyDataMessageInfo(DaraModel):
 
         if m.get('bornTime') is not None:
             self.born_time = m.get('bornTime')
+
+        if m.get('bornTimestamp') is not None:
+            self.born_timestamp = m.get('bornTimestamp')
 
         if m.get('instanceId') is not None:
             self.instance_id = m.get('instanceId')
@@ -496,6 +538,9 @@ class GetTraceResponseBodyDataMessageInfo(DaraModel):
         if m.get('storeTime') is not None:
             self.store_time = m.get('storeTime')
 
+        if m.get('storeTimestamp') is not None:
+            self.store_timestamp = m.get('storeTimestamp')
+
         if m.get('topicName') is not None:
             self.topic_name = m.get('topicName')
 
@@ -522,7 +567,7 @@ class GetTraceResponseBodyDataConsumerInfos(DaraModel):
         self.consumer_group_id = consumer_group_id
         # The dead-letter information.
         self.dead_letter_info = dead_letter_info
-        # Indicates whether the message is a dead-letter message.
+        # Specifies whether the message is a dead-letter message.
         self.dead_message = dead_message
         # The list of consumption records.
         self.records = records
@@ -596,7 +641,7 @@ class GetTraceResponseBodyDataConsumerInfosRecords(DaraModel):
         self.client_host = client_host
         # The consumption status.
         self.consume_status = consume_status
-        # Indicates whether ordered consumption is enabled.
+        # Specifies whether ordered consumption is enabled.
         self.fifo_enable = fifo_enable
         # The list of operations.
         self.operations = operations
@@ -669,14 +714,17 @@ class GetTraceResponseBodyDataConsumerInfosRecordsOperations(DaraModel):
         dead_message: bool = None,
         invisible_time: int = None,
         operate_time: str = None,
+        operate_timestamp: int = None,
         operate_type: str = None,
     ):
-        # Indicates whether the message is a dead-letter message.
+        # Specifies whether the message is a dead-letter message.
         self.dead_message = dead_message
-        # The invisibility duration in milliseconds.
+        # The invisibility duration, in milliseconds.
         self.invisible_time = invisible_time
-        # The operation time. Format: YYYY-MM-DD HH:mm:ss.
+        # The operation time, in the YYYY-MM-DD HH:mm:ss format.
         self.operate_time = operate_time
+        # The operation timestamp.
+        self.operate_timestamp = operate_timestamp
         # The operation type.
         self.operate_type = operate_type
 
@@ -697,6 +745,9 @@ class GetTraceResponseBodyDataConsumerInfosRecordsOperations(DaraModel):
         if self.operate_time is not None:
             result['operateTime'] = self.operate_time
 
+        if self.operate_timestamp is not None:
+            result['operateTimestamp'] = self.operate_timestamp
+
         if self.operate_type is not None:
             result['operateType'] = self.operate_type
 
@@ -713,6 +764,9 @@ class GetTraceResponseBodyDataConsumerInfosRecordsOperations(DaraModel):
         if m.get('operateTime') is not None:
             self.operate_time = m.get('operateTime')
 
+        if m.get('operateTimestamp') is not None:
+            self.operate_timestamp = m.get('operateTimestamp')
+
         if m.get('operateType') is not None:
             self.operate_type = m.get('operateType')
 
@@ -723,12 +777,15 @@ class GetTraceResponseBodyDataConsumerInfosDeadLetterInfo(DaraModel):
         self,
         message_id: str = None,
         to_dlq_time: str = None,
+        to_dlq_timestamp: int = None,
         topic_name: str = None,
     ):
         # The message ID.
         self.message_id = message_id
-        # The time when the message was sent to the dead-letter queue. Format: YYYY-MM-DD HH:mm:ss.
+        # The time when the message was sent to the dead-letter queue, in the YYYY-MM-DD HH:mm:ss format.
         self.to_dlq_time = to_dlq_time
+        # The timestamp when the message arrived at the dead-letter queue.
+        self.to_dlq_timestamp = to_dlq_timestamp
         # The topic name.
         self.topic_name = topic_name
 
@@ -746,6 +803,9 @@ class GetTraceResponseBodyDataConsumerInfosDeadLetterInfo(DaraModel):
         if self.to_dlq_time is not None:
             result['toDlqTime'] = self.to_dlq_time
 
+        if self.to_dlq_timestamp is not None:
+            result['toDlqTimestamp'] = self.to_dlq_timestamp
+
         if self.topic_name is not None:
             result['topicName'] = self.topic_name
 
@@ -759,6 +819,9 @@ class GetTraceResponseBodyDataConsumerInfosDeadLetterInfo(DaraModel):
         if m.get('toDlqTime') is not None:
             self.to_dlq_time = m.get('toDlqTime')
 
+        if m.get('toDlqTimestamp') is not None:
+            self.to_dlq_timestamp = m.get('toDlqTimestamp')
+
         if m.get('topicName') is not None:
             self.topic_name = m.get('topicName')
 
@@ -770,14 +833,17 @@ class GetTraceResponseBodyDataBrokerInfo(DaraModel):
         delay_status: str = None,
         operations: List[main_models.GetTraceResponseBodyDataBrokerInfoOperations] = None,
         preset_delay_time: str = None,
+        preset_delay_timestamp: int = None,
         recall_result: str = None,
     ):
-        # The scheduled status.
+        # The scheduling status.
         self.delay_status = delay_status
         # The list of operations.
         self.operations = operations
-        # The preset delivery time. Format: YYYY-MM-DD HH:mm:ss.
+        # The preset delivery time, in the YYYY-MM-DD HH:mm:ss format.
         self.preset_delay_time = preset_delay_time
+        # The preset delivery timestamp.
+        self.preset_delay_timestamp = preset_delay_timestamp
         # The recall result. This field is not empty when a recall record exists.
         self.recall_result = recall_result
 
@@ -803,6 +869,9 @@ class GetTraceResponseBodyDataBrokerInfo(DaraModel):
         if self.preset_delay_time is not None:
             result['presetDelayTime'] = self.preset_delay_time
 
+        if self.preset_delay_timestamp is not None:
+            result['presetDelayTimestamp'] = self.preset_delay_timestamp
+
         if self.recall_result is not None:
             result['recallResult'] = self.recall_result
 
@@ -822,6 +891,9 @@ class GetTraceResponseBodyDataBrokerInfo(DaraModel):
         if m.get('presetDelayTime') is not None:
             self.preset_delay_time = m.get('presetDelayTime')
 
+        if m.get('presetDelayTimestamp') is not None:
+            self.preset_delay_timestamp = m.get('presetDelayTimestamp')
+
         if m.get('recallResult') is not None:
             self.recall_result = m.get('recallResult')
 
@@ -831,10 +903,13 @@ class GetTraceResponseBodyDataBrokerInfoOperations(DaraModel):
     def __init__(
         self,
         operate_time: str = None,
+        operate_timestamp: int = None,
         operate_type: str = None,
     ):
-        # The operation time. Format: YYYY-MM-DD HH:mm:ss.
+        # The operation time, in the YYYY-MM-DD HH:mm:ss format.
         self.operate_time = operate_time
+        # The operation timestamp.
+        self.operate_timestamp = operate_timestamp
         # The operation type.
         self.operate_type = operate_type
 
@@ -849,6 +924,9 @@ class GetTraceResponseBodyDataBrokerInfoOperations(DaraModel):
         if self.operate_time is not None:
             result['operateTime'] = self.operate_time
 
+        if self.operate_timestamp is not None:
+            result['operateTimestamp'] = self.operate_timestamp
+
         if self.operate_type is not None:
             result['operateType'] = self.operate_type
 
@@ -858,6 +936,9 @@ class GetTraceResponseBodyDataBrokerInfoOperations(DaraModel):
         m = m or dict()
         if m.get('operateTime') is not None:
             self.operate_time = m.get('operateTime')
+
+        if m.get('operateTimestamp') is not None:
+            self.operate_timestamp = m.get('operateTimestamp')
 
         if m.get('operateType') is not None:
             self.operate_type = m.get('operateType')

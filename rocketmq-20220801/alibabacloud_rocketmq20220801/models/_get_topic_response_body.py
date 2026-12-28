@@ -29,9 +29,9 @@ class GetTopicResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The error message.
         self.message = message
-        # The request ID. Each request has a unique ID that you can use to troubleshoot and locate issues.
+        # The request ID. Each request ID is unique and can be used for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the operation was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -102,6 +102,7 @@ class GetTopicResponseBodyData(DaraModel):
     def __init__(
         self,
         create_time: str = None,
+        create_timestamp: int = None,
         instance_id: str = None,
         lite_topic_expiration: int = None,
         max_send_tps: int = None,
@@ -112,36 +113,36 @@ class GetTopicResponseBodyData(DaraModel):
         status: str = None,
         topic_name: str = None,
         update_time: str = None,
+        update_timestamp: int = None,
     ):
-        # The time when the topic was created, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the topic was created. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
+        # The time when the topic was created.
+        self.create_timestamp = create_timestamp
         # The ID of the instance to which the topic belongs.
         self.instance_id = instance_id
         # The expiration time of the lite topic, in minutes.
         self.lite_topic_expiration = lite_topic_expiration
-        # The maximum TPS for sending messages.
+        # The maximum transactions per second (TPS) for sending messages.
         self.max_send_tps = max_send_tps
-        # The message type of the topic. Valid values:
-        # - TRANSACTION: transactional message
-        # - FIFO: ordered message
-        # - DELAY: scheduled message or delayed message
-        # - LITE: lightweight topic message
-        # - NORMAL: normal message
+        # The message type of the topic.
         self.message_type = message_type
-        # The maximum message priority allowed for the topic. Valid values: 0 to 9. A higher value indicates a higher priority.
+        # The maximum message priority allowed for the topic. Valid values: 0 to 9. A larger value indicates a higher priority.
         self.priority = priority
         # The ID of the region to which the instance belongs.
         self.region_id = region_id
         # The remarks for the topic.
         self.remark = remark
         # The status of the topic. Valid values:
-        # - RUNNING: running
-        # - CREATING: creating
+        # - RUNNING: The topic is running.
+        # - CREATING: The topic is being created.
         self.status = status
-        # The topic name.
+        # The name of the topic.
         self.topic_name = topic_name
-        # The last time the topic was modified, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the topic was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.update_time = update_time
+        # The time when the topic was last updated.
+        self.update_timestamp = update_timestamp
 
     def validate(self):
         pass
@@ -153,6 +154,9 @@ class GetTopicResponseBodyData(DaraModel):
             result = _map
         if self.create_time is not None:
             result['createTime'] = self.create_time
+
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
 
         if self.instance_id is not None:
             result['instanceId'] = self.instance_id
@@ -184,12 +188,18 @@ class GetTopicResponseBodyData(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
+
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
 
         if m.get('instanceId') is not None:
             self.instance_id = m.get('instanceId')
@@ -220,6 +230,9 @@ class GetTopicResponseBodyData(DaraModel):
 
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
+
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
 
         return self
 

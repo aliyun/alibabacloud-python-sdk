@@ -114,6 +114,7 @@ class GetDisasterRecoveryPlanResponseBodyData(DaraModel):
         self,
         auto_sync_checkpoint: bool = None,
         create_time: str = None,
+        create_timestamp: int = None,
         ext_info: Dict[str, str] = None,
         instances: List[main_models.GetDisasterRecoveryPlanResponseBodyDataInstances] = None,
         plan_desc: str = None,
@@ -123,13 +124,16 @@ class GetDisasterRecoveryPlanResponseBodyData(DaraModel):
         plan_type: str = None,
         sync_checkpoint_enabled: bool = None,
         update_time: str = None,
+        update_timestamp: int = None,
     ):
         # Specifies whether automatic synchronization of consumer offsets is enabled.
         # 
-        # > This parameter takes effect only when consumer offset synchronization is enabled. That is, the `syncCheckpointEnabled` field is set to true.
+        # > This parameter takes effect only when consumer offset synchronization is enabled, which means the `syncCheckpointEnabled` field is set to true.
         self.auto_sync_checkpoint = auto_sync_checkpoint
-        # The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The creation time. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
+        # The creation timestamp.
+        self.create_timestamp = create_timestamp
         # The extended information.
         self.ext_info = ext_info
         # The instances that participate in the backup plan.
@@ -141,18 +145,20 @@ class GetDisasterRecoveryPlanResponseBodyData(DaraModel):
         # The name of the plan.
         self.plan_name = plan_name
         # The status of the plan. Valid values:
-        # - CREATED: Created.
-        # - RUNNING: Running.
-        # - DELETED: Deleted.
+        # - CREATED: created.
+        # - RUNNING: running.
+        # - DELETED: deleted.
         self.plan_status = plan_status
         # The type of the plan. Valid values:
-        # - ACTIVE_PASSIVE: One-way backup.
-        # - ACTIVE_ACTIVE: Two-way backup.
+        # - ACTIVE_PASSIVE: one-way backup.
+        # - ACTIVE_ACTIVE: two-way backup.
         self.plan_type = plan_type
         # Specifies whether consumer offset synchronization is enabled.
         self.sync_checkpoint_enabled = sync_checkpoint_enabled
-        # The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The update time. The format is YYYY-MM-DD HH:mm:ss.
         self.update_time = update_time
+        # The update timestamp.
+        self.update_timestamp = update_timestamp
 
     def validate(self):
         if self.instances:
@@ -170,6 +176,9 @@ class GetDisasterRecoveryPlanResponseBodyData(DaraModel):
 
         if self.create_time is not None:
             result['createTime'] = self.create_time
+
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
 
         if self.ext_info is not None:
             result['extInfo'] = self.ext_info
@@ -200,6 +209,9 @@ class GetDisasterRecoveryPlanResponseBodyData(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
+
         return result
 
     def from_map(self, m: dict = None):
@@ -209,6 +221,9 @@ class GetDisasterRecoveryPlanResponseBodyData(DaraModel):
 
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
+
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
 
         if m.get('extInfo') is not None:
             self.ext_info = m.get('extInfo')
@@ -239,6 +254,9 @@ class GetDisasterRecoveryPlanResponseBodyData(DaraModel):
 
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
+
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
 
         return self
 
@@ -272,7 +290,7 @@ class GetDisasterRecoveryPlanResponseBodyDataInstances(DaraModel):
         self.instance_role = instance_role
         # The type of the instance.
         self.instance_type = instance_type
-        # The message filtering property.
+        # The message filtering properties.
         self.message_property = message_property
         # The network type.
         self.network_type = network_type

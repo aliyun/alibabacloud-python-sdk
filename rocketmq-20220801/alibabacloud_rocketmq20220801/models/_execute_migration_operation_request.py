@@ -54,19 +54,19 @@ class ExecuteMigrationOperationRequestOperationParam(DaraModel):
         # The parameter information. The parameter type is a JSON string. Refer to the examples.
         # 
         # Valid values for the action field:
-        # - MIGRATE_FORWARD: Migrate forward.
-        # - MIGRATE_BACKWARD: Migrate backward.
+        # - MIGRATE_FORWARD: migrate forward
+        # - MIGRATE_BACKWARD: migrate backward
         # 
         # Valid values for the targetStage field:
-        #   - MIGRATE_WAIT: Read and write the source cluster.
-        #   - DOUBLE_READ: Write to the source cluster with redundant reads.
-        #   - SWITCH_WRITE: Write to the destination cluster with redundant reads.
-        #   - MIGRATE_FINISH: Read and write the destination cluster.
+        #   - MIGRATE_WAIT: read and write the source cluster
+        #   - DOUBLE_READ: write to the source cluster with redundant reads
+        #   - SWITCH_WRITE: write to the destination cluster with redundant reads
+        #   - MIGRATE_FINISH: read and write the destination cluster
         # 
         # 
         # > 
-        # > - For forward migration, you can only advance to the next stage sequentially.
-        # > - For rollback, you can roll back to any previous stage.
+        # > - For migrating forward, you can only advance to the next stage sequentially.
+        # > - For rolling back, you can roll back to any previous stage.
         self.param_data = param_data
 
     def validate(self):

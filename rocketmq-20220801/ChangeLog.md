@@ -1,3 +1,62 @@
+2026-12-28 Version: 6.0.1
+- Update API ExecuteMigrationOperation: add response parameters Body.data.createTimestamp.
+- Update API ExecuteMigrationOperation: add response parameters Body.data.updateTimestamp.
+- Update API GetConsumerGroup: add response parameters Body.data.createTimestamp.
+- Update API GetConsumerGroup: add response parameters Body.data.updateTimestamp.
+- Update API GetDisasterRecoveryItem: add response parameters Body.data.createTimestamp.
+- Update API GetDisasterRecoveryItem: add response parameters Body.data.updateTimestamp.
+- Update API GetDisasterRecoveryPlan: add response parameters Body.data.createTimestamp.
+- Update API GetDisasterRecoveryPlan: add response parameters Body.data.updateTimestamp.
+- Update API GetInstance: add response parameters Body.data.createTimestamp.
+- Update API GetInstance: add response parameters Body.data.expireTimestamp.
+- Update API GetInstance: add response parameters Body.data.gmtEndTimestamp.
+- Update API GetInstance: add response parameters Body.data.gmtStartTimestamp.
+- Update API GetInstance: add response parameters Body.data.releaseTimestamp.
+- Update API GetInstance: add response parameters Body.data.startTimestamp.
+- Update API GetInstance: add response parameters Body.data.updateTimestamp.
+- Update API GetMessageDetail: add response parameters Body.data.bornTimestamp.
+- Update API GetMessageDetail: add response parameters Body.data.storeTimestamp.
+- Update API GetTopic: add response parameters Body.data.createTimestamp.
+- Update API GetTopic: add response parameters Body.data.updateTimestamp.
+- Update API GetTrace: add response parameters Body.data.brokerInfo.presetDelayTimestamp.
+- Update API GetTrace: add response parameters Body.data.brokerInfo.operations.$.operateTimestamp.
+- Update API GetTrace: add response parameters Body.data.consumerInfos.$.deadLetterInfo.toDlqTimestamp.
+- Update API GetTrace: add response parameters Body.data.consumerInfos.$.records.$.operations.$.operateTimestamp.
+- Update API GetTrace: add response parameters Body.data.messageInfo.bornTimestamp.
+- Update API GetTrace: add response parameters Body.data.messageInfo.storeTimestamp.
+- Update API GetTrace: add response parameters Body.data.producerInfo.records.$.arriveTimestamp.
+- Update API GetTrace: add response parameters Body.data.producerInfo.records.$.produceTimestamp.
+- Update API GetTrace: add response parameters Body.data.producerInfo.records.$.recallTimestamp.
+- Update API ListAvailableZones: add response parameters Body.data.$.createTimestamp.
+- Update API ListAvailableZones: add response parameters Body.data.$.updateTimestamp.
+- Update API ListConsumerGroups: add response parameters Body.data.list.$.createTimestamp.
+- Update API ListConsumerGroups: add response parameters Body.data.list.$.updateTimestamp.
+- Update API ListDisasterRecoveryCheckpoints: add response parameters Body.data.list.$.createTimestamp.
+- Update API ListDisasterRecoveryCheckpoints: add response parameters Body.data.list.$.updateTimestamp.
+- Update API ListDisasterRecoveryItems: add response parameters Body.data.list.$.createTimestamp.
+- Update API ListDisasterRecoveryItems: add response parameters Body.data.list.$.updateTimestamp.
+- Update API ListDisasterRecoveryPlans: add response parameters Body.data.list.$.createTimestamp.
+- Update API ListDisasterRecoveryPlans: add response parameters Body.data.list.$.updateTimestamp.
+- Update API ListInstances: add response parameters Body.data.list.$.createTimestamp.
+- Update API ListInstances: add response parameters Body.data.list.$.expireTimestamp.
+- Update API ListInstances: add response parameters Body.data.list.$.gmtEndTimestamp.
+- Update API ListInstances: add response parameters Body.data.list.$.gmtStartTimestamp.
+- Update API ListInstances: add response parameters Body.data.list.$.releaseTimestamp.
+- Update API ListInstances: add response parameters Body.data.list.$.startTimestamp.
+- Update API ListInstances: add response parameters Body.data.list.$.updateTimestamp.
+- Update API ListMessages: add response parameters Body.data.list.$.bornTimestamp.
+- Update API ListMessages: add response parameters Body.data.list.$.storeTimestamp.
+- Update API ListMigrationOperations: add response parameters Body.data.list.$.createTimestamp.
+- Update API ListMigrationOperations: add response parameters Body.data.list.$.updateTimestamp.
+- Update API ListMigrations: add response parameters Body.data.list.$.createTimestamp.
+- Update API ListMigrations: add response parameters Body.data.list.$.updateTimestamp.
+- Update API ListRegions: add response parameters Body.data.$.createTimestamp.
+- Update API ListRegions: add response parameters Body.data.$.updateTimestamp.
+- Update API ListTopics: add response parameters Body.data.list.$.createTimestamp.
+- Update API ListTopics: add response parameters Body.data.list.$.updateTimestamp.
+- Update API ListTraces: add response parameters Body.data.list.$.bornTimestamp.
+
+
 2026-12-09 Version: 6.0.0
 - Delete API CreateAgentConversation.
 - Delete API CreateInstanceInspection.

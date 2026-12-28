@@ -21,7 +21,7 @@ class GetInstanceResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The response data.
+        # The result.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -33,7 +33,7 @@ class GetInstanceResponseBody(DaraModel):
         self.message = message
         # The request ID. Each request has a unique ID that can be used for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the execution is successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -110,8 +110,12 @@ class GetInstanceResponseBodyData(DaraModel):
         bid: str = None,
         commodity_code: str = None,
         create_time: str = None,
+        create_timestamp: int = None,
         expire_time: str = None,
+        expire_timestamp: int = None,
         ext_config: main_models.GetInstanceResponseBodyDataExtConfig = None,
+        gmt_end_timestamp: int = None,
+        gmt_start_timestamp: int = None,
         group_count: int = None,
         instance_id: str = None,
         instance_name: str = None,
@@ -121,17 +125,20 @@ class GetInstanceResponseBodyData(DaraModel):
         product_info: main_models.GetInstanceResponseBodyDataProductInfo = None,
         region_id: str = None,
         release_time: str = None,
+        release_timestamp: int = None,
         remark: str = None,
         resource_group_id: str = None,
         series_code: str = None,
         service_code: str = None,
         software: main_models.GetInstanceResponseBodyDataSoftware = None,
         start_time: str = None,
+        start_timestamp: int = None,
         status: str = None,
         sub_series_code: str = None,
         tags: List[main_models.GetInstanceResponseBodyDataTags] = None,
         topic_count: int = None,
         update_time: str = None,
+        update_timestamp: int = None,
         user_id: str = None,
     ):
         # The account information.
@@ -142,16 +149,24 @@ class GetInstanceResponseBodyData(DaraModel):
         self.auto_renew = auto_renew
         # Specifies whether auto-renewal is enabled.
         self.auto_renew_period = auto_renew_period
-        # The business ID (BID) of the sales channel for the commodity.
+        # The BID of the sales channel.
         self.bid = bid
-        # The commodity code of the instance. For example, the commodity code of an MSMQ message queue for RocketMQ 5.x series instance is similar to ons_rmqsub_public_cn.
+        # The commodity code of the MSMQ RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
         self.commodity_code = commodity_code
         # The time when the instance was created. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
+        # The creation time.
+        self.create_timestamp = create_timestamp
         # The expiration time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.expire_time = expire_time
+        # The time when the instance expires.
+        self.expire_timestamp = expire_timestamp
         # The extended configuration. This field is deprecated. Use fields such as productInfo, internetInfo, and aclInfo instead.
         self.ext_config = ext_config
+        # The timestamp when the version ends.
+        self.gmt_end_timestamp = gmt_end_timestamp
+        # The timestamp when the version starts.
+        self.gmt_start_timestamp = gmt_start_timestamp
         # The number of consumer groups.
         self.group_count = group_count
         # The instance ID.
@@ -170,18 +185,22 @@ class GetInstanceResponseBodyData(DaraModel):
         self.region_id = region_id
         # The release time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.release_time = release_time
-        # The remarks of the instance.
+        # The time when the instance was released.
+        self.release_timestamp = release_timestamp
+        # The remark of the instance.
         self.remark = remark
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         # The primary series code of the instance. For more information about the differences between primary series, see [Select an edition](https://help.aliyun.com/document_detail/444722.html).
         self.series_code = series_code
-        # The service encoding of the instance. The service encoding of MSMQ message queue for RocketMQ is rmq.
+        # The service code of the instance. The service code for MSMQ RocketMQ is rmq.
         self.service_code = service_code
         # The instance software information.
         self.software = software
         # The start time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.start_time = start_time
+        # The time when the instance was started.
+        self.start_timestamp = start_timestamp
         # The instance status.
         self.status = status
         # The sub-series code of the instance. For more information about the differences between sub-series, see [Select an edition](https://help.aliyun.com/document_detail/444722.html).
@@ -192,7 +211,9 @@ class GetInstanceResponseBodyData(DaraModel):
         self.topic_count = topic_count
         # The time when the instance was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.update_time = update_time
-        # The ID of the user to whom the instance belongs.
+        # The time when the instance was updated.
+        self.update_timestamp = update_timestamp
+        # The ID of the user to which the instance belongs.
         self.user_id = user_id
 
     def validate(self):
@@ -243,11 +264,23 @@ class GetInstanceResponseBodyData(DaraModel):
         if self.create_time is not None:
             result['createTime'] = self.create_time
 
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
+
         if self.expire_time is not None:
             result['expireTime'] = self.expire_time
 
+        if self.expire_timestamp is not None:
+            result['expireTimestamp'] = self.expire_timestamp
+
         if self.ext_config is not None:
             result['extConfig'] = self.ext_config.to_map()
+
+        if self.gmt_end_timestamp is not None:
+            result['gmtEndTimestamp'] = self.gmt_end_timestamp
+
+        if self.gmt_start_timestamp is not None:
+            result['gmtStartTimestamp'] = self.gmt_start_timestamp
 
         if self.group_count is not None:
             result['groupCount'] = self.group_count
@@ -278,6 +311,9 @@ class GetInstanceResponseBodyData(DaraModel):
         if self.release_time is not None:
             result['releaseTime'] = self.release_time
 
+        if self.release_timestamp is not None:
+            result['releaseTimestamp'] = self.release_timestamp
+
         if self.remark is not None:
             result['remark'] = self.remark
 
@@ -296,6 +332,9 @@ class GetInstanceResponseBodyData(DaraModel):
         if self.start_time is not None:
             result['startTime'] = self.start_time
 
+        if self.start_timestamp is not None:
+            result['startTimestamp'] = self.start_timestamp
+
         if self.status is not None:
             result['status'] = self.status
 
@@ -312,6 +351,9 @@ class GetInstanceResponseBodyData(DaraModel):
 
         if self.update_time is not None:
             result['updateTime'] = self.update_time
+
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
 
         if self.user_id is not None:
             result['userId'] = self.user_id
@@ -343,12 +385,24 @@ class GetInstanceResponseBodyData(DaraModel):
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
 
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
+
         if m.get('expireTime') is not None:
             self.expire_time = m.get('expireTime')
+
+        if m.get('expireTimestamp') is not None:
+            self.expire_timestamp = m.get('expireTimestamp')
 
         if m.get('extConfig') is not None:
             temp_model = main_models.GetInstanceResponseBodyDataExtConfig()
             self.ext_config = temp_model.from_map(m.get('extConfig'))
+
+        if m.get('gmtEndTimestamp') is not None:
+            self.gmt_end_timestamp = m.get('gmtEndTimestamp')
+
+        if m.get('gmtStartTimestamp') is not None:
+            self.gmt_start_timestamp = m.get('gmtStartTimestamp')
 
         if m.get('groupCount') is not None:
             self.group_count = m.get('groupCount')
@@ -382,6 +436,9 @@ class GetInstanceResponseBodyData(DaraModel):
         if m.get('releaseTime') is not None:
             self.release_time = m.get('releaseTime')
 
+        if m.get('releaseTimestamp') is not None:
+            self.release_timestamp = m.get('releaseTimestamp')
+
         if m.get('remark') is not None:
             self.remark = m.get('remark')
 
@@ -401,6 +458,9 @@ class GetInstanceResponseBodyData(DaraModel):
         if m.get('startTime') is not None:
             self.start_time = m.get('startTime')
 
+        if m.get('startTimestamp') is not None:
+            self.start_timestamp = m.get('startTimestamp')
+
         if m.get('status') is not None:
             self.status = m.get('status')
 
@@ -418,6 +478,9 @@ class GetInstanceResponseBodyData(DaraModel):
 
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
+
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
 
         if m.get('userId') is not None:
             self.user_id = m.get('userId')
@@ -468,7 +531,7 @@ class GetInstanceResponseBodyDataSoftware(DaraModel):
         software_version: str = None,
         upgrade_method: str = None,
     ):
-        # The upgrade time window. Format: HH:mm-HH:mm.
+        # The upgrade time window, in the HH:mm-HH:mm format.
         self.maintain_time = maintain_time
         # The software version.
         self.software_version = software_version
@@ -527,25 +590,25 @@ class GetInstanceResponseBodyDataProductInfo(DaraModel):
     ):
         # The adaptive elasticity.
         self.adaptive_elasticity = adaptive_elasticity
-        # Specifies whether to enable the lossless burstable elastic capability beyond the instance specifications.
+        # Specifies whether to enable the lossless burstable elastic capability beyond the specifications.
         # 
         # This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
         self.auto_scaling = auto_scaling
         # The capacity mode.
         self.capacity_type = capacity_type
-        # The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among them, only Professional Edition and Platinum Edition instances support Hygon.
+        # The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among these instances, only Professional Edition and Platinum Edition instances support Hygon.
         self.chip_type = chip_type
         # The cross-region replication mode.
         self.dr_replication_mode = dr_replication_mode
-        # The maximum interval for scheduled messages. Unit: seconds.
+        # The maximum interval for scheduled messages, in seconds.
         self.max_delay_time = max_delay_time
         # The message retention period. Unit: hours.
         # 
         # For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
         # 
-        # The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+        # The MSMQ queue RocketMQ Edition log broker is fully serverless and elastic, and charges fees based on the actual storage space used. You can adjust the message retention period to control the storage capacity. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
         self.message_retention_time = message_retention_time
-        # The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        # The message processing specification. For the upper limit of TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         self.msg_process_spec = msg_process_spec
         # The provisioned capacity.
         self.provisioned_capacity = provisioned_capacity
@@ -555,20 +618,22 @@ class GetInstanceResponseBodyDataProductInfo(DaraModel):
         self.storage_encryption = storage_encryption
         # The storage encryption key.
         self.storage_secret_key = storage_secret_key
-        # Specifies whether burstable elasticity beyond the defined specifications is supported.
+        # Specifies whether burstable elastic scaling beyond the base specifications is supported.
         # 
-        # After you enable the burstable elasticity feature, Message Queue for Apache RocketMQ allows the instance to exceed the TPS limit of the basic specifications within a specific range. You are charged extra fees for the elastic specifications that exceed the basic specifications. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
         # 
-        # > Only instances of specific specifications support the burstable elastic specification feature. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        # After you enable the burstable elastic scaling feature, the MSMQ for RocketMQ queue allows the instance to exceed the TPS limit of the base specifications within a specific range. You are charged additional fees for the burstable capacity that exceeds the base specifications. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
+        # 
+        # 
+        # > Only instances of specific specifications support the burstable elastic scaling feature. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         self.support_auto_scaling = support_auto_scaling
-        # Specifies whether the message trace feature is enabled. Valid values:
+        # Specifies whether the message trace feature is enabled.
         # - true: The message trace feature is enabled.
         # - false: The message trace feature is disabled.
         # 
         # <props="intl">This parameter does not take effect. The instance supports the message trace feature by default regardless of whether this parameter is enabled.
-        # <props="china">This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged message trace fees. For more information about billing, see [Billing of serverless instances](https://help.aliyun.com/document_detail/2586280.html).
+        # <props="china">This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged for message traces. For more information about billing, see [Billing of serverless instances](https://help.aliyun.com/document_detail/2586280.html).
         # 
-        # <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. The instances support the message trace feature by default regardless of whether this parameter is enabled.
+        # <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. These instances support the message trace feature by default regardless of whether this parameter is enabled.
         self.trace_on = trace_on
 
     def validate(self):
@@ -741,9 +806,9 @@ class GetInstanceResponseBodyDataNetworkInfoVpcInfo(DaraModel):
         self.security_group_ids = security_group_ids
         # The ID of the vSwitch with which the instance is associated.
         # 
-        # <notice>This field is deprecated. Use the vSwitches field instead. For compatibility purposes, this field currently returns only one vSwitch.</notice>
+        # <notice>This field is deprecated. Use the vSwitches field instead. For compatibility, this field currently returns only one vSwitch.</notice>
         self.v_switch_id = v_switch_id
-        # The list of vSwitches.
+        # The vSwitch list.
         self.v_switches = v_switches
         # The ID of the VPC with which the instance is associated.
         self.vpc_id = vpc_id
@@ -845,12 +910,12 @@ class GetInstanceResponseBodyDataNetworkInfoInternetInfo(DaraModel):
         self.flow_out_type = flow_out_type
         # Specifies whether public network access is enabled.
         # 
-        # By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+        # By default, the instance supports VPC access. If public network access is enabled, MSMQ queue RocketMQ Edition charges fees for public network downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
         self.internet_spec = internet_spec
         # The IP address whitelist for public network access.
         # 
-        # - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the message queue server over the public network by default.
-        # - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the message queue server over the public network.
+        # - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ queue RocketMQ Edition server over the public network by default.
+        # - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ queue RocketMQ Edition server over the public network.
         self.ip_whitelist = ip_whitelist
 
     def validate(self):
@@ -899,7 +964,7 @@ class GetInstanceResponseBodyDataNetworkInfoEndpoints(DaraModel):
         endpoint_url: str = None,
         ip_whitelist: List[str] = None,
     ):
-        # The associated PrivateLink endpoint instance.
+        # The associated PrivateLink endpoint.
         self.endpoint_id = endpoint_id
         # The endpoint type of the instance.
         self.endpoint_type = endpoint_type
@@ -907,8 +972,8 @@ class GetInstanceResponseBodyDataNetworkInfoEndpoints(DaraModel):
         self.endpoint_url = endpoint_url
         # The IP address whitelist for public network access. Only Internet endpoints support IP address whitelists. VPC endpoints do not support this feature.
         # 
-        # - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ message queue for RocketMQ server over the Internet by default.
-        # - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ message queue for RocketMQ server over the Internet.
+        # - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ RocketMQ server over the Internet by default.
+        # - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ RocketMQ server over the Internet.
         # 
         # This field is deprecated. Use the internetInfo.ipWhitelist field instead.
         self.ip_whitelist = ip_whitelist
@@ -961,7 +1026,7 @@ class GetInstanceResponseBodyDataInstanceQuotas(DaraModel):
     ):
         # The free quota.
         self.free_count = free_count
-        # The name of the instance quota.
+        # The quota name of the instance.
         self.quota_name = quota_name
         # The total quota.
         self.total_count = total_count
@@ -1021,7 +1086,7 @@ class GetInstanceResponseBodyDataExtConfig(DaraModel):
     ):
         # The authentication type of the instance.
         self.acl_type = acl_type
-        # Specifies whether to enable the burstable elastic capability beyond the instance specifications.
+        # Specifies whether to enable the burstable elastic capability beyond the specifications.
         # 
         # This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
         self.auto_scaling = auto_scaling
@@ -1031,21 +1096,21 @@ class GetInstanceResponseBodyDataExtConfig(DaraModel):
         self.flow_out_type = flow_out_type
         # Specifies whether public network access is enabled.
         # 
-        # By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+        # By default, the instance supports VPC access. If public network access is enabled, MSMQ queue RocketMQ Edition charges fees for public network downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
         self.internet_spec = internet_spec
         # The message retention period. Unit: hours.
         # 
         # For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
         # 
-        # The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+        # The MSMQ queue RocketMQ Edition log broker is fully serverless and elastic, and charges fees based on the actual storage space used. You can adjust the message retention period to control the storage capacity. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
         self.message_retention_time = message_retention_time
-        # The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        # The message processing specification. For the upper limit of TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         self.msg_process_spec = msg_process_spec
         # The ratio of sent messages to received messages.
         self.send_receive_ratio = send_receive_ratio
-        # Indicates whether the instance is capable of enabling the burstable elastic capability beyond the base specifications.
+        # Specifies whether the instance supports the burstable elastic capability beyond the specifications.
         # 
-        # After you enable the burstable elastic capability, the message queue allows the instance to exceed the base TPS limit within a certain range. You are charged additional fees for the TPS that exceeds the base specifications. For billing information, see [Computing capability fees](https://help.aliyun.com/document_detail/427237.html).
+        # After the burstable elastic capability is enabled, MSMQ queue RocketMQ allows the instance to exceed the baseline TPS limit within a certain range. Additional fees are charged for the TPS that exceeds the baseline limit. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
         # 
         # > Only instances of specific specifications support the burstable elastic capability. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         self.support_auto_scaling = support_auto_scaling
@@ -1125,11 +1190,11 @@ class GetInstanceResponseBodyDataAclInfo(DaraModel):
         acl_types: List[str] = None,
         default_vpc_auth_free: bool = None,
     ):
-        # The authentication type of the instance. **[Deprecated]** We recommend that you use the aclTypes field.
+        # The authentication type of the instance. **[Deprecated]** Use the aclTypes field instead.
         self.acl_type = acl_type
         # The list of authentication types for the instance.
         self.acl_types = acl_types
-        # Specifies whether authentication-free access over the internal network is enabled.
+        # Specifies whether authentication is exempted for access over the internal network.
         self.default_vpc_auth_free = default_vpc_auth_free
 
     def validate(self):
@@ -1169,7 +1234,7 @@ class GetInstanceResponseBodyDataAccountInfo(DaraModel):
         self,
         username: str = None,
     ):
-        # The username of the instance. When using public network access, you must configure the username and password of the instance in the SDK code to authenticate.
+        # The username of the instance. When you use public network access, you must configure the username and password of the instance in the SDK code to authenticate and perform identity verification.
         self.username = username
 
     def validate(self):

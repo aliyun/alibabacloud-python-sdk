@@ -11,13 +11,13 @@ class ListConsumerGroupsRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The filter condition for the query. If you do not specify this parameter, all consumer groups under the specified instance are queried.
+        # The filter condition for the query. If this parameter is not specified, all consumer groups of the specified instance are queried.
         self.filter = filter
-        # The paging page number. Specifies which page of results to return.
+        # The page number of the returned results.
         self.page_number = page_number
-        # The paging size. The maximum number of results to return per page.
+        # The number of entries per page.
         # 
-        # Valid values: [10,100].
+        # Valid values: 10 to 100.
         self.page_size = page_size
 
     def validate(self):

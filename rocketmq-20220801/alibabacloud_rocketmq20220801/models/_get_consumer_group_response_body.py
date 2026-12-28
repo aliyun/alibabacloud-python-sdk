@@ -17,21 +17,21 @@ class GetConsumerGroupResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The fault code.
+        # The error code.
         self.code = code
-        # The returned result.
+        # The response data.
         self.data = data
-        # The dynamic fault code.
+        # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic fault message.
+        # The dynamic error message.
         self.dynamic_message = dynamic_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The fault message.
+        # The error message.
         self.message = message
-        # The request ID. Each request has a unique ID, which can be used to troubleshoot and locate faults.
+        # The ID of the request. Each request ID is unique and can be used for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the execute operation was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -104,6 +104,7 @@ class GetConsumerGroupResponseBodyData(DaraModel):
         consume_retry_policy: main_models.GetConsumerGroupResponseBodyDataConsumeRetryPolicy = None,
         consumer_group_id: str = None,
         create_time: str = None,
+        create_timestamp: int = None,
         delivery_order_type: str = None,
         exclusive: bool = None,
         instance_id: str = None,
@@ -114,35 +115,41 @@ class GetConsumerGroupResponseBodyData(DaraModel):
         status: str = None,
         topic_name: str = None,
         update_time: str = None,
+        update_timestamp: int = None,
     ):
-        # The consumption retry policy of the consumer group. For more information, see [Consumption retry](https://help.aliyun.com/document_detail/440356.html).
+        # The consumption retry policy of the consumer group. For more information, see
+        # [Consumption retries](https://help.aliyun.com/document_detail/440356.html).
         self.consume_retry_policy = consume_retry_policy
         # The ID of the consumer group.
         self.consumer_group_id = consumer_group_id
-        # The time when the consumer group was created, in the format of YYYY-MM-DD HH:mm:ss.
+        # The time when the consumer group was created. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
-        # The delivery order of the consumer group.
+        # The creation time.
+        self.create_timestamp = create_timestamp
+        # The message delivery order of the consumer group.
         self.delivery_order_type = delivery_order_type
-        # Indicates whether exclusive consumption is enabled.
+        # Specifies whether exclusive consumption is enabled.
         self.exclusive = exclusive
         # The ID of the instance to which the consumer group belongs.
         self.instance_id = instance_id
-        # The maximum TPS for consuming messages.
+        # The maximum transactions per second (TPS) for message consumption.
         self.max_receive_tps = max_receive_tps
-        # The consumption pattern. Valid values:
-        #  - CLUSTERING: clustering consumption.
+        # The consumption mode. Valid values:
+        #  - CLUSTERING: Clustering consumption. 
         #  - LITE_SELECTIVE: LITE_SELECTIVE.
         self.message_model = message_model
-        # The region ID of the instance.
+        # The ID of the region to which the instance belongs.
         self.region_id = region_id
-        # The remarks of the consumer group.
+        # The remark of the consumer group.
         self.remark = remark
         # The status of the consumer group.
         self.status = status
-        # The topic name for the lite type.
+        # The topic name of the LITE type.
         self.topic_name = topic_name
-        # The time when the consumer group was last updated, in the format of YYYY-MM-DD HH:mm:ss.
+        # The time when the consumer group was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.update_time = update_time
+        # The update time.
+        self.update_timestamp = update_timestamp
 
     def validate(self):
         if self.consume_retry_policy:
@@ -161,6 +168,9 @@ class GetConsumerGroupResponseBodyData(DaraModel):
 
         if self.create_time is not None:
             result['createTime'] = self.create_time
+
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
 
         if self.delivery_order_type is not None:
             result['deliveryOrderType'] = self.delivery_order_type
@@ -192,6 +202,9 @@ class GetConsumerGroupResponseBodyData(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
+
         return result
 
     def from_map(self, m: dict = None):
@@ -205,6 +218,9 @@ class GetConsumerGroupResponseBodyData(DaraModel):
 
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
+
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
 
         if m.get('deliveryOrderType') is not None:
             self.delivery_order_type = m.get('deliveryOrderType')
@@ -236,6 +252,9 @@ class GetConsumerGroupResponseBodyData(DaraModel):
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
 
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
+
         return self
 
 class GetConsumerGroupResponseBodyDataConsumeRetryPolicy(DaraModel):
@@ -248,15 +267,15 @@ class GetConsumerGroupResponseBodyDataConsumeRetryPolicy(DaraModel):
     ):
         # The dead-letter topic.
         # 
-        # If a consumer fails to consume a message due to an exception and the message still cannot be consumed after retries, the message is delivered to the dead-letter topic for subsequent business recovery or review. For more information, see [Consumption retry and dead-letter messages](https://help.aliyun.com/document_detail/440356.html).
+        # If a consumer fails to consume a message due to an exception and the message still fails after retries, the message is delivered to the dead-letter topic for subsequent business recovery or tracing. For more information, see [Consumption retries and dead-letter messages](https://help.aliyun.com/document_detail/440356.html).
         self.dead_letter_target_topic = dead_letter_target_topic
-        # The fixed retry interval. Unit: seconds.
-        #  - Concurrently (concurrent delivery): 10-1800
-        #  - Orderly (ordered delivery): 1-600
+        # The fixed retry interval. Unit: seconds. Valid values:
+        #  - Concurrently (concurrent delivery): 10 to 1800.
+        #  - Orderly (ordered delivery): 1 to 600.
         self.fixed_interval_retry_time = fixed_interval_retry_time
-        # The maximum number of retry attempts.
+        # The maximum number of retries.
         self.max_retry_times = max_retry_times
-        # The retry policy type.
+        # The type of the retry policy.
         self.retry_policy = retry_policy
 
     def validate(self):

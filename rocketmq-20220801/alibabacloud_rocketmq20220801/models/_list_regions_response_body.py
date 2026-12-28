@@ -21,7 +21,7 @@ class ListRegionsResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -110,27 +110,33 @@ class ListRegionsResponseBodyData(DaraModel):
     def __init__(
         self,
         create_time: str = None,
+        create_timestamp: int = None,
         region_id: str = None,
         region_name: str = None,
         support_rocketmq_v4: bool = None,
         support_rocketmq_v5: bool = None,
         tags: List[main_models.ListRegionsResponseBodyDataTags] = None,
         update_time: str = None,
+        update_timestamp: int = None,
     ):
-        # The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+        # The creation time. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
+        # The creation timestamp.
+        self.create_timestamp = create_timestamp
         # The region ID, such as cn-hangzhou.
         self.region_id = region_id
-        # The Chinese name of the region, such as Hangzhou.
+        # The region name in Chinese, such as Hangzhou.
         self.region_name = region_name
-        # Indicates whether RocketMQ V4 is activated.
+        # Indicates whether Message Queue for Apache RocketMQ version 4.0 is supported.
         self.support_rocketmq_v4 = support_rocketmq_v4
-        # Indicates whether RocketMQ V5 is activated.
+        # Indicates whether Message Queue for Apache RocketMQ version 5.0 is supported.
         self.support_rocketmq_v5 = support_rocketmq_v5
         # The region tags.
         self.tags = tags
-        # The update time, in the format of YYYY-MM-DD HH:mm:ss.
+        # The update time. The format is YYYY-MM-DD HH:mm:ss.
         self.update_time = update_time
+        # The creation timestamp.
+        self.update_timestamp = update_timestamp
 
     def validate(self):
         if self.tags:
@@ -145,6 +151,9 @@ class ListRegionsResponseBodyData(DaraModel):
             result = _map
         if self.create_time is not None:
             result['createTime'] = self.create_time
+
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
 
         if self.region_id is not None:
             result['regionId'] = self.region_id
@@ -166,12 +175,18 @@ class ListRegionsResponseBodyData(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
+
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
 
         if m.get('regionId') is not None:
             self.region_id = m.get('regionId')
@@ -193,6 +208,9 @@ class ListRegionsResponseBodyData(DaraModel):
 
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
+
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
 
         return self
 

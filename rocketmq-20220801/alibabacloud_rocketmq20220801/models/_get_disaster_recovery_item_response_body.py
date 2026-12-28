@@ -20,7 +20,7 @@ class GetDisasterRecoveryItemResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
+        # The details of the access denial. This parameter is returned only when user access is denied because the RAM user does not have the required permissions.
         self.access_denied_detail = access_denied_detail
         # The error code.
         self.code = code
@@ -113,25 +113,29 @@ class GetDisasterRecoveryItemResponseBodyData(DaraModel):
     def __init__(
         self,
         create_time: str = None,
+        create_timestamp: int = None,
         ext_info: Dict[str, str] = None,
         item_id: int = None,
         item_status: str = None,
         plan_id: int = None,
         topics: List[main_models.GetDisasterRecoveryItemResponseBodyDataTopics] = None,
         update_time: str = None,
+        update_timestamp: int = None,
     ):
         # The creation time. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
+        # The creation time.
+        self.create_timestamp = create_timestamp
         # The extended information.
         self.ext_info = ext_info
-        # The ID of the backup plan.
+        # The backup plan ID.
         self.item_id = item_id
         # The backup mapping status. Valid values:
-        # - CREATING: The mapping is being created.
-        # - CHANGING: The mapping is being changed.
-        # - RUNNING: The mapping is running.
-        # - MANUAL_STOPPED: The mapping is manually stopped.
-        # - OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.
+        # - CREATING: Creating.
+        # - CHANGING: Changing.
+        # - RUNNING: Running.
+        # - MANUAL_STOPPED: Manually stopped.
+        # - OVERDUE_STOPPED: Stopped due to overdue payment.
         self.item_status = item_status
         # The mapping ID.
         self.plan_id = plan_id
@@ -139,6 +143,8 @@ class GetDisasterRecoveryItemResponseBodyData(DaraModel):
         self.topics = topics
         # The update time. The format is YYYY-MM-DD HH:mm:ss.
         self.update_time = update_time
+        # The creation time.
+        self.update_timestamp = update_timestamp
 
     def validate(self):
         if self.topics:
@@ -153,6 +159,9 @@ class GetDisasterRecoveryItemResponseBodyData(DaraModel):
             result = _map
         if self.create_time is not None:
             result['createTime'] = self.create_time
+
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
 
         if self.ext_info is not None:
             result['extInfo'] = self.ext_info
@@ -174,12 +183,18 @@ class GetDisasterRecoveryItemResponseBodyData(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
+
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
 
         if m.get('extInfo') is not None:
             self.ext_info = m.get('extInfo')
@@ -202,6 +217,9 @@ class GetDisasterRecoveryItemResponseBodyData(DaraModel):
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
 
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
+
         return self
 
 class GetDisasterRecoveryItemResponseBodyDataTopics(DaraModel):
@@ -216,7 +234,7 @@ class GetDisasterRecoveryItemResponseBodyDataTopics(DaraModel):
     ):
         # The consumer group ID.
         self.consumer_group_id = consumer_group_id
-        # The order in which messages are delivered to the target instance. Valid values for this parameter:
+        # The order in which messages are delivered to the target instance. Valid values of the parameter:
         # - Concurrently: Concurrent delivery.
         # - Orderly: Ordered delivery.
         self.delivery_order_type = delivery_order_type

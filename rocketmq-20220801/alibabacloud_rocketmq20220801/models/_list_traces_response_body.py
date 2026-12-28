@@ -33,7 +33,7 @@ class ListTracesResponseBody(DaraModel):
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -112,7 +112,7 @@ class ListTracesResponseBodyData(DaraModel):
         self.list = list
         # The current page number.
         self.page_number = page_number
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The total number of returned results.
         self.total_count = total_count
@@ -167,6 +167,7 @@ class ListTracesResponseBodyDataList(DaraModel):
     def __init__(
         self,
         born_time: str = None,
+        born_timestamp: int = None,
         instance_id: str = None,
         message_id: str = None,
         message_keys: List[str] = None,
@@ -174,13 +175,15 @@ class ListTracesResponseBodyDataList(DaraModel):
         region_id: str = None,
         topic_name: str = None,
     ):
-        # The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
         self.born_time = born_time
+        # The time when the message was generated.
+        self.born_timestamp = born_timestamp
         # The instance ID.
         self.instance_id = instance_id
         # The message ID.
         self.message_id = message_id
-        # The message key.
+        # The message keys.
         self.message_keys = message_keys
         # The list of tags.
         self.message_tag = message_tag
@@ -199,6 +202,9 @@ class ListTracesResponseBodyDataList(DaraModel):
             result = _map
         if self.born_time is not None:
             result['bornTime'] = self.born_time
+
+        if self.born_timestamp is not None:
+            result['bornTimestamp'] = self.born_timestamp
 
         if self.instance_id is not None:
             result['instanceId'] = self.instance_id
@@ -224,6 +230,9 @@ class ListTracesResponseBodyDataList(DaraModel):
         m = m or dict()
         if m.get('bornTime') is not None:
             self.born_time = m.get('bornTime')
+
+        if m.get('bornTimestamp') is not None:
+            self.born_timestamp = m.get('bornTimestamp')
 
         if m.get('instanceId') is not None:
             self.instance_id = m.get('instanceId')

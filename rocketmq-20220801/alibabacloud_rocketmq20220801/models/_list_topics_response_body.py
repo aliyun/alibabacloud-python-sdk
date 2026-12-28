@@ -21,7 +21,7 @@ class ListTopicsResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The return result.
+        # The returned results.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -31,9 +31,9 @@ class ListTopicsResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The error message.
         self.message = message
-        # The request ID. Each request has a unique ID that can be used to troubleshoot and locate issues.
+        # The request ID. Each request has a unique ID, which can be used for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the operation was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -167,6 +167,7 @@ class ListTopicsResponseBodyDataList(DaraModel):
     def __init__(
         self,
         create_time: str = None,
+        create_timestamp: int = None,
         instance_id: str = None,
         lite_topic_expiration: int = None,
         max_send_tps: int = None,
@@ -176,27 +177,32 @@ class ListTopicsResponseBodyDataList(DaraModel):
         status: str = None,
         topic_name: str = None,
         update_time: str = None,
+        update_timestamp: int = None,
     ):
-        # The creation time in YYYY-MM-DD HH:mm:ss format.
+        # The creation time of the topic. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
+        # The creation timestamp.
+        self.create_timestamp = create_timestamp
         # The instance ID.
         self.instance_id = instance_id
-        # The expiration time of a lite topic, in minutes.
+        # The expiration time of the lite topic. Unit: minutes.
         self.lite_topic_expiration = lite_topic_expiration
-        # The maximum TPS for sending messages.
+        # The maximum transactions per second (TPS) for sending messages.
         self.max_send_tps = max_send_tps
-        # The message type of the topic.
+        # The message types of the topics.
         self.message_type = message_type
-        # The ID of the region to which the instance belongs.
+        # The region ID of the instance.
         self.region_id = region_id
-        # The remarks for the topic.
+        # The remark of the topic.
         self.remark = remark
         # The status of the topic.
         self.status = status
-        # The topic name.
+        # The name of the topic.
         self.topic_name = topic_name
-        # The last modification time of the topic in YYYY-MM-DD HH:mm:ss format.
+        # The last update time of the topic. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.update_time = update_time
+        # The update timestamp.
+        self.update_timestamp = update_timestamp
 
     def validate(self):
         pass
@@ -208,6 +214,9 @@ class ListTopicsResponseBodyDataList(DaraModel):
             result = _map
         if self.create_time is not None:
             result['createTime'] = self.create_time
+
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
 
         if self.instance_id is not None:
             result['instanceId'] = self.instance_id
@@ -236,12 +245,18 @@ class ListTopicsResponseBodyDataList(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
+
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
 
         if m.get('instanceId') is not None:
             self.instance_id = m.get('instanceId')
@@ -269,6 +284,9 @@ class ListTopicsResponseBodyDataList(DaraModel):
 
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
+
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
 
         return self
 

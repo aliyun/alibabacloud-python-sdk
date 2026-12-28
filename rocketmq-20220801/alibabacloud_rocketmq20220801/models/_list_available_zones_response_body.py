@@ -21,7 +21,7 @@ class ListAvailableZonesResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The response data.
+        # The returned results.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -33,7 +33,7 @@ class ListAvailableZonesResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -110,14 +110,20 @@ class ListAvailableZonesResponseBodyData(DaraModel):
     def __init__(
         self,
         create_time: str = None,
+        create_timestamp: int = None,
         update_time: str = None,
+        update_timestamp: int = None,
         zone_id: str = None,
         zone_name: str = None,
     ):
-        # The creation time, in the YYYY-MM-DD HH:mm:ss format.
+        # The creation time. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
-        # The update time, in the YYYY-MM-DD HH:mm:ss format.
+        # The creation timestamp.
+        self.create_timestamp = create_timestamp
+        # The update time. The format is YYYY-MM-DD HH:mm:ss.
         self.update_time = update_time
+        # The update timestamp.
+        self.update_timestamp = update_timestamp
         # The zone ID.
         self.zone_id = zone_id
         # The zone name.
@@ -134,8 +140,14 @@ class ListAvailableZonesResponseBodyData(DaraModel):
         if self.create_time is not None:
             result['createTime'] = self.create_time
 
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
+
         if self.update_time is not None:
             result['updateTime'] = self.update_time
+
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
 
         if self.zone_id is not None:
             result['zoneId'] = self.zone_id
@@ -150,8 +162,14 @@ class ListAvailableZonesResponseBodyData(DaraModel):
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
 
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
+
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
+
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
 
         if m.get('zoneId') is not None:
             self.zone_id = m.get('zoneId')

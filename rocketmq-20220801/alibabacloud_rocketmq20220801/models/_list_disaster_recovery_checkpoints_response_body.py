@@ -33,7 +33,7 @@ class ListDisasterRecoveryCheckpointsResponseBody(DaraModel):
         self.message = message
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -167,14 +167,18 @@ class ListDisasterRecoveryCheckpointsResponseBodyDataList(DaraModel):
     def __init__(
         self,
         checkpoint_id: int = None,
+        create_timestamp: int = None,
         item_id: int = None,
         last_sync_time: int = None,
         plan_id: int = None,
         source_progress: main_models.ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress = None,
         target_progress: main_models.ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress = None,
+        update_timestamp: int = None,
     ):
         # The ID of the consumer offset.
         self.checkpoint_id = checkpoint_id
+        # The creation timestamp.
+        self.create_timestamp = create_timestamp
         # The ID of the backup mapping.
         self.item_id = item_id
         # The last synchronization time. The value is a UNIX timestamp in milliseconds.
@@ -185,6 +189,8 @@ class ListDisasterRecoveryCheckpointsResponseBodyDataList(DaraModel):
         self.source_progress = source_progress
         # The target consumer offset.
         self.target_progress = target_progress
+        # The update timestamp.
+        self.update_timestamp = update_timestamp
 
     def validate(self):
         if self.source_progress:
@@ -199,6 +205,9 @@ class ListDisasterRecoveryCheckpointsResponseBodyDataList(DaraModel):
             result = _map
         if self.checkpoint_id is not None:
             result['checkpointId'] = self.checkpoint_id
+
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
 
         if self.item_id is not None:
             result['itemId'] = self.item_id
@@ -215,12 +224,18 @@ class ListDisasterRecoveryCheckpointsResponseBodyDataList(DaraModel):
         if self.target_progress is not None:
             result['targetProgress'] = self.target_progress.to_map()
 
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('checkpointId') is not None:
             self.checkpoint_id = m.get('checkpointId')
+
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
 
         if m.get('itemId') is not None:
             self.item_id = m.get('itemId')
@@ -239,6 +254,9 @@ class ListDisasterRecoveryCheckpointsResponseBodyDataList(DaraModel):
             temp_model = main_models.ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress()
             self.target_progress = temp_model.from_map(m.get('targetProgress'))
 
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
+
         return self
 
 class ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress(DaraModel):
@@ -256,9 +274,9 @@ class ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress(DaraMode
         self.consumer_group_id = consumer_group_id
         # The instance ID.
         self.instance_id = instance_id
-        # The instance type.
-        #   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-        #   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
+        # The instance type. Valid values:
+        # - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+        # - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
         self.instance_type = instance_type
         # The latest fetch time. The value is a UNIX timestamp in milliseconds.
         self.last_fetch_time = last_fetch_time
@@ -370,9 +388,9 @@ class ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress(DaraMode
         self.consumer_group_id = consumer_group_id
         # The instance ID.
         self.instance_id = instance_id
-        # The instance type.
-        #   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-        #   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
+        # The instance type. Valid values:
+        # - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+        # - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
         self.instance_type = instance_type
         # The last fetch time. The value is a UNIX timestamp in milliseconds.
         self.last_fetch_time = last_fetch_time

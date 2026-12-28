@@ -16,25 +16,25 @@ class ListTracesRequest(DaraModel):
         query_type: str = None,
         start_time: str = None,
     ):
-        # The end time in YYYY-MM-DD HH:mm:ss format.
+        # The end time. Format: YYYY-MM-DD HH:mm:ss.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The lightweight topic name.
+        # The lite topic name.
         self.lite_topic_name = lite_topic_name
         # The message ID.
         # 
-        # Required if queryType is set to MESSAGE_ID.
+        # This parameter is required when queryType is set to MESSAGE_ID.
         self.message_id = message_id
         # The message key.
         # 
-        # Required if queryType is set to MESSAGE_KEY.
+        # This parameter is required when queryType is set to MESSAGE_KEY.
         self.message_key = message_key
         # The page number of the returned results.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of results to display per page.
+        # The number of entries to return on each page.
         # 
         # This parameter is required.
         self.page_size = page_size
@@ -42,7 +42,7 @@ class ListTracesRequest(DaraModel):
         # 
         # This parameter is required.
         self.query_type = query_type
-        # The start time in YYYY-MM-DD HH:mm:ss format.
+        # The start time. Format: YYYY-MM-DD HH:mm:ss.
         # 
         # This parameter is required.
         self.start_time = start_time

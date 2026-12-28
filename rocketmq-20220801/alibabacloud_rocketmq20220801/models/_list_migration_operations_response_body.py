@@ -21,7 +21,7 @@ class ListMigrationOperationsResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -112,7 +112,7 @@ class ListMigrationOperationsResponseBodyData(DaraModel):
         self.list = list
         # The current page number.
         self.page_number = page_number
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The total number of records.
         self.total_count = total_count
@@ -168,6 +168,7 @@ class ListMigrationOperationsResponseBodyDataList(DaraModel):
         self,
         business_status: str = None,
         create_time: str = None,
+        create_timestamp: int = None,
         migration_id: int = None,
         operation_id: int = None,
         operation_key: str = None,
@@ -177,14 +178,17 @@ class ListMigrationOperationsResponseBodyDataList(DaraModel):
         operation_type: str = None,
         stage_type: str = None,
         update_time: str = None,
+        update_timestamp: int = None,
     ):
         # The business status of the operation.
         self.business_status = business_status
         # The creation time. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
-        # The migration ID.
+        # The creation time.
+        self.create_timestamp = create_timestamp
+        # The ID of the migration.
         self.migration_id = migration_id
-        # The migration operation ID.
+        # The ID of the migration operation.
         self.operation_id = operation_id
         # The primary key of the operation object.
         # 
@@ -200,10 +204,12 @@ class ListMigrationOperationsResponseBodyDataList(DaraModel):
         self.operation_status = operation_status
         # The operation type.
         self.operation_type = operation_type
-        # The migration stage type.
+        # The type of the migration stage.
         self.stage_type = stage_type
         # The update time. The format is YYYY-MM-DD HH:mm:ss.
         self.update_time = update_time
+        # The creation time.
+        self.update_timestamp = update_timestamp
 
     def validate(self):
         if self.operation_param:
@@ -221,6 +227,9 @@ class ListMigrationOperationsResponseBodyDataList(DaraModel):
 
         if self.create_time is not None:
             result['createTime'] = self.create_time
+
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
 
         if self.migration_id is not None:
             result['migrationId'] = self.migration_id
@@ -249,6 +258,9 @@ class ListMigrationOperationsResponseBodyDataList(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
+
         return result
 
     def from_map(self, m: dict = None):
@@ -258,6 +270,9 @@ class ListMigrationOperationsResponseBodyDataList(DaraModel):
 
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
+
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
 
         if m.get('migrationId') is not None:
             self.migration_id = m.get('migrationId')
@@ -287,6 +302,9 @@ class ListMigrationOperationsResponseBodyDataList(DaraModel):
 
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
+
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
 
         return self
 

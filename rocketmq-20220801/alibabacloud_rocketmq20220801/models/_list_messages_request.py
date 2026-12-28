@@ -16,7 +16,7 @@ class ListMessagesRequest(DaraModel):
         scroll_id: str = None,
         start_time: str = None,
     ):
-        # The end time of the query time range. Format: YYYY-MM-DD HH:mm:ss.
+        # The end time of the query time range, in the YYYY-MM-DD HH:mm:ss format.
         self.end_time = end_time
         # The lite topic name.
         self.lite_topic_name = lite_topic_name
@@ -26,13 +26,13 @@ class ListMessagesRequest(DaraModel):
         self.message_key = message_key
         # The current page number, starting from 1.
         self.page_number = page_number
-        # The page size. The maximum number of results to return per page.
+        # The page size, which specifies the maximum number of entries to return per page.
         self.page_size = page_size
-        # The scroll ID for the request.
+        # The scroll ID of the request.
         # 
-        # You do not need to specify this parameter for the first page request. For subsequent page requests, specify this parameter based on the value returned from the first page.
+        # This parameter is not required for the first page. For subsequent pagination requests, include this parameter obtained from the response of the first page.
         self.scroll_id = scroll_id
-        # The start time of the query time range. Format: YYYY-MM-DD HH:mm:ss.
+        # The start time of the query time range, in the YYYY-MM-DD HH:mm:ss format.
         self.start_time = start_time
 
     def validate(self):

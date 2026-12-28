@@ -33,7 +33,7 @@ class GetMessageDetailResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -107,6 +107,7 @@ class GetMessageDetailResponseBodyData(DaraModel):
         body_size: int = None,
         born_host: str = None,
         born_time: str = None,
+        born_timestamp: int = None,
         instance_id: str = None,
         lite_topic_name: str = None,
         message_group: str = None,
@@ -118,6 +119,7 @@ class GetMessageDetailResponseBodyData(DaraModel):
         region_id: str = None,
         store_host: str = None,
         store_time: str = None,
+        store_timestamp: int = None,
         system_properties: Dict[str, str] = None,
         topic_name: str = None,
         user_properties: Dict[str, str] = None,
@@ -126,21 +128,23 @@ class GetMessageDetailResponseBodyData(DaraModel):
         self.body = body
         # The size of the message body.
         self.body_size = body_size
-        # The host from which the message originated.
+        # The host where the message was generated.
         self.born_host = born_host
-        # The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.
         self.born_time = born_time
+        # The timestamp when the message was generated.
+        self.born_timestamp = born_timestamp
         # The instance ID.
         self.instance_id = instance_id
         # The lite topic name.
         self.lite_topic_name = lite_topic_name
-        # The former sharding key. This field applies only to ordered messages.
+        # The previous sharding key, which is unique to ordered messages.
         self.message_group = message_group
         # The message ID.
         self.message_id = message_id
-        # The message key.
+        # The message keys.
         self.message_keys = message_keys
-        # The tag list.
+        # The message tag.
         self.message_tag = message_tag
         # The message type.
         self.message_type = message_type
@@ -148,10 +152,12 @@ class GetMessageDetailResponseBodyData(DaraModel):
         self.priority = priority
         # The region ID.
         self.region_id = region_id
-        # The log broker host where the message is stored.
+        # The host of the log broker.
         self.store_host = store_host
-        # The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the message is stored in the log broker, in the YYYY-MM-DD HH:mm:ss format.
         self.store_time = store_time
+        # The timestamp when the message is stored in the log broker.
+        self.store_timestamp = store_timestamp
         # The default system properties.
         self.system_properties = system_properties
         # The topic name.
@@ -178,6 +184,9 @@ class GetMessageDetailResponseBodyData(DaraModel):
 
         if self.born_time is not None:
             result['bornTime'] = self.born_time
+
+        if self.born_timestamp is not None:
+            result['bornTimestamp'] = self.born_timestamp
 
         if self.instance_id is not None:
             result['instanceId'] = self.instance_id
@@ -212,6 +221,9 @@ class GetMessageDetailResponseBodyData(DaraModel):
         if self.store_time is not None:
             result['storeTime'] = self.store_time
 
+        if self.store_timestamp is not None:
+            result['storeTimestamp'] = self.store_timestamp
+
         if self.system_properties is not None:
             result['systemProperties'] = self.system_properties
 
@@ -236,6 +248,9 @@ class GetMessageDetailResponseBodyData(DaraModel):
 
         if m.get('bornTime') is not None:
             self.born_time = m.get('bornTime')
+
+        if m.get('bornTimestamp') is not None:
+            self.born_timestamp = m.get('bornTimestamp')
 
         if m.get('instanceId') is not None:
             self.instance_id = m.get('instanceId')
@@ -269,6 +284,9 @@ class GetMessageDetailResponseBodyData(DaraModel):
 
         if m.get('storeTime') is not None:
             self.store_time = m.get('storeTime')
+
+        if m.get('storeTimestamp') is not None:
+            self.store_timestamp = m.get('storeTimestamp')
 
         if m.get('systemProperties') is not None:
             self.system_properties = m.get('systemProperties')

@@ -21,7 +21,7 @@ class ListInstancesResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The response result.
+        # The response data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -31,9 +31,9 @@ class ListInstancesResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The error message.
         self.message = message
-        # The request ID. Each request has a unique ID that you can use to troubleshoot and locate issues.
+        # The request ID. Each request ID is unique and can be used for troubleshooting and issue resolution.
         self.request_id = request_id
-        # Indicates whether the operation was successful.
+        # Indicates whether the operation is successful.
         self.success = success
 
     def validate(self):
@@ -108,7 +108,7 @@ class ListInstancesResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The paged data.
+        # The paginated data.
         self.list = list
         # The current page number.
         self.page_number = page_number
@@ -168,7 +168,11 @@ class ListInstancesResponseBodyDataList(DaraModel):
         self,
         commodity_code: str = None,
         create_time: str = None,
+        create_timestamp: int = None,
         expire_time: str = None,
+        expire_timestamp: int = None,
+        gmt_end_timestamp: int = None,
+        gmt_start_timestamp: int = None,
         group_count: int = None,
         instance_id: str = None,
         instance_name: str = None,
@@ -176,24 +180,35 @@ class ListInstancesResponseBodyDataList(DaraModel):
         product_info: main_models.ListInstancesResponseBodyDataListProductInfo = None,
         region_id: str = None,
         release_time: str = None,
+        release_timestamp: int = None,
         remark: str = None,
         resource_group_id: str = None,
         series_code: str = None,
         service_code: str = None,
         start_time: str = None,
+        start_timestamp: int = None,
         status: str = None,
         sub_series_code: str = None,
         tags: List[main_models.ListInstancesResponseBodyDataListTags] = None,
         topic_count: int = None,
         update_time: str = None,
+        update_timestamp: int = None,
         user_id: str = None,
     ):
-        # The commodity code of the ApsaraMQ for RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
+        # The commodity code of the MSMQ queue RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
         self.commodity_code = commodity_code
-        # The time when the instance version was last updated, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the instance version was updated. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
-        # The time when the instance expires, in YYYY-MM-DD HH:mm:ss format.
+        # The creation timestamp.
+        self.create_timestamp = create_timestamp
+        # The time when the instance expires. The format is YYYY-MM-DD HH:mm:ss.
         self.expire_time = expire_time
+        # The time when the instance expires.
+        self.expire_timestamp = expire_timestamp
+        # The version end timestamp.
+        self.gmt_end_timestamp = gmt_end_timestamp
+        # The version start timestamp.
+        self.gmt_start_timestamp = gmt_start_timestamp
         # The number of consumer groups created in the instance.
         self.group_count = group_count
         # The instance ID.
@@ -201,16 +216,18 @@ class ListInstancesResponseBodyDataList(DaraModel):
         # The instance name.
         self.instance_name = instance_name
         # The billing method of the instance. Valid values:
-        # - PayAsYouGo: pay-as-you-go (postpaid).
-        # - Subscription: subscription (prepaid).
+        # - PayAsYouGo: Pay-as-you-go.
+        # - Subscription: Subscription.
         self.payment_type = payment_type
         # The product information.
         self.product_info = product_info
         # The ID of the region to which the instance belongs.
         self.region_id = region_id
-        # The time when the instance was released, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the instance is released. The format is YYYY-MM-DD HH:mm:ss.
         self.release_time = release_time
-        # The remarks for the instance.
+        # The instance release time.
+        self.release_timestamp = release_timestamp
+        # The remarks of the instance.
         self.remark = remark
         # The ID of the resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
@@ -219,12 +236,14 @@ class ListInstancesResponseBodyDataList(DaraModel):
         # - ultimate: Platinum Edition.
         # - professional: Professional Edition.
         # - shared: Shared Edition.
-        # - dedicated: Dedicated Edition.
+        # - dedicated: Exclusive Edition.
         self.series_code = series_code
-        # The service code of the instance. The service code for ApsaraMQ for RocketMQ is rmq.
+        # The service encoding of the instance. The service encoding for MSMQ queue RocketMQ is rmq.
         self.service_code = service_code
-        # The time when the instance was created, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the instance was created. The format is YYYY-MM-DD HH:mm:ss.
         self.start_time = start_time
+        # The instance start time.
+        self.start_timestamp = start_timestamp
         # The instance status. Valid values:
         # - RELEASED: Released.
         # - RUNNING: Running.
@@ -233,17 +252,19 @@ class ListInstancesResponseBodyDataList(DaraModel):
         # - CREATING: Creating.
         self.status = status
         # The sub-series code of the instance. Valid values:
-        # - cluster_ha: cluster high-availability edition.
-        # - single_node: single-node edition.
-        # - serverless: serverless edition.
+        # - cluster_ha: Cluster High-availability Edition.
+        # - single_node: Single-node Edition.
+        # - serverless: Serverless Edition.
         self.sub_series_code = sub_series_code
-        # The resource tag list.
+        # The list of resource tags.
         self.tags = tags
         # The number of topics created in the instance.
         self.topic_count = topic_count
-        # The time when the instance was last modified, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the instance was last modified. The format is YYYY-MM-DD HH:mm:ss.
         self.update_time = update_time
-        # The ID of the user to whom the instance belongs.
+        # The modification timestamp.
+        self.update_timestamp = update_timestamp
+        # The ID of the user who owns the instance.
         self.user_id = user_id
 
     def validate(self):
@@ -265,8 +286,20 @@ class ListInstancesResponseBodyDataList(DaraModel):
         if self.create_time is not None:
             result['createTime'] = self.create_time
 
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
+
         if self.expire_time is not None:
             result['expireTime'] = self.expire_time
+
+        if self.expire_timestamp is not None:
+            result['expireTimestamp'] = self.expire_timestamp
+
+        if self.gmt_end_timestamp is not None:
+            result['gmtEndTimestamp'] = self.gmt_end_timestamp
+
+        if self.gmt_start_timestamp is not None:
+            result['gmtStartTimestamp'] = self.gmt_start_timestamp
 
         if self.group_count is not None:
             result['groupCount'] = self.group_count
@@ -289,6 +322,9 @@ class ListInstancesResponseBodyDataList(DaraModel):
         if self.release_time is not None:
             result['releaseTime'] = self.release_time
 
+        if self.release_timestamp is not None:
+            result['releaseTimestamp'] = self.release_timestamp
+
         if self.remark is not None:
             result['remark'] = self.remark
 
@@ -303,6 +339,9 @@ class ListInstancesResponseBodyDataList(DaraModel):
 
         if self.start_time is not None:
             result['startTime'] = self.start_time
+
+        if self.start_timestamp is not None:
+            result['startTimestamp'] = self.start_timestamp
 
         if self.status is not None:
             result['status'] = self.status
@@ -321,6 +360,9 @@ class ListInstancesResponseBodyDataList(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
+
         if self.user_id is not None:
             result['userId'] = self.user_id
 
@@ -334,8 +376,20 @@ class ListInstancesResponseBodyDataList(DaraModel):
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
 
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
+
         if m.get('expireTime') is not None:
             self.expire_time = m.get('expireTime')
+
+        if m.get('expireTimestamp') is not None:
+            self.expire_timestamp = m.get('expireTimestamp')
+
+        if m.get('gmtEndTimestamp') is not None:
+            self.gmt_end_timestamp = m.get('gmtEndTimestamp')
+
+        if m.get('gmtStartTimestamp') is not None:
+            self.gmt_start_timestamp = m.get('gmtStartTimestamp')
 
         if m.get('groupCount') is not None:
             self.group_count = m.get('groupCount')
@@ -359,6 +413,9 @@ class ListInstancesResponseBodyDataList(DaraModel):
         if m.get('releaseTime') is not None:
             self.release_time = m.get('releaseTime')
 
+        if m.get('releaseTimestamp') is not None:
+            self.release_timestamp = m.get('releaseTimestamp')
+
         if m.get('remark') is not None:
             self.remark = m.get('remark')
 
@@ -373,6 +430,9 @@ class ListInstancesResponseBodyDataList(DaraModel):
 
         if m.get('startTime') is not None:
             self.start_time = m.get('startTime')
+
+        if m.get('startTimestamp') is not None:
+            self.start_timestamp = m.get('startTimestamp')
 
         if m.get('status') is not None:
             self.status = m.get('status')
@@ -391,6 +451,9 @@ class ListInstancesResponseBodyDataList(DaraModel):
 
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
+
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
 
         if m.get('userId') is not None:
             self.user_id = m.get('userId')
@@ -440,18 +503,18 @@ class ListInstancesResponseBodyDataListProductInfo(DaraModel):
         capacity_type: str = None,
         trace_on: bool = None,
     ):
-        # The capacity mode. Valid values:
-        # - provisioned: reserved capacity with elastic scaling.
-        # - ondemand: pay-as-you-go.
+        # The capacity pattern. Valid values:
+        # - provisioned: Provisioned and elastic.
+        # - ondemand: Pay-as-you-go.
         self.capacity_type = capacity_type
-        # Specifies whether the message trace feature is enabled.
+        # Specifies whether the message trace feature is enabled. Valid values:
         # - true: The message trace feature is enabled.
         # - false: The message trace feature is disabled.
         # 
-        # <props="intl">This parameter does not take effect. Regardless of whether this parameter is enabled, the instance supports the message trace feature by default.
-        # <props="china">This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see [Serverless billing description](https://help.aliyun.com/document_detail/2586280.html).
+        # <props="intl">This parameter does not take effect. The instance supports the message trace feature by default regardless of the parameter value.
+        # <props="china">This parameter takes effect only for serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see [Serverless billing](https://help.aliyun.com/document_detail/2586280.html).
         # 
-        # <props="china">For pay-as-you-go and subscription instances, this parameter does not take effect. Regardless of whether this parameter is enabled, the message trace feature is supported by default.
+        # <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. These instances support the message trace feature by default regardless of the parameter value.
         self.trace_on = trace_on
 
     def validate(self):

@@ -114,7 +114,7 @@ class ListMigrationsResponseBodyData(DaraModel):
         self.page_number = page_number
         # The page size.
         self.page_size = page_size
-        # The total number of records.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -167,6 +167,7 @@ class ListMigrationsResponseBodyDataList(DaraModel):
     def __init__(
         self,
         create_time: str = None,
+        create_timestamp: int = None,
         current_stage: main_models.ListMigrationsResponseBodyDataListCurrentStage = None,
         migration_id: int = None,
         migration_name: str = None,
@@ -175,10 +176,13 @@ class ListMigrationsResponseBodyDataList(DaraModel):
         migration_target: main_models.ListMigrationsResponseBodyDataListMigrationTarget = None,
         migration_type: str = None,
         update_time: str = None,
+        update_timestamp: int = None,
         user_id: str = None,
     ):
         # The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
+        # The start time.
+        self.create_timestamp = create_timestamp
         # The current migration stage.
         self.current_stage = current_stage
         # The migration ID.
@@ -188,10 +192,10 @@ class ListMigrationsResponseBodyDataList(DaraModel):
         # The migration source.
         self.migration_source = migration_source
         # The migration status. Valid values:
-        #  - CREATED: created
-        #  - MIGRATING: migrating
-        #  - COMPLETED: completed
-        #  - CANCELLED: canceled
+        # - CREATED: The migration task is created.
+        # - MIGRATING: The migration task is in progress.
+        # - COMPLETED: The migration task is completed.
+        # - CANCELLED: The migration task is canceled.
         self.migration_status = migration_status
         # The migration target.
         self.migration_target = migration_target
@@ -200,6 +204,8 @@ class ListMigrationsResponseBodyDataList(DaraModel):
         self.migration_type = migration_type
         # The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.update_time = update_time
+        # The update time.
+        self.update_timestamp = update_timestamp
         # The user ID.
         self.user_id = user_id
 
@@ -218,6 +224,9 @@ class ListMigrationsResponseBodyDataList(DaraModel):
             result = _map
         if self.create_time is not None:
             result['createTime'] = self.create_time
+
+        if self.create_timestamp is not None:
+            result['createTimestamp'] = self.create_timestamp
 
         if self.current_stage is not None:
             result['currentStage'] = self.current_stage.to_map()
@@ -243,6 +252,9 @@ class ListMigrationsResponseBodyDataList(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.update_timestamp is not None:
+            result['updateTimestamp'] = self.update_timestamp
+
         if self.user_id is not None:
             result['userId'] = self.user_id
 
@@ -252,6 +264,9 @@ class ListMigrationsResponseBodyDataList(DaraModel):
         m = m or dict()
         if m.get('createTime') is not None:
             self.create_time = m.get('createTime')
+
+        if m.get('createTimestamp') is not None:
+            self.create_timestamp = m.get('createTimestamp')
 
         if m.get('currentStage') is not None:
             temp_model = main_models.ListMigrationsResponseBodyDataListCurrentStage()
@@ -280,6 +295,9 @@ class ListMigrationsResponseBodyDataList(DaraModel):
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
 
+        if m.get('updateTimestamp') is not None:
+            self.update_timestamp = m.get('updateTimestamp')
+
         if m.get('userId') is not None:
             self.user_id = m.get('userId')
 
@@ -291,10 +309,10 @@ class ListMigrationsResponseBodyDataListMigrationTarget(DaraModel):
         target_data: Any = None,
         target_type: str = None,
     ):
-        # The target data.
+        # The migration target data.
         self.target_data = target_data
-        # The target type. Valid values:
-        #  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
+        # The migration target type. Valid values:
+        # - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
         self.target_type = target_type
 
     def validate(self):
@@ -329,11 +347,11 @@ class ListMigrationsResponseBodyDataListMigrationSource(DaraModel):
         source_data: Any = None,
         source_type: str = None,
     ):
-        # The source data.
+        # The migration source data.
         self.source_data = source_data
-        # The source type. Valid values:
-        #  - EXTERNAL_INSTANCE: external instance
-        #  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
+        # The migration source type. Valid values:
+        # - EXTERNAL_INSTANCE: External instance.
+        # - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
         self.source_type = source_type
 
     def validate(self):
@@ -372,15 +390,15 @@ class ListMigrationsResponseBodyDataListCurrentStage(DaraModel):
         # The stage data.
         self.stage_data = stage_data
         # The stage status. Valid values:
-        #  - INIT: not started
-        #  - DOING: in progress
-        #  - DONE: completed
+        # - INIT: Not started.
+        # - DOING: In progress.
+        # - DONE: Completed.
         self.stage_status = stage_status
         # The stage type. Valid values:
-        #  - CONNECT_NETWORK: network connection
-        #  - MIGRATE_METADATA: metadata migration
-        #  - REPLACE_ENDPOINT: endpoint replacement
-        #  - MIGRATE_MESSAGE: message migration
+        # - CONNECT_NETWORK: Network connectivity is established.
+        # - MIGRATE_METADATA: Metadata is migrated.
+        # - REPLACE_ENDPOINT: The endpoint is replaced.
+        # - MIGRATE_MESSAGE: Messages are migrated.
         self.stage_type = stage_type
 
     def validate(self):
