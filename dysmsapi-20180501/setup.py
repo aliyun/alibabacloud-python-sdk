@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for alibabacloud_dysmsapi20180501.
 
-Created on 17/12/2026
+Created on 28/12/2026
 
 @author: Alibaba Cloud SDK
 """

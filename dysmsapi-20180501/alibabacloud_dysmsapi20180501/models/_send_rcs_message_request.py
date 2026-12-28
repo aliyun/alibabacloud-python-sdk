@@ -15,9 +15,13 @@ class SendRcsMessageRequest(DaraModel):
         extra: str = None,
         recipient: str = None,
     ):
+        # The RCS agent ID used to send the message. Specify the platform agent ID under the current account. The ID must be exactly 20 Unicode code points in length and cannot consist entirely of whitespace characters. Do not specify the ID assigned by the supplier.
         self.agent_id = agent_id
+        # The message content. You must specify the Type parameter and the corresponding content. If you use an SDK, pass the content object. If you construct an RPC request, serialize the content into a UTF-8 JSON string and encode it once according to the signature rules. The maximum size of the content after platform conversion is 250,000 bytes, which includes buttons, links, and escape characters, but excludes the media files themselves and the Extra parameter.
         self.content = content
+        # The custom business string, such as an order ID or transaction ID, up to 256 Unicode code points. The downstream status receipt returns this value as-is in the root-level extra field. Do not use it to deduplicate send requests.
         self.extra = extra
+        # The international mobile phone number of the recipient. Specify the country or region code and the mobile phone number. The number must contain 2 to 15 digits, cannot start with 0, and can be prefixed with a plus sign (+). Do not include spaces, hyphens, parentheses, or the 00 prefix. Mobile phone numbers in the Chinese mainland (+86) are not supported.
         self.recipient = recipient
 
     def validate(self):
@@ -69,10 +73,15 @@ class SendRcsMessageRequestContent(DaraModel):
         text: str = None,
         type: str = None,
     ):
+        # The image or video of the standalone media message. This parameter is required when Type is set to MEDIA. Specify the ContentInfo parameter and omit the Height parameter.
         self.media = media
+        # The rich media card. If Type is CARD, specify only StandaloneCard. If Type is CAROUSEL, specify only CarouselCard.
         self.rich_card = rich_card
+        # The list of message-level suggestions. A maximum of 11 suggestions are supported and displayed in the array order. For each item, select either a suggested reply or an action button.
         self.suggestions = suggestions
+        # The body of the text message. This parameter is required when Type is set to TEXT. The body can contain up to 3,072 characters and cannot consist entirely of whitespace characters.
         self.text = text
+        # The message type. This parameter is required and case-sensitive. TEXT indicates a text message. Specify the Text parameter. MEDIA indicates a standalone media message. Specify the Media parameter. CARD indicates a standalone card. Specify the RichCard.StandaloneCard parameter. CAROUSEL indicates a carousel card. Specify the RichCard.CarouselCard parameter. Specify only the content that corresponds to the message type.
         self.type = type
 
     def validate(self):
@@ -140,8 +149,11 @@ class SendRcsMessageRequestContentSuggestions(DaraModel):
         reply: main_models.SendRcsMessageRequestContentSuggestionsReply = None,
         suggestion_display: str = None,
     ):
+        # The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.
         self.action = action
+        # The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.
         self.reply = reply
+        # The display mode of the suggestion. You can set this parameter to PERSISTENT only for message-level suggestions of TEXT messages, which indicates that the suggestions are persistently displayed. A maximum of four persistent suggestions can be set. Omit this parameter in other cases.
         self.suggestion_display = suggestion_display
 
     def validate(self):
@@ -187,7 +199,9 @@ class SendRcsMessageRequestContentSuggestionsReply(DaraModel):
         postback_data: str = None,
         text: str = None,
     ):
+        # The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
         self.postback_data = postback_data
+        # The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.
         self.text = text
 
     def validate(self):
@@ -228,13 +242,21 @@ class SendRcsMessageRequestContentSuggestionsAction(DaraModel):
         text: str = None,
         view_location_action: main_models.SendRcsMessageRequestContentSuggestionsActionViewLocationAction = None,
     ):
+        # Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.
         self.create_calendar_event_action = create_calendar_event_action
+        # Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.
         self.dial_action = dial_action
+        # The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
         self.fallback_url = fallback_url
+        # Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.
         self.open_url_action = open_url_action
+        # The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
         self.postback_data = postback_data
+        # Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.
         self.share_location_action = share_location_action
+        # The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.
         self.text = text
+        # Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.
         self.view_location_action = view_location_action
 
     def validate(self):
@@ -317,8 +339,11 @@ class SendRcsMessageRequestContentSuggestionsActionViewLocationAction(DaraModel)
         lat_long: main_models.SendRcsMessageRequestContentSuggestionsActionViewLocationActionLatLong = None,
         query: str = None,
     ):
+        # The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.
         self.label = label
+        # The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.
         self.lat_long = lat_long
+        # The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.
         self.query = query
 
     def validate(self):
@@ -361,7 +386,9 @@ class SendRcsMessageRequestContentSuggestionsActionViewLocationActionLatLong(Dar
         latitude: float = None,
         longitude: float = None,
     ):
+        # The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.
         self.latitude = latitude
+        # The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.
         self.longitude = longitude
 
     def validate(self):
@@ -398,9 +425,13 @@ class SendRcsMessageRequestContentSuggestionsActionOpenUrlAction(DaraModel):
         url: str = None,
         webview_view_mode: str = None,
     ):
+        # The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.
         self.application = application
+        # The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.
         self.description = description
+        # The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
         self.url = url
+        # The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.
         self.webview_view_mode = webview_view_mode
 
     def validate(self):
@@ -446,6 +477,7 @@ class SendRcsMessageRequestContentSuggestionsActionDialAction(DaraModel):
         self,
         phone_number: str = None,
     ):
+        # The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.
         self.phone_number = phone_number
 
     def validate(self):
@@ -476,9 +508,13 @@ class SendRcsMessageRequestContentSuggestionsActionCreateCalendarEventAction(Dar
         start_time: int = None,
         title: str = None,
     ):
+        # The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.
         self.description = description
+        # The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.
         self.end_time = end_time
+        # The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.
         self.start_time = start_time
+        # The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.
         self.title = title
 
     def validate(self):
@@ -525,7 +561,9 @@ class SendRcsMessageRequestContentRichCard(DaraModel):
         carousel_card: main_models.SendRcsMessageRequestContentRichCardCarouselCard = None,
         standalone_card: main_models.SendRcsMessageRequestContentRichCardStandaloneCard = None,
     ):
+        # The carousel card. When sending a carousel message, specify the card width in CardWidth and the list of cards in CardContents.
         self.carousel_card = carousel_card
+        # The standalone card. When sending a standalone card, specify the card orientation in CardOrientation and the card content in CardContent.
         self.standalone_card = standalone_card
 
     def validate(self):
@@ -566,8 +604,11 @@ class SendRcsMessageRequestContentRichCardStandaloneCard(DaraModel):
         card_orientation: str = None,
         thumbnail_image_alignment: str = None,
     ):
+        # The content of the standalone card. You must provide at least a title or media. You can also add a description and in-card suggestions.
         self.card_content = card_content
+        # The layout of the standalone card. HORIZONTAL indicates a horizontal layout. You must specify ThumbnailImageAlignment, and the card cannot contain only media. VERTICAL indicates a vertical layout. Omit ThumbnailImageAlignment.
         self.card_orientation = card_orientation
+        # The thumbnail alignment for horizontal cards. LEFT indicates left-aligned, and RIGHT indicates right-aligned. This parameter is required only when CardOrientation is set to HORIZONTAL. Omit this parameter for vertical layouts.
         self.thumbnail_image_alignment = thumbnail_image_alignment
 
     def validate(self):
@@ -612,9 +653,13 @@ class SendRcsMessageRequestContentRichCardStandaloneCardCardContent(DaraModel):
         suggestions: List[main_models.SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestions] = None,
         title: str = None,
     ):
+        # The descriptive text of the card, such as appointment notes. Maximum of 2,000 characters.
         self.description = description
+        # The image or video displayed in the card. When using media, specify both ContentInfo and Height.
         self.media = media
+        # The list of suggestions for the current card. Each card supports up to 4 suggestions, which are counted separately from message-level suggestions. For each item, select a suggested reply or an action button.
         self.suggestions = suggestions
+        # The title of the card. Maximum of 200 characters. You must specify at least the title or media.
         self.title = title
 
     def validate(self):
@@ -673,8 +718,11 @@ class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestions(D
         reply: main_models.SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsReply = None,
         suggestion_display: str = None,
     ):
+        # The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.
         self.action = action
+        # The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.
         self.reply = reply
+        # Persistent display applies only to message-level suggestions for text messages. For in-card suggestions, omit this field and do not pass PERSISTENT.
         self.suggestion_display = suggestion_display
 
     def validate(self):
@@ -720,7 +768,9 @@ class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsRe
         postback_data: str = None,
         text: str = None,
     ):
+        # The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
         self.postback_data = postback_data
+        # The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.
         self.text = text
 
     def validate(self):
@@ -761,13 +811,21 @@ class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsAc
         text: str = None,
         view_location_action: main_models.SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionViewLocationAction = None,
     ):
+        # Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.
         self.create_calendar_event_action = create_calendar_event_action
+        # Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.
         self.dial_action = dial_action
+        # The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
         self.fallback_url = fallback_url
+        # Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.
         self.open_url_action = open_url_action
+        # The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
         self.postback_data = postback_data
+        # Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.
         self.share_location_action = share_location_action
+        # The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.
         self.text = text
+        # Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.
         self.view_location_action = view_location_action
 
     def validate(self):
@@ -850,8 +908,11 @@ class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsAc
         lat_long: main_models.SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsActionViewLocationActionLatLong = None,
         query: str = None,
     ):
+        # The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.
         self.label = label
+        # The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.
         self.lat_long = lat_long
+        # The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.
         self.query = query
 
     def validate(self):
@@ -894,7 +955,9 @@ class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsAc
         latitude: float = None,
         longitude: float = None,
     ):
+        # The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.
         self.latitude = latitude
+        # The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.
         self.longitude = longitude
 
     def validate(self):
@@ -931,9 +994,13 @@ class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsAc
         url: str = None,
         webview_view_mode: str = None,
     ):
+        # The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.
         self.application = application
+        # The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.
         self.description = description
+        # The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
         self.url = url
+        # The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.
         self.webview_view_mode = webview_view_mode
 
     def validate(self):
@@ -979,6 +1046,7 @@ class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsAc
         self,
         phone_number: str = None,
     ):
+        # The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.
         self.phone_number = phone_number
 
     def validate(self):
@@ -1009,9 +1077,13 @@ class SendRcsMessageRequestContentRichCardStandaloneCardCardContentSuggestionsAc
         start_time: int = None,
         title: str = None,
     ):
+        # The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.
         self.description = description
+        # The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.
         self.end_time = end_time
+        # The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.
         self.start_time = start_time
+        # The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.
         self.title = title
 
     def validate(self):
@@ -1058,7 +1130,9 @@ class SendRcsMessageRequestContentRichCardStandaloneCardCardContentMedia(DaraMod
         content_info: main_models.SendRcsMessageRequestContentRichCardStandaloneCardCardContentMediaContentInfo = None,
         height: str = None,
     ):
+        # The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.
         self.content_info = content_info
+        # The height of the media in the card. This parameter is required when media is used. Valid values: SHORT (short), MEDIUM (medium), and TALL (tall).
         self.height = height
 
     def validate(self):
@@ -1095,7 +1169,9 @@ class SendRcsMessageRequestContentRichCardStandaloneCardCardContentMediaContentI
         file_url: str = None,
         thumbnail_url: str = None,
     ):
+        # The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
         self.file_url = file_url
+        # The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
         self.thumbnail_url = thumbnail_url
 
     def validate(self):
@@ -1130,7 +1206,9 @@ class SendRcsMessageRequestContentRichCardCarouselCard(DaraModel):
         card_contents: List[main_models.SendRcsMessageRequestContentRichCardCarouselCardCardContents] = None,
         card_width: str = None,
     ):
+        # The list of cards arranged in display order, containing 2 to 10 cards. Each card must include at least a title or media.
         self.card_contents = card_contents
+        # The width of all cards in the carousel. A value of SMALL indicates narrow cards, and MEDIUM indicates medium-width cards. For narrow cards, the media height cannot be set to TALL.
         self.card_width = card_width
 
     def validate(self):
@@ -1175,9 +1253,13 @@ class SendRcsMessageRequestContentRichCardCarouselCardCardContents(DaraModel):
         suggestions: List[main_models.SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions] = None,
         title: str = None,
     ):
+        # The descriptive text of the card, such as appointment notes. Maximum of 2,000 characters.
         self.description = description
+        # The image or video displayed in the card. When using media, specify both ContentInfo and Height.
         self.media = media
+        # The list of suggestions for the current card. Each card supports up to 4 suggestions, which are counted separately from message-level suggestions. For each item, select a suggested reply or an action button.
         self.suggestions = suggestions
+        # The title of the card. Maximum of 200 characters. You must specify at least the title or media.
         self.title = title
 
     def validate(self):
@@ -1236,8 +1318,11 @@ class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestions(Da
         reply: main_models.SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsReply = None,
         suggestion_display: str = None,
     ):
+        # The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.
         self.action = action
+        # The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.
         self.reply = reply
+        # Persistent display applies only to message-level suggestions for text messages. For in-card suggestions, omit this field and do not pass PERSISTENT.
         self.suggestion_display = suggestion_display
 
     def validate(self):
@@ -1283,7 +1368,9 @@ class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsRep
         postback_data: str = None,
         text: str = None,
     ):
+        # The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
         self.postback_data = postback_data
+        # The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.
         self.text = text
 
     def validate(self):
@@ -1324,13 +1411,21 @@ class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsAct
         text: str = None,
         view_location_action: main_models.SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionViewLocationAction = None,
     ):
+        # Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.
         self.create_calendar_event_action = create_calendar_event_action
+        # Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.
         self.dial_action = dial_action
+        # The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
         self.fallback_url = fallback_url
+        # Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.
         self.open_url_action = open_url_action
+        # The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.
         self.postback_data = postback_data
+        # Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.
         self.share_location_action = share_location_action
+        # The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.
         self.text = text
+        # Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.
         self.view_location_action = view_location_action
 
     def validate(self):
@@ -1413,8 +1508,11 @@ class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsAct
         lat_long: main_models.SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsActionViewLocationActionLatLong = None,
         query: str = None,
     ):
+        # The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.
         self.label = label
+        # The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.
         self.lat_long = lat_long
+        # The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.
         self.query = query
 
     def validate(self):
@@ -1457,7 +1555,9 @@ class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsAct
         latitude: float = None,
         longitude: float = None,
     ):
+        # The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.
         self.latitude = latitude
+        # The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.
         self.longitude = longitude
 
     def validate(self):
@@ -1494,9 +1594,13 @@ class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsAct
         url: str = None,
         webview_view_mode: str = None,
     ):
+        # The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.
         self.application = application
+        # The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.
         self.description = description
+        # The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.
         self.url = url
+        # The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.
         self.webview_view_mode = webview_view_mode
 
     def validate(self):
@@ -1542,6 +1646,7 @@ class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsAct
         self,
         phone_number: str = None,
     ):
+        # The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.
         self.phone_number = phone_number
 
     def validate(self):
@@ -1572,9 +1677,13 @@ class SendRcsMessageRequestContentRichCardCarouselCardCardContentsSuggestionsAct
         start_time: int = None,
         title: str = None,
     ):
+        # The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.
         self.description = description
+        # The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.
         self.end_time = end_time
+        # The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.
         self.start_time = start_time
+        # The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.
         self.title = title
 
     def validate(self):
@@ -1621,7 +1730,9 @@ class SendRcsMessageRequestContentRichCardCarouselCardCardContentsMedia(DaraMode
         content_info: main_models.SendRcsMessageRequestContentRichCardCarouselCardCardContentsMediaContentInfo = None,
         height: str = None,
     ):
+        # The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.
         self.content_info = content_info
+        # The height of the media in the card. This parameter is required when media is used. Valid values: SHORT, MEDIUM, and TALL. If CardWidth is set to SMALL, only SHORT and MEDIUM are supported.
         self.height = height
 
     def validate(self):
@@ -1658,7 +1769,9 @@ class SendRcsMessageRequestContentRichCardCarouselCardCardContentsMediaContentIn
         file_url: str = None,
         thumbnail_url: str = None,
     ):
+        # The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
         self.file_url = file_url
+        # The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
         self.thumbnail_url = thumbnail_url
 
     def validate(self):
@@ -1693,7 +1806,9 @@ class SendRcsMessageRequestContentMedia(DaraModel):
         content_info: main_models.SendRcsMessageRequestContentMediaContentInfo = None,
         height: str = None,
     ):
+        # The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.
         self.content_info = content_info
+        # The media height applies only to media in cards. Omit this field when you send a standalone media message. Do not pass the card height example to this field.
         self.height = height
 
     def validate(self):
@@ -1730,7 +1845,9 @@ class SendRcsMessageRequestContentMediaContentInfo(DaraModel):
         file_url: str = None,
         thumbnail_url: str = None,
     ):
+        # The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
         self.file_url = file_url
+        # The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.
         self.thumbnail_url = thumbnail_url
 
     def validate(self):

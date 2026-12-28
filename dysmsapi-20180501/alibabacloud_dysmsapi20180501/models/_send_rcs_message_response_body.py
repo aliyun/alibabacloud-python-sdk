@@ -16,11 +16,17 @@ class SendRcsMessageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The diagnostic information returned when partial permission verification fails, used to troubleshoot denied operations. Restrict access scope and mask sensitive information when logging.
         self.access_denied_detail = access_denied_detail
+        # The request processing result code. Returns OK when accepted successfully. If the call fails, troubleshoot the cause based on the error code. For example, InvalidParameter indicates invalid request parameters.
         self.code = code
+        # The description of the request processing result for troubleshooting reference. Determine the acceptance result based on Success and Code.
         self.message = message
+        # The business result returned when the request is accepted successfully. Save the original value of the messageId field to associate subsequent message status receipts. If a successful response lacks this field, keep the RequestId for verification to avoid automatic resending.
         self.model = model
+        # The request ID of this API call. Save this value for troubleshooting. Use Model.messageId to associate message receipts.
         self.request_id = request_id
+        # Specifies whether the send request has been accepted. A value of true and a Code of OK indicate that the platform has accepted the request. Refer to the corresponding status receipt to check whether the message is delivered or read.
         self.success = success
 
     def validate(self):
