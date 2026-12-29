@@ -12,7 +12,7 @@ class ModifyAutoScalingConfigResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The returned status code.
+        # The returned HTTP status code.
         self.code = code
         # The returned message.
         # > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.

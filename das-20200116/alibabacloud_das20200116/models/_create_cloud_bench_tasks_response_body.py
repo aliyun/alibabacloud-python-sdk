@@ -16,19 +16,17 @@ class CreateCloudBenchTasksResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The returned status code.
+        # The returned HTTP status code.
         self.code = code
         self.data = data
         # The returned message.
-        # 
-        # > When the request is successful, **Successful** is returned. When the request fails, exception information such as an error code is returned.
+        # > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful:
+        # Indicates whether the request was successful. Valid values:
         # 
         # - **true**: The request was successful.
-        # 
         # - **false**: The request failed.
         self.success = success
 

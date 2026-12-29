@@ -16,11 +16,11 @@ class DescribeAutoScalingHistoryResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The status code. A value of 200 indicates success.
+        # The HTTP status code. A value of 200 indicates success.
         self.code = code
-        # The elastic scaling history.
+        # The elastic scaling history records.
         self.data = data
-        # The message returned by the request.
+        # The message returned for the request.
         # > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
         self.message = message
         # The request ID.
@@ -87,15 +87,15 @@ class DescribeAutoScalingHistoryResponseBodyData(DaraModel):
         spec_history: List[main_models.DescribeAutoScalingHistoryResponseBodyDataSpecHistory] = None,
         storage: List[Dict[str, Any]] = None,
     ):
-        # The Redis bandwidth elastic scaling history. This feature is not supported.
+        # The bandwidth elastic scaling history records of ApsaraDB for Redis. This feature is not supported.
         self.bandwidth = bandwidth
         # The instance ID.
         self.instance_id = instance_id
-        # The Redis resource scaling history. This feature is not supported.
+        # The resource expansion history of ApsaraDB for Redis. This feature is not supported.
         self.resource = resource
-        # The Redis automatic shard scaling history. This feature is not supported.
+        # The automatic shard expansion history of ApsaraDB for Redis. This feature is not supported.
         self.shard = shard
-        # The history of automatic scaling for performance optimization.
+        # The automatic performance extension history records.
         self.spec_history = spec_history
         # The storage expansion history. This feature is not supported.
         self.storage = storage
@@ -175,29 +175,29 @@ class DescribeAutoScalingHistoryResponseBodyDataSpecHistory(DaraModel):
         # The error code returned by the internal scaling task. Valid values:
         # 
         # - **Insufficient_Balance**: The account balance is insufficient or unpaid orders exist.
-        # - **REACH_SPEC_UPPERBOUND**: The upper limit of the instance specifications is reached.
+        # - **REACH_SPEC_UPPERBOUND**: The upper limit of instance specifications is reached.
         # - **Control_Error_Timeout_Msg**: The management and control task timed out.
-        # - **Invoke_Rds_Api_Error_Msg**: Failed to call the ApsaraDB RDS API.
+        # - **Invoke_Rds_Api_Error_Msg**: The call to the ApsaraDB RDS API failed.
         self.error_code = error_code
         # The number of CPU cores of the original instance.
         self.origin_core = origin_core
-        # The original instance type code.
+        # The original instance type.
         self.origin_instance_class = origin_instance_class
         # The memory size of the original instance. Unit: GB.
         self.origin_memory = origin_memory
-        # The task type for automatic scaling for performance optimization. Valid values:
-        # - **SCALE_UP**: Automatic scale-up.
-        # - **SCALE_DOWN**: Automatic scale-down.
+        # The node type for automatic performance extension. Valid values:
+        # - **SCALE_UP**: Automatic scale-up of instance specifications.
+        # - **SCALE_DOWN**: Automatic scale-down of instance specifications.
         self.scale_type = scale_type
         # The number of CPU cores of the target instance.
         self.target_core = target_core
-        # The target instance type code.
+        # The target instance type.
         self.target_instance_class = target_instance_class
         # The memory size of the target instance. Unit: GB.
         self.target_memory = target_memory
-        # The execution status of the task. Valid values:
-        # - **true**: The execution was successful.
-        # - **false**: The execution failed.
+        # The task execution status. Valid values:
+        # - **true**: The task was executed successfully.
+        # - **false**: The task failed.
         self.task_excute_status = task_excute_status
         # The task execution time. The time is a UNIX timestamp in milliseconds.
         self.task_time = task_time

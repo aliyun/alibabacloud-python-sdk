@@ -24,10 +24,10 @@ class DescribeAutoScalingConfigResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
+        # Indicates whether the request was successful. Valid values:
         # 
-        # - **true**: The request is successful.
-        # - **false**: The request fails.
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -85,15 +85,15 @@ class DescribeAutoScalingConfigResponseBodyData(DaraModel):
         spec: main_models.DescribeAutoScalingConfigResponseBodyDataSpec = None,
         storage: main_models.DescribeAutoScalingConfigResponseBodyDataStorage = None,
     ):
-        # The bandwidth elastic scaling feature configuration of the instance.
+        # The elastic scaling feature configuration for instance bandwidth.
         self.bandwidth = bandwidth
-        # The local resource elastic scaling feature configuration of the instance.
+        # The elastic scaling feature configuration for local resources of the instance.
         self.resource = resource
-        # The shard elastic scaling feature configuration of the instance.
+        # The elastic scaling feature configuration for instance shards.
         self.shard = shard
-        # The specification elastic scaling feature configuration.
+        # The elastic scaling feature configuration for instance specifications.
         self.spec = spec
-        # The Automatic storage scaling feature configuration of the instance.
+        # The automatic storage scaling feature configuration for instance storage.
         self.storage = storage
 
     def validate(self):
@@ -161,14 +161,14 @@ class DescribeAutoScalingConfigResponseBodyDataStorage(DaraModel):
         max_storage: int = None,
         upgrade: bool = None,
     ):
-        # The average storage utilization threshold that triggers automatic storage scaling. Unit: %.
+        # The threshold of the average storage utilization that triggers automatic storage scaling. Unit: %.
         self.disk_usage_upper_threshold = disk_usage_upper_threshold
-        # The maximum storage capacity. Unit: GB.
+        # The upper limit of the storage capacity. Unit: GB.
         self.max_storage = max_storage
         # Indicates whether automatic storage scaling is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # - **false**: Disabled.
+        # - **true**: Yes.
+        # - **false**: No.
         self.upgrade = upgrade
 
     def validate(self):
@@ -215,7 +215,7 @@ class DescribeAutoScalingConfigResponseBodyDataSpec(DaraModel):
         observation_window_size: str = None,
         upgrade: bool = None,
     ):
-        # The cool-down period. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        # The cool-down period. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         # 
         # - **s**: seconds.
         # - **m**: minutes.
@@ -224,32 +224,32 @@ class DescribeAutoScalingConfigResponseBodyDataSpec(DaraModel):
         # 
         # > For example, **5m** indicates 5 minutes.
         self.cool_down_time = cool_down_time
-        # The average CPU utilization threshold that triggers automatic specification scale-up. Unit: %.
+        # The threshold of the average CPU utilization that triggers automatic scale-up for instance specifications. Unit: %.
         self.cpu_usage_upper_threshold = cpu_usage_upper_threshold
-        # Indicates whether automatic specification scale-down is enabled. Valid values:
+        # Indicates whether automatic scale-down for instance specifications is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # - **false**: Disabled.
+        # - **true**: Yes.
+        # - **false**: No.
         self.downgrade = downgrade
         # The maximum number of read-only nodes for the instance.
         self.max_read_only_nodes = max_read_only_nodes
-        # The maximum specification for automatic scale-up. For details, refer to the product specification documentation for each database instance:
+        # The upper limit of the specification for automatic scale-up. For details, see the product specification documents for each database instance:
         # <props="china">
         # 
         # - For PolarDB for MySQL Cluster Edition, see [Compute node specifications](https://help.aliyun.com/document_detail/102542.html).
-        # - For ApsaraDB RDS for MySQL high-availability series with cloud disks, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
-        # - For Redis community cloud disk edition, see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
+        # - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
+        # - For ApsaraDB for Redis community cloud disk edition, see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
         # 
         # 
         # 
         # <props="intl">
         # 
         # - For PolarDB for MySQL Cluster Edition, see [Compute node specifications](https://help.aliyun.com/document_detail/102542.html).
-        # - For ApsaraDB RDS for MySQL high-availability series with cloud disks, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
+        # - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
         self.max_spec = max_spec
-        # The average memory utilization threshold that triggers automatic specification scale-up. Unit: %.
+        # The threshold of the average memory utilization that triggers automatic scale-up for instance specifications. Unit: %.
         self.mem_usage_upper_threshold = mem_usage_upper_threshold
-        # The observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        # The observation window. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         # 
         # - **s**: seconds.
         # - **m**: minutes.
@@ -258,10 +258,10 @@ class DescribeAutoScalingConfigResponseBodyDataSpec(DaraModel):
         # 
         # > For example, **5m** indicates 5 minutes.
         self.observation_window_size = observation_window_size
-        # Indicates whether automatic specification scale-up is enabled. Valid values:
+        # Indicates whether automatic scale-up for instance specifications is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # - **false**: Disabled.
+        # - **true**: Yes.
+        # - **false**: No.
         self.upgrade = upgrade
 
     def validate(self):
@@ -340,10 +340,10 @@ class DescribeAutoScalingConfigResponseBodyDataShard(DaraModel):
     ):
         # Indicates whether automatic shard removal is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # - **false**: Disabled.
+        # - **true**: Yes.
+        # - **false**: No.
         self.downgrade = downgrade
-        # The observation window for automatic shard removal. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        # The observation window for automatic shard removal. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         # - **s**: seconds.
         # - **m**: minutes.
         # - **h**: hours.
@@ -353,18 +353,18 @@ class DescribeAutoScalingConfigResponseBodyDataShard(DaraModel):
         self.downgrade_observation_window_size = downgrade_observation_window_size
         # The maximum total number of shards for the instance.
         self.max_shards = max_shards
-        # The average memory utilization threshold that triggers automatic shard removal. Unit: %.
+        # The threshold of the average memory utilization that triggers automatic shard removal. Unit: %.
         self.mem_usage_lower_threshold = mem_usage_lower_threshold
-        # The average memory utilization threshold that triggers automatic shard addition. Unit: %.
+        # The threshold of the average memory utilization that triggers automatic shard addition. Unit: %.
         self.mem_usage_upper_threshold = mem_usage_upper_threshold
         # The minimum total number of shards for the instance.
         self.min_shards = min_shards
         # Indicates whether automatic shard addition is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # - **false**: Disabled.
+        # - **true**: Yes.
+        # - **false**: No.
         self.upgrade = upgrade
-        # The observation window for automatic shard addition. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        # The observation window for automatic shard addition. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         # 
         # - **s**: seconds.
         # - **m**: minutes.
@@ -445,11 +445,11 @@ class DescribeAutoScalingConfigResponseBodyDataResource(DaraModel):
         enable: bool = None,
         upgrade_observation_window_size: str = None,
     ):
-        # The CPU scale-up increment.
+        # The CPU scaling increment.
         self.cpu_step = cpu_step
-        # The average CPU utilization threshold that triggers automatic local resource scale-up. Unit: %.
+        # The threshold of the average CPU utilization that triggers automatic scale-up for local resources. Unit: %.
         self.cpu_usage_upper_threshold = cpu_usage_upper_threshold
-        # The scale-down observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        # The observation window for scale-down. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         # 
         # - **s**: seconds.
         # - **m**: minutes.
@@ -458,12 +458,12 @@ class DescribeAutoScalingConfigResponseBodyDataResource(DaraModel):
         # 
         # > For example, **5m** indicates 5 minutes.
         self.downgrade_observation_window_size = downgrade_observation_window_size
-        # Indicates whether local resource elastic scaling is enabled. Valid values:
+        # Indicates whether elastic scaling for local resources is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # - **false**: Disabled.
+        # - **true**: Yes.
+        # - **false**: No.
         self.enable = enable
-        # The scale-up observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        # The observation window for scale-up. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         # 
         # - **s**: seconds.
         # - **m**: minutes.
@@ -526,16 +526,16 @@ class DescribeAutoScalingConfigResponseBodyDataBandwidth(DaraModel):
         observation_window_size: str = None,
         upgrade: bool = None,
     ):
-        # The average bandwidth usage threshold that triggers automatic bandwidth downgrade. Unit: %.
+        # The threshold of the average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %.
         self.bandwidth_usage_lower_threshold = bandwidth_usage_lower_threshold
-        # The average bandwidth usage threshold that triggers automatic bandwidth upgrade. Unit: %.
+        # The threshold of the average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %.
         self.bandwidth_usage_upper_threshold = bandwidth_usage_upper_threshold
         # Indicates whether automatic bandwidth downgrade is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # - **false**: Disabled.
+        # - **true**: Yes.
+        # - **false**: No.
         self.downgrade = downgrade
-        # The observation window for automatic bandwidth upgrade. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        # The observation window for automatic bandwidth upgrade. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         # 
         # - **s**: seconds.
         # - **m**: minutes.
@@ -545,8 +545,8 @@ class DescribeAutoScalingConfigResponseBodyDataBandwidth(DaraModel):
         # > For example, **5m** indicates 5 minutes.
         self.observation_window_size = observation_window_size
         # Indicates whether automatic bandwidth upgrade is enabled. Valid values:
-        # - **true**: Enabled.
-        # - **false**: Disabled.
+        # - **true**: Yes.
+        # - **false**: No.
         self.upgrade = upgrade
 
     def validate(self):

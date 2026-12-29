@@ -12,7 +12,7 @@ class DescribeAutoScalingHistoryRequest(DaraModel):
         instance_id: str = None,
         start_time: int = None,
     ):
-        # The elastic scaling business type to query. Only **SPEC** is supported, which indicates that only the history of automatic scaling for performance optimization is queried.
+        # The elastic scaling task type to query. Currently, only **SPEC** is supported, which indicates that only the automatic performance extension history can be queried.
         # 
         # This parameter is required.
         self.auto_scaling_task_type = auto_scaling_task_type
@@ -23,7 +23,7 @@ class DescribeAutoScalingHistoryRequest(DaraModel):
         self.end_time = end_time
         # The instance ID.
         # 
-        # > Only ApsaraDB RDS for MySQL instances are supported.
+        # > Currently, only ApsaraDB RDS for MySQL instances are supported.
         # 
         # This parameter is required.
         self.instance_id = instance_id

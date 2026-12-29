@@ -101,11 +101,11 @@ class GetYaoChiAgentResponseBody(DaraModel):
         self.parent_subagent_run_id = parent_subagent_run_id
         # The tool invoke ID that initiated the current subtask.
         self.parent_tool_call_id = parent_tool_call_id
-        # The array of JSON Patch operations used to update the activity card content in sequence.
+        # The array of JSON Patch operations that sequentially update the content of the activity card.
         self.patch = patch
         # The cloud service type.
         self.product = product
-        # The query ID. This is the same as the QueryId request parameter.
+        # The query ID. This value is the same as the QueryId request parameter.
         self.query_id = query_id
         # The supplementary information attached to the event, which may include the tool execution status.
         self.raw_event = raw_event
@@ -117,13 +117,13 @@ class GetYaoChiAgentResponseBody(DaraModel):
         self.request_id = request_id
         # The result data carried by the run or subtask end event.
         self.result = result
-        # The role of the sender of the current message.
+        # The sender role of the current message.
         self.role = role
         # The run ID of the current conversation turn, which corresponds to the QueryId.
         self.run_id = run_id
-        # The sequence number of the event within the current turn, which is used for sorting and resuming interrupted streams.
+        # The sequence number of the event within the current turn. This number is used for sorting and resuming interrupted connections.
         self.sequence = sequence
-        # The session ID. This is the same as the SessionId request parameter.
+        # The session ID. This value is the same as the SessionId request parameter.
         self.session_id = session_id
         # The complete snapshot of the current state.
         self.snapshot = snapshot
@@ -131,7 +131,7 @@ class GetYaoChiAgentResponseBody(DaraModel):
         self.source = source
         # The name of the current execution step.
         self.step_name = step_name
-        # The list of sub-agent calls.
+        # The list of sub-agent call information.
         self.sub_agent_call = sub_agent_call
         # The run ID of the current sub-agent.
         self.subagent_run_id = subagent_run_id
@@ -147,7 +147,7 @@ class GetYaoChiAgentResponseBody(DaraModel):
         self.tool_call_id = tool_call_id
         # The name of the called tool.
         self.tool_call_name = tool_call_name
-        # The AG-UI event type, which is used to determine which fields are included in the current event.
+        # The AG-UI event type. This type is used to determine which fields are included in the current event.
         self.type = type
         # The card tool invoke list.
         self.ui_function_call = ui_function_call
@@ -575,13 +575,13 @@ class GetYaoChiAgentResponseBodyFunctionCall(DaraModel):
         name: str = None,
         status: str = None,
     ):
-        # The arguments for the tool call.
+        # The arguments of the called tool.
         self.arguments = arguments
         # The tool ID.
         self.id = id
         # The name of the called tool.
         self.name = name
-        # The status of the tool invoke.
+        # The tool invoke status.
         self.status = status
 
     def validate(self):

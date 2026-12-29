@@ -1,3 +1,6 @@
+2026-12-29 Version: 5.0.5
+- Generated python 2020-01-16 for DAS.
+
 2026-12-24 Version: 5.0.4
 - Update API GetInstanceGroupInspectReportList: add response parameters Body.Data.$.Region.
 - Update API GetInstanceGroupInspectReportList: add response parameters Body.Data.$.ReportLanguage.
