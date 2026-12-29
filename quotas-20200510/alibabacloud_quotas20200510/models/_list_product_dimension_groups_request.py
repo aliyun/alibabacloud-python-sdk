@@ -18,7 +18,7 @@ class ListProductDimensionGroupsRequest(DaraModel):
         self.next_token = next_token
         # The abbreviation of the Alibaba Cloud service name.
         # 
-        # > For information about how to obtain the abbreviation of an Alibaba Cloud service name, see the \\`ProductCode\\` parameter in [ListProducts](https://help.aliyun.com/document_detail/440555.html).
+        # > For information about how to obtain the abbreviation of an Alibaba Cloud service name, see the \`ProductCode\` parameter in [ListProducts](https://help.aliyun.com/document_detail/440555.html).
         # 
         # This parameter is required.
         self.product_code = product_code

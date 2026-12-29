@@ -974,6 +974,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_quota_application_approval_with_options_async(request, runtime)
 
+    def get_quota_application_progress_info_with_options(
+        self,
+        request: main_models.GetQuotaApplicationProgressInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetQuotaApplicationProgressInfoResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.application_id):
+            body['ApplicationId'] = request.application_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetQuotaApplicationProgressInfo',
+            version = '2020-05-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetQuotaApplicationProgressInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_quota_application_progress_info_with_options_async(
+        self,
+        request: main_models.GetQuotaApplicationProgressInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetQuotaApplicationProgressInfoResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.application_id):
+            body['ApplicationId'] = request.application_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetQuotaApplicationProgressInfo',
+            version = '2020-05-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetQuotaApplicationProgressInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_quota_application_progress_info(
+        self,
+        request: main_models.GetQuotaApplicationProgressInfoRequest,
+    ) -> main_models.GetQuotaApplicationProgressInfoResponse:
+        runtime = RuntimeOptions()
+        return self.get_quota_application_progress_info_with_options(request, runtime)
+
+    async def get_quota_application_progress_info_async(
+        self,
+        request: main_models.GetQuotaApplicationProgressInfoRequest,
+    ) -> main_models.GetQuotaApplicationProgressInfoResponse:
+        runtime = RuntimeOptions()
+        return await self.get_quota_application_progress_info_with_options_async(request, runtime)
+
     def get_quota_template_service_status_with_options(
         self,
         request: main_models.GetQuotaTemplateServiceStatusRequest,

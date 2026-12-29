@@ -11,13 +11,13 @@ class WithdrawQuotaApplicationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The ID of the quota application.
+        # The ID of the quota increase application.
         self.application_id = application_id
         # The request ID.
         self.request_id = request_id
-        # Specifies whether the call is successful. Valid values:
+        # Indicates whether the call is successful. Valid values:
         # - true: The call is successful.
-        # - false: The call fails.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):

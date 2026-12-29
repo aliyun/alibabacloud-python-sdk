@@ -10,11 +10,11 @@ class WithdrawQuotaApplicationRequest(DaraModel):
         application_id: str = None,
         reason: str = None,
     ):
-        # The ID of the quota application.
+        # The ID of the quota increase application.
         # 
         # This parameter is required.
         self.application_id = application_id
-        # The reason for withdrawing the quota increase request.
+        # The reason for withdrawing the quota increase application.
         self.reason = reason
 
     def validate(self):

@@ -1,3 +1,7 @@
+2026-12-29 Version: 1.5.0
+- Support API GetQuotaApplicationProgressInfo.
+
+
 2026-11-24 Version: 1.4.0
 - Support API WithdrawQuotaApplication.
 

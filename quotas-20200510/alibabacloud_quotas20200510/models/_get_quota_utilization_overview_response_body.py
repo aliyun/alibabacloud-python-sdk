@@ -21,7 +21,7 @@ class GetQuotaUtilizationOverviewResponseBody(DaraModel):
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\". For API rate limits, the format is yyyy-MM-dd.
+        # The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd\"T\"HH:mm:ss\"Z\". For API rate limits, the format is yyyy-MM-dd.
         self.generated_at = generated_at
         # The supplementary description of the report status. Use Status to determine the status.
         self.message = message
