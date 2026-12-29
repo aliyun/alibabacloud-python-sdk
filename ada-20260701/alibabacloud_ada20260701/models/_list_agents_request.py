@@ -15,13 +15,14 @@ class ListAgentsRequest(DaraModel):
         q: str = None,
         required_runtime: str = None,
         scope: str = None,
+        tag: str = None,
         visibility: str = None,
     ):
-        # Filters agents by the exact creator ID.
+        # Filters the results by the exact creator ID.
         self.creator_id = creator_id
         # The number of entries per page for cursor-based pagination. Valid values: 1 to 100. Default value: 20.
         self.max_results = max_results
-        # The next token returned in the previous response.
+        # The next page token returned in the previous response.
         self.next_token = next_token
         # The page number for page number-based pagination. Minimum value: 1. Default value: 1.
         self.page_number = page_number
@@ -29,11 +30,13 @@ class ListAgentsRequest(DaraModel):
         self.page_size = page_size
         # The search keyword used to match the name, display name, or description.
         self.q = q
-        # Filters agents by the runtime tag.
+        # Filters the results by runtime tag.
         self.required_runtime = required_runtime
-        # The query scope. Valid values: SYSTEM and CUSTOM.
+        # The query scope. Valid values: `SYSTEM` and `CUSTOM`.
         self.scope = scope
-        # Filters agents by visibility scope. Valid values: user and tenant.
+        # Optional. Specifies a single tag for exact match. Leading and trailing spaces are removed, and the match is case-sensitive, such as flink. A blank value causes a parameter error. This condition intersects with other existing filter conditions such as Q, CreatorId, Visibility, Scope, and RequiredRuntime. If this parameter is not specified, agents are not filtered by tag.
+        self.tag = tag
+        # Filters the results by visibility scope. Valid values: `user` and `tenant`.
         self.visibility = visibility
 
     def validate(self):
@@ -68,6 +71,9 @@ class ListAgentsRequest(DaraModel):
         if self.scope is not None:
             result['Scope'] = self.scope
 
+        if self.tag is not None:
+            result['Tag'] = self.tag
+
         if self.visibility is not None:
             result['Visibility'] = self.visibility
 
@@ -98,6 +104,9 @@ class ListAgentsRequest(DaraModel):
 
         if m.get('Scope') is not None:
             self.scope = m.get('Scope')
+
+        if m.get('Tag') is not None:
+            self.tag = m.get('Tag')
 
         if m.get('Visibility') is not None:
             self.visibility = m.get('Visibility')

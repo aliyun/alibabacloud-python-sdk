@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, List
 
 from darabonba.model import DaraModel
 
@@ -25,6 +25,7 @@ class GetAgentResponseBody(DaraModel):
         skills: Any = None,
         status: str = None,
         system_prompt: str = None,
+        tags: List[str] = None,
         tools: Any = None,
         updated_at: int = None,
         visibility: str = None,
@@ -33,9 +34,9 @@ class GetAgentResponseBody(DaraModel):
         self.agent_id = agent_id
         # The current configuration revision number.
         self.agent_version = agent_version
-        # Specifies whether the current identity can delete the agent.
+        # Indicates whether the current identity can delete the agent.
         self.can_delete = can_delete
-        # Specifies whether the current identity can modify the agent.
+        # Indicates whether the current identity can modify the agent.
         self.can_modify = can_modify
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.created_at = created_at
@@ -43,24 +44,26 @@ class GetAgentResponseBody(DaraModel):
         self.description = description
         # The display name of the agent. This field may not be returned if it is not configured.
         self.display_name = display_name
-        # The list of knowledge base references. The list contains at most one element.
+        # The list of knowledge base references. This list contains at most one element.
         self.knowledge_bases = knowledge_bases
-        # The display metadata of the agent. For specific fields, see the supplementary description of response parameters.
+        # The display metadata of the agent. For specific fields, refer to the supplementary description of response parameters.
         self.metadata = metadata
-        # The saved model configuration. This information is returned only for official agents. Object arrays are supported, and historical single objects and strings are compatible. An empty array returns [ \]. Object arrays retain the original order, duplicate names, and object fields.
+        # The saved model configuration. This information is returned only for official agents. Supports an array of objects and is compatible with legacy single objects and strings. An empty array returns [ \]. The object array retains the original order, duplicate names, and object fields.
         self.model = model
-        # The name of the agent.
+        # The agent name.
         self.name = name
-        # Specifies whether the agent is an official agent provided by the platform.
+        # Indicates whether the agent is an official agent provided by the platform.
         self.official = official
         # The request ID. It is used for Tracing Analysis and troubleshooting.
         self.request_id = request_id
-        # The list of skill references. For specific fields, see the supplementary description of response parameters.
+        # The list of skill references. For specific fields, refer to the supplementary description of response parameters.
         self.skills = skills
         # The status of the agent. The default status of a newly created agent is `draft`.
         self.status = status
         # The system prompt. This field may not be returned if it is not configured.
         self.system_prompt = system_prompt
+        # The list of tags.
+        self.tags = tags
         # The list of MCP server and connector name references. For element fields, see the following sections.
         self.tools = tools
         # The last update time. The value is a UNIX timestamp in milliseconds.
@@ -124,6 +127,9 @@ class GetAgentResponseBody(DaraModel):
         if self.system_prompt is not None:
             result['SystemPrompt'] = self.system_prompt
 
+        if self.tags is not None:
+            result['Tags'] = self.tags
+
         if self.tools is not None:
             result['Tools'] = self.tools
 
@@ -184,6 +190,9 @@ class GetAgentResponseBody(DaraModel):
 
         if m.get('SystemPrompt') is not None:
             self.system_prompt = m.get('SystemPrompt')
+
+        if m.get('Tags') is not None:
+            self.tags = m.get('Tags')
 
         if m.get('Tools') is not None:
             self.tools = m.get('Tools')

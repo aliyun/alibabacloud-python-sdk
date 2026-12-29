@@ -2257,6 +2257,8 @@ class Client(OpenApiClient):
             query['RequiredRuntime'] = request.required_runtime
         if not DaraCore.is_null(request.scope):
             query['Scope'] = request.scope
+        if not DaraCore.is_null(request.tag):
+            query['Tag'] = request.tag
         if not DaraCore.is_null(request.visibility):
             query['Visibility'] = request.visibility
         req = open_api_util_models.OpenApiRequest(
@@ -2301,6 +2303,8 @@ class Client(OpenApiClient):
             query['RequiredRuntime'] = request.required_runtime
         if not DaraCore.is_null(request.scope):
             query['Scope'] = request.scope
+        if not DaraCore.is_null(request.tag):
+            query['Tag'] = request.tag
         if not DaraCore.is_null(request.visibility):
             query['Visibility'] = request.visibility
         req = open_api_util_models.OpenApiRequest(

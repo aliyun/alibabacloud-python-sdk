@@ -1,3 +1,8 @@
+2026-12-29 Version: 1.5.1
+- Update API GetAgent: add response parameters Body.Tags.
+- Update API ListAgents: add request parameters Tag.
+
+
 2026-12-28 Version: 1.5.0
 - Support API BatchSaveDataPermissionCustomerIdentities.
 - Support API DeleteDataPermissionGranularityRows.

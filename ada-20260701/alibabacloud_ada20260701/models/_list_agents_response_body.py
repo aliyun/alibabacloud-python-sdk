@@ -17,11 +17,11 @@ class ListAgentsResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The list of agent summaries. For field details of each element, see the supplementary description of response parameters.
+        # The list of agent summaries. For element fields, refer to the supplementary description of response parameters.
         self.agents = agents
         # The actual page size used for cursor-based pagination.
         self.max_results = max_results
-        # The next token. An empty string is returned if there are no more pages.
+        # The next page token. An empty string is returned if no next page exists.
         self.next_token = next_token
         # The current page number.
         self.page_number = page_number
@@ -29,7 +29,7 @@ class ListAgentsResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID, which is used for Tracing Analysis and troubleshooting.
         self.request_id = request_id
-        # The total number of agents that match the filter conditions.
+        # The total number of agents that meet the conditions.
         self.total = total
 
     def validate(self):
