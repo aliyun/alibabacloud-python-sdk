@@ -22,24 +22,23 @@ class ListTasksShrinkRequest(DaraModel):
         self.group_id = group_id
         # The keyword used to perform a fuzzy search by task ID or task name.
         self.keyword = keyword
-        # The key ID.
+        # The KMS key ID.
         self.kms_key_id = kms_key_id
-        # The template ID.
+        # The module ID.
         self.module_id = module_id
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.
+        # The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 100.
         self.page_size = page_size
         # The project ID.
         self.project_id = project_id
         # The job status. Valid values:
-        # 
-        # - Planning: The job is in the Plan execution phase.
-        # - Planned: The job has completed the Plan execution.
-        # - PlannedAndFinished: After the Plan execution is complete, no diff is found. The job is in a final state.
-        # - Applying: The job is in the Apply execution phase.
-        # - Applied: The job has completed the Apply execution.
-        # - Errored: The job execution encountered an error and entered a final state.
+        # - Planning: The job is in the plan execution phase.
+        # - Planned: The job has completed the plan execution.
+        # - PlannedAndFinished: The job is in the final state because no differences are found after the plan execution.
+        # - Applying: The job is in the apply execution phase.
+        # - Applied: The job has completed the apply execution.
+        # - Errored: The job has encountered an error during execution and entered the final state.
         self.status = status
         # The list of task tags.
         self.tag_shrink = tag_shrink

@@ -14,11 +14,11 @@ class GetStackTriggerResultResponseBody(DaraModel):
         stack_result: main_models.GetStackTriggerResultResponseBodyStackResult = None,
         trigger_id: str = None,
     ):
-        # The unique identifier of the request. It is used for troubleshooting.
+        # The unique identifier of the request, which is used for troubleshooting.
         self.request_id = request_id
-        # The execution results of the specified stack in this trigger operation.
+        # The execution results of the specified stack in the current trigger operation.
         self.stack_result = stack_result
-        # The ID of the trigger operation. It is used together with the stack ID to query the execution results of this operation.
+        # The ID of the trigger operation. This ID is used together with the stack ID to query the execution results.
         self.trigger_id = trigger_id
 
     def validate(self):
@@ -66,19 +66,19 @@ class GetStackTriggerResultResponseBodyStackResult(DaraModel):
         stack_status: str = None,
         triggered_status: str = None,
     ):
-        # The list of deployment details for the current stack. This list may be empty if deployment records have not been generated.
+        # The list of deployment details for the current stack. This list may be empty if the deployment records have not been generated.
         self.deployments = deployments
-        # The error code returned when the execution of the current stack fails. For example, `StackDeployment.NotFound` may be returned if no deployment record is found.
+        # The error code returned when the execution of the current stack fails. For example, `StackDeployment.NotFound` may be returned if no deployment records are found.
         self.error_code = error_code
-        # The description of the execution result of the current stack. If the execution fails, you can troubleshoot the issue based on the error code and deployment details.
+        # The description of the execution results for the current stack. If the execution fails, you can troubleshoot the cause by checking the error code and deployment details.
         self.message = message
         # The ID of the stack. You must use the stack ID specified during the trigger operation to query the results.
         self.stack_id = stack_id
         # The name of the stack.
         self.stack_name = stack_name
-        # The execution status of the current stack. For example, `Waiting` indicates that the execution is pending, `Deploying` indicates that the execution is in progress, `Deployed` indicates that the current operation is completed, and `Errored` indicates that the execution failed. `Deployed` may also be returned when a plan is completed. Refer to the deployment details to determine whether the resource changes have been applied.
+        # The execution status of the current stack. For example, `Waiting` indicates that the execution is pending, `Deploying` indicates that the execution is in progress, `Deployed` indicates that the current operation is complete, and `Errored` indicates that the execution failed. `Deployed` may also be returned when a plan is complete. Check the deployment details to determine whether the resource changes have been executed.
         self.stack_status = stack_status
-        # The overall status of the trigger event. For example, `Running` indicates that the execution is in progress, `Success` indicates success, `Errored` indicates that the event failed, and `Canceled` indicates that the event is canceled. This field may not be returned in history records.
+        # The overall status of the trigger event. For example, `Running` indicates that the event continues to execute, `Success` indicates success, `Errored` indicates that the event failed, and `Canceled` indicates that the event was canceled. This field may not be returned for a historical record.
         self.triggered_status = triggered_status
 
     def validate(self):
@@ -159,7 +159,7 @@ class GetStackTriggerResultResponseBodyStackResultDeployments(DaraModel):
         self.job_result = job_result
         # The job status corresponding to the deployment. For example, `Planning` indicates that a plan is being generated, `Planned` indicates that the plan has been generated, and `Applied` indicates that the changes have been applied.
         self.status = status
-        # The URL to view the execution details of the deployment.
+        # The URL used to view the execution details of the deployment.
         self.url = url
 
     def validate(self):

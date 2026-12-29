@@ -1759,6 +1759,8 @@ class Client(OpenApiClient):
             body['clientToken'] = request.client_token
         if not DaraCore.is_null(request.description):
             body['description'] = request.description
+        if not DaraCore.is_null(request.engine_type):
+            body['engineType'] = request.engine_type
         if not DaraCore.is_null(request.group_info):
             body['groupInfo'] = request.group_info
         if not DaraCore.is_null(request.init_module_state):
@@ -1825,6 +1827,8 @@ class Client(OpenApiClient):
             body['clientToken'] = request.client_token
         if not DaraCore.is_null(request.description):
             body['description'] = request.description
+        if not DaraCore.is_null(request.engine_type):
+            body['engineType'] = request.engine_type
         if not DaraCore.is_null(request.group_info):
             body['groupInfo'] = request.group_info
         if not DaraCore.is_null(request.init_module_state):
@@ -9284,6 +9288,8 @@ class Client(OpenApiClient):
             body['clientToken'] = request.client_token
         if not DaraCore.is_null(request.description):
             body['description'] = request.description
+        if not DaraCore.is_null(request.engine_type):
+            body['engineType'] = request.engine_type
         if not DaraCore.is_null(request.group_info):
             body['groupInfo'] = request.group_info
         if not DaraCore.is_null(request.init_module_state):
@@ -9345,6 +9351,8 @@ class Client(OpenApiClient):
             body['clientToken'] = request.client_token
         if not DaraCore.is_null(request.description):
             body['description'] = request.description
+        if not DaraCore.is_null(request.engine_type):
+            body['engineType'] = request.engine_type
         if not DaraCore.is_null(request.group_info):
             body['groupInfo'] = request.group_info
         if not DaraCore.is_null(request.init_module_state):

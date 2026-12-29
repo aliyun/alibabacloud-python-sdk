@@ -14,6 +14,7 @@ class CreateTaskRequest(DaraModel):
         auto_destroy: bool = None,
         client_token: str = None,
         description: str = None,
+        engine_type: str = None,
         group_info: main_models.CreateTaskRequestGroupInfo = None,
         init_module_state: bool = None,
         module_id: str = None,
@@ -31,22 +32,24 @@ class CreateTaskRequest(DaraModel):
         trigger_strategy: str = None,
     ):
         # Specifies whether to automatically execute the task. Default value: false.
-        # - true: After the preview is complete (terraform plan), the execution (terraform apply) is automatically performed without manual confirmation.
-        # - false: After the preview is complete (terraform plan), manual confirmation is required before the execution (terraform apply) starts.
+        # - true: Automatically executes the task (terraform apply) after the preview (terraform plan) is completed, without requiring manual confirmation.
+        # - false: Requires manual confirmation to start the execution (terraform apply) after the preview (terraform plan) is completed.
         self.auto_apply = auto_apply
-        # Specifies whether to automatically destroy resources after creation. Default value: false.
-        # - true: After the execution is complete (terraform apply), the destroy operation (terraform destroy) is automatically performed without manual confirmation.
-        # - false: After the execution is complete (terraform apply), no further action is taken.
+        # Specifies whether to delete the resources after creation. Default value: false.
+        # - true: Automatically executes the destroy operation (terraform destroy) after the execution (terraform apply) is completed, without requiring manual confirmation.
+        # - false: Performs no operation after the execution (terraform apply) is completed.
         self.auto_destroy = auto_destroy
-        # The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.
+        # The idempotency token. Format: [0-9a-zA-Z-]{1,64}. Use a UUID.
         # 
         # This parameter is required.
         self.client_token = client_token
-        # The task description.
+        # The description of the task.
         self.description = description
+        # The task execution engine. Valid values: Terraform and OpenTofu. Default value: Terraform.
+        self.engine_type = engine_type
         # The project group information.
         self.group_info = group_info
-        # Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one task can use this parameter at a time.
+        # Specifies whether to use a state file. Default value: false. This parameter applies to templates sourced from resource exports. Only one task can use the state file.
         self.init_module_state = init_module_state
         # The template ID.
         # 
@@ -59,37 +62,38 @@ class CreateTaskRequest(DaraModel):
         # The task name. The name must meet the following requirements:
         # 
         # - The name must be 2 to 128 characters in length.
-        # - The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). The name cannot start or end with a hyphen, underscore, or period.
-        # - The name must be unique among all tasks under the current account.
+        # - The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). It cannot start or end with a hyphen, underscore, or period.
+        # - The name must be unique among the task resources within the current account.
         # 
         # This parameter is required.
         self.name = name
-        # The collection of associated parameter set IDs.
+        # The associated parameter sets.
         self.parameter_set_ids = parameter_set_ids
-        # The list of resource protection strategies.
+        # The list of resource protection policies.
         self.protection_strategy = protection_strategy
         # The RAM role. The system assumes this role to execute the template when a new job is triggered. This parameter is required when the job trigger method is not manual.
         self.ram_role = ram_role
-        # Specifies whether to skip enumeration value validation. Default value: false.
+        # Specifies whether to skip enum value validation. Default value: false.
         self.skip_property_validation = skip_property_validation
-        # Specifies whether to skip region validation. Valid values: true (skip) and false (do not skip).
+        # Specifies whether to skip region validation. Valid values:
+        # - true: Skips the validation.
+        # - false: Does not skip the validation.
         self.skip_region_validation = skip_region_validation
         # The list of tags for the task.
         self.tags = tags
-        # The task configuration. After this parameter is configured, runtime log information is saved to the specified OSS bucket.
+        # The task backend configuration. After this parameter is configured, the runtime log information is saved to the specified Object Storage Service (OSS) bucket.
         self.task_backend = task_backend
-        # The Terraform Provider version. You can call the **ListTerraformProviderVersions** operation to obtain the list of supported versions.
+        # The Terraform provider version. You can call the **ListTerraformProviderVersions** operation to query the supported versions.
         self.terraform_provider_version = terraform_provider_version
-        # The Terraform version. You can call the **ListAvailableTerraformVersions** operation to obtain the list of supported versions. Default value: 1.5.7.
+        # The Terraform version. You can call the **ListAvailableTerraformVersions** operation to query the supported versions. Default value: 1.5.7.
         self.terraform_version = terraform_version
         # The job trigger method. Valid values:
+        # - Manual: Manual trigger. This is the default value.
+        # - NewVersion: Triggered when a new version of the template is published.
+        # - ParameterSetUpdated: Triggered when the parameter content of the parameter set or the association relationship of the parameter set changes.
+        # - Auto: Automatically triggered when a property of the task itself changes, such as task creation, execution version, or job trigger policy (when changed from other values to Auto).
         # 
-        # - Manual: Manual trigger (default).
-        # - NewVersion: Triggered when a new template version is published.
-        # - ParameterSetUpdated: Triggered when the parameter set content changes or the parameter set binding relationship changes.
-        # - Auto: Automatically triggered when the task\"s own properties change, such as task creation, execution version change, or job trigger strategy change (when changed from another value to Auto).
-        # 
-        # The **ramRole** parameter is required when the trigger method is not manual.
+        # The **ramRole** parameter is required when the trigger method is not Manual.
         self.trigger_strategy = trigger_strategy
 
     def validate(self):
@@ -118,6 +122,9 @@ class CreateTaskRequest(DaraModel):
 
         if self.description is not None:
             result['description'] = self.description
+
+        if self.engine_type is not None:
+            result['engineType'] = self.engine_type
 
         if self.group_info is not None:
             result['groupInfo'] = self.group_info.to_map()
@@ -181,6 +188,9 @@ class CreateTaskRequest(DaraModel):
 
         if m.get('description') is not None:
             self.description = m.get('description')
+
+        if m.get('engineType') is not None:
+            self.engine_type = m.get('engineType')
 
         if m.get('groupInfo') is not None:
             temp_model = main_models.CreateTaskRequestGroupInfo()

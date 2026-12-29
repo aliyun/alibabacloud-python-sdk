@@ -14,6 +14,7 @@ class UpdateTaskAttributeRequest(DaraModel):
         auto_destroy: bool = None,
         client_token: str = None,
         description: str = None,
+        engine_type: str = None,
         group_info: main_models.UpdateTaskAttributeRequestGroupInfo = None,
         init_module_state: bool = None,
         module_version: str = None,
@@ -27,54 +28,56 @@ class UpdateTaskAttributeRequest(DaraModel):
         terraform_version: str = None,
         trigger_strategy: str = None,
     ):
-        # Specifies whether to automatically execute the node. Default value: false.
-        # - true: After the preview is complete (terraform plan), the execution (terraform apply) is automatically performed without manual confirmation.
-        # - false: After the preview is complete (terraform plan), manual confirmation is required before the execution (terraform apply) starts.
+        # Specifies whether to automatically execute the task. Default value: false.
+        # - true: Automatically executes the task (terraform apply) after the preview (terraform plan) is completed, without requiring manual confirmation.
+        # - false: Requires manual confirmation to start the execution (terraform apply) after the preview (terraform plan) is completed.
         self.auto_apply = auto_apply
         # Specifies whether to automatically destroy resources after creation. Default value: false.
-        # - true: After the execution is complete (terraform apply), the destroy operation (terraform destroy) is automatically performed without manual confirmation.
-        # - false: After the execution is complete (terraform apply), no further action is taken.
+        # - true: Automatically executes the destroy operation (terraform destroy) after the execution (terraform apply) is completed, without requiring manual confirmation.
+        # - false: Performs no operation after the execution (terraform apply) is completed.
         self.auto_destroy = auto_destroy
-        # The idempotency token. Format: [0-9a-zA-Z-]{1,64}. Use a UUID.
+        # The idempotency token. Format: [0-9a-zA-Z-]{1,64}. A UUID is recommended.
         # 
         # This parameter is required.
         self.client_token = client_token
         # The description.
         self.description = description
+        # The task execution engine. If this parameter is omitted, the original value is retained. The engine cannot be switched after the task is created.
+        self.engine_type = engine_type
         # The project group information.
         self.group_info = group_info
-        # Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one node can use this parameter.
+        # Specifies whether to use a state file. Default value: false. This parameter applies when the template is sourced from resource export. Only one task can use the state file.
         self.init_module_state = init_module_state
         # The template version.
         self.module_version = module_version
-        # The node name. The name must meet the following requirements:
+        # The task name. The name must meet the following requirements:
         # 
         # - The name must be 2 to 128 characters in length.
-        # - The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). The name cannot start or end with a hyphen, underscore, or period.
-        # - The name must be unique among all node resources within the current account.
+        # - The name can contain uppercase and lowercase letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). It cannot start or end with a hyphen, underscore, or period.
+        # - The name must be unique among the tasks within the current account.
         self.name = name
-        # The list of resource protection strategies.
+        # The list of resource protection policies.
         self.protection_strategy = protection_strategy
-        # The RAM role. The system assumes this role to execute the template when a new job is triggered. This parameter is required when the job trigger method is not manual.
+        # The Resource Access Management (RAM) role. The system assumes this role to execute the template when a new job is triggered. This parameter is required when the job trigger method is not manual.
         self.ram_role = ram_role
         # Specifies whether to skip enumeration value validation. Default value: false.
         self.skip_property_validation = skip_property_validation
-        # Specifies whether to skip region validation. Valid values: true indicates skipping, false indicates not skipping.
+        # Specifies whether to skip region validation. A value of true indicates that region validation is skipped. A value of false indicates that region validation is not skipped.
         self.skip_region_validation = skip_region_validation
-        # The list of tags for the node.
+        # The list of tags for the task.
         self.tags = tags
-        # The Terraform Provider version. Use the **ListTerraformProviderVersions** API to query the list of supported versions.
+        # The Terraform provider version. You can call the **ListTerraformProviderVersions** operation to query the list of supported versions.
         self.terraform_provider_version = terraform_provider_version
-        # The Terraform version. Use the **ListAvailableTerraformVersions** API to obtain the list of supported versions. Default value: 1.5.7.
+        # The Terraform version. You can call the **ListAvailableTerraformVersions** operation to query the list of supported versions. Default value: 1.5.7.
         self.terraform_version = terraform_version
-        # The job trigger method.
+        # The job trigger method. Valid values:
         # 
-        # - Manual: manual trigger (default).
-        # - NewVersion: triggered when a new template version is published.
-        # - ParameterSetUpdated: triggered when the parameter set content changes or the parameter set attach relationship changes.
-        # - Auto: automatically triggered when the node properties change, such as creating a node, changing the execution version, or changing the job trigger policy (when changed from another method to Auto).
+        # - Manual: Manual trigger. This is the default value.
+        # - NewVersion: Triggered when a new version of the template is published.
+        # - ParameterSetUpdated: Triggered when the parameter content of the parameter set or the association of the parameter set changes.
+        # - Auto: Automatically triggered when a property of the node itself changes, such as creating a node, executing a version, or changing the job trigger policy to Auto.
         # 
-        # The **ramRole** parameter is required for non-manual triggers.
+        # The **ramRole** parameter is required when the trigger method is not manual.
         self.trigger_strategy = trigger_strategy
 
     def validate(self):
@@ -101,6 +104,9 @@ class UpdateTaskAttributeRequest(DaraModel):
 
         if self.description is not None:
             result['description'] = self.description
+
+        if self.engine_type is not None:
+            result['engineType'] = self.engine_type
 
         if self.group_info is not None:
             result['groupInfo'] = self.group_info.to_map()
@@ -156,6 +162,9 @@ class UpdateTaskAttributeRequest(DaraModel):
         if m.get('description') is not None:
             self.description = m.get('description')
 
+        if m.get('engineType') is not None:
+            self.engine_type = m.get('engineType')
+
         if m.get('groupInfo') is not None:
             temp_model = main_models.UpdateTaskAttributeRequestGroupInfo()
             self.group_info = temp_model.from_map(m.get('groupInfo'))
@@ -204,9 +213,9 @@ class UpdateTaskAttributeRequestTags(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The tag key of the node.
+        # The tag key of the task.
         self.tag_key = tag_key
-        # The tag value of the node.
+        # The tag value of the task.
         self.tag_value = tag_value
 
     def validate(self):

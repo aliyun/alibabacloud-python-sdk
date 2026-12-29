@@ -1,3 +1,11 @@
+2026-12-29 Version: 2.12.1
+- Update API CreateTask: add request parameters body.engineType.
+- Update API GetTask: add response parameters Body.task.engineType.
+- Update API ListTasks: add response parameters Body.tasks.$.engineType.
+- Update API ListTasks: add response parameters Body.tasks.$.terraformVersion.
+- Update API UpdateTaskAttribute: add request parameters body.engineType.
+
+
 2026-12-22 Version: 2.12.0
 - Support API GetStackTriggerResult.
 - Support API TriggerStack.

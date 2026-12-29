@@ -10,7 +10,7 @@ class TriggerStackResponseBody(DaraModel):
         request_id: str = None,
         trigger_id: str = None,
     ):
-        # The unique identifier of the request. You can use this ID to troubleshoot issues.
+        # The unique identifier of the request. This parameter is used for troubleshooting.
         self.request_id = request_id
         # The trigger ID of the operation. Save this ID to query the execution result or confirm the corresponding plan.
         self.trigger_id = trigger_id

@@ -18,7 +18,7 @@ class ListTasksResponseBody(DaraModel):
     ):
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.
+        # The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 100.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -87,6 +87,7 @@ class ListTasksResponseBodyTasks(DaraModel):
         current_job_id: str = None,
         current_job_status: str = None,
         deletion_protection: bool = None,
+        engine_type: str = None,
         group_info: main_models.ListTasksResponseBodyTasksGroupInfo = None,
         latest_module_version: str = None,
         module_id: str = None,
@@ -96,38 +97,42 @@ class ListTasksResponseBodyTasks(DaraModel):
         status: str = None,
         tags: List[main_models.ListTasksResponseBodyTasksTags] = None,
         task_id: str = None,
+        terraform_version: str = None,
     ):
-        # Indicates whether the task is automatically executed.
+        # Specifies whether to automatically execute the task.
         self.auto_apply = auto_apply
-        # The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+        # The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
         # The job ID of the current task.
         self.current_job_id = current_job_id
-        # The status of the current job.
+        # The current job status.
         self.current_job_status = current_job_status
-        # Indicates whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources exist.
+        # Specifies whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources are involved.
         self.deletion_protection = deletion_protection
-        # The task group information.
+        # The execution engine used by the task. Valid values: Terraform and OpenTofu.
+        self.engine_type = engine_type
+        # The group information of the task.
         self.group_info = group_info
-        # The latest version number of the template.
+        # The latest version number of the module.
         self.latest_module_version = latest_module_version
-        # The template ID.
+        # The module ID.
         self.module_id = module_id
-        # The template name.
+        # The module name.
         self.module_name = module_name
-        # The template version.
+        # The module version.
         self.module_version = module_version
         # The task name.
         self.name = name
         # The task status. Valid values:
-        # 
-        # - Available: The task is in an available state with no job running.
-        # - Running: The task is in a running state with a current job in progress.
+        # - Available: The task is available and no jobs are running.
+        # - Running: The task is running and a job is currently running.
         self.status = status
         # The list of task tags.
         self.tags = tags
         # The task ID.
         self.task_id = task_id
+        # The execution engine version used by the task. You can use this parameter in combination with engineType to determine whether the version belongs to Terraform or OpenTofu.
+        self.terraform_version = terraform_version
 
     def validate(self):
         if self.group_info:
@@ -156,6 +161,9 @@ class ListTasksResponseBodyTasks(DaraModel):
 
         if self.deletion_protection is not None:
             result['deletionProtection'] = self.deletion_protection
+
+        if self.engine_type is not None:
+            result['engineType'] = self.engine_type
 
         if self.group_info is not None:
             result['groupInfo'] = self.group_info.to_map()
@@ -186,6 +194,9 @@ class ListTasksResponseBodyTasks(DaraModel):
         if self.task_id is not None:
             result['taskId'] = self.task_id
 
+        if self.terraform_version is not None:
+            result['terraformVersion'] = self.terraform_version
+
         return result
 
     def from_map(self, m: dict = None):
@@ -204,6 +215,9 @@ class ListTasksResponseBodyTasks(DaraModel):
 
         if m.get('deletionProtection') is not None:
             self.deletion_protection = m.get('deletionProtection')
+
+        if m.get('engineType') is not None:
+            self.engine_type = m.get('engineType')
 
         if m.get('groupInfo') is not None:
             temp_model = main_models.ListTasksResponseBodyTasksGroupInfo()
@@ -236,6 +250,9 @@ class ListTasksResponseBodyTasks(DaraModel):
         if m.get('taskId') is not None:
             self.task_id = m.get('taskId')
 
+        if m.get('terraformVersion') is not None:
+            self.terraform_version = m.get('terraformVersion')
+
         return self
 
 class ListTasksResponseBodyTasksTags(DaraModel):
@@ -246,13 +263,13 @@ class ListTasksResponseBodyTasksTags(DaraModel):
         tag_value: str = None,
         value: str = None,
     ):
-        # The task tag key.
+        # The tag key of the task.
         self.key = key
-        # The tag key of the template.
+        # The tag key of the module.
         self.tag_key = tag_key
         # The tag value of the task.
         self.tag_value = tag_value
-        # The task tag value.
+        # The tag value of the task.
         self.value = value
 
     def validate(self):

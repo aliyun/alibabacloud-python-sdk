@@ -56,6 +56,7 @@ class GetTaskResponseBodyTask(DaraModel):
         current_job_status: str = None,
         deletion_protection: bool = None,
         description: str = None,
+        engine_type: str = None,
         group_info: main_models.GetTaskResponseBodyTaskGroupInfo = None,
         init_module_state: bool = None,
         latest_module_version: str = None,
@@ -75,23 +76,25 @@ class GetTaskResponseBodyTask(DaraModel):
         terraform_version: str = None,
         trigger_strategy: str = None,
     ):
-        # Indicates whether the task is automatically executed.
+        # Specifies whether the task is automatically executed.
         self.auto_apply = auto_apply
-        # Indicates whether automatic deletion is enabled. When enabled, resources are automatically destroyed after the task is completed.
+        # Specifies whether resources are automatically destroyed when the task execution is complete.
         self.auto_destroy = auto_destroy
-        # The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+        # The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
         # The job ID of the current task.
         self.current_job_id = current_job_id
         # The current job status.
         self.current_job_status = current_job_status
-        # Indicates whether deletion protection is enabled.
+        # Specifies whether deletion protection is enabled.
         self.deletion_protection = deletion_protection
         # The description.
         self.description = description
+        # The execution engine used by the current task. Valid values: Terraform and OpenTofu.
+        self.engine_type = engine_type
         # The group information.
         self.group_info = group_info
-        # Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one task can use this parameter at a time.
+        # Specifies whether to use the state file. Default value: false. This parameter applies to templates that are sourced from resource exports. Only one task can use the state file.
         self.init_module_state = init_module_state
         # The latest version number of the template.
         self.latest_module_version = latest_module_version
@@ -103,22 +106,24 @@ class GetTaskResponseBodyTask(DaraModel):
         self.module_version = module_version
         # The task name.
         self.name = name
-        # The list of resource protection strategies.
+        # The list of resource protection policies.
         self.protection_strategy = protection_strategy
         # The RAM role.
         self.ram_role = ram_role
-        # Specifies whether to skip enumeration value validation. Default value: false.
+        # Specifies whether to skip enum value validation. Default value: false.
         self.skip_property_validation = skip_property_validation
-        # Specifies whether to skip region validation. Valid values: true and false.
+        # Specifies whether to skip region validation. Valid values:
+        # - true: Region validation is skipped.
+        # - false: Region validation is not skipped.
         self.skip_region_validation = skip_region_validation
         # The task status. Valid values:
         # 
-        # - Available: the task is available and no job is running.
-        # - Running: the task is running and a job is in progress.
+        # - Available: The task is available and no jobs are running.
+        # - Running: The task is running and a job is currently running.
         self.status = status
         # The list of task tags.
         self.tags = tags
-        # The task backend configuration. After this parameter is configured, runtime log information is saved to the specified OSS bucket.
+        # The task backend configuration. After this parameter is configured, runtime logs are saved to the specified OSS bucket.
         self.task_backend = task_backend
         # The task ID.
         self.task_id = task_id
@@ -128,10 +133,10 @@ class GetTaskResponseBodyTask(DaraModel):
         self.terraform_version = terraform_version
         # The job trigger method. Valid values:
         # 
-        # - Manual: manually triggered (default).
-        # - NewVersion: triggered when a new template version is published.
-        # - ParameterSetUpdated: triggered when the parameter set content changes or the parameter set attach relationship changes.
-        # - Auto: automatically triggered when the task properties change, such as task creation, execution version change, or job trigger policy change (when changed from another value to Auto).
+        # - Manual: The job is manually triggered. This is the default value.
+        # - NewVersion: The job is triggered when a new version of the template is published.
+        # - ParameterSetUpdated: The job is triggered when the parameter content of the parameter set or the association of the parameter set changes.
+        # - Auto: The job is automatically triggered when a property of the task itself changes, such as task creation, version execution, or the job trigger policy (when changed to Auto from another value).
         self.trigger_strategy = trigger_strategy
 
     def validate(self):
@@ -169,6 +174,9 @@ class GetTaskResponseBodyTask(DaraModel):
 
         if self.description is not None:
             result['description'] = self.description
+
+        if self.engine_type is not None:
+            result['engineType'] = self.engine_type
 
         if self.group_info is not None:
             result['groupInfo'] = self.group_info.to_map()
@@ -251,6 +259,9 @@ class GetTaskResponseBodyTask(DaraModel):
         if m.get('description') is not None:
             self.description = m.get('description')
 
+        if m.get('engineType') is not None:
+            self.engine_type = m.get('engineType')
+
         if m.get('groupInfo') is not None:
             temp_model = main_models.GetTaskResponseBodyTaskGroupInfo()
             self.group_info = temp_model.from_map(m.get('groupInfo'))
@@ -319,7 +330,7 @@ class GetTaskResponseBodyTaskTaskBackend(DaraModel):
         bucket_name: str = None,
         object_path: str = None,
     ):
-        # The endpoint information.
+        # The endpoint.
         self.bucket_endpoint = bucket_endpoint
         # The bucket name.
         self.bucket_name = bucket_name
