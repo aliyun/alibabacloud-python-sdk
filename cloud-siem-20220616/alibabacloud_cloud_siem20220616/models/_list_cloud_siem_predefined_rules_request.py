@@ -30,7 +30,7 @@ class ListCloudSiemPredefinedRulesRequest(DaraModel):
     ):
         # The alert type.
         self.alert_type = alert_type
-        # The ATT\\&CK technique.
+        # The ATT\&CK technique.
         self.att_ck = att_ck
         # The page number. The value must be greater than or equal to 1.
         # 

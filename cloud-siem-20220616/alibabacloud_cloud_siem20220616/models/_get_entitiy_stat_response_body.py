@@ -20,13 +20,13 @@ class GetEntitiyStatResponseBody(DaraModel):
         self.code = code
         # The response data.
         self.data = data
-        # The response message.
+        # The message returned in the response.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # - true: The request is successful.
-        # - false: The request fails.
+        # Indicates whether the request was successful. Valid values:
+        # - true: The request was successful.
+        # - false: The request failed.
         self.success = success
 
     def validate(self):
@@ -94,9 +94,9 @@ class GetEntitiyStatResponseBodyData(DaraModel):
         self.alert_num = alert_num
         # The number of entities.
         self.entity_num = entity_num
-        # The entity type.
+        # The type of the entity.
         self.entity_type = entity_type
-        # The entity UUID.
+        # The UUID of the entity.
         self.entity_uuid = entity_uuid
         # The number of incidents associated with the entity.
         self.incident_num = incident_num

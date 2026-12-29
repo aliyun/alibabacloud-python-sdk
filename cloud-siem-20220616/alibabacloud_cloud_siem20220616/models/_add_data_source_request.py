@@ -23,18 +23,18 @@ class AddDataSourceRequest(DaraModel):
         self.cloud_code = cloud_code
         # The name of the data source.
         self.data_source_instance_name = data_source_instance_name
-        # The parameters of the data source. The value is a JSON array.
+        # The parameters of the data source, in JSON array format.
         self.data_source_instance_params = data_source_instance_params
-        # The remark of the data source.
+        # The remark for the data source.
         self.data_source_instance_remark = data_source_instance_remark
         # The type of the data source. Valid values:
-        # - obs: Huawei Cloud OBS.
-        # - wafApi: Tencent Cloud WAF download API. 
-        # - ckafka: Tencent Cloud CKafka.
+        #  - obs: Huawei Cloud OBS
+        #  - wafApi: Tencent Cloud WAF download API 
+        #  - ckafka: Tencent Cloud CKafka
         self.data_source_type = data_source_type
-        # The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+        # The location of the data management center for Cloud Threat Detection and Response (CTDR). You must select the location of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
-        # - ap-southeast-1: Assets are located outside China.
+        # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
 
     def validate(self):

@@ -17,7 +17,7 @@ class DescribeCustomizeRuleCountRequest(DaraModel):
         # 
         # - ap-southeast-1: Assets are in regions outside China.
         self.region_id = region_id
-        # The user ID of a member. An administrator can use this ID to switch to the member\\"s perspective.
+        # The user ID of a member. An administrator can use this ID to switch to the member\"s perspective.
         self.role_for = role_for
         # The type of view. Valid values:
         # 

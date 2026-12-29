@@ -18,15 +18,15 @@ class ListDisposeStrategyResponseBody(DaraModel):
     ):
         # The request status code.
         self.code = code
-        # The response data.
+        # The data returned in the response.
         self.data = data
-        # The response message.
+        # The message returned for the request.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful. Valid values:
-        # - true: successful
-        # - false: failed
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -171,47 +171,47 @@ class ListDisposeStrategyResponseBodyDataResponseData(DaraModel):
     ):
         # The name of the associated alert.
         self.alert_name = alert_name
-        # The alert UUID.
+        # The UUID of the alert.
         self.alert_uuid = alert_uuid
-        # The ID of the SIEM primary account associated with the policy.
+        # The ID of the primary account associated with the policy in Security Information and Event Management (SIEM).
         self.aliuid = aliuid
-        # The status of the policy. Valid values:
-        # - 0: invalid
-        # - 1: valid
+        # The policy status. Valid values:
+        # - 0: Invalid.
+        # - 1: Valid.
         self.effective_status = effective_status
         # The entity details in JSON array format.
         self.entity = entity
         # The entity ID.
         self.entity_id = entity_id
-        # The type of the entity. Valid values:
-        # - ip: IP address
-        # - process: process
-        # - file: file
+        # The entity type. Valid values:
+        # - ip: IP address.
+        # - process: Process.
+        # - file: File.
         self.entity_type = entity_type
         # The error code of the response task.
         self.error_code = error_code
         # The failure summary of the task.
         self.error_message = error_message
-        # The end time of the task. Format: YYYY-MM-DD HH:mm:ss.
+        # The end time of the task. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.finish_time = finish_time
         # The creation time.
         self.gmt_create = gmt_create
-        # The update time.
+        # The modification time.
         self.gmt_modified = gmt_modified
         # The policy ID.
         self.id = id
         # The incident name.
         self.incident_name = incident_name
-        # The globally unique UUID of the incident.
+        # The globally unique identifier (UUID) of the incident.
         self.incident_uuid = incident_uuid
         # The unique name of the playbook.
         self.playbook_name = playbook_name
-        # The type of the playbook. Valid values:
-        # - system: manual response
-        # - custom: event-triggered playbook
-        # - custom_alert: alert-triggered playbook
-        # - soar-manual: manually run playbook
-        # - soar-mdr: MDR-run playbook
+        # The playbook type. Valid values:
+        # - system: Manual response.
+        # - custom: Event-triggered playbook.
+        # - custom_alert: Alert-triggered playbook.
+        # - soar-manual: Manually run playbook.
+        # - soar-mdr: MDR-run playbook.
         self.playbook_type = playbook_type
         # The UUID of the playbook.
         self.playbook_uuid = playbook_uuid
@@ -220,14 +220,14 @@ class ListDisposeStrategyResponseBodyDataResponseData(DaraModel):
         # The ID of the Security Orchestration, Automation, and Response (SOAR) response policy.
         self.sophon_task_id = sophon_task_id
         # The playbook invocation status. Valid values:
-        # - 200: successful
-        # - 10: deleted
-        # - 5: failed
-        # - 0: initial status
+        # - 200: Successful.
+        # - 10: Deleted.
+        # - 5: Failed.
+        # - 0: Initial status.
         self.status = status
         # The ID of the Alibaba Cloud account that configured the policy.
         self.sub_aliuid = sub_aliuid
-        # The playbook trigger parameters in JSON format.
+        # The parameters used to trigger the playbook in JSON format.
         self.task_param = task_param
         # The playbook URL.
         self.task_url = task_url
@@ -399,9 +399,9 @@ class ListDisposeStrategyResponseBodyDataPageInfo(DaraModel):
     ):
         # The current page number.
         self.current_page = current_page
-        # The number of records per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The total number of records.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -452,25 +452,25 @@ class ListDisposeStrategyResponseBodyDataGroups(DaraModel):
         success_count: int = None,
         total_count: int = None,
     ):
-        # The number of failed response records in the group.
+        # The number of failed handling records in the group.
         self.failed_count = failed_count
-        # The first occurrence time of the response records in the group.
+        # The first occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
         self.first_occurrence_time = first_occurrence_time
         # The grouping dimension.
         self.group_by = group_by
-        # The grouping key value.
+        # The grouping key.
         self.group_key = group_key
-        # The group metadata.
+        # The metadata of the group.
         self.group_meta = group_meta
         # The name of the response record group.
         self.group_name = group_name
-        # The group title.
+        # The title of the group.
         self.group_title = group_title
-        # The last occurrence time of handling records in the group.
+        # The last occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
         self.last_occurrence_time = last_occurrence_time
-        # The latest modification time of handling records in the group.
+        # The latest modification time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
         self.latest_modified_time = latest_modified_time
-        # The number of in-progress response records in the group.
+        # The number of running response records in the group.
         self.running_count = running_count
         # The number of successful response records in the group.
         self.success_count = success_count
@@ -570,7 +570,7 @@ class ListDisposeStrategyResponseBodyDataGroupsGroupMeta(DaraModel):
         self,
         group_info: Any = None,
     ):
-        # The group information.
+        # The information about the group.
         self.group_info = group_info
 
     def validate(self):

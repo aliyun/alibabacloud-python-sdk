@@ -15,7 +15,7 @@ class BindAccountRequest(DaraModel):
         role_for: int = None,
         role_type: int = None,
     ):
-        # The AccessKey ID of the cloud account.
+        # The AccessKey ID of the cloud account. The AccessKey ID must belong to a third-party cloud vendor whose multi-cloud asset authorization is configured in Security Center. To configure the authorization, call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey ID. Set the Vendor parameter to HUAWEICLOUD or Tencent, and set the SecretId parameter to the value of this parameter. Then, call this operation to associate the corresponding multi-cloud account with threat analysis.
         # 
         # This parameter is required.
         self.access_id = access_id
@@ -28,12 +28,12 @@ class BindAccountRequest(DaraModel):
         # This parameter is required.
         self.account_name = account_name
         # The code of the multi-cloud provider. Valid values:
-        # - hcloud: Huawei Cloud
-        # - qcloud: Tencent Cloud
+        # - hcloud: Huawei Cloud.
+        # - qcloud: Tencent Cloud.
         # 
         # This parameter is required.
         self.cloud_code = cloud_code
-        # The region of the data management center for Threat Analysis. Select the region of the management center based on the region of your assets. Valid values:
+        # The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
         # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id

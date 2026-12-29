@@ -18,13 +18,15 @@ class ListEntitiesResponseBody(DaraModel):
     ):
         # The request status code.
         self.code = code
-        # The request return value.
+        # The response data.
         self.data = data
-        # The request return message.
+        # The response message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -152,16 +154,16 @@ class ListEntitiesResponseBodyDataResponseData(DaraModel):
         tags: str = None,
     ):
         self.agent_analysis_reason = agent_analysis_reason
-        # The confidence level of the entity as determined by the agent.
+        # The confidence level of the entity evaluation by the agent.
         self.agent_confidence = agent_confidence
-        # The recommended disposal method from the agent.
+        # The remediation method recommended by the agent.
         self.agent_disposal_method = agent_disposal_method
-        # The UUID of the playbook recommended by the agent for disposal.
+        # The UUID of the remediation playbook recommended by the agent.
         self.agent_disposal_playbook_uuid = agent_disposal_playbook_uuid
         self.agent_disposal_reason = agent_disposal_reason
-        # The disposal suggestion recommended by the agent.
+        # The remediation suggestions provided by the agent.
         self.agent_disposal_suggestion = agent_disposal_suggestion
-        # The list of disposal suggestions recommended by the agent.
+        # The list of remediation suggestions provided by the agent.
         self.agent_disposes = agent_disposes
         # The number of alerts associated with the entity.
         self.alert_num = alert_num
@@ -169,18 +171,27 @@ class ListEntitiesResponseBodyDataResponseData(DaraModel):
         self.alert_uuid = alert_uuid
         # The Alibaba Cloud account ID.
         self.aliuid = aliuid
-        # The cloud code of the entity source. Valid values:
+        # The code of the source cloud for the entity. Valid values:
         # - aliyun: Alibaba Cloud.
         # - qcloud: Tencent Cloud.
         # - hcloud: Huawei Cloud.
         self.cloud_code = cloud_code
         # The logical ID of the entity.
         self.entity_id = entity_id
-        # The entity display information in JSON format.
+        # The display information of the entity in JSON format.
         self.entity_info = entity_info
         # The entity name.
         self.entity_name = entity_name
         # The entity type. Valid values:
+        # - ip: IP address
+        # - domain: Domain name
+        # - url: URL
+        # - process: Process
+        # - file: File
+        # - host: Host
+        # - cloud_account: Cloud account
+        # - container: Container
+        # - bucket: OSS bucket
         self.entity_type = entity_type
         # The entity UUID.
         self.entity_uuid = entity_uuid
@@ -192,17 +203,21 @@ class ListEntitiesResponseBodyDataResponseData(DaraModel):
         self.gmt_modified = gmt_modified
         # The entity ID.
         self.id = id
-        # The incident UUID. You can obtain this value from the incident list operation.
+        # The incident UUID, which can be obtained from the incident list API operation.
         self.incident_uuid = incident_uuid
         # Indicates whether the entity is an asset. Valid values:
+        # - 0: No.
+        # - 1: Yes.
         self.is_asset = is_asset
-        # Specifies whether the entity is malicious. Valid values:
+        # Indicates whether the entity is malicious. Valid values:
+        # - 0: No.
+        # - 1: Yes.
         self.is_malware = is_malware
         # The malware type of the entity.
         self.malware_type = malware_type
-        # The linked account ID associated with the entity.
+        # The ID of the account associated with the entity.
         self.sub_user_id = sub_user_id
-        # The entity tags. The value is a JSON array string in the following format:
+        # The entity tags. The format is a JSON array string:
         # 
         # `"[{"tagKey1":"tagValue1"},{"tagKey2":"tagValue2"}]"`
         self.tags = tags
@@ -392,9 +407,9 @@ class ListEntitiesResponseBodyDataResponseDataAgentDisposes(DaraModel):
         agent_disposal_playbook_uuid: str = None,
         agent_disposal_reason: str = None,
     ):
-        # The disposal suggestion recommended by the agent.
+        # The remediation method recommended by the agent.
         self.agent_disposal_method = agent_disposal_method
-        # The UUID of the playbook recommended by the agent for disposal.
+        # The UUID of the remediation playbook recommended by the agent.
         self.agent_disposal_playbook_uuid = agent_disposal_playbook_uuid
         self.agent_disposal_reason = agent_disposal_reason
 
@@ -437,11 +452,11 @@ class ListEntitiesResponseBodyDataPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The current page number of the list.
+        # The current page number.
         self.current_page = current_page
-        # The number of records returned per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The total number of records.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

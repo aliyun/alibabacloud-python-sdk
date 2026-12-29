@@ -18,6 +18,8 @@ class DescribeAlertsWithEventRequest(DaraModel):
         end_time: int = None,
         entity_id: str = None,
         entity_name: str = None,
+        group_by: str = None,
+        group_by_value: str = None,
         incident_uuid: str = None,
         is_defend: str = None,
         level: List[str] = None,
@@ -49,6 +51,10 @@ class DescribeAlertsWithEventRequest(DaraModel):
         self.entity_id = entity_id
         # The entity name.
         self.entity_name = entity_name
+        # The aggregation drill-down dimension. Valid values: ALERT_NAME and ALERT_TYPE. This parameter is used together with GroupByValue.
+        self.group_by = group_by
+        # The original grouping key returned by DescribeAlertsGroup. The name can contain up to 300 characters, and the type can contain up to 100 characters. Exact match is performed based on the original field.
+        self.group_by_value = group_by_value
         # The incident ID.
         self.incident_uuid = incident_uuid
         # Specifies whether the threat is blocked. Valid values:
@@ -56,20 +62,20 @@ class DescribeAlertsWithEventRequest(DaraModel):
         # - 0: Detected.
         # - 1: Blocked.
         self.is_defend = is_defend
-        # The threat level. The value is a JSON array. Valid values:
-        # - serious: High.
-        # - suspicious: Medium.
-        # - remind: Low.
+        # The threat level. The value is formatted as a JSON array. Valid values:
+        # - serious: High risk.
+        # - suspicious: Medium risk.
+        # - remind: Low risk.
         self.level = level
         # The number of entries per page. Maximum value: 100.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+        # The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
-        # - ap-southeast-1: Assets are located outside China.
+        # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
-        # The ID of the member account in the resource directory.
+        # The ID of the member accounts in the resource folder.
         self.role_for = role_for
         # The view type. Valid values:
         # 
@@ -80,7 +86,7 @@ class DescribeAlertsWithEventRequest(DaraModel):
         self.source = source
         # The start time of the query. Unit: milliseconds.
         self.start_time = start_time
-        # The ID of the account associated with the alert.
+        # The ID of the linked account associated with the alert.
         self.sub_user_id = sub_user_id
 
     def validate(self):
@@ -117,6 +123,12 @@ class DescribeAlertsWithEventRequest(DaraModel):
 
         if self.entity_name is not None:
             result['EntityName'] = self.entity_name
+
+        if self.group_by is not None:
+            result['GroupBy'] = self.group_by
+
+        if self.group_by_value is not None:
+            result['GroupByValue'] = self.group_by_value
 
         if self.incident_uuid is not None:
             result['IncidentUuid'] = self.incident_uuid
@@ -178,6 +190,12 @@ class DescribeAlertsWithEventRequest(DaraModel):
 
         if m.get('EntityName') is not None:
             self.entity_name = m.get('EntityName')
+
+        if m.get('GroupBy') is not None:
+            self.group_by = m.get('GroupBy')
+
+        if m.get('GroupByValue') is not None:
+            self.group_by_value = m.get('GroupByValue')
 
         if m.get('IncidentUuid') is not None:
             self.incident_uuid = m.get('IncidentUuid')

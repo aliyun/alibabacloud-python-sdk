@@ -82,7 +82,7 @@ class DescribeDisposeAndPlaybookResponseBodyData(DaraModel):
         page_info: main_models.DescribeDisposeAndPlaybookResponseBodyDataPageInfo = None,
         response_data: List[main_models.DescribeDisposeAndPlaybookResponseBodyDataResponseData] = None,
     ):
-        # Indicates whether an available playbook for processing exists.
+        # Indicates whether an available handling playbook exists.
         self.available = available
         # The pagination information.
         self.page_info = page_info
@@ -148,7 +148,7 @@ class DescribeDisposeAndPlaybookResponseBodyDataResponseData(DaraModel):
     ):
         # The number of alerts associated with the entity.
         self.alert_num = alert_num
-        # The object to be processed.
+        # The target object.
         self.dispose = dispose
         # The entity ID.
         self.entity_id = entity_id
@@ -156,21 +156,21 @@ class DescribeDisposeAndPlaybookResponseBodyDataResponseData(DaraModel):
         self.entity_info = entity_info
         # The entity type. Valid values:
         # - ip: IP address.
-        # - domain: Domain name.
+        # - domain: domain name.
         # - url: URL.
-        # - process: Process.
-        # - file: File.
-        # - host: Host.
+        # - process: process.
+        # - file: file.
+        # - host: host.
         self.entity_type = entity_type
         # The entity UUID.
         self.entity_uuid = entity_uuid
         # The key-value pairs of opcode and opLevel.
         self.opcode_map = opcode_map
-        # The recommended playbook code for processing the entity.
+        # The recommended playbook code for entity handling.
         self.opcode_set = opcode_set
-        # The list of playbooks that can process the entity.
+        # The list of playbooks that can handle the entity.
         self.playbook_list = playbook_list
-        # The processing scope and the list of user IDs that can be processed.
+        # The handling scope, which is a list of user IDs available for handling.
         self.scope = scope
 
     def validate(self):
@@ -272,7 +272,7 @@ class DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList(DaraMod
         uuid: str = None,
         waf_playbook: bool = None,
     ):
-        # Specifies whether the playbook is available. Valid values:
+        # Indicates whether the playbook is available. Valid values:
         # 
         # - 1: Available.
         # - 0: Unavailable.
@@ -281,31 +281,31 @@ class DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList(DaraMod
         self.description = description
         # The display name of the playbook.
         self.display_name = display_name
-        # The processing status.
+        # The handling status.
         self.dispose_status = dispose_status
-        # The processing error message.
+        # The error message for the handling operation.
         self.error_message = error_message
         # The name of the playbook, which is the unique identifier of the playbook.
         self.name = name
-        # The playbook opcode, which corresponds to the recommended playbook opcode for processing the entity.
+        # The playbook opcode, which corresponds to the recommended playbook opcode for handling the entity.
         self.op_code = op_code
-        # Specifies whether the one-click processing for the event is selected by default. Valid values:
+        # Indicates whether one-click event handling is selected by default. Valid values:
         # 
         # - 2: Selected. 
-        # - 1: Displayed but not selected.
+        # - 1: Displayed only.
         self.op_level = op_level
-        # The list of parameters and the corresponding parameter attributes of the playbook.
+        # The parameter list of the playbook and the corresponding parameter properties.
         self.param_config = param_config
         # The opcode configuration.
         self.task_config = task_config
         # The code indicating why the playbook is unavailable. Valid values:
         # 
-        # - PARAM_INVALID: The input parameters are invalid. 
-        # - NO_INGESTION: The corresponding service is not connected.
+        # - PARAM_INVALID: Invalid input parameters. 
+        # - NO_INGESTION: The corresponding product is not integrated.
         self.un_available_code = un_available_code
         # The UUID of the playbook, which is the unique identifier of the playbook.
         self.uuid = uuid
-        # Specifies whether the playbook is a WAF playbook. Valid values:
+        # Indicates whether the playbook is a WAF playbook. Valid values:
         # 
         # - true: Yes.
         # - false: No.
@@ -412,7 +412,7 @@ class DescribeDisposeAndPlaybookResponseBodyDataPageInfo(DaraModel):
     ):
         # The current page number.
         self.current_page = current_page
-        # The number of entries returned per page.
+        # The number of entries per page.
         self.page_size = page_size
         # The total number of entries.
         self.total_count = total_count

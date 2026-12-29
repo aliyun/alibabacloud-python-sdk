@@ -11,12 +11,10 @@ class EnableServiceForCloudSiemResponseBody(DaraModel):
         request_id: str = None,
     ):
         # The return value. Valid values:
-        # 
-        # - true: The service is enabled.
-        # 
-        # - false: The service failed to be enabled.
+        # - true: The authorization is granted.
+        # - false: The authorization fails to be granted.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

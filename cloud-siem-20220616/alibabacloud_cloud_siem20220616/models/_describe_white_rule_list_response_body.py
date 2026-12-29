@@ -16,17 +16,17 @@ class DescribeWhiteRuleListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code of the request.
+        # The request status code.
         self.code = code
-        # The data returned in the response.
+        # The response data.
         self.data = data
-        # The message returned for the request.
+        # The response message.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful. Valid values:
-        # - true: Successful.
-        # - false: Failed.
+        # - true: successful
+        # - false: failed
         self.success = success
 
     def validate(self):
@@ -142,29 +142,29 @@ class DescribeWhiteRuleListResponseBodyDataResponseData(DaraModel):
     ):
         # The alert name.
         self.alert_name = alert_name
-        # The identifier of the alert name.
+        # The alert name identifier.
         self.alert_name_id = alert_name_id
         # The alerting type.
         self.alert_type = alert_type
         # The alerting type identifier.
         self.alert_type_id = alert_type_id
-        # The UUID of the alert.
+        # The alert UUID.
         self.alert_uuid = alert_uuid
         # The Alibaba Cloud account ID that activated Cloud Threat Detection and Response (CTDR).
         self.aliuid = aliuid
         # The rule set in JSON array format.
         self.expression = expression
-        # The time when the rule was created.
+        # The creation time.
         self.gmt_create = gmt_create
-        # The time when the rule was updated.
+        # The update time.
         self.gmt_modified = gmt_modified
         # The unique ID of the allowlist rule.
         self.id = id
         # The globally unique UUID of the incident.
         self.incident_uuid = incident_uuid
         # The enabled status of the rule. Valid values:
-        # - 1: Enabled.
-        # - 0: Disabled.
+        # - 1: enabled
+        # - 0: disabled
         self.status = status
         # The Alibaba Cloud account ID that created the rule.
         self.sub_aliuid = sub_aliuid
@@ -318,22 +318,20 @@ class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditions(Dara
         right: main_models.DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsRight = None,
     ):
         # Specifies whether to negate the result. Valid values:
-        # 
-        # - true: Negated.
-        # - false: Not negated.
+        # - true: negated
+        # - false: not negated
         self.is_not = is_not
         # The condition ID.
         self.item_id = item_id
         # The left value of the condition.
         self.left = left
-        # The aggregation method for dispatch rule conditions. Valid values:
-        # 
-        # - `=`: Equal to.
-        # - `<>`: Not equal to.
-        # - `in`: Included in.
-        # - `not in`: Not included in.
-        # - `REGEXP`: Matches the regular expression.
-        # - `NOT REGEXP`: Does not match the regular expression.
+        # The operator for the dispatch rule conditions. Valid values:
+        # - `=`: equal to
+        # - `<>`: not equal to
+        # - `in`: contains
+        # - `not in`: does not contain
+        # - `REGEXP`: matches the regular expression
+        # - `NOT REGEXP`: does not match the regular expression
         self.operator = operator
         # The right value object.
         self.right = right
@@ -397,13 +395,12 @@ class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsRight
         value: str = None,
     ):
         # Specifies whether the right value is a constant or a runtime variable that obtains its value from the runtime context. Valid values:
-        # 
-        # - true: Runtime variable.
-        # - false: Constant.
+        # - true: runtime variable
+        # - false: constant
         self.is_var = is_var
-        # The remark.
+        # The remarks.
         self.modifier = modifier
-        # The key-value pair for the remark.
+        # The key-value pairs of the remarks.
         self.modifier_param = modifier_param
         # The data type.
         self.type = type
@@ -464,18 +461,16 @@ class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsLeft(
         value: str = None,
     ):
         # Specifies whether the left value is a variable. Valid values:
-        # 
-        # - true: Variable.
-        # - false: Constant.
+        # - true: variable
+        # - false: constant
         self.is_var = is_var
-        # The remark.
+        # The remarks.
         self.modifier = modifier
-        # The key-value pair for the remark.
+        # The key-value pairs of the remarks.
         self.modifier_param = modifier_param
         # Specifies whether the left value is a constant. Valid values:
-        # 
-        # - true: Yes.
-        # - false: No.
+        # - true: yes
+        # - false: no
         self.type = type
         # The variable name of the left value.
         self.value = value
@@ -533,9 +528,9 @@ class DescribeWhiteRuleListResponseBodyDataPageInfo(DaraModel):
     ):
         # The current page number.
         self.current_page = current_page
-        # The number of entries returned per page.
+        # The number of records per page.
         self.page_size = page_size
-        # The total number of entries.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):

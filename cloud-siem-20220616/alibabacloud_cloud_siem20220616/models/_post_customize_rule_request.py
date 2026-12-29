@@ -29,71 +29,59 @@ class PostCustomizeRuleRequest(DaraModel):
         rule_threshold: str = None,
         threat_level: str = None,
     ):
-        # The threat type.
+        # The type of the threat.
         self.alert_type = alert_type
-        # The Medusa code of the threat type.
+        # The Medusa code for the threat type.
         self.alert_type_mds = alert_type_mds
-        # The ATT\\&CK technique.
+        # The MITRE ATT&CK attack techniques associated with the custom rule.
         self.att_ck = att_ck
-        # The extended information for event generation. This parameter is returned only when EventTransferType is set to allToSingle. The value indicates the length and unit of the alert aggregation window.
+        # The extended information for event generation. This field has a value only when EventTransferType is set to allToSingle. It specifies the cycle length and cycle unit of the alert aggregation window.
         self.event_transfer_ext = event_transfer_ext
         # Specifies whether to convert alerts into events. Valid values:
-        # 
-        # - 0: no
-        # 
-        # - 1: yes
+        # - 0: Do not convert.
+        # - 1: Convert.
         self.event_transfer_switch = event_transfer_switch
-        # The event generation method. Valid values:
-        # 
-        # - default: the default method
-        # 
-        # - singleToSingle: An event is generated for each alert.
-        # 
-        # - allToSingle: An event is generated for all alerts in a period.
+        # The method used to generate events. Valid values:
+        # - default: Default built-in method.
+        # - singleToSingle: Generate one event for each alert.
+        # - allToSingle: Generate one event for all alerts within a cycle.
         self.event_transfer_type = event_transfer_type
         # The ID of the custom rule.
         self.id = id
-        # The log source of the rule.
+        # The log source corresponding to the rule.
         self.log_source = log_source
-        # The Medusa code of the log source.
+        # The Medusa code for the log source corresponding to the rule.
         self.log_source_mds = log_source_mds
-        # The log type of the rule.
+        # The log type corresponding to the rule.
         self.log_type = log_type
-        # The Medusa code of the log type.
+        # The Medusa code for the log type corresponding to the rule.
         self.log_type_mds = log_type_mds
         # The length of the rule window.
         self.query_cycle = query_cycle
-        # The region where the data management center of Threat Analysis is located. Select the region where your assets are located. Valid values:
-        # 
-        # - cn-hangzhou: assets in the Chinese mainland and China (Hong Kong)
-        # 
-        # - ap-southeast-1: assets outside China
+        # The region of the data management center for Threat Analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+        # - ap-southeast-1: Assets are located outside China.
         self.region_id = region_id
-        # The user ID that is used to switch the administrator\\"s perspective to a member\\"s perspective.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
-        # The view type.
-        # 
-        # - 0: the view of the current Alibaba Cloud account.
-        # 
-        # - 1: the view of all accounts that are managed by the administrator.
+        # The view type. Valid values:
+        # - 0: Current Alibaba Cloud account view.
+        # - 1: View of all accounts under the enterprise.
         self.role_type = role_type
-        # The query condition of the rule. The value is a JSON string.
+        # The JSON string of the query conditions for the rule.
         self.rule_condition = rule_condition
         # The description of the rule.
         self.rule_desc = rule_desc
-        # The fields that are used to group logs. The value is a JSON array.
+        # The log aggregation fields in JSON array format.
         self.rule_group = rule_group
         # The name of the rule.
         self.rule_name = rule_name
-        # The threshold configuration of the rule. The value is a JSON string.
+        # The JSON string of the threshold configuration for the rule.
         self.rule_threshold = rule_threshold
         # The threat level. Valid values:
-        # 
-        # - serious: high
-        # 
-        # - suspicious: medium
-        # 
-        # - remind: low
+        # - serious: High-risk.
+        # - suspicious: Medium-risk.
+        # - remind: Low-risk.
         self.threat_level = threat_level
 
     def validate(self):

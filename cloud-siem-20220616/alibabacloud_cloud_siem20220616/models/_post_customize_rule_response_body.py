@@ -14,19 +14,17 @@ class PostCustomizeRuleResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code.
+        # The status code of the request.
         self.code = code
-        # The data returned.
+        # The response data.
         self.data = data
-        # The returned message.
+        # The response message.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true: The request was successful.
-        # 
-        # - false: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -103,31 +101,26 @@ class PostCustomizeRuleResponseBodyData(DaraModel):
         status: int = None,
         threat_level: str = None,
     ):
-        # The threat type.
+        # The type of the threat.
         self.alert_type = alert_type
-        # The Medusa code of the threat type.
+        # The Medusa code for the threat type.
         self.alert_type_mds = alert_type_mds
-        # The ID of the Alibaba Cloud account that is used to purchase Threat Analysis.
+        # The Alibaba Cloud account ID that purchased the threat analysis product.
         self.aliuid = aliuid
-        # The ATT\\&CK attack technique.
+        # The ATT&CK additional field for the alert.
         self.att_ck = att_ck
-        # The data type of the condition field in the automated response rule.
+        # The data type of the condition field for the automated response rule.
         self.data_type = data_type
-        # The extended information for event generation. This parameter is returned only when EventTransferType is set to allToSingle. The value indicates the length and unit of the alert aggregation window. You must unescape the HTML escape characters.
+        # The extended information for event generation. This field has a value only when EventTransferType is set to allToSingle. It specifies the period length and unit of the alert aggregation window. HTML escape characters must be unescaped.
         self.event_transfer_ext = event_transfer_ext
-        # Indicates whether alerts are converted into events. Valid values:
-        # 
-        # - 0: no
-        # 
-        # - 1: yes
+        # Specifies whether to convert alerts into events. Valid values:
+        # - 0: Do not convert.
+        # - 1: Convert.
         self.event_transfer_switch = event_transfer_switch
-        # The event generation method. Valid values:
-        # 
-        # - default: the default method
-        # 
-        # - singleToSingle: An event is generated for each alert.
-        # 
-        # - allToSingle: An event is generated for all alerts in a period.
+        # The method used to generate events. Valid values:
+        # - default: Default built-in method.
+        # - singleToSingle: Generate one event for each alert.
+        # - allToSingle: Generate one event for all alerts within a cycle.
         self.event_transfer_type = event_transfer_type
         # The time when the custom rule was created.
         self.gmt_create = gmt_create
@@ -135,51 +128,41 @@ class PostCustomizeRuleResponseBodyData(DaraModel):
         self.gmt_modified = gmt_modified
         # The ID of the custom rule.
         self.id = id
-        # The log source of the rule.
+        # The log source corresponding to the rule.
         self.log_source = log_source
-        # The Medusa code of the log source.
+        # The Medusa code of the log source associated with the rule.
         self.log_source_mds = log_source_mds
-        # The log type of the rule.
+        # The log type corresponding to the rule.
         self.log_type = log_type
-        # The Medusa code of the log type.
+        # The Medusa code for the log type corresponding to the rule.
         self.log_type_mds = log_type_mds
-        # The length of the rule window. You must unescape the HTML escape characters.
+        # The length of the rule window. HTML escape characters must be unescaped.
         self.query_cycle = query_cycle
-        # The query condition of the rule in the JSON format. You must unescape the HTML escape characters.
+        # The JSON-formatted rule query conditions. HTML escape characters must be unescaped.
         self.rule_condition = rule_condition
         # The description of the rule.
         self.rule_desc = rule_desc
-        # The fields that are used to group logs. The value is a JSON array. You must unescape the HTML escape characters.
+        # The JSON array of log aggregation fields. HTML escape characters must be unescaped.
         self.rule_group = rule_group
         # The name of the rule.
         self.rule_name = rule_name
-        # The threshold configuration of the rule in the JSON format. You must unescape the HTML escape characters.
+        # The JSON-formatted rule threshold configuration. HTML escape characters must be unescaped.
         self.rule_threshold = rule_threshold
         # The rule type. Valid values:
-        # 
-        # - predefine: predefined
-        # 
-        # - customize: custom
+        # - predefine: Predefined.
+        # - customize: Custom.
         self.rule_type = rule_type
-        # The status of the rule. Valid values:
-        # 
-        # - 0: initial
-        # 
-        # - 10: testing with simulated data
-        # 
-        # - 15: testing with business data
-        # 
-        # - 20: test with business data ends
-        # 
-        # - 100: published
+        # The rule status. Valid values:
+        # - 0: Initial status.
+        # - 10: Simulated data testing.
+        # - 15: Analog data testing in progress.
+        # - 20: Analog data testing completed.
+        # - 100: Rule online.
         self.status = status
         # The threat level. Valid values:
-        # 
-        # - serious: high
-        # 
-        # - suspicious: medium
-        # 
-        # - remind: low
+        # - serious: High-risk.
+        # - suspicious: Medium-risk.
+        # - remind: Low-risk.
         self.threat_level = threat_level
 
     def validate(self):

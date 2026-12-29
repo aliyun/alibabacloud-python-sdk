@@ -42,11 +42,11 @@ class CloseDeliveryRequest(DaraModel):
         # 
         # This parameter is required.
         self.product_code = product_code
-        # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+        # The region where the data management center of Threat Analysis is located. Select the region based on the region where your assets are located. Valid values:
         # - cn-hangzhou: Select this value if your assets are located in the Chinese mainland and Hong Kong (China).
-        # - ap-southeast-1: Select this value if your assets are located outside the Chinese mainland.
+        # - ap-southeast-1: Select this value if your assets are located outside China.
         self.region_id = region_id
-        # The ID of the user whose view the administrator switches to.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
         # The view type. Valid values:
         # - 0: the view of the current Alibaba Cloud account.

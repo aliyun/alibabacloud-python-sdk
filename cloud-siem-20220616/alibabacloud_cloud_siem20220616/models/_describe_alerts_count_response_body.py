@@ -18,15 +18,15 @@ class DescribeAlertsCountResponseBody(DaraModel):
     ):
         # The status code of the request.
         self.code = code
-        # The return value of the request.
+        # The response data.
         self.data = data
-        # The response message.
+        # The message returned by the request.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful. Valid values:
-        # - true: The request is successful.
-        # - false: The request fails.
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -87,15 +87,15 @@ class DescribeAlertsCountResponseBodyData(DaraModel):
     ):
         # The total number of alerts.
         self.all = all
-        # The counts by severity level.
+        # The count for each severity level.
         self.count_map = count_map
-        # The number of high-risk alerts.
+        # The number of high-severity alerts.
         self.high = high
-        # The number of low-risk alerts.
+        # The number of low-severity alerts.
         self.low = low
-        # The number of medium-risk alerts.
+        # The number of medium-severity alerts.
         self.medium = medium
-        # The number of connected products.
+        # The number of onboarded products.
         self.product_num = product_num
 
     def validate(self):

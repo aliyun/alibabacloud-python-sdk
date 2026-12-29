@@ -14,25 +14,26 @@ class UpdateWhiteRuleListRequest(DaraModel):
         role_type: int = None,
         white_rule_id: int = None,
     ):
-        # The alert whitelist rule. This is a JSON object.
+        # The alert whitelist rule. Encode the following content as a JSON string.
+        # 
+        # - To update an existing rule, set WhiteRuleId to the ID of the existing rule and set Expression to a single expression object. You can use the Expression object returned by DescribeWhiteRuleList and retain the capitalization of fields such as Logic and Conditions.
+        # - To create a rule, set WhiteRuleId to 0 and set Expression to an array of rule objects. The expression field of each rule object contains an expression object.
         # 
         # This parameter is required.
         self.expression = expression
-        # The global unique ID of the event.
+        # The globally unique ID of the incident.
         self.incident_uuid = incident_uuid
-        # The region of the Data Management center for threat analysis. Select a region for the Data Management center based on the region of your assets. Valid values:
+        # The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
         # 
-        # - cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).
-        # 
-        # - ap-southeast-1: Your assets are outside China.
+        # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+        # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
-        # The user ID of the member. This parameter is used when an administrator switches to the perspective of a member.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
-        # The view type.
+        # The view type. Valid values:
         # 
         # - 0: The view of the current Alibaba Cloud account.
-        # 
-        # - 1: The view of all accounts that belong to the enterprise.
+        # - 1: The view of all accounts in the enterprise.
         self.role_type = role_type
         # The unique ID of the whitelist rule.
         # 

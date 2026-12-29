@@ -145,7 +145,7 @@ class ListCloudSiemPredefinedRulesResponseBodyDataResponseData(DaraModel):
     ):
         # The threat type.
         self.alert_type = alert_type
-        # The ATT\\&CK technique.
+        # The ATT\&CK technique.
         self.att_ck = att_ck
         # The event generation method. Valid values:
         # 

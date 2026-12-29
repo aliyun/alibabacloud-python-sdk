@@ -16,27 +16,21 @@ class PostCustomizeRuleTestRequest(DaraModel):
     ):
         # The ID of the custom rule.
         self.id = id
-        # The region where the Data Management center of threat analysis is located. Select the region based on the region where your assets are located. Valid values:
-        # 
-        # - cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).
-        # 
-        # - ap-southeast-1: Your assets are in regions outside China.
+        # The region of the data management center for Threat Analysis. Select the region based on the region of your assets. Valid values:
+        # - cn-hangzhou: Assets are in the Chinese mainland and Hong Kong (China).
+        # - ap-southeast-1: Assets are outside the Chinese mainland.
         self.region_id = region_id
-        # The user ID of the member that the administrator wants to impersonate to view data.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
-        # The view type.
-        # 
-        # - 0: the view of the current Alibaba Cloud account.
-        # 
-        # - 1: the view of all accounts in the enterprise.
+        # The view type. Valid values:
+        # - 0: Current Alibaba Cloud account view.
+        # - 1: All accounts in the enterprise view.
         self.role_type = role_type
-        # The simulated data for the test. This parameter is required only when TestType is set to simulate.
+        # The simulated test data. Specify this parameter only when the test type is simulate.
         self.simulated_data = simulated_data
         # The test type. Valid values:
-        # 
-        # - simulate: tests the rule with simulated data
-        # 
-        # - business: tests the rule with business data
+        # - simulate: Impersonation data test.
+        # - business: Business data test.
         self.test_type = test_type
 
     def validate(self):

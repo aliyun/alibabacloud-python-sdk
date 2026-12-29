@@ -68,55 +68,57 @@ class DescribeUserSiemOrderStatusResponseBodyData(DaraModel):
         sub_user_id: int = None,
         user_type: str = None,
     ):
-        # The ID of the Agentic SOC Credits instance. If SiemOrderFrom is CREDITS_PRE_PAY, the ID of the subscription Credits instance is returned. If SiemOrderFrom is CREDITS_POST_PAY, the ID of the pay-as-you-go Credits instance is returned. This field is empty if no Credits instance is found. The ID of the Security Center instance for legacy orders is returned by SasInstanceId.
+        # The ID of the Agentic SOC Credits instance. If SiemOrderFrom is CREDITS_PRE_PAY, the ID of the Credits subscription instance is returned. If SiemOrderFrom is CREDITS_POST_PAY, the ID of the Credits pay-as-you-go instance is returned. If no Credits instance is found, this field is empty. The Security Center instance ID for legacy orders is returned by SasInstanceId.
         self.asoc_instance_id = asoc_instance_id
-        # The end time of the Agentic SOC Credits subscription. The value is a 13-digit UNIX timestamp in milliseconds. This field is returned only when SiemOrderFrom is CREDITS_PRE_PAY. Otherwise, this field is empty.
+        # The end time of the Agentic SOC Credits subscription. The value is a UNIX timestamp in milliseconds (13 digits). This field is returned only when SiemOrderFrom is CREDITS_PRE_PAY. Otherwise, this field is empty.
         self.asoc_subscription_instance_end_time = asoc_subscription_instance_end_time
-        # The start time of the Agentic SOC Credits subscription. The value is a 13-digit UNIX timestamp in milliseconds. This field is returned only when SiemOrderFrom is CREDITS_PRE_PAY. Otherwise, this field is empty.
+        # The start time of the Agentic SOC Credits subscription. The value is a UNIX timestamp in milliseconds (13 digits). This field is returned only when SiemOrderFrom is CREDITS_PRE_PAY. Otherwise, this field is empty.
         self.asoc_subscription_instance_start_time = asoc_subscription_instance_start_time
-        # Specifies whether the current account can manage Threat Analysis orders. Valid values:
-        # - true: The account can purchase, upgrade, or modify Threat Analysis.
-        # - false: The account cannot manage Threat Analysis orders.
+        # Specifies whether the current account can perform operations on threat analysis orders. Valid values:
+        # - true: The account can purchase, upgrade, or change the configuration of threat analysis.
+        # - false: The account cannot perform operations on threat analysis orders.
         self.can_buy = can_buy
-        # The purchased Simple Log Service (SLS) capacity for Threat Analysis. Unit: GB.
+        # The purchased Simple Log Service (SLS) capacity for threat analysis. Unit: GB.
         self.capacity = capacity
         # The source of the log storage capacity order. Valid values:
-        # - PRE_PAY_CAPACITY: The subscription capacity order.
-        # - POST_PAY_CAPACITY: The pay-as-you-go capacity order.
-        # The source of the capacity order is independent of the source of the traffic order represented by SiemOrderFrom.
+        # - PRE_PAY_CAPACITY: Prepaid capacity order.
+        # - POST_PAY_CAPACITY: Pay-as-you-go capacity order.
+        # 
+        # The source of the capacity order is independent of the traffic order source represented by SiemOrderFrom.
         self.capacity_order_from = capacity_order_from
-        # The information about the pay-as-you-go Credits instance. This field is returned when a pay-as-you-go Credits instance is found. It can be returned together with a valid legacy traffic order.
+        # The information about the Credits pay-as-you-go instance. This field is returned when a Credits pay-as-you-go instance is found, and can be returned simultaneously with a valid legacy traffic order.
         self.credits_postpaid_info = credits_postpaid_info
         # The purchased SLS capacity for Threat Analysis 1.0. Unit: GB.
         self.delivery_capacity = delivery_capacity
-        # The number of days until Threat Analysis expires.
+        # The number of days until the threat analysis service expires.
         self.duration_days = duration_days
-        # The expiration time of Threat Analysis. The value is a UNIX timestamp in milliseconds.
+        # The expiration time of threat analysis. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The purchased traffic for Threat Analysis. Unit: GB.
+        # The purchased traffic for threat analysis. Unit: GB.
         self.flow_capacity = flow_capacity
-        # The Alibaba Cloud account ID used to purchase Threat Analysis.
+        # The Alibaba Cloud account ID that purchased threat analysis.
         self.main_user_id = main_user_id
         # The ID of the master account in the resource directory.
         self.master_user_id = master_user_id
         # The ID of the resource directory.
         self.rd_id = rd_id
-        # Specifies whether the order is for the public preview version of SIEM.
+        # Specifies whether the order is a SIEM public preview order.
         self.rd_order = rd_order
         # The Security Center instance ID.
         self.sas_instance_id = sas_instance_id
         # The source of the traffic order. Valid values:
-        # - PRE_PAY_FLOW: The subscription traffic order for Threat Analysis.
-        # - POST_PAY_FLOW: The pay-as-you-go traffic order for Threat Analysis.
-        # - CREDITS_PRE_PAY: The subscription of Agentic SOC Credits.
-        # - CREDITS_POST_PAY: The pay-as-you-go instance of Agentic SOC Credits.
+        # - PRE_PAY_FLOW: Prepaid traffic order for threat analysis.
+        # - POST_PAY_FLOW: Pay-as-you-go traffic order for threat analysis.
+        # - CREDITS_PRE_PAY: Agentic SOC Credits subscription.
+        # - CREDITS_POST_PAY: Agentic SOC Credits pay-as-you-go instance.
+        # 
         # This field describes the source of the traffic order. The source of the log storage capacity order is independently represented by CapacityOrderFrom.
         self.siem_order_from = siem_order_from
-        # Indicates whether a valid SIEM order exists. Valid values:
+        # Specifies whether there is a valid SIEM order. Valid values:
         # - 1: The SIEM order is valid.
         # - 0: The SIEM order is invalid.
         self.siem_order_status = siem_order_status
-        # The current logon Alibaba Cloud account ID.
+        # The Alibaba Cloud account ID of the current logon.
         self.sub_user_id = sub_user_id
         # The user type.
         self.user_type = user_type
@@ -269,8 +271,8 @@ class DescribeUserSiemOrderStatusResponseBodyDataCreditsPostpaidInfo(DaraModel):
         # - 2: Suspended due to overdue payment.
         self.billing_status = billing_status
         # The source of the instance. Valid values:
-        # - POSTPAID: The independent pay-as-you-go instance.
-        # - SUBSCRIPTION_DEFAULT_PAYG: The default pay-as-you-go instance for the subscription.
+        # - POSTPAID: Independent pay-as-you-go instance.
+        # - SUBSCRIPTION_DEFAULT_PAYG: Default pay-as-you-go instance for subscription.
         self.instance_source = instance_source
         # The user switch status. Valid values:
         # - 1: Enabled.

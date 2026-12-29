@@ -20,13 +20,13 @@ class ListAccountAccessIdResponseBody(DaraModel):
         self.code = code
         # The response data.
         self.data = data
-        # The returned message description.
+        # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # - true: Successful.
-        # - false: Failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):
@@ -92,21 +92,21 @@ class ListAccountAccessIdResponseBodyData(DaraModel):
         cloud_code: str = None,
         sub_user_id: int = None,
     ):
-        # The bound AccessKeyId.
+        # The bound AccessKey ID.
         self.access_id = access_id
-        # The MD5 value of the multi-cloud AccessKeyId.
+        # The MD5 hash value of the multi-cloud AccessKey ID.
         self.access_id_md_5 = access_id_md_5
         # The cloud account ID.
         self.account_id = account_id
-        # The account information of the multi-cloud AccessKeyId. The format is Alibaba Cloud account ID|Alibaba Cloud account name|multi-cloud AccessKeyId.
+        # The account information to which the multi-cloud AccessKey ID belongs. The format is Alibaba Cloud account ID|Alibaba Cloud account name|multi-cloud AccessKey ID.
         self.account_str = account_str
-        # Indicates whether the AccessKeyId is bound to threat detection and response. Valid values:
-        #  - 0: Not bound.
-        #  - 1: Bound.
+        # Indicates whether the AccessKey ID is bound to CTDR. Valid values:
+        # - 0: Not bound.
+        # - 1: Bound.
         self.bound = bound
-        # The code of the multi-cloud provider.
+        # The multi-cloud code.
         self.cloud_code = cloud_code
-        # The Alibaba Cloud account ID that corresponds to the multi-cloud AccessKeyId.
+        # The Alibaba Cloud account ID corresponding to the multi-cloud AccessKey ID.
         self.sub_user_id = sub_user_id
 
     def validate(self):

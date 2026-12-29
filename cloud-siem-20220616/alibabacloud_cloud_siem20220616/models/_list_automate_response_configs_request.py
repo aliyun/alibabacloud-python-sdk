@@ -24,13 +24,13 @@ class ListAutomateResponseConfigsRequest(DaraModel):
         # The type of the action. Valid values:
         # - **doPlaybook**: Execute a playbook.
         # - **changeEventStatus**: Change the event status.
-        # - **changeThreatLevel**: Change the event threat level.
+        # - **changeThreatLevel**: Change the threat level of the event.
         self.action_type = action_type
         # The type of the automated response. Valid values:
         # - **event**: Event.
         # - **alert**: Alert.
         self.auto_response_type = auto_response_type
-        # The current page number. The value must be greater than or equal to 1.
+        # The number of the current page. The value must be greater than or equal to 1.
         # 
         # This parameter is required.
         self.current_page = current_page
@@ -42,18 +42,20 @@ class ListAutomateResponseConfigsRequest(DaraModel):
         self.page_size = page_size
         # The UUID of the playbook.
         self.playbook_uuid = playbook_uuid
-        # The region where the data management center of Threat Analysis is located. Select the region based on the region where your assets are located. Valid values:
-        # - **cn-hangzhou**: Assets are located in the Chinese mainland and Hong Kong (China).
-        # - **ap-southeast-1**: Assets are located outside the Chinese mainland.
+        # The region of the data management center for Threat Analysis. Select the region based on the region of your assets. Valid values:
+        # - **cn-hangzhou**: Assets in the Chinese mainland and Hong Kong (China).
+        # - **ap-southeast-1**: Assets outside China.
         self.region_id = region_id
         # The type of the response rule. Valid values:
+        # 
         # - preset: Predefined.
         # - custom: Custom.
         self.response_rule_type = response_rule_type
-        # The ID of the user whose perspective the administrator switches to.
+        # The ID of the user whose perspective the administrator assumes.
         self.role_for = role_for
         # The view type. Valid values:
-        # - 0: Current Alibaba Cloud account view.
+        # 
+        # - 0: View of the current Alibaba Cloud account.
         # - 1: View of all accounts in the enterprise.
         self.role_type = role_type
         # The name of the automated response rule.

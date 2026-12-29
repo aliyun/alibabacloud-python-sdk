@@ -13,9 +13,9 @@ class GetDataStorageResponseBody(DaraModel):
         data: main_models.GetDataStorageResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned details.
+        # The detailed response data.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -64,23 +64,23 @@ class GetDataStorageResponseBodyData(DaraModel):
         self.cold_storage_used_capacity = cold_storage_used_capacity
         # The storage region of user-side logs.
         self.data_storage_region_id = data_storage_region_id
-        # Indicates whether the storage region can be modified. By default, the storage region cannot be modified. Contact the product manager to reset the region. The region can be reset only once. Valid values:
+        # Specifies whether the storage region can be modified. By default, the storage region cannot be modified. To reset the region, contact the product manager. The region can be reset only once. Valid values:
         # - allow: The storage region can be modified.
         # - deny: The storage region cannot be modified.
         self.data_storage_region_permission = data_storage_region_permission
-        # The storage capacity purchased in the prepaid scenario.
+        # The purchased storage capacity for subscription instances.
         self.data_storage_total_capacity = data_storage_total_capacity
         # The storage capacity used in user log management.
         self.data_storage_used_capacity = data_storage_used_capacity
-        # The storage usage details for log management users.
+        # The details of storage used by the user for log management.
         self.data_storage_used_capacity_detail = data_storage_used_capacity_detail
-        # The name of the Simple Log Service (SLS) project that stores user logs.
+        # The name of the Simple Log Service project that stores user logs.
         self.log_project = log_project
-        # The details of Logstores for normalized data.
+        # The Logstore details of normalized data.
         self.normalization_log_stores = normalization_log_stores
         # The details of normalized datasets.
         self.normalization_log_views = normalization_log_views
-        # The details of raw log storage for Security Center.
+        # The storage details of raw logs in Security Center.
         self.sas_log_stores = sas_log_stores
 
     def validate(self):
@@ -203,7 +203,7 @@ class GetDataStorageResponseBodyDataSasLogStores(DaraModel):
         # - host: Host logs.
         # - security: Security logs.
         self.log_delivery_group = log_delivery_group
-        # Indicates whether log delivery can be toggled. Log delivery cannot be enabled if the service is not purchased. Valid values:
+        # Indicates whether log delivery can be enabled or disabled. Log delivery is unavailable if the service has not been purchased. Valid values:
         # - allow: Allowed.
         # - deny: Not allowed.
         self.log_delivery_permission = log_delivery_permission
@@ -211,19 +211,19 @@ class GetDataStorageResponseBodyDataSasLogStores(DaraModel):
         # - enable: Log delivery is enabled.
         # - disable: Log delivery is disabled.
         self.log_delivery_status = log_delivery_status
-        # The time when the log delivery was last modified. The time is in the YYYY-MM-DDTHH:mm:ss format.
+        # The time of the last log delivery operation. The time is in the YYYY-MM-DDTHH:mm:ss format.
         self.log_delivery_update_time = log_delivery_update_time
         # The log name.
         self.log_name = log_name
         # JSON Array ["key":"product_code", "value":"ctdr"]
         self.log_search_conditions = log_search_conditions
-        # Indicates whether the Logstore where the log resides exists. Valid values:
+        # Indicates whether the Logstore where the log is stored exists. Valid values:
         # - true: The Logstore exists.
         # - false: The Logstore does not exist.
         self.log_store_existed = log_store_existed
-        # The name of the Logstore where the log resides.
+        # The name of the Logstore where the log is stored.
         self.log_store_name = log_store_name
-        # The storage duration of the Logstore where the log resides. Logs are stored for at least 30 days.
+        # The storage duration of the Logstore where the log is stored. The minimum storage duration is 30 days.
         self.log_store_ttl = log_store_ttl
 
     def validate(self):
@@ -312,17 +312,17 @@ class GetDataStorageResponseBodyDataNormalizationLogViews(DaraModel):
         log_view_existed: bool = None,
         log_view_name: str = None,
     ):
-        # The log type of the normalized log.
+        # The log type of normalized logs.
         self.activity_name = activity_name
-        # The category of the normalized log.
+        # The category of normalized logs.
         self.category_name = category_name
-        # The number of times the normalized dataset is referenced in the threat analysis access center.
+        # The number of times the normalized dataset is referenced in the Threat Analysis integration center.
         self.detection_rule_reference_count = detection_rule_reference_count
-        # The product IDs in the threat analysis access center.
+        # The product IDs in the Threat Analysis integration center.
         self.detection_rule_reference_product_ids = detection_rule_reference_product_ids
         # JSON Array ["key":"product_code", "value":"ctdr"]
         self.log_search_conditions = log_search_conditions
-        # The Logstore where threat analysis stores normalized logs.
+        # The Logstore where Threat Analysis stores normalized logs.
         self.log_store_name = log_store_name
         # Indicates whether the normalized dataset exists. Valid values:
         # - true: The dataset exists.

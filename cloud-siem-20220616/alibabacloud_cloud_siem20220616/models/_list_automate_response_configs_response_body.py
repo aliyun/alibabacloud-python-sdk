@@ -20,7 +20,7 @@ class ListAutomateResponseConfigsResponseBody(DaraModel):
         self.code = code
         # The data returned in the response.
         self.data = data
-        # The message returned for the request.
+        # The message returned in the response.
         self.message = message
         # The ID of the request.
         self.request_id = request_id
@@ -140,14 +140,14 @@ class ListAutomateResponseConfigsResponseBodyDataResponseData(DaraModel):
         status: int = None,
         sub_user_id: int = None,
     ):
-        # The action configuration of the automated response rule, in JSON array format.
+        # The action configuration of the automated response rule in JSON array format.
         self.action_config = action_config
-        # The types of the actions. Multiple values are separated by commas. Valid values:
+        # The type of the action. Multiple values are separated by commas. Valid values:
         # - **doPlaybook**: Execute a playbook.
         # - **changeEventStatus**: Change the event status.
-        # - **changeThreatLevel**: Change the event threat level.
+        # - **changeThreatLevel**: Change the threat level of the event.
         self.action_type = action_type
-        # The ID of the primary Alibaba Cloud account associated with the SIEM rule.
+        # The ID of the primary account associated with the SIEM rule.
         self.aliuid = aliuid
         # The type of the automated response. Valid values:
         # - **event**: Event.
@@ -155,15 +155,16 @@ class ListAutomateResponseConfigsResponseBodyDataResponseData(DaraModel):
         self.auto_response_type = auto_response_type
         # The data type of the condition field in the automated response rule.
         self.data_type = data_type
-        # The cause of the automated response rule, in JSON format.
+        # The trigger condition of the automated response rule, in JSON format.
         self.execution_condition = execution_condition
         # The time when the rule was created.
         self.gmt_create = gmt_create
-        # The time when the rule was last modified.
+        # The time when the rule was modified.
         self.gmt_modified = gmt_modified
         # The ID of the automated response rule.
         self.id = id
         # The type of the response rule. Valid values:
+        # 
         # - preset: Predefined.
         # - custom: Custom.
         self.response_rule_type = response_rule_type
@@ -275,7 +276,7 @@ class ListAutomateResponseConfigsResponseBodyDataPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The current page number.
+        # The number of the current page.
         self.current_page = current_page
         # The number of entries returned per page.
         self.page_size = page_size

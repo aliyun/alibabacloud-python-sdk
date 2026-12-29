@@ -39,45 +39,45 @@ class ListDisposeStrategyRequest(DaraModel):
     ):
         # The UUID of the alert.
         self.alert_uuid = alert_uuid
-        # The number of the current page. The value must be greater than or equal to 1.
+        # The page number of the current page. The value must be greater than or equal to 1.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The status of the policy. Valid values:
-        # - 0: invalid
-        # - 1: valid
+        # The policy status. Valid values:
+        # - 0: Invalid.
+        # - 1: Valid.
         self.effective_status = effective_status
         # The end time of the query. Unit: milliseconds.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The identity value of the entity. You can use this parameter to perform a fuzzy search for response entities.
+        # The identity value of the entity. You can perform a fuzzy search for the entity to be handled.
         self.entity_identity = entity_identity
-        # The type of the entity. Valid values:
-        # - ip: IP address
-        # - process: process
-        # - file: file
+        # The entity type. Valid values:
+        # - ip: IP address.
+        # - process: Process.
+        # - file: File.
         self.entity_type = entity_type
         # The list of entity UUIDs.
         self.entity_uuid_list = entity_uuid_list
         # The grouping dimension.
         self.group_by = group_by
-        # The grouping key value.
+        # The grouping key.
         self.group_key = group_key
         # The ID of the incident.
         self.incident_uuid = incident_uuid
         # The maximum number of records to return in a single query.
         self.max_results = max_results
-        # The token used to query the next page.
+        # The pagination token for the next page.
         self.next_token = next_token
         # The sort order. Valid values:
-        # - desc: descending order
-        # - asc: ascending order
+        # - desc: Descending order.
+        # - asc: Ascending order.
         self.order = order
-        # The field used for sorting. Valid values:
-        # - GmtModified: sort by update time
-        # - GmtCreate: sort by creation time
-        # - FinishTime: sort by policy end time
+        # The sort field. Valid values:
+        # - GmtModified: Sort by update time.
+        # - GmtCreate: Sort by creation time.
+        # - FinishTime: Sort by policy end time.
         self.order_field = order_field
         # The number of entries per page. Maximum value: 100.
         # 
@@ -85,29 +85,28 @@ class ListDisposeStrategyRequest(DaraModel):
         self.page_size = page_size
         # The unique name of the playbook.
         self.playbook_name = playbook_name
-        # The type of the playbook. Valid values:
-        # - system: manual response
-        # - custom: event-triggered playbook
-        # - custom_alert: alert-triggered playbook
-        # - soar-manual: manually run playbook
-        # - soar-mdr: MDR-run playbook
+        # The playbook type. Valid values:
+        # - system: Manual response.
+        # - custom: Event-triggered playbook.
+        # - custom_alert: Alert-triggered playbook.
+        # - soar-manual: Manually run playbook.
+        # - soar-mdr: MDR-run playbook.
         self.playbook_types = playbook_types
         # The UUID of the playbook.
         self.playbook_uuid = playbook_uuid
         # The query mode.
         self.query_mode = query_mode
-        # The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. You must select the region of the management center based on the region where your assets reside. Valid values:
-        # - cn-hangzhou: assets reside in the Chinese mainland and Hong Kong (China)
-        # - ap-southeast-1: assets reside in regions outside China
+        # The region where the data management center of Threat Analysis and Response is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+        # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
         # The ID of the response rule.
         self.response_rule_id = response_rule_id
-        # The Alibaba Cloud account ID of the member whose perspective the administrator switches to.
+        # The Alibaba Cloud account ID of the member whose view the administrator switches to.
         self.role_for = role_for
-        # The type of the view. Valid values:
-        # 
-        # - 0: view of the current Alibaba Cloud account
-        # - 1: view of all accounts in the enterprise
+        # The view type. Valid values:
+        # - 0: Current Alibaba Cloud account view.
+        # - 1: View of all accounts in the enterprise.
         self.role_type = role_type
         # The ID of the Security Orchestration, Automation, and Response (SOAR) response policy.
         self.sophon_task_id = sophon_task_id

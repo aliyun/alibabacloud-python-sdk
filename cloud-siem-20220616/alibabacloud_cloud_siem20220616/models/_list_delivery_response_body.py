@@ -56,19 +56,19 @@ class ListDeliveryResponseBodyData(DaraModel):
         project_name: str = None,
         search_url: str = None,
     ):
-        # The URL for dashboard display on the log analysis page.
+        # The URL for dashboard display on the Log Analysis page.
         self.dashboard_url = dashboard_url
         # Specifies whether to display the delivery switch. Default value: true. Valid values:
         # - true: Display the delivery switch.
         # - false: Hide the delivery switch.
         self.display_switch_or_not = display_switch_or_not
-        # The name of the Logstore on the user side of Threat Analysis. Format: cloud_siem.
+        # The name of the user-side Logstore for Threat Analysis. Format: cloud_siem.
         self.log_store_name = log_store_name
         # The list of products.
         self.product_list = product_list
-        # The name of the Log Service project on the user side of Threat Analysis. Format: aliyun-cloudsiem-data-${aliUid}-${region}.
+        # The name of the user-side Simple Log Service project for Threat Analysis. Format: aliyun-cloudsiem-data-${aliUid}-${region}.
         self.project_name = project_name
-        # The URL for query and analysis on the log analysis page.
+        # The URL for query and analysis on the Log Analysis page.
         self.search_url = search_url
 
     def validate(self):
@@ -139,7 +139,7 @@ class ListDeliveryResponseBodyDataProductList(DaraModel):
     ):
         # The cloud services that do not have finer categories.
         self.log_list = log_list
-        # The list of logs that have categories. For example, Security Center has groups such as host and network. The group information is the key, and the logs included in the group are the value.
+        # The list of logs that have categories. For example, Security Center has groups such as host and network. The group information is the key, and the logs contained in the group are the value.
         self.log_map = log_map
         # The code of the cloud service. Valid values:
         # - qcloud_waf
@@ -255,11 +255,11 @@ class ListDeliveryResponseBodyDataProductListLogList(DaraModel):
         self.log_name = log_name
         # **[Deprecated]** This parameter is deprecated and can be ignored.
         self.log_name_en = log_name_en
-        # The language code of the log, which is used to display multilingual names.
+        # The log language code used to display multilingual names.
         self.log_name_key = log_name_key
         # The log delivery status. Valid values:
-        # - true: Delivery is in progress.  
-        # - false: Delivery is disabled.
+        # - true: Delivering.  
+        # - false: Delivery disabled.
         self.status = status
         # The topic of the log in the Logstore. It is an index field of the Logstore and can be used to distinguish different logs.
         self.topic = topic

@@ -19,15 +19,13 @@ class PostCustomizeRuleTestResponseBody(DaraModel):
         self.code = code
         # The return value of the request.
         self.data = data
-        # The message returned for the request.
+        # The response message of the request.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true: The request was successful.
-        # 
-        # - false: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

@@ -57,7 +57,7 @@ class ListCloudSiemCustomizeRulesRequest(DaraModel):
         # 
         # - **ap-southeast-1**: your assets are outside China.
         self.region_id = region_id
-        # The user ID that is used to switch the administrator\\"s view to the view of a member.
+        # The user ID that is used to switch the administrator\"s view to the view of a member.
         self.role_for = role_for
         # The view type.
         # 

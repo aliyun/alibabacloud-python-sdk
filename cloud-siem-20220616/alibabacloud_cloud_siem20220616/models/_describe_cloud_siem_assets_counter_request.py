@@ -22,7 +22,7 @@ class DescribeCloudSiemAssetsCounterRequest(DaraModel):
         # 
         # - ap-southeast-1: Your assets are in a region outside China.
         self.region_id = region_id
-        # The UID of the member. An administrator can use this parameter to switch to the member\\"s view.
+        # The UID of the member. An administrator can use this parameter to switch to the member\"s view.
         self.role_for = role_for
         # The type of view.
         # 

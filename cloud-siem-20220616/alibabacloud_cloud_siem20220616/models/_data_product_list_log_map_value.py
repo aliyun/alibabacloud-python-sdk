@@ -25,11 +25,11 @@ class DataProductListLogMapValue(DaraModel):
         self.log_name = log_name
         # **[Deprecated]** This parameter is deprecated and can be ignored.
         self.log_name_en = log_name_en
-        # The language code of the log, which is used to display multilingual names.
+        # The log language code used to display multilingual names.
         self.log_name_key = log_name_key
         # The log delivery status. Valid values:
-        # - true: Delivery is in progress.  
-        # - false: Delivery is disabled.
+        # - true: Delivering.  
+        # - false: Delivery disabled.
         self.status = status
         # Specifies whether the log delivery switch can be operated. Only the delegated administrator of Threat Analysis can operate the log delivery switch. Valid values:
         # - true: The switch can be operated.  

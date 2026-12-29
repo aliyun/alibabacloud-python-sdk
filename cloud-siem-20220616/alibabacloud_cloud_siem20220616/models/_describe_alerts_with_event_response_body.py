@@ -178,9 +178,9 @@ class DescribeAlertsWithEventResponseBodyDataResponseData(DaraModel):
         # The alert details.
         self.alert_info_list = alert_info_list
         # The threat level. Valid values:
-        # - serious: High.
-        # - suspicious: Medium.
-        # - remind: Low.
+        # - serious: High risk.
+        # - suspicious: Medium risk.
+        # - remind: Low risk.
         self.alert_level = alert_level
         # The alert name.
         self.alert_name = alert_name
@@ -192,7 +192,7 @@ class DescribeAlertsWithEventResponseBodyDataResponseData(DaraModel):
         self.alert_src_prod = alert_src_prod
         # The source product submodule of the alert associated with the incident.
         self.alert_src_prod_module = alert_src_prod_module
-        # The alert status. Valid values: 0: Pending; 1: Processed; 2: Processing; 3: Whitelisted, false positive, or rejected; 999: Unknown.
+        # The alert status. Valid values: 0: pending; 1: handled; 2: processing; 3: whitelisted, false positive, or rejected; 999: unknown.
         self.alert_status = alert_status
         # The alert title.
         self.alert_title = alert_title
@@ -221,11 +221,11 @@ class DescribeAlertsWithEventResponseBodyDataResponseData(DaraModel):
         self.end_time = end_time
         # The entity details.
         self.entity_list = entity_list
-        # The extended alert information.
+        # The extended information of the alert.
         self.extend_content = extend_content
-        # The time when the alert was created.
+        # The time when the alert was recorded.
         self.gmt_create = gmt_create
-        # The time when the alert was last updated.
+        # The last update time of the alert.
         self.gmt_modified = gmt_modified
         # The unique ID of the alert.
         self.id = id
@@ -238,11 +238,11 @@ class DescribeAlertsWithEventResponseBodyDataResponseData(DaraModel):
         # - 0: Detected.
         # - 1: Blocked.
         self.is_defend = is_defend
-        # The time when the alert was recorded. The format is YYYY-MM-DD HH:mm:ss.
+        # The time when the alert was logged. The format is YYYY-MM-DD HH:mm:ss.
         self.log_time = log_time
         # The UUID of the alert log.
         self.log_uuid = log_uuid
-        # The ID of the SIEM primary account associated with the alert.
+        # The ID of the main account associated with the alert in SIEM.
         self.main_user_id = main_user_id
         # The time when the alert occurred. The format is YYYY-MM-DD HH:mm:ss.
         self.occur_time = occur_time
@@ -529,7 +529,7 @@ class DescribeAlertsWithEventResponseBodyDataResponseDataAlertInfoList(DaraModel
         key_name: str = None,
         values: str = None,
     ):
-        # The key of the alert detail property.
+        # The key of the alert detail attribute.
         self.key = key
         # The name of the alert detail data.
         self.key_name = key_name

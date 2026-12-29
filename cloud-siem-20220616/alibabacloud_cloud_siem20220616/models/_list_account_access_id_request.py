@@ -12,20 +12,19 @@ class ListAccountAccessIdRequest(DaraModel):
         role_for: int = None,
         role_type: int = None,
     ):
-        # The code of the multi-cloud provider.
+        # The multi-cloud code.
         # 
         # This parameter is required.
         self.cloud_code = cloud_code
-        # The location of the data management center for threat detection and response. Select the management center location based on the region of your assets. Valid values:
-        # - cn-hangzhou: Your assets belong to the Chinese mainland or Hong Kong (China).
-        # - ap-southeast-1: Your assets belong to regions outside China.
+        # The region of the data management center for CTDR. Select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+        # - ap-southeast-1: Assets are located outside China.
         self.region_id = region_id
-        # The ID of the member to which the administrator switches the view.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
         # The view type. Valid values:
-        # 
-        # - 0: the view of the current Alibaba Cloud account.
-        # - 1: the view of all accounts in the enterprise.
+        # - 0: The view of the current Alibaba Cloud account.
+        # - 1: The view of all accounts in the enterprise.
         self.role_type = role_type
 
     def validate(self):

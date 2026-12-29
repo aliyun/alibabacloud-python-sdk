@@ -20,13 +20,13 @@ class DescribeEntityInfoResponseBody(DaraModel):
         self.code = code
         # The response data.
         self.data = data
-        # The response message.
+        # The message returned for the request.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # - true: successful
-        # - false: failed
+        # Indicates whether the request was successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -85,15 +85,15 @@ class DescribeEntityInfoResponseBodyData(DaraModel):
     ):
         # The logical ID of the entity.
         self.entity_id = entity_id
-        # The entity information.
+        # The information about the entity.
         self.entity_info = entity_info
-        # The entity type. Valid values:
+        # The type of the entity. Valid values:
         # - ip: IP address
-        # - domain: Domain name
+        # - domain: domain name
         # - url: URL
-        # - process: Process
-        # - file: File
-        # - host: Host
+        # - process: process
+        # - file: file
+        # - host: host
         self.entity_type = entity_type
         # The threat intelligence information.
         self.tip_info = tip_info

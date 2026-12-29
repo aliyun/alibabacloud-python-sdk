@@ -11,9 +11,9 @@ class ListDeliveryRequest(DaraModel):
         role_for: int = None,
         role_type: int = None,
     ):
-        # The region of the data management center for Threat Analysis. Select the region of the management center based on the region of your assets. Valid values:
-        # - cn-hangzhou: Select this value if your assets are in the Chinese mainland and Hong Kong (China).
-        # - ap-southeast-1: Select this value if your assets are outside China.
+        # The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: Select this value if your assets are located in the Chinese mainland and Hong Kong (China).
+        # - ap-southeast-1: Select this value if your assets are located outside China.
         self.region_id = region_id
         # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for

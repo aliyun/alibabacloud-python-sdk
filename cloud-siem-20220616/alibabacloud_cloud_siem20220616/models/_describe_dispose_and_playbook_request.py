@@ -7,6 +7,7 @@ from darabonba.model import DaraModel
 class DescribeDisposeAndPlaybookRequest(DaraModel):
     def __init__(
         self,
+        alert_uuid: str = None,
         available_only: bool = None,
         current_page: int = None,
         entity_type: str = None,
@@ -18,7 +19,9 @@ class DescribeDisposeAndPlaybookRequest(DaraModel):
         role_for: int = None,
         role_type: int = None,
     ):
-        # Specifies whether to return only available playbooks.
+        # The alert ID.
+        self.alert_uuid = alert_uuid
+        # Specifies whether to return only available remediation playbooks.
         self.available_only = available_only
         # The current page number. The value must be greater than or equal to 1.
         self.current_page = current_page
@@ -27,23 +30,24 @@ class DescribeDisposeAndPlaybookRequest(DaraModel):
         # - process: Process.
         # - file: File.
         self.entity_type = entity_type
-        # The UUID of the entity.
+        # The entity UUID.
         self.entity_uuid = entity_uuid
-        # The list of entity UUIDs. Separate multiple UUIDs with commas (,).
+        # The list of entity UUIDs. Separate multiple UUIDs with commas.
         self.entity_uuid_list = entity_uuid_list
-        # The UUID of the incident.
+        # The incident UUID.
         self.incident_uuid = incident_uuid
         # The number of entries per page. Maximum value: 100.
         self.page_size = page_size
-        # The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+        # The region where the data management center of Threat Analysis is located. You must select the region based on the location of your assets. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
         # - ap-southeast-1: Assets are located outside China.
         self.region_id = region_id
-        # The ID of the user whose view the administrator switches to.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
         # The view type. Valid values:
-        # - 0: Current Alibaba Cloud account view.
-        # - 1: View of all accounts in the enterprise.
+        # 
+        # - 0: The view of the current Alibaba Cloud account.
+        # - 1: The view of all accounts in the enterprise.
         self.role_type = role_type
 
     def validate(self):
@@ -54,6 +58,9 @@ class DescribeDisposeAndPlaybookRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.alert_uuid is not None:
+            result['AlertUuid'] = self.alert_uuid
+
         if self.available_only is not None:
             result['AvailableOnly'] = self.available_only
 
@@ -88,6 +95,9 @@ class DescribeDisposeAndPlaybookRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AlertUuid') is not None:
+            self.alert_uuid = m.get('AlertUuid')
+
         if m.get('AvailableOnly') is not None:
             self.available_only = m.get('AvailableOnly')
 

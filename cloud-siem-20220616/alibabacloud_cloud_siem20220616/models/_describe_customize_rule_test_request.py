@@ -12,21 +12,17 @@ class DescribeCustomizeRuleTestRequest(DaraModel):
         role_for: int = None,
         role_type: int = None,
     ):
-        # The ID of the custom rule.
+        # The custom rule ID. Before calling this operation, call PostCustomizeRuleTest to submit a analog data test and set the rule to the analog data test state where Status is 10.
         self.id = id
-        # The region of the Data Management center for Threat Analysis. Select a region based on where your assets are located. Valid values:
-        # 
-        # - cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).
-        # 
-        # - ap-southeast-1: Your assets are in regions outside the Chinese mainland.
+        # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region of your assets. Valid values:
+        # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+        # - ap-southeast-1: Assets are located outside China.
         self.region_id = region_id
-        # The user ID of the member account to which the administrator switches.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
-        # The view type.
-        # 
-        # - 0: The view of the current Alibaba Cloud account.
-        # 
-        # - 1: The view of all accounts within the enterprise.
+        # The view type. Valid values:
+        # - 0: view of the current Alibaba Cloud account
+        # - 1: view of all accounts in the enterprise
         self.role_type = role_type
 
     def validate(self):

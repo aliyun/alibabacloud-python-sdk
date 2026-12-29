@@ -14,19 +14,17 @@ class DescribeCustomizeRuleTestResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code returned.
+        # The request status code.
         self.code = code
-        # The data returned.
+        # The response data.
         self.data = data
-        # The returned message.
+        # The response message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true: The request was successful.
-        # 
-        # - false: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):
@@ -82,21 +80,16 @@ class DescribeCustomizeRuleTestResponseBodyData(DaraModel):
         simulate_data: str = None,
         status: int = None,
     ):
-        # The ID of the custom rule.
+        # The custom rule ID.
         self.id = id
-        # The historical data of the simulated test case.
+        # The historical test case data for simulation.
         self.simulate_data = simulate_data
-        # The status of the rule. Valid values:
-        # 
-        # - 0: initial
-        # 
-        # - 10: simulated data test
-        # 
-        # - 15: real-time data test in progress
-        # 
-        # - 20: real-time data test complete
-        # 
-        # - 100: published
+        # The rule status. Valid values:
+        # - 0: Initial state.
+        # - 10: Simulated data testing.
+        # - 15: Analog data testing in progress.
+        # - 20: Analog data testing completed.
+        # - 100: Rule online.
         self.status = status
 
     def validate(self):

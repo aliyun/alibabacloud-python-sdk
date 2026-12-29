@@ -1877,6 +1877,10 @@ class Client(OpenApiClient):
             body['EntityId'] = request.entity_id
         if not DaraCore.is_null(request.entity_name):
             body['EntityName'] = request.entity_name
+        if not DaraCore.is_null(request.group_by):
+            body['GroupBy'] = request.group_by
+        if not DaraCore.is_null(request.group_by_value):
+            body['GroupByValue'] = request.group_by_value
         if not DaraCore.is_null(request.incident_uuid):
             body['IncidentUuid'] = request.incident_uuid
         if not DaraCore.is_null(request.is_defend):
@@ -1941,6 +1945,10 @@ class Client(OpenApiClient):
             body['EntityId'] = request.entity_id
         if not DaraCore.is_null(request.entity_name):
             body['EntityName'] = request.entity_name
+        if not DaraCore.is_null(request.group_by):
+            body['GroupBy'] = request.group_by
+        if not DaraCore.is_null(request.group_by_value):
+            body['GroupByValue'] = request.group_by_value
         if not DaraCore.is_null(request.incident_uuid):
             body['IncidentUuid'] = request.incident_uuid
         if not DaraCore.is_null(request.is_defend):
@@ -3030,6 +3038,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(request.entity_uuid_list):
             query['EntityUuidList'] = request.entity_uuid_list
         body = {}
+        if not DaraCore.is_null(request.alert_uuid):
+            body['AlertUuid'] = request.alert_uuid
         if not DaraCore.is_null(request.current_page):
             body['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.entity_type):
@@ -3078,6 +3088,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(request.entity_uuid_list):
             query['EntityUuidList'] = request.entity_uuid_list
         body = {}
+        if not DaraCore.is_null(request.alert_uuid):
+            body['AlertUuid'] = request.alert_uuid
         if not DaraCore.is_null(request.current_page):
             body['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.entity_type):

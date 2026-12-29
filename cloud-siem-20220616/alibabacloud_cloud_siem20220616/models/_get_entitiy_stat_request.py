@@ -33,21 +33,21 @@ class GetEntitiyStatRequest(DaraModel):
         self.entity_uuid = entity_uuid
         # The list of entity UUIDs. Separate multiple UUIDs with commas.
         self.entity_uuids = entity_uuids
-        # The incident ID.
+        # The ID of the incident.
         # 
         # This parameter is required.
         self.incident_uuid = incident_uuid
         # The ID of the asset associated with the incident.
         self.is_asset = is_asset
-        # The sort order of the incident list. Valid values:
+        # The sort order of the event list. Valid values:
         # - desc: descending order
         # - asc: ascending order
         self.is_malware_entity = is_malware_entity
-        # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:
+        # The region where the data management center of Threat Analysis is deployed. Select the region of the management center based on the region where your assets reside. Valid values:
         # - cn-hangzhou: Assets reside in the Chinese mainland and Hong Kong (China).
-        # - ap-southeast-1: Assets reside in regions outside China.
+        # - ap-southeast-1: Assets reside outside China.
         self.region_id = region_id
-        # The ID of the user whose view the administrator switches to.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
         # The role type. Valid values:
         # - 0: single-account logon
@@ -55,7 +55,7 @@ class GetEntitiyStatRequest(DaraModel):
         # - 2: switched view
         # - 3: local view
         self.role_type = role_type
-        # The entity tags. The value is a JSON array string in the following format: "[{"tagKey1":"tagValue1"},{"tagKey2":"tagValue2"}]".
+        # The tags of the entity. The value must be a JSON array string in the following format: "[{\"tagKey1\":\"tagValue1\"},{\"tagKey2\":\"tagValue2\"}]".
         self.tags = tags
 
     def validate(self):

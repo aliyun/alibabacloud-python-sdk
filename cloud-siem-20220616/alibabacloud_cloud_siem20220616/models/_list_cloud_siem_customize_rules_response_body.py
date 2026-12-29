@@ -159,7 +159,7 @@ class ListCloudSiemCustomizeRulesResponseBodyDataResponseData(DaraModel):
         self.alert_type_mds = alert_type_mds
         # The ID of the Alibaba Cloud account.
         self.aliuid = aliuid
-        # The ATT\\&CK attack technique.
+        # The ATT\&CK attack technique.
         self.att_ck = att_ck
         # The view type.
         # 

@@ -11,7 +11,7 @@ class BindAccountResponseBody(DaraModel):
         data: main_models.BindAccountResponseBodyData = None,
         request_id: str = None,
     ):
-        # The specific content returned by the Threat Analysis service.
+        # The specific content returned by the threat analysis service.
         self.data = data
         # The ID of the request.
         self.request_id = request_id
@@ -49,7 +49,7 @@ class BindAccountResponseBodyData(DaraModel):
         self,
         count: int = None,
     ):
-        # The number of added account bindings.
+        # The number of account bindings added.
         self.count = count
 
     def validate(self):

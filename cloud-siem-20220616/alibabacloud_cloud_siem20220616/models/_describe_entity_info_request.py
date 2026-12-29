@@ -17,7 +17,7 @@ class DescribeEntityInfoRequest(DaraModel):
     ):
         # The logical ID of the entity.
         self.entity_id = entity_id
-        # The feature value of the entity. You can use this parameter to perform a fuzzy search for handled entities.
+        # The feature value of the entity. You can use this parameter to perform a fuzzy search for the entity to be handled.
         self.entity_identity = entity_identity
         # The globally unique UUID of the incident.
         self.incident_uuid = incident_uuid
@@ -28,8 +28,9 @@ class DescribeEntityInfoRequest(DaraModel):
         # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
         # The view type. Valid values:
-        # - 0: the view of the current Alibaba Cloud account
-        # - 1: the view of all accounts in the enterprise
+        # 
+        # - 0: the view of the current Alibaba Cloud account.
+        # - 1: the view of all accounts in the enterprise.
         self.role_type = role_type
         # The ID of the SOAR response policy.
         self.sophon_task_id = sophon_task_id
