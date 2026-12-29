@@ -102,6 +102,7 @@ class ListScheduledTasksResponseBodySchedules(DaraModel):
         self,
         create_time: str = None,
         description: str = None,
+        enabled: bool = None,
         frequency: str = None,
         inspection_items: str = None,
         instance_count: int = None,
@@ -119,16 +120,18 @@ class ListScheduledTasksResponseBodySchedules(DaraModel):
         self.create_time = create_time
         # The description of the inspection.
         self.description = description
-        # The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
-        # * DAILY: every day
-        # * Monday: Monday
-        # * Tuesday: Tuesday
-        # * Wednesday: Wednesday
-        # * Thursday: Thursday
-        # * Friday: Friday
-        # * Saturday: Saturday
-        # * Sunday: Sunday
-        # ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
+        # Indicates whether the scheduled inspection is enabled. A value of false indicates that the inspection is paused.
+        self.enabled = enabled
+        # The inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
+        # * DAILY: Every day.
+        # * Monday: Monday.
+        # * Tuesday: Tuesday.
+        # * Wednesday: Wednesday.
+        # * Thursday: Thursday.
+        # * Friday: Friday.
+        # * Saturday: Saturday.
+        # * Sunday: Sunday.
+        # ### Note: DAILY overrides specific days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.
         self.frequency = frequency
         # The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.
         self.inspection_items = inspection_items
@@ -138,7 +141,7 @@ class ListScheduledTasksResponseBodySchedules(DaraModel):
         self.name = name
         # The region ID.
         self.region_id = region_id
-        # The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
+        # The language of the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
         self.report_language = report_language
         # The report type. mysql indicates the standard inspection compatibility type, and rds_custom_report indicates the extended report type.
         self.report_type = report_type
@@ -166,6 +169,9 @@ class ListScheduledTasksResponseBodySchedules(DaraModel):
 
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.enabled is not None:
+            result['Enabled'] = self.enabled
 
         if self.frequency is not None:
             result['Frequency'] = self.frequency
@@ -212,6 +218,9 @@ class ListScheduledTasksResponseBodySchedules(DaraModel):
 
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('Enabled') is not None:
+            self.enabled = m.get('Enabled')
 
         if m.get('Frequency') is not None:
             self.frequency = m.get('Frequency')

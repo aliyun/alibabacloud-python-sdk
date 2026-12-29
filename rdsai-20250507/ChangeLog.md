@@ -1,3 +1,24 @@
+2026-12-29 Version: 3.13.5
+- Update API CreateContextDatabaseSyncJob: add request parameters CustomMetadataMapping.
+- Update API CreateContextDatabaseSyncJob: add request parameters JobConfig.
+- Update API GetContextDatabaseSyncJob: add response parameters Body.Data.CustomMetadataMapping.
+- Update API GetContextDatabaseSyncJob: add response parameters Body.Data.JobConfig.
+- Update API GetContextDatabaseSyncJob: add response parameters Body.Data.MetadataMapping.
+- Update API GetContextDatabaseSyncRun: add response parameters Body.Data.Summary.Nodes.
+- Update API ListContextDatabaseSyncJobs: add response parameters Body.Data.Jobs.$.CustomMetadataMapping.
+- Update API ListContextDatabaseSyncJobs: add response parameters Body.Data.Jobs.$.JobConfig.
+- Update API ListContextDatabaseSyncJobs: add response parameters Body.Data.Jobs.$.MetadataMapping.
+- Update API ListContextDatabaseSyncRunItems: add response parameters Body.Data.Items.$.ItemKind.
+- Update API ListContextDatabaseSyncRunItems: add response parameters Body.Data.Items.$.NodeItemKey.
+- Update API ListContextDatabaseSyncRunItems: add response parameters Body.Data.Items.$.NodeResult.
+- Update API ListContextDatabaseSyncRunItems: add response parameters Body.Data.Items.$.WriteState.
+- Update API ListContextDatabaseSyncRuns: add response parameters Body.Data.Runs.$.Summary.Nodes.
+- Update API ListScheduledTasks: add response parameters Body.Schedules.$.Enabled.
+- Update API ModifyScheduledTask: add request parameters Enabled.
+- Update API UpdateContextDatabaseSyncJob: add request parameters CustomMetadataMapping.
+- Update API UpdateContextDatabaseSyncJob: add request parameters JobConfig.
+
+
 2026-12-24 Version: 3.13.4
 - Update API ListAgentUsageConversations: add request parameters UsageTypes.
 

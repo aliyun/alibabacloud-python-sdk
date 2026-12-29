@@ -12,7 +12,7 @@ class ListContextDatabaseSyncJobsRequest(DaraModel):
         page_size: int = None,
         workspace_id: str = None,
     ):
-        # The destination knowledge base ID.
+        # The target knowledge base ID.
         self.knowledge_base_id = knowledge_base_id
         # The page number, starting from 1.
         self.page = page

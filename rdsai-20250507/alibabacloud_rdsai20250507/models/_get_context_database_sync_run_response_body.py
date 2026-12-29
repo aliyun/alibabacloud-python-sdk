@@ -106,11 +106,11 @@ class GetContextDatabaseSyncRunResponseBodyData(DaraModel):
         self.attempt = attempt
         # The time when the cancellation was requested.
         self.cancel_requested_at = cancel_requested_at
-        # Specifies whether the run is a dry run.
+        # Indicates whether the run is a dry run.
         self.dry_run = dry_run
         # The end time.
         self.finished_at = finished_at
-        # Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.
+        # Indicates whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.
         self.force = force
         # The configuration version number of the import job.
         self.job_config_version = job_config_version
@@ -270,6 +270,7 @@ class GetContextDatabaseSyncRunResponseBodyDataSummary(DaraModel):
         deferred: int = None,
         failed: int = None,
         metadata_updated: int = None,
+        nodes: main_models.GetContextDatabaseSyncRunResponseBodyDataSummaryNodes = None,
         processing: int = None,
         skipped: int = None,
         unchanged: int = None,
@@ -284,6 +285,8 @@ class GetContextDatabaseSyncRunResponseBodyDataSummary(DaraModel):
         self.failed = failed
         # The number of items with updated metadata.
         self.metadata_updated = metadata_updated
+        # The summary statistics of source directory node synchronization. This field is returned only when the job is configured with structureMode=source-tree or sourceDeletion=delete-confirmed.
+        self.nodes = nodes
         # The number of items being processed.
         self.processing = processing
         # The number of skipped items.
@@ -296,7 +299,8 @@ class GetContextDatabaseSyncRunResponseBodyDataSummary(DaraModel):
         self.uploaded = uploaded
 
     def validate(self):
-        pass
+        if self.nodes:
+            self.nodes.validate()
 
     def to_map(self):
         result = dict()
@@ -314,6 +318,9 @@ class GetContextDatabaseSyncRunResponseBodyDataSummary(DaraModel):
 
         if self.metadata_updated is not None:
             result['MetadataUpdated'] = self.metadata_updated
+
+        if self.nodes is not None:
+            result['Nodes'] = self.nodes.to_map()
 
         if self.processing is not None:
             result['Processing'] = self.processing
@@ -346,6 +353,10 @@ class GetContextDatabaseSyncRunResponseBodyDataSummary(DaraModel):
         if m.get('MetadataUpdated') is not None:
             self.metadata_updated = m.get('MetadataUpdated')
 
+        if m.get('Nodes') is not None:
+            temp_model = main_models.GetContextDatabaseSyncRunResponseBodyDataSummaryNodes()
+            self.nodes = temp_model.from_map(m.get('Nodes'))
+
         if m.get('Processing') is not None:
             self.processing = m.get('Processing')
 
@@ -360,6 +371,106 @@ class GetContextDatabaseSyncRunResponseBodyDataSummary(DaraModel):
 
         if m.get('Uploaded') is not None:
             self.uploaded = m.get('Uploaded')
+
+        return self
+
+class GetContextDatabaseSyncRunResponseBodyDataSummaryNodes(DaraModel):
+    def __init__(
+        self,
+        applied: int = None,
+        blocked: int = None,
+        conflicts: int = None,
+        delete_pending: int = None,
+        deleted: int = None,
+        observed: int = None,
+        retained: int = None,
+        scan_complete: bool = None,
+        target_absent: int = None,
+    ):
+        # The number of node operations that were written and confirmed by read-back during this run, including creating folders, creating or binding documents, and updating node names or locations.
+        self.applied = applied
+        # The number of nodes that failed to synchronize because target-side validation failed or writes were rejected. Each node is counted only once. For specific reasons, see the run details.
+        self.blocked = blocked
+        # The number of nodes whose names or locations on the target side are inconsistent with the source side, and for which user modifications are retained according to the conflict policy.
+        self.conflicts = conflicts
+        # The number of documents that are confirmed deleted on the source side, for which deletion has been initiated on the target side and is pending completion.
+        self.delete_pending = delete_pending
+        # The number of folders that are confirmed deleted on the source side and have been deleted and confirmed non-existent on the target side.
+        self.deleted = deleted
+        # The number of source directory nodes observed during this run, deduplicated by source node keys.
+        self.observed = observed
+        # The number of nodes that are confirmed deleted on the source side but retained on the target side according to the keep policy.
+        self.retained = retained
+        # Indicates whether the source directory was fully scanned during this run. If this value is false, deletions on the source side are not processed. The related judgments are deferred to the next full scan run, and the run status is partial.
+        self.scan_complete = scan_complete
+        # The number of source nodes whose corresponding nodes no longer exist on the target side, usually because they were manually deleted by users. These nodes are not automatically rebuilt.
+        self.target_absent = target_absent
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.applied is not None:
+            result['Applied'] = self.applied
+
+        if self.blocked is not None:
+            result['Blocked'] = self.blocked
+
+        if self.conflicts is not None:
+            result['Conflicts'] = self.conflicts
+
+        if self.delete_pending is not None:
+            result['DeletePending'] = self.delete_pending
+
+        if self.deleted is not None:
+            result['Deleted'] = self.deleted
+
+        if self.observed is not None:
+            result['Observed'] = self.observed
+
+        if self.retained is not None:
+            result['Retained'] = self.retained
+
+        if self.scan_complete is not None:
+            result['ScanComplete'] = self.scan_complete
+
+        if self.target_absent is not None:
+            result['TargetAbsent'] = self.target_absent
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Applied') is not None:
+            self.applied = m.get('Applied')
+
+        if m.get('Blocked') is not None:
+            self.blocked = m.get('Blocked')
+
+        if m.get('Conflicts') is not None:
+            self.conflicts = m.get('Conflicts')
+
+        if m.get('DeletePending') is not None:
+            self.delete_pending = m.get('DeletePending')
+
+        if m.get('Deleted') is not None:
+            self.deleted = m.get('Deleted')
+
+        if m.get('Observed') is not None:
+            self.observed = m.get('Observed')
+
+        if m.get('Retained') is not None:
+            self.retained = m.get('Retained')
+
+        if m.get('ScanComplete') is not None:
+            self.scan_complete = m.get('ScanComplete')
+
+        if m.get('TargetAbsent') is not None:
+            self.target_absent = m.get('TargetAbsent')
 
         return self
 

@@ -1102,13 +1102,21 @@ class Client(OpenApiClient):
         tmp_req.validate()
         request = main_models.CreateContextDatabaseSyncJobShrinkRequest()
         Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.custom_metadata_mapping):
+            request.custom_metadata_mapping_shrink = Utils.array_to_string_with_specified_style(tmp_req.custom_metadata_mapping, 'CustomMetadataMapping', 'json')
         if not DaraCore.is_null(tmp_req.filters):
             request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'Filters', 'json')
+        if not DaraCore.is_null(tmp_req.job_config):
+            request.job_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.job_config, 'JobConfig', 'json')
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.custom_metadata_mapping_shrink):
+            query['CustomMetadataMapping'] = request.custom_metadata_mapping_shrink
         if not DaraCore.is_null(request.filters_shrink):
             query['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.job_config_shrink):
+            query['JobConfig'] = request.job_config_shrink
         if not DaraCore.is_null(request.knowledge_base_id):
             query['KnowledgeBaseId'] = request.knowledge_base_id
         if not DaraCore.is_null(request.name):
@@ -1150,13 +1158,21 @@ class Client(OpenApiClient):
         tmp_req.validate()
         request = main_models.CreateContextDatabaseSyncJobShrinkRequest()
         Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.custom_metadata_mapping):
+            request.custom_metadata_mapping_shrink = Utils.array_to_string_with_specified_style(tmp_req.custom_metadata_mapping, 'CustomMetadataMapping', 'json')
         if not DaraCore.is_null(tmp_req.filters):
             request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'Filters', 'json')
+        if not DaraCore.is_null(tmp_req.job_config):
+            request.job_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.job_config, 'JobConfig', 'json')
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.custom_metadata_mapping_shrink):
+            query['CustomMetadataMapping'] = request.custom_metadata_mapping_shrink
         if not DaraCore.is_null(request.filters_shrink):
             query['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.job_config_shrink):
+            query['JobConfig'] = request.job_config_shrink
         if not DaraCore.is_null(request.knowledge_base_id):
             query['KnowledgeBaseId'] = request.knowledge_base_id
         if not DaraCore.is_null(request.name):
@@ -9237,6 +9253,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.enabled):
+            query['Enabled'] = request.enabled
         if not DaraCore.is_null(request.frequency):
             query['Frequency'] = request.frequency
         if not DaraCore.is_null(request.inspection_items):
@@ -9283,6 +9301,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.enabled):
+            query['Enabled'] = request.enabled
         if not DaraCore.is_null(request.frequency):
             query['Frequency'] = request.frequency
         if not DaraCore.is_null(request.inspection_items):
@@ -10818,15 +10838,23 @@ class Client(OpenApiClient):
         tmp_req.validate()
         request = main_models.UpdateContextDatabaseSyncJobShrinkRequest()
         Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.custom_metadata_mapping):
+            request.custom_metadata_mapping_shrink = Utils.array_to_string_with_specified_style(tmp_req.custom_metadata_mapping, 'CustomMetadataMapping', 'json')
         if not DaraCore.is_null(tmp_req.filters):
             request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'Filters', 'json')
+        if not DaraCore.is_null(tmp_req.job_config):
+            request.job_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.job_config, 'JobConfig', 'json')
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.custom_metadata_mapping_shrink):
+            query['CustomMetadataMapping'] = request.custom_metadata_mapping_shrink
         if not DaraCore.is_null(request.enabled):
             query['Enabled'] = request.enabled
         if not DaraCore.is_null(request.filters_shrink):
             query['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.job_config_shrink):
+            query['JobConfig'] = request.job_config_shrink
         if not DaraCore.is_null(request.job_id):
             query['JobId'] = request.job_id
         if not DaraCore.is_null(request.name):
@@ -10864,15 +10892,23 @@ class Client(OpenApiClient):
         tmp_req.validate()
         request = main_models.UpdateContextDatabaseSyncJobShrinkRequest()
         Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.custom_metadata_mapping):
+            request.custom_metadata_mapping_shrink = Utils.array_to_string_with_specified_style(tmp_req.custom_metadata_mapping, 'CustomMetadataMapping', 'json')
         if not DaraCore.is_null(tmp_req.filters):
             request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'Filters', 'json')
+        if not DaraCore.is_null(tmp_req.job_config):
+            request.job_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.job_config, 'JobConfig', 'json')
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.custom_metadata_mapping_shrink):
+            query['CustomMetadataMapping'] = request.custom_metadata_mapping_shrink
         if not DaraCore.is_null(request.enabled):
             query['Enabled'] = request.enabled
         if not DaraCore.is_null(request.filters_shrink):
             query['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.job_config_shrink):
+            query['JobConfig'] = request.job_config_shrink
         if not DaraCore.is_null(request.job_id):
             query['JobId'] = request.job_id
         if not DaraCore.is_null(request.name):

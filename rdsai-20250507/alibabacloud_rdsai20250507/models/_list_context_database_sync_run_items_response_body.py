@@ -152,8 +152,11 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
         ctxdb_document_id: str = None,
         decision: str = None,
         decision_category: str = None,
+        item_kind: str = None,
         link_hop: int = None,
         link_parent_provider_document_id: str = None,
+        node_item_key: str = None,
+        node_result: main_models.ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult = None,
         provider_document_id: str = None,
         reason: str = None,
         size_bytes: int = None,
@@ -161,6 +164,7 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
         source_record_id: str = None,
         title: str = None,
         updated_at: str = None,
+        write_state: str = None,
     ):
         # The document shard index.
         self.artifact_index = artifact_index
@@ -170,10 +174,16 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
         self.decision = decision
         # The aggregated display status of the current synchronization item. Known mappings include success, failure, processing, and skipped. Unknown Decision values are passed through as-is.
         self.decision_category = decision_category
-        # The number of link hops, which indicates how many levels of intra-document links the document has traversed from the user\"s selected scope to be brought into this synchronization. The value starts from 1, and the upper limit is determined by the link follow-up depth (linkDepth) in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user\"s selected scope (including subdocuments expanded along the folder) are not brought in by links, and null is returned.
+        # The item type. This field is returned only for source directory node items and is fixed to node. This field is not returned for document items.
+        self.item_kind = item_kind
+        # The number of link hops, which indicates how many levels of intra-document links the document has passed through from the user-selected scope to be brought into the current synchronization. The value starts from 1, and the upper limit is determined by the linkDepth parameter in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user-selected scope, including child documents expanded along the folder, are not brought in by links, and null is returned.
         self.link_hop = link_hop
-        # The document ID of the source parent document on the source side. This is the previous-hop document whose body contains the link that brought the current document into this synchronization. This field is returned together with LinkHop. For documents within the user\"s selected scope, null is returned.
+        # The document ID of the source parent document on the source side, which is the previous-hop document that contains the link in its body and brings this document into the current synchronization. This field is returned together with LinkHop. For documents within the user-selected scope, null is returned.
         self.link_parent_provider_document_id = link_parent_provider_document_id
+        # The stable identifier of the source node, which is the SHA-256 digest of the source node key. The identifier remains the same for the same source directory node across multiple runs.
+        self.node_item_key = node_item_key
+        # The synchronization result of the source node. This field is returned only when result fields are available. It is not returned in the pending state.
+        self.node_result = node_result
         # The source document ID.
         self.provider_document_id = provider_document_id
         # The processing reason or failure reason.
@@ -188,9 +198,12 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
         self.title = title
         # The update time.
         self.updated_at = updated_at
+        # The node write status. A value of pending indicates that the write operation on the destination side is not yet confirmed. A value of settled indicates that a conclusion has been reached in this run.
+        self.write_state = write_state
 
     def validate(self):
-        pass
+        if self.node_result:
+            self.node_result.validate()
 
     def to_map(self):
         result = dict()
@@ -209,11 +222,20 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
         if self.decision_category is not None:
             result['DecisionCategory'] = self.decision_category
 
+        if self.item_kind is not None:
+            result['ItemKind'] = self.item_kind
+
         if self.link_hop is not None:
             result['LinkHop'] = self.link_hop
 
         if self.link_parent_provider_document_id is not None:
             result['LinkParentProviderDocumentId'] = self.link_parent_provider_document_id
+
+        if self.node_item_key is not None:
+            result['NodeItemKey'] = self.node_item_key
+
+        if self.node_result is not None:
+            result['NodeResult'] = self.node_result.to_map()
 
         if self.provider_document_id is not None:
             result['ProviderDocumentId'] = self.provider_document_id
@@ -236,6 +258,9 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
         if self.updated_at is not None:
             result['UpdatedAt'] = self.updated_at
 
+        if self.write_state is not None:
+            result['WriteState'] = self.write_state
+
         return result
 
     def from_map(self, m: dict = None):
@@ -252,11 +277,21 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
         if m.get('DecisionCategory') is not None:
             self.decision_category = m.get('DecisionCategory')
 
+        if m.get('ItemKind') is not None:
+            self.item_kind = m.get('ItemKind')
+
         if m.get('LinkHop') is not None:
             self.link_hop = m.get('LinkHop')
 
         if m.get('LinkParentProviderDocumentId') is not None:
             self.link_parent_provider_document_id = m.get('LinkParentProviderDocumentId')
+
+        if m.get('NodeItemKey') is not None:
+            self.node_item_key = m.get('NodeItemKey')
+
+        if m.get('NodeResult') is not None:
+            temp_model = main_models.ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult()
+            self.node_result = temp_model.from_map(m.get('NodeResult'))
 
         if m.get('ProviderDocumentId') is not None:
             self.provider_document_id = m.get('ProviderDocumentId')
@@ -278,6 +313,64 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
 
         if m.get('UpdatedAt') is not None:
             self.updated_at = m.get('UpdatedAt')
+
+        if m.get('WriteState') is not None:
+            self.write_state = m.get('WriteState')
+
+        return self
+
+class ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult(DaraModel):
+    def __init__(
+        self,
+        display_name_conflict: bool = None,
+        parent_conflict: bool = None,
+        target_node_id: str = None,
+        target_node_type: str = None,
+    ):
+        # Indicates whether the destination node name is inconsistent with the source and is retained. A value of true indicates that the user has modified the name and this run does not overwrite it.
+        self.display_name_conflict = display_name_conflict
+        # Indicates whether the destination node location is inconsistent with the source and is retained. A value of true indicates that the user has moved the parent directory of the node and this run does not overwrite it.
+        self.parent_conflict = parent_conflict
+        # The ID of the corresponding node, such as a folder or document, in the destination knowledge base.
+        self.target_node_id = target_node_id
+        # The destination node type. A value of FOLDER indicates a folder, and FILE indicates a document. This field is returned only when the write operation on the destination side is confirmed.
+        self.target_node_type = target_node_type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.display_name_conflict is not None:
+            result['DisplayNameConflict'] = self.display_name_conflict
+
+        if self.parent_conflict is not None:
+            result['ParentConflict'] = self.parent_conflict
+
+        if self.target_node_id is not None:
+            result['TargetNodeId'] = self.target_node_id
+
+        if self.target_node_type is not None:
+            result['TargetNodeType'] = self.target_node_type
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('DisplayNameConflict') is not None:
+            self.display_name_conflict = m.get('DisplayNameConflict')
+
+        if m.get('ParentConflict') is not None:
+            self.parent_conflict = m.get('ParentConflict')
+
+        if m.get('TargetNodeId') is not None:
+            self.target_node_id = m.get('TargetNodeId')
+
+        if m.get('TargetNodeType') is not None:
+            self.target_node_type = m.get('TargetNodeType')
 
         return self
 

@@ -88,35 +88,44 @@ class GetContextDatabaseSyncJobResponseBodyData(DaraModel):
         auto_pause_reason: str = None,
         auto_paused: bool = None,
         config_version: int = None,
+        custom_metadata_mapping: str = None,
         enabled: bool = None,
         filters: main_models.GetContextDatabaseSyncJobResponseBodyDataFilters = None,
         id: str = None,
+        job_config: main_models.GetContextDatabaseSyncJobResponseBodyDataJobConfig = None,
         knowledge_base_id: str = None,
+        metadata_mapping: str = None,
         name: str = None,
         next_run_at: str = None,
         schedule_type: str = None,
         source_id: str = None,
         target_id: str = None,
     ):
-        # The reason for the automatic pause.
+        # The reason for automatic pause.
         self.auto_pause_reason = auto_pause_reason
-        # Indicates whether the job is automatically paused.
+        # Indicates whether the task is automatically paused.
         self.auto_paused = auto_paused
         # The configuration version number.
         self.config_version = config_version
-        # Indicates whether the job is enabled.
+        # The custom metadata mapping part of the task. It is a JSON string where the keys are metadata field names. This field is not returned if it is not configured.
+        self.custom_metadata_mapping = custom_metadata_mapping
+        # Indicates whether the task is enabled.
         self.enabled = enabled
         # The filter conditions.
         self.filters = filters
         # The job ID, which is a system-generated UUID.
         self.id = id
+        # The currently effective configuration of the task, which currently only includes nodeSync.
+        self.job_config = job_config
         # The target knowledge base ID.
         self.knowledge_base_id = knowledge_base_id
+        # The complete metadata mapping that finally takes effect for the task, which is the result of merging the source default mapping and the custom mapping. It is a JSON string where the keys are metadata field names.
+        self.metadata_mapping = metadata_mapping
         # The name.
         self.name = name
-        # The next execution time.
+        # The next run time.
         self.next_run_at = next_run_at
-        # The schedule type. Valid values: interval and daily-times.
+        # The schedule type. Valid values: interval, daily-times.
         self.schedule_type = schedule_type
         # The data source ID, which is a system-generated UUID.
         self.source_id = source_id
@@ -126,6 +135,8 @@ class GetContextDatabaseSyncJobResponseBodyData(DaraModel):
     def validate(self):
         if self.filters:
             self.filters.validate()
+        if self.job_config:
+            self.job_config.validate()
 
     def to_map(self):
         result = dict()
@@ -141,6 +152,9 @@ class GetContextDatabaseSyncJobResponseBodyData(DaraModel):
         if self.config_version is not None:
             result['ConfigVersion'] = self.config_version
 
+        if self.custom_metadata_mapping is not None:
+            result['CustomMetadataMapping'] = self.custom_metadata_mapping
+
         if self.enabled is not None:
             result['Enabled'] = self.enabled
 
@@ -150,8 +164,14 @@ class GetContextDatabaseSyncJobResponseBodyData(DaraModel):
         if self.id is not None:
             result['Id'] = self.id
 
+        if self.job_config is not None:
+            result['JobConfig'] = self.job_config.to_map()
+
         if self.knowledge_base_id is not None:
             result['KnowledgeBaseId'] = self.knowledge_base_id
+
+        if self.metadata_mapping is not None:
+            result['MetadataMapping'] = self.metadata_mapping
 
         if self.name is not None:
             result['Name'] = self.name
@@ -181,6 +201,9 @@ class GetContextDatabaseSyncJobResponseBodyData(DaraModel):
         if m.get('ConfigVersion') is not None:
             self.config_version = m.get('ConfigVersion')
 
+        if m.get('CustomMetadataMapping') is not None:
+            self.custom_metadata_mapping = m.get('CustomMetadataMapping')
+
         if m.get('Enabled') is not None:
             self.enabled = m.get('Enabled')
 
@@ -191,8 +214,15 @@ class GetContextDatabaseSyncJobResponseBodyData(DaraModel):
         if m.get('Id') is not None:
             self.id = m.get('Id')
 
+        if m.get('JobConfig') is not None:
+            temp_model = main_models.GetContextDatabaseSyncJobResponseBodyDataJobConfig()
+            self.job_config = temp_model.from_map(m.get('JobConfig'))
+
         if m.get('KnowledgeBaseId') is not None:
             self.knowledge_base_id = m.get('KnowledgeBaseId')
+
+        if m.get('MetadataMapping') is not None:
+            self.metadata_mapping = m.get('MetadataMapping')
 
         if m.get('Name') is not None:
             self.name = m.get('Name')
@@ -208,6 +238,88 @@ class GetContextDatabaseSyncJobResponseBodyData(DaraModel):
 
         if m.get('TargetId') is not None:
             self.target_id = m.get('TargetId')
+
+        return self
+
+class GetContextDatabaseSyncJobResponseBodyDataJobConfig(DaraModel):
+    def __init__(
+        self,
+        node_sync: main_models.GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync = None,
+    ):
+        # The source directory node synchronization configuration.
+        self.node_sync = node_sync
+
+    def validate(self):
+        if self.node_sync:
+            self.node_sync.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.node_sync is not None:
+            result['NodeSync'] = self.node_sync.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('NodeSync') is not None:
+            temp_model = main_models.GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync()
+            self.node_sync = temp_model.from_map(m.get('NodeSync'))
+
+        return self
+
+class GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync(DaraModel):
+    def __init__(
+        self,
+        source_deletion: str = None,
+        structure_conflict: str = None,
+        structure_mode: str = None,
+    ):
+        # The source deletion policy. Valid values:
+        # - keep: Retains the content on the target side after the source node is deleted.
+        # - delete-confirmed: Synchronously deletes the corresponding content on the target side after confirming that the source is deleted.
+        self.source_deletion = source_deletion
+        # The structure conflict policy on the target side. Valid values:
+        # - preserve-user: Retains the node names or locations modified by users on the target side without overwriting them with source values.
+        # - source-wins: Overwrites target values with source values.
+        self.structure_conflict = structure_conflict
+        # The directory structure mode. Valid values:
+        # - flat: Does not retain the source directory hierarchy and writes documents directly to the target knowledge base.
+        # - source-tree: Creates a folder hierarchy in the target knowledge base based on the source directory structure.
+        self.structure_mode = structure_mode
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.source_deletion is not None:
+            result['SourceDeletion'] = self.source_deletion
+
+        if self.structure_conflict is not None:
+            result['StructureConflict'] = self.structure_conflict
+
+        if self.structure_mode is not None:
+            result['StructureMode'] = self.structure_mode
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('SourceDeletion') is not None:
+            self.source_deletion = m.get('SourceDeletion')
+
+        if m.get('StructureConflict') is not None:
+            self.structure_conflict = m.get('StructureConflict')
+
+        if m.get('StructureMode') is not None:
+            self.structure_mode = m.get('StructureMode')
 
         return self
 
