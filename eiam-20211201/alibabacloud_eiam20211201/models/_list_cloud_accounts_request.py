@@ -18,9 +18,9 @@ class ListCloudAccountsRequest(DaraModel):
         next_token: str = None,
         privilege_status: str = None,
     ):
-        # The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+        # The health status of the cloud account.
         self.cloud_account_health = cloud_account_health
-        # The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+        # The prefix of the cloud account name.
         self.cloud_account_name_starts_with = cloud_account_name_starts_with
         # The filter conditions.
         self.filter = filter
@@ -29,13 +29,16 @@ class ListCloudAccountsRequest(DaraModel):
         # This parameter is required.
         self.instance_id = instance_id
         # The maximum number of entries per page.
+        # 
         # - If this parameter is not specified, the default value is 20.
+        # 
         # - The maximum value is 100.
         self.max_results = max_results
         # The token that specifies the starting position of the next page.
-        # - If this parameter is not specified, the query starts from the first page by default.
+        # 
+        # - If this parameter is not specified, the query starts from the first page.
         self.next_token = next_token
-        # The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+        # The privilege status.
         self.privilege_status = privilege_status
 
     def validate(self):
@@ -109,11 +112,12 @@ class ListCloudAccountsRequestFilter(DaraModel):
         value: List[str] = None,
     ):
         # The name of the filter field. Valid values:
+        # 
         # - CloudAccountId: the ID of the cloud account.
         # - CloudAccountExternalId: the external unique identifier of the cloud account.
         # - CloudAccountVendorType: the type of the cloud account.
         self.name = name
-        # The list of values for the filter field.
+        # The values of the filter field.
         self.value = value
 
     def validate(self):

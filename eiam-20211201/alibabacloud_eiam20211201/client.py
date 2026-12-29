@@ -2741,6 +2741,8 @@ class Client(OpenApiClient):
             query['Description'] = request.description
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.permission_entity_type):
+            query['PermissionEntityType'] = request.permission_entity_type
         if not DaraCore.is_null(request.role_max_session_duration_seconds):
             query['RoleMaxSessionDurationSeconds'] = request.role_max_session_duration_seconds
         if not DaraCore.is_null(request.sts_token_default_duration_seconds):
@@ -2791,6 +2793,8 @@ class Client(OpenApiClient):
             query['Description'] = request.description
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.permission_entity_type):
+            query['PermissionEntityType'] = request.permission_entity_type
         if not DaraCore.is_null(request.role_max_session_duration_seconds):
             query['RoleMaxSessionDurationSeconds'] = request.role_max_session_duration_seconds
         if not DaraCore.is_null(request.sts_token_default_duration_seconds):
@@ -18461,6 +18465,8 @@ class Client(OpenApiClient):
             query['CloudAccountId'] = request.cloud_account_id
         if not DaraCore.is_null(request.cloud_account_resource_entity_type):
             query['CloudAccountResourceEntityType'] = request.cloud_account_resource_entity_type
+        if not DaraCore.is_null(request.cloud_account_resource_ids):
+            query['CloudAccountResourceIds'] = request.cloud_account_resource_ids
         if not DaraCore.is_null(request.cloud_account_resource_name_contains):
             query['CloudAccountResourceNameContains'] = request.cloud_account_resource_name_contains
         if not DaraCore.is_null(request.cloud_account_resource_name_prefix):
@@ -18501,6 +18507,8 @@ class Client(OpenApiClient):
             query['CloudAccountId'] = request.cloud_account_id
         if not DaraCore.is_null(request.cloud_account_resource_entity_type):
             query['CloudAccountResourceEntityType'] = request.cloud_account_resource_entity_type
+        if not DaraCore.is_null(request.cloud_account_resource_ids):
+            query['CloudAccountResourceIds'] = request.cloud_account_resource_ids
         if not DaraCore.is_null(request.cloud_account_resource_name_contains):
             query['CloudAccountResourceNameContains'] = request.cloud_account_resource_name_contains
         if not DaraCore.is_null(request.cloud_account_resource_name_prefix):

@@ -23,9 +23,9 @@ class ListCloudAccountRolesRequest(DaraModel):
         # 
         # This parameter is required.
         self.cloud_account_id = cloud_account_id
-        # The health status of the cloud role. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+        # The health status of the cloud account role.
         self.cloud_account_role_health = cloud_account_role_health
-        # The prefix of the cloud role name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+        # The prefix of the cloud account role name.
         self.cloud_account_role_name_starts_with = cloud_account_role_name_starts_with
         # The filter conditions.
         self.filter = filter
@@ -33,17 +33,17 @@ class ListCloudAccountRolesRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The maximum number of entries to return per page.
+        # The maximum number of entries per page.
         # 
-        # - If you do not specify this parameter, the default value is 20.
+        # - Default value: 20.
         # 
-        # - The maximum value is 100.
+        # - Maximum value: 100.
         self.max_results = max_results
-        # The token that specifies the starting position of the next page.
+        # The token used to mark the starting position of the next page.
         # 
         # - If you do not specify this parameter, the query starts from the first page by default.
         self.next_token = next_token
-        # The status of the cloud role. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+        # The status of the cloud account role.
         self.status = status
 
     def validate(self):
@@ -123,10 +123,10 @@ class ListCloudAccountRolesRequestFilter(DaraModel):
         value: List[str] = None,
     ):
         # The name of the filter field. Valid values:
-        # - CloudAccountRoleId: the cloud role ID.
-        # - CloudAccountRoleName: the cloud role name.
-        # - CloudAccountRoleExternalId: the business identifier of the cloud role.
-        # - CloudAccountRoleUsageType: the usage type of the cloud role.
+        # - CloudAccountRoleId: the cloud account role ID.
+        # - CloudAccountRoleName: the cloud account role name.
+        # - CloudAccountRoleExternalId: the business identifier of the cloud account role.
+        # - CloudAccountRoleUsageType: the usage type of the cloud account role.
         self.name = name
         # The list of filter field values.
         self.value = value

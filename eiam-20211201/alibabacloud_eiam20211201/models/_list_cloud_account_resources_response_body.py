@@ -18,13 +18,13 @@ class ListCloudAccountResourcesResponseBody(DaraModel):
     ):
         # The list of cloud account resources.
         self.cloud_account_resources = cloud_account_resources
-        # The maximum number of entries per page for paging in a paged query.
+        # The maximum number of entries returned per page in a paging query.
         self.max_results = max_results
-        # The pagination token returned in the current call. You can use this token for the next paginated query.
+        # The pagination token returned in the current call. You can use this token to query the next page.
         self.next_token = next_token
         # The ID of the request.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -82,6 +82,7 @@ class ListCloudAccountResourcesResponseBody(DaraModel):
 class ListCloudAccountResourcesResponseBodyCloudAccountResources(DaraModel):
     def __init__(
         self,
+        access_key_status: str = None,
         cloud_account_id: str = None,
         cloud_account_resource_entity_id: str = None,
         cloud_account_resource_entity_type: str = None,
@@ -92,9 +93,14 @@ class ListCloudAccountResourcesResponseBodyCloudAccountResources(DaraModel):
         description: str = None,
         update_time: int = None,
     ):
+        # Returned only for RAM users. Valid values:
+        # - active: At least one AccessKey is enabled.
+        # - inactive: No AccessKey is enabled, or no AccessKey exists.
+        # - unknown: The status cannot be confirmed.
+        self.access_key_status = access_key_status
         # The ID of the cloud account to which the resource belongs.
         self.cloud_account_id = cloud_account_id
-        # The identifier of the resource entity, which is a unique remote identifier.
+        # The unique identifier of the resource entity on the remote end.
         self.cloud_account_resource_entity_id = cloud_account_resource_entity_id
         # The resource entity type. Valid values: ram_role.
         self.cloud_account_resource_entity_type = cloud_account_resource_entity_type
@@ -120,6 +126,9 @@ class ListCloudAccountResourcesResponseBodyCloudAccountResources(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.access_key_status is not None:
+            result['AccessKeyStatus'] = self.access_key_status
+
         if self.cloud_account_id is not None:
             result['CloudAccountId'] = self.cloud_account_id
 
@@ -151,6 +160,9 @@ class ListCloudAccountResourcesResponseBodyCloudAccountResources(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AccessKeyStatus') is not None:
+            self.access_key_status = m.get('AccessKeyStatus')
+
         if m.get('CloudAccountId') is not None:
             self.cloud_account_id = m.get('CloudAccountId')
 
@@ -191,17 +203,17 @@ class ListCloudAccountResourcesResponseBodyCloudAccountResourcesCloudAccountReso
         ram_policy_document: str = None,
         ram_policy_type: str = None,
     ):
-        # The JSON document of the Tencent Cloud CAM policy. This is returned only for Tencent Cloud accounts.
+        # The JSON string of the Tencent Cloud CAM policy document. Returned only for Tencent Cloud accounts.
         self.cam_policy_document = cam_policy_document
-        # The type of the Tencent Cloud CAM policy. Valid values: qcs and local. This is returned only for Tencent Cloud accounts.
+        # The type of the Tencent Cloud CAM policy. Valid values: qcs, local. Returned only for Tencent Cloud accounts.
         self.cam_policy_type = cam_policy_type
-        # The JSON document of the AWS IAM policy. This is returned only for AWS cloud accounts.
+        # The JSON string of the AWS IAM policy document. Returned only for AWS cloud accounts.
         self.iam_policy_document = iam_policy_document
-        # The type of the AWS IAM policy. Valid values: aws and local. This is returned only for AWS cloud accounts.
+        # The type of the AWS IAM policy. Valid values: aws, local. Returned only for AWS cloud accounts.
         self.iam_policy_type = iam_policy_type
-        # The JSON document of the RAM policy. This is returned only by the Get API operation.
+        # The JSON string of the RAM policy document. This is returned only by the Get operation.
         self.ram_policy_document = ram_policy_document
-        # The type of the RAM policy. Valid values: system and custom.
+        # The type of the RAM policy. Valid values: system, custom.
         self.ram_policy_type = ram_policy_type
 
     def validate(self):

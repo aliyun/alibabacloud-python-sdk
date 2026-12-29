@@ -72,13 +72,13 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate(DaraModel):
         sts_token_default_duration_seconds: int = None,
         update_time: int = None,
     ):
-        # Specifies whether users are allowed to apply for the permission template.
+        # Specifies whether users are allowed to apply.
         self.allow_request = allow_request
         # The applicable scope of the permission template.
         self.applicable_scope = applicable_scope
-        # The approval exemption status for the template. Valid values: enabled and disabled. Default value: disabled.
+        # The approval exemption status of the template. Valid values: enabled and disabled. Default value: disabled.
         self.approval_exempt_status = approval_exempt_status
-        # The ID of the cloud account.
+        # The ID of the cloud account to which the template belongs.
         self.cloud_account_id = cloud_account_id
         # The creator information of the permission template.
         self.cloud_permission_template_creator = cloud_permission_template_creator
@@ -115,11 +115,11 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate(DaraModel):
         self.permission_entity_id = permission_entity_id
         # The type of the permission entity. Valid value: cloud_account_role.
         self.permission_entity_type = permission_entity_type
-        # The maximum session duration of the role, in seconds. For human users, it specifies the upper limit for the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit for the STS role session duration. This parameter may not be returned if it is not configured.
+        # The maximum session duration of the role, in seconds. For human users, it specifies the upper limit of the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit of the STS role session duration. This parameter may not be returned if it is not configured.
         self.role_max_session_duration_seconds = role_max_session_duration_seconds
         # The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
         self.status = status
-        # The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+        # The default validity period of the STS token for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. This parameter may not be returned if it is not configured.
         self.sts_token_default_duration_seconds = sts_token_default_duration_seconds
         # The last update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
@@ -285,9 +285,9 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissi
         error_message: str = None,
         result: str = None,
     ):
-        # The error code returned when the initialization fails.
+        # The error code returned when initialization fails.
         self.error_code = error_code
-        # The error message returned when the initialization fails.
+        # The error message returned when initialization fails.
         self.error_message = error_message
         # The initialization result. Valid values: success and failed.
         self.result = result
@@ -335,9 +335,7 @@ class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissi
         self.creator_id = creator_id
         # The name of the creator.
         self.creator_name = creator_name
-        # The type of the creator. Valid values:
-        # - idaas_admin: Created by an administrator.
-        # - idaas_user: Created by a user.
+        # The type of the creator. Valid values: idaas_admin and idaas_user.
         self.creator_type = creator_type
 
     def validate(self):

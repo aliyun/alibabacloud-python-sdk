@@ -1,3 +1,14 @@
+2026-12-29 Version: 3.2.8
+- Update API CreateCloudPermissionTemplate: add request parameters PermissionEntityType.
+- Update API GetCloudAccount: add response parameters Body.CloudAccount.UserSsoError.
+- Update API GetCloudAccount: add response parameters Body.CloudAccount.UserSsoStatus.
+- Update API GetCloudAccountResource: add response parameters Body.CloudAccountResource.AccessKeyStatus.
+- Update API ListCloudAccountResources: add request parameters CloudAccountResourceIds.
+- Update API ListCloudAccountResources: add response parameters Body.CloudAccountResources.$.AccessKeyStatus.
+- Update API ListCloudAccounts: add response parameters Body.CloudAccounts.$.UserSsoError.
+- Update API ListCloudAccounts: add response parameters Body.CloudAccounts.$.UserSsoStatus.
+
+
 2026-12-28 Version: 3.2.7
 - Update API UnbindTotpAuthenticator: add request parameters TotpAuthenticatorId.
 

@@ -18,13 +18,13 @@ class ListCloudAccountsResponseBody(DaraModel):
     ):
         # The list of cloud accounts.
         self.cloud_accounts = cloud_accounts
-        # The number of entries per page in paging.
+        # The number of entries to return per page during paging in a paged query.
         self.max_results = max_results
-        # The token returned for the next query.
+        # The pagination token returned by the current request.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries.
+        # The total number of items.
         self.total_count = total_count
 
     def validate(self):
@@ -98,59 +98,68 @@ class ListCloudAccountsResponseBodyCloudAccounts(DaraModel):
         privilege_hosting_state: str = None,
         privilege_status: str = None,
         update_time: int = None,
+        user_sso_error: main_models.ListCloudAccountsResponseBodyCloudAccountsUserSsoError = None,
+        user_sso_status: str = None,
     ):
         # The external unique identifier of the cloud account.
         self.cloud_account_external_id = cloud_account_external_id
         # The health status of the cloud account. Valid values:
-        # - healthy: healthy
-        # - unhealthy: unhealthy
-        # - unknown: unknown
+        # - healthy: Healthy
+        # - unhealthy: Unhealthy
+        # - unknown: Unknown
         self.cloud_account_health = cloud_account_health
         # The health check result of the cloud account.
         self.cloud_account_health_check_result = cloud_account_health_check_result
-        # The ID of the cloud account.
+        # The cloud account ID.
         self.cloud_account_id = cloud_account_id
-        # The name of the cloud account.
+        # The cloud account name.
         self.cloud_account_name = cloud_account_name
-        # The name of the identity provider.
+        # The identity provider name.
         self.cloud_account_provider_name = cloud_account_provider_name
-        # The site of the cloud account. Valid values:
-        # - china_mainland: the Chinese mainland
-        # - global: global
+        # The cloud account site. Valid values:
+        # - china_mainland: The Chinese mainland
+        # - global: Global
         self.cloud_account_site = cloud_account_site
-        # The type of the cloud account. Valid values:
-        # - alibaba_cloud: Alibaba Cloud.
+        # The cloud account type. Valid values:
+        # 
+        # - alibaba_cloud: Alibaba Cloud
         self.cloud_account_vendor_type = cloud_account_vendor_type
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The description of the cloud account.
+        # The cloud account description.
         self.description = description
         # The instance ID.
         self.instance_id = instance_id
-        # The list of IDs of the associated privilege applications.
+        # The list of associated privilege application IDs.
         self.privilege_application_ids = privilege_application_ids
         # The cause of the privilege hosting or removal failure.
         self.privilege_hosting_error = privilege_hosting_error
-        # The hosting status of the cloud account. Default value: hosting_unmanaged. Valid values:
+        # The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:
         # - hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.
-        # - hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before it enters the final state.
-        # - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the relevant permission templates and hosting bindings have taken effect.
+        # - hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete before entering the final state.
+        # - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.
         # - hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.
-        # - hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before it enters the final state.
-        # - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate removal again.
+        # - hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete before entering the final state.
+        # - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.
         self.privilege_hosting_state = privilege_hosting_state
-        # The status of the privilege switch. Valid values:
-        # - enabled: Enabled. The resource is in effect and can be used normally.
-        # - disabled: Disabled. The resource is deactivated and no longer takes effect. You can re-enable it to restore the resource.
+        # The privilege switch status. Valid values:
+        # - enabled: Enabled. The resource is in the active state and can be used normally.
+        # - disabled: Disabled. The resource is in the stopped state and no longer takes effect. You can re-enable it to restore the resource.
         self.privilege_status = privilege_status
         # The last update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
+        # The user SSO operation error.
+        self.user_sso_error = user_sso_error
+        # The user SSO accessed state.
+        self.user_sso_status = user_sso_status
 
     def validate(self):
         if self.cloud_account_health_check_result:
             self.cloud_account_health_check_result.validate()
         if self.privilege_hosting_error:
             self.privilege_hosting_error.validate()
+        if self.user_sso_error:
+            self.user_sso_error.validate()
 
     def to_map(self):
         result = dict()
@@ -204,6 +213,12 @@ class ListCloudAccountsResponseBodyCloudAccounts(DaraModel):
 
         if self.update_time is not None:
             result['UpdateTime'] = self.update_time
+
+        if self.user_sso_error is not None:
+            result['UserSsoError'] = self.user_sso_error.to_map()
+
+        if self.user_sso_status is not None:
+            result['UserSsoStatus'] = self.user_sso_status
 
         return result
 
@@ -259,6 +274,50 @@ class ListCloudAccountsResponseBodyCloudAccounts(DaraModel):
         if m.get('UpdateTime') is not None:
             self.update_time = m.get('UpdateTime')
 
+        if m.get('UserSsoError') is not None:
+            temp_model = main_models.ListCloudAccountsResponseBodyCloudAccountsUserSsoError()
+            self.user_sso_error = temp_model.from_map(m.get('UserSsoError'))
+
+        if m.get('UserSsoStatus') is not None:
+            self.user_sso_status = m.get('UserSsoStatus')
+
+        return self
+
+class ListCloudAccountsResponseBodyCloudAccountsUserSsoError(DaraModel):
+    def __init__(
+        self,
+        code: str = None,
+        message: str = None,
+    ):
+        # The error code.
+        self.code = code
+        # The error reason.
+        self.message = message
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.code is not None:
+            result['Code'] = self.code
+
+        if self.message is not None:
+            result['Message'] = self.message
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Code') is not None:
+            self.code = m.get('Code')
+
+        if m.get('Message') is not None:
+            self.message = m.get('Message')
+
         return self
 
 class ListCloudAccountsResponseBodyCloudAccountsPrivilegeHostingError(DaraModel):
@@ -269,7 +328,7 @@ class ListCloudAccountsResponseBodyCloudAccountsPrivilegeHostingError(DaraModel)
     ):
         # The error code of the failure.
         self.error_code = error_code
-        # The error message of the failure.
+        # The failure message.
         self.error_message = error_message
 
     def validate(self):
@@ -305,13 +364,13 @@ class ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResult(Da
         last_check_time: int = None,
         result: str = None,
     ):
-        # The error cause. This field is returned only when the health check status is unhealthy.
+        # The error reason. This field returns a value when the health check status is unhealthy.
         self.error_reason = error_reason
-        # The time of the last health check. The value is a UNIX timestamp in milliseconds.
+        # The last check time. The value is a UNIX timestamp in milliseconds.
         self.last_check_time = last_check_time
         # The health check result of the cloud account. Valid values:
-        # - success: success
-        # - failed: failed
+        # - success: Success
+        # - failed: Failure
         self.result = result
 
     def validate(self):

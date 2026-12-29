@@ -67,13 +67,15 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
         privilege_hosting_state: str = None,
         privilege_status: str = None,
         update_time: int = None,
+        user_sso_error: main_models.GetCloudAccountResponseBodyCloudAccountUserSsoError = None,
+        user_sso_status: str = None,
     ):
         # The external unique identifier of the cloud account.
         self.cloud_account_external_id = cloud_account_external_id
         # The health status of the cloud account. Valid values:
-        # - healthy: Healthy.
-        # - unhealthy: Unhealthy.
-        # - unknown: Unknown.
+        # - healthy: Healthy
+        # - unhealthy: Unhealthy
+        # - unknown: Unknown
         self.cloud_account_health = cloud_account_health
         # The health check result of the cloud account.
         self.cloud_account_health_check_result = cloud_account_health_check_result
@@ -88,16 +90,16 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
         # The identity provider name.
         self.cloud_account_provider_name = cloud_account_provider_name
         # The cloud account site. Valid values:
-        # - china_mainland: The Chinese mainland.
-        # - global: Global.
+        # - china_mainland: The Chinese mainland
+        # - global: Global
         self.cloud_account_site = cloud_account_site
         # The cloud account type. Valid values:
         # 
-        # - alibaba_cloud: Alibaba Cloud.
+        # - alibaba_cloud: Alibaba Cloud
         self.cloud_account_vendor_type = cloud_account_vendor_type
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The description of the cloud account.
+        # The cloud account description.
         self.description = description
         # The instance ID.
         self.instance_id = instance_id
@@ -107,18 +109,22 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
         self.privilege_hosting_error = privilege_hosting_error
         # The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:
         # - hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.
-        # - hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.
+        # - hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete to enter the final state.
         # - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.
         # - hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.
-        # - hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.
-        # - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.
+        # - hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete to enter the final state.
+        # - hosting_remove_failed: Removal failed. The process to remove hosting encounters an exception. You can view the cause of the failure and initiate removal again.
         self.privilege_hosting_state = privilege_hosting_state
         # The privilege switch status. Valid values:
-        # - enabled: Enabled. The resource is in the effective state and can be used normally.
-        # - disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.
+        # - enabled: Enabled. The resource is in an active state and can be used normally.
+        # - disabled: Disabled. The resource is in a stopped state and no longer takes effect. You can re-enable it to restore the resource.
         self.privilege_status = privilege_status
         # The last update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
+        # The user SSO operation error.
+        self.user_sso_error = user_sso_error
+        # The user SSO accessed state. Valid values: init (Not prepared), preparing (Preparing), prepared (Prepared), prepare_failed (Preparation failed), enabling (Enabling), enabled (Enabled), enable_failed (Enabling failed), disabled (Disabled), rolling_back (In backoff), and rollback_failed (Backoff failed). Call GetCloudAccount to query the asynchronous result.
+        self.user_sso_status = user_sso_status
 
     def validate(self):
         if self.cloud_account_health_check_result:
@@ -129,6 +135,8 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
             self.cloud_account_provider_config.validate()
         if self.privilege_hosting_error:
             self.privilege_hosting_error.validate()
+        if self.user_sso_error:
+            self.user_sso_error.validate()
 
     def to_map(self):
         result = dict()
@@ -188,6 +196,12 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
 
         if self.update_time is not None:
             result['UpdateTime'] = self.update_time
+
+        if self.user_sso_error is not None:
+            result['UserSsoError'] = self.user_sso_error.to_map()
+
+        if self.user_sso_status is not None:
+            result['UserSsoStatus'] = self.user_sso_status
 
         return result
 
@@ -250,6 +264,50 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
 
         if m.get('UpdateTime') is not None:
             self.update_time = m.get('UpdateTime')
+
+        if m.get('UserSsoError') is not None:
+            temp_model = main_models.GetCloudAccountResponseBodyCloudAccountUserSsoError()
+            self.user_sso_error = temp_model.from_map(m.get('UserSsoError'))
+
+        if m.get('UserSsoStatus') is not None:
+            self.user_sso_status = m.get('UserSsoStatus')
+
+        return self
+
+class GetCloudAccountResponseBodyCloudAccountUserSsoError(DaraModel):
+    def __init__(
+        self,
+        code: str = None,
+        message: str = None,
+    ):
+        # The error code.
+        self.code = code
+        # The error cause.
+        self.message = message
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.code is not None:
+            result['Code'] = self.code
+
+        if self.message is not None:
+            result['Message'] = self.message
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Code') is not None:
+            self.code = m.get('Code')
+
+        if m.get('Message') is not None:
+            self.message = m.get('Message')
 
         return self
 
@@ -380,14 +438,14 @@ class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult(DaraM
         last_check_time: int = None,
         result: str = None,
     ):
-        # The error cause. This field returns a value when the health check status is unhealthy.
+        # The error reason. This field returns a value when the health check status is unhealthy.
         self.error_reason = error_reason
         # The last check time. The value is a UNIX timestamp in milliseconds.
         self.last_check_time = last_check_time
         # The health check result of the cloud account. Valid values:
         # 
-        # - success: Succeeded.
-        # - failed: Failed.
+        # - success: Success
+        # - failed: Failed
         self.result = result
 
     def validate(self):

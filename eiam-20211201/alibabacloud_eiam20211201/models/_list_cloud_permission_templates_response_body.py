@@ -20,7 +20,7 @@ class ListCloudPermissionTemplatesResponseBody(DaraModel):
         self.cloud_permission_templates = cloud_permission_templates
         # The maximum number of entries per page in a paged query.
         self.max_results = max_results
-        # The pagination token returned by the current call for the next paged query.
+        # The pagination token returned by the current call. Use this token to retrieve the next page.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -105,13 +105,13 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
         sts_token_default_duration_seconds: int = None,
         update_time: int = None,
     ):
-        # Specifies whether users are allowed to apply for the template.
+        # Specifies whether users are allowed to apply for the permission template.
         self.allow_request = allow_request
         # The applicable scope of the permission template.
         self.applicable_scope = applicable_scope
-        # The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
+        # Specifies whether the template is exempt from approval.
         self.approval_exempt_status = approval_exempt_status
-        # The ID of the associated cloud account.
+        # The ID of the cloud account to which the template belongs.
         self.cloud_account_id = cloud_account_id
         # The creator information of the permission template.
         self.cloud_permission_template_creator = cloud_permission_template_creator
@@ -121,7 +121,7 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
         self.cloud_permission_template_init_result = cloud_permission_template_init_result
         # The name of the permission template.
         self.cloud_permission_template_name = cloud_permission_template_name
-        # The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.
+        # The ID of the application that owns the exclusive template. This parameter is empty for shared templates.
         self.cloud_permission_template_owner_id = cloud_permission_template_owner_id
         # The owner type of the exclusive template. Valid values: application (M2M applications) and user (human users). This parameter is empty for shared templates.
         self.cloud_permission_template_owner_type = cloud_permission_template_owner_type
@@ -139,13 +139,13 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
         self.permission_entity_external_id = permission_entity_external_id
         # The ID of the associated CloudAccountRole.
         self.permission_entity_id = permission_entity_id
-        # The type of the permission entity. Fixed value: cloud_account_role.
+        # The type of the permission entity. Valid value: cloud_account_role.
         self.permission_entity_type = permission_entity_type
-        # The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.
+        # The maximum session duration of the role.
         self.role_max_session_duration_seconds = role_max_session_duration_seconds
         # The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
         self.status = status
-        # The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+        # The default validity duration of the Security Token Service (STS) token for applications.
         self.sts_token_default_duration_seconds = sts_token_default_duration_seconds
         # The last update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
@@ -311,9 +311,9 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermi
         error_message: str = None,
         result: str = None,
     ):
-        # The error code returned when initialization fails.
+        # The error code returned when the initialization fails.
         self.error_code = error_code
-        # The error message returned when initialization fails.
+        # The error message returned when the initialization fails.
         self.error_message = error_message
         # The initialization result. Valid values: success and failed.
         self.result = result
@@ -404,13 +404,13 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicable
         scope_type: str = None,
         user_ids: List[str] = None,
     ):
-        # The list of specified group IDs. This parameter has a value when ScopeType is set to custom.
+        # The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.
         self.group_ids = group_ids
-        # The list of specified organizational unit IDs. This parameter has a value when ScopeType is set to custom.
+        # The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.
         self.organizational_unit_ids = organizational_unit_ids
         # The type of the applicable scope. Valid values: global and custom.
         self.scope_type = scope_type
-        # The list of specified user IDs. This parameter has a value when ScopeType is set to custom.
+        # The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.
         self.user_ids = user_ids
 
     def validate(self):

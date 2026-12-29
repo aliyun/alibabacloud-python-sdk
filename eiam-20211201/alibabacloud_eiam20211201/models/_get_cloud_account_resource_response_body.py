@@ -47,6 +47,7 @@ class GetCloudAccountResourceResponseBody(DaraModel):
 class GetCloudAccountResourceResponseBodyCloudAccountResource(DaraModel):
     def __init__(
         self,
+        access_key_status: str = None,
         cloud_account_id: str = None,
         cloud_account_resource_entity_id: str = None,
         cloud_account_resource_entity_type: str = None,
@@ -57,9 +58,14 @@ class GetCloudAccountResourceResponseBodyCloudAccountResource(DaraModel):
         description: str = None,
         update_time: int = None,
     ):
+        # Returned only for RAM users. Valid values:
+        # - active: At least one access key is enabled.
+        # - inactive: No access keys are enabled, including the case where no access keys exist.
+        # - unknown: The status cannot be confirmed.
+        self.access_key_status = access_key_status
         # The cloud account ID.
         self.cloud_account_id = cloud_account_id
-        # The unique remote identifier of the resource entity.
+        # The resource entity identifier, which is a unique identifier on the remote end.
         self.cloud_account_resource_entity_id = cloud_account_resource_entity_id
         # The resource entity type. Valid values: ram_policy.
         self.cloud_account_resource_entity_type = cloud_account_resource_entity_type
@@ -85,6 +91,9 @@ class GetCloudAccountResourceResponseBodyCloudAccountResource(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.access_key_status is not None:
+            result['AccessKeyStatus'] = self.access_key_status
+
         if self.cloud_account_id is not None:
             result['CloudAccountId'] = self.cloud_account_id
 
@@ -116,6 +125,9 @@ class GetCloudAccountResourceResponseBodyCloudAccountResource(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AccessKeyStatus') is not None:
+            self.access_key_status = m.get('AccessKeyStatus')
+
         if m.get('CloudAccountId') is not None:
             self.cloud_account_id = m.get('CloudAccountId')
 
@@ -156,17 +168,17 @@ class GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccountResourc
         ram_policy_document: str = None,
         ram_policy_type: str = None,
     ):
-        # The Tencent Cloud CAM policy document in JSON format. This parameter is returned only for Tencent Cloud accounts.
+        # The JSON string of the Tencent Cloud CAM policy document. Returned only for Tencent Cloud accounts.
         self.cam_policy_document = cam_policy_document
-        # The Tencent Cloud CAM policy type. Valid values: qcs and local. This parameter is returned only for Tencent Cloud accounts.
+        # The Tencent Cloud CAM policy type. Valid values: qcs, local. Returned only for Tencent Cloud accounts.
         self.cam_policy_type = cam_policy_type
-        # The AWS IAM policy document in JSON format. This parameter is returned only for AWS cloud accounts.
+        # The JSON string of the AWS IAM policy document. Returned only for AWS cloud accounts.
         self.iam_policy_document = iam_policy_document
-        # The AWS IAM policy type. Valid values: aws and local. This parameter is returned only for AWS cloud accounts.
+        # The AWS IAM policy type. Valid values: aws, local. Returned only for AWS cloud accounts.
         self.iam_policy_type = iam_policy_type
-        # The RAM policy document in JSON format. This parameter is returned only by the Get operation.
+        # The JSON string of the RAM policy document. Returned only by the Get operation.
         self.ram_policy_document = ram_policy_document
-        # The RAM policy type. Valid values: system and custom.
+        # The RAM policy type. Valid values: system, custom.
         self.ram_policy_type = ram_policy_type
 
     def validate(self):

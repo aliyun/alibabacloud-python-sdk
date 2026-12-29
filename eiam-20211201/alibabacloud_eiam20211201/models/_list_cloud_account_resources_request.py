@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from darabonba.model import DaraModel
 
 class ListCloudAccountResourcesRequest(DaraModel):
@@ -9,6 +11,7 @@ class ListCloudAccountResourcesRequest(DaraModel):
         self,
         cloud_account_id: str = None,
         cloud_account_resource_entity_type: str = None,
+        cloud_account_resource_ids: List[str] = None,
         cloud_account_resource_name_contains: str = None,
         cloud_account_resource_name_prefix: str = None,
         instance_id: str = None,
@@ -21,15 +24,17 @@ class ListCloudAccountResourcesRequest(DaraModel):
         self.cloud_account_id = cloud_account_id
         # Filters resources by entity type. Valid values: ram_policy.
         self.cloud_account_resource_entity_type = cloud_account_resource_entity_type
-        # Fuzzy matches the resource name. This is equivalent to LIKE \"%value%\".
+        # The list of CMDB resource IDs. You can specify 1 to 100 CMDB resource IDs. The results are intersected with other filter conditions.
+        self.cloud_account_resource_ids = cloud_account_resource_ids
+        # The keyword used for fuzzy matching the resource name. This is equivalent to the LIKE \"%value%\" condition.
         self.cloud_account_resource_name_contains = cloud_account_resource_name_contains
-        # Matches resources by the prefix of the resource name.
+        # The prefix of the resource name used for matching.
         self.cloud_account_resource_name_prefix = cloud_account_resource_name_prefix
         # The ID of the IDaaS EIAM instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The maximum number of entries per page for paging in a paged query. Default value: 20. Maximum value: 100.
+        # The maximum number of entries to return per page in a paging query. Default value: 20. Maximum value: 100.
         self.max_results = max_results
         # The pagination token. Set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
@@ -47,6 +52,9 @@ class ListCloudAccountResourcesRequest(DaraModel):
 
         if self.cloud_account_resource_entity_type is not None:
             result['CloudAccountResourceEntityType'] = self.cloud_account_resource_entity_type
+
+        if self.cloud_account_resource_ids is not None:
+            result['CloudAccountResourceIds'] = self.cloud_account_resource_ids
 
         if self.cloud_account_resource_name_contains is not None:
             result['CloudAccountResourceNameContains'] = self.cloud_account_resource_name_contains
@@ -72,6 +80,9 @@ class ListCloudAccountResourcesRequest(DaraModel):
 
         if m.get('CloudAccountResourceEntityType') is not None:
             self.cloud_account_resource_entity_type = m.get('CloudAccountResourceEntityType')
+
+        if m.get('CloudAccountResourceIds') is not None:
+            self.cloud_account_resource_ids = m.get('CloudAccountResourceIds')
 
         if m.get('CloudAccountResourceNameContains') is not None:
             self.cloud_account_resource_name_contains = m.get('CloudAccountResourceNameContains')
