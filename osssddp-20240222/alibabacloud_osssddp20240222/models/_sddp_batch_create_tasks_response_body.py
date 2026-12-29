@@ -19,9 +19,9 @@ class SddpBatchCreateTasksResponseBody(DaraModel):
         self.failed_count = failed_count
         # The processing results of each bucket, returned in the same order as the input in BucketList.
         self.items = items
-        # The unique identifier of the request. You can use this ID to query the call records.
+        # The unique identifier of the request, which can be used to query the call history.
         self.request_id = request_id
-        # The number of successfully processed buckets, including buckets for which an existing task ID is returned.
+        # The number of buckets that were successfully processed, including buckets for which an existing task ID is returned.
         self.success_count = success_count
 
     def validate(self):
@@ -83,13 +83,13 @@ class SddpBatchCreateTasksResponseBodyItems(DaraModel):
     ):
         # The name of the OSS bucket.
         self.bucket_name = bucket_name
-        # The error code returned when the processing of the bucket fails.
+        # The error code returned when the bucket fails to be processed.
         self.code = code
-        # The error message returned when the processing of the bucket fails.
+        # The error message returned when the bucket fails to be processed.
         self.message = message
-        # Indicates whether the bucket is processed. A value of true indicates that a task ID is returned. A value of false indicates that the processing failed.
+        # Indicates whether the bucket was successfully processed. A value of true indicates that a task ID is returned. A value of false indicates that the processing failed.
         self.success = success
-        # The task ID returned when the processing is successful. You can use this ID to query or manage the task for the bucket.
+        # The task ID returned when the processing is successful. You can use it to query or manage the task for the bucket.
         self.task_id = task_id
 
     def validate(self):

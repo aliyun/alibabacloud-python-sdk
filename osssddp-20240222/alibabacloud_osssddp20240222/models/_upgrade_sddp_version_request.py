@@ -10,7 +10,7 @@ class UpgradeSddpVersionRequest(DaraModel):
         client_token: str = None,
         oss_version: int = None,
     ):
-        # The idempotency parameter. **[Deprecated]**
+        # The idempotence parameter. **[Deprecated]**
         self.client_token = client_token
         # The version number to upgrade to.
         self.oss_version = oss_version

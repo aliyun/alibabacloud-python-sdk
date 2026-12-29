@@ -10,7 +10,11 @@ class SddpCheckServiceLinkedRoleResponseBody(DaraModel):
         exists: bool = None,
         request_id: str = None,
     ):
+        # Indicates whether the service-linked role exists. Valid values:
+        # - true: The role exists.
+        # - false: The role does not exist.
         self.exists = exists
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):

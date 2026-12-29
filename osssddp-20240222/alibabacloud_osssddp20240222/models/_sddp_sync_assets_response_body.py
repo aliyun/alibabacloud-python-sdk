@@ -10,9 +10,9 @@ class SddpSyncAssetsResponseBody(DaraModel):
         accepted: bool = None,
         request_id: str = None,
     ):
-        # Indicates whether the asset synchronization request is accepted. A value of true indicates that the synchronization request has been sent and the assets will be updated subsequently.
+        # Indicates whether the asset synchronization request is accepted. A value of true indicates that the synchronization request is sent and the assets are subsequently updated.
         self.accepted = accepted
-        # The unique identifier of the request, which can be used to query call records.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):

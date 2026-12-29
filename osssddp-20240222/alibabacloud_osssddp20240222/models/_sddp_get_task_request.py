@@ -16,11 +16,11 @@ class SddpGetTaskRequest(DaraModel):
         # 
         # This parameter is required.
         self.bucket_name = bucket_name
-        # The ID of the OSS region to which the bucket belongs. Specify this region when you call the operation.
+        # The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.
         # 
         # This parameter is required.
         self.bucket_region_id = bucket_region_id
-        # The ID of the recognition task. If specified, it must match the task in the specified region and bucket.
+        # The ID of the recognition task. If specified, the ID must match the task in the specified region and bucket.
         self.id = id
         # The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
         self.lang = lang

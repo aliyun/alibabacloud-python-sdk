@@ -15,7 +15,7 @@ class SddpListRegionResponseBody(DaraModel):
     ):
         # The list of regions that contain synchronized OSS buckets.
         self.region_list = region_list
-        # The unique identifier of the request, which can be used to query call records.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):

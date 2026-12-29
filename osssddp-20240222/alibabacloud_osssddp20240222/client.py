@@ -703,6 +703,8 @@ class Client(OpenApiClient):
     ) -> main_models.SddpGetBucketStatisticsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.async_query):
+            query['AsyncQuery'] = request.async_query
         if not DaraCore.is_null(request.bucket_name):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.bucket_region_id):
@@ -735,6 +737,8 @@ class Client(OpenApiClient):
     ) -> main_models.SddpGetBucketStatisticsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.async_query):
+            query['AsyncQuery'] = request.async_query
         if not DaraCore.is_null(request.bucket_name):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.bucket_region_id):
@@ -781,6 +785,8 @@ class Client(OpenApiClient):
     ) -> main_models.SddpGetDataDashboardResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.async_query):
+            query['AsyncQuery'] = request.async_query
         if not DaraCore.is_null(request.bucket_name):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.bucket_region_id):
@@ -813,6 +819,8 @@ class Client(OpenApiClient):
     ) -> main_models.SddpGetDataDashboardResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.async_query):
+            query['AsyncQuery'] = request.async_query
         if not DaraCore.is_null(request.bucket_name):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.bucket_region_id):
@@ -1183,6 +1191,8 @@ class Client(OpenApiClient):
     ) -> main_models.SddpListDashboardBucketsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.async_query):
+            query['AsyncQuery'] = request.async_query
         if not DaraCore.is_null(request.bucket_name):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.bucket_region_id):
@@ -1225,6 +1235,8 @@ class Client(OpenApiClient):
     ) -> main_models.SddpListDashboardBucketsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.async_query):
+            query['AsyncQuery'] = request.async_query
         if not DaraCore.is_null(request.bucket_name):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.bucket_region_id):

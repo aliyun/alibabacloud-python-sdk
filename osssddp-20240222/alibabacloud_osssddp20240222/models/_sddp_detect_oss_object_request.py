@@ -17,7 +17,7 @@ class SddpDetectOssObjectRequest(DaraModel):
         # 
         # This parameter is required.
         self.bucket_name = bucket_name
-        # The ID of the region where the OSS bucket resides. Specify this region when you call this operation.
+        # The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.
         # 
         # This parameter is required.
         self.bucket_region_id = bucket_region_id
@@ -27,7 +27,7 @@ class SddpDetectOssObjectRequest(DaraModel):
         # 
         # This parameter is required.
         self.object_key = object_key
-        # Omit this parameter when you submit a task for the first time. Specify the ResultId returned by the submit operation when you query the results.
+        # Omit this parameter when you submit a task for the first time. When you query the results, specify the ResultId returned by the submit operation.
         self.result_id = result_id
 
     def validate(self):

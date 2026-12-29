@@ -16,18 +16,18 @@ class SddpDetectOssObjectResponseBody(DaraModel):
         result_id: str = None,
         state: str = None,
     ):
-        # The cause returned when the identification task fails.
+        # The cause returned when the recognition task fails.
         self.error_message = error_message
-        # The unique identifier of the request. You can use the ID to query call records.
+        # The unique identifier of the request. You can use this ID to query call records.
         self.request_id = request_id
-        # The single-file identification results. This parameter is returned only when State is SUCCESS.
+        # The single-file recognition results. This parameter is returned only when State is SUCCESS.
         self.result = result
-        # The result ID of the identification task. Pass this ID back as the ResultId request parameter when you query the results.
+        # The result ID of the recognition task. Pass this value back as the ResultId request parameter when you query the results.
         self.result_id = result_id
-        # The asynchronous status of the single-file identification task. This status determines whether to continue querying the results. Valid values:
+        # The asynchronous status of the single-file recognition task. This parameter determines whether to continue querying the results. Valid values:
         # - `PROCESSING`: The task is submitted or being processed. Retain the ResultId and continue to query the results by using the same region, bucket, and object name.
-        # - `SUCCESS`: The identification task is complete. Read Result to obtain the hit data and risk level.
-        # - `FAILED`: The identification task failed. Read ErrorMessage and check object access or file format, or resubmit the task based on the cause.
+        # - `SUCCESS`: The recognition task is complete. Read Result to obtain the hit data and risk level.
+        # - `FAILED`: The recognition task failed. Read ErrorMessage to check object access and file format, or resubmit the task based on the cause.
         self.state = state
 
     def validate(self):
@@ -95,13 +95,13 @@ class SddpDetectOssObjectResponseBodyResult(DaraModel):
     ):
         # The name of the OSS bucket.
         self.bucket_name = bucket_name
-        # The file format ID determined by the identification engine.
+        # The file format ID determined by the recognition engine.
         self.category = category
-        # The file category code. You can call SddpListFileCategories to obtain this code.
+        # The file category code. You can obtain this code by calling the SddpListFileCategories operation.
         self.file_category_code = file_category_code
         # The MD5 digest of the object content.
         self.file_md_5 = file_md_5
-        # Specifies whether sensitive data is identified. A value of true indicates that sensitive data is identified.
+        # Indicates whether sensitive data is recognized. A value of true indicates that sensitive data is recognized.
         self.is_sensitive = is_sensitive
         # The MIME type of the object.
         self.mime_type = mime_type
@@ -109,15 +109,15 @@ class SddpDetectOssObjectResponseBodyResult(DaraModel):
         self.object_key = object_key
         # The risk level ID. ID `1` corresponds to `S0`, and IDs `2` to `11` correspond to `S1` to `S10` in sequence. A larger number indicates a higher risk level.
         self.risk_level_id = risk_level_id
-        # The number of identification rules hit by the object.
+        # The number of recognition rules hit by the object.
         self.rule_count = rule_count
         # The number of sensitive data entries hit in the object.
         self.sensitive_count = sensitive_count
-        # The hit sensitive data entries, including the identification rules and hit information.
+        # The sensitive data entries that are hit, including the recognition rules and hit information.
         self.sensitive_data = sensitive_data
-        # The size of the object. Unit: bytes.
+        # The size of the object, in bytes.
         self.size = size
-        # The ID of the identification template used for OSS.
+        # The ID of the recognition template used by OSS.
         self.template_id = template_id
 
     def validate(self):
@@ -238,7 +238,7 @@ class SddpDetectOssObjectResponseBodyResultSensitiveData(DaraModel):
         self.data = data
         # The description of the hit data category or rule.
         self.description = description
-        # The ID of the identification rule associated with the hit entry.
+        # The ID of the recognition rule associated with the hit entry.
         self.id = id
         # The sensitivity level of the hit entry.
         self.sensitive_level = sensitive_level

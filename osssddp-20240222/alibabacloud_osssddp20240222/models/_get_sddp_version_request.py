@@ -9,7 +9,7 @@ class GetSddpVersionRequest(DaraModel):
         self,
         client_token: str = None,
     ):
-        # The idempotency parameter. **[Deprecated]**
+        # The idempotence parameter. **[Deprecated]**
         self.client_token = client_token
 
     def validate(self):

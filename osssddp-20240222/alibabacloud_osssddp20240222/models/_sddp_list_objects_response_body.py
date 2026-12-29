@@ -16,15 +16,15 @@ class SddpListObjectsResponseBody(DaraModel):
         request_id: str = None,
         truncated: bool = None,
     ):
-        # The page number of the returned page.
+        # The current page number.
         self.current_page = current_page
         # The OSS object recognition results on the current page.
         self.items = items
-        # The number of records per page used for the current pagination.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The unique identifier of the request, which can be used to query call records.
+        # The unique identifier of the request. You can use this ID to query call records.
         self.request_id = request_id
-        # Indicates whether there is a next page under the current filter conditions. A value of true indicates that more data is available, and a value of false indicates that the last page is returned.
+        # Indicates whether more pages are available under the current filter conditions. A value of true indicates that more data is available. A value of false indicates that the last page is returned.
         self.truncated = truncated
 
     def validate(self):
@@ -96,23 +96,23 @@ class SddpListObjectsResponseBodyItems(DaraModel):
     ):
         # The name of the OSS bucket.
         self.bucket_name = bucket_name
-        # The file category code. You can call the SddpListFileCategories operation to obtain it.
+        # The file category code. You can call the SddpListFileCategories operation to obtain the code.
         self.file_category_code = file_category_code
         # The name of the file category.
         self.file_category_name = file_category_name
-        # The object identifier, which is the same as Name.
+        # The object identifier. The value is the same as the value of Name.
         self.id = id
-        # The latest scan time of the object, which is a UNIX timestamp in milliseconds.
+        # The time when the object was last scanned. The value is a UNIX timestamp in milliseconds.
         self.last_scan_time = last_scan_time
-        # The full name of the object, which is the object key. It includes the directory prefix and is case-sensitive.
+        # The full name of the object, also known as the object key. The name includes the directory prefix and is case-sensitive.
         self.name = name
         # The ID of the OSS region.
         self.region_id = region_id
-        # The risk level of the object recognition result. ID `1` corresponds to `S0`, and IDs `2` to `11` correspond to `S1` to `S10` in sequence. A larger number indicates a higher risk level.
+        # The risk level of the object recognition result. ID 1 corresponds to S0, and IDs 2 to 11 correspond to S1 to S10 in sequence. A larger number indicates a higher risk level.
         self.risk_level_id = risk_level_id
-        # The number of recognition rules hit by the object.
+        # The number of recognition rules matched by the object.
         self.rule_count = rule_count
-        # The number of sensitive data entries hit in the object.
+        # The number of sensitive data entries matched in the object.
         self.sensitive_count = sensitive_count
         # The size of the object, in bytes.
         self.size = size

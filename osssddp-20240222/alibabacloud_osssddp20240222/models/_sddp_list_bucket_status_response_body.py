@@ -16,15 +16,15 @@ class SddpListBucketStatusResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The current page number returned.
+        # The current page number.
         self.current_page = current_page
         # The list of buckets that meet the filtering conditions for region, name, and authorization status.
         self.items = items
-        # The number of records per page used for the current pagination.
+        # The number of entries per page.
         self.page_size = page_size
-        # The unique identifier of the request, which can be used to query call records.
+        # The unique ID of the request. You can use the ID to query call records.
         self.request_id = request_id
-        # The total number of records that meet the current query conditions.
+        # The total number of entries that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -87,13 +87,15 @@ class SddpListBucketStatusResponseBodyItems(DaraModel):
         region_id: str = None,
         storage_size: int = None,
     ):
-        # The Data Security Center authorization status of the bucket. A value of `1` indicates that a recognition task is created, and the authorization is retained even if the task is paused. A value of `0` indicates that no recognition task is created.
+        # The Data Security Center authorization status of the bucket. Valid values:
+        # - 1: An identification task is created. The authorization is retained even if the task is paused.
+        # - 0: No identification task is created.
         self.auth_status = auth_status
         # The name of the OSS bucket.
         self.bucket_name = bucket_name
-        # The ID of the OSS region.
+        # The OSS region ID.
         self.region_id = region_id
-        # The capacity of the synchronized bucket, in bytes. This parameter is empty if the capacity has not been synchronized.
+        # The capacity of the synchronized bucket, in bytes. This parameter is empty if the capacity is not synchronized.
         self.storage_size = storage_size
 
     def validate(self):

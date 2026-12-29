@@ -1,3 +1,12 @@
+2026-12-29 Version: 1.1.1
+- Update API SddpGetBucketStatistics: add request parameters AsyncQuery.
+- Update API SddpGetBucketStatistics: add response parameters Body.SyncStatus.
+- Update API SddpGetDataDashboard: add request parameters AsyncQuery.
+- Update API SddpGetDataDashboard: add response parameters Body.SyncStatus.
+- Update API SddpListDashboardBuckets: add request parameters AsyncQuery.
+- Update API SddpListDashboardBuckets: add response parameters Body.SyncStatus.
+
+
 2026-12-25 Version: 1.1.0
 - Support API SddpBatchCreateTasks.
 - Support API SddpCheckServiceLinkedRole.

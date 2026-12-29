@@ -7,10 +7,13 @@ from darabonba.model import DaraModel
 class SddpGetBucketStatisticsRequest(DaraModel):
     def __init__(
         self,
+        async_query: bool = None,
         bucket_name: str = None,
         bucket_region_id: str = None,
         lang: str = None,
     ):
+        # Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the operation with the same parameters.
+        self.async_query = async_query
         # The name of the OSS bucket.
         # 
         # This parameter is required.
@@ -30,6 +33,9 @@ class SddpGetBucketStatisticsRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.async_query is not None:
+            result['AsyncQuery'] = self.async_query
+
         if self.bucket_name is not None:
             result['BucketName'] = self.bucket_name
 
@@ -43,6 +49,9 @@ class SddpGetBucketStatisticsRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AsyncQuery') is not None:
+            self.async_query = m.get('AsyncQuery')
+
         if m.get('BucketName') is not None:
             self.bucket_name = m.get('BucketName')
 

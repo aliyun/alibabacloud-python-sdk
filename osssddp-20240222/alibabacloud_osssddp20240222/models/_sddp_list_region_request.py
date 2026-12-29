@@ -9,7 +9,7 @@ class SddpListRegionRequest(DaraModel):
         self,
         lang: str = None,
     ):
-        # The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
+        # The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
         self.lang = lang
 
     def validate(self):

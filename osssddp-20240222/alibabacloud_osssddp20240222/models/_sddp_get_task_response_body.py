@@ -11,7 +11,7 @@ class SddpGetTaskResponseBody(DaraModel):
         request_id: str = None,
         task_detail: main_models.SddpGetTaskResponseBodyTaskDetail = None,
     ):
-        # The unique identifier of the request. You can use the ID to query call records.
+        # The unique ID of the request.
         self.request_id = request_id
         # The task details, including the scheduling configuration, scan scope, enabling status, and run time.
         self.task_detail = task_detail
@@ -68,25 +68,23 @@ class SddpGetTaskResponseBodyTaskDetail(DaraModel):
         self.gmt_create = gmt_create
         # The ID of the recognition task.
         self.id = id
-        # Specifies whether incremental scanning is enabled for the task. Valid values:
-        # - true: Enabled.
-        # - false: Disabled.
+        # Specifies whether incremental scan is enabled for the task. A value of true indicates that incremental scan is enabled. A value of false indicates that incremental scan is disabled.
         self.increment_scan = increment_scan
         # The ID of the data asset instance. This operation returns the name of the bucket that corresponds to the task.
         self.instance_id = instance_id
         # The saved immediate scan option. A value of true indicates that immediate scheduling is required when the configuration is saved.
         self.instantly_scan = instantly_scan
-        # The end time of the last run. The value is a UNIX timestamp in milliseconds. This parameter is empty if the end time is not recorded.
+        # The end time of the last run. The value is a UNIX timestamp in milliseconds. If the end time is not recorded, the value is empty.
         self.last_end_time = last_end_time
-        # The completion time of the last run, which corresponds to LastEndTime. The value is a UNIX timestamp in milliseconds. This parameter is empty if the end time is not recorded.
+        # The completion time of the last run, which corresponds to LastEndTime. The value is a UNIX timestamp in milliseconds. If the completion time is not recorded, the value is empty.
         self.last_finish_time = last_finish_time
-        # The start time of the last run. The value is a UNIX timestamp in milliseconds. This parameter is empty if no run records exist.
+        # The start time of the last run. The value is a UNIX timestamp in milliseconds. If no run records exist, the value is empty.
         self.last_start_time = last_start_time
-        # The name of the recognition task, which uses the bucket name.
+        # The name of the recognition task, which is the bucket name.
         self.name = name
         # The ID of the OSS region.
         self.region_id = region_id
-        # The saved periodic scheduling configuration, returned as a JSON object string. After parsing, intervalType is a string and can be `EveryDay` (daily), `EveryWeek` (weekly), or `EveryMonth` (monthly). runHour and runMinute are integers. intervalDate is the day value within the period, ranging from 1 to 7 for weekly and 1 to 28 for monthly. For complete rules, see ScanPeriodConfig in SddpCreateTask.
+        # The saved periodic scheduling configuration, returned as a JSON object string. After parsing, intervalType is a string and can be EveryDay, EveryWeek, or EveryMonth. runHour and runMinute are integers. intervalDate is the date value within the period, ranging from 1 to 7 for weekly schedules and 1 to 28 for monthly schedules. For complete rules, see ScanPeriodConfig in SddpCreateTask.
         # 
         # ```json
         # {
@@ -97,12 +95,9 @@ class SddpGetTaskResponseBodyTaskDetail(DaraModel):
         # }
         # ```
         self.scan_period_config = scan_period_config
-        # The scheduling switch of the recognition task. Valid values:
-        # - `1`: Enabled. Periodic scheduling is allowed.
-        # - `2`: Paused. Subsequent periodic tasks are not generated during the pause period.
-        # You can modify the value by calling SddpUpdateTaskStatus.
+        # The scheduling switch of the recognition task. A value of 1 indicates that the task is enabled and allows periodic scheduling. A value of 2 indicates that the task is paused, and no subsequent periodic tasks are generated during the pause. You can modify the status by calling SddpUpdateTaskStatus.
         self.status = status
-        # The saved scan scope, returned as a JSON object string. After parsing, type is an integer. Valid values: `0` (the entire bucket) and `1` (filtered by conditions). bucketList is a string array. include and exclude are optional objects that contain the string keys path, prefix, and fileType. sampleRate and depth are optional integers. instantlyScan and incrementScan are booleans, which record the immediate scan and incremental scan settings saved when the task is created or updated. For complete rules, see UnStructIdentifyRange in SddpCreateTask.
+        # The saved scan scope, returned as a JSON object string. After parsing, type is an integer. A value of 0 indicates the entire bucket, and 1 indicates filtering by conditions. bucketList is a string array. include and exclude are optional objects that contain the string keys path, prefix, and fileType. sampleRate and depth are optional integers. instantlyScan and incrementScan are booleans that record the immediate scan and incremental scan settings saved when the task is created or updated. For complete rules, see UnStructIdentifyRange in SddpCreateTask.
         # 
         # ```json
         # {

@@ -13,9 +13,9 @@ class SddpGetTemplateResponseBody(DaraModel):
         category_list: List[main_models.SddpGetTemplateResponseBodyCategoryList] = None,
         request_id: str = None,
     ):
-        # The list of categories and recognition models in the built-in template. Each record is identified by its CategoryType.
+        # The list of categories and recognition models of the built-in template. Each record is categorized by CategoryType.
         self.category_list = category_list
-        # The unique identifier of the request.
+        # The unique identifier of the request. You can use this ID to query call records.
         self.request_id = request_id
 
     def validate(self):
@@ -67,14 +67,14 @@ class SddpGetTemplateResponseBodyCategoryList(DaraModel):
         risk_level_id: int = None,
         status: int = None,
     ):
-        # The record type in the template tree. 0 indicates a category node used to organize models. 1 indicates a model that performs recognition. Only model IDs can be passed to SddpUpdateTemplateRuleStatus.
+        # The record type in the template tree. `0` indicates a category node used to organize models. `1` indicates a model that performs recognition. Only model IDs can be passed to SddpUpdateTemplateRuleStatus.
         self.category_type = category_type
-        # The hit threshold configuration of the model, returned as a JSON object string. OSS object recognition primarily reads unstructuredAsset.
+        # The hit threshold configuration of the model, returned as a JSON object string. OSS object recognition primarily reads the unstructuredAsset field.
         # 
         # | Key | JSON type | Description |
         # | --- | --- | --- |
-        # | unstructuredAsset | integer | The minimum number of hits for unstructured assets. For example, if the value is 3, the threshold is 3 hits. |
-        # | structuredAsset | number | The hit ratio for structured assets that may be provided in the shared model, ranging from 0 to 1. For example, 0.01 indicates 1%. |
+        # | `unstructuredAsset` | integer | The minimum number of hits for unstructured assets. For example, if the value is 3, the threshold is 3 hits. |
+        # | `structuredAsset` | number | The hit ratio for structured assets that may be provided in a shared model, ranging from 0 to 1. For example, 0.01 indicates 1%. |
         # 
         # ```json
         # {
@@ -85,21 +85,21 @@ class SddpGetTemplateResponseBodyCategoryList(DaraModel):
         self.confidence = confidence
         # The description of the category or recognition model.
         self.description = description
-        # The time when the category or model record was last modified. The value is a UNIX timestamp in milliseconds.
+        # The last modification time of the category or model record, as a UNIX timestamp in milliseconds.
         self.gmt_modified = gmt_modified
         # The ID of the category or recognition model.
         self.id = id
         # The names of the built-in rules associated with the recognition model.
         self.identification_rule_names = identification_rule_names
-        # The AI recognition switch. 1 indicates that AI recognition is enabled for the model, and 0 indicates that it is disabled. The model switch is managed separately by Status.
+        # The AI recognition switch. A value of `1` indicates that AI recognition is enabled for the model. A value of `0` indicates that AI recognition is disabled. The model switch is managed separately by the Status parameter.
         self.llm_status = llm_status
         # The name of the category or recognition model.
         self.name = name
         # The ID of the parent category.
         self.parent_category_id = parent_category_id
-        # The risk level ID. ID 1 corresponds to S0, and IDs 2 to 11 correspond to S1 to S10 respectively. A larger number indicates a higher risk level. This level indicates the risk associated with a model hit.
+        # The risk level ID. ID `1` corresponds to `S0`, and IDs `2` to `11` correspond to `S1` through `S10` in sequence. A larger number indicates a higher risk level. This level represents the risk associated with a model hit.
         self.risk_level_id = risk_level_id
-        # The model switch. 1 indicates that the model is enabled for recognition, and 0 indicates that it is disabled. You can use this parameter to adjust the data categories covered by the built-in OSS recognition template.
+        # The model switch. A value of `1` indicates that the model is enabled for recognition. A value of `0` indicates that the model is disabled. You can use this parameter to adjust the data categories covered by the fixed OSS recognition template.
         self.status = status
 
     def validate(self):

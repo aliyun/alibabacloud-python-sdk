@@ -10,7 +10,7 @@ class UpgradeSddpVersionResponseBody(DaraModel):
         content: str = None,
         request_id: str = None,
     ):
-        # The Sensitive Data Discovery and Protection version number.
+        # The version number of Sensitive Data Protection.
         self.content = content
         # The request ID.
         self.request_id = request_id

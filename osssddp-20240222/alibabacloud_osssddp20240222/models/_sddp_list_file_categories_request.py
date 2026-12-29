@@ -11,9 +11,13 @@ class SddpListFileCategoriesRequest(DaraModel):
         bucket_region_id: str = None,
         lang: str = None,
     ):
+        # A compatibility parameter. The file category list is universal within the specified region. Passing this value does not filter the list by bucket.
         self.bucket_name = bucket_name
+        # The ID of the OSS region to which the bucket belongs. Specify this region when you call the operation.
+        # 
         # This parameter is required.
         self.bucket_region_id = bucket_region_id
+        # The language for localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.
         self.lang = lang
 
     def validate(self):

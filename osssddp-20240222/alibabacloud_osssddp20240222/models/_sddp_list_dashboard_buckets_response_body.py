@@ -14,12 +14,20 @@ class SddpListDashboardBucketsResponseBody(DaraModel):
         items: List[main_models.SddpListDashboardBucketsResponseBodyItems] = None,
         page_size: int = None,
         request_id: str = None,
+        sync_status: str = None,
         total_count: int = None,
     ):
+        # The current page number returned.
         self.current_page = current_page
+        # The recognition statistics for each bucket on the current page.
         self.items = items
+        # The number of records per page used for the current pagination.
         self.page_size = page_size
+        # The unique identifier of the request, which can be used to query call records.
         self.request_id = request_id
+        # The status of the asynchronous query. Processing indicates that the query is in progress, and Completed indicates that the results are ready.
+        self.sync_status = sync_status
+        # The total number of records that meet the current query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -47,6 +55,9 @@ class SddpListDashboardBucketsResponseBody(DaraModel):
         if self.request_id is not None:
             result['RequestId'] = self.request_id
 
+        if self.sync_status is not None:
+            result['SyncStatus'] = self.sync_status
+
         if self.total_count is not None:
             result['TotalCount'] = self.total_count
 
@@ -69,6 +80,9 @@ class SddpListDashboardBucketsResponseBody(DaraModel):
         if m.get('RequestId') is not None:
             self.request_id = m.get('RequestId')
 
+        if m.get('SyncStatus') is not None:
+            self.sync_status = m.get('SyncStatus')
+
         if m.get('TotalCount') is not None:
             self.total_count = m.get('TotalCount')
 
@@ -90,17 +104,29 @@ class SddpListDashboardBucketsResponseBodyItems(DaraModel):
         template_id: int = None,
         total_count: int = None,
     ):
+        # The number of objects at each risk level, corresponding to S0 to S10 in sequence, separated by commas (,).
         self.count_details = count_details
+        # The bucket identifier, which is the same as the Name.
         self.id = id
+        # The latest scan time among the recognized objects in the bucket, in the format of a UNIX timestamp in milliseconds.
         self.last_finish_time = last_finish_time
+        # The list of model tags matched in the latest recognition results of the bucket.
         self.model_tags = model_tags
+        # The bucket name.
         self.name = name
+        # The asset type code. OSS is returned for OSS buckets.
         self.product_code = product_code
+        # The ID of the OSS region.
         self.region_id = region_id
+        # The name of the OSS region.
         self.region_name = region_name
+        # The highest risk level of the recognized objects in the bucket. The risk level ID. ID `1` corresponds to `S0`, and IDs `2` to `11` correspond to `S1` to `S10` in sequence. A larger number indicates a higher risk level.
         self.risk_level_id = risk_level_id
+        # The number of objects in the bucket that match at least one piece of sensitive data.
         self.sensitive_count = sensitive_count
+        # The ID of the recognition template used by OSS.
         self.template_id = template_id
+        # The number of objects included in the recognition result statistics for the bucket.
         self.total_count = total_count
 
     def validate(self):
@@ -203,7 +229,9 @@ class SddpListDashboardBucketsResponseBodyItemsModelTags(DaraModel):
         id: int = None,
         name: str = None,
     ):
+        # The model tag ID.
         self.id = id
+        # The model tag name. Available only when the name is included in the response.
         self.name = name
 
     def validate(self):

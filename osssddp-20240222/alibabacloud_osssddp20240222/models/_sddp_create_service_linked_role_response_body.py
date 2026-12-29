@@ -10,11 +10,9 @@ class SddpCreateServiceLinkedRoleResponseBody(DaraModel):
         has_permission: bool = None,
         request_id: str = None,
     ):
-        # Indicates whether the service-linked role is successfully activated. Valid values:
-        # - true: Activated.
-        # - false: Not activated.
+        # Indicates whether the service-linked role is successfully activated. A value of true indicates that the role is activated. A value of false indicates that the role is not activated.
         self.has_permission = has_permission
-        # The unique ID of the request. You can use the ID to query call records.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):

@@ -15,7 +15,7 @@ class SddpGetBucketInfoResponseBody(DaraModel):
         self.bucket_name = bucket_name
         # The actual region of the bucket returned by OSS.
         self.region_id = region_id
-        # The unique identifier of the request. You can use this ID to query call records.
+        # The unique identifier of the request, which can be used to query call records.
         self.request_id = request_id
 
     def validate(self):

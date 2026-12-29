@@ -15,9 +15,9 @@ class SddpGetBucketInfoRequest(DaraModel):
         # 
         # This parameter is required.
         self.bucket_name = bucket_name
-        # The region hint used to query bucket metadata. If you omit this parameter, the region where the service is deployed is used.
+        # The region hint used to query bucket metadata. If omitted, the region where the service is deployed is used.
         self.bucket_region_id = bucket_region_id
-        # The language for localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
+        # The language for localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
         self.lang = lang
 
     def validate(self):

@@ -10,9 +10,9 @@ class SddpUpdateTaskStatusResponseBody(DaraModel):
         request_id: str = None,
         updated: bool = None,
     ):
-        # The unique identifier of the request. You can use the ID to query call records.
+        # The unique ID of the request. You can use the ID to query call records.
         self.request_id = request_id
-        # Indicates whether the task status has been updated. A value of true indicates that the request was successfully processed.
+        # Indicates whether the task status is updated. A value of true indicates that the request is successfully processed.
         self.updated = updated
 
     def validate(self):

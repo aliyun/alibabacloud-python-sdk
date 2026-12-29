@@ -13,7 +13,9 @@ class SddpListFileCategoriesResponseBody(DaraModel):
         file_category_list: List[main_models.SddpListFileCategoriesResponseBodyFileCategoryList] = None,
         request_id: str = None,
     ):
+        # The list of file categories.
         self.file_category_list = file_category_list
+        # The unique identifier of the request. You can use it to query call records.
         self.request_id = request_id
 
     def validate(self):
@@ -56,7 +58,9 @@ class SddpListFileCategoriesResponseBodyFileCategoryList(DaraModel):
         code: int = None,
         name: str = None,
     ):
+        # The file category code. You can obtain it by calling SddpListFileCategories.
         self.code = code
+        # The name of the file category.
         self.name = name
 
     def validate(self):

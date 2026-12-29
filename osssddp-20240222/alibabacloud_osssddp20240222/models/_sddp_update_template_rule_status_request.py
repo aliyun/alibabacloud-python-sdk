@@ -12,15 +12,15 @@ class SddpUpdateTemplateRuleStatusRequest(DaraModel):
         llm_status: int = None,
         status: int = None,
     ):
-        # The ID of the recognition model. You can obtain the ID by calling SddpGetTemplate.
+        # The ID of the recognition model. You can obtain this ID by calling SddpGetTemplate.
         # 
         # This parameter is required.
         self.id = id
         # The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
         self.lang = lang
-        # The AI recognition switch. A value of `1` indicates that AI recognition is enabled for the model, and a value of `0` indicates that AI recognition is disabled. The model switch is managed separately by Status. If you only want to modify the model switch, you can omit this parameter to retain the existing setting.
+        # The AI recognition switch. A value of `1` indicates that AI recognition is enabled for the model, and a value of `0` indicates that AI recognition is disabled. The model switch is managed separately by Status. If you only modify the model switch, you can omit this field to retain the existing setting.
         self.llm_status = llm_status
-        # The model switch. A value of `1` indicates that the model is enabled for recognition, and a value of `0` indicates that the model is disabled. This parameter can be used to adjust the data categories covered by the fixed recognition template for OSS. If you only want to modify the AI recognition switch, you can omit this parameter to retain the existing setting.
+        # The model switch. A value of `1` indicates that the model is enabled for recognition, and a value of `0` indicates that the model is disabled. You can use this parameter to adjust the data categories covered by the fixed recognition template for OSS. If you only modify the AI recognition switch, you can omit this field to retain the existing setting.
         self.status = status
 
     def validate(self):
