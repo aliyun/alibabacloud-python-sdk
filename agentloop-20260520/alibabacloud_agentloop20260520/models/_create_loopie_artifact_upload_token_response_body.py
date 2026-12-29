@@ -25,7 +25,7 @@ class CreateLoopieArtifactUploadTokenResponseBody(DaraModel):
         self.artifact_path = artifact_path
         # The OSS object key prefix. Concatenate the file name to this prefix to form the key of the upload form.
         self.dir = dir
-        # The expiration time of the upload credential. The value is a UNIX timestamp in seconds.
+        # The expiration time of the upload credential, which is a UNIX timestamp in seconds.
         self.expire = expire
         # The form submission URL of OSS PostObject.
         self.host = host

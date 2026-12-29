@@ -12,7 +12,7 @@ class CreateLoopieThreadResponseBody(DaraModel):
     ):
         # The ID of the request.
         self.request_id = request_id
-        # The ID of the new session. Pass this value when you call CreateChat to send messages.
+        # The ID of the new session. Pass this value when you call CreateChat to send a message.
         self.thread_id = thread_id
 
     def validate(self):

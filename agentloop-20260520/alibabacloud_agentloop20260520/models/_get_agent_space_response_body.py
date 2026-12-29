@@ -18,6 +18,7 @@ class GetAgentSpaceResponseBody(DaraModel):
         mse_namespace: main_models.GetAgentSpaceResponseBodyMseNamespace = None,
         region_id: str = None,
         request_id: str = None,
+        resource_group_id: str = None,
         sls_project: str = None,
         tags: List[main_models.GetAgentSpaceResponseBodyTags] = None,
         update_time: str = None,
@@ -40,6 +41,8 @@ class GetAgentSpaceResponseBody(DaraModel):
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
+        # The ID of the resource group.
+        self.resource_group_id = resource_group_id
         # The name of the Simple Log Service project.
         self.sls_project = sls_project
         # The complete standard tags of the active AgentSpace in the current region. An empty array is returned if it is confirmed that no tags exist. This field is omitted if the AgentSpace is not active or the tags cannot be determined. The omission of this field does not indicate that no tags exist.
@@ -86,6 +89,9 @@ class GetAgentSpaceResponseBody(DaraModel):
         if self.request_id is not None:
             result['requestId'] = self.request_id
 
+        if self.resource_group_id is not None:
+            result['resourceGroupId'] = self.resource_group_id
+
         if self.sls_project is not None:
             result['slsProject'] = self.sls_project
 
@@ -125,6 +131,9 @@ class GetAgentSpaceResponseBody(DaraModel):
 
         if m.get('requestId') is not None:
             self.request_id = m.get('requestId')
+
+        if m.get('resourceGroupId') is not None:
+            self.resource_group_id = m.get('resourceGroupId')
 
         if m.get('slsProject') is not None:
             self.sls_project = m.get('slsProject')
@@ -184,7 +193,7 @@ class GetAgentSpaceResponseBodyMseNamespace(DaraModel):
         namespace_id: str = None,
         namespace_name: str = None,
     ):
-        # The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that you select and attach an existing namespace when creating the AgentSpace.
+        # The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.
         self.bind_type = bind_type
         # The ID of the MSE namespace.
         self.namespace_id = namespace_id

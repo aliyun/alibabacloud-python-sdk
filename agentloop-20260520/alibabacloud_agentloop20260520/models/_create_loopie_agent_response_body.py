@@ -14,11 +14,17 @@ class CreateLoopieAgentResponseBody(DaraModel):
         updated_at: str = None,
         user_id: str = None,
     ):
+        # The time when the agent was created. This field may be omitted in the creation response. You can call GetLoopieAgent to query it.
         self.created_at = created_at
+        # The description submitted in the current request. After a repeated creation, you can call GetLoopieAgent to query the saved description.
         self.description = description
+        # The business name of the Loopie assistant. This name is used when creating a session.
         self.name = name
+        # The unique identifier of the request, which is used for troubleshooting.
         self.request_id = request_id
+        # The time when the agent was last updated. This field may be omitted in the creation response. You can call GetLoopieAgent to query it.
         self.updated_at = updated_at
+        # The ID of the Alibaba Cloud account to which the agent belongs.
         self.user_id = user_id
 
     def validate(self):

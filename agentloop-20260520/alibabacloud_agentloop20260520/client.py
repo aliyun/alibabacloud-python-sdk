@@ -318,6 +318,8 @@ class Client(OpenApiClient):
             body['description'] = request.description
         if not DaraCore.is_null(request.mse_namespace_id):
             body['mseNamespaceId'] = request.mse_namespace_id
+        if not DaraCore.is_null(request.resource_group_id):
+            body['resourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.trajectory_embedding_enabled):
             body['trajectoryEmbeddingEnabled'] = request.trajectory_embedding_enabled
         if not DaraCore.is_null(request.trajectory_store_enabled):
@@ -362,6 +364,8 @@ class Client(OpenApiClient):
             body['description'] = request.description
         if not DaraCore.is_null(request.mse_namespace_id):
             body['mseNamespaceId'] = request.mse_namespace_id
+        if not DaraCore.is_null(request.resource_group_id):
+            body['resourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.trajectory_embedding_enabled):
             body['trajectoryEmbeddingEnabled'] = request.trajectory_embedding_enabled
         if not DaraCore.is_null(request.trajectory_store_enabled):
@@ -5905,6 +5909,8 @@ class Client(OpenApiClient):
             query['nextToken'] = request.next_token
         if not DaraCore.is_null(request.region_id):
             query['regionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_group_id):
+            query['resourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.tag_shrink):
             query['tag'] = request.tag_shrink
         req = open_api_util_models.OpenApiRequest(
@@ -5947,6 +5953,8 @@ class Client(OpenApiClient):
             query['nextToken'] = request.next_token
         if not DaraCore.is_null(request.region_id):
             query['regionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_group_id):
+            query['resourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.tag_shrink):
             query['tag'] = request.tag_shrink
         req = open_api_util_models.OpenApiRequest(

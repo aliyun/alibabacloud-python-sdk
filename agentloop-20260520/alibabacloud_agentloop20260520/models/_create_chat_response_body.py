@@ -14,9 +14,9 @@ class CreateChatResponseBody(DaraModel):
         request_id: str = None,
         trace_id: str = None,
     ):
-        # The messages contained in the current event. The text may be partial, so you must continue to read subsequent events.
+        # The messages contained in the current event. It may contain only partial text, so you must continue to read subsequent events.
         self.messages = messages
-        # The request ID.
+        # The ID of the current request.
         self.request_id = request_id
         # The trace ID of the conversation.
         self.trace_id = trace_id
@@ -82,25 +82,25 @@ class CreateChatResponseBodyMessages(DaraModel):
         self.agents = agents
         # The list of generated artifacts.
         self.artifacts = artifacts
-        # The current call ID.
+        # The ID of the current call.
         self.call_id = call_id
-        # The list of message contents. Read the value field in segments where the type is text to obtain the text.
+        # The list of message contents. Read the value field in the fragment where type is text to obtain the text.
         self.contents = contents
-        # The supplementary description of the message. This field may not be returned.
+        # The supplementary description of the message, which may not be returned.
         self.detail = detail
         # The list of events carried in the message.
         self.events = events
-        # The parent call ID.
+        # The ID of the parent call.
         self.parent_call_id = parent_call_id
         # The role of the message sender.
         self.role = role
-        # The legacy message sequence number. This field may not be returned. Process messages in the order they arrive.
+        # The legacy message sequence number, which may not be returned. Process messages in the order they arrive.
         self.seq = seq
-        # The message timestamp as a string in nanoseconds.
+        # The message timestamp, represented as a string in nanoseconds.
         self.timestamp = timestamp
         # The list of tools involved in the current message.
         self.tools = tools
-        # The message type. This field may not be returned. Determine the content type based on the type field in contents.
+        # The message type, which may not be returned. Determine the content type based on the type field in contents.
         self.type = type
         # The protocol version of the message.
         self.version = version

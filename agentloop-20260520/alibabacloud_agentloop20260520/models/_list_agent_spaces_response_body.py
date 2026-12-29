@@ -16,11 +16,11 @@ class ListAgentSpacesResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The AgentSpaces information.
+        # The AgentSpace information.
         self.agent_spaces = agent_spaces
         # The maximum number of returned results.
         self.max_results = max_results
-        # The pagination token. This parameter is empty if no next page exists.
+        # The pagination token. This parameter is empty if there is no next page.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -88,6 +88,7 @@ class ListAgentSpacesResponseBodyAgentSpaces(DaraModel):
         description: str = None,
         mse_namespace: main_models.ListAgentSpacesResponseBodyAgentSpacesMseNamespace = None,
         region_id: str = None,
+        resource_group_id: str = None,
         sls_project: str = None,
         tags: List[main_models.ListAgentSpacesResponseBodyAgentSpacesTags] = None,
         update_time: str = None,
@@ -106,9 +107,11 @@ class ListAgentSpacesResponseBodyAgentSpaces(DaraModel):
         self.mse_namespace = mse_namespace
         # The region ID.
         self.region_id = region_id
+        # The resource group ID.
+        self.resource_group_id = resource_group_id
         # The name of the Simple Log Service project.
         self.sls_project = sls_project
-        # Returns only AgentSpace tags that are active in the current region and match the local instance. An empty array is returned when it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. Omission of this field does not indicate the absence of tags.
+        # Returns only the tags of AgentSpaces that are active in the current region and match the local instance. The value is an empty array if it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. The omission of this field does not indicate the absence of tags.
         self.tags = tags
         # The update time.
         # 
@@ -146,6 +149,9 @@ class ListAgentSpacesResponseBodyAgentSpaces(DaraModel):
         if self.region_id is not None:
             result['regionId'] = self.region_id
 
+        if self.resource_group_id is not None:
+            result['resourceGroupId'] = self.resource_group_id
+
         if self.sls_project is not None:
             result['slsProject'] = self.sls_project
 
@@ -179,6 +185,9 @@ class ListAgentSpacesResponseBodyAgentSpaces(DaraModel):
 
         if m.get('regionId') is not None:
             self.region_id = m.get('regionId')
+
+        if m.get('resourceGroupId') is not None:
+            self.resource_group_id = m.get('resourceGroupId')
 
         if m.get('slsProject') is not None:
             self.sls_project = m.get('slsProject')
@@ -238,7 +247,7 @@ class ListAgentSpacesResponseBodyAgentSpacesMseNamespace(DaraModel):
         namespace_id: str = None,
         namespace_name: str = None,
     ):
-        # The attach method for the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.
+        # The binding method of the MSE namespace. AutoCreated indicates that the namespace is automatically created by AgentLoop. UserSelected indicates that an existing namespace is selected and bound during the creation of the AgentSpace.
         self.bind_type = bind_type
         # The ID of the MSE namespace.
         self.namespace_id = namespace_id

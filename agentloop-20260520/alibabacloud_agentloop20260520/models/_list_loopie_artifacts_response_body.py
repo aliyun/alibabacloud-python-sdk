@@ -15,11 +15,11 @@ class ListLoopieArtifactsResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The list of files and subdirectories in the current folder.
+        # The list of files and subdirectories in the current directory.
         self.artifacts = artifacts
-        # The maximum number of files and folders to return per page.
+        # The maximum number of files and directories to return per page.
         self.max_results = max_results
-        # The pagination token for the next page. If this parameter is not returned or is empty, the last page is reached.
+        # The pagination token for the next page. If this parameter is not returned or is empty, it indicates that the last page is reached.
         self.next_token = next_token
         # The unique identifier of the request, which is used for troubleshooting.
         self.request_id = request_id
@@ -78,11 +78,11 @@ class ListLoopieArtifactsResponseBodyArtifacts(DaraModel):
         path: str = None,
         size: int = None,
     ):
-        # Indicates whether the item is a folder. A value of true indicates a folder, and a value of false indicates a file.
+        # Indicates whether the item is a directory. A value of true indicates a directory, and a value of false indicates a file.
         self.is_directory = is_directory
-        # The last modified time of the file. An empty string may be returned for a folder.
+        # The last modified time of the file. An empty string may be returned for a directory.
         self.last_modified = last_modified
-        # The relative path of the file or folder. When downloading a file, pass the file path as artifactPath.
+        # The relative path of the file or directory. When downloading a file, pass the file path as the artifactPath parameter.
         self.path = path
         # The size of the file, in bytes.
         self.size = size

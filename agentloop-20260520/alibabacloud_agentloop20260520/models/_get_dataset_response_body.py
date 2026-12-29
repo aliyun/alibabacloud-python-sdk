@@ -25,9 +25,9 @@ class GetDatasetResponseBody(DaraModel):
     ):
         # The name of the agent space.
         self.agent_space = agent_space
-        # 复制自数据广场时的开源许可证与来源归属快照信息。
+        # The snapshot information of the open-source license and source attribution when copied from the data marketplace.
         self.attribution = attribution
-        # The time when the resource was created in RFC 3339 format.
+        # The time when the resource was created, in RFC 3339 format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.create_time = create_time
@@ -41,13 +41,13 @@ class GetDatasetResponseBody(DaraModel):
         self.labels = labels
         # The region ID.
         self.region_id = region_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The table schema of the dataset.
         self.schema = schema
         # The data retention period in days.
         self.ttl_days = ttl_days
-        # The time when the resource was last updated in RFC 3339 format.
+        # The time when the resource was last updated, in RFC 3339 format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.update_time = update_time
@@ -163,15 +163,25 @@ class GetDatasetResponseBodyAttribution(DaraModel):
         source_url: str = None,
         variant_id: str = None,
     ):
+        # The author or publisher of the dataset.
         self.author = author
+        # The ID of the source entry in the data marketplace.
         self.catalog_id = catalog_id
+        # The SPDX identifier of the open-source license.
         self.license = license
+        # The full text of the open-source license.
         self.license_text = license_text
+        # The name of the source dataset.
         self.name = name
+        # The content of the open-source attribution notice.
         self.notice = notice
+        # The version identifier of the source dataset.
         self.release_id = release_id
+        # The SHA-256 checksum of the source data package.
         self.sha_256 = sha_256
+        # The URL of the upstream open-source repository.
         self.source_url = source_url
+        # The variant identifier of the source dataset.
         self.variant_id = variant_id
 
     def validate(self):

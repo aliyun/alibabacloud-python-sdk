@@ -14,6 +14,7 @@ class ListAgentSpacesRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
         region_id: str = None,
+        resource_group_id: str = None,
         tag: List[main_models.ListAgentSpacesRequestTag] = None,
     ):
         # The name of the AgentSpace.
@@ -24,7 +25,9 @@ class ListAgentSpacesRequest(DaraModel):
         self.next_token = next_token
         # The region ID.
         self.region_id = region_id
-        # Filters only active AgentSpaces in the current region. Multiple conditions are combined with AND, and keys must be unique. Omitting the value matches the existence of the key, and an empty character string is an exact match for an empty value. An empty array is equivalent to not using label filtering and retains the original cross-region resources.
+        # The resource group ID.
+        self.resource_group_id = resource_group_id
+        # Filters only active AgentSpaces in the current region. Multiple conditions are combined with the AND operator, and keys cannot be repeated. If the value is omitted, the filter matches the existence of the key. An empty character string is an exact match for an empty value. An empty array is equivalent to not using tag filtering and retains the original cross-region resources.
         self.tag = tag
 
     def validate(self):
@@ -50,6 +53,9 @@ class ListAgentSpacesRequest(DaraModel):
         if self.region_id is not None:
             result['regionId'] = self.region_id
 
+        if self.resource_group_id is not None:
+            result['resourceGroupId'] = self.resource_group_id
+
         result['tag'] = []
         if self.tag is not None:
             for k1 in self.tag:
@@ -70,6 +76,9 @@ class ListAgentSpacesRequest(DaraModel):
 
         if m.get('regionId') is not None:
             self.region_id = m.get('regionId')
+
+        if m.get('resourceGroupId') is not None:
+            self.resource_group_id = m.get('resourceGroupId')
 
         self.tag = []
         if m.get('tag') is not None:

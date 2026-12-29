@@ -17,7 +17,7 @@ class CreateLoopieThreadRequest(DaraModel):
     ):
         # **[Deprecated]** This parameter does not take effect. Specify the AgentSpace to which the session belongs by using attributes.agentspace.
         self.agentspace = agentspace
-        # The attributes of the session. For a global assistant session, you must set agentspace to the name of the AgentSpace, entry_type to global_assistant, and business_region to the ID of the region where your business is located.
+        # The session attributes. For a global assistant session, you must set agentspace to the name of the AgentSpace, entry_type to global_assistant, and business_region to the ID of the region where your business is located.
         self.attributes = attributes
         # The title of the session, which helps identify the session in the session list.
         self.title = title

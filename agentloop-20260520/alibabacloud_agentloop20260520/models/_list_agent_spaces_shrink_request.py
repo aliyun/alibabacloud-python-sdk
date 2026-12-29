@@ -11,6 +11,7 @@ class ListAgentSpacesShrinkRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
         region_id: str = None,
+        resource_group_id: str = None,
         tag_shrink: str = None,
     ):
         # The name of the AgentSpace.
@@ -21,7 +22,9 @@ class ListAgentSpacesShrinkRequest(DaraModel):
         self.next_token = next_token
         # The region ID.
         self.region_id = region_id
-        # Filters only active AgentSpaces in the current region. Multiple conditions are combined with AND, and keys must be unique. Omitting the value matches the existence of the key, and an empty character string is an exact match for an empty value. An empty array is equivalent to not using label filtering and retains the original cross-region resources.
+        # The resource group ID.
+        self.resource_group_id = resource_group_id
+        # Filters only active AgentSpaces in the current region. Multiple conditions are combined with the AND operator, and keys cannot be repeated. If the value is omitted, the filter matches the existence of the key. An empty character string is an exact match for an empty value. An empty array is equivalent to not using tag filtering and retains the original cross-region resources.
         self.tag_shrink = tag_shrink
 
     def validate(self):
@@ -44,6 +47,9 @@ class ListAgentSpacesShrinkRequest(DaraModel):
         if self.region_id is not None:
             result['regionId'] = self.region_id
 
+        if self.resource_group_id is not None:
+            result['resourceGroupId'] = self.resource_group_id
+
         if self.tag_shrink is not None:
             result['tag'] = self.tag_shrink
 
@@ -62,6 +68,9 @@ class ListAgentSpacesShrinkRequest(DaraModel):
 
         if m.get('regionId') is not None:
             self.region_id = m.get('regionId')
+
+        if m.get('resourceGroupId') is not None:
+            self.resource_group_id = m.get('resourceGroupId')
 
         if m.get('tag') is not None:
             self.tag_shrink = m.get('tag')

@@ -1,3 +1,10 @@
+2026-12-29 Version: 2.12.3
+- Update API CreateAgentSpace: add request parameters body.resourceGroupId.
+- Update API GetAgentSpace: add response parameters Body.resourceGroupId.
+- Update API ListAgentSpaces: add request parameters resourceGroupId.
+- Update API ListAgentSpaces: add response parameters Body.agentSpaces.$.resourceGroupId.
+
+
 2026-12-25 Version: 2.12.2
 - Update API CreateExperimentPlan: add request parameters body.datasetVersion.
 - Update API GetExperimentPlan: add response parameters Body.datasetVersion.

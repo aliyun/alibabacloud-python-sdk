@@ -10,7 +10,7 @@ class CreateLoopieArtifactUploadTokenRequest(DaraModel):
         artifact_path: str = None,
         name: str = None,
     ):
-        # The upload directory. If this parameter is left empty, the default directory is used. If specified, the path must start with upload/ and end with /. The maximum length of the path is 1,024 bytes.
+        # The upload directory. If you leave this parameter empty, the default directory is used. If you specify a value, it must start with upload/ and end with /. The maximum length of the path is 1024 bytes.
         self.artifact_path = artifact_path
         # The business name of the Loopie assistant. Set this parameter to agentloop_bot.
         # 

@@ -10,7 +10,9 @@ class CreateLoopieAgentRequest(DaraModel):
         description: str = None,
         name: str = None,
     ):
+        # The description of the agent. The existing description is not updated when you repeatedly create the agent.
         self.description = description
+        # The business name of the Loopie assistant. This parameter is required. Set this parameter to agentloop_bot.
         self.name = name
 
     def validate(self):

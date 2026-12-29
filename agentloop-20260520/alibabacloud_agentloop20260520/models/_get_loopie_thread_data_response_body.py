@@ -19,7 +19,7 @@ class GetLoopieThreadDataResponseBody(DaraModel):
         self.data = data
         # The maximum number of records to return per page.
         self.max_results = max_results
-        # The pagination token for the next page. If this parameter is not empty, use it as the nextToken for the next request. If this parameter is not returned or is empty, stop pagination.
+        # The pagination token for the next page. If this value is not empty, use it as the nextToken parameter in the next request. If this value is not returned or is empty, stop pagination.
         self.next_token = next_token
         # The unique identifier of the request, which is used for troubleshooting.
         self.request_id = request_id

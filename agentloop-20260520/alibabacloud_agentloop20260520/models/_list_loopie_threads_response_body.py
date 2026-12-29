@@ -100,7 +100,7 @@ class ListLoopieThreadsResponseBodyThreads(DaraModel):
         variables: main_models.ListLoopieThreadsResponseBodyThreadsVariables = None,
         version: int = None,
     ):
-        # The session attributes. For global assistant sessions, the entry_type is global_assistant. The agentspace and business_region attributes represent the business workspace and region, respectively.
+        # The session attributes. For global assistant sessions, the entry_type attribute is global_assistant. The agentspace and business_region attributes indicate the business workspace and region, respectively.
         self.attributes = attributes
         # The time when the session was created.
         self.create_time = create_time
@@ -112,9 +112,9 @@ class ListLoopieThreadsResponseBodyThreads(DaraModel):
         self.title = title
         # The time when the session was last updated.
         self.update_time = update_time
-        # The project and workspace information associated with the session.
+        # The information about the project and workspace associated with the session.
         self.variables = variables
-        # The session version number. The server generates this value when creating or updating a session. It may be a 19-digit integer. Read it as a 64-bit signed integer.
+        # The session version number. The server generates this value when creating or updating a session. The value may be a 19-digit integer. Read this value as a 64-bit signed integer.
         self.version = version
 
     def validate(self):

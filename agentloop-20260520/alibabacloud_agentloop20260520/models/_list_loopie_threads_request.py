@@ -22,7 +22,7 @@ class ListLoopieThreadsRequest(DaraModel):
         self.include_mission = include_mission
         # The maximum number of records to return per page.
         self.max_results = max_results
-        # The pagination token. Omit this parameter in the first query. In subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.
+        # The pagination token. Omit this parameter in the first query. For subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.
         self.next_token = next_token
         # A reserved parameter. Omit this parameter when querying global assistant sessions.
         self.object_id = object_id
