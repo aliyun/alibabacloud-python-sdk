@@ -13,25 +13,38 @@ class DescribeCostRulesRequest(DaraModel):
         gw_cluster_id: str = None,
         input_token_tier: str = None,
         model_name: str = None,
+        model_prefix: str = None,
         model_service_id: str = None,
         page_number: int = None,
         page_size: int = None,
         region_id: str = None,
     ):
-        # The cost rule ID.
+        # The ID of the cost rule.
         self.cost_rule_id = cost_rule_id
-        # The effective target type. Valid values: global, consumerGroup, and consumer.
+        # The type of the effective target. Valid values:
+        # - global
+        # - consumerGroup
+        # - consumer
         self.effective_target_type = effective_target_type
-        # The effective target value.
+        # The value of the effective target.
         self.effective_target_value = effective_target_value
         # The gateway instance ID.
         # 
         # This parameter is required.
         self.gw_cluster_id = gw_cluster_id
-        # The input token tier used for filtering. Returns rules that include this tier. An empty string filters the default tier. Valid values: 0-32K, 32K-64K, 64K-128K, 128K-256K, 256K-512K, 512K-1M, and 1M+.
+        # The input token tier used for filtering. Rules that include this tier are returned. An empty string specifies the default tier. Valid values:
+        # - 0-32K
+        # - 32K-64K
+        # - 64K-128K
+        # - 128K-256K
+        # - 256K-512K
+        # - 512K-1M
+        # - 1M+
         self.input_token_tier = input_token_tier
         # The name of the model, such as gpt-4 or qwen-turbo.
         self.model_name = model_name
+        # The prefix of the model name. You do not need to add wildcards. The percent sign (%) and underscore (_) are matched as regular characters. If both ModelPrefix and ModelName are specified, the intersection of the two conditions is used.
+        self.model_prefix = model_prefix
         # The ID of the model service.
         self.model_service_id = model_service_id
         # The page number.
@@ -72,6 +85,9 @@ class DescribeCostRulesRequest(DaraModel):
         if self.model_name is not None:
             result['ModelName'] = self.model_name
 
+        if self.model_prefix is not None:
+            result['ModelPrefix'] = self.model_prefix
+
         if self.model_service_id is not None:
             result['ModelServiceId'] = self.model_service_id
 
@@ -105,6 +121,9 @@ class DescribeCostRulesRequest(DaraModel):
 
         if m.get('ModelName') is not None:
             self.model_name = m.get('ModelName')
+
+        if m.get('ModelPrefix') is not None:
+            self.model_prefix = m.get('ModelPrefix')
 
         if m.get('ModelServiceId') is not None:
             self.model_service_id = m.get('ModelServiceId')

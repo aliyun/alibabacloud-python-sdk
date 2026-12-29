@@ -34,7 +34,11 @@ class DescribeDBClusterBranchesResponseBody(DaraModel):
         self.page_size = page_size
         # The ID of the request.
         self.request_id = request_id
-        # The status of the branch feature. Valid values: ON, OFF, and UNKNOWN. ON indicates that the feature is enabled. OFF indicates that the feature is disabled. UNKNOWN indicates that the control status cannot be determined. The backend status is retained, and UNKNOWN is not converted to OFF.
+        # The status of the branch feature. Valid values:
+        # - ON: Enabled.
+        # - OFF: Disabled.
+        # - UNKNOWN: The control status cannot be determined.
+        # The backend status is retained, and UNKNOWN is not converted to OFF.
         self.status = status
         # This field is returned only in branch list mode. It is not returned in status query mode.
         self.total_count = total_count
@@ -120,7 +124,7 @@ class DescribeDBClusterBranchesResponseBodyItems(DaraModel):
         self,
         branch_name: str = None,
     ):
-        # The branch name. The name and letter case returned by the backend are retained.
+        # The name and letter case returned by the backend are retained.
         self.branch_name = branch_name
 
     def validate(self):

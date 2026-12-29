@@ -19,13 +19,13 @@ class GetPolarClawConfigResponseBody(DaraModel):
     ):
         # The application ID.
         self.application_id = application_id
-        # The response status code.
+        # The returned status code.
         self.code = code
         # The configuration.
         self.config = config
-        # The configuration hash, which is used as an optimistic lock for subsequent patch operations.
+        # The configuration hash.
         self.hash = hash
-        # The response message.
+        # The returned message.
         self.message = message
         # The OpenClaw version.
         self.openclaw_version = openclaw_version

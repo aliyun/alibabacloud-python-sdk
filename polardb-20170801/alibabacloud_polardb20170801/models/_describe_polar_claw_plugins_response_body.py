@@ -112,25 +112,25 @@ class DescribePolarClawPluginsResponseBodyPlugins(DaraModel):
         status: str = None,
         version: str = None,
     ):
-        # The list of provided channel IDs. An empty array indicates that no channel IDs are available.
+        # The list of provided channel IDs. An empty array indicates no channel IDs.
         self.channel_ids = channel_ids
         # The description of the plugin.
         self.description = description
-        # The error message. If this field is missing, no error occurred.
+        # The error message. A missing value indicates no error.
         self.error = error
-        # The format of the plugin. This field can be an empty string.
+        # The format of the plugin. This can be an empty string.
         self.format = format
         # The plugin ID.
         self.id = id
         # The display name of the plugin.
         self.name = name
-        # The origin of the plugin. Valid values: `bundled` (built-in), `global` (global), and `user-install` (user-installed).
+        # The origin. Valid values: `bundled` (built-in), `global` (global), and `user-install` (user-installed).
         self.origin = origin
-        # The list of provided provider IDs. An empty array indicates that no provider IDs are available.
+        # The list of provided provider IDs. An empty array indicates no provider IDs.
         self.provider_ids = provider_ids
         # The path to the plugin entry file.
         self.source = source
-        # The status of the plugin. Valid values: `loaded` (loaded), `disabled` (disabled), and `error` (failed to load).
+        # The status of the plugin. Valid values: `loaded`, `disabled`, and `error`.
         self.status = status
         # The version number.
         self.version = version
@@ -223,9 +223,9 @@ class DescribePolarClawPluginsResponseBodyDiagnostics(DaraModel):
         plugin_id: str = None,
         source: str = None,
     ):
-        # The diagnostic level. Valid values: `error` and `warn`.
+        # The level of the diagnostic information. Valid values: `error` and `warn`.
         self.level = level
-        # The details of the diagnostic message.
+        # The details of the diagnostic information.
         self.message = message
         # The ID of the associated plugin.
         self.plugin_id = plugin_id

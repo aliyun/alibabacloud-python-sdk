@@ -21430,6 +21430,8 @@ class Client(OpenApiClient):
             query['InputTokenTier'] = request.input_token_tier
         if not DaraCore.is_null(request.model_name):
             query['ModelName'] = request.model_name
+        if not DaraCore.is_null(request.model_prefix):
+            query['ModelPrefix'] = request.model_prefix
         if not DaraCore.is_null(request.model_service_id):
             query['ModelServiceId'] = request.model_service_id
         if not DaraCore.is_null(request.page_number):
@@ -21476,6 +21478,8 @@ class Client(OpenApiClient):
             query['InputTokenTier'] = request.input_token_tier
         if not DaraCore.is_null(request.model_name):
             query['ModelName'] = request.model_name
+        if not DaraCore.is_null(request.model_prefix):
+            query['ModelPrefix'] = request.model_prefix
         if not DaraCore.is_null(request.model_service_id):
             query['ModelServiceId'] = request.model_service_id
         if not DaraCore.is_null(request.page_number):

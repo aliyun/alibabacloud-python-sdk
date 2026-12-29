@@ -1,3 +1,7 @@
+2026-12-29 Version: 9.8.6
+- Update API DescribeCostRules: add request parameters ModelPrefix.
+
+
 2026-12-25 Version: 9.8.5
 - Update API CreateApplication: add response parameters Body.ModelSpaceName.
 

@@ -10,11 +10,11 @@ class GetPolarClawConfigRequest(DaraModel):
         application_id: str = None,
         config_path: str = None,
     ):
-        # The application ID. Usage note: In the Prerequisites section, specify that the ApplicationId can be obtained by calling DescribeApplications (filtered by ApplicationType=polardb_polarclaw), and indicate the retrieval path in the description of the ApplicationId parameter.
+        # The application ID. Usage notes: In the Prerequisites section, specify that the ApplicationId can be obtained by calling DescribeApplications (filtering by ApplicationType=polardb_polarclaw), and indicate the retrieval path in the ApplicationId parameter description.
         # 
         # This parameter is required.
         self.application_id = application_id
-        # Filters configuration sections by a JSONPath dot-notation path. If this parameter is left empty, all configurations are returned.
+        # The JSONPath dot-notation path used to filter configuration sections. If this parameter is left empty, all configurations are returned.
         self.config_path = config_path
 
     def validate(self):

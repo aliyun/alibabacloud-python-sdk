@@ -20,7 +20,7 @@ class DescribeDBClusterBranchesRequest(DaraModel):
         self.page_number = page_number
         # This parameter takes effect only when StatusOnly is set to false. Default value: 30. Valid values: 1 to 100. If StatusOnly is set to true, this parameter is ignored and validated by the backend based on the query mode.
         self.page_size = page_size
-        # Specifies whether to query only the persistent control status. Default value: true. If this parameter is set to true, the kernel branch list is not queried. If you explicitly set this parameter to false, the branch list and pagination information are returned.
+        # Specifies whether to query only the persistent control status. Default value: true. If you set this parameter to true, the kernel branch list is not queried. If you explicitly set this parameter to false, the branch list and pagination information are returned.
         self.status_only = status_only
 
     def validate(self):

@@ -28,7 +28,7 @@ class DescribeCostRulesResponseBody(DaraModel):
         self.page_size = page_size
         # Id of the request
         self.request_id = request_id
-        # The total number of pages.
+        # The total number of pages calculated based on the total number of filtered logical cost rules and the number of entries per page.
         self.total_pages = total_pages
         # The total number of records.
         self.total_record_count = total_record_count
@@ -121,15 +121,15 @@ class DescribeCostRulesResponseBodyItems(DaraModel):
         output_cost_points_per_million: str = None,
         video_cost_points_per_second: str = None,
     ):
-        # The cache read cost points per million tokens. Default value: 0.
+        # The cache cost points per million tokens. Default value: 0.
         self.cache_cost_points_per_million = cache_cost_points_per_million
         # The cache creation cost points per million tokens.
         self.cache_creation_cost_points_per_million = cache_creation_cost_points_per_million
-        # The ID of the cost rule.
+        # The cost rule ID.
         self.cost_rule_id = cost_rule_id
-        # The effective end time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).
+        # The effective end time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
         self.effective_end_time = effective_end_time
-        # The effective start time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).
+        # The effective start time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
         self.effective_start_time = effective_start_time
         # The effective target type.
         self.effective_target_type = effective_target_type
@@ -139,7 +139,7 @@ class DescribeCostRulesResponseBodyItems(DaraModel):
         self.explicit_cache_cost_points_per_million = explicit_cache_cost_points_per_million
         # The creation time.
         self.gmt_created = gmt_created
-        # The last update time.
+        # The update time.
         self.gmt_modified = gmt_modified
         # The gateway instance ID.
         self.gw_cluster_id = gw_cluster_id
@@ -149,11 +149,11 @@ class DescribeCostRulesResponseBodyItems(DaraModel):
         self.input_cost_points_per_million = input_cost_points_per_million
         # The input token tier. An empty value indicates a legacy or default rule.
         self.input_token_tier = input_token_tier
-        # The non-cumulative tiered pricing for input tokens. Each element contains Tier and InputCostPointsPerMillion.
+        # The non-cumulative tiered pricing for input tokens. Each element includes Tier and InputCostPointsPerMillion.
         self.input_token_tiers = input_token_tiers
-        # The name of the model.
+        # The model name.
         self.model = model
-        # The ID of the model service.
+        # The model service ID.
         self.model_service_id = model_service_id
         # The model service name.
         self.model_service_name = model_service_name
@@ -310,7 +310,7 @@ class DescribeCostRulesResponseBodyItemsInputTokenTiers(DaraModel):
         input_cost_points_per_million: str = None,
         tier: str = None,
     ):
-        # The input cost points per million tokens for this tier.
+        # The input cost points per million tokens for the tier.
         self.input_cost_points_per_million = input_cost_points_per_million
         # The token tier. Valid values: "" (default tier), 0-32K, 32K-64K, 64K-128K, 128K-256K, 256K-512K, 512K-1M, and 1M+.
         self.tier = tier
