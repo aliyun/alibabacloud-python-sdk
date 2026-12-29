@@ -12,6 +12,7 @@ class UploadUserCertificateRequest(DaraModel):
         self,
         cert: str = None,
         client_token: str = None,
+        dry_run: bool = None,
         encrypt_cert: str = None,
         encrypt_private_key: str = None,
         instance_id: str = None,
@@ -22,28 +23,34 @@ class UploadUserCertificateRequest(DaraModel):
         sign_private_key: str = None,
         tags: List[main_models.UploadUserCertificateRequestTags] = None,
     ):
-        # The content of a non-ShangMi certificate in PEM format.
+        # The content of the non-ShangMi (SM) certificate in PEM format.
         self.cert = cert
         # The client token that is used to ensure the idempotence of the request.
         self.client_token = client_token
-        # The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+        # Specifies whether to perform a dry run on this request. Valid values:
+        # 
+        # - **true**: sends a check request and does not create an application load balancing instance. The check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+        # 
+        # - **false** (default): sends a normal request. If the check succeeds, the HTTP 2xx status code is returned and the operation is directly performed.
+        self.dry_run = dry_run
+        # The content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
         self.encrypt_cert = encrypt_cert
-        # The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+        # The private key content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
         self.encrypt_private_key = encrypt_private_key
         # The identifier of the upload instance after certificate upload hosting is enabled.
         self.instance_id = instance_id
-        # The private key content of a non-ShangMi certificate in PEM format.
+        # The private key content of the non-ShangMi (SM) certificate in PEM format.
         self.key = key
-        # The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.
-        # > Certificate names must be unique within the same account.
+        # The custom certificate name. Maximum length: 63 characters. All character types are supported, including letters, digits, and underscores.
+        # > The certificate name must be unique within the same account.
         # 
         # This parameter is required.
         self.name = name
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+        # The content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
         self.sign_cert = sign_cert
-        # The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+        # The private key content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
         self.sign_private_key = sign_private_key
         # The list of tags.
         self.tags = tags
@@ -64,6 +71,9 @@ class UploadUserCertificateRequest(DaraModel):
 
         if self.client_token is not None:
             result['ClientToken'] = self.client_token
+
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
 
         if self.encrypt_cert is not None:
             result['EncryptCert'] = self.encrypt_cert
@@ -103,6 +113,9 @@ class UploadUserCertificateRequest(DaraModel):
 
         if m.get('ClientToken') is not None:
             self.client_token = m.get('ClientToken')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('EncryptCert') is not None:
             self.encrypt_cert = m.get('EncryptCert')

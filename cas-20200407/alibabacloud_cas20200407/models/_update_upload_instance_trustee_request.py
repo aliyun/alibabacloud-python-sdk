@@ -12,14 +12,15 @@ class UpdateUploadInstanceTrusteeRequest(DaraModel):
         name: str = None,
         trustee_flag: int = None,
     ):
-        # The ID of the certificate. You must specify either CertificateId or OrderId.
+        # The ID of the certificate. You must specify either CertificateId or OrderId. They cannot both be empty.
         self.certificate_id = certificate_id
         # The ID of the instance. You can obtain the instance ID by purchasing a subscription instance in the Alibaba Cloud Management Console. The format is cas_dv-cn-XXX.
         self.instance_id = instance_id
         # The custom certificate name. The name can be up to 128 characters in length and can contain all types of characters, including letters, digits, and underscores.
-        # > Certificate names must be unique for the same user.
+        # > Certificate names must be unique within the same account.
         self.name = name
         # Specifies whether hosting is enabled. Valid values:
+        # 
         # - 1: Yes.
         # - 0: No.
         self.trustee_flag = trustee_flag

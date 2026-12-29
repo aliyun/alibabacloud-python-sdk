@@ -19,6 +19,7 @@ class UpdateInstanceRequest(DaraModel):
         country_code: str = None,
         csr: str = None,
         domain: str = None,
+        dry_run: bool = None,
         generate_csr_method: str = None,
         instance_id: str = None,
         key_algorithm: str = None,
@@ -33,35 +34,41 @@ class UpdateInstanceRequest(DaraModel):
         self.auto_reissue = auto_reissue
         # The auto-renewal status. Valid values:
         # 
-        # - **enable**: Automatic renewal.
+        # - **enable**: Auto-renewal.
         # - **disable**: Manual renewal. You are notified by internal messages before the instance expires.
         self.auto_renewal_status = auto_renewal_status
         # The name of the instance. When a certificate is issued, this name is used as the default name of the certificate.
         self.certificate_name = certificate_name
-        # The city where the company or organization of the user who purchases the certificate is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
+        # The city where the company or organization to which the user who purchases the certificate belongs is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
         self.city = city
         # The ID of the company information. This parameter is required for OV and EV certificates. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
         self.company_id = company_id
         # The list of contact IDs. If contacts already exist, you do not need to specify this parameter. If no contacts are configured, you must specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate later.
         self.contact_id_list = contact_id_list
-        # The code of the country or region where the organization of the certificate is located. For example, CN indicates China, and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
+        # The code of the country or region where the organization specified in the certificate is located. For example, CN indicates China, and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
         self.country_code = country_code
-        # The content of the CSR. You can use OpenSSL or Keytool to generate a CSR. For more information, see [How to generate a CSR file](https://help.aliyun.com/document_detail/42218.html).
+        # The content of the CSR. You can use the OpenSSL or Keytool tool to generate a CSR. For more information, see [How to create a CSR file](https://help.aliyun.com/document_detail/42218.html).
         self.csr = csr
-        # The domain name to be bound to the certificate. Requirements:
+        # The domain name to be bound to the certificate. The requirements are as follows:
         # 
-        # - You can specify a single domain name or a wildcard domain name (such as `*.aliyundoc.com`).
-        # - You can specify multiple domain names. Separate multiple domain names with commas (,). The first domain name determines whether a free domain name is provided.
+        # - You can specify a single domain name or a wildcard domain name, such as `*.aliyundoc.com`.
+        # - You can specify multiple domain names. Separate multiple domain names with commas (,). Whether a free domain name is provided is determined based on the first domain name.
         # 
         # >Notice:  
         # 
-        # When you bind multiple domain names to a certificate, this parameter is required. This parameter and the **Csr** parameter cannot be empty at the same time. If you specify both this parameter and the **Csr** parameter, the value of the **CN** field in the **Csr** parameter is used as the domain name bound to the certificate.
+        # If multiple domain names are bound to the certificate, this parameter is required. This parameter and the **Csr** parameter cannot be empty at the same time. If you specify both this parameter and the **Csr** parameter, the value of the **CN** field in the **Csr** parameter is used as the domain name bound to the certificate.
         self.domain = domain
-        # The method used to generate the certificate signing request (CSR). Default value: online. Valid values:
-        # - online: The system generates the CSR. In this case, the Csr parameter is ignored.
-        # - upload: You upload the CSR. In this case, the Csr parameter is required.
+        # Specifies whether to only precheck this request. Valid values:
+        # 
+        # true: The system checks the request but does not create the instance. Check items include whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the error code DryRunOperation is returned.
+        # 
+        # false (default): The system sends a normal request and creates the instance if the check succeeds.
+        self.dry_run = dry_run
+        # The method to generate the certificate signing request (CSR). Default value: online. Valid values:
+        # - online: The system generates the CSR, and the Csr parameter is ignored.
+        # - upload: You upload the CSR, and the Csr parameter is required.
         self.generate_csr_method = generate_csr_method
-        # The ID of the instance. The instance must be purchased as a subscription instance in the Alibaba Cloud Management Console. The format is cas_dv-cn-XXX.
+        # The ID of the instance. You can obtain the instance ID by purchasing a subscription instance in the Alibaba Cloud Management Console. The format is cas_dv-cn-XXX.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -79,7 +86,7 @@ class UpdateInstanceRequest(DaraModel):
         # The list of tags.
         self.tags = tags
         # The verification method for the certificate application. Valid values:
-        # - DNS: DNS verification, which uses TXT or CNAME records.
+        # - DNS: DNS verification, which uses a TXT or CNAME record.
         # - HTTP: File verification.
         self.validation_method = validation_method
 
@@ -120,6 +127,9 @@ class UpdateInstanceRequest(DaraModel):
 
         if self.domain is not None:
             result['Domain'] = self.domain
+
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
 
         if self.generate_csr_method is not None:
             result['GenerateCsrMethod'] = self.generate_csr_method
@@ -175,6 +185,9 @@ class UpdateInstanceRequest(DaraModel):
         if m.get('Domain') is not None:
             self.domain = m.get('Domain')
 
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
+
         if m.get('GenerateCsrMethod') is not None:
             self.generate_csr_method = m.get('GenerateCsrMethod')
 
@@ -209,11 +222,11 @@ class UpdateInstanceRequestTags(DaraModel):
     ):
         # The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.tag_key = tag_key
         # The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.tag_value = tag_value
 
     def validate(self):

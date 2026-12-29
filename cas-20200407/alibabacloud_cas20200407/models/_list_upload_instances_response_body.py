@@ -18,13 +18,13 @@ class ListUploadInstancesResponseBody(DaraModel):
     ):
         # The instances.
         self.instance_list = instance_list
-        # The maximum number of entries to return for a single request. Default value: 20.
+        # The maximum number of entries to return per page. Default value: 20.
         self.max_results = max_results
-        # The pagination token for the next query. If this parameter is empty, no more results are available.
+        # The token used to start the next query. An empty value indicates that no more results are available.
         self.next_token = next_token
         # The ID of the request.
         self.request_id = request_id
-        # The total number of results.
+        # The total number of entries returned.
         self.total_count = total_count
 
     def validate(self):
@@ -102,7 +102,7 @@ class ListUploadInstancesResponseBodyInstanceList(DaraModel):
         updated_count: int = None,
         upload_instance_id: int = None,
     ):
-        # The key algorithm used by the CSR. Valid values: RSA, ECC, and SM2.
+        # The key algorithm used for the CSR. Valid values: RSA, ECC, and SM2.
         self.algorithm = algorithm
         # All domain names.
         self.all_domain = all_domain
@@ -113,20 +113,20 @@ class ListUploadInstancesResponseBodyInstanceList(DaraModel):
         # The name of the certificate.
         self.certificate_name = certificate_name
         # The status of the certificate. Valid values:
-        # - **issued**: issued
-        # - **revoked**: revoked
-        # - **willExpire**: about to expire
-        # - **expired**: expired
+        # - **issued**: Issued.
+        # - **revoked**: Revoked.
+        # - **willExpire**: Expiring soon.
+        # - **expired**: Expired.
         self.certificate_status = certificate_status
-        # The domain name associated with the certificate.
+        # The domain name bound to the certificate.
         self.domain = domain
         # The ID of the instance.
         self.instance_id = instance_id
         # The issuer.
         self.issuer = issuer
-        # The length of the key algorithm.
-        # - The length of the RSA algorithm is generally 2048, 3072, or 4096.
-        # - The length of the ECC and SM2 algorithms is generally 256.
+        # The key length.
+        # - For the RSA algorithm, the key length is typically 2048, 3072, or 4096.
+        # - For the ECC and SM2 algorithms, the key length is typically 256.
         self.key_size = key_size
         # The name of the contact.
         self.name = name
@@ -136,22 +136,20 @@ class ListUploadInstancesResponseBodyInstanceList(DaraModel):
         self.not_before = not_before
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The subject alternative names (SANs) of the certificate.
+        # The Subject Alternative Names (SANs) of the certificate.
         self.sans = sans
         # The instance status. Valid values:
-        # - **inactive**: not in use
-        # - **pending**: under review, and the latest certificate is committed for review
-        # - **willExpire**: the instance is about to expire
-        # - **expired**: the instance has expired
-        # - **refund**: refunded
-        # - **normal**: normal
-        # - **closed**: shutdown and unavailable
+        # - **inactive**: Pending use.
+        # - **pending**: Under review. The latest certificate is committed for review.
+        # - **willExpire**: Expiring soon.
+        # - **expired**: Expired.
+        # - **refund**: Refunded.
+        # - **normal**: Normal.
+        # - **closed**: Shutdown and unavailable.
         self.status = status
-        # Specifies whether hosting is enabled.
-        # 
-        # Valid values:
-        # - 1: yes.
-        # - 0: no.
+        # Specifies whether hosting is enabled. Valid values:
+        # - 1: Yes.
+        # - 0: No.
         self.trustee_flag = trustee_flag
         # The number of cloud services where the certificate is deployed.
         self.updated_count = updated_count

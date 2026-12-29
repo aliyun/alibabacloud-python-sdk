@@ -20,7 +20,7 @@ class ListUploadInstanceCertificatesResponseBody(DaraModel):
         self.certificate_list = certificate_list
         # The maximum number of entries to return per page.
         self.max_results = max_results
-        # The pagination token for the next query. If NextToken is empty, no more results are available.
+        # The token used to start the next query. If NextToken is empty, no more results are available.
         self.next_token = next_token
         # The ID of the request.
         self.request_id = request_id
@@ -109,11 +109,11 @@ class ListUploadInstanceCertificatesResponseBodyCertificateList(DaraModel):
         # - **ECC**: ECC algorithm.
         # - **SM2**: SM2 algorithm.
         self.algorithm = algorithm
-        # The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across various Alibaba Cloud services.
+        # The global certificate ID. The format is Certificate ID + "-" + site region ID. This ID is commonly used across various Alibaba Cloud services.
         # - For the China site, the format is Certificate ID + "-cn-hangzhou".
-        # - For the International site, the format is Certificate ID + "-ap-southeast-1".
+        # - For the international site, the format is Certificate ID + "-ap-southeast-1".
         # 
-        # For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the International site is "123-ap-southeast-1".
+        # For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the international site is "123-ap-southeast-1".
         self.cert_identifier = cert_identifier
         # The ID of the certificate.
         self.certificate_id = certificate_id
@@ -138,19 +138,19 @@ class ListUploadInstanceCertificatesResponseBodyCertificateList(DaraModel):
         self.exist_private_key = exist_private_key
         # The public key fingerprint.
         self.finger_print = finger_print
-        # The certificate instance ID.
+        # The instance ID of the certificate.
         self.instance_id = instance_id
-        # The certificate issuer.
+        # The certification authority.
         self.issuer = issuer
         # The key length of the algorithm.
-        # - The length of the RSA algorithm is typically 2048, 3072, or 4096 bits.
-        # - The length of the ECC and SM2 algorithms is typically 256 bits.
+        # - The length of the RSA algorithm is generally 2048, 3072, or 4096.
+        # - The length of the ECC and SM2 algorithms is generally 256.
         self.key_size = key_size
         # The end time of the certificate validity period.
         self.not_after = not_after
         # The start time of the certificate validity period.
         self.not_before = not_before
-        # The certificate sequence number. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+        # The certificate serial number. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
         self.serial_no = serial_no
         # The branch name, tag name, or commit version.
         self.sha = sha

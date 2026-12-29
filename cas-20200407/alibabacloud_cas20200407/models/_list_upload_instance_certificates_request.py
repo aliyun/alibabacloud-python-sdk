@@ -19,11 +19,11 @@ class ListUploadInstanceCertificatesRequest(DaraModel):
         # - **willExpire**: Expiring soon.
         # - **expired**: Expired.
         self.certificate_status = certificate_status
-        # The identifier of the upload instance after upload certificate hosting is enabled.
+        # The identifier of the upload instance after uploaded certificate hosting is enabled.
         self.instance_id = instance_id
-        # The maximum number of entries to return in this request.
+        # The maximum number of entries to return for the current request.
         self.max_results = max_results
-        # The pagination token for the next query. If NextToken is empty, no more results are available.
+        # The token used to start the next query. If NextToken is empty, no more results are available.
         self.next_token = next_token
         # The ID of the resource group. You can obtain the ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
         self.resource_group_id = resource_group_id

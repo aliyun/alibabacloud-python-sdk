@@ -182,6 +182,8 @@ class Client(OpenApiClient):
     ) -> main_models.ApplyCertificateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -210,6 +212,8 @@ class Client(OpenApiClient):
     ) -> main_models.ApplyCertificateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -478,6 +482,8 @@ class Client(OpenApiClient):
     ) -> main_models.CancelPendingCertificateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -506,6 +512,8 @@ class Client(OpenApiClient):
     ) -> main_models.CancelPendingCertificateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -2032,6 +2040,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -2062,6 +2072,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -2178,6 +2190,8 @@ class Client(OpenApiClient):
             query['CertId'] = request.cert_id
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -2208,6 +2222,8 @@ class Client(OpenApiClient):
             query['CertId'] = request.cert_id
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -5690,6 +5706,8 @@ class Client(OpenApiClient):
     ) -> main_models.RefundInstanceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -5718,6 +5736,8 @@ class Client(OpenApiClient):
     ) -> main_models.RefundInstanceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -5840,6 +5860,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.certificate_id):
             query['CertificateId'] = request.certificate_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -5870,6 +5892,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.certificate_id):
             query['CertificateId'] = request.certificate_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -6778,6 +6802,8 @@ class Client(OpenApiClient):
             query['Csr'] = request.csr
         if not DaraCore.is_null(request.domain):
             query['Domain'] = request.domain
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.generate_csr_method):
             query['GenerateCsrMethod'] = request.generate_csr_method
         if not DaraCore.is_null(request.instance_id):
@@ -6836,6 +6862,8 @@ class Client(OpenApiClient):
             query['Csr'] = request.csr
         if not DaraCore.is_null(request.domain):
             query['Domain'] = request.domain
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.generate_csr_method):
             query['GenerateCsrMethod'] = request.generate_csr_method
         if not DaraCore.is_null(request.instance_id):
@@ -7214,6 +7242,8 @@ class Client(OpenApiClient):
             query['Cert'] = request.cert
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.encrypt_cert):
             query['EncryptCert'] = request.encrypt_cert
         if not DaraCore.is_null(request.encrypt_private_key):
@@ -7262,6 +7292,8 @@ class Client(OpenApiClient):
             query['Cert'] = request.cert
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.encrypt_cert):
             query['EncryptCert'] = request.encrypt_cert
         if not DaraCore.is_null(request.encrypt_private_key):

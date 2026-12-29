@@ -15,20 +15,22 @@ class ListUploadInstancesRequest(DaraModel):
         trustee_flag: int = None,
     ):
         # The status of the certificate. Valid values:
-        # - **issued**: issued
-        # - **revoked**: revoked
-        # - **willExpire**: about to expire
-        # - **expired**: expired
+        # - **issued**: Issued.
+        # - **revoked**: Revoked.
+        # - **willExpire**: Expiring soon.
+        # - **expired**: Expired.
         self.certificate_status = certificate_status
-        # The keyword for fuzzy match, which matches domain names, instance names, or corresponding resource IDs.
+        # The keyword for fuzzy match. The keyword matches domain names, instance names, or corresponding resource IDs.
         self.keyword = keyword
-        # The maximum number of entries to return for a single request. Default value: 20.
+        # The maximum number of entries to return per page. Default value: 20.
         self.max_results = max_results
-        # The pagination token for the next query. If this parameter is empty, no more results are available.
+        # The token used to start the next query. An empty value indicates that no more results are available.
         self.next_token = next_token
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # Specifies whether hosting is enabled. Valid values: 1: yes. 0: no.
+        # Specifies whether hosting is enabled. Valid values:
+        # - 1: Yes.
+        # - 0: No.
         self.trustee_flag = trustee_flag
 
     def validate(self):

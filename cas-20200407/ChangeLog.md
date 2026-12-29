@@ -1,3 +1,14 @@
+2026-12-29 Version: 3.10.1
+- Update API ApplyCertificate: add request parameters DryRun.
+- Update API CancelPendingCertificate: add request parameters DryRun.
+- Update API DeleteInstance: add request parameters DryRun.
+- Update API DeleteUserCertificate: add request parameters DryRun.
+- Update API RefundInstance: add request parameters DryRun.
+- Update API RevokeCertificate: add request parameters DryRun.
+- Update API UpdateInstance: add request parameters DryRun.
+- Update API UploadUserCertificate: add request parameters DryRun.
+
+
 2026-12-11 Version: 3.10.0
 - Support API ListUploadInstanceCertificates.
 - Support API ListUploadInstances.

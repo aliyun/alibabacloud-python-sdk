@@ -17,7 +17,7 @@ class UploadUserCertificateResponseBody(DaraModel):
         self.cert_id = cert_id
         # The request ID.
         self.request_id = request_id
-        # The instance ID of the certificate to be operated on.
+        # The instance ID of the certificate to be operated.
         self.resource_id = resource_id
         # The primary key of the upload instance.
         self.upload_instance_id = upload_instance_id
