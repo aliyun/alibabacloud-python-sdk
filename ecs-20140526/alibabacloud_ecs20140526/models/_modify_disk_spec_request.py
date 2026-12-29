@@ -32,30 +32,30 @@ class ModifyDiskSpecRequest(DaraModel):
         # 
         # - cloud_efficiency: ultra disk.
         # 
-        # Default value: null, which indicates that no specification change is performed on the disk.
+        # Default value: null, which indicates that no upgrade or downgrade is performed on the disk.
         # 
         # > - The preceding valid values are listed in descending order of disk performance. If the specified disk is a subscription disk, you cannot downgrade the disk category.
         # 
         # <props="china">
-        # - ESSD Entry disks support specification changes only to enterprise SSDs and ESSD AutoPL disks. For more information, see [Change the category of a disk](https://help.aliyun.com/document_detail/161980.html).
+        # - ESSD Entry disks can only be modified to enterprise SSDs or ESSD AutoPL disks. For more information, see [Modify the category of a disk](https://help.aliyun.com/document_detail/161980.html).
         self.disk_category = disk_category
-        # The ID of the disk.
+        # The ID of the cloud disk.
         # 
         # This parameter is required.
         self.disk_id = disk_id
         # Specifies whether to only precheck the request. Valid values:
         # 
-        # * true: The request is prechecked but not executed. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+        # * true: sends a check request. The check items include whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
         # 
-        # * false: The request is prechecked and executed. If the request passes the precheck, a 2xx HTTP status code is returned and the disk specifications are changed or the ESSD performance level is modified.
+        # * false: sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and the cloud disk category or ESSD performance level is directly modified.
         # 
         # Default value: false.
         self.dry_run = dry_run
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The performance control parameters of the disk.
+        # The set of cloud disk performance control parameters.
         self.performance_control_options = performance_control_options
-        # The performance level (PL) of an enterprise SSD disk (not a standard SSD). Valid values:
+        # The performance level (PL) of an enterprise SSD. Valid values:
         # 
         # - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
         # - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
@@ -64,13 +64,13 @@ class ModifyDiskSpecRequest(DaraModel):
         # 
         # Default value: PL1.
         self.performance_level = performance_level
-        # Specifies the provisioned read and write IOPS for the ESSD AutoPL disk.
+        # The provisioned read and write IOPS of the ESSD AutoPL disk.
         # 
-        # Valid values: 0 to min{50,000, 1,000 × capacity - baseline performance}.
+        # Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}.
         # 
-        # Baseline performance = min{1,800 + 50 × capacity, 50,000}.
+        # Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
         # 
-        # > This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned configurations of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
+        # > This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned information of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
         self.provisioned_iops = provisioned_iops
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -164,23 +164,25 @@ class ModifyDiskSpecRequestPerformanceControlOptions(DaraModel):
         recover: str = None,
         throughput: int = None,
     ):
-        # The target IOPS of the disk. You can only modify the IOPS of disks in dedicated block storage clusters.
+        # The target IOPS of the cloud disk. You can only modify the IOPS of cloud disks in dedicated block storage clusters.
         # 
-        # Valid values: 900 to the maximum IOPS of a single disk. Step: 100.
+        # Valid values: 900 to the maximum IOPS of a single disk, in increments of 100.
         # 
-        # For more information, see [Disk performance](https://help.aliyun.com/document_detail/25382.html).
+        # 
+        # For more information, see [Cloud disk performance](https://help.aliyun.com/document_detail/25382.html).
         self.iops = iops
-        # Resets the disk performance. This parameter is supported only for disks in dedicated block storage clusters.
+        # Specifies whether to reset the cloud disk performance. This parameter is supported only for cloud disks in dedicated block storage clusters.
         # 
-        # If you specify this parameter, the PerformanceControlOptions.IOPS and PerformanceControlOptions.Throughput parameters do not take effect.
+        # After you specify this parameter, the PerformanceControlOptions.IOPS and PerformanceControlOptions.Throughput parameters do not take effect.
         # 
-        # Currently, you can only set this parameter to All, which resets the disk IOPS and throughput to their initial values.
+        # 
+        # Currently, you can only set this parameter to All, which resets the cloud disk IOPS and throughput to their initial values.
         self.recover = recover
-        # The target throughput of the disk. Unit: MB/s. You can only modify the throughput of disks in dedicated block storage clusters.
+        # The target throughput of the cloud disk. You can only modify the throughput of cloud disks in dedicated block storage clusters. Unit: MB/s.
         # 
         # Valid values: 60 to the maximum throughput of a single disk.
         # 
-        # For more information, see [Disk performance](https://help.aliyun.com/document_detail/25382.html).
+        # For more information, see [Cloud disk performance](https://help.aliyun.com/document_detail/25382.html).
         self.throughput = throughput
 
     def validate(self):

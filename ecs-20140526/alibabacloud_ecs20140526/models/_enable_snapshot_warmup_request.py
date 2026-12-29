@@ -15,11 +15,11 @@ class EnableSnapshotWarmupRequest(DaraModel):
         snapshot_id: str = None,
         zone_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://www.alibabacloud.com/help/en/ecs/developer-reference/how-to-ensure-idempotence).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://www.alibabacloud.com/help/en/ecs/developer-reference/how-to-ensure-idempotence).
         self.client_token = client_token
         # The maximum number of disks with lossless performance that can be concurrently created from a prefetched snapshot at a time.
         # 
-        # Disks created within the specified limit deliver lossless data loading performance. Disks created beyond this limit do not benefit from the performance advantages of prefetching.
+        # Disks created within the specified limit have lossless data loading performance. Disks created beyond this limit do not benefit from the performance improvements provided by prefetching.
         # 
         # Valid values: 100 to 10000. The value must be a multiple of 100.
         # 
@@ -27,12 +27,12 @@ class EnableSnapshotWarmupRequest(DaraModel):
         # 
         # > This quota is automatically restored after it is consumed.
         self.max_concurrency_create_disk_count = max_concurrency_create_disk_count
-        # The region ID. You can call [DescribeRegions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeregions) to query the most recent region list.
+        # The region ID. You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeregions) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_id = resource_owner_id
-        # The duration for which snapshot prefetching is effective, in hours. The value cannot exceed the retention period of the snapshot.
+        # The validity period of snapshot prefetching. Unit: hours. The value cannot exceed the retention period of the snapshot.
         # 
         # Default value: 1.
         self.retention_hours = retention_hours

@@ -13,13 +13,13 @@ class ModifyDiskSpecResponseBody(DaraModel):
     ):
         # The ID of the generated order.
         # 
-        # > This parameter is returned only when you change the specifications of a subscription disk.
+        # > This parameter is returned only when you modify a subscription cloud disk.
         self.order_id = order_id
         # The request ID.
         self.request_id = request_id
-        # The task ID of the disk specification change.
+        # The ID of the disk upgrade or downgrade task.
         # 
-        # > This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD disk (not a standard SSD).
+        # > This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD.
         self.task_id = task_id
 
     def validate(self):

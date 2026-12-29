@@ -18,7 +18,7 @@ class DescribeInstancesResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.instances = instances
-        # The query token returned by the current call.
+        # The pagination token returned by this call.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
@@ -28,7 +28,7 @@ class DescribeInstancesResponseBody(DaraModel):
         self.request_id = request_id
         # The total number of instances queried.
         # 
-        # > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.
+        # > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is invalid.
         self.total_count = total_count
 
     def validate(self):
@@ -1851,7 +1851,9 @@ class DescribeInstancesResponseBodyInstancesInstanceDedicatedHostAttribute(DaraM
 class DescribeInstancesResponseBodyInstancesInstanceCpuOptions(DaraModel):
     def __init__(
         self,
+        allowed_cpu_platforms: main_models.DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms = None,
         core_count: int = None,
+        cpu_platform: str = None,
         enable_visst: bool = None,
         enable_vrdt: bool = None,
         nested_virtualization: str = None,
@@ -1860,7 +1862,9 @@ class DescribeInstancesResponseBodyInstancesInstanceCpuOptions(DaraModel):
         topology_type: str = None,
         turbo_mode: str = None,
     ):
+        self.allowed_cpu_platforms = allowed_cpu_platforms
         self.core_count = core_count
+        self.cpu_platform = cpu_platform
         self.enable_visst = enable_visst
         self.enable_vrdt = enable_vrdt
         self.nested_virtualization = nested_virtualization
@@ -1870,15 +1874,22 @@ class DescribeInstancesResponseBodyInstancesInstanceCpuOptions(DaraModel):
         self.turbo_mode = turbo_mode
 
     def validate(self):
-        pass
+        if self.allowed_cpu_platforms:
+            self.allowed_cpu_platforms.validate()
 
     def to_map(self):
         result = dict()
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.allowed_cpu_platforms is not None:
+            result['AllowedCpuPlatforms'] = self.allowed_cpu_platforms.to_map()
+
         if self.core_count is not None:
             result['CoreCount'] = self.core_count
+
+        if self.cpu_platform is not None:
+            result['CpuPlatform'] = self.cpu_platform
 
         if self.enable_visst is not None:
             result['EnableVISST'] = self.enable_visst
@@ -1905,8 +1916,15 @@ class DescribeInstancesResponseBodyInstancesInstanceCpuOptions(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AllowedCpuPlatforms') is not None:
+            temp_model = main_models.DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms()
+            self.allowed_cpu_platforms = temp_model.from_map(m.get('AllowedCpuPlatforms'))
+
         if m.get('CoreCount') is not None:
             self.core_count = m.get('CoreCount')
+
+        if m.get('CpuPlatform') is not None:
+            self.cpu_platform = m.get('CpuPlatform')
 
         if m.get('EnableVISST') is not None:
             self.enable_visst = m.get('EnableVISST')
@@ -1928,6 +1946,33 @@ class DescribeInstancesResponseBodyInstancesInstanceCpuOptions(DaraModel):
 
         if m.get('TurboMode') is not None:
             self.turbo_mode = m.get('TurboMode')
+
+        return self
+
+class DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms(DaraModel):
+    def __init__(
+        self,
+        allowed_cpu_platform: List[str] = None,
+    ):
+        self.allowed_cpu_platform = allowed_cpu_platform
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.allowed_cpu_platform is not None:
+            result['AllowedCpuPlatform'] = self.allowed_cpu_platform
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AllowedCpuPlatform') is not None:
+            self.allowed_cpu_platform = m.get('AllowedCpuPlatform')
 
         return self
 

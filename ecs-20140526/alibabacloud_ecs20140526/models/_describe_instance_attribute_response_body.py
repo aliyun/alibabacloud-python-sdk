@@ -12,6 +12,7 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
         self,
         cluster_id: str = None,
         cpu: int = None,
+        cpu_options: main_models.DescribeInstanceAttributeResponseBodyCpuOptions = None,
         creation_time: str = None,
         credit_specification: str = None,
         dedicated_host_attribute: main_models.DescribeInstanceAttributeResponseBodyDedicatedHostAttribute = None,
@@ -48,24 +49,26 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
         zone_id: str = None,
     ):
         # The ID of the cluster to which the instance belongs.
-        # > This parameter will be deprecated. To improve compatibility, use other parameters instead.
+        # > This parameter is about to be deprecated. To improve compatibility, use other parameters.
         self.cluster_id = cluster_id
         # The number of vCPU cores.
         self.cpu = cpu
+        # The CPU options.
+        self.cpu_options = cpu_options
         # The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. For more information, see [ISO 8601](https://help.aliyun.com/document_detail/25696.html).
         self.creation_time = creation_time
-        # The operating pattern of the burstable instance. Valid values:
+        # The running mode of the burstable instance. Valid values:
         # 
-        # - Standard: Standard pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~). 
-        # - Unlimited: Unlimited pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~).
+        # - Standard: Standard mode. For more information about instance performance, see [Performance schema](~~59977#section-svb-w9d-dju~~). 
+        # - Unlimited: Unlimited mode. For more information about instance performance, see [Performance schema](~~59977#section-svb-w9d-dju~~).
         self.credit_specification = credit_specification
         # The dedicated host attributes, which include the dedicated host cluster ID (DedicatedHostClusterId), dedicated host ID (DedicatedHostId), and dedicated host name (DedicatedHostName).
         self.dedicated_host_attribute = dedicated_host_attribute
         # The description of the instance.
         self.description = description
-        # The Elastic IP Address (EIP) binding information.
+        # The EIP information.
         self.eip_address = eip_address
-        # Specifies whether the jumbo frame feature is enabled for the ECS instance. Valid values:
+        # Indicates whether the jumbo frame feature is enabled for the ECS instance. Valid values:
         # 
         # - true: Enabled.
         # 
@@ -73,7 +76,7 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
         # 
         # For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
         self.enable_jumbo_frame = enable_jumbo_frame
-        # Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
+        # Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
         # 
         # - true: Enabled.
         # - false: Disabled.
@@ -106,7 +109,7 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
         # - PayByBandwidth: Pay-by-bandwidth.
         # - PayByTraffic: Pay-by-traffic.
         # 
-        # > In the **pay-by-traffic** pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** pattern.
+        # > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
         self.internet_charge_type = internet_charge_type
         # The maximum inbound public bandwidth. Unit: Mbit/s.
         self.internet_max_bandwidth_in = internet_max_bandwidth_in
@@ -145,10 +148,10 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
         # 
         # - KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved for you.
         # - StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be successfully restarted depends on the availability of resources in the current region.
-        # - Not-applicable: The instance does not support the economical mode.
+        # - Not-applicable: The instance does not support economical mode.
         self.stopped_mode = stopped_mode
         # The VLAN ID of the instance.
-        # > This parameter will be deprecated. To improve compatibility, use other parameters instead.
+        # > This parameter is about to be deprecated. To improve compatibility, use other parameters.
         self.vlan_id = vlan_id
         # The VPC attributes.
         self.vpc_attributes = vpc_attributes
@@ -156,6 +159,8 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
         self.zone_id = zone_id
 
     def validate(self):
+        if self.cpu_options:
+            self.cpu_options.validate()
         if self.dedicated_host_attribute:
             self.dedicated_host_attribute.validate()
         if self.eip_address:
@@ -185,6 +190,9 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
 
         if self.cpu is not None:
             result['Cpu'] = self.cpu
+
+        if self.cpu_options is not None:
+            result['CpuOptions'] = self.cpu_options.to_map()
 
         if self.creation_time is not None:
             result['CreationTime'] = self.creation_time
@@ -297,6 +305,10 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
 
         if m.get('Cpu') is not None:
             self.cpu = m.get('Cpu')
+
+        if m.get('CpuOptions') is not None:
+            temp_model = main_models.DescribeInstanceAttributeResponseBodyCpuOptions()
+            self.cpu_options = temp_model.from_map(m.get('CpuOptions'))
 
         if m.get('CreationTime') is not None:
             self.creation_time = m.get('CreationTime')
@@ -499,7 +511,7 @@ class DescribeInstanceAttributeResponseBodySecurityOptions(DaraModel):
         self,
         enable_secure_boot: bool = None,
     ):
-        # Specifies whether UEFI Secure Boot is enabled.
+        # Indicates whether UEFI Secure Boot is enabled.
         self.enable_secure_boot = enable_secure_boot
 
     def validate(self):
@@ -647,9 +659,9 @@ class DescribeInstanceAttributeResponseBodyNetworkOptions(DaraModel):
     ):
         # The bandwidth weight.
         # 
-        # The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weights for the current instance type.
+        # The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weight values for the current instance type.
         self.bandwidth_weighting = bandwidth_weighting
-        # Specifies whether the jumbo frame feature is enabled for the instance. Valid values:
+        # Indicates whether the jumbo frame feature is enabled for the instance. Valid values:
         # 
         # - true: Enabled.
         # 
@@ -657,7 +669,7 @@ class DescribeInstanceAttributeResponseBodyNetworkOptions(DaraModel):
         # 
         # For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
         self.enable_jumbo_frame = enable_jumbo_frame
-        # Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
+        # Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
         # 
         # - true: Enabled.
         # - false: Disabled.
@@ -732,14 +744,14 @@ class DescribeInstanceAttributeResponseBodyEipAddress(DaraModel):
     ):
         # The EIP ID.
         self.allocation_id = allocation_id
-        # The public bandwidth limit of the EIP. Unit: Mbit/s.
+        # The Internet bandwidth limit of the EIP. Unit: Mbit/s.
         self.bandwidth = bandwidth
         # The billing method for public bandwidth. Valid values:
         # 
         # - PayByBandwidth: Pay-by-bandwidth.
         # - PayByTraffic: Pay-by-traffic.
         # 
-        # > In the **pay-by-traffic** pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** pattern.
+        # > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
         self.internet_charge_type = internet_charge_type
         # The EIP.
         self.ip_address = ip_address
@@ -816,6 +828,71 @@ class DescribeInstanceAttributeResponseBodyDedicatedHostAttribute(DaraModel):
 
         if m.get('DedicatedHostName') is not None:
             self.dedicated_host_name = m.get('DedicatedHostName')
+
+        return self
+
+class DescribeInstanceAttributeResponseBodyCpuOptions(DaraModel):
+    def __init__(
+        self,
+        allowed_cpu_platforms: main_models.DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms = None,
+        cpu_platform: str = None,
+    ):
+        self.allowed_cpu_platforms = allowed_cpu_platforms
+        # The actual CPU platform on which the instance is running, such as intel. This parameter is valid only for instances of cross-platform instance types, which currently include only e instances.
+        self.cpu_platform = cpu_platform
+
+    def validate(self):
+        if self.allowed_cpu_platforms:
+            self.allowed_cpu_platforms.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.allowed_cpu_platforms is not None:
+            result['AllowedCpuPlatforms'] = self.allowed_cpu_platforms.to_map()
+
+        if self.cpu_platform is not None:
+            result['CpuPlatform'] = self.cpu_platform
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AllowedCpuPlatforms') is not None:
+            temp_model = main_models.DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms()
+            self.allowed_cpu_platforms = temp_model.from_map(m.get('AllowedCpuPlatforms'))
+
+        if m.get('CpuPlatform') is not None:
+            self.cpu_platform = m.get('CpuPlatform')
+
+        return self
+
+class DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms(DaraModel):
+    def __init__(
+        self,
+        allowed_cpu_platform: List[str] = None,
+    ):
+        self.allowed_cpu_platform = allowed_cpu_platform
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.allowed_cpu_platform is not None:
+            result['AllowedCpuPlatform'] = self.allowed_cpu_platform
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AllowedCpuPlatform') is not None:
+            self.allowed_cpu_platform = m.get('AllowedCpuPlatform')
 
         return self
 

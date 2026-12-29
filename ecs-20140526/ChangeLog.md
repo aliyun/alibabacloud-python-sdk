@@ -1,3 +1,11 @@
+2026-12-29 Version: 7.13.2
+- Update API DescribeInstanceAttribute: add response parameters Body.CpuOptions.
+- Update API DescribeInstances: add response parameters Body.Instances.$.CpuOptions.AllowedCpuPlatforms.
+- Update API DescribeInstances: add response parameters Body.Instances.$.CpuOptions.CpuPlatform.
+- Update API ModifyInstanceAttribute: add request parameters CpuOptions.AllowedCpuPlatforms.
+- Update API RunInstances: add request parameters CpuOptions.AllowedCpuPlatforms.
+
+
 2026-12-28 Version: 7.13.1
 - Generated python 2014-05-26 for Ecs.
 

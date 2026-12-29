@@ -76,39 +76,39 @@ class CreateInstanceRequest(DaraModel):
         self.hibernation_options = hibernation_options
         self.private_pool_options = private_pool_options
         self.system_disk = system_disk
-        # Specifies whether to associate the instance on a dedicated host with the dedicated host. Valid values:
+        # Specifies whether the instance on a dedicated host is associated with the dedicated host. Valid values:
         # 
-        # - default: The instance is not associated with the dedicated host. If an instance in economical mode is stopped and then started, and the original dedicated host has insufficient resources, the instance is automatically deployed on another dedicated host in the automatic deployment resource pool.
+        # - default: The instance is not associated with the dedicated host. If an instance with economical mode enabled is stopped and then started, and the original dedicated host has insufficient resources, the instance is deployed on another dedicated host in the automatic deployment resource pool.
         # 
-        # - host: The instance is associated with the dedicated host. If an instance in economical mode is stopped and then started, it is still deployed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to start.
+        # - host: The instance is associated with the dedicated host. If an instance with economical mode enabled is stopped and then started, it is still deployed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to start.
         # 
         # Default value: default.
         self.affinity = affinity
         # >This parameter is in invitational preview and is not supported.
         self.arn = arn
-        # Specifies whether to enable auto-renewal. This parameter takes effect only when InstanceChargeType is set to PrePaid. Valid values:
+        # Specifies whether to enable auto-renewal. This parameter takes effect only when InstanceChargeType is set to `PrePaid`. Valid values:
         # 
         # - true: enables auto-renewal.
-        # - false (default): disables auto-renewal.
+        # - false: disables auto-renewal. This is the default value.
         self.auto_renew = auto_renew
-        # The auto-renewal duration. This parameter is required when AutoRenew is set to true.
+        # The auto-renewal duration. This parameter is required when AutoRenew is set to True.
         # 
         # <props="china">When PeriodUnit is set to Week, valid values of AutoRenewPeriod are 1, 2, and 3.
         # 
         # When PeriodUnit is set to Month, valid values of AutoRenewPeriod are 1, 2, 3, 6, and 12.
         self.auto_renew_period = auto_renew_period
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The **ClientToken** value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
         # The ID of the cluster to which the instance belongs.
         # 
-        # >This parameter is deprecated. To ensure compatibility, use other parameters instead.
+        # >This parameter will be deprecated. To improve compatibility, use other parameters instead.
         self.cluster_id = cluster_id
-        # The performance mode of the burstable instance. Valid values:
+        # The running mode of the burstable instance. Valid values:
         # 
-        # - Standard: standard mode. For more information about the performance of the instance in standard mode, see the "Standard mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
-        # - Unlimited: unlimited mode. For more information about the performance of the instance in unlimited mode, see the "Unlimited mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
+        # - Standard: standard mode. For more information about the instance performance, see the "Standard mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
+        # - Unlimited: unlimited mode. For more information about the instance performance, see the "Unlimited mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
         self.credit_specification = credit_specification
-        # The data disks.
+        # The list of data disks.
         self.data_disk = data_disk
         # The ID of the dedicated host.
         # <props="china">You can call the [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) operation to query the list of dedicated host IDs.
@@ -117,33 +117,33 @@ class CreateInstanceRequest(DaraModel):
         # 
         # >Notice: Dedicated hosts do not support spot instances. If you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.</notice>
         self.dedicated_host_id = dedicated_host_id
-        # The release protection property of the instance. It specifies whether the instance can be released through the console or by calling the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation.
+        # The release protection property of the instance. It specifies whether the instance can be released through the console or the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation.
         # 
         # -   true: enables release protection.
-        # -   false (default): disables release protection.
+        # -   false: disables release protection. This is the default value.
         # 
-        # > This property applies only to pay-as-you-go instances. It prevents only manual release operations and does not take effect on system release operations.
+        # > This property applies only to pay-as-you-go instances. It only restricts manual release operations and does not take effect on system release operations.
         self.deletion_protection = deletion_protection
         # The group number of the instance in the deployment set. This parameter is valid when the deployment set uses the high availability strategy (AvailabilityGroup). Valid values: 1 to 7.
         self.deployment_set_group_no = deployment_set_group_no
         # The ID of the deployment set.
         self.deployment_set_id = deployment_set_id
-        # The description of the instance. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
+        # The description of the instance. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
         # 
         # Default value: empty.
         self.description = description
-        # Specifies whether to perform only a dry run on the request. Valid values:
+        # Specifies whether to perform a dry run on the request. Valid values:
         # 
-        # - true: performs a dry run and does not create the instance. The system checks whether required parameters are specified, the request format is valid, and the business limits and ECS inventory are met. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
-        # - false (default): performs a dry run and creates the instance if the check succeeds.
+        # - true: performs a dry run and does not create the instance. The system checks whether required parameters are specified, the request format, business limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+        # - false: performs a regular request and creates the instance if the check succeeds. This is the default value.
         self.dry_run = dry_run
-        # The hostname of the Elastic Compute Service instance.
+        # The hostname of the Elastic Compute Service server.
         # 
         # - The hostname cannot start or end with a period (.) or a hyphen (-). It cannot contain consecutive periods (.) or hyphens (-).
         # - Windows instance: The hostname must be 2 to 15 characters in length. It cannot contain periods (.) and cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
-        # - Other instances (such as Linux instances): The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two consecutive periods is a segment. Each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
+        # - Other instances (such as Linux): The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two periods is a segment, which can contain uppercase and lowercase letters, digits, and hyphens (-).
         self.host_name = host_name
-        # The ID of the High Performance Computing (HPC) cluster to which the instance belongs.
+        # The ID of the HPC cluster to which the instance belongs.
         self.hpc_cluster_id = hpc_cluster_id
         # Specifies whether to enable the access channel for instance metadata. Valid values:
         # - enabled: enables the access channel.
@@ -154,41 +154,41 @@ class CreateInstanceRequest(DaraModel):
         self.http_endpoint = http_endpoint
         # >This parameter is not available.
         self.http_put_response_hop_limit = http_put_response_hop_limit
-        # Specifies whether to forcibly use the security hardening mode (IMDSv2) to access instance metadata. Valid values:
-        # - optional: does not forcibly use IMDSv2.
-        # - required: forcibly uses IMDSv2. If you set this value, you cannot access instance metadata in normal mode.
+        # Specifies whether to forcibly use the security hardening mode (IMDSv2) when accessing instance metadata. Valid values:
+        # - optional: does not forcibly use the security hardening mode.
+        # - required: forcibly uses the security hardening mode. After this value is set, instance metadata cannot be accessed in normal mode.
         # 
         # Default value: optional.
-        # >For more information about the modes of accessing instance metadata, see [Access modes of instance metadata](https://help.aliyun.com/document_detail/150575.html).
+        # >For more information about the modes for accessing instance metadata, see [Access modes of instance metadata](https://help.aliyun.com/document_detail/150575.html).
         self.http_tokens = http_tokens
-        # The name of the image family. You can set this parameter to obtain the latest available image in the image family to create an instance.
+        # The name of the image family. You can set this parameter to use the latest available image in the image family to create an instance.
         # - If ImageId is specified, you cannot specify this parameter.
         # - If ImageId is not specified, you can specify this parameter.
         self.image_family = image_family
-        # The ID of the image. The image is used to start the instance. To use an Alibaba Cloud Marketplace image, you can view the ImageId on the image details page in Alibaba Cloud Marketplace. This parameter is required unless you specify ImageFamily to use the latest available image in an image family.
+        # The ID of the image. The image is used to start the instance. To use an Alibaba Cloud Marketplace image, you can view the ImageId on the image details page in Alibaba Cloud Marketplace. This parameter is required if you do not specify ImageFamily to use the latest available image in an image family.
         self.image_id = image_id
         # The internal IP address of the instance.
         self.inner_ip_address = inner_ip_address
         # The billing method of the instance. Valid values:
         # 
-        # - PrePaid: subscription. If you select this billing method, make sure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error is returned.
-        # - PostPaid (default): pay-as-you-go.
+        # - PrePaid: subscription. If you select this billing method, make sure that your account supports balance payment or credit payment. Otherwise, an `InvalidPayMethod` error is returned.
+        # - PostPaid: pay-as-you-go. This is the default value.
         self.instance_charge_type = instance_charge_type
-        # The name of the instance. The name must be 2 to 128 characters in length. It can contain letters and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). If this parameter is not specified, the default value is the instance ID.
+        # The name of the instance. The name must be 2 to 128 characters in length and can contain letters (including English and Chinese characters) and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). If this parameter is not specified, the default value is the instance ID.
         self.instance_name = instance_name
         # The instance type.
         # 
-        # - Instance type selection: Refer to [instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance type. You can also refer to [Instance type selection and configuration](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
-        # - Inventory query: Call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to check the available resources in a specified region or zone.
+        # - Instance type selection: See [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance family. You can also see [Instance type selection](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance family.
+        # - Inventory query: Invoke the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to view the active resources in a specified region or zone.
         # 
         # This parameter is required.
         self.instance_type = instance_type
-        # The billing method for network usage. Valid values:
+        # The network billing method. Valid values:
         # 
         # - PayByBandwidth: pay-by-bandwidth.
-        # - PayByTraffic (default): pay-by-traffic.
+        # - PayByTraffic: pay-by-traffic. This is the default value.
         # 
-        # > In **pay-by-traffic** mode, the peak inbound and outbound bandwidths are upper limits and are not guaranteed. When resource contention occurs, the peak bandwidths may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
+        # > In **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
         self.internet_charge_type = internet_charge_type
         # The maximum inbound public bandwidth. Unit: Mbit/s. Valid values:
         # 
@@ -204,13 +204,13 @@ class CreateInstanceRequest(DaraModel):
         # - none: The instance is not an I/O optimized instance.
         # - optimized: The instance is an I/O optimized instance.
         # 
-        # Default value for [retired instance types](https://help.aliyun.com/document_detail/55263.html): none.
+        # Default value: none for [retired instance types](https://help.aliyun.com/document_detail/55263.html).
         # 
-        # Default value for other instance types: optimized.
+        # Default value: optimized for other instance types.
         self.io_optimized = io_optimized
-        # The name of the SSH key pair.
+        # The name of the key pair.
         # 
-        # >For Windows instances, this parameter is ignored. Default value: empty. Even if you specify this parameter, the system uses only the Password value.
+        # >For Windows instances, this parameter is ignored. Default value: empty. Even if you specify this parameter, only the Password value is used.
         self.key_pair_name = key_pair_name
         # The unique identifier of the platform-managed host, such as mh-f2d3647ca21****.
         self.managed_host_id = managed_host_id
@@ -224,15 +224,15 @@ class CreateInstanceRequest(DaraModel):
         # ()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/
         # ```
         # 
-        # Note:
+        # Take note of the following items:
         # 
-        # - If you specify the Password parameter, send the request over HTTPS to prevent password leaks.
+        # - If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.
         # - The password of a Windows instance cannot start with a forward slash (/).
-        # - Instances of some operating systems do not support password configuration and only support SSH key pair configuration. Examples: Others Linux and Fedora CoreOS.
+        # - Instances of some operating systems do not support password configuration and only support key pair configuration. Examples: Others Linux and Fedora CoreOS.
         self.password = password
-        # Specifies whether to use the password preset in the image. When you specify this parameter, leave Password empty and make sure that the selected image has a preset password.
+        # Specifies whether to use the preset password of the image. When you use this parameter, leave the Password parameter empty and make sure that the selected image has a preset password.
         self.password_inherit = password_inherit
-        # The subscription period of the instance. The unit is specified by PeriodUnit. This parameter is required and takes effect only when InstanceChargeType is set to PrePaid. If DedicatedHostId is specified, the subscription period cannot exceed that of the dedicated host. Valid values:
+        # The subscription period of the resource. The unit is specified by PeriodUnit. This parameter is required and takes effect only when InstanceChargeType is set to `PrePaid`. If DedicatedHostId is specified, the subscription period cannot exceed the subscription period of the dedicated host. Valid values:
         # 
         # <props="china">
         # - When PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.
@@ -260,7 +260,7 @@ class CreateInstanceRequest(DaraModel):
         self.period_unit = period_unit
         # The private IP address of the instance. The IP address must be an available IP address in the CIDR block of the vSwitch specified by VSwitchId.
         self.private_ip_address = private_ip_address
-        # The name of the instance RAM role. You can use the RAM API operation [ListRoles](https://help.aliyun.com/document_detail/28713.html) to query the RAM roles that you have created.
+        # The name of the instance RAM role. You can use the RAM API operation [ListRoles](https://help.aliyun.com/document_detail/28713.html) to query the instance RAM roles that you have created.
         self.ram_role_name = ram_role_name
         # The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
         # 
@@ -272,38 +272,38 @@ class CreateInstanceRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # Specifies whether to enable security hardening. Valid values:
         # 
-        # - Active: enables security hardening. This value is applicable only to public images.
-        # - Deactive: disables security hardening. This value is applicable to all image types.
+        # - Active: enables security hardening. This value is valid only for public images.
+        # - Deactive: disables security hardening. This value is valid for all image types.
         self.security_enhancement_strategy = security_enhancement_strategy
         # The ID of the security group to which the new instance belongs.
         self.security_group_id = security_group_id
-        # The protection period of the preemptible instance. Unit: hours. Default value: 1. Valid values:
+        # The protection period of the spot instance. Unit: hours. Default value: 1. Valid values:
         # 
-        # - 1: Alibaba Cloud guarantees that the spot instance is not automatically released within 1 hour after it is created. After 1 hour, the system automatically compares the bid price with the marketplace price and checks resource inventory to determine whether to retain or reclaim the spot instance.
-        # - 0: Alibaba Cloud does not guarantee that the spot instance runs for 1 hour after it is created. The system automatically compares the bid price with the marketplace price and checks resource inventory to determine whether to retain or reclaim the spot instance.
+        # - 1: Alibaba Cloud guarantees that the instance is not automatic release within 1 hour after creation. After 1 hour, the system automatically compares the bid price with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.
+        # - 0: Alibaba Cloud does not guarantee that the instance runs for 1 hour after creation. The system automatically compares the bid price with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.
         # 
         # > 
-        # > - Valid values of this parameter are only 0 and 1.
-        # > - Preemptible instances are billed by the second. Select an appropriate protection period based on the execution duration of your tasks.
-        # > - Alibaba Cloud sends a notification through an ECS system event 5 minutes before the spot instance is reclaimed.
+        # > - This parameter can only be set to 0 or 1.
+        # > - Spot instances are billed by the second. Select an appropriate protection period based on the execution duration of your task.
+        # > - Alibaba Cloud sends a notification through ECS system events 5 minutes before the instance revoke.
         self.spot_duration = spot_duration
-        # The interruption behavior of the preemptible instance. Valid values:
+        # The break mode of the spot instance. Valid values:
         # 
         # - Terminate: releases the instance.
         # 
         # - Stop: puts the instance into economical mode.
         # 
-        #   For more information about economical mode, see [Economical mode for pay-as-you-go instances](https://help.aliyun.com/document_detail/63353.html).
+        #   For more information about economical mode, see [economical mode for pay-as-you-go instances](https://help.aliyun.com/document_detail/63353.html).
         # 
         # Default value: Terminate.
         self.spot_interruption_behavior = spot_interruption_behavior
-        # The maximum hourly price of the instance. The value can be accurate to three decimal places. This parameter takes effect when SpotStrategy is set to SpotWithPriceLimit.
+        # The maximum hourly price of the instance. The value can be accurate to three decimal places. This parameter takes effect when SpotStrategy is set to `SpotWithPriceLimit`.
         self.spot_price_limit = spot_price_limit
-        # The preemption policy for the pay-as-you-go instance. This parameter takes effect when InstanceChargeType is set to PostPaid. Valid values:
+        # The preemption policy for the instance. This parameter takes effect when InstanceChargeType is set to `PostPaid`. Valid values:
         # 
-        # - NoSpot (default): Spot instance is a regular pay-as-you-go instance.
-        # - SpotWithPriceLimit: Spot instance is a preemptible instance with a maximum hourly price.
-        # - SpotAsPriceGo: Spot instance is a preemptible instance for which the market price is automatically used as the bid price.
+        # - NoSpot: The instance is a regular pay-as-you-go instance. This is the default value.
+        # - SpotWithPriceLimit: The instance is a spot instance with a maximum hourly price.
+        # - SpotAsPriceGo: The instance is a spot instance whose price is automatically bid based on the current market price.
         self.spot_strategy = spot_strategy
         # The ID of the storage set.
         self.storage_set_id = storage_set_id
@@ -313,9 +313,9 @@ class CreateInstanceRequest(DaraModel):
         self.tag = tag
         # Specifies whether to create the instance on a dedicated host. Valid values:
         # 
-        # - default: The instance is created on a non-dedicated host.
+        # - default: creates the instance on a non-dedicated host.
         # 
-        # - host: The instance is created on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host for the instance.
+        # - host: creates the instance on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host to deploy the instance.
         # 
         # Default value: default.
         self.tenancy = tenancy
@@ -323,15 +323,15 @@ class CreateInstanceRequest(DaraModel):
         self.use_additional_service = use_additional_service
         # Instance user data of the instance. Instance user data must be encoded in Base64. The maximum size of the raw data is 32 KB.
         self.user_data = user_data
-        # The ID of the vSwitch. This parameter is required when you create a VPC instance. You can call the [DescribeVSwitches](https://help.aliyun.com/document_detail/35748.html) operation to query the information of created vSwitches.
+        # The ID of the vSwitch. This parameter is required when you create a VPC-type instance. You can call the [DescribeVSwitches](https://help.aliyun.com/document_detail/35748.html) operation to query the information about created vSwitches.
         # 
-        # > If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave ZoneId empty, and the system automatically selects the zone where the specified vSwitch resides.
+        # > If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter empty, and the system automatically selects the zone where the specified vSwitch resides.
         self.v_switch_id = v_switch_id
         # The virtual local area network ID.
         self.vlan_id = vlan_id
         # The zone ID of the instance. For more information, see [DescribeZones](https://help.aliyun.com/document_detail/25610.html) to obtain the zone list.
         # 
-        # > If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave ZoneId empty, and the system automatically selects the zone where the specified vSwitch resides.
+        # > If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter empty, and the system automatically selects the zone where the specified vSwitch resides.
         # 
         # Default value: empty. The system automatically selects a zone.
         self.zone_id = zone_id
@@ -763,9 +763,9 @@ class CreateInstanceRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the instance, disk, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+        # The tag key of the instance, disk, and primary ENI. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the instance, disk, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The value can be up to 128 characters in length and cannot contain `http://` or `https://`.
+        # The tag value of the instance, disk, and primary ENI. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):
@@ -818,11 +818,11 @@ class CreateInstanceRequestDataDisk(DaraModel):
         # - cloud: basic disk.
         # - cloud_auto: ESSD AutoPL disk.
         # - cloud_essd_entry: ESSD Entry disk.
-        #   >The cloud_essd_entry value is supported only when the InstanceType parameter is set to the ecs.u1 or ecs.e instance family.
+        #   >The `cloud_essd_entry` value is supported only when the InstanceType parameter is set to the `ecs.u1` or `ecs.e` instance family.
         # - elastic_ephemeral_disk_standard: standard elastic ephemeral disk.
-        # - elastic_ephemeral_disk_premium: Premium Edition elastic ephemeral disk.
+        # - elastic_ephemeral_disk_premium: elastic ephemeral disk-Premium Edition.
         # 
-        # Default value for I/O optimized instances: cloud_efficiency. Default value for non-I/O optimized instances: cloud.
+        # Default value: cloud_efficiency for I/O optimized instances, and cloud for non-I/O optimized instances.
         self.category = category
         # Specifies whether to release the data disk when the instance is released.
         # 
@@ -831,13 +831,13 @@ class CreateInstanceRequestDataDisk(DaraModel):
         # 
         # Default value: true.
         self.delete_with_instance = delete_with_instance
-        # The description of the data disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
+        # The description of the data disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
         self.description = description
         # The mount point of the data disk.
         # 
-        # >This parameter is applicable only to full images. You can set this parameter to the mount point of the data disk in the full image, and modify the DataDisk.N.Size and DataDisk.N.Category parameters to change the disk category and size of the data disk in the full image.
+        # >This parameter is used only in full image scenarios. You can set this parameter to the mount point of the data disk in the full image, and modify the corresponding DataDisk.N.Size and DataDisk.N.Category parameters to change the disk category and size of the data disk in the full image.
         self.device = device
-        # The name of the data disk. The name must be 2 to 128 characters in length. It can contain letters and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+        # The name of the data disk. The name must be 2 to 128 characters in length and can contain letters (including English and Chinese characters) and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
         self.disk_name = disk_name
         # >This parameter is not available.
         self.encrypt_algorithm = encrypt_algorithm
@@ -849,16 +849,16 @@ class CreateInstanceRequestDataDisk(DaraModel):
         # 
         # Default value: false.
         self.encrypted = encrypted
-        # The ID of the Key Management Service (KMS) key used by the disk.
+        # The ID of the KMS key used by the disk.
         self.kmskey_id = kmskey_id
-        # The performance level of the enterprise SSD used as the data disk. The value of N must be the same as the value of N in DataDisk.N.Category=cloud_essd. Valid values:
+        # The Settings for the performance level of the enterprise SSD used as the data disk. The value of N must be the same as the value of N in DataDisk.N.Category=cloud_essd. Valid values:
         # 
         # - PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.
-        # - PL1 (default): A single enterprise SSD can deliver up to 50,000 random read/write IOPS.
+        # - PL1: A single enterprise SSD can deliver up to 50,000 random read/write IOPS. This is the default value.
         # - PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.
         # - PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.
         # 
-        # For more information about how to select the performance level of an enterprise SSD, see [Enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
+        # For more information about how to select an enterprise SSD performance level, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
         self.performance_level = performance_level
         # The size of data disk N. Valid values of N: 1 to 16. Unit: GiB. Valid values:
         # 
@@ -875,11 +875,11 @@ class CreateInstanceRequestDataDisk(DaraModel):
         self.size = size
         # The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16.
         # 
-        # - If you specify the DataDisk.N.SnapshotId parameter, the DataDisk.N.Size parameter is ignored, and the size of the created disk is the same as the size of the specified snapshot.
+        # - After you specify the DataDisk.N.SnapshotId parameter, the DataDisk.N.Size parameter is ignored. The actual size of the created disk is the size of the specified snapshot.
         # 
-        # - You cannot use snapshots created on or before July 15, 2013. If you use such a snapshot, the request is rejected and an error is returned.
+        # - You cannot use snapshots created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.
         self.snapshot_id = snapshot_id
-        # The ID of the dedicated block storage cluster. If you want to use disk resources in a dedicated block storage cluster as data disks when you create an ECS instance, specify this parameter.
+        # The ID of the dedicated block storage cluster. If you need to use disk resources in a dedicated block storage cluster as data disks when creating an ECS instance, specify this parameter.
         self.storage_cluster_id = storage_cluster_id
 
     def validate(self):
@@ -1032,26 +1032,26 @@ class CreateInstanceRequestSystemDisk(DaraModel):
         # - cloud: basic disk.
         # - cloud_auto: ESSD AutoPL disk.
         # - cloud_essd_entry: ESSD Entry disk.
-        # >The cloud_essd_entry value is supported only when the InstanceType parameter is set to [u1, universal instance family](https://help.aliyun.com/document_detail/457079.html) (ecs.u1) or [e, economy instance family](https://help.aliyun.com/document_detail/108489.html) (ecs.e).
+        # >The `cloud_essd_entry` value is supported only when the InstanceType parameter is set to [u1, universal instance family](https://help.aliyun.com/document_detail/457079.html) (`ecs.u1`) or [e, economy instance family](https://help.aliyun.com/document_detail/108489.html) (`ecs.e`).
         # 
         # Default value: cloud for retired instance types that are not I/O optimized instances, and cloud_efficiency for other instance types.
         self.category = category
-        # The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
+        # The description of the system disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
         # 
         # Default value: empty.
         self.description = description
-        # The name of the system disk. The name must be 2 to 128 characters in length. It can contain letters and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+        # The name of the system disk. The name must be 2 to 128 characters in length and can contain letters (including English and Chinese characters) and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
         # 
         # Default value: empty.
         self.disk_name = disk_name
-        # The performance level of the enterprise SSD used as the system disk. Valid values:
+        # The Settings for the performance level of the enterprise SSD used as the system disk. Valid values:
         # 
         # - PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.
-        # - PL1 (default): A single enterprise SSD can deliver up to 50,000 random read/write IOPS.
+        # - PL1: A single enterprise SSD can deliver up to 50,000 random read/write IOPS. This is the default value.
         # - PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.
         # - PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.
         # 
-        # For more information about how to select the performance level of an enterprise SSD, see [Enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
+        # For more information about how to select an enterprise SSD performance level, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
         self.performance_level = performance_level
         # The size of the system disk. Unit: GiB. Valid values:
         # 
@@ -1063,7 +1063,7 @@ class CreateInstanceRequestSystemDisk(DaraModel):
         # 
         # Default value: max{40, ImageSize}.
         self.size = size
-        # The ID of the dedicated block storage cluster. Specify this parameter if you want to use a disk from a dedicated block storage cluster as the system disk when creating an ECS instance.
+        # The dedicated block storage cluster ID. Set this parameter if you want to use a disk in a dedicated block storage cluster as the system disk when creating an ECS instance.
         self.storage_cluster_id = storage_cluster_id
 
     def validate(self):
@@ -1122,18 +1122,18 @@ class CreateInstanceRequestPrivatePoolOptions(DaraModel):
         id: str = None,
         match_criteria: str = None,
     ):
-        # The ID of the private pool. It is the ID of the Elasticity Assurance or Capacity Reservation.
+        # The ID of the private pool. It is the ID of the elasticity assurance or capacity reservation.
         self.id = id
-        # The private pool options for starting spot instance. After Elasticity Assurance or Capacity Reservation takes effect, a private pool is generated for you to select when you start spot instance. Valid values:
+        # The private pool options for starting the instance. After the elasticity assurance or capacity reservation service takes effect, a private pool is generated for you to select when starting the instance. Valid values:
         # 
-        # - Open: open mode. The system automatically matches an open private pool. If no matching private pool is available, the system uses public resources to start spot instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.
-        # - Target: specified mode. The system uses the specified private pool to start spot instance. If the specified private pool is unavailable, spot instance fails to start. In this mode, you must specify the private pool ID, which means the PrivatePoolOptions.Id parameter is required.
-        # - None: no private pool. Spot instance is started without using a private pool.
+        # - Open: open mode. The system automatically matches an open private pool. If no eligible private pool is available, public pool resources are used to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.
+        # - Target: target mode. The system uses the specified private pool to start the instance. If the specified private pool is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means the PrivatePoolOptions.Id parameter is required.
+        # - None: none mode. The instance is started without using a private pool.
         # 
-        # Default value: None.
+        # Default value: `None`.
         # 
-        # In the following scenarios, the private pool option for starting spot instance can only be set to None or left empty:
-        # - Creating a preemptible instance.
+        # In any of the following scenarios, the private pool options for starting the instance can only be set to `None` or left empty:
+        # - Creating a spot instance.
         # - Creating an ECS instance on a dedicated host.
         self.match_criteria = match_criteria
 
