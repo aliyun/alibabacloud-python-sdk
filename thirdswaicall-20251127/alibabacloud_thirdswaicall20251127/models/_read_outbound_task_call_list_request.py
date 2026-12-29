@@ -12,6 +12,7 @@ class ReadOutboundTaskCallListRequest(DaraModel):
         self,
         call_end_time_begin: int = None,
         call_end_time_end: int = None,
+        call_id: str = None,
         call_start_time_begin: int = None,
         call_start_time_end: int = None,
         caller_uac_account_id: str = None,
@@ -27,10 +28,12 @@ class ReadOutboundTaskCallListRequest(DaraModel):
         size: int = None,
         structured_label_tags: List[main_models.ReadOutboundTaskCallListRequestStructuredLabelTags] = None,
         task_id: str = None,
+        unconnected_reason_list: List[str] = None,
         user_id: str = None,
     ):
         self.call_end_time_begin = call_end_time_begin
         self.call_end_time_end = call_end_time_end
+        self.call_id = call_id
         self.call_start_time_begin = call_start_time_begin
         self.call_start_time_end = call_start_time_end
         self.caller_uac_account_id = caller_uac_account_id
@@ -46,6 +49,7 @@ class ReadOutboundTaskCallListRequest(DaraModel):
         self.size = size
         self.structured_label_tags = structured_label_tags
         self.task_id = task_id
+        self.unconnected_reason_list = unconnected_reason_list
         self.user_id = user_id
 
     def validate(self):
@@ -64,6 +68,9 @@ class ReadOutboundTaskCallListRequest(DaraModel):
 
         if self.call_end_time_end is not None:
             result['CallEndTimeEnd'] = self.call_end_time_end
+
+        if self.call_id is not None:
+            result['CallId'] = self.call_id
 
         if self.call_start_time_begin is not None:
             result['CallStartTimeBegin'] = self.call_start_time_begin
@@ -112,6 +119,9 @@ class ReadOutboundTaskCallListRequest(DaraModel):
         if self.task_id is not None:
             result['TaskId'] = self.task_id
 
+        if self.unconnected_reason_list is not None:
+            result['UnconnectedReasonList'] = self.unconnected_reason_list
+
         if self.user_id is not None:
             result['UserId'] = self.user_id
 
@@ -124,6 +134,9 @@ class ReadOutboundTaskCallListRequest(DaraModel):
 
         if m.get('CallEndTimeEnd') is not None:
             self.call_end_time_end = m.get('CallEndTimeEnd')
+
+        if m.get('CallId') is not None:
+            self.call_id = m.get('CallId')
 
         if m.get('CallStartTimeBegin') is not None:
             self.call_start_time_begin = m.get('CallStartTimeBegin')
@@ -172,6 +185,9 @@ class ReadOutboundTaskCallListRequest(DaraModel):
 
         if m.get('TaskId') is not None:
             self.task_id = m.get('TaskId')
+
+        if m.get('UnconnectedReasonList') is not None:
+            self.unconnected_reason_list = m.get('UnconnectedReasonList')
 
         if m.get('UserId') is not None:
             self.user_id = m.get('UserId')

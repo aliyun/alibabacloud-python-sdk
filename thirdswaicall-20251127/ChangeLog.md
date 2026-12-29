@@ -1,3 +1,10 @@
+2026-12-29 Version: 1.2.7
+- Update API ReadOutboundTaskCallList: add request parameters CallId.
+- Update API ReadOutboundTaskCallList: add request parameters UnconnectedReasonList.
+- Update API ReadOutboundTaskCallList: add response parameters Body.Records.$.HangupDirectionCode.
+- Update API ReadOutboundTaskCallList: add response parameters Body.Records.$.UnconnectedReason.
+
+
 2026-12-24 Version: 1.2.6
 - Update API CreateCallOutboundInstant: add request parameters OutBizId.
 - Update API ReadOutboundTaskCallList: add response parameters Body.Records.$.Robot.

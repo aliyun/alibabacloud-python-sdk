@@ -133,6 +133,7 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
         gmt_create: str = None,
         gmt_modified: str = None,
         hangup_direction: str = None,
+        hangup_direction_code: str = None,
         id: int = None,
         instance_id: str = None,
         label_tags: List[str] = None,
@@ -149,6 +150,7 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
         tenant_id: str = None,
         tts_voice_code: str = None,
         tts_voice_desc: str = None,
+        unconnected_reason: str = None,
         user_id: str = None,
     ):
         self.billing_duration = billing_duration
@@ -167,6 +169,7 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
         self.gmt_create = gmt_create
         self.gmt_modified = gmt_modified
         self.hangup_direction = hangup_direction
+        self.hangup_direction_code = hangup_direction_code
         self.id = id
         self.instance_id = instance_id
         self.label_tags = label_tags
@@ -183,6 +186,7 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
         self.tenant_id = tenant_id
         self.tts_voice_code = tts_voice_code
         self.tts_voice_desc = tts_voice_desc
+        self.unconnected_reason = unconnected_reason
         self.user_id = user_id
 
     def validate(self):
@@ -250,6 +254,9 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
         if self.hangup_direction is not None:
             result['HangupDirection'] = self.hangup_direction
 
+        if self.hangup_direction_code is not None:
+            result['HangupDirectionCode'] = self.hangup_direction_code
+
         if self.id is not None:
             result['Id'] = self.id
 
@@ -299,6 +306,9 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
 
         if self.tts_voice_desc is not None:
             result['TtsVoiceDesc'] = self.tts_voice_desc
+
+        if self.unconnected_reason is not None:
+            result['UnconnectedReason'] = self.unconnected_reason
 
         if self.user_id is not None:
             result['UserId'] = self.user_id
@@ -358,6 +368,9 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
         if m.get('HangupDirection') is not None:
             self.hangup_direction = m.get('HangupDirection')
 
+        if m.get('HangupDirectionCode') is not None:
+            self.hangup_direction_code = m.get('HangupDirectionCode')
+
         if m.get('Id') is not None:
             self.id = m.get('Id')
 
@@ -408,6 +421,9 @@ class ReadOutboundTaskCallListResponseBodyRecords(DaraModel):
 
         if m.get('TtsVoiceDesc') is not None:
             self.tts_voice_desc = m.get('TtsVoiceDesc')
+
+        if m.get('UnconnectedReason') is not None:
+            self.unconnected_reason = m.get('UnconnectedReason')
 
         if m.get('UserId') is not None:
             self.user_id = m.get('UserId')

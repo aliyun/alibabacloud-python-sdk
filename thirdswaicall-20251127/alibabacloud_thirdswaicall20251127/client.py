@@ -256,11 +256,15 @@ class Client(OpenApiClient):
             request.label_tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.label_tags, 'LabelTags', 'json')
         if not DaraCore.is_null(tmp_req.structured_label_tags):
             request.structured_label_tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.structured_label_tags, 'StructuredLabelTags', 'json')
+        if not DaraCore.is_null(tmp_req.unconnected_reason_list):
+            request.unconnected_reason_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.unconnected_reason_list, 'UnconnectedReasonList', 'json')
         body = {}
         if not DaraCore.is_null(request.call_end_time_begin):
             body['CallEndTimeBegin'] = request.call_end_time_begin
         if not DaraCore.is_null(request.call_end_time_end):
             body['CallEndTimeEnd'] = request.call_end_time_end
+        if not DaraCore.is_null(request.call_id):
+            body['CallId'] = request.call_id
         if not DaraCore.is_null(request.call_start_time_begin):
             body['CallStartTimeBegin'] = request.call_start_time_begin
         if not DaraCore.is_null(request.call_start_time_end):
@@ -291,6 +295,8 @@ class Client(OpenApiClient):
             body['StructuredLabelTags'] = request.structured_label_tags_shrink
         if not DaraCore.is_null(request.task_id):
             body['TaskId'] = request.task_id
+        if not DaraCore.is_null(request.unconnected_reason_list_shrink):
+            body['UnconnectedReasonList'] = request.unconnected_reason_list_shrink
         if not DaraCore.is_null(request.user_id):
             body['UserId'] = request.user_id
         req = open_api_util_models.OpenApiRequest(
@@ -328,11 +334,15 @@ class Client(OpenApiClient):
             request.label_tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.label_tags, 'LabelTags', 'json')
         if not DaraCore.is_null(tmp_req.structured_label_tags):
             request.structured_label_tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.structured_label_tags, 'StructuredLabelTags', 'json')
+        if not DaraCore.is_null(tmp_req.unconnected_reason_list):
+            request.unconnected_reason_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.unconnected_reason_list, 'UnconnectedReasonList', 'json')
         body = {}
         if not DaraCore.is_null(request.call_end_time_begin):
             body['CallEndTimeBegin'] = request.call_end_time_begin
         if not DaraCore.is_null(request.call_end_time_end):
             body['CallEndTimeEnd'] = request.call_end_time_end
+        if not DaraCore.is_null(request.call_id):
+            body['CallId'] = request.call_id
         if not DaraCore.is_null(request.call_start_time_begin):
             body['CallStartTimeBegin'] = request.call_start_time_begin
         if not DaraCore.is_null(request.call_start_time_end):
@@ -363,6 +373,8 @@ class Client(OpenApiClient):
             body['StructuredLabelTags'] = request.structured_label_tags_shrink
         if not DaraCore.is_null(request.task_id):
             body['TaskId'] = request.task_id
+        if not DaraCore.is_null(request.unconnected_reason_list_shrink):
+            body['UnconnectedReasonList'] = request.unconnected_reason_list_shrink
         if not DaraCore.is_null(request.user_id):
             body['UserId'] = request.user_id
         req = open_api_util_models.OpenApiRequest(
