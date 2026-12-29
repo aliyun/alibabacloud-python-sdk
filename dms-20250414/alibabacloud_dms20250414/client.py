@@ -6697,6 +6697,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page):
             query['Page'] = request.page
+        if not DaraCore.is_null(request.protected_object_involved):
+            query['ProtectedObjectInvolved'] = request.protected_object_involved
         if not DaraCore.is_null(request.scenario):
             query['Scenario'] = request.scenario
         if not DaraCore.is_null(request.size):
@@ -6747,6 +6749,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page):
             query['Page'] = request.page
+        if not DaraCore.is_null(request.protected_object_involved):
+            query['ProtectedObjectInvolved'] = request.protected_object_involved
         if not DaraCore.is_null(request.scenario):
             query['Scenario'] = request.scenario
         if not DaraCore.is_null(request.size):
@@ -6893,6 +6897,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page):
             query['Page'] = request.page
+        if not DaraCore.is_null(request.protected_object_involved):
+            query['ProtectedObjectInvolved'] = request.protected_object_involved
         if not DaraCore.is_null(request.scenario):
             query['Scenario'] = request.scenario
         if not DaraCore.is_null(request.size):
@@ -6943,6 +6949,8 @@ class Client(OpenApiClient):
             query['EndTime'] = request.end_time
         if not DaraCore.is_null(request.page):
             query['Page'] = request.page
+        if not DaraCore.is_null(request.protected_object_involved):
+            query['ProtectedObjectInvolved'] = request.protected_object_involved
         if not DaraCore.is_null(request.scenario):
             query['Scenario'] = request.scenario
         if not DaraCore.is_null(request.size):

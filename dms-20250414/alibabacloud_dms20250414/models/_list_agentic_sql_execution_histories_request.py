@@ -14,13 +14,14 @@ class ListAgenticSqlExecutionHistoriesRequest(DaraModel):
         database_uuid: str = None,
         end_time: str = None,
         page: int = None,
+        protected_object_involved: bool = None,
         scenario: str = None,
         size: int = None,
         sql_keyword: str = None,
         sql_type: str = None,
         start_time: str = None,
     ):
-        # The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own executions and those of their agents, while an agent queries only its own executions. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.
+        # The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own history and the history of their agents, while an agent queries only its own history. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.
         self.actor_id = actor_id
         # The name of the executor for exact matching.
         self.actor_name = actor_name
@@ -30,15 +31,23 @@ class ListAgenticSqlExecutionHistoriesRequest(DaraModel):
         self.catalog_uuid = catalog_uuid
         # The database UUID for exact matching. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.
         self.database_uuid = database_uuid
-        # The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
+        # The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default end time is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
         self.end_time = end_time
         # The page number. Pages start from 1. Default value: 1.
         self.page = page
-        # The execution scenario for exact matching. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow. If you do not specify this parameter, both scenarios are queried.
+        # Specifies whether to return only the execution history that involves protected objects. Valid values:
+        # - true: Returns only records that involve sensitive data.
+        # - false: Returns only records that explicitly do not involve sensitive data.
+        # If you do not specify this parameter, no filtering is applied. Standard row-level authorization is not considered as involving sensitive data.
+        self.protected_object_involved = protected_object_involved
+        # The execution scenario for exact matching. Valid values:
+        # - AGENT_QUERY: The agent directly executes the SQL statement.
+        # - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+        # If you do not specify this parameter, both scenarios are queried.
         self.scenario = scenario
         # The number of entries per page. Default value: 20. Maximum value: 100.
         self.size = size
-        # The keyword for fuzzy matching based on the original SQL statement.
+        # The keyword for fuzzy matching against the original SQL statement.
         self.sql_keyword = sql_keyword
         # The SQL type for exact matching.
         self.sql_type = sql_type
@@ -73,6 +82,9 @@ class ListAgenticSqlExecutionHistoriesRequest(DaraModel):
 
         if self.page is not None:
             result['Page'] = self.page
+
+        if self.protected_object_involved is not None:
+            result['ProtectedObjectInvolved'] = self.protected_object_involved
 
         if self.scenario is not None:
             result['Scenario'] = self.scenario
@@ -113,6 +125,9 @@ class ListAgenticSqlExecutionHistoriesRequest(DaraModel):
 
         if m.get('Page') is not None:
             self.page = m.get('Page')
+
+        if m.get('ProtectedObjectInvolved') is not None:
+            self.protected_object_involved = m.get('ProtectedObjectInvolved')
 
         if m.get('Scenario') is not None:
             self.scenario = m.get('Scenario')

@@ -1,3 +1,12 @@
+2026-12-29 Version: 5.1.2
+- Update API ListAgenticGlobalSqlExecutionHistories: add request parameters ProtectedObjectInvolved.
+- Update API ListAgenticGlobalSqlExecutionHistories: add response parameters Body.Data.$.ProtectedObjectInvolved.
+- Update API ListAgenticGlobalSqlExecutionHistories: add response parameters Body.Data.$.ProtectedObjects.
+- Update API ListAgenticSqlExecutionHistories: add request parameters ProtectedObjectInvolved.
+- Update API ListAgenticSqlExecutionHistories: add response parameters Body.Data.$.ProtectedObjectInvolved.
+- Update API ListAgenticSqlExecutionHistories: add response parameters Body.Data.$.ProtectedObjects.
+
+
 2026-12-28 Version: 5.1.1
 - Update API ListAgenticGlobalSqlExecutionHistories: add response parameters Body.Data.$.NetworkType.
 - Update API ListAgenticSqlExecutionHistories: add response parameters Body.Data.$.NetworkType.
