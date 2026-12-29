@@ -4408,6 +4408,104 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.modify_dedicated_block_storage_cluster_attribute_with_options_async(request, runtime)
 
+    def modify_disk_pool_attribute_with_options(
+        self,
+        request: main_models.ModifyDiskPoolAttributeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyDiskPoolAttributeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.disk_pool_id):
+            body['DiskPoolId'] = request.disk_pool_id
+        if not DaraCore.is_null(request.disk_pool_name):
+            body['DiskPoolName'] = request.disk_pool_name
+        if not DaraCore.is_null(request.enable_auto_expand):
+            body['EnableAutoExpand'] = request.enable_auto_expand
+        if not DaraCore.is_null(request.expand_target_threshold):
+            body['ExpandTargetThreshold'] = request.expand_target_threshold
+        if not DaraCore.is_null(request.expand_trigger_free_threshold):
+            body['ExpandTriggerFreeThreshold'] = request.expand_trigger_free_threshold
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyDiskPoolAttribute',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyDiskPoolAttributeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_disk_pool_attribute_with_options_async(
+        self,
+        request: main_models.ModifyDiskPoolAttributeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyDiskPoolAttributeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.disk_pool_id):
+            body['DiskPoolId'] = request.disk_pool_id
+        if not DaraCore.is_null(request.disk_pool_name):
+            body['DiskPoolName'] = request.disk_pool_name
+        if not DaraCore.is_null(request.enable_auto_expand):
+            body['EnableAutoExpand'] = request.enable_auto_expand
+        if not DaraCore.is_null(request.expand_target_threshold):
+            body['ExpandTargetThreshold'] = request.expand_target_threshold
+        if not DaraCore.is_null(request.expand_trigger_free_threshold):
+            body['ExpandTriggerFreeThreshold'] = request.expand_trigger_free_threshold
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyDiskPoolAttribute',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyDiskPoolAttributeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_disk_pool_attribute(
+        self,
+        request: main_models.ModifyDiskPoolAttributeRequest,
+    ) -> main_models.ModifyDiskPoolAttributeResponse:
+        runtime = RuntimeOptions()
+        return self.modify_disk_pool_attribute_with_options(request, runtime)
+
+    async def modify_disk_pool_attribute_async(
+        self,
+        request: main_models.ModifyDiskPoolAttributeRequest,
+    ) -> main_models.ModifyDiskPoolAttributeResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_disk_pool_attribute_with_options_async(request, runtime)
+
     def modify_disk_replica_group_with_options(
         self,
         request: main_models.ModifyDiskReplicaGroupRequest,

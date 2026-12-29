@@ -11,11 +11,11 @@ class CreateDiskPoolResponseBody(DaraModel):
         order_id: int = None,
         request_id: str = None,
     ):
-        # The ID of the disk pool.
+        # The ID of the disk pool instance.
         self.disk_pool_id = disk_pool_id
         # The order ID.
         self.order_id = order_id
-        # The request ID. This ID is returned regardless of whether the API call is successful.
+        # The request ID. This parameter is returned regardless of whether the call is successful.
         self.request_id = request_id
 
     def validate(self):

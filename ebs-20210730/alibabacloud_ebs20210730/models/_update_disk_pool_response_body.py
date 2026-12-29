@@ -12,7 +12,7 @@ class UpdateDiskPoolResponseBody(DaraModel):
     ):
         # The order ID.
         self.order_id = order_id
-        # The request ID. This ID is returned regardless of whether the API call is successful.
+        # The request ID. A request ID is returned regardless of whether the API call is successful.
         self.request_id = request_id
 
     def validate(self):

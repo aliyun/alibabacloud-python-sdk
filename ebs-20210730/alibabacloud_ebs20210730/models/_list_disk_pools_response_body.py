@@ -20,9 +20,9 @@ class ListDiskPoolsResponseBody(DaraModel):
     ):
         # The list of DiskPool instances.
         self.disk_pools = disk_pools
-        # The maximum number of results returned for the current request.
+        # The maximum number of results returned for this request.
         self.max_results = max_results
-        # The query token. The value is the NextToken value returned by the previous API call.
+        # The query token. The value is the NextToken value returned from the previous API call.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
@@ -122,11 +122,11 @@ class ListDiskPoolsResponseBodyDiskPools(DaraModel):
         type_changed_at: int = None,
         zone_id: str = None,
     ):
-        # The Alibaba Cloud account ID.
+        # The user ID.
         self.ali_uid = ali_uid
         # The automatic expansion policy.
         self.auto_resize_policy = auto_resize_policy
-        # The performance density, which is the throughput provisioned per GiB.
+        # The performance density, which indicates the throughput provisioned per GiB.
         self.bps_per_gb = bps_per_gb
         # The capacity of the DiskPool in GiB.
         self.capacity_gb = capacity_gb
@@ -138,7 +138,7 @@ class ListDiskPoolsResponseBodyDiskPools(DaraModel):
         self.device_created_count = device_created_count
         # The total capacity of the created cloud disks.
         self.device_created_size_gb = device_created_size_gb
-        # Currently unused.
+        # The currently unused capacity.
         self.device_used_size_bytes = device_used_size_bytes
         # The cloud disk category. Valid values:
         # 

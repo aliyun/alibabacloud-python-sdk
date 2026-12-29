@@ -1,3 +1,7 @@
+2026-12-29 Version: 5.2.0
+- Support API ModifyDiskPoolAttribute.
+
+
 2026-12-18 Version: 5.1.0
 - Support API CreateDiskPool.
 - Support API DeleteDiskPool.

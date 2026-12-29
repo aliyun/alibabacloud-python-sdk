@@ -145,6 +145,9 @@ from ._modify_app_response import ModifyAppResponse
 from ._modify_dedicated_block_storage_cluster_attribute_request import ModifyDedicatedBlockStorageClusterAttributeRequest
 from ._modify_dedicated_block_storage_cluster_attribute_response_body import ModifyDedicatedBlockStorageClusterAttributeResponseBody
 from ._modify_dedicated_block_storage_cluster_attribute_response import ModifyDedicatedBlockStorageClusterAttributeResponse
+from ._modify_disk_pool_attribute_request import ModifyDiskPoolAttributeRequest
+from ._modify_disk_pool_attribute_response_body import ModifyDiskPoolAttributeResponseBody
+from ._modify_disk_pool_attribute_response import ModifyDiskPoolAttributeResponse
 from ._modify_disk_replica_group_request import ModifyDiskReplicaGroupRequest
 from ._modify_disk_replica_group_response_body import ModifyDiskReplicaGroupResponseBody
 from ._modify_disk_replica_group_response import ModifyDiskReplicaGroupResponse
@@ -424,6 +427,9 @@ __all__ = [
     ModifyDedicatedBlockStorageClusterAttributeRequest,
     ModifyDedicatedBlockStorageClusterAttributeResponseBody,
     ModifyDedicatedBlockStorageClusterAttributeResponse,
+    ModifyDiskPoolAttributeRequest,
+    ModifyDiskPoolAttributeResponseBody,
+    ModifyDiskPoolAttributeResponse,
     ModifyDiskReplicaGroupRequest,
     ModifyDiskReplicaGroupResponseBody,
     ModifyDiskReplicaGroupResponse,
