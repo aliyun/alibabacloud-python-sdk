@@ -17,17 +17,17 @@ class ListResourcePermissionOperationLogResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code. A value of OK indicates that the request was successful.
+        # The error code. A value of OK indicates that the request is successful.
         self.code = code
         # The HTTP status code returned by the backend.
         self.http_status_code = http_status_code
-        # The error message returned if the request failed.
+        # The error message.
         self.message = message
-        # The paged query result.
+        # The paging query result.
         self.page_result = page_result
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -88,7 +88,7 @@ class ListResourcePermissionOperationLogResponseBodyPageResult(DaraModel):
         data: List[main_models.ListResourcePermissionOperationLogResponseBodyPageResultData] = None,
         total_count: int = None,
     ):
-        # The paged records.
+        # The paginated records.
         self.data = data
         # The total number of records.
         self.total_count = total_count
@@ -142,19 +142,18 @@ class ListResourcePermissionOperationLogResponseBodyPageResultData(DaraModel):
     ):
         # The operator.
         self.account = account
-        # The authorization scope of the table. Valid values:
-        # 
-        # - selectTable: specified table
-        # - projectAllTable: all tables in the project
-        # - bizUnitAllLogicTable: all logical tables in the business unit
+        # The authorization scope for tables. Valid values:
+        # - selectTable: Specified table.
+        # - projectAllTable: All tables in the project.
+        # - bizUnitAllLogicTable: All logical tables in the business unit.
         self.auth_scope = auth_scope
         # The operation ID.
         self.operate_id = operate_id
-        # The operation time.
+        # The operation time. The value is a UNIX timestamp in milliseconds.
         self.operate_time = operate_time
         # The operation type. Valid values:
-        # - APPLY: apply.
-        # - GRANT: grant.
+        # - APPLY: application
+        # - GRANT: authorization
         self.operate_type = operate_type
         # The validity period settings.
         self.period = period
@@ -162,7 +161,7 @@ class ListResourcePermissionOperationLogResponseBodyPageResultData(DaraModel):
         self.reason = reason
         # The permission resource.
         self.resource_info = resource_info
-        # The authorized object.
+        # The authorization target.
         self.target_account = target_account
 
     def validate(self):
@@ -251,14 +250,11 @@ class ListResourcePermissionOperationLogResponseBodyPageResultDataTargetAccount(
         name: str = None,
         type: str = None,
     ):
-        # The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.
+        # The account ID.
         self.id = id
         # The account name.
         self.name = name
-        # The authorized account type. Valid values:
-        # - PERSONAL: personal account.
-        # - PRODUCE: production account.
-        # - USER_GROUP: user group.
+        # The authorized account type.
         self.type = type
 
     def validate(self):
@@ -309,23 +305,23 @@ class ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfo(D
         # The display name of the resource.
         self.display_name = display_name
         # The resource environment. Valid values:
-        # - DEV: development.
-        # - PROD: production.
+        # - DEV
+        # - PROD
         self.env = env
-        # The permission resource ID.
+        # The ID of the permission resource.
         self.id = id
-        # The permission resource name.
+        # The name of the permission resource.
         self.name = name
         # The project.
         self.project_info = project_info
         # The resource type. Valid values:
-        # - PHYSICAL_TABLE: physical table.
-        # - PHYSICAL_VIEW: physical view.
-        # - LOGICAL_TABLE: fact logical table.
-        # - LOGICAL_VIEW: fact logical view.
-        # - REALTIME_LOGICAL_TABLE: real-time meta table.
-        # - REALTIME_MIRROR_TABLE: real-time meta table.
-        # - DATASOURCE: data source.
+        # - PHYSICAL_TABLE: physical table
+        # - PHYSICAL_VIEW: physical view
+        # - LOGICAL_TABLE: logical fact table
+        # - LOGICAL_VIEW: logical fact view
+        # - REALTIME_LOGICAL_TABLE: real-time metadata table
+        # - REALTIME_MIRROR_TABLE: real-time mirror table
+        # - DATASOURCE: data source
         self.type = type
 
     def validate(self):
@@ -399,9 +395,9 @@ class ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfoPr
     ):
         # The display name.
         self.display_name = display_name
-        # The environment identifier. Valid values:
-        # - DEV: development.
-        # - PROD: production.
+        # The environment identifier. Valid values: 
+        # - DEV
+        # - PROD
         self.env = env
         # The project ID.
         self.id = id
@@ -456,9 +452,9 @@ class ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfoBi
     ):
         # The display name.
         self.display_name = display_name
-        # The environment identifier. Valid values:
-        # - DEV: development.
-        # - PROD: production.
+        # The environment identifier. Valid values: 
+        # - DEV
+        # - PROD
         self.env = env
         # Id
         self.id = id
@@ -509,14 +505,14 @@ class ListResourcePermissionOperationLogResponseBodyPageResultDataPeriod(DaraMod
         end_time: str = None,
         type: str = None,
     ):
-        # The expiration time.
+        # The expiration time. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # The validity period type. Valid values:
-        # - CUSTOM: custom
-        # - LONG_TERM: long-term validity
-        # - DAYS_30: valid for 30 days
-        # - DAYS_90: valid for 90 days
-        # - DAYS_180: valid for 180 days
+        # - CUSTOM: Custom.
+        # - LONG_TERM: Long-term.
+        # - DAYS_30: 30 days.
+        # - DAYS_90: 90 days.
+        # - DAYS_180: 180 days.
         self.type = type
 
     def validate(self):
@@ -552,14 +548,17 @@ class ListResourcePermissionOperationLogResponseBodyPageResultDataAccount(DaraMo
         name: str = None,
         type: str = None,
     ):
-        # The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.
+        # The account ID.
+        # - Individual account: the userId in Dataphin.
+        # - Production account: the UserId, which can be obtained by calling the GetProjectProduceUser operation.
+        # - User group: the user group ID, which can be obtained by calling the ListUserGroup operation.
         self.id = id
         # The account name.
         self.name = name
-        # The authorized account type. Valid values:
-        # - PERSONAL: personal account.
-        # - PRODUCE: production account.
-        # - USER_GROUP: user group.
+        # The authorization account type. Valid values:
+        # - PERSONAL: individual account
+        # - PRODUCE: production account
+        # - USER_GROUP: user group
         self.type = type
 
     def validate(self):

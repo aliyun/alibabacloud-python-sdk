@@ -66,10 +66,7 @@ class ListResourcePermissionOperationLogRequestListQuery(DaraModel):
         self.page_size = page_size
         # The search keyword.
         self.search_text = search_text
-        # The tab type. Valid values:
-        # 
-        # - TABLE: table.
-        # - DATASOURCE: data source.
+        # The tab name. Valid values: TABLE: table. DATASOURCE: data source.
         # 
         # This parameter is required.
         self.tab_type = tab_type

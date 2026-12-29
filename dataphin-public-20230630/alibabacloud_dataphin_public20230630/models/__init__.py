@@ -2438,6 +2438,7 @@ from ._get_table_column_lineage_by_task_id_request import GetTableColumnLineageB
 from ._get_table_column_lineage_by_task_id_response_body import GetTableColumnLineageByTaskIdResponseBodyData
 from ._get_table_column_lineages_request import GetTableColumnLineagesRequestFilterQuery
 from ._get_table_column_lineages_response_body import GetTableColumnLineagesResponseBodyTableColumnLineageList
+from ._get_table_columns_response_body import GetTableColumnsResponseBodyColumnListStandardRuleInfo
 from ._get_table_columns_response_body import GetTableColumnsResponseBodyColumnList
 from ._get_table_lineage_by_task_id_request import GetTableLineageByTaskIdRequestTableLineageByTaskIdQuery
 from ._get_table_lineage_by_task_id_response_body import GetTableLineageByTaskIdResponseBodyData
@@ -5619,6 +5620,7 @@ __all__ = [
     GetTableColumnLineageByTaskIdResponseBodyData,
     GetTableColumnLineagesRequestFilterQuery,
     GetTableColumnLineagesResponseBodyTableColumnLineageList,
+    GetTableColumnsResponseBodyColumnListStandardRuleInfo,
     GetTableColumnsResponseBodyColumnList,
     GetTableLineageByTaskIdRequestTableLineageByTaskIdQuery,
     GetTableLineageByTaskIdResponseBodyData,

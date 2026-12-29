@@ -21885,6 +21885,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.catalog):
             query['Catalog'] = request.catalog
+        if not DaraCore.is_null(request.include_standards):
+            query['IncludeStandards'] = request.include_standards
         if not DaraCore.is_null(request.op_tenant_id):
             query['OpTenantId'] = request.op_tenant_id
         if not DaraCore.is_null(request.op_user_id):
@@ -21921,6 +21923,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.catalog):
             query['Catalog'] = request.catalog
+        if not DaraCore.is_null(request.include_standards):
+            query['IncludeStandards'] = request.include_standards
         if not DaraCore.is_null(request.op_tenant_id):
             query['OpTenantId'] = request.op_tenant_id
         if not DaraCore.is_null(request.op_user_id):

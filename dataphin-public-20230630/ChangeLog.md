@@ -1,3 +1,8 @@
+2026-12-29 Version: 2.18.1
+- Update API GetTableColumns: add request parameters IncludeStandards.
+- Update API GetTableColumns: add response parameters Body.ColumnList.$.StandardRuleInfo.
+
+
 2026-12-25 Version: 2.18.0
 - Support API GetAtomicIndex.
 - Support API GetAtomicIndexVersion.

@@ -15,17 +15,17 @@ class CreateAtomicIndexResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # 请求结果码。请求失败时结合 Message 排查参数、权限或业务校验错误。
+        # The result code of the request. If the request fails, check Message to troubleshoot parameter, permission, or business validation errors.
         self.code = code
-        # 本次保存的原子指标草稿标识。
+        # The identifier of the saved atomic metric draft.
         self.data = data
-        # 本次请求的 HTTP 状态码。业务是否成功以 Success 和具体操作结果为准。
+        # The HTTP status code of the request. The success of the business operation depends on Success and the specific operation result.
         self.http_status_code = http_status_code
-        # 请求结果说明。请求失败时请结合 Code 和 RequestId 定位问题。
+        # The result message of the request. If the request fails, use Code and RequestId to locate the issue.
         self.message = message
-        # 本次请求的追踪 ID。排查接口错误时提供此值，不可用作模型 ID 或异步查询凭证。
+        # The trace ID of the request. Provide this value when troubleshooting API errors. Do not use it as a model ID or an asynchronous query credential.
         self.request_id = request_id
-        # 本次请求是否成功。false 时检查 Code 和 Message。true 时读取 Data。
+        # Indicates whether the request is successful. If the value is false, check Code and Message. If the value is true, read Data.
         self.success = success
 
     def validate(self):
@@ -85,7 +85,7 @@ class CreateAtomicIndexResponseBodyData(DaraModel):
         self,
         atomic_index_id: int = None,
     ):
-        # 原子指标 ID。调用 SubmitAtomicIndex 时传给 AtomicIndexId。
+        # The atomic metric ID. Pass it to AtomicIndexId when calling SubmitAtomicIndex.
         self.atomic_index_id = atomic_index_id
 
     def validate(self):

@@ -19,15 +19,15 @@ class GetTableColumnsResponseBody(DaraModel):
     ):
         # The backend response code.
         self.code = code
-        # The list of columns in the asset table.
+        # The list of asset table columns.
         self.column_list = column_list
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The details of the backend response exception.
+        # The backend exception details.
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Specifies whether the request is successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -112,23 +112,24 @@ class GetTableColumnsResponseBodyColumnList(DaraModel):
         name: str = None,
         nullable: bool = None,
         seq_number: int = None,
+        standard_rule_info: List[main_models.GetTableColumnsResponseBodyColumnListStandardRuleInfo] = None,
         table_guid: str = None,
         table_name: str = None,
         visit_count_30d: int = None,
     ):
-        # The data classification ID.
+        # The ID of the data classification.
         self.classify_id = classify_id
-        # The data classification name.
+        # The name of the data classification.
         self.classify_name = classify_name
         # The field comment.
         self.comment = comment
-        # The creation time, in the YYYY-MM-DD HH:mm:ss format.
+        # The creation time. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
         # The creator.
         self.creator = creator
-        # The data source ID.
+        # The ID of the data source.
         self.data_source_id = data_source_id
-        # The data source type.
+        # The type of the data source.
         self.data_source_type = data_source_type
         # The data type.
         self.data_type = data_type
@@ -136,28 +137,30 @@ class GetTableColumnsResponseBodyColumnList(DaraModel):
         self.default_value = default_value
         # The display name of the field.
         self.display_name = display_name
-        # The environment to which the table belongs. Valid values: dev and prod.
+        # The environment to which the column belongs. Valid values: dev and prod.
         self.env = env
         # The GUID of the column.
         self.guid = guid
-        # Specifies whether the column is a foreign key.
+        # Indicates whether the field is a foreign key.
         self.is_foreign_key = is_foreign_key
-        # Specifies whether the column is a partition key.
+        # Indicates whether the field is a partition key.
         self.is_partition_column = is_partition_column
-        # Specifies whether the column is a primary key.
+        # Indicates whether the field is a primary key.
         self.is_primary_key = is_primary_key
-        # The last modifier.
+        # The user who last modified the field.
         self.last_modifier = last_modifier
-        # The abbreviation of the data classification level.
+        # The abbreviation of the data level.
         self.level_abbreviation = level_abbreviation
-        # The modification time, in the YYYY-MM-DD HH:mm:ss format.
+        # The update time. The format is YYYY-MM-DD HH:mm:ss.
         self.modify_time = modify_time
-        # The field name.
+        # The name of the field.
         self.name = name
-        # Specifies whether the column can be null.
+        # Indicates whether the field is nullable.
         self.nullable = nullable
-        # The ordinal number.
+        # The sequence number.
         self.seq_number = seq_number
+        # The summary of the standard associated with the field. If the query is not enabled, this parameter is empty. If the query is enabled but no standard is associated, an empty array is returned.
+        self.standard_rule_info = standard_rule_info
         # The GUID of the table.
         self.table_guid = table_guid
         # The table name.
@@ -166,7 +169,10 @@ class GetTableColumnsResponseBodyColumnList(DaraModel):
         self.visit_count_30d = visit_count_30d
 
     def validate(self):
-        pass
+        if self.standard_rule_info:
+            for v1 in self.standard_rule_info:
+                 if v1:
+                    v1.validate()
 
     def to_map(self):
         result = dict()
@@ -235,6 +241,11 @@ class GetTableColumnsResponseBodyColumnList(DaraModel):
 
         if self.seq_number is not None:
             result['SeqNumber'] = self.seq_number
+
+        result['StandardRuleInfo'] = []
+        if self.standard_rule_info is not None:
+            for k1 in self.standard_rule_info:
+                result['StandardRuleInfo'].append(k1.to_map() if k1 else None)
 
         if self.table_guid is not None:
             result['TableGuid'] = self.table_guid
@@ -312,6 +323,12 @@ class GetTableColumnsResponseBodyColumnList(DaraModel):
         if m.get('SeqNumber') is not None:
             self.seq_number = m.get('SeqNumber')
 
+        self.standard_rule_info = []
+        if m.get('StandardRuleInfo') is not None:
+            for k1 in m.get('StandardRuleInfo'):
+                temp_model = main_models.GetTableColumnsResponseBodyColumnListStandardRuleInfo()
+                self.standard_rule_info.append(temp_model.from_map(k1))
+
         if m.get('TableGuid') is not None:
             self.table_guid = m.get('TableGuid')
 
@@ -320,6 +337,70 @@ class GetTableColumnsResponseBodyColumnList(DaraModel):
 
         if m.get('VisitCount30d') is not None:
             self.visit_count_30d = m.get('VisitCount30d')
+
+        return self
+
+class GetTableColumnsResponseBodyColumnListStandardRuleInfo(DaraModel):
+    def __init__(
+        self,
+        code: str = None,
+        env: str = None,
+        id: int = None,
+        name: str = None,
+        standard_set_id: int = None,
+    ):
+        # The code of the standard.
+        self.code = code
+        # The stage of the standard. Valid values: PROD and DEV. This parameter corresponds to the StandardStage parameter in the GetStandard operation.
+        self.env = env
+        # The ID of the standard. You can use this ID to query the standard details.
+        self.id = id
+        # The name of the standard.
+        self.name = name
+        # The ID of the standard set.
+        self.standard_set_id = standard_set_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.code is not None:
+            result['Code'] = self.code
+
+        if self.env is not None:
+            result['Env'] = self.env
+
+        if self.id is not None:
+            result['Id'] = self.id
+
+        if self.name is not None:
+            result['Name'] = self.name
+
+        if self.standard_set_id is not None:
+            result['StandardSetId'] = self.standard_set_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Code') is not None:
+            self.code = m.get('Code')
+
+        if m.get('Env') is not None:
+            self.env = m.get('Env')
+
+        if m.get('Id') is not None:
+            self.id = m.get('Id')
+
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
+
+        if m.get('StandardSetId') is not None:
+            self.standard_set_id = m.get('StandardSetId')
 
         return self
 

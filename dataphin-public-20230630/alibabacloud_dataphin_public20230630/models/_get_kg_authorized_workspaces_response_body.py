@@ -140,9 +140,9 @@ class GetKgAuthorizedWorkspacesResponseBodyDataWorkspaceList(DaraModel):
     ):
         # The description of the graph workspace.
         self.description = description
-        # The time when the graph workspace was created.
+        # The creation time of the graph workspace.
         self.gmt_create = gmt_create
-        # The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published.
+        # The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published. The format is YYYY-MM-DD HH:mm:ss.
         self.last_publish_time = last_publish_time
         # The latest publish version of the graph workspace. This parameter is empty if the workspace has never been successfully published.
         self.last_publish_version = last_publish_version
