@@ -107,6 +107,7 @@ from ._service_info import ServiceInfo
 from ._service_linked_role import ServiceLinkedRole
 from ._ssl_cert_meta_info import SslCertMetaInfo
 from ._sub_domain_info import SubDomainInfo
+from ._task_difficulty_routing import TaskDifficultyRouting
 from ._task_scenario_routing import TaskScenarioRouting
 from ._tls_cipher_suites_config import TlsCipherSuitesConfig
 from ._transport_certificate_info import TransportCertificateInfo
@@ -630,6 +631,9 @@ from ._list_gateway_features_response import ListGatewayFeaturesResponse
 from ._list_gateway_load_balancers_request import ListGatewayLoadBalancersRequest
 from ._list_gateway_load_balancers_response_body import ListGatewayLoadBalancersResponseBody
 from ._list_gateway_load_balancers_response import ListGatewayLoadBalancersResponse
+from ._list_gateway_quota_rule_subject_package_operations_request import ListGatewayQuotaRuleSubjectPackageOperationsRequest
+from ._list_gateway_quota_rule_subject_package_operations_response_body import ListGatewayQuotaRuleSubjectPackageOperationsResponseBody
+from ._list_gateway_quota_rule_subject_package_operations_response import ListGatewayQuotaRuleSubjectPackageOperationsResponse
 from ._list_gateway_quota_rules_request import ListGatewayQuotaRulesRequest
 from ._list_gateway_quota_rules_response_body import ListGatewayQuotaRulesResponseBody
 from ._list_gateway_quota_rules_response import ListGatewayQuotaRulesResponse
@@ -779,6 +783,9 @@ from ._publish_product_response import PublishProductResponse
 from ._query_consumer_authorization_rules_request import QueryConsumerAuthorizationRulesRequest
 from ._query_consumer_authorization_rules_response_body import QueryConsumerAuthorizationRulesResponseBody
 from ._query_consumer_authorization_rules_response import QueryConsumerAuthorizationRulesResponse
+from ._recharge_gateway_quota_rule_subject_package_request import RechargeGatewayQuotaRuleSubjectPackageRequest
+from ._recharge_gateway_quota_rule_subject_package_response_body import RechargeGatewayQuotaRuleSubjectPackageResponseBody
+from ._recharge_gateway_quota_rule_subject_package_response import RechargeGatewayQuotaRuleSubjectPackageResponse
 from ._refresh_plugin_oauth_code_request import RefreshPluginOAuthCodeRequest
 from ._refresh_plugin_oauth_code_response_body import RefreshPluginOAuthCodeResponseBody
 from ._refresh_plugin_oauth_code_response import RefreshPluginOAuthCodeResponse
@@ -1090,6 +1097,7 @@ from ._service import ServiceVersions
 from ._service_info import ServiceInfoPorts
 from ._service_info import ServiceInfoVersionsLabels
 from ._service_info import ServiceInfoVersions
+from ._task_difficulty_routing import TaskDifficultyRoutingTierShares
 from ._task_scenario_routing import TaskScenarioRoutingFallbackModel
 from ._task_scenario_routing import TaskScenarioRoutingScenariosTarget
 from ._task_scenario_routing import TaskScenarioRoutingScenarios
@@ -1327,6 +1335,9 @@ from ._get_gateway_quota_rule_response_body import GetGatewayQuotaRuleResponseBo
 from ._get_gateway_quota_rule_response_body import GetGatewayQuotaRuleResponseBodyData
 from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems
 from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails
+from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase
+from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage
+from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit
 from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyData
 from ._get_gateway_quota_rule_subject_usage_export_task_response_body import GetGatewayQuotaRuleSubjectUsageExportTaskResponseBodyDataResult
 from ._get_gateway_quota_rule_subject_usage_export_task_response_body import GetGatewayQuotaRuleSubjectUsageExportTaskResponseBodyData
@@ -1481,6 +1492,8 @@ from ._list_gateway_load_balancers_response_body import ListGatewayLoadBalancers
 from ._list_gateway_load_balancers_response_body import ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupList
 from ._list_gateway_load_balancers_response_body import ListGatewayLoadBalancersResponseBodyDataItems
 from ._list_gateway_load_balancers_response_body import ListGatewayLoadBalancersResponseBodyData
+from ._list_gateway_quota_rule_subject_package_operations_response_body import ListGatewayQuotaRuleSubjectPackageOperationsResponseBodyDataItems
+from ._list_gateway_quota_rule_subject_package_operations_response_body import ListGatewayQuotaRuleSubjectPackageOperationsResponseBodyData
 from ._list_gateway_quota_rules_response_body import ListGatewayQuotaRulesResponseBodyDataItems
 from ._list_gateway_quota_rules_response_body import ListGatewayQuotaRulesResponseBodyData
 from ._list_gateway_websocket_events_response_body import ListGatewayWebsocketEventsResponseBodyData
@@ -1610,6 +1623,7 @@ from ._publish_product_response_body import PublishProductResponseBodyData
 from ._query_consumer_authorization_rules_response_body import QueryConsumerAuthorizationRulesResponseBodyDataItemsResourceInfo
 from ._query_consumer_authorization_rules_response_body import QueryConsumerAuthorizationRulesResponseBodyDataItems
 from ._query_consumer_authorization_rules_response_body import QueryConsumerAuthorizationRulesResponseBodyData
+from ._recharge_gateway_quota_rule_subject_package_response_body import RechargeGatewayQuotaRuleSubjectPackageResponseBodyData
 from ._reset_gateway_quota_rule_response_body import ResetGatewayQuotaRuleResponseBodyDataConflictPreviewItems
 from ._reset_gateway_quota_rule_response_body import ResetGatewayQuotaRuleResponseBodyDataConflictPreview
 from ._reset_gateway_quota_rule_response_body import ResetGatewayQuotaRuleResponseBodyData
@@ -1821,6 +1835,7 @@ __all__ = [
     ServiceLinkedRole,
     SslCertMetaInfo,
     SubDomainInfo,
+    TaskDifficultyRouting,
     TaskScenarioRouting,
     TlsCipherSuitesConfig,
     TransportCertificateInfo,
@@ -2344,6 +2359,9 @@ __all__ = [
     ListGatewayLoadBalancersRequest,
     ListGatewayLoadBalancersResponseBody,
     ListGatewayLoadBalancersResponse,
+    ListGatewayQuotaRuleSubjectPackageOperationsRequest,
+    ListGatewayQuotaRuleSubjectPackageOperationsResponseBody,
+    ListGatewayQuotaRuleSubjectPackageOperationsResponse,
     ListGatewayQuotaRulesRequest,
     ListGatewayQuotaRulesResponseBody,
     ListGatewayQuotaRulesResponse,
@@ -2493,6 +2511,9 @@ __all__ = [
     QueryConsumerAuthorizationRulesRequest,
     QueryConsumerAuthorizationRulesResponseBody,
     QueryConsumerAuthorizationRulesResponse,
+    RechargeGatewayQuotaRuleSubjectPackageRequest,
+    RechargeGatewayQuotaRuleSubjectPackageResponseBody,
+    RechargeGatewayQuotaRuleSubjectPackageResponse,
     RefreshPluginOAuthCodeRequest,
     RefreshPluginOAuthCodeResponseBody,
     RefreshPluginOAuthCodeResponse,
@@ -2804,6 +2825,7 @@ __all__ = [
     ServiceInfoPorts,
     ServiceInfoVersionsLabels,
     ServiceInfoVersions,
+    TaskDifficultyRoutingTierShares,
     TaskScenarioRoutingFallbackModel,
     TaskScenarioRoutingScenariosTarget,
     TaskScenarioRoutingScenarios,
@@ -3041,6 +3063,9 @@ __all__ = [
     GetGatewayQuotaRuleResponseBodyData,
     GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems,
     GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails,
+    GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase,
+    GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage,
+    GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit,
     GetGatewayQuotaRuleSubjectUsageResponseBodyData,
     GetGatewayQuotaRuleSubjectUsageExportTaskResponseBodyDataResult,
     GetGatewayQuotaRuleSubjectUsageExportTaskResponseBodyData,
@@ -3195,6 +3220,8 @@ __all__ = [
     ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupList,
     ListGatewayLoadBalancersResponseBodyDataItems,
     ListGatewayLoadBalancersResponseBodyData,
+    ListGatewayQuotaRuleSubjectPackageOperationsResponseBodyDataItems,
+    ListGatewayQuotaRuleSubjectPackageOperationsResponseBodyData,
     ListGatewayQuotaRulesResponseBodyDataItems,
     ListGatewayQuotaRulesResponseBodyData,
     ListGatewayWebsocketEventsResponseBodyData,
@@ -3324,6 +3351,7 @@ __all__ = [
     QueryConsumerAuthorizationRulesResponseBodyDataItemsResourceInfo,
     QueryConsumerAuthorizationRulesResponseBodyDataItems,
     QueryConsumerAuthorizationRulesResponseBodyData,
+    RechargeGatewayQuotaRuleSubjectPackageResponseBodyData,
     ResetGatewayQuotaRuleResponseBodyDataConflictPreviewItems,
     ResetGatewayQuotaRuleResponseBodyDataConflictPreview,
     ResetGatewayQuotaRuleResponseBodyData,

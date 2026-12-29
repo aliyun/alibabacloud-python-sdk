@@ -1,3 +1,9 @@
+2026-12-29 Version: 11.19.0
+- Support API ListGatewayQuotaRuleSubjectPackageOperations.
+- Support API RechargeGatewayQuotaRuleSubjectPackage.
+- Update API GetGatewayQuotaRuleSubjectUsage: add response parameters Body.data.periodCredit.
+
+
 2026-12-26 Version: 11.18.0
 - Support API PreviewAiModelSourceModelEndpoints.
 - Update API CreateAiModelSourceModel: add request parameters body.endpointSchemaVersion.

@@ -15237,6 +15237,98 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_gateway_load_balancers_with_options_async(gateway_id, request, headers, runtime)
 
+    def list_gateway_quota_rule_subject_package_operations_with_options(
+        self,
+        gateway_id: str,
+        rule_id: str,
+        subject_id: str,
+        request: main_models.ListGatewayQuotaRuleSubjectPackageOperationsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGatewayQuotaRuleSubjectPackageOperationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGatewayQuotaRuleSubjectPackageOperations',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/quota-rules/{DaraURL.percent_encode(rule_id)}/subjects/{DaraURL.percent_encode(subject_id)}/package-operations',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGatewayQuotaRuleSubjectPackageOperationsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_gateway_quota_rule_subject_package_operations_with_options_async(
+        self,
+        gateway_id: str,
+        rule_id: str,
+        subject_id: str,
+        request: main_models.ListGatewayQuotaRuleSubjectPackageOperationsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGatewayQuotaRuleSubjectPackageOperationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGatewayQuotaRuleSubjectPackageOperations',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/quota-rules/{DaraURL.percent_encode(rule_id)}/subjects/{DaraURL.percent_encode(subject_id)}/package-operations',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGatewayQuotaRuleSubjectPackageOperationsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_gateway_quota_rule_subject_package_operations(
+        self,
+        gateway_id: str,
+        rule_id: str,
+        subject_id: str,
+        request: main_models.ListGatewayQuotaRuleSubjectPackageOperationsRequest,
+    ) -> main_models.ListGatewayQuotaRuleSubjectPackageOperationsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_gateway_quota_rule_subject_package_operations_with_options(gateway_id, rule_id, subject_id, request, headers, runtime)
+
+    async def list_gateway_quota_rule_subject_package_operations_async(
+        self,
+        gateway_id: str,
+        rule_id: str,
+        subject_id: str,
+        request: main_models.ListGatewayQuotaRuleSubjectPackageOperationsRequest,
+    ) -> main_models.ListGatewayQuotaRuleSubjectPackageOperationsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_gateway_quota_rule_subject_package_operations_with_options_async(gateway_id, rule_id, subject_id, request, headers, runtime)
+
     def list_gateway_quota_rules_with_options(
         self,
         gateway_id: str,
@@ -19916,6 +20008,106 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.query_consumer_authorization_rules_with_options_async(request, headers, runtime)
+
+    def recharge_gateway_quota_rule_subject_package_with_options(
+        self,
+        gateway_id: str,
+        rule_id: str,
+        subject_id: str,
+        request: main_models.RechargeGatewayQuotaRuleSubjectPackageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RechargeGatewayQuotaRuleSubjectPackageResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.amount):
+            body['amount'] = request.amount
+        if not DaraCore.is_null(request.client_token):
+            body['clientToken'] = request.client_token
+        if not DaraCore.is_null(request.recharge_context):
+            body['rechargeContext'] = request.recharge_context
+        if not DaraCore.is_null(request.remark):
+            body['remark'] = request.remark
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RechargeGatewayQuotaRuleSubjectPackage',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/quota-rules/{DaraURL.percent_encode(rule_id)}/subjects/{DaraURL.percent_encode(subject_id)}/package-recharges',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RechargeGatewayQuotaRuleSubjectPackageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def recharge_gateway_quota_rule_subject_package_with_options_async(
+        self,
+        gateway_id: str,
+        rule_id: str,
+        subject_id: str,
+        request: main_models.RechargeGatewayQuotaRuleSubjectPackageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RechargeGatewayQuotaRuleSubjectPackageResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.amount):
+            body['amount'] = request.amount
+        if not DaraCore.is_null(request.client_token):
+            body['clientToken'] = request.client_token
+        if not DaraCore.is_null(request.recharge_context):
+            body['rechargeContext'] = request.recharge_context
+        if not DaraCore.is_null(request.remark):
+            body['remark'] = request.remark
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RechargeGatewayQuotaRuleSubjectPackage',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/quota-rules/{DaraURL.percent_encode(rule_id)}/subjects/{DaraURL.percent_encode(subject_id)}/package-recharges',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RechargeGatewayQuotaRuleSubjectPackageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def recharge_gateway_quota_rule_subject_package(
+        self,
+        gateway_id: str,
+        rule_id: str,
+        subject_id: str,
+        request: main_models.RechargeGatewayQuotaRuleSubjectPackageRequest,
+    ) -> main_models.RechargeGatewayQuotaRuleSubjectPackageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.recharge_gateway_quota_rule_subject_package_with_options(gateway_id, rule_id, subject_id, request, headers, runtime)
+
+    async def recharge_gateway_quota_rule_subject_package_async(
+        self,
+        gateway_id: str,
+        rule_id: str,
+        subject_id: str,
+        request: main_models.RechargeGatewayQuotaRuleSubjectPackageRequest,
+    ) -> main_models.RechargeGatewayQuotaRuleSubjectPackageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.recharge_gateway_quota_rule_subject_package_with_options_async(gateway_id, rule_id, subject_id, request, headers, runtime)
 
     def refresh_plugin_oauth_code_with_options(
         self,

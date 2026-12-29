@@ -75,31 +75,34 @@ class GetGatewayQuotaRuleSubjectUsageResponseBodyData(DaraModel):
         output_amount: int = None,
         output_amount_decimal: float = None,
         over_limit: bool = None,
+        period_credit: main_models.GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit = None,
         quota_dimension: str = None,
         subject_type: str = None,
         total_quota: int = None,
         used_amount: int = None,
         used_amount_decimal: float = None,
     ):
-        # The total number of cached tokens consumed.
+        # The total cached token consumption.
         self.cached_amount = cached_amount
         # The exact total cached consumption. Decimals are supported in credit scenarios.
         self.cached_amount_decimal = cached_amount_decimal
-        # The paginated consumption details.
+        # The pagination of consumption details.
         self.details = details
-        # The total number of input tokens consumed.
+        # The total input token consumption.
         self.input_amount = input_amount
         # The exact total input consumption. Decimals are supported in credit scenarios.
         self.input_amount_decimal = input_amount_decimal
-        # The total number of output tokens consumed.
+        # The total output token consumption.
         self.output_amount = output_amount
         # The exact total output consumption. Decimals are supported in credit scenarios.
         self.output_amount_decimal = output_amount_decimal
-        # Indicates whether the quota is exceeded.
+        # Specifies whether the limit is exceeded.
         self.over_limit = over_limit
-        # The quota dimension. Valid values: token or credit.
+        # The current bound period credit usage and one-time top-up conditions. This field is not returned for token rules.
+        self.period_credit = period_credit
+        # The quota dimension. Valid values: token and credit.
         self.quota_dimension = quota_dimension
-        # The subject type. Valid values: consumer or consumer_group.
+        # The subject type. Valid values: consumer and consumer_group.
         self.subject_type = subject_type
         # The total quota of the subject.
         self.total_quota = total_quota
@@ -111,6 +114,8 @@ class GetGatewayQuotaRuleSubjectUsageResponseBodyData(DaraModel):
     def validate(self):
         if self.details:
             self.details.validate()
+        if self.period_credit:
+            self.period_credit.validate()
 
     def to_map(self):
         result = dict()
@@ -140,6 +145,9 @@ class GetGatewayQuotaRuleSubjectUsageResponseBodyData(DaraModel):
 
         if self.over_limit is not None:
             result['overLimit'] = self.over_limit
+
+        if self.period_credit is not None:
+            result['periodCredit'] = self.period_credit.to_map()
 
         if self.quota_dimension is not None:
             result['quotaDimension'] = self.quota_dimension
@@ -185,6 +193,10 @@ class GetGatewayQuotaRuleSubjectUsageResponseBodyData(DaraModel):
         if m.get('overLimit') is not None:
             self.over_limit = m.get('overLimit')
 
+        if m.get('periodCredit') is not None:
+            temp_model = main_models.GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit()
+            self.period_credit = temp_model.from_map(m.get('periodCredit'))
+
         if m.get('quotaDimension') is not None:
             self.quota_dimension = m.get('quotaDimension')
 
@@ -202,6 +214,284 @@ class GetGatewayQuotaRuleSubjectUsageResponseBodyData(DaraModel):
 
         return self
 
+class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit(DaraModel):
+    def __init__(
+        self,
+        available: str = None,
+        base: main_models.GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase = None,
+        can_recharge: bool = None,
+        package: main_models.GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage = None,
+        pending_recharge: bool = None,
+        period_type: str = None,
+        recharge_context: str = None,
+        timezone: str = None,
+        total_used: str = None,
+        usage_status: str = None,
+        window_alignment: str = None,
+        window_end: int = None,
+        window_start: int = None,
+    ):
+        # The sum of the remaining base quota and the remaining top-up package quota for this rule, in credits. This field is not returned when the value cannot be confirmed. A missing field does not indicate 0.
+        self.available = available
+        # The base quota and its usage for the current period, excluding the usage covered by the top-up package.
+        self.base = base
+        # Indicates whether the current gateway and binding are eligible for a top-up.
+        self.can_recharge = can_recharge
+        # The configuration and usage of the top-up package for the current period. This field is not returned if there is no active package.
+        self.package = package
+        # Indicates whether the current top-up package has an accepted top-up operation that is not yet confirmed and delivered.
+        self.pending_recharge = pending_recharge
+        # The period type. Valid values: day, week, and month.
+        self.period_type = period_type
+        # The validation value that identifies the current binding and metering period. Pass this value as-is in the top-up request to lock the top-up target.
+        self.recharge_context = recharge_context
+        # The time zone used by the rule.
+        self.timezone = timezone
+        # The total amount of credits actually consumed in the current period, including the usage and overage covered by the base quota and the top-up package.
+        self.total_used = total_used
+        # The usage status. If the usage data is abnormal, such as a format error, Invalid is returned. In this case, available is not returned, and canRecharge is false. This field is not returned when the usage is normal.
+        self.usage_status = usage_status
+        # The period alignment method. Valid values: calendar for natural periods and epoch for custom periods.
+        self.window_alignment = window_alignment
+        # The end time of the metering period. The value is a UNIX timestamp in seconds. The top-up package expires at this time.
+        self.window_end = window_end
+        # The start time of the metering period. The value is a UNIX timestamp in seconds.
+        self.window_start = window_start
+
+    def validate(self):
+        if self.base:
+            self.base.validate()
+        if self.package:
+            self.package.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.available is not None:
+            result['available'] = self.available
+
+        if self.base is not None:
+            result['base'] = self.base.to_map()
+
+        if self.can_recharge is not None:
+            result['canRecharge'] = self.can_recharge
+
+        if self.package is not None:
+            result['package'] = self.package.to_map()
+
+        if self.pending_recharge is not None:
+            result['pendingRecharge'] = self.pending_recharge
+
+        if self.period_type is not None:
+            result['periodType'] = self.period_type
+
+        if self.recharge_context is not None:
+            result['rechargeContext'] = self.recharge_context
+
+        if self.timezone is not None:
+            result['timezone'] = self.timezone
+
+        if self.total_used is not None:
+            result['totalUsed'] = self.total_used
+
+        if self.usage_status is not None:
+            result['usageStatus'] = self.usage_status
+
+        if self.window_alignment is not None:
+            result['windowAlignment'] = self.window_alignment
+
+        if self.window_end is not None:
+            result['windowEnd'] = self.window_end
+
+        if self.window_start is not None:
+            result['windowStart'] = self.window_start
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('available') is not None:
+            self.available = m.get('available')
+
+        if m.get('base') is not None:
+            temp_model = main_models.GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase()
+            self.base = temp_model.from_map(m.get('base'))
+
+        if m.get('canRecharge') is not None:
+            self.can_recharge = m.get('canRecharge')
+
+        if m.get('package') is not None:
+            temp_model = main_models.GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage()
+            self.package = temp_model.from_map(m.get('package'))
+
+        if m.get('pendingRecharge') is not None:
+            self.pending_recharge = m.get('pendingRecharge')
+
+        if m.get('periodType') is not None:
+            self.period_type = m.get('periodType')
+
+        if m.get('rechargeContext') is not None:
+            self.recharge_context = m.get('rechargeContext')
+
+        if m.get('timezone') is not None:
+            self.timezone = m.get('timezone')
+
+        if m.get('totalUsed') is not None:
+            self.total_used = m.get('totalUsed')
+
+        if m.get('usageStatus') is not None:
+            self.usage_status = m.get('usageStatus')
+
+        if m.get('windowAlignment') is not None:
+            self.window_alignment = m.get('windowAlignment')
+
+        if m.get('windowEnd') is not None:
+            self.window_end = m.get('windowEnd')
+
+        if m.get('windowStart') is not None:
+            self.window_start = m.get('windowStart')
+
+        return self
+
+class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage(DaraModel):
+    def __init__(
+        self,
+        configured_quota: str = None,
+        overage: str = None,
+        quota: str = None,
+        remaining: str = None,
+        start_time: int = None,
+        status: str = None,
+        used: str = None,
+    ):
+        # The cumulative configured quota accepted for the top-up package, which may include top-ups that are not yet confirmed and delivered.
+        self.configured_quota = configured_quota
+        # The amount by which the top-up package usage exceeds the confirmed quota, in credits. The value is 0 if there is no overage.
+        self.overage = overage
+        # The confirmed and delivered quota of the top-up package, in credits. If a subsequent top-up is pending confirmation, the previously confirmed quota is displayed. This field may not be returned if the initial top-up or reset is not yet confirmed.
+        self.quota = quota
+        # The remaining quota of the top-up package, in credits. The value is 0 if the quota is exhausted or exceeded.
+        self.remaining = remaining
+        # The start time of the top-up package. The value is a UNIX timestamp in seconds. It is recorded during the initial top-up, remains unchanged for subsequent top-ups, and is updated to the reset time when a reset and period switch occur.
+        self.start_time = start_time
+        # The delivery status of the top-up package configuration. Valid values: Pending (to be delivered), Unknown (result to be verified), and Effective (confirmed and delivered).
+        self.status = status
+        # The actual credit usage covered by the top-up package in the current period, including the amount that exceeds the top-up package quota.
+        self.used = used
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.configured_quota is not None:
+            result['configuredQuota'] = self.configured_quota
+
+        if self.overage is not None:
+            result['overage'] = self.overage
+
+        if self.quota is not None:
+            result['quota'] = self.quota
+
+        if self.remaining is not None:
+            result['remaining'] = self.remaining
+
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+
+        if self.status is not None:
+            result['status'] = self.status
+
+        if self.used is not None:
+            result['used'] = self.used
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('configuredQuota') is not None:
+            self.configured_quota = m.get('configuredQuota')
+
+        if m.get('overage') is not None:
+            self.overage = m.get('overage')
+
+        if m.get('quota') is not None:
+            self.quota = m.get('quota')
+
+        if m.get('remaining') is not None:
+            self.remaining = m.get('remaining')
+
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+
+        if m.get('status') is not None:
+            self.status = m.get('status')
+
+        if m.get('used') is not None:
+            self.used = m.get('used')
+
+        return self
+
+class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase(DaraModel):
+    def __init__(
+        self,
+        overage: str = None,
+        quota: str = None,
+        remaining: str = None,
+        used: str = None,
+    ):
+        # The amount by which the base usage exceeds the base quota, in credits. The value is 0 if there is no overage.
+        self.overage = overage
+        # The base quota configured for the period rule, in credits, excluding the top-up package quota.
+        self.quota = quota
+        # The remaining amount of the base quota, in credits. The value is 0 if the quota is exhausted or exceeded.
+        self.remaining = remaining
+        # The actual credit usage covered by the base quota in the current period, including the overage of the base quota.
+        self.used = used
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.overage is not None:
+            result['overage'] = self.overage
+
+        if self.quota is not None:
+            result['quota'] = self.quota
+
+        if self.remaining is not None:
+            result['remaining'] = self.remaining
+
+        if self.used is not None:
+            result['used'] = self.used
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('overage') is not None:
+            self.overage = m.get('overage')
+
+        if m.get('quota') is not None:
+            self.quota = m.get('quota')
+
+        if m.get('remaining') is not None:
+            self.remaining = m.get('remaining')
+
+        if m.get('used') is not None:
+            self.used = m.get('used')
+
+        return self
+
 class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails(DaraModel):
     def __init__(
         self,
@@ -214,7 +504,7 @@ class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails(DaraModel):
         self.items = items
         # The current page number.
         self.page_number = page_number
-        # The current page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The total number of entries.
         self.total_size = total_size
@@ -285,31 +575,31 @@ class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems(DaraModel):
         used_amount: int = None,
         used_amount_decimal: float = None,
     ):
-        # The number of cached tokens consumed.
+        # The cached token consumption.
         self.cached_amount = cached_amount
         # The exact cached consumption. Decimals are supported in credit scenarios.
         self.cached_amount_decimal = cached_amount_decimal
         # The name of the consumer.
         self.consumer = consumer
-        # The number of input tokens consumed.
+        # The input token consumption.
         self.input_amount = input_amount
         # The exact input consumption. Decimals are supported in credit scenarios.
         self.input_amount_decimal = input_amount_decimal
         # The name of the model.
         self.model = model
-        # The ID of the executed model card.
+        # The ID of the model card that is actually executed.
         self.model_card_id = model_card_id
-        # The ID of the model source at execution. This field is empty for legacy records.
+        # The ID of the model source during execution. This field is empty for legacy records.
         self.model_source_id = model_source_id
-        # The snapshot of the model source name at execution.
+        # The snapshot of the model source name during execution.
         self.model_source_name = model_source_name
-        # The number of output tokens consumed.
+        # The output token consumption.
         self.output_amount = output_amount
         # The exact output consumption. Decimals are supported in credit scenarios.
         self.output_amount_decimal = output_amount_decimal
         # The request ID.
         self.request_id = request_id
-        # The ID of the executed service.
+        # The ID of the service that is actually executed.
         self.service_id = service_id
         # The consumption or request time in the YYYY-MM-DD format.
         self.start_time = start_time

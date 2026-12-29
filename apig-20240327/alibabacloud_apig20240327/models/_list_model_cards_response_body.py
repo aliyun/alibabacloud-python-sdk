@@ -15,13 +15,13 @@ class ListModelCardsResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code.
+        # The response status code. Returns OK when the request is successful.
         self.code = code
-        # The response data.
+        # The response data, which contains the list of model cards.
         self.data = data
-        # The response message.
+        # The response message that describes the request processing result.
         self.message = message
-        # The request ID.
+        # The request ID used to track the call.
         self.request_id = request_id
 
     def validate(self):
@@ -84,15 +84,15 @@ class ListModelCardsResponseBodyData(DaraModel):
         snapshots: List[Dict[str, Any]] = None,
         source: str = None,
     ):
-        # The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
+        # The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for determining availability.
         self.available_paths = available_paths
-        # The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
+        # The endpoint declaration version. A default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
         self.endpoint_schema_version = endpoint_schema_version
         # The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
         self.features = features
         # The metadata container of the model card. The API definition in this document declares only the description member.
         self.meta = meta
-        # The model name.
+        # The model name, such as qwen-plus.
         self.model_name = model_name
         # The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
         self.pricing = pricing
@@ -100,7 +100,7 @@ class ListModelCardsResponseBodyData(DaraModel):
         self.pricing_per_million_tokens = pricing_per_million_tokens
         # The model provider identifier corresponding to the model card.
         self.provider = provider
-        # The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
+        # The list of snapshots for the model card. Array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
         self.snapshots = snapshots
         # The source identifier of the model card. The set of valid values is not declared in the API definition.
         self.source = source
@@ -234,11 +234,11 @@ class ListModelCardsResponseBodyDataAvailablePaths(DaraModel):
         path: str = None,
         type: str = None,
     ):
-        # Specifies /v1/chat/completions only when converting new Messages.
+        # Specify /v1/chat/completions only when converting to the new Messages format.
         self.convert_to = convert_to
         # The request path of the API.
         self.path = path
-        # The type identifier of the available paths record. The set of valid values is not declared in the API definition.
+        # The type identifier of the available path record. The set of valid values is not declared in the API definition.
         self.type = type
 
     def validate(self):

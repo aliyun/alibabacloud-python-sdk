@@ -11,11 +11,11 @@ class UpdateGatewayFeatureResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code.
+        # The response status code. Ok is returned if the request succeeds.
         self.code = code
-        # The response message.
+        # The response message that indicates the request processing result.
         self.message = message
-        # The request ID.
+        # The request ID used to track the call.
         self.request_id = request_id
 
     def validate(self):

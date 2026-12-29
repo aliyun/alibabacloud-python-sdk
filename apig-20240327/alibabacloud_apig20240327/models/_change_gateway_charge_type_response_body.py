@@ -11,11 +11,11 @@ class ChangeGatewayChargeTypeResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response code.
+        # The response code. Ok is returned if the request is successful.
         self.code = code
-        # The response message.
+        # The response message, which describes the request processing result.
         self.message = message
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

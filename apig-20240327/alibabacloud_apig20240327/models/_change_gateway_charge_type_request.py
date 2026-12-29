@@ -9,7 +9,7 @@ class ChangeGatewayChargeTypeRequest(DaraModel):
         self,
         charge_type: str = None,
     ):
-        # The target billing method. Only PREPAY is supported. The subscription period is fixed at one month and auto-renewal is disabled.
+        # The target billing method. Only PREPAY is supported. The subscription is fixed for one month and auto-renewal is disabled.
         # 
         # This parameter is required.
         self.charge_type = charge_type

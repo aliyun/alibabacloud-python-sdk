@@ -31,11 +31,12 @@ class HttpApiDeployConfig(DaraModel):
         service_configs: List[main_models.HttpApiDeployConfigServiceConfigs] = None,
         sub_domains: List[main_models.HttpApiDeployConfigSubDomains] = None,
         system_model_tiers: List[str] = None,
+        task_difficulty_routing: main_models.TaskDifficultyRouting = None,
         task_scenario_routing: main_models.TaskScenarioRouting = None,
     ):
         # The intelligent routing subtype. TaskDifficulty routes by task difficulty, and TaskScenario routes by task scenario. If this field is omitted during creation, task difficulty is used. If omitted during an update to an existing API, the saved value is retained.
         self.ai_auto_router_subtype = ai_auto_router_subtype
-        # Specifies whether to automatically deploy.
+        # Specifies whether to deploy automatically.
         self.auto_deploy = auto_deploy
         # The publish scenario.
         self.backend_scene = backend_scene
@@ -43,9 +44,9 @@ class HttpApiDeployConfig(DaraModel):
         self.builtin_route_names = builtin_route_names
         # The list of custom domain IDs.
         self.custom_domain_ids = custom_domain_ids
-        # The list of custom domain information.
+        # The list of custom domain content.
         self.custom_domain_infos = custom_domain_infos
-        # The fixed dynamic forwarding and ExtProc combination. For REST APIs, submit in the deployConfigs of the operation. For ModelAPIs, submit in the deployConfigs of the API. When creating either, you must submit both gatewayId and dfpConfig.serviceId in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the current gateway-bound plugin. This field is not supported for API-level configurations of standard HTTP APIs.
+        # The combination of fixed dynamic forwarding and ExtProc. For REST APIs, this is submitted in the deployConfigs of the operation. For ModelAPIs, this is submitted in the deployConfigs of the API. When creating either, both gatewayId and dfpConfig.serviceId must be submitted in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the plugin bound to the current gateway. API-level configurations for standard HTTP APIs do not support this field.
         self.dfp_config = dfp_config
         # Specifies whether to enable gateway system models. This takes effect only when the publish scenario is AiAutoRouter. Default value: false. This field is used for backward compatibility with older clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.
         self.enable_system_models = enable_system_models
@@ -65,7 +66,7 @@ class HttpApiDeployConfig(DaraModel):
         self.mock = mock
         # The list of policy configurations.
         self.policy_configs = policy_configs
-        # The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.
+        # The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.
         self.rest_api_route_mode = rest_api_route_mode
         # The backend service information.
         self.route_backend = route_backend
@@ -73,9 +74,11 @@ class HttpApiDeployConfig(DaraModel):
         self.service_configs = service_configs
         # The list of subdomains.
         self.sub_domains = sub_domains
-        # The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.
+        # The collection of explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.
         self.system_model_tiers = system_model_tiers
-        # The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.
+        # The three-tier target configuration by task difficulty. This applies only to dedicated instances that support this capability and have only Chat enabled. If the entire item is omitted during an update, the original configuration is retained.
+        self.task_difficulty_routing = task_difficulty_routing
+        # The routing configuration by task scenario. This includes up to 10 customer categories and one required fallback model.
         self.task_scenario_routing = task_scenario_routing
 
     def validate(self):
@@ -107,6 +110,8 @@ class HttpApiDeployConfig(DaraModel):
             for v1 in self.sub_domains:
                  if v1:
                     v1.validate()
+        if self.task_difficulty_routing:
+            self.task_difficulty_routing.validate()
         if self.task_scenario_routing:
             self.task_scenario_routing.validate()
 
@@ -187,6 +192,9 @@ class HttpApiDeployConfig(DaraModel):
 
         if self.system_model_tiers is not None:
             result['systemModelTiers'] = self.system_model_tiers
+
+        if self.task_difficulty_routing is not None:
+            result['taskDifficultyRouting'] = self.task_difficulty_routing.to_map()
 
         if self.task_scenario_routing is not None:
             result['taskScenarioRouting'] = self.task_scenario_routing.to_map()
@@ -277,6 +285,10 @@ class HttpApiDeployConfig(DaraModel):
         if m.get('systemModelTiers') is not None:
             self.system_model_tiers = m.get('systemModelTiers')
 
+        if m.get('taskDifficultyRouting') is not None:
+            temp_model = main_models.TaskDifficultyRouting()
+            self.task_difficulty_routing = temp_model.from_map(m.get('taskDifficultyRouting'))
+
         if m.get('taskScenarioRouting') is not None:
             temp_model = main_models.TaskScenarioRouting()
             self.task_scenario_routing = temp_model.from_map(m.get('taskScenarioRouting'))
@@ -356,7 +368,7 @@ class HttpApiDeployConfigServiceConfigs(DaraModel):
         version: str = None,
         weight: int = None,
     ):
-        # The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.
+        # The capability tier for intelligent routing candidates. Specify this only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.
         self.capability_tier = capability_tier
         # The gateway service ID.
         self.gateway_service_id = gateway_service_id
@@ -585,7 +597,7 @@ class HttpApiDeployConfigDfpConfig(DaraModel):
         self,
         service_id: str = None,
     ):
-        # The imported ExtProc gRPC service ID. Required when creating a REST operation or ModelAPI. Must match the service currently bound to the resource during updates.
+        # The imported ExtProc gRPC service ID. This is required when creating a REST operation or ModelAPI. During an update, it must match the service currently bound to the resource.
         self.service_id = service_id
 
     def validate(self):

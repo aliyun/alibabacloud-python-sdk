@@ -10,9 +10,9 @@ class ListModelCardsRequest(DaraModel):
         gateway_id: str = None,
         provider: str = None,
     ):
-        # The target gateway ID.
+        # The ID of the target gateway. Specifies the gateway for which to query model cards.
         self.gateway_id = gateway_id
-        # The model provider identifier, used to filter model cards by model provider.
+        # The model provider identifier used to filter model cards by provider.
         self.provider = provider
 
     def validate(self):
