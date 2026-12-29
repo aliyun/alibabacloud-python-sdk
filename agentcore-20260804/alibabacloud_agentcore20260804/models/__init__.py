@@ -1824,7 +1824,6 @@ from ._retry_image_cache_response_body import RetryImageCacheResponseBodyData
 from ._retry_memory_task_response_body import RetryMemoryTaskResponseBodyData
 from ._search_knowledge_base_request import SearchKnowledgeBaseRequestBodyAudios
 from ._search_knowledge_base_request import SearchKnowledgeBaseRequestBodyImages
-from ._search_knowledge_base_request import SearchKnowledgeBaseRequestBodyTags
 from ._search_knowledge_base_request import SearchKnowledgeBaseRequestBodyVideos
 from ._search_knowledge_base_request import SearchKnowledgeBaseRequestBody
 from ._search_knowledge_base_response_body import SearchKnowledgeBaseResponseBodyDataChunksLocation
@@ -4046,7 +4045,6 @@ __all__ = [
     RetryMemoryTaskResponseBodyData,
     SearchKnowledgeBaseRequestBodyAudios,
     SearchKnowledgeBaseRequestBodyImages,
-    SearchKnowledgeBaseRequestBodyTags,
     SearchKnowledgeBaseRequestBodyVideos,
     SearchKnowledgeBaseRequestBody,
     SearchKnowledgeBaseResponseBodyDataChunksLocation,

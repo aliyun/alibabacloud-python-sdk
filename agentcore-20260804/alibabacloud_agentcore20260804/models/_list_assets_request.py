@@ -12,13 +12,13 @@ class ListAssetsRequest(DaraModel):
         next_token: str = None,
         status: str = None,
     ):
-        # Filters assets by the original file name prefix. The prefix can be up to 255 characters in length. If this parameter is omitted or left empty, no filtering is applied.
+        # Filters assets by the original file name prefix. The maximum length is 255 characters. If this parameter is omitted or left empty, no filtering is applied.
         self.file_name_prefix = file_name_prefix
-        # The maximum number of assets to return per page. Maximum value: 100. If this parameter is omitted or set to 0, the default value 20 is used.
+        # The maximum number of assets to return on a single page. The maximum value is 100. If this parameter is omitted or set to 0, the default value 20 is used.
         self.max_results = max_results
-        # The opaque pagination token returned in the previous response. This is a composite cursor based on the upload time and asset ID, and is bound to the resource scope and filter conditions. Do not pass this parameter for the first request. If you change the resource or filter conditions, start from the first page. Do not parse or modify the token. If a legacy or cross-scope token is used, an InvalidParameter error is returned. In this case, clear the token and query again. Overwriting an upload changes the sorting position, and pagination does not guarantee cross-page snapshots.
+        # The opaque nextToken returned in the previous response. This is a composite cursor based on the upload time and assetId, and is bound to the resource scope and filter conditions. Do not pass this parameter for the first request. If you change the resource or filter conditions, start from the first page. Do not parse or modify the token. If a legacy or cross-scope token is used, an InvalidParameter error is returned. Clear the token and query again. Overwrite uploads change the sorting position, so pagination does not guarantee cross-page snapshots.
         self.next_token = next_token
-        # Filters assets by their current processing status. If this parameter is omitted, no filtering is applied. Deleted assets are not included in the list. If this parameter is set to DELETED, an empty list is returned.
+        # Filters assets by their current processing status. If this parameter is omitted, no filtering is applied. Deleted assets are not included in the list. If the status is set to DELETED, an empty list is returned.
         self.status = status
 
     def validate(self):

@@ -91,7 +91,7 @@ class SearchKnowledgeBaseResponseBodyData(DaraModel):
     ):
         # The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.
         self.chunks = chunks
-        # The actual final ranking stage, which can be keyword, vector, rrf, weighted, or rerank. This does not replace the score details.
+        # The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.
         self.score_type = score_type
         # The server-side processing duration for this knowledge base retrieval, in milliseconds.
         self.time_spent = time_spent
@@ -163,25 +163,25 @@ class SearchKnowledgeBaseResponseBodyDataChunks(DaraModel):
         self.asset_name = asset_name
         # The logical sequence number starting from 1 within the published asset.
         self.chunk_seq = chunk_seq
-        # The opaque token passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start-stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
+        # The opaque token passed back as-is during updates. It is verified against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start/stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
         self.chunk_token = chunk_token
         # The type of the chunk. TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video segments. If omitted, it is processed as TEXT.
         self.chunk_type = chunk_type
-        # The chunk content that has passed the permission, enablement status, and published version validations.
+        # The chunk content that has passed the permission, enablement status, and published version verification.
         self.content = content
-        # The source of the text. Valid values: OCR for recognized text, CAPTION for image captions, OCR_AND_CAPTION for a combination of both, ASR for transcribed text, SUBTITLE for subtitles, MIXED for multiple sources, and NONE for no text.
+        # The source of the text. OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.
         self.content_source = content_source
         # The MIME type of the media file corresponding to the signed URL.
         self.content_type = content_type
         # The UTC time when the signed media URL expires.
         self.expires_at = expires_at
-        # The file name that matches the published original file, which is not affected by changes to the asset display name.
+        # The file name consistent with the published original file, which is not affected by changes to the asset display name.
         self.file_name = file_name
         # The location of the chunk, such as the document page number, paragraph, full image, or the start and end time of an audio or video segment.
         self.location = location
-        # The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
+        # The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
         self.media_token = media_token
-        # The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to the expiresAt field. Do not persist or log this URL.
+        # The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to expiresAt. Do not persist or log this URL.
         self.media_url = media_url
         # The ranking score interpreted by scoreType. Normalization is not guaranteed, and scores cannot be directly compared across different modes or queries.
         self.score = score
@@ -322,13 +322,13 @@ class SearchKnowledgeBaseResponseBodyDataChunksScores(DaraModel):
         vector: float = None,
         visual: float = None,
     ):
-        # The normalized score of the fusion stage. This score is not returned if the stage is not involved.
+        # The normalized score of the fusion stage. This score is not returned if the stage is not used.
         self.fusion = fusion
-        # The normalized score of the keyword channel. This score is not returned if the channel is not involved.
+        # The normalized score of the keyword channel. This score is not returned if the channel is not used.
         self.keyword = keyword
-        # The normalized score of the reranking stage. This score is not returned if the stage is not involved.
+        # The normalized score of the reranking stage. This score is not returned if the stage is not used.
         self.rerank = rerank
-        # The normalized score of the vector channel. This field is not returned if the vector stage is not involved.
+        # The normalized score for the vector channel. This field is not returned if the vector channel is not involved.
         self.vector = vector
         # The normalized score of the visual vector channel for the image-text model. This score is returned only when a visual vector match occurs.
         self.visual = visual
@@ -397,7 +397,7 @@ class SearchKnowledgeBaseResponseBodyDataChunksLocation(DaraModel):
         self.end_ms = end_ms
         # The sequence number of the image at the corresponding location, starting from 1.
         self.figure = figure
-        # The location type, where page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
+        # The type of location. page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
         self.kind = kind
         # The timestamp in milliseconds of the video frame matched by visual retrieval.
         self.matched_frame_ms = matched_frame_ms

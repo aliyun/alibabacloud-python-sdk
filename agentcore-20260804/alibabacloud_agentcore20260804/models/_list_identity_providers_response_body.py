@@ -26,11 +26,11 @@ class ListIdentityProvidersResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The list of external identity providers.
         self.items = items
-        # The maximum number of records per page that takes effect in this query.
+        # The maximum number of records per page for the current query.
         self.max_results = max_results
-        # The response message. Returns an error description when the request fails.
+        # The response message. Returns an error description if the request fails.
         self.message = message
-        # The cursor for the next page. Empty when there is no next page.
+        # The token for the next page. Empty if there is no next page.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -134,15 +134,15 @@ class ListIdentityProvidersResponseBodyItems(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The actual SAML configuration is read back on demand only by GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
+        # The actual SAML configuration is read back on demand only by the GetIdentityProvider operation. SCIM queries and preparations return the actual received status and URL.
         self.configuration = configuration
-        # The creation time in UTC format compliant with RFC 3339.
+        # The creation time in UTC format based on RFC 3339.
         self.created_at = created_at
-        # The event subscription callback URL. You must configure this URL in the application of the external identity provider to receive organization change events. An empty string is returned when the user pool is not activated.
+        # The event subscription callback URL. You must configure this URL in the application of the external identity provider to receive organization change events. An empty string is returned if the user pool is not activated.
         self.event_subscription_callback_url = event_subscription_callback_url
         # The type of the external identity provider. Valid values: DingTalk and Feishu.
         self.identity_provider_type = identity_provider_type
-        # The login callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned when the user pool is not activated.
+        # The logon callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned if the user pool is not activated.
         self.login_callback_url = login_callback_url
         # Specifies whether workspace users are allowed to log on through this external identity provider.
         self.login_enabled = login_enabled
@@ -150,17 +150,26 @@ class ListIdentityProvidersResponseBodyItems(DaraModel):
         self.metadata = metadata
         # The security summary of the expected configuration. Credentials are not included. The original SAML fields and meanings are retained.
         self.oidc = oidc
-        # Currently, only SAML is supported. It may not be returned when no valid configuration is saved. OIDC placeholder initialization is not supported.
+        # Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. OIDC placeholder initialization is not supported.
         self.protocol = protocol
-        # Supports either XML input or complete manual input. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if not configured.
+        # The input supports either XML or full manual entry. The query returns the standardized configuration and does not return the original XML. This field can be omitted if it is not configured.
         self.saml = saml
-        # The binding status. Valid values: CONFIGURED (the configuration is accepted and waiting for the user pool to be activated), SYNCING (synchronizing organization members), SYNCED (organization member synchronization is completed), READY (the binding is in effect), SYNC_FAILED (organization member synchronization failed), UPDATING (updating the configuration), UPDATE_FAILED (configuration update failed), DISCONNECTING (disconnecting), and DISCONNECT_FAILED (disconnection failed).
+        # The binding status. Valid values:
+        # - CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.
+        # - SYNCING: Organization members are being synchronized.
+        # - SYNCED: The synchronization of organization members is completed.
+        # - READY: The binding is in effect.
+        # - SYNC_FAILED: The synchronization of organization members failed.
+        # - UPDATING: The configuration is being updated.
+        # - UPDATE_FAILED: The configuration update failed.
+        # - DISCONNECTING: The unbinding is in progress.
+        # - DISCONNECT_FAILED: The unbinding failed.
         self.status = status
-        # Specifies whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users by this external identity provider.
+        # Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users from this external identity provider.
         self.sync_enabled = sync_enabled
-        # Follows the department-based sync scope definition. If omitted during creation, it defaults to AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger full synchronization.
+        # Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
         self.sync_scope = sync_scope
-        # The time of the last modification in UTC format compliant with RFC 3339.
+        # The time of the last modification in UTC format based on RFC 3339.
         self.updated_at = updated_at
         # The workspace ID.
         self.workspace_id = workspace_id
@@ -289,9 +298,12 @@ class ListIdentityProvidersResponseBodyItemsSyncScope(DaraModel):
         department_ids: List[str] = None,
         mode: str = None,
     ):
-        # When set to SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When set to AllAuthorized, pass an empty array or omit this parameter.
+        # When the mode is SelectedDepartments, at least one non-empty department ID must be included, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
         self.department_ids = department_ids
-        # AllAuthorized: the full authorization scope, limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. A valid mode must be provided and verified by the backend when syncScope is explicitly submitted.
+        # The scope mode. Valid values:
+        # - AllAuthorized: all authorized scope, limited by the application address book authorization
+        # - SelectedDepartments: selected departments and all their sub-departments
+        # When explicitly submitting syncScope, a valid mode must be provided and is verified by the backend.
         self.mode = mode
 
     def validate(self):
@@ -325,16 +337,19 @@ class ListIdentityProvidersResponseBodyItemsSaml(DaraModel):
         self,
         binding_type: str = None,
         entity_id: str = None,
+        jit_provision_enabled: bool = None,
         login_url: str = None,
         x_509certificates: List[str] = None,
     ):
-        # Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual input. Queries return the short name.
+        # Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual entry. The query returns the short name.
         self.binding_type = binding_type
-        # Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+        # Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
         self.entity_id = entity_id
-        # Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
+        # The switch is disabled by default during initial configuration. If omitted during an update, the saved value is retained.
+        self.jit_provision_enabled = jit_provision_enabled
+        # Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
         self.login_url = login_url
-        # A non-empty array is required for manual input. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
+        # A non-empty array is required for manual entry. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
         self.x_509certificates = x_509certificates
 
     def validate(self):
@@ -350,6 +365,9 @@ class ListIdentityProvidersResponseBodyItemsSaml(DaraModel):
 
         if self.entity_id is not None:
             result['entityId'] = self.entity_id
+
+        if self.jit_provision_enabled is not None:
+            result['jitProvisionEnabled'] = self.jit_provision_enabled
 
         if self.login_url is not None:
             result['loginUrl'] = self.login_url
@@ -367,6 +385,9 @@ class ListIdentityProvidersResponseBodyItemsSaml(DaraModel):
         if m.get('entityId') is not None:
             self.entity_id = m.get('entityId')
 
+        if m.get('jitProvisionEnabled') is not None:
+            self.jit_provision_enabled = m.get('jitProvisionEnabled')
+
         if m.get('loginUrl') is not None:
             self.login_url = m.get('loginUrl')
 
@@ -383,6 +404,7 @@ class ListIdentityProvidersResponseBodyItemsOidc(DaraModel):
         client_id: str = None,
         discovery_endpoint: str = None,
         issuer: str = None,
+        jit_provision_enabled: bool = None,
         jwks_uri: str = None,
         pkce_required: bool = None,
         scopes: List[str] = None,
@@ -390,27 +412,29 @@ class ListIdentityProvidersResponseBodyItemsOidc(DaraModel):
         token_endpoint: str = None,
         userinfo_endpoint: str = None,
     ):
-        # The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+        # The absolute HTTPS URL required for manual mode. Do not specify this field in discovery mode.
         self.authorization_endpoint = authorization_endpoint
-        # Default value: client_secret_post. If the value is none, PKCE must be enabled.
+        # The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.
         self.client_auth_method = client_auth_method
         # The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
         self.client_id = client_id
-        # The absolute HTTPS discovery endpoint. This is mutually exclusive with manually entered endpoints.
+        # The absolute HTTPS discovery endpoint. This field is mutually exclusive with manually entered endpoints.
         self.discovery_endpoint = discovery_endpoint
         # The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
         self.issuer = issuer
-        # The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+        # The switch is disabled by default during initial configuration. If omitted during an update, the saved value is retained.
+        self.jit_provision_enabled = jit_provision_enabled
+        # The absolute HTTPS URL required for manual mode. Do not specify this field in discovery mode.
         self.jwks_uri = jwks_uri
-        # Default value: true. This parameter must be set to true when no client authentication is used.
+        # Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
         self.pkce_required = pkce_required
-        # An array of strings that must include openid. Default values: openid, profile, and email.
+        # The array of strings. The array must contain openid. Default values: openid, profile, and email.
         self.scopes = scopes
-        # The name of the claim in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. In queries, the oidc field returns the saved value, and the oidcConfiguration field returns the actual upstream value, which may be empty.
+        # The claim name in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. When you query oidc, the saved value is returned. When you query oidcConfiguration, the actual upstream value is returned, which may be empty.
         self.sso_mapping_claim = sso_mapping_claim
-        # The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+        # The absolute HTTPS URL required for manual mode. Do not specify this field in discovery mode.
         self.token_endpoint = token_endpoint
-        # The absolute HTTPS URL optional for manual mode. Do not specify this parameter in discovery mode.
+        # The optional absolute HTTPS URL for manual mode. Do not specify this field in discovery mode.
         self.userinfo_endpoint = userinfo_endpoint
 
     def validate(self):
@@ -435,6 +459,9 @@ class ListIdentityProvidersResponseBodyItemsOidc(DaraModel):
 
         if self.issuer is not None:
             result['issuer'] = self.issuer
+
+        if self.jit_provision_enabled is not None:
+            result['jitProvisionEnabled'] = self.jit_provision_enabled
 
         if self.jwks_uri is not None:
             result['jwksUri'] = self.jwks_uri
@@ -472,6 +499,9 @@ class ListIdentityProvidersResponseBodyItemsOidc(DaraModel):
 
         if m.get('issuer') is not None:
             self.issuer = m.get('issuer')
+
+        if m.get('jitProvisionEnabled') is not None:
+            self.jit_provision_enabled = m.get('jitProvisionEnabled')
 
         if m.get('jwksUri') is not None:
             self.jwks_uri = m.get('jwksUri')
@@ -512,17 +542,17 @@ class ListIdentityProvidersResponseBodyItemsMetadata(DaraModel):
         self.app_id = app_id
         # The AppKey of the DingTalk application. Required when the binding type is DingTalk.
         self.app_key = app_key
-        # The SAML Binding URI in the historical metadata snapshot. Use saml.bindingType for CustomSSO updates.
+        # The SAML Binding URI in the historical metadata snapshot. For CustomSSO updates, use saml.bindingType.
         self.binding = binding
-        # The certificate string in the historical metadata snapshot. Use saml.x509Certificates to edit the configuration, and do not submit the old metadata.
+        # The certificate string in the historical metadata snapshot. To edit the configuration, use saml.x509Certificates and do not submit the old metadata.
         self.certificates = certificates
         # The CorpId of the DingTalk enterprise. Required when the binding type is DingTalk.
         self.corp_id = corp_id
-        # Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+        # Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
         self.entity_id = entity_id
-        # Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
+        # Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
         self.login_url = login_url
-        # The HTTP or HTTPS address of the customer\"s self-built proxy, used to call WeCom APIs.
+        # The HTTP or HTTPS address of the customer\"s self-built proxy, used to call the WeCom API.
         self.proxy_url = proxy_url
 
     def validate(self):
@@ -598,14 +628,17 @@ class ListIdentityProvidersResponseBodyItemsConfiguration(DaraModel):
         self,
         binding_type: str = None,
         entity_id: str = None,
+        jit_provision_status: str = None,
         login_url: str = None,
         sso_status: str = None,
     ):
-        # Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual input. Queries return the short name.
+        # Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual entry. The query returns the short name.
         self.binding_type = binding_type
-        # Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+        # Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
         self.entity_id = entity_id
-        # Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
+        # The actual upstream status. Valid values: Enabled and Disabled.
+        self.jit_provision_status = jit_provision_status
+        # Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
         self.login_url = login_url
         # The actual switch value. Valid values: Enabled and Disabled. This value is not equivalent to the expected loginEnabled value saved in AC.
         self.sso_status = sso_status
@@ -624,6 +657,9 @@ class ListIdentityProvidersResponseBodyItemsConfiguration(DaraModel):
         if self.entity_id is not None:
             result['entityId'] = self.entity_id
 
+        if self.jit_provision_status is not None:
+            result['jitProvisionStatus'] = self.jit_provision_status
+
         if self.login_url is not None:
             result['loginUrl'] = self.login_url
 
@@ -639,6 +675,9 @@ class ListIdentityProvidersResponseBodyItemsConfiguration(DaraModel):
 
         if m.get('entityId') is not None:
             self.entity_id = m.get('entityId')
+
+        if m.get('jitProvisionStatus') is not None:
+            self.jit_provision_status = m.get('jitProvisionStatus')
 
         if m.get('loginUrl') is not None:
             self.login_url = m.get('loginUrl')

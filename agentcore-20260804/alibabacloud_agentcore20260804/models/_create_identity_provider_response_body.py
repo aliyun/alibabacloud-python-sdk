@@ -253,6 +253,7 @@ class CreateIdentityProviderResponseBodyDataSaml(DaraModel):
         self,
         binding_type: str = None,
         entity_id: str = None,
+        jit_provision_enabled: bool = None,
         login_url: str = None,
         x_509certificates: List[str] = None,
     ):
@@ -260,6 +261,8 @@ class CreateIdentityProviderResponseBodyDataSaml(DaraModel):
         self.binding_type = binding_type
         # Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the SP.
         self.entity_id = entity_id
+        # 首次配置默认关闭，更新省略时保留已保存的值。
+        self.jit_provision_enabled = jit_provision_enabled
         # Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         self.login_url = login_url
         # Required for manual entry. It must be a non-empty array that uses PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
@@ -279,6 +282,9 @@ class CreateIdentityProviderResponseBodyDataSaml(DaraModel):
         if self.entity_id is not None:
             result['entityId'] = self.entity_id
 
+        if self.jit_provision_enabled is not None:
+            result['jitProvisionEnabled'] = self.jit_provision_enabled
+
         if self.login_url is not None:
             result['loginUrl'] = self.login_url
 
@@ -294,6 +300,9 @@ class CreateIdentityProviderResponseBodyDataSaml(DaraModel):
 
         if m.get('entityId') is not None:
             self.entity_id = m.get('entityId')
+
+        if m.get('jitProvisionEnabled') is not None:
+            self.jit_provision_enabled = m.get('jitProvisionEnabled')
 
         if m.get('loginUrl') is not None:
             self.login_url = m.get('loginUrl')
@@ -311,6 +320,7 @@ class CreateIdentityProviderResponseBodyDataOidc(DaraModel):
         client_id: str = None,
         discovery_endpoint: str = None,
         issuer: str = None,
+        jit_provision_enabled: bool = None,
         jwks_uri: str = None,
         pkce_required: bool = None,
         scopes: List[str] = None,
@@ -328,6 +338,8 @@ class CreateIdentityProviderResponseBodyDataOidc(DaraModel):
         self.discovery_endpoint = discovery_endpoint
         # The absolute HTTPS issuer of the external IdP. It cannot be changed in place after configuration.
         self.issuer = issuer
+        # 首次配置默认关闭，更新省略时保留已保存的值。
+        self.jit_provision_enabled = jit_provision_enabled
         # The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
         self.jwks_uri = jwks_uri
         # Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when client authentication is not used.
@@ -363,6 +375,9 @@ class CreateIdentityProviderResponseBodyDataOidc(DaraModel):
 
         if self.issuer is not None:
             result['issuer'] = self.issuer
+
+        if self.jit_provision_enabled is not None:
+            result['jitProvisionEnabled'] = self.jit_provision_enabled
 
         if self.jwks_uri is not None:
             result['jwksUri'] = self.jwks_uri
@@ -401,6 +416,9 @@ class CreateIdentityProviderResponseBodyDataOidc(DaraModel):
         if m.get('issuer') is not None:
             self.issuer = m.get('issuer')
 
+        if m.get('jitProvisionEnabled') is not None:
+            self.jit_provision_enabled = m.get('jitProvisionEnabled')
+
         if m.get('jwksUri') is not None:
             self.jwks_uri = m.get('jwksUri')
 
@@ -426,6 +444,7 @@ class CreateIdentityProviderResponseBodyDataConfiguration(DaraModel):
         self,
         binding_type: str = None,
         entity_id: str = None,
+        jit_provision_status: str = None,
         login_url: str = None,
         sso_status: str = None,
     ):
@@ -433,6 +452,8 @@ class CreateIdentityProviderResponseBodyDataConfiguration(DaraModel):
         self.binding_type = binding_type
         # Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the SP.
         self.entity_id = entity_id
+        # 上游实际状态，取值为 Enabled 或 Disabled。
+        self.jit_provision_status = jit_provision_status
         # Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         self.login_url = login_url
         # The actual switch value, which can be Enabled or Disabled. It is not equivalent to the expected loginEnabled value saved in the AC.
@@ -452,6 +473,9 @@ class CreateIdentityProviderResponseBodyDataConfiguration(DaraModel):
         if self.entity_id is not None:
             result['entityId'] = self.entity_id
 
+        if self.jit_provision_status is not None:
+            result['jitProvisionStatus'] = self.jit_provision_status
+
         if self.login_url is not None:
             result['loginUrl'] = self.login_url
 
@@ -467,6 +491,9 @@ class CreateIdentityProviderResponseBodyDataConfiguration(DaraModel):
 
         if m.get('entityId') is not None:
             self.entity_id = m.get('entityId')
+
+        if m.get('jitProvisionStatus') is not None:
+            self.jit_provision_status = m.get('jitProvisionStatus')
 
         if m.get('loginUrl') is not None:
             self.login_url = m.get('loginUrl')

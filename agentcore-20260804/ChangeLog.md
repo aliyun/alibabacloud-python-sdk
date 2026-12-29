@@ -1,3 +1,40 @@
+2026-12-29 Version: 4.0.0
+- Update API BeginAssetUpload: delete request parameters body.tags.
+- Update API CompleteAssetUpload: delete response parameters Body.data.tags.
+- Update API CreateIdentityProvider: add response parameters Body.data.configuration.jitProvisionStatus.
+- Update API CreateIdentityProvider: add response parameters Body.data.oidc.jitProvisionEnabled.
+- Update API CreateIdentityProvider: add response parameters Body.data.saml.jitProvisionEnabled.
+- Update API CreateKnowledgeBase: delete response parameters Body.data.assetTagsEnabled.
+- Update API DeleteIdentityProvider: add response parameters Body.data.configuration.jitProvisionStatus.
+- Update API DeleteIdentityProvider: add response parameters Body.data.oidc.jitProvisionEnabled.
+- Update API DeleteIdentityProvider: add response parameters Body.data.saml.jitProvisionEnabled.
+- Update API GetAsset: delete response parameters Body.data.tags.
+- Update API GetIdentityProvider: add response parameters Body.data.configuration.jitProvisionStatus.
+- Update API GetIdentityProvider: add response parameters Body.data.oidc.jitProvisionEnabled.
+- Update API GetIdentityProvider: add response parameters Body.data.oidcConfiguration.jitProvisionStatus.
+- Update API GetIdentityProvider: add response parameters Body.data.saml.jitProvisionEnabled.
+- Update API GetKnowledgeBase: delete response parameters Body.data.assetTagsEnabled.
+- Update API ListAssets: delete response parameters Body.items.$.tags.
+- Update API ListIdentityProviders: add response parameters Body.items.$.configuration.jitProvisionStatus.
+- Update API ListIdentityProviders: add response parameters Body.items.$.oidc.jitProvisionEnabled.
+- Update API ListIdentityProviders: add response parameters Body.items.$.saml.jitProvisionEnabled.
+- Update API ListKnowledgeBases: delete response parameters Body.items.$.assetTagsEnabled.
+- Update API SearchKnowledgeBase: delete request parameters body.tags.
+- Update API UpdateAsset: delete request parameters body.tags.
+- Update API UpdateAsset: delete response parameters Body.data.tags.
+- Update API UpdateIdentityProvider: add request parameters body.oidc.jitProvisionEnabled.
+- Update API UpdateIdentityProvider: add request parameters body.saml.jitProvisionEnabled.
+- Update API UpdateIdentityProvider: add response parameters Body.data.configuration.jitProvisionStatus.
+- Update API UpdateIdentityProvider: add response parameters Body.data.oidc.jitProvisionEnabled.
+- Update API UpdateIdentityProvider: add response parameters Body.data.saml.jitProvisionEnabled.
+- Update API UpdateIdentityProviderSCIM: add request parameters body.clearSource.
+- Update API UpdateIdentityProviderSCIM: add request parameters body.confirmation.
+- Update API UpdateIdentityProviderSCIM: add response parameters Body.data.configuration.jitProvisionStatus.
+- Update API UpdateIdentityProviderSCIM: add response parameters Body.data.oidc.jitProvisionEnabled.
+- Update API UpdateIdentityProviderSCIM: add response parameters Body.data.saml.jitProvisionEnabled.
+- Update API UpdateKnowledgeBase: delete response parameters Body.data.assetTagsEnabled.
+
+
 2026-12-28 Version: 3.13.1
 - Update API CreateKnowledgeBase: add request parameters body.multimodal.audio.
 - Update API CreateKnowledgeBase: add request parameters body.multimodal.enabled.

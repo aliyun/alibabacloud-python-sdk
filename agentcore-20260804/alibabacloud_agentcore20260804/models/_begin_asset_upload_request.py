@@ -60,7 +60,6 @@ class BeginAssetUploadRequestBody(DaraModel):
         source_etag: str = None,
         source_modified_time: int = None,
         source_uri: str = None,
-        tags: List[str] = None,
     ):
         # 资产标识。省略时自动生成。如果同时省略 clientToken，每次请求都将创建新资产。覆盖上传时请指定已有资产的 ID。
         self.asset_id = asset_id
@@ -82,8 +81,6 @@ class BeginAssetUploadRequestBody(DaraModel):
         self.source_modified_time = source_modified_time
         # 可选的上游原件出处，最长 1024 个字符，由客户声明、系统不核实；用于 SOURCE_URI 系统变量，不传时该变量为空，事件流导入时由系统维护。
         self.source_uri = source_uri
-        # 当前资产的标签，最多 64 个，每个为 1 至 128 个字符。重复标签会去重。覆盖上传时省略则保留已发布的标签。
-        self.tags = tags
 
     def validate(self):
         if self.chunk_configuration:
@@ -127,9 +124,6 @@ class BeginAssetUploadRequestBody(DaraModel):
         if self.source_uri is not None:
             result['sourceUri'] = self.source_uri
 
-        if self.tags is not None:
-            result['tags'] = self.tags
-
         return result
 
     def from_map(self, m: dict = None):
@@ -164,9 +158,6 @@ class BeginAssetUploadRequestBody(DaraModel):
 
         if m.get('sourceUri') is not None:
             self.source_uri = m.get('sourceUri')
-
-        if m.get('tags') is not None:
-            self.tags = m.get('tags')
 
         return self
 

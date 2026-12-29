@@ -17,17 +17,17 @@ class UpdateIdentityProviderResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business result code. If the request fails, evaluate this code along with the HTTP status code and the message.
+        # The business result code. If the request fails, use this code in combination with the HTTP status code and the message to handle the error.
         self.code = code
         # The business result. For the result structure, refer to the response fields of this operation. For asynchronous write operations, the response indicates that the request is accepted, but does not guarantee that the background task is completed.
         self.data = data
-        # The processing status of this request, which is not equivalent to the final result of the background task.
+        # The processing status of the current request. This does not indicate the final result of the background task.
         self.http_status_code = http_status_code
-        # The request acceptance or fault message. For asynchronous tasks, check the task result by calling the corresponding query operation.
+        # The request acceptance or fault message. For asynchronous tasks, verify the task result by calling the corresponding query operation.
         self.message = message
-        # The request ID. Retain this ID for troubleshooting if the request fails.
+        # The request ID. Retain this ID to correlate the current call and troubleshoot failures.
         self.request_id = request_id
-        # Indicates whether the request was successful. A value of true indicates that the request was processed successfully. For asynchronous write operations, you must still query the task result.
+        # Indicates whether the current request is successful. A value of true indicates that the request is processed successfully. For asynchronous write operations, you must still query the task result.
         self.success = success
 
     def validate(self):
@@ -96,25 +96,25 @@ class UpdateIdentityProviderResponseBodyData(DaraModel):
         sync_scope: main_models.UpdateIdentityProviderResponseBodyDataSyncScope = None,
         workspace_id: str = None,
     ):
-        # The actual upstream configuration. The actual SAML configuration is read back on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
+        # The actual upstream configuration. The actual SAML configuration is read back on demand only by calling GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
         self.configuration = configuration
         # The type of the external identity provider. DingTalk indicates DingTalk, Feishu indicates Lark, WeCom indicates WeCom, and CustomSSO indicates custom single sign-on.
         self.identity_provider_type = identity_provider_type
-        # Specifies the expected value of the saved logon switch. Disabling logon retains the existing SAML or OIDC configurations and does not disable SCIM. If an asynchronous update fails, this value alone cannot prove that the upstream configuration has taken effect.
+        # The expected value of the currently saved logon switch. Disabling logon retains the existing SAML or OIDC configuration and does not disable SCIM. If an asynchronous update fails, this value alone cannot prove that the upstream configuration has taken effect.
         self.login_enabled = login_enabled
         # The OIDC public configuration summary.
         self.oidc = oidc
         # The logon protocol currently used by CustomSSO. Valid values: SAML and OIDC.
         self.protocol = protocol
-        # The SAML configuration for CustomSSO. Choose either metadataXml or the four manually entered fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Feishu do not accept this field.
+        # The SAML configuration for CustomSSO. Choose either metadataXml or the four manual entry fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Lark do not accept this field.
         self.saml = saml
         # The status of the identity source resource and logon configuration. A READY status in the CustomSSO shared pool does not mean that SAML is configured. Query operationStatus independently for SCIM operation results.
         self.status = status
-        # Specifies the expected value of the address book synchronization switch. WeCom requires an address book callback to receive incremental events. Do not set this parameter to true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM, and you must determine the result based on operationStatus.
+        # The expected value of the address book synchronization switch. To receive incremental events in WeCom, you must also configure an address book callback. Do not pass true when initializing CustomSSO. You can only update this value later by calling UpdateIdentityProviderSCIM, and determine the result based on operationStatus.
         self.sync_enabled = sync_enabled
-        # The saved synchronization scope for DingTalk or Lark. WeCom does not support synchronization for specified departments.
+        # The saved synchronization scope for DingTalk or Lark. WeCom does not support department-specific synchronization. The default value for valid historical configurations is AllAuthorized. This field may not be returned for corrupted historical configurations.
         self.sync_scope = sync_scope
-        # Required. The ID of the destination workspace. The region of the request must be the same as the region of the destination workspace.
+        # Required. The identifier of the target workspace. The request region must be the same as the region of the target workspace.
         self.workspace_id = workspace_id
 
     def validate(self):
@@ -210,7 +210,7 @@ class UpdateIdentityProviderResponseBodyDataSyncScope(DaraModel):
     ):
         # For SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. For AllAuthorized, pass an empty array or omit it.
         self.department_ids = department_ids
-        # AllAuthorized: the full authorization scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
+        # AllAuthorized: the full authorization scope, subject to the application directory authorization limits. SelectedDepartments: the selected departments and all their sub-departments. When you explicitly submit syncScope, you must provide a valid mode, which is verified by the backend.
         self.mode = mode
 
     def validate(self):
@@ -244,16 +244,19 @@ class UpdateIdentityProviderResponseBodyDataSaml(DaraModel):
         self,
         binding_type: str = None,
         entity_id: str = None,
+        jit_provision_enabled: bool = None,
         login_url: str = None,
         x_509certificates: List[str] = None,
     ):
         # HTTP-Redirect or HTTP-POST. Required for manual entry. The query returns the short name.
         self.binding_type = binding_type
-        # Required for manual entry. It must be non-empty and contain up to 2,048 characters. The existing configuration does not support replacement. It is different from our entity ID queried by the SP.
+        # Required for manual entry. It must be non-empty and up to 2,048 characters in length. The existing configuration does not support replacement. It is different from our Entity ID queried by the SP.
         self.entity_id = entity_id
-        # Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+        # The saved Just-In-Time (JIT) switch for automatic creation of users upon SAML first logon. A value of true indicates that the switch is enabled. A value of false indicates that the switch is disabled. Call GetIdentityProvider to query configuration.jitProvisionStatus and confirm whether the configuration takes effect.
+        self.jit_provision_enabled = jit_provision_enabled
+        # Required for manual entry. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
         self.login_url = login_url
-        # Required for manual entry. It must be a non-empty array and use PEM X.509 certificate text. The current validity period is verified. Up to two certificates are allowed after deduplication.
+        # Required for manual entry. It must be a non-empty array using PEM X.509 certificate text. The current validity period is verified. Up to two certificates are allowed after deduplication.
         self.x_509certificates = x_509certificates
 
     def validate(self):
@@ -269,6 +272,9 @@ class UpdateIdentityProviderResponseBodyDataSaml(DaraModel):
 
         if self.entity_id is not None:
             result['entityId'] = self.entity_id
+
+        if self.jit_provision_enabled is not None:
+            result['jitProvisionEnabled'] = self.jit_provision_enabled
 
         if self.login_url is not None:
             result['loginUrl'] = self.login_url
@@ -286,6 +292,9 @@ class UpdateIdentityProviderResponseBodyDataSaml(DaraModel):
         if m.get('entityId') is not None:
             self.entity_id = m.get('entityId')
 
+        if m.get('jitProvisionEnabled') is not None:
+            self.jit_provision_enabled = m.get('jitProvisionEnabled')
+
         if m.get('loginUrl') is not None:
             self.login_url = m.get('loginUrl')
 
@@ -302,6 +311,7 @@ class UpdateIdentityProviderResponseBodyDataOidc(DaraModel):
         client_id: str = None,
         discovery_endpoint: str = None,
         issuer: str = None,
+        jit_provision_enabled: bool = None,
         jwks_uri: str = None,
         pkce_required: bool = None,
         scopes: List[str] = None,
@@ -315,15 +325,17 @@ class UpdateIdentityProviderResponseBodyDataOidc(DaraModel):
         self.client_auth_method = client_auth_method
         # The client ID of the external IdP.
         self.client_id = client_id
-        # The OIDC Discovery URL.
+        # The OIDC discovery endpoint.
         self.discovery_endpoint = discovery_endpoint
-        # OIDC Issuer
+        # The issuer identifier of the OIDC identity provider. This value must match the iss claim in the ID token.
         self.issuer = issuer
-        # The JWKS URL.
+        # The saved Just-In-Time (JIT) switch for automatic creation of users upon OIDC first logon. A value of true indicates that the switch is enabled. A value of false indicates that the switch is disabled. Call GetIdentityProvider to query oidcConfiguration.jitProvisionStatus and confirm whether the configuration takes effect.
+        self.jit_provision_enabled = jit_provision_enabled
+        # The JWKS URI.
         self.jwks_uri = jwks_uri
-        # Specifies whether to enable PKCE.
+        # Specifies whether to enable Proof Key for Code Exchange (PKCE).
         self.pkce_required = pkce_required
-        # OIDC Scopes
+        # The list of scopes for the OIDC logon request. The list must include openid. You can add profile and email as needed.
         self.scopes = scopes
         # The claim associated with the logon user.
         self.sso_mapping_claim = sso_mapping_claim
@@ -354,6 +366,9 @@ class UpdateIdentityProviderResponseBodyDataOidc(DaraModel):
 
         if self.issuer is not None:
             result['issuer'] = self.issuer
+
+        if self.jit_provision_enabled is not None:
+            result['jitProvisionEnabled'] = self.jit_provision_enabled
 
         if self.jwks_uri is not None:
             result['jwksUri'] = self.jwks_uri
@@ -392,6 +407,9 @@ class UpdateIdentityProviderResponseBodyDataOidc(DaraModel):
         if m.get('issuer') is not None:
             self.issuer = m.get('issuer')
 
+        if m.get('jitProvisionEnabled') is not None:
+            self.jit_provision_enabled = m.get('jitProvisionEnabled')
+
         if m.get('jwksUri') is not None:
             self.jwks_uri = m.get('jwksUri')
 
@@ -417,16 +435,19 @@ class UpdateIdentityProviderResponseBodyDataConfiguration(DaraModel):
         self,
         binding_type: str = None,
         entity_id: str = None,
+        jit_provision_status: str = None,
         login_url: str = None,
         sso_status: str = None,
     ):
         # HTTP-Redirect or HTTP-POST. Required for manual entry. The query returns the short name.
         self.binding_type = binding_type
-        # Required for manual entry. It must be non-empty and contain up to 2,048 characters. The existing configuration does not support replacement. It is different from our entity ID queried by the SP.
+        # Required for manual entry. It must be non-empty and up to 2,048 characters in length. The existing configuration does not support replacement. It is different from our Entity ID queried by the SP.
         self.entity_id = entity_id
-        # Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+        # The actual Just-In-Time (JIT) automatic user creation status for SAML first logon. A value of Enabled indicates that JIT automatic creation is enabled. A value of Disabled indicates shutdown. Query this status by calling GetIdentityProvider. If this field is not returned in the update response, do not assume that JIT is shutdown.
+        self.jit_provision_status = jit_provision_status
+        # Required for manual entry. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
         self.login_url = login_url
-        # The actual switch value, which is Enabled or Disabled. This is not equivalent to the expected loginEnabled value saved in AC.
+        # The actual switch value. Valid values: Enabled and Disabled. This value is not equivalent to the expected loginEnabled value saved in AC.
         self.sso_status = sso_status
 
     def validate(self):
@@ -443,6 +464,9 @@ class UpdateIdentityProviderResponseBodyDataConfiguration(DaraModel):
         if self.entity_id is not None:
             result['entityId'] = self.entity_id
 
+        if self.jit_provision_status is not None:
+            result['jitProvisionStatus'] = self.jit_provision_status
+
         if self.login_url is not None:
             result['loginUrl'] = self.login_url
 
@@ -458,6 +482,9 @@ class UpdateIdentityProviderResponseBodyDataConfiguration(DaraModel):
 
         if m.get('entityId') is not None:
             self.entity_id = m.get('entityId')
+
+        if m.get('jitProvisionStatus') is not None:
+            self.jit_provision_status = m.get('jitProvisionStatus')
 
         if m.get('loginUrl') is not None:
             self.login_url = m.get('loginUrl')
