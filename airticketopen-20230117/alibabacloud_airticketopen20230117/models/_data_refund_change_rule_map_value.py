@@ -15,13 +15,13 @@ class DataRefundChangeRuleMapValue(DaraModel):
         change_rule_in_unused_list: List[main_models.DataRefundChangeRuleMapValueChangeRuleInUnusedList] = None,
         change_rule_out_unused_list: List[main_models.DataRefundChangeRuleMapValueChangeRuleOutUnusedList] = None,
     ):
-        # The refund rules for the entirely unused trip.
+        # The refund rules for a fully unused journey
         self.refund_rule_all_unused_list = refund_rule_all_unused_list
-        # The refund rules for the partially unused trip.
+        # The refund rules for a partially used journey
         self.refund_rule_part_unused_list = refund_rule_part_unused_list
-        # The change rules for the unused return trip.
+        # The change rules for an unused return trip
         self.change_rule_in_unused_list = change_rule_in_unused_list
-        # The change rules for the unused outbound trip.
+        # The change rules for an unused outbound trip
         self.change_rule_out_unused_list = change_rule_out_unused_list
 
     def validate(self):
@@ -107,17 +107,17 @@ class DataRefundChangeRuleMapValueChangeRuleOutUnusedList(DaraModel):
         can_change: bool = None,
         change_fee: float = None,
     ):
-        # The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
+        # The journey usage type to which the change rule applies. Valid values: 2: unused outbound trip; 3: unused return trip
         self.type = type
-        # The unit of time: day/hour.
+        # The time unit: day/hour
         self.time_unit = time_unit
-        # The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+        # The start of the refund time range to which the refund rule applies. Unit: days or hours
         self.rule_start_time = rule_start_time
-        # The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+        # The end of the refund time range to which the refund rule applies. Unit: days or hours
         self.rule_end_time = rule_end_time
-        # Indicates whether the ticket can be changed within X-Y hours (days) before departure.
+        # Indicates whether the ticket can be changed X to Y hours (days) before departure
         self.can_change = can_change
-        # The change fee within X-Y hours (days) before departure.
+        # The change fee X to Y hours (days) before departure
         self.change_fee = change_fee
 
     def validate(self):
@@ -180,17 +180,17 @@ class DataRefundChangeRuleMapValueChangeRuleInUnusedList(DaraModel):
         can_change: bool = None,
         change_fee: float = None,
     ):
-        # The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
+        # The journey usage type to which the change rule applies. Valid values: 2: unused outbound trip; 3: unused return trip
         self.type = type
-        # The unit of time: day/hour.
+        # The time unit: day/hour
         self.time_unit = time_unit
-        # The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+        # The start of the refund time range to which the refund rule applies. Unit: days or hours
         self.rule_start_time = rule_start_time
-        # The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+        # The end of the refund time range to which the refund rule applies. Unit: days or hours
         self.rule_end_time = rule_end_time
-        # Indicates whether the ticket can be changed within X-Y hours (days) before departure.
+        # Indicates whether the ticket can be changed X to Y hours (days) before departure
         self.can_change = can_change
-        # The change fee within X-Y hours (days) before departure.
+        # The change fee X to Y hours (days) before departure
         self.change_fee = change_fee
 
     def validate(self):
@@ -255,21 +255,21 @@ class DataRefundChangeRuleMapValueRefundRulePartUnusedList(DaraModel):
         can_return_all_tax: bool = None,
         return_part_tax_fee: float = None,
     ):
-        # The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
+        # The journey usage type to which the refund rule applies. Valid values: 0: fully unused; 1: partially used
         self.type = type
-        # The unit of time: day/hour.
+        # The time unit: day/hour
         self.time_unit = time_unit
-        # The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+        # The start of the refund time range to which the refund rule applies. Unit: days or hours
         self.rule_start_time = rule_start_time
-        # The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+        # The end of the refund time range to which the refund rule applies. Unit: days or hours
         self.rule_end_time = rule_end_time
-        # Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
+        # Indicates whether the ticket can be refunded X to Y hours (days) before departure
         self.can_refund = can_refund
-        # The refund handling fee within X-Y hours (days) before departure.
+        # The refund handling fee X to Y hours (days) before departure
         self.refund_fee = refund_fee
-        # Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
+        # Indicates whether the tax is fully refundable X to Y hours (days) before departure
         self.can_return_all_tax = can_return_all_tax
-        # The partially refundable tax amount within X-Y hours (days) before departure.
+        # The partially refundable tax amount X to Y hours (days) before departure
         self.return_part_tax_fee = return_part_tax_fee
 
     def validate(self):
@@ -346,21 +346,21 @@ class DataRefundChangeRuleMapValueRefundRuleAllUnusedList(DaraModel):
         can_return_all_tax: bool = None,
         return_part_tax_fee: float = None,
     ):
-        # The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
+        # The journey usage type to which the refund rule applies. Valid values: 0: fully unused; 1: partially used
         self.type = type
-        # The unit of time: day/hour.
+        # The time unit: day/hour
         self.time_unit = time_unit
-        # The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+        # The start of the refund time range to which the refund rule applies. Unit: days or hours
         self.rule_start_time = rule_start_time
-        # The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+        # The end of the refund time range to which the refund rule applies. Unit: days or hours
         self.rule_end_time = rule_end_time
-        # Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
+        # Indicates whether the ticket can be refunded X to Y hours (days) before departure
         self.can_refund = can_refund
-        # The refund handling fee within X-Y hours (days) before departure.
+        # The refund handling fee X to Y hours (days) before departure
         self.refund_fee = refund_fee
-        # Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
+        # Indicates whether the tax is fully refundable X to Y hours (days) before departure
         self.can_return_all_tax = can_return_all_tax
-        # The partially refundable tax amount within X-Y hours (days) before departure.
+        # The partially refundable tax amount X to Y hours (days) before departure
         self.return_part_tax_fee = return_part_tax_fee
 
     def validate(self):

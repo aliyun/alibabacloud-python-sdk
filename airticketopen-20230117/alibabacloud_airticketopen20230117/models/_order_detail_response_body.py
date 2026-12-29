@@ -123,22 +123,13 @@ class OrderDetailResponseBodyData(DaraModel):
         self.flight_item_detail_list = flight_item_detail_list
         # The order number.
         self.order_num = order_num
-        # The order status. Valid values:
-        # - 1: Booking in progress.
-        # - 2: Booking succeeded.
-        # - 3: Order paid.
-        # - 4: Order succeeded.
-        # - 5: Order closed.
+        # The order status. Valid values: 1: Booking in progress. 2: Booking successful. 3: Order paid. 4: Order successful. 5: Order closed.
         self.order_status = order_status
         # The external order number.
         self.out_order_num = out_order_num
         # The passenger list.
         self.passenger_list = passenger_list
-        # The payment status. Valid values:
-        # - 0: Initialized.
-        # - 1: Created.
-        # - 2: Payment succeeded.
-        # - 4: Transaction closed.
+        # The payment status. Valid values: 0: Initialized. 1: Created. 2: Payment successful. 4: Transaction closed.
         self.pay_status = pay_status
         # The payment time. The value is a 13-digit timestamp.
         self.pay_time = pay_time
@@ -364,6 +355,7 @@ class OrderDetailResponseBodyDataSolution(DaraModel):
         self.segment_baggage_mapping_list = segment_baggage_mapping_list
         # The refund and change rules.
         self.segment_refund_change_rule_mapping_list = segment_refund_change_rule_mapping_list
+        # The quote attributes.
         self.solution_attribute = solution_attribute
         # solution_id
         self.solution_id = solution_id
@@ -498,7 +490,9 @@ class OrderDetailResponseBodyDataSolutionSolutionAttribute(DaraModel):
         issue_time_info: main_models.OrderDetailResponseBodyDataSolutionSolutionAttributeIssueTimeInfo = None,
         supply_source_type: str = None,
     ):
+        # The ticketing time information.
         self.issue_time_info = issue_time_info
+        # The type of the supply source. Valid values: 1: Self-operated. 2: Agent. 3: Flagship store.
         self.supply_source_type = supply_source_type
 
     def validate(self):
@@ -535,7 +529,9 @@ class OrderDetailResponseBodyDataSolutionSolutionAttributeIssueTimeInfo(DaraMode
         issue_ticket_type: int = None,
         issue_time_limit: int = None,
     ):
+        # The ticketing type. Valid values: 1: After payment. 2: Before departure. -1: Unknown.
         self.issue_ticket_type = issue_ticket_type
+        # The estimated ticketing time in minutes.
         self.issue_time_limit = issue_time_limit
 
     def validate(self):
@@ -774,7 +770,7 @@ class OrderDetailResponseBodyDataSolutionJourneyListSegmentList(DaraModel):
         self.arrival_terminal = arrival_terminal
         # The arrival date and time in string format (yyyy-MM-dd HH:mm:ss).
         self.arrival_time = arrival_time
-        # The number of remaining seats.
+        # The number of available seats. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, and A. A indicates that more than 9 seats are available.
         self.availability = availability
         # The cabin.
         self.cabin = cabin
@@ -1076,14 +1072,7 @@ class OrderDetailResponseBodyDataPassengerListCredential(DaraModel):
         self.cert_issue_place = cert_issue_place
         # The credential number.
         self.credential_num = credential_num
-        # The credential type. Valid values:
-        # - 0: ID card.
-        # - 1: passport.
-        # - 4: Home Return Permit.
-        # - 5: Mainland Travel Permit for Taiwan Residents.
-        # - 6: Exit-Entry Permit for Hong Kong and Macao Residents.
-        # - 12: Taiwan Travel Permit.
-        # - 19: no credential.
+        # The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.
         self.credential_type = credential_type
         # The credential expiration date.
         self.expire_date = expire_date
@@ -1341,14 +1330,7 @@ class OrderDetailResponseBodyDataFlightItemDetailListPassengerCredential(DaraMod
         self.cert_issue_place = cert_issue_place
         # The credential number.
         self.credential_num = credential_num
-        # The credential type. Valid values:
-        # - 0: ID card.
-        # - 1: passport.
-        # - 4: Home Return Permit.
-        # - 5: Mainland Travel Permit for Taiwan Residents.
-        # - 6: Exit-Entry Permit for Hong Kong and Macao Residents.
-        # - 12: Taiwan Travel Permit.
-        # - 19: no credential.
+        # The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.
         self.credential_type = credential_type
         # The credential expiration date.
         self.expire_date = expire_date
@@ -1662,14 +1644,7 @@ class OrderDetailResponseBodyDataAncillaryItemDetailListPassengerCredential(Dara
         self.cert_issue_place = cert_issue_place
         # The credential number.
         self.credential_num = credential_num
-        # The credential type. Valid values:
-        # - 0: ID card.
-        # - 1: passport.
-        # - 4: Home Return Permit.
-        # - 5: Mainland Travel Permit for Taiwan Residents.
-        # - 6: Exit-Entry Permit for Hong Kong and Macao Residents.
-        # - 12: Taiwan Travel Permit.
-        # - 19: no credential.
+        # The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.
         self.credential_type = credential_type
         # The credential expiration date.
         self.expire_date = expire_date

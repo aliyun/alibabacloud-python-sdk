@@ -24,29 +24,37 @@ class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappingValue
         height: int = None,
         sum_of_length_width_height: int = None,
     ):
-        # The number of checked baggage pieces.
+        # The number of pieces of checked baggage
         self.baggage_amount = baggage_amount
-        # The weight of checked baggage.
+        # The weight of checked baggage
         self.baggage_weight = baggage_weight
-        # The unit of the weight of checked baggage.
+        # The unit of weight for checked baggage.
         self.baggage_weight_unit = baggage_weight_unit
-        # Indicates whether the weight applies to all checked baggage.
+        # Indicates whether this is the weight of all checked baggage
         self.is_all_weight = is_all_weight
-        # The number of carry-on baggage pieces.
+        # The number of pieces of carry-on baggage
         self.carry_on_amount = carry_on_amount
-        # The weight of carry-on baggage.
+        # The weight of carry-on baggage
         self.carry_on_weight = carry_on_weight
-        # The unit of the weight of carry-on baggage.
+        # The unit of weight for carry-on baggage.
         self.carry_on_weight_unit = carry_on_weight_unit
-        # Indicates whether the weight applies to all carry-on baggage.
+        # Indicates whether this is the weight of all carry-on baggage
         self.is_all_carry_on_weight = is_all_carry_on_weight
+        # The length limit for carry-on baggage in centimeters.
         self.carry_length = carry_length
+        # The width limit for carry-on baggage in centimeters.
         self.carry_width = carry_width
+        # The height limit for carry-on baggage in centimeters.
         self.carry_height = carry_height
+        # The sum of the length, width, and height limits for carry-on baggage in centimeters.
         self.carry_sum_of_length_width_height = carry_sum_of_length_width_height
+        # The length limit for checked baggage in centimeters.
         self.length = length
+        # The width limit for checked baggage in centimeters.
         self.width = width
+        # The height limit for checked baggage in centimeters.
         self.height = height
+        # The sum of the length, width, and height limits for checked baggage in centimeters.
         self.sum_of_length_width_height = sum_of_length_width_height
 
     def validate(self):

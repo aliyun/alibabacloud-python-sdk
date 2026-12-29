@@ -1,3 +1,15 @@
+2026-12-29 Version: 9.1.0
+- Support API travelokaBook.
+- Support API travelokaBookingSummary.
+- Support API travelokaBulkRoomList.
+- Support API travelokaCancel.
+- Support API travelokaHotelList.
+- Support API travelokaHotelOperationV2.
+- Support API travelokaIssue.
+- Support API travelokaIssueCheck.
+- Support API travelokaRoomList.
+
+
 2026-12-09 Version: 9.0.1
 - Update API TicketPageQueryProduct: add response parameters Body.Data.Products.$.Description.
 - Update API TicketQueryProduct: add response parameters Body.Data.Product.Description.

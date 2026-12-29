@@ -1308,6 +1308,7 @@ class ChangeDetailResponseBodyDataChangeFeeDetailsChangeFee(DaraModel):
     ):
         # The service fee.
         self.service_fee = service_fee
+        # The Suez rescheduling service fee.
         self.suez_service_fee = suez_service_fee
         # The change tax fee.
         self.tax_fee = tax_fee

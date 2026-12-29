@@ -6316,6 +6316,1018 @@ class Client(OpenApiClient):
         headers = {}
         return await self.search_hotel_list_with_options_async(request, headers, runtime)
 
+    def traveloka_book_with_options(
+        self,
+        tmp_req: main_models.TravelokaBookRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaBookResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaBookShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.children_ages):
+            request.children_ages_shrink = Utils.array_to_string_with_specified_style(tmp_req.children_ages, 'childrenAges', 'json')
+        if not DaraCore.is_null(tmp_req.contact):
+            request.contact_shrink = Utils.array_to_string_with_specified_style(tmp_req.contact, 'contact', 'json')
+        if not DaraCore.is_null(tmp_req.guests):
+            request.guests_shrink = Utils.array_to_string_with_specified_style(tmp_req.guests, 'guests', 'json')
+        if not DaraCore.is_null(tmp_req.room_specs):
+            request.room_specs_shrink = Utils.array_to_string_with_specified_style(tmp_req.room_specs, 'roomSpecs', 'json')
+        body = {}
+        if not DaraCore.is_null(request.check_in_date):
+            body['checkInDate'] = request.check_in_date
+        if not DaraCore.is_null(request.check_out_date):
+            body['checkOutDate'] = request.check_out_date
+        if not DaraCore.is_null(request.children_ages_shrink):
+            body['childrenAges'] = request.children_ages_shrink
+        if not DaraCore.is_null(request.contact_shrink):
+            body['contact'] = request.contact_shrink
+        if not DaraCore.is_null(request.guests_shrink):
+            body['guests'] = request.guests_shrink
+        if not DaraCore.is_null(request.num_adults):
+            body['numAdults'] = request.num_adults
+        if not DaraCore.is_null(request.num_children):
+            body['numChildren'] = request.num_children
+        if not DaraCore.is_null(request.num_rooms):
+            body['numRooms'] = request.num_rooms
+        if not DaraCore.is_null(request.provider_hotel_id):
+            body['providerHotelId'] = request.provider_hotel_id
+        if not DaraCore.is_null(request.room_specs_shrink):
+            body['roomSpecs'] = request.room_specs_shrink
+        if not DaraCore.is_null(request.special_request):
+            body['specialRequest'] = request.special_request
+        if not DaraCore.is_null(request.unique_id):
+            body['uniqueId'] = request.unique_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaBook',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/book',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaBookResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def traveloka_book_with_options_async(
+        self,
+        tmp_req: main_models.TravelokaBookRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaBookResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaBookShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.children_ages):
+            request.children_ages_shrink = Utils.array_to_string_with_specified_style(tmp_req.children_ages, 'childrenAges', 'json')
+        if not DaraCore.is_null(tmp_req.contact):
+            request.contact_shrink = Utils.array_to_string_with_specified_style(tmp_req.contact, 'contact', 'json')
+        if not DaraCore.is_null(tmp_req.guests):
+            request.guests_shrink = Utils.array_to_string_with_specified_style(tmp_req.guests, 'guests', 'json')
+        if not DaraCore.is_null(tmp_req.room_specs):
+            request.room_specs_shrink = Utils.array_to_string_with_specified_style(tmp_req.room_specs, 'roomSpecs', 'json')
+        body = {}
+        if not DaraCore.is_null(request.check_in_date):
+            body['checkInDate'] = request.check_in_date
+        if not DaraCore.is_null(request.check_out_date):
+            body['checkOutDate'] = request.check_out_date
+        if not DaraCore.is_null(request.children_ages_shrink):
+            body['childrenAges'] = request.children_ages_shrink
+        if not DaraCore.is_null(request.contact_shrink):
+            body['contact'] = request.contact_shrink
+        if not DaraCore.is_null(request.guests_shrink):
+            body['guests'] = request.guests_shrink
+        if not DaraCore.is_null(request.num_adults):
+            body['numAdults'] = request.num_adults
+        if not DaraCore.is_null(request.num_children):
+            body['numChildren'] = request.num_children
+        if not DaraCore.is_null(request.num_rooms):
+            body['numRooms'] = request.num_rooms
+        if not DaraCore.is_null(request.provider_hotel_id):
+            body['providerHotelId'] = request.provider_hotel_id
+        if not DaraCore.is_null(request.room_specs_shrink):
+            body['roomSpecs'] = request.room_specs_shrink
+        if not DaraCore.is_null(request.special_request):
+            body['specialRequest'] = request.special_request
+        if not DaraCore.is_null(request.unique_id):
+            body['uniqueId'] = request.unique_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaBook',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/book',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaBookResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def traveloka_book(
+        self,
+        request: main_models.TravelokaBookRequest,
+    ) -> main_models.TravelokaBookResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.traveloka_book_with_options(request, headers, runtime)
+
+    async def traveloka_book_async(
+        self,
+        request: main_models.TravelokaBookRequest,
+    ) -> main_models.TravelokaBookResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.traveloka_book_with_options_async(request, headers, runtime)
+
+    def traveloka_booking_summary_with_options(
+        self,
+        request: main_models.TravelokaBookingSummaryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaBookingSummaryResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.availability_token):
+            body['availabilityToken'] = request.availability_token
+        if not DaraCore.is_null(request.booking_token):
+            body['bookingToken'] = request.booking_token
+        if not DaraCore.is_null(request.issuance_id):
+            body['issuanceId'] = request.issuance_id
+        if not DaraCore.is_null(request.unique_id):
+            body['uniqueId'] = request.unique_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaBookingSummary',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/booking-summary',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaBookingSummaryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def traveloka_booking_summary_with_options_async(
+        self,
+        request: main_models.TravelokaBookingSummaryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaBookingSummaryResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.availability_token):
+            body['availabilityToken'] = request.availability_token
+        if not DaraCore.is_null(request.booking_token):
+            body['bookingToken'] = request.booking_token
+        if not DaraCore.is_null(request.issuance_id):
+            body['issuanceId'] = request.issuance_id
+        if not DaraCore.is_null(request.unique_id):
+            body['uniqueId'] = request.unique_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaBookingSummary',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/booking-summary',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaBookingSummaryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def traveloka_booking_summary(
+        self,
+        request: main_models.TravelokaBookingSummaryRequest,
+    ) -> main_models.TravelokaBookingSummaryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.traveloka_booking_summary_with_options(request, headers, runtime)
+
+    async def traveloka_booking_summary_async(
+        self,
+        request: main_models.TravelokaBookingSummaryRequest,
+    ) -> main_models.TravelokaBookingSummaryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.traveloka_booking_summary_with_options_async(request, headers, runtime)
+
+    def traveloka_bulk_room_list_with_options(
+        self,
+        tmp_req: main_models.TravelokaBulkRoomListRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaBulkRoomListResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaBulkRoomListShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.children_ages):
+            request.children_ages_shrink = Utils.array_to_string_with_specified_style(tmp_req.children_ages, 'childrenAges', 'json')
+        if not DaraCore.is_null(tmp_req.provider_hotel_ids):
+            request.provider_hotel_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.provider_hotel_ids, 'providerHotelIds', 'json')
+        if not DaraCore.is_null(tmp_req.rate_types):
+            request.rate_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.rate_types, 'rateTypes', 'json')
+        body = {}
+        if not DaraCore.is_null(request.cache):
+            body['cache'] = request.cache
+        if not DaraCore.is_null(request.cheapest_only):
+            body['cheapestOnly'] = request.cheapest_only
+        if not DaraCore.is_null(request.check_in_date):
+            body['checkInDate'] = request.check_in_date
+        if not DaraCore.is_null(request.check_out_date):
+            body['checkOutDate'] = request.check_out_date
+        if not DaraCore.is_null(request.children_ages_shrink):
+            body['childrenAges'] = request.children_ages_shrink
+        if not DaraCore.is_null(request.currency):
+            body['currency'] = request.currency
+        if not DaraCore.is_null(request.hotel_rate_plan_type):
+            body['hotelRatePlanType'] = request.hotel_rate_plan_type
+        if not DaraCore.is_null(request.locale):
+            body['locale'] = request.locale
+        if not DaraCore.is_null(request.num_adults):
+            body['numAdults'] = request.num_adults
+        if not DaraCore.is_null(request.num_children):
+            body['numChildren'] = request.num_children
+        if not DaraCore.is_null(request.num_rooms):
+            body['numRooms'] = request.num_rooms
+        if not DaraCore.is_null(request.provider_hotel_ids_shrink):
+            body['providerHotelIds'] = request.provider_hotel_ids_shrink
+        if not DaraCore.is_null(request.rate_types_shrink):
+            body['rateTypes'] = request.rate_types_shrink
+        if not DaraCore.is_null(request.source_market):
+            body['sourceMarket'] = request.source_market
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaBulkRoomList',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/bulk-room-list',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaBulkRoomListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def traveloka_bulk_room_list_with_options_async(
+        self,
+        tmp_req: main_models.TravelokaBulkRoomListRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaBulkRoomListResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaBulkRoomListShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.children_ages):
+            request.children_ages_shrink = Utils.array_to_string_with_specified_style(tmp_req.children_ages, 'childrenAges', 'json')
+        if not DaraCore.is_null(tmp_req.provider_hotel_ids):
+            request.provider_hotel_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.provider_hotel_ids, 'providerHotelIds', 'json')
+        if not DaraCore.is_null(tmp_req.rate_types):
+            request.rate_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.rate_types, 'rateTypes', 'json')
+        body = {}
+        if not DaraCore.is_null(request.cache):
+            body['cache'] = request.cache
+        if not DaraCore.is_null(request.cheapest_only):
+            body['cheapestOnly'] = request.cheapest_only
+        if not DaraCore.is_null(request.check_in_date):
+            body['checkInDate'] = request.check_in_date
+        if not DaraCore.is_null(request.check_out_date):
+            body['checkOutDate'] = request.check_out_date
+        if not DaraCore.is_null(request.children_ages_shrink):
+            body['childrenAges'] = request.children_ages_shrink
+        if not DaraCore.is_null(request.currency):
+            body['currency'] = request.currency
+        if not DaraCore.is_null(request.hotel_rate_plan_type):
+            body['hotelRatePlanType'] = request.hotel_rate_plan_type
+        if not DaraCore.is_null(request.locale):
+            body['locale'] = request.locale
+        if not DaraCore.is_null(request.num_adults):
+            body['numAdults'] = request.num_adults
+        if not DaraCore.is_null(request.num_children):
+            body['numChildren'] = request.num_children
+        if not DaraCore.is_null(request.num_rooms):
+            body['numRooms'] = request.num_rooms
+        if not DaraCore.is_null(request.provider_hotel_ids_shrink):
+            body['providerHotelIds'] = request.provider_hotel_ids_shrink
+        if not DaraCore.is_null(request.rate_types_shrink):
+            body['rateTypes'] = request.rate_types_shrink
+        if not DaraCore.is_null(request.source_market):
+            body['sourceMarket'] = request.source_market
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaBulkRoomList',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/bulk-room-list',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaBulkRoomListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def traveloka_bulk_room_list(
+        self,
+        request: main_models.TravelokaBulkRoomListRequest,
+    ) -> main_models.TravelokaBulkRoomListResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.traveloka_bulk_room_list_with_options(request, headers, runtime)
+
+    async def traveloka_bulk_room_list_async(
+        self,
+        request: main_models.TravelokaBulkRoomListRequest,
+    ) -> main_models.TravelokaBulkRoomListResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.traveloka_bulk_room_list_with_options_async(request, headers, runtime)
+
+    def traveloka_cancel_with_options(
+        self,
+        tmp_req: main_models.TravelokaCancelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaCancelResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaCancelShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.hotel_booking):
+            request.hotel_booking_shrink = Utils.array_to_string_with_specified_style(tmp_req.hotel_booking, 'hotelBooking', 'json')
+        body = {}
+        if not DaraCore.is_null(request.hotel_booking_shrink):
+            body['hotelBooking'] = request.hotel_booking_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaCancel',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/cancel',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaCancelResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def traveloka_cancel_with_options_async(
+        self,
+        tmp_req: main_models.TravelokaCancelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaCancelResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaCancelShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.hotel_booking):
+            request.hotel_booking_shrink = Utils.array_to_string_with_specified_style(tmp_req.hotel_booking, 'hotelBooking', 'json')
+        body = {}
+        if not DaraCore.is_null(request.hotel_booking_shrink):
+            body['hotelBooking'] = request.hotel_booking_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaCancel',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/cancel',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaCancelResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def traveloka_cancel(
+        self,
+        request: main_models.TravelokaCancelRequest,
+    ) -> main_models.TravelokaCancelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.traveloka_cancel_with_options(request, headers, runtime)
+
+    async def traveloka_cancel_async(
+        self,
+        request: main_models.TravelokaCancelRequest,
+    ) -> main_models.TravelokaCancelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.traveloka_cancel_with_options_async(request, headers, runtime)
+
+    def traveloka_hotel_list_with_options(
+        self,
+        tmp_req: main_models.TravelokaHotelListRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaHotelListResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaHotelListShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.children_ages):
+            request.children_ages_shrink = Utils.array_to_string_with_specified_style(tmp_req.children_ages, 'childrenAges', 'json')
+        if not DaraCore.is_null(tmp_req.provider_hotel_ids):
+            request.provider_hotel_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.provider_hotel_ids, 'providerHotelIds', 'json')
+        if not DaraCore.is_null(tmp_req.rate_types):
+            request.rate_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.rate_types, 'rateTypes', 'json')
+        body = {}
+        if not DaraCore.is_null(request.cache):
+            body['cache'] = request.cache
+        if not DaraCore.is_null(request.check_in_date):
+            body['checkInDate'] = request.check_in_date
+        if not DaraCore.is_null(request.check_out_date):
+            body['checkOutDate'] = request.check_out_date
+        if not DaraCore.is_null(request.children_ages_shrink):
+            body['childrenAges'] = request.children_ages_shrink
+        if not DaraCore.is_null(request.currency):
+            body['currency'] = request.currency
+        if not DaraCore.is_null(request.hotel_rate_plan_type):
+            body['hotelRatePlanType'] = request.hotel_rate_plan_type
+        if not DaraCore.is_null(request.locale):
+            body['locale'] = request.locale
+        if not DaraCore.is_null(request.num_adults):
+            body['numAdults'] = request.num_adults
+        if not DaraCore.is_null(request.num_children):
+            body['numChildren'] = request.num_children
+        if not DaraCore.is_null(request.num_rooms):
+            body['numRooms'] = request.num_rooms
+        if not DaraCore.is_null(request.provider_hotel_ids_shrink):
+            body['providerHotelIds'] = request.provider_hotel_ids_shrink
+        if not DaraCore.is_null(request.rate_types_shrink):
+            body['rateTypes'] = request.rate_types_shrink
+        if not DaraCore.is_null(request.source_market):
+            body['sourceMarket'] = request.source_market
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaHotelList',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/hotel-list',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaHotelListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def traveloka_hotel_list_with_options_async(
+        self,
+        tmp_req: main_models.TravelokaHotelListRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaHotelListResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaHotelListShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.children_ages):
+            request.children_ages_shrink = Utils.array_to_string_with_specified_style(tmp_req.children_ages, 'childrenAges', 'json')
+        if not DaraCore.is_null(tmp_req.provider_hotel_ids):
+            request.provider_hotel_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.provider_hotel_ids, 'providerHotelIds', 'json')
+        if not DaraCore.is_null(tmp_req.rate_types):
+            request.rate_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.rate_types, 'rateTypes', 'json')
+        body = {}
+        if not DaraCore.is_null(request.cache):
+            body['cache'] = request.cache
+        if not DaraCore.is_null(request.check_in_date):
+            body['checkInDate'] = request.check_in_date
+        if not DaraCore.is_null(request.check_out_date):
+            body['checkOutDate'] = request.check_out_date
+        if not DaraCore.is_null(request.children_ages_shrink):
+            body['childrenAges'] = request.children_ages_shrink
+        if not DaraCore.is_null(request.currency):
+            body['currency'] = request.currency
+        if not DaraCore.is_null(request.hotel_rate_plan_type):
+            body['hotelRatePlanType'] = request.hotel_rate_plan_type
+        if not DaraCore.is_null(request.locale):
+            body['locale'] = request.locale
+        if not DaraCore.is_null(request.num_adults):
+            body['numAdults'] = request.num_adults
+        if not DaraCore.is_null(request.num_children):
+            body['numChildren'] = request.num_children
+        if not DaraCore.is_null(request.num_rooms):
+            body['numRooms'] = request.num_rooms
+        if not DaraCore.is_null(request.provider_hotel_ids_shrink):
+            body['providerHotelIds'] = request.provider_hotel_ids_shrink
+        if not DaraCore.is_null(request.rate_types_shrink):
+            body['rateTypes'] = request.rate_types_shrink
+        if not DaraCore.is_null(request.source_market):
+            body['sourceMarket'] = request.source_market
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaHotelList',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/hotel-list',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaHotelListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def traveloka_hotel_list(
+        self,
+        request: main_models.TravelokaHotelListRequest,
+    ) -> main_models.TravelokaHotelListResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.traveloka_hotel_list_with_options(request, headers, runtime)
+
+    async def traveloka_hotel_list_async(
+        self,
+        request: main_models.TravelokaHotelListRequest,
+    ) -> main_models.TravelokaHotelListResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.traveloka_hotel_list_with_options_async(request, headers, runtime)
+
+    def traveloka_hotel_operation_v2with_options(
+        self,
+        tmp_req: main_models.TravelokaHotelOperationV2Request,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaHotelOperationV2Response:
+        tmp_req.validate()
+        request = main_models.TravelokaHotelOperationV2ShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.country_isos):
+            request.country_isos_shrink = Utils.array_to_string_with_specified_style(tmp_req.country_isos, 'countryISOs', 'json')
+        if not DaraCore.is_null(tmp_req.fields):
+            request.fields_shrink = Utils.array_to_string_with_specified_style(tmp_req.fields, 'fields', 'json')
+        if not DaraCore.is_null(tmp_req.provider_hotel_ids):
+            request.provider_hotel_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.provider_hotel_ids, 'providerHotelIds', 'json')
+        body = {}
+        if not DaraCore.is_null(request.country_isos_shrink):
+            body['countryISOs'] = request.country_isos_shrink
+        if not DaraCore.is_null(request.fields_shrink):
+            body['fields'] = request.fields_shrink
+        if not DaraCore.is_null(request.from_):
+            body['from'] = request.from_
+        if not DaraCore.is_null(request.last_update_time):
+            body['lastUpdateTime'] = request.last_update_time
+        if not DaraCore.is_null(request.locale):
+            body['locale'] = request.locale
+        if not DaraCore.is_null(request.provider_hotel_ids_shrink):
+            body['providerHotelIds'] = request.provider_hotel_ids_shrink
+        if not DaraCore.is_null(request.to):
+            body['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaHotelOperationV2',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/hotel-operation-v2',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaHotelOperationV2Response(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def traveloka_hotel_operation_v2with_options_async(
+        self,
+        tmp_req: main_models.TravelokaHotelOperationV2Request,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaHotelOperationV2Response:
+        tmp_req.validate()
+        request = main_models.TravelokaHotelOperationV2ShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.country_isos):
+            request.country_isos_shrink = Utils.array_to_string_with_specified_style(tmp_req.country_isos, 'countryISOs', 'json')
+        if not DaraCore.is_null(tmp_req.fields):
+            request.fields_shrink = Utils.array_to_string_with_specified_style(tmp_req.fields, 'fields', 'json')
+        if not DaraCore.is_null(tmp_req.provider_hotel_ids):
+            request.provider_hotel_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.provider_hotel_ids, 'providerHotelIds', 'json')
+        body = {}
+        if not DaraCore.is_null(request.country_isos_shrink):
+            body['countryISOs'] = request.country_isos_shrink
+        if not DaraCore.is_null(request.fields_shrink):
+            body['fields'] = request.fields_shrink
+        if not DaraCore.is_null(request.from_):
+            body['from'] = request.from_
+        if not DaraCore.is_null(request.last_update_time):
+            body['lastUpdateTime'] = request.last_update_time
+        if not DaraCore.is_null(request.locale):
+            body['locale'] = request.locale
+        if not DaraCore.is_null(request.provider_hotel_ids_shrink):
+            body['providerHotelIds'] = request.provider_hotel_ids_shrink
+        if not DaraCore.is_null(request.to):
+            body['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaHotelOperationV2',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/hotel-operation-v2',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaHotelOperationV2Response(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def traveloka_hotel_operation_v2(
+        self,
+        request: main_models.TravelokaHotelOperationV2Request,
+    ) -> main_models.TravelokaHotelOperationV2Response:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.traveloka_hotel_operation_v2with_options(request, headers, runtime)
+
+    async def traveloka_hotel_operation_v2_async(
+        self,
+        request: main_models.TravelokaHotelOperationV2Request,
+    ) -> main_models.TravelokaHotelOperationV2Response:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.traveloka_hotel_operation_v2with_options_async(request, headers, runtime)
+
+    def traveloka_issue_with_options(
+        self,
+        tmp_req: main_models.TravelokaIssueRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaIssueResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaIssueShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.hotel_booking):
+            request.hotel_booking_shrink = Utils.array_to_string_with_specified_style(tmp_req.hotel_booking, 'hotelBooking', 'json')
+        body = {}
+        if not DaraCore.is_null(request.hotel_booking_shrink):
+            body['hotelBooking'] = request.hotel_booking_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaIssue',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/issue',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaIssueResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def traveloka_issue_with_options_async(
+        self,
+        tmp_req: main_models.TravelokaIssueRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaIssueResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaIssueShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.hotel_booking):
+            request.hotel_booking_shrink = Utils.array_to_string_with_specified_style(tmp_req.hotel_booking, 'hotelBooking', 'json')
+        body = {}
+        if not DaraCore.is_null(request.hotel_booking_shrink):
+            body['hotelBooking'] = request.hotel_booking_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaIssue',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/issue',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaIssueResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def traveloka_issue(
+        self,
+        request: main_models.TravelokaIssueRequest,
+    ) -> main_models.TravelokaIssueResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.traveloka_issue_with_options(request, headers, runtime)
+
+    async def traveloka_issue_async(
+        self,
+        request: main_models.TravelokaIssueRequest,
+    ) -> main_models.TravelokaIssueResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.traveloka_issue_with_options_async(request, headers, runtime)
+
+    def traveloka_issue_check_with_options(
+        self,
+        request: main_models.TravelokaIssueCheckRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaIssueCheckResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.unique_id):
+            body['uniqueId'] = request.unique_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaIssueCheck',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/issue-check',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaIssueCheckResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def traveloka_issue_check_with_options_async(
+        self,
+        request: main_models.TravelokaIssueCheckRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaIssueCheckResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.unique_id):
+            body['uniqueId'] = request.unique_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaIssueCheck',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/issue-check',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaIssueCheckResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def traveloka_issue_check(
+        self,
+        request: main_models.TravelokaIssueCheckRequest,
+    ) -> main_models.TravelokaIssueCheckResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.traveloka_issue_check_with_options(request, headers, runtime)
+
+    async def traveloka_issue_check_async(
+        self,
+        request: main_models.TravelokaIssueCheckRequest,
+    ) -> main_models.TravelokaIssueCheckResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.traveloka_issue_check_with_options_async(request, headers, runtime)
+
+    def traveloka_room_list_with_options(
+        self,
+        tmp_req: main_models.TravelokaRoomListRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaRoomListResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaRoomListShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.children_ages):
+            request.children_ages_shrink = Utils.array_to_string_with_specified_style(tmp_req.children_ages, 'childrenAges', 'json')
+        if not DaraCore.is_null(tmp_req.rate_types):
+            request.rate_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.rate_types, 'rateTypes', 'json')
+        body = {}
+        if not DaraCore.is_null(request.account_no):
+            body['AccountNo'] = request.account_no
+        if not DaraCore.is_null(request.availability_token):
+            body['availabilityToken'] = request.availability_token
+        if not DaraCore.is_null(request.cache):
+            body['cache'] = request.cache
+        if not DaraCore.is_null(request.check_in_date):
+            body['checkInDate'] = request.check_in_date
+        if not DaraCore.is_null(request.check_out_date):
+            body['checkOutDate'] = request.check_out_date
+        if not DaraCore.is_null(request.children_ages_shrink):
+            body['childrenAges'] = request.children_ages_shrink
+        if not DaraCore.is_null(request.currency):
+            body['currency'] = request.currency
+        if not DaraCore.is_null(request.locale):
+            body['locale'] = request.locale
+        if not DaraCore.is_null(request.num_adults):
+            body['numAdults'] = request.num_adults
+        if not DaraCore.is_null(request.num_children):
+            body['numChildren'] = request.num_children
+        if not DaraCore.is_null(request.num_rooms):
+            body['numRooms'] = request.num_rooms
+        if not DaraCore.is_null(request.provider_hotel_id):
+            body['providerHotelId'] = request.provider_hotel_id
+        if not DaraCore.is_null(request.provider_hotel_room_id):
+            body['providerHotelRoomId'] = request.provider_hotel_room_id
+        if not DaraCore.is_null(request.rate_types_shrink):
+            body['rateTypes'] = request.rate_types_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaRoomList',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/room-list',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaRoomListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def traveloka_room_list_with_options_async(
+        self,
+        tmp_req: main_models.TravelokaRoomListRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TravelokaRoomListResponse:
+        tmp_req.validate()
+        request = main_models.TravelokaRoomListShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.children_ages):
+            request.children_ages_shrink = Utils.array_to_string_with_specified_style(tmp_req.children_ages, 'childrenAges', 'json')
+        if not DaraCore.is_null(tmp_req.rate_types):
+            request.rate_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.rate_types, 'rateTypes', 'json')
+        body = {}
+        if not DaraCore.is_null(request.account_no):
+            body['AccountNo'] = request.account_no
+        if not DaraCore.is_null(request.availability_token):
+            body['availabilityToken'] = request.availability_token
+        if not DaraCore.is_null(request.cache):
+            body['cache'] = request.cache
+        if not DaraCore.is_null(request.check_in_date):
+            body['checkInDate'] = request.check_in_date
+        if not DaraCore.is_null(request.check_out_date):
+            body['checkOutDate'] = request.check_out_date
+        if not DaraCore.is_null(request.children_ages_shrink):
+            body['childrenAges'] = request.children_ages_shrink
+        if not DaraCore.is_null(request.currency):
+            body['currency'] = request.currency
+        if not DaraCore.is_null(request.locale):
+            body['locale'] = request.locale
+        if not DaraCore.is_null(request.num_adults):
+            body['numAdults'] = request.num_adults
+        if not DaraCore.is_null(request.num_children):
+            body['numChildren'] = request.num_children
+        if not DaraCore.is_null(request.num_rooms):
+            body['numRooms'] = request.num_rooms
+        if not DaraCore.is_null(request.provider_hotel_id):
+            body['providerHotelId'] = request.provider_hotel_id
+        if not DaraCore.is_null(request.provider_hotel_room_id):
+            body['providerHotelRoomId'] = request.provider_hotel_room_id
+        if not DaraCore.is_null(request.rate_types_shrink):
+            body['rateTypes'] = request.rate_types_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'travelokaRoomList',
+            version = '2023-01-17',
+            protocol = 'HTTPS',
+            pathname = f'/traveloka/room-list',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TravelokaRoomListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def traveloka_room_list(
+        self,
+        request: main_models.TravelokaRoomListRequest,
+    ) -> main_models.TravelokaRoomListResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.traveloka_room_list_with_options(request, headers, runtime)
+
+    async def traveloka_room_list_async(
+        self,
+        request: main_models.TravelokaRoomListRequest,
+    ) -> main_models.TravelokaRoomListResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.traveloka_room_list_with_options_async(request, headers, runtime)
+
     def validate_price_with_options(
         self,
         tmp_req: main_models.ValidatePriceRequest,

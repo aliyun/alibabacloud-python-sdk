@@ -18,6 +18,7 @@ class ChangeDetailListOfOrderNumResponseBody(DaraModel):
         status: int = None,
         success: bool = None,
     ):
+        # The request ID.
         self.request_id = request_id
         # The data returned for a successful request.
         self.data = data
@@ -1411,6 +1412,7 @@ class ChangeDetailListOfOrderNumResponseBodyDataListChangeFeeDetailsChangeFee(Da
     ):
         # The service fee.
         self.service_fee = service_fee
+        # The Suez change service fee.
         self.suez_service_fee = suez_service_fee
         # The change tax fee.
         self.tax_fee = tax_fee

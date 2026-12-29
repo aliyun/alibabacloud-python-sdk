@@ -220,9 +220,9 @@ class ChangeApplyRequestChangedJourneysSegmentList(DaraModel):
         self.arrival_city = arrival_city
         # The arrival terminal of the flight.
         self.arrive_terminal = arrive_terminal
-        # (Deprecated) The arrival date and time of the flight. The value is a UTC timestamp.
+        # (This attribute is deprecated) The arrival date and time of the flight, in UTC timestamp.
         self.arrive_time = arrive_time
-        # (Required) The arrival date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
+        # (Required) The arrival date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.
         self.arrive_time_str = arrive_time_str
         # Indicates whether the flight is a codeshare flight.
         self.code_share = code_share
@@ -233,18 +233,14 @@ class ChangeApplyRequestChangedJourneysSegmentList(DaraModel):
         # This parameter is required.
         self.departure_city = departure_city
         # The departure date (for example, yyyyMMdd).
-        # [_single.params.changed_journeys.items.segment_list.items.departure_time.desc](Deprecated) The departure date and time of the flight, in UTC timestamp.
-        # [_single.params.changed_journeys.items.segment_list.items.departure_time_str.desc](Required) The departure date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.
-        # [_single.params.changed_journeys.items.segment_list.items.arrive_time.desc](Deprecated) The arrival date and time of the flight, in UTC timestamp.
-        # [_single.params.changed_journeys.items.segment_list.items.arrive_time_str.desc](Required) The arrival date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.
         # 
         # This parameter is required.
         self.departure_date = departure_date
         # The departure terminal of the flight.
         self.departure_terminal = departure_terminal
-        # (Deprecated) The departure date of the flight. The value is a UTC timestamp.
+        # (This attribute is deprecated) The departure date of the flight, in UTC timestamp.
         self.departure_time = departure_time
-        # (Required) The departure date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
+        # (Required) The departure date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.
         self.departure_time_str = departure_time_str
         # The marketing flight number (such as KA5809).
         # 

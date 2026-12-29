@@ -130,14 +130,15 @@ class TicketQueryProductResponseBodyDataProduct(DaraModel):
         self.booking_type = booking_type
         # The product purchase rules.
         self.buy_rule = buy_rule
-        # The supplementary description of cost inclusions.
+        # The supplementary description of included fees.
         self.cost_include_remark = cost_include_remark
-        # The ticket issuance guarantee period in minutes.
+        # The ticket issuance guarantee time in minutes.
         self.deliver_guarantee_minutes = deliver_guarantee_minutes
+        # The product description.
         self.description = description
         # The product images.
         self.images = images
-        # The invoice issuer type. Valid values: 1: Ali Travel. 2: Merchant.
+        # The invoice issuer type. Valid values: 1: Alitrip. 2: Merchant.
         self.invoice_issuer_type = invoice_issuer_type
         # The payment time limit in minutes.
         self.payment_limit_minutes = payment_limit_minutes
@@ -338,9 +339,9 @@ class TicketQueryProductResponseBodyDataProductUseRule(DaraModel):
         self.entry_remark = entry_remark
         # The entry time periods.
         self.entry_time_periods = entry_time_periods
-        # The entry method. Valid values: 1: Ticket pickup. 2: Voucher.
+        # The entry method. Valid values: 1: Ticket collection. 2: Voucher.
         self.entry_type = entry_type
-        # The entry rules for using a voucher.
+        # The rules for entering with a voucher.
         self.entry_with_voucher_rule = entry_with_voucher_rule
         # Specifies whether group assembly is required for entry.
         self.need_assemble = need_assemble
@@ -348,7 +349,7 @@ class TicketQueryProductResponseBodyDataProductUseRule(DaraModel):
         self.need_prebook = need_prebook
         # The other precautions.
         self.other_note = other_note
-        # The ticket pickup rules.
+        # The ticket collection rules.
         self.pickups_rule = pickups_rule
         # The validity period rules.
         self.validity_period_rule = validity_period_rule
@@ -461,7 +462,7 @@ class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRule(DaraMod
         to: main_models.TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleTo = None,
         unavailable_dates: List[str] = None,
     ):
-        # The available days of the week. Valid values: 1 to 7, where 1 represents Monday and 7 represents Sunday.
+        # The available days of the week. Valid values: 1: Monday ... 7: Sunday.
         self.available_weeks = available_weeks
         # The start of the validity period. An empty value indicates negative infinity.
         self.from_ = from_
@@ -522,13 +523,13 @@ class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleTo(DaraM
         offset_unit: int = None,
         offset_value: int = None,
     ):
-        # The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+        # The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
         self.anchor = anchor
         # The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
         self.fixed_time = fixed_time
         # The time of day for the offset. Format: HH:MM.
         self.offset_day_of_time = offset_day_of_time
-        # The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+        # The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
         self.offset_unit = offset_unit
         # The offset value.
         self.offset_value = offset_value
@@ -586,13 +587,13 @@ class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleFrom(Dar
         offset_unit: int = None,
         offset_value: int = None,
     ):
-        # The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+        # The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
         self.anchor = anchor
         # The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
         self.fixed_time = fixed_time
         # The time of day for the offset. Format: HH:MM.
         self.offset_day_of_time = offset_day_of_time
-        # The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+        # The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
         self.offset_unit = offset_unit
         # The offset value.
         self.offset_value = offset_value
@@ -648,7 +649,7 @@ class TicketQueryProductResponseBodyDataProductUseRulePickupsRule(DaraModel):
         voucher_remark: str = None,
         voucher_types: List[int] = None,
     ):
-        # The list of ticket pickup addresses.
+        # The list of ticket collection addresses.
         self.pickups_address = pickups_address
         # The supplementary information for the voucher.
         self.voucher_remark = voucher_remark
@@ -770,13 +771,13 @@ class TicketQueryProductResponseBodyDataProductUseRuleEffectTimePointRule(DaraMo
         offset_unit: int = None,
         offset_value: int = None,
     ):
-        # The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+        # The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
         self.anchor = anchor
         # The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
         self.fixed_time = fixed_time
         # The time of day for the offset. Format: HH:MM.
         self.offset_day_of_time = offset_day_of_time
-        # The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+        # The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
         self.offset_unit = offset_unit
         # The offset value.
         self.offset_value = offset_value
@@ -998,7 +999,7 @@ class TicketQueryProductResponseBodyDataProductSellerAgent(DaraModel):
     ):
         # The store name.
         self.agent_name = agent_name
-        # The store type. Valid values: 1: Self-operated. 2: Official flagship. 3: Third-party. A value of null indicates empty.
+        # The store type. Valid values: 1: Self-operated, 2: Official flagship, 3: Third-party. A value of null indicates empty.
         self.agent_type = agent_type
 
     def validate(self):
@@ -1063,7 +1064,7 @@ class TicketQueryProductResponseBodyDataProductRefundRule(DaraModel):
     ):
         # The refund rules.
         self.refund_stage_rules = refund_stage_rules
-        # The refund type. Valid values: 1: Refundable at any time. 2: Conditionally refundable. 3: Non-refundable.
+        # The refund type. Valid values: 1: Anytime, 2: Conditional, 3: Non-refundable.
         self.refund_type = refund_type
 
     def validate(self):
@@ -1109,15 +1110,15 @@ class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules(DaraMo
         from_: main_models.TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesFrom_ = None,
         to: main_models.TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesTo = None,
     ):
-        # The fee value. The semantics are determined by FeeType.
+        # The fee value. The meaning is determined by feeType.
         self.fee = fee
-        # The fee base. Valid values: 1: Single ticket. 2: Order.
+        # The fee base. Valid values: 1: Single ticket, 2: Order.
         self.fee_base = fee_base
-        # The refund fee type. Valid values: 1: Percentage. 2: Fixed amount.
+        # The refund fee type. Valid values: 1: Percentage, 2: Fixed amount.
         self.fee_type = fee_type
-        # The start time of the stage. A value of null indicates no limit.
+        # The tier start time. A value of null indicates no limit.
         self.from_ = from_
-        # The end time of the stage. A value of null indicates no limit.
+        # The tier end time. A value of null indicates no limit.
         self.to = to
 
     def validate(self):
@@ -1178,13 +1179,13 @@ class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesTo(Dara
         offset_unit: int = None,
         offset_value: int = None,
     ):
-        # The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+        # The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
         self.anchor = anchor
         # The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
         self.fixed_time = fixed_time
         # The time of day for the offset. Format: HH:MM.
         self.offset_day_of_time = offset_day_of_time
-        # The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+        # The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
         self.offset_unit = offset_unit
         # The offset value.
         self.offset_value = offset_value
@@ -1242,13 +1243,13 @@ class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesFrom(Da
         offset_unit: int = None,
         offset_value: int = None,
     ):
-        # The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+        # The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
         self.anchor = anchor
         # The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
         self.fixed_time = fixed_time
         # The time of day for the offset. Format: HH:MM.
         self.offset_day_of_time = offset_day_of_time
-        # The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+        # The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
         self.offset_unit = offset_unit
         # The offset value.
         self.offset_value = offset_value
@@ -1306,13 +1307,13 @@ class TicketQueryProductResponseBodyDataProductBuyRule(DaraModel):
         per_order_buy_quantity_limit_rule: main_models.TicketQueryProductResponseBodyDataProductBuyRulePerOrderBuyQuantityLimitRule = None,
         traveler_rule: main_models.TicketQueryProductResponseBodyDataProductBuyRuleTravelerRule = None,
     ):
-        # The advance purchase time rule.
+        # The advance purchase time point rule.
         self.ahead_buy_time_point_rule = ahead_buy_time_point_rule
         # The contact rule.
         self.contact_rule = contact_rule
         # The cross-order purchase quantity limit rules.
         self.cross_order_buy_quantity_limit_rules = cross_order_buy_quantity_limit_rules
-        # The per-order purchase quantity limit rule.
+        # The purchase quantity limit rule per order.
         self.per_order_buy_quantity_limit_rule = per_order_buy_quantity_limit_rule
         # The traveler rule.
         self.traveler_rule = traveler_rule
@@ -1399,7 +1400,7 @@ class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRule(DaraModel):
         self.need_fill_traveler = need_fill_traveler
         # The traveler field rule.
         self.traveler_field_rule = traveler_field_rule
-        # The dimension for filling in traveler information. Valid values: 1: order dimension, 2: copy dimension.
+        # The dimension for filling in traveler information. Valid values: 1: order dimension. 2: item dimension.
         self.traveler_fill_dimension = traveler_fill_dimension
         # The number of travelers.
         self.traveler_quantity = traveler_quantity
@@ -1491,21 +1492,21 @@ class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravelerFieldR
     ):
         # Specifies whether the traveler date of birth is required.
         self.birthday = birthday
-        # Specifies whether the ID document is required.
+        # Specifies whether the certificate is required.
         self.certificate = certificate
-        # The supported ID document types. Valid values: 1: ID card, 2: passport, 3: student ID, 4: military ID, 5: Home Return Permit, 6: Mainland Travel Permit for Taiwan Residents, 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao, 8: International Seafarer Certificate, 9: Foreign Permanent Resident ID Card, 10: police officer ID, 11: soldier ID, 12: Exit-Entry Permit for Travelling to Taiwan, 13: Exit-Entry Permit for Taiwan, 14: household register, 15: birth certificate, 16: driver\"s license, 17: Residence Permit for Hong Kong and Macao Residents, 18: Residence Permit for Taiwan Residents, 1000: other.
+        # The supported certificate types. Valid values: 1: ID card. 2: passport. 3: student ID card. 4: military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: international seafarer certificate. 9: foreign permanent resident ID card. 10: police officer certificate. 11: soldier certificate. 12: travel permit to Taiwan. 13: entry permit to Taiwan. 14: household register. 15: birth certificate. 16: driver\"s license. 17: residence permit for Hong Kong and Macao residents. 18: residence permit for Taiwan residents. 1000: other.
         self.certificate_types = certificate_types
         # Specifies whether the international dialing code is required.
         self.dialing_code = dialing_code
         # Specifies whether the traveler email address is required.
         self.email = email
-        # Specifies whether the traveler first name in English is required.
+        # Specifies whether the traveler last name in English is required.
         self.first_name = first_name
         # Specifies whether gender is required.
         self.gender = gender
-        # Specifies whether the traveler last name in English is required.
+        # Specifies whether the traveler first name in English is required.
         self.last_name = last_name
-        # Specifies whether the traveler mobile number is required.
+        # Specifies whether the traveler mobile phone number is required.
         self.mobile = mobile
         # Specifies whether the traveler name is required.
         self.name = name
@@ -1598,7 +1599,7 @@ class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdQuantityL
         name: str = None,
         quantity: int = None,
     ):
-        # The crowd name.
+        # The name of the crowd.
         self.name = name
         # The quantity limits for crowds.
         self.quantity = quantity
@@ -1638,15 +1639,15 @@ class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdLimitRule
         age_min: int = None,
         name: str = None,
     ):
-        # The base time type for age calculation. Valid values: 1: order date, 2: travel date.
+        # The base time type for age calculation. Valid values: 1: order placement date. 2: travel date.
         self.age_base_time_type = age_base_time_type
-        # The age calculation method. Valid values: 1: by birthday, 2: by year.
+        # The age calculation method. Valid values: 1: by birthday. 2: by year.
         self.age_calculate_type = age_calculate_type
-        # The maximum age for the limit range. A value of null indicates no limit.
+        # The maximum age in the limit range. A null value indicates no limit.
         self.age_max = age_max
-        # The minimum age for the limit range. A value of null indicates no limit.
+        # The minimum age in the limit range. A null value indicates no limit.
         self.age_min = age_min
-        # The crowd name.
+        # The name of the crowd.
         self.name = name
 
     def validate(self):
@@ -1845,19 +1846,19 @@ class TicketQueryProductResponseBodyDataProductBuyRuleContactRuleContactFieldRul
         mobile: bool = None,
         name: bool = None,
     ):
-        # Specifies whether the ID document is required.
+        # Specifies whether the certificate is required.
         self.certificate = certificate
-        # The supported ID document types. Valid values: 1: ID card, 2: passport, 3: student ID, 4: military ID, 5: Home Return Permit, 6: Mainland Travel Permit for Taiwan Residents, 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao, 8: International Seafarer Certificate, 9: Foreign Permanent Resident ID Card, 10: police officer ID, 11: soldier ID, 12: Exit-Entry Permit for Travelling to Taiwan, 13: Exit-Entry Permit for Taiwan, 14: household register, 15: birth certificate, 16: driver\"s license, 17: Residence Permit for Hong Kong and Macao Residents, 18: Residence Permit for Taiwan Residents, 1000: other.
+        # The supported certificate types. Valid values: 1: ID card. 2: passport. 3: student ID card. 4: military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: international seafarer certificate. 9: foreign permanent resident ID card. 10: police officer certificate. 11: soldier certificate. 12: travel permit to Taiwan. 13: entry permit to Taiwan. 14: household register. 15: birth certificate. 16: driver\"s license. 17: residence permit for Hong Kong and Macao residents. 18: residence permit for Taiwan residents. 1000: other.
         self.certificate_types = certificate_types
         # Specifies whether the international dialing code is required.
         self.dialing_code = dialing_code
         # Specifies whether the email address is required.
         self.email = email
-        # Specifies whether the first name in English is required.
-        self.first_name = first_name
         # Specifies whether the last name in English is required.
+        self.first_name = first_name
+        # Specifies whether the first name in English is required.
         self.last_name = last_name
-        # Specifies whether the mobile number is required.
+        # Specifies whether the mobile phone number is required.
         self.mobile = mobile
         # Specifies whether the name is required.
         self.name = name
@@ -1933,13 +1934,13 @@ class TicketQueryProductResponseBodyDataProductBuyRuleAheadBuyTimePointRule(Dara
         offset_unit: int = None,
         offset_value: int = None,
     ):
-        # The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+        # The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
         self.anchor = anchor
         # The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
         self.fixed_time = fixed_time
         # The time of day for the offset. Format: HH:MM.
         self.offset_day_of_time = offset_day_of_time
-        # The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+        # The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
         self.offset_unit = offset_unit
         # The offset value.
         self.offset_value = offset_value
