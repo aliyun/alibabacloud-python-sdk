@@ -1,3 +1,8 @@
+2026-12-29 Version: 3.7.3
+- Update API MultiModalGuardAsyncResult: add response parameters Body.Data.RedactResult.RedactionSegments.
+- Update API MultiModalGuardAsyncResult: add response parameters Body.Data.RedactResult.Video.
+
+
 2026-12-23 Version: 3.7.2
 - Update API VideoModerationResult: add response parameters Body.Data.CoverResult.
 - Update API VideoModerationResult: add response parameters Body.Data.TitleResult.

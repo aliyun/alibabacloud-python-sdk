@@ -75,9 +75,9 @@ class MultiModalGuardAsyncResultResponseBodyData(DaraModel):
         suggestion: str = None,
         task_id: str = None,
     ):
-        # The segmented results of audio moderation.
+        # The audio moderation segment results.
         self.audio_result = audio_result
-        # The value of dataId passed in the API request. If this parameter is not passed in the request, this field is not returned.
+        # The value of the dataId parameter passed in the API request. This field is not returned if the parameter is not passed in the request.
         self.data_id = data_id
         # The list of video frame capture results.
         self.frame_result = frame_result
@@ -85,11 +85,12 @@ class MultiModalGuardAsyncResultResponseBodyData(DaraModel):
         self.live_id = live_id
         # The data redaction result.
         self.redact_result = redact_result
-        # The suggestion. Valid values:
+        # The suggestion.
+        # 
         # - block: Block.
         # - pass: Pass.
-        # - watch: Monitor.
-        # - mask: Redact.
+        # - watch: Watch.
+        # - mask: Mask.
         self.suggestion = suggestion
         # The task ID.
         self.task_id = task_id
@@ -162,15 +163,19 @@ class MultiModalGuardAsyncResultResponseBodyDataRedactResult(DaraModel):
     def __init__(
         self,
         process_type: str = None,
+        redaction_segments: List[main_models.MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments] = None,
         result_oss_bucket_name: str = None,
         result_oss_object_name: str = None,
         result_oss_region_id: str = None,
         result_url: str = None,
         source_url: str = None,
         status: str = None,
+        video: main_models.MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo = None,
     ):
         # The processing type.
         self.process_type = process_type
+        # The list of specific time periods for masking. If the storage budget is exceeded, the earlier prefixes are retained.
+        self.redaction_segments = redaction_segments
         # The name of the OSS bucket that stores the redacted object.
         self.result_oss_bucket_name = result_oss_bucket_name
         # The name of the redacted OSS object.
@@ -179,13 +184,20 @@ class MultiModalGuardAsyncResultResponseBodyDataRedactResult(DaraModel):
         self.result_oss_region_id = result_oss_region_id
         # The temporary URL of the redacted object.
         self.result_url = result_url
-        # The source URL before redaction.
+        # The URL before redaction.
         self.source_url = source_url
         # The status.
         self.status = status
+        # The media information of the redacted output. This field is returned only when the measured frame rate is valid.
+        self.video = video
 
     def validate(self):
-        pass
+        if self.redaction_segments:
+            for v1 in self.redaction_segments:
+                 if v1:
+                    v1.validate()
+        if self.video:
+            self.video.validate()
 
     def to_map(self):
         result = dict()
@@ -194,6 +206,11 @@ class MultiModalGuardAsyncResultResponseBodyDataRedactResult(DaraModel):
             result = _map
         if self.process_type is not None:
             result['ProcessType'] = self.process_type
+
+        result['RedactionSegments'] = []
+        if self.redaction_segments is not None:
+            for k1 in self.redaction_segments:
+                result['RedactionSegments'].append(k1.to_map() if k1 else None)
 
         if self.result_oss_bucket_name is not None:
             result['ResultOssBucketName'] = self.result_oss_bucket_name
@@ -213,12 +230,21 @@ class MultiModalGuardAsyncResultResponseBodyDataRedactResult(DaraModel):
         if self.status is not None:
             result['Status'] = self.status
 
+        if self.video is not None:
+            result['Video'] = self.video.to_map()
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('ProcessType') is not None:
             self.process_type = m.get('ProcessType')
+
+        self.redaction_segments = []
+        if m.get('RedactionSegments') is not None:
+            for k1 in m.get('RedactionSegments'):
+                temp_model = main_models.MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments()
+                self.redaction_segments.append(temp_model.from_map(k1))
 
         if m.get('ResultOssBucketName') is not None:
             self.result_oss_bucket_name = m.get('ResultOssBucketName')
@@ -238,6 +264,102 @@ class MultiModalGuardAsyncResultResponseBodyDataRedactResult(DaraModel):
         if m.get('Status') is not None:
             self.status = m.get('Status')
 
+        if m.get('Video') is not None:
+            temp_model = main_models.MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo()
+            self.video = temp_model.from_map(m.get('Video'))
+
+        return self
+
+class MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo(DaraModel):
+    def __init__(
+        self,
+        fps: int = None,
+    ):
+        # The frames per second (FPS) of the video.
+        self.fps = fps
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.fps is not None:
+            result['Fps'] = self.fps
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Fps') is not None:
+            self.fps = m.get('Fps')
+
+        return self
+
+class MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments(DaraModel):
+    def __init__(
+        self,
+        end_frame: int = None,
+        end_time: float = None,
+        segment_id: str = None,
+        start_frame: int = None,
+        start_time: float = None,
+    ):
+        # The end frame number of the redaction segment.
+        self.end_frame = end_frame
+        # The end time of the redaction segment in seconds.
+        self.end_time = end_time
+        # The ID of the redaction segment.
+        self.segment_id = segment_id
+        # The start frame number of the redaction segment.
+        self.start_frame = start_frame
+        # The start time of the redaction segment in seconds.
+        self.start_time = start_time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.end_frame is not None:
+            result['EndFrame'] = self.end_frame
+
+        if self.end_time is not None:
+            result['EndTime'] = self.end_time
+
+        if self.segment_id is not None:
+            result['SegmentId'] = self.segment_id
+
+        if self.start_frame is not None:
+            result['StartFrame'] = self.start_frame
+
+        if self.start_time is not None:
+            result['StartTime'] = self.start_time
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('EndFrame') is not None:
+            self.end_frame = m.get('EndFrame')
+
+        if m.get('EndTime') is not None:
+            self.end_time = m.get('EndTime')
+
+        if m.get('SegmentId') is not None:
+            self.segment_id = m.get('SegmentId')
+
+        if m.get('StartFrame') is not None:
+            self.start_frame = m.get('StartFrame')
+
+        if m.get('StartTime') is not None:
+            self.start_time = m.get('StartTime')
+
         return self
 
 class MultiModalGuardAsyncResultResponseBodyDataFrameResult(DaraModel):
@@ -251,11 +373,12 @@ class MultiModalGuardAsyncResultResponseBodyDataFrameResult(DaraModel):
         self.frames = frames
         # The number of segments.
         self.slice_num = slice_num
-        # The moderation suggestion. Valid values:
+        # The moderation suggestion.
+        # 
         # - block: Block.
         # - pass: Pass.
-        # - watch: Monitor.
-        # - mask: Redact.
+        # - watch: Watch.
+        # - mask: Mask.
         self.suggestion = suggestion
 
     def validate(self):
@@ -315,13 +438,14 @@ class MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames(DaraModel):
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # The frame offset.
+        # The frame capture position.
         self.offset = offset
-        # The moderation suggestion. Valid values:
+        # The moderation suggestion.
+        # 
         # - block: Block.
         # - pass: Pass.
-        # - watch: Monitor.
-        # - mask: Redact.
+        # - watch: Watch.
+        # - mask: Mask.
         self.suggestion = suggestion
         # The absolute timestamp, in milliseconds.
         self.timestamp = timestamp
@@ -408,17 +532,18 @@ class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail(DaraMode
         self.level = level
         # The detection result.
         self.result = result
-        # The moderation suggestion. Valid values:
+        # The moderation suggestion.
+        # 
         # - block: Block.
         # - pass: Pass.
-        # - watch: Monitor.
-        # - mask: Redact.
+        # - watch: Watch.
+        # - mask: Mask.
         self.suggestion = suggestion
         # The detection type. Valid values:
         # - contentModeration: Content compliance detection.
         # - promptAttack: Prompt attack detection.
         # - sensitiveData: Sensitive content detection.
-        # - modelHallucination: Model hallucination detection.
+        # - modelHallucination: Model hallucination.
         # - maliciousFile: Malicious file detection.
         self.type = type
 
@@ -477,7 +602,7 @@ class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult(Da
         label: str = None,
         level: str = None,
     ):
-        # The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
+        # The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
         self.confidence = confidence
         # The label description.
         self.description = description
@@ -606,11 +731,12 @@ class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetails(DaraMode
         self.end_time = end_time
         # The start time of the segment, in seconds.
         self.start_time = start_time
-        # The moderation suggestion. Valid values:
+        # The moderation suggestion.
+        # 
         # - block: Block.
         # - pass: Pass.
-        # - watch: Monitor.
-        # - mask: Redact.
+        # - watch: Watch.
+        # - mask: Mask.
         self.suggestion = suggestion
         # The transcribed text of the audio segment.
         self.text = text
@@ -691,17 +817,18 @@ class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetail(Da
         self.level = level
         # The list of detection results.
         self.result = result
-        # The moderation suggestion. Valid values:
+        # The moderation suggestion.
+        # 
         # - block: Block.
         # - pass: Pass.
-        # - watch: Monitor.
-        # - mask: Redact.
+        # - watch: Watch.
+        # - mask: Mask.
         self.suggestion = suggestion
         # The detection type. Valid values:
         # - contentModeration: Content compliance detection.
         # - promptAttack: Prompt attack detection.
         # - sensitiveData: Sensitive content detection.
-        # - modelHallucination: Model hallucination detection.
+        # - modelHallucination: Model hallucination.
         # - maliciousFile: Malicious file detection.
         self.type = type
 
@@ -760,7 +887,7 @@ class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailRes
         label: str = None,
         level: str = None,
     ):
-        # The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
+        # The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
         self.confidence = confidence
         # The label description.
         self.description = description
