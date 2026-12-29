@@ -10350,6 +10350,12 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateKeywordLibResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.distance_enabled):
+            query['DistanceEnabled'] = request.distance_enabled
+        if not DaraCore.is_null(request.distance_value):
+            query['DistanceValue'] = request.distance_value
+        if not DaraCore.is_null(request.match_mode):
+            query['MatchMode'] = request.match_mode
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.tenant_code):
@@ -10386,6 +10392,12 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateKeywordLibResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.distance_enabled):
+            query['DistanceEnabled'] = request.distance_enabled
+        if not DaraCore.is_null(request.distance_value):
+            query['DistanceValue'] = request.distance_value
+        if not DaraCore.is_null(request.match_mode):
+            query['MatchMode'] = request.match_mode
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.tenant_code):

@@ -16,7 +16,8 @@ class ListKeywordLibsRequest(DaraModel):
         # The service code. If specified, the PreprocessList for each library under this service dimension is returned.
         self.service_code = service_code
         # The library code.
-        # - desensitize: Desensitization library
+        # 
+        # - desensitize: desensitization keyword library.
         self.tenant_code = tenant_code
 
     def validate(self):

@@ -82,27 +82,36 @@ class ListKeywordLibsResponseBody(DaraModel):
 class ListKeywordLibsResponseBodyData(DaraModel):
     def __init__(
         self,
+        distance_enabled: bool = None,
+        distance_value: int = None,
         gmt_modified: str = None,
         keyword_count: str = None,
         lib_id: str = None,
         lib_name: str = None,
+        match_mode: str = None,
         preprocess_list: List[str] = None,
         service_codes: str = None,
         uid: str = None,
     ):
-        # The modification time.
+        # Specifies whether to enable the distance limit for combined words.
+        self.distance_enabled = distance_enabled
+        # The distance between combined words, which is the maximum number of characters allowed between keywords in a combined word (&). Valid values: 1 to 20000. If the distance limit is enabled but not explicitly set, the default value is 20. If the distance limit is disabled, the value is null.
+        self.distance_value = distance_value
+        # The update time.
         self.gmt_modified = gmt_modified
         # The number of keywords.
         self.keyword_count = keyword_count
-        # The ID of the library.
+        # The library ID.
         self.lib_id = lib_id
-        # The name of the library.
+        # The library name.
         self.lib_name = lib_name
-        # The preprocessing list of the library. If ServiceCode is not specified or not configured, an empty array is returned.
+        # The match mode. A value of sentence indicates an exact match, where a hit occurs only when the text exactly matches the keyword. A value of contain indicates a partial match, where a hit occurs when the text contains the keyword. Default value: contain.
+        self.match_mode = match_mode
+        # The library preprocessing list. If ServiceCode is not specified or not configured, an empty array is returned.
         self.preprocess_list = preprocess_list
         # The associated services.
         self.service_codes = service_codes
-        # The UID.
+        # The Alibaba Cloud account UID.
         self.uid = uid
 
     def validate(self):
@@ -113,6 +122,12 @@ class ListKeywordLibsResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.distance_enabled is not None:
+            result['DistanceEnabled'] = self.distance_enabled
+
+        if self.distance_value is not None:
+            result['DistanceValue'] = self.distance_value
+
         if self.gmt_modified is not None:
             result['GmtModified'] = self.gmt_modified
 
@@ -124,6 +139,9 @@ class ListKeywordLibsResponseBodyData(DaraModel):
 
         if self.lib_name is not None:
             result['LibName'] = self.lib_name
+
+        if self.match_mode is not None:
+            result['MatchMode'] = self.match_mode
 
         if self.preprocess_list is not None:
             result['PreprocessList'] = self.preprocess_list
@@ -138,6 +156,12 @@ class ListKeywordLibsResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('DistanceEnabled') is not None:
+            self.distance_enabled = m.get('DistanceEnabled')
+
+        if m.get('DistanceValue') is not None:
+            self.distance_value = m.get('DistanceValue')
+
         if m.get('GmtModified') is not None:
             self.gmt_modified = m.get('GmtModified')
 
@@ -149,6 +173,9 @@ class ListKeywordLibsResponseBodyData(DaraModel):
 
         if m.get('LibName') is not None:
             self.lib_name = m.get('LibName')
+
+        if m.get('MatchMode') is not None:
+            self.match_mode = m.get('MatchMode')
 
         if m.get('PreprocessList') is not None:
             self.preprocess_list = m.get('PreprocessList')

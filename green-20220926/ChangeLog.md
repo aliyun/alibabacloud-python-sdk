@@ -1,3 +1,15 @@
+2026-12-29 Version: 1.14.2
+- Update API GetKeywordLib: add response parameters Body.Data.DistanceEnabled.
+- Update API GetKeywordLib: add response parameters Body.Data.DistanceValue.
+- Update API GetKeywordLib: add response parameters Body.Data.MatchMode.
+- Update API ListKeywordLibs: add response parameters Body.Data.$.DistanceEnabled.
+- Update API ListKeywordLibs: add response parameters Body.Data.$.DistanceValue.
+- Update API ListKeywordLibs: add response parameters Body.Data.$.MatchMode.
+- Update API UpdateKeywordLib: add request parameters DistanceEnabled.
+- Update API UpdateKeywordLib: add request parameters DistanceValue.
+- Update API UpdateKeywordLib: add request parameters MatchMode.
+
+
 2026-12-26 Version: 1.14.1
 - Update API GetScanResult: add response parameters Body.Data.Items.$.CoverLabels.
 - Update API GetScanResult: add response parameters Body.Data.Items.$.CoverRiskLevel.

@@ -16,11 +16,11 @@ class GetKeywordLibRequest(DaraModel):
         self.lib_id = lib_id
         # The region ID.
         self.region_id = region_id
-        # The service code. This parameter is required when you query the preprocessing configurations (PreprocessList) of the library.
+        # The service code. This parameter is required when querying the preprocessing configurations (PreprocessList) of the library.
         self.service_code = service_code
-        # The code of the keyword library.
+        # The library code.
         # 
-        # - desensitize: Desensitization keyword library.
+        # - desensitize: desensitization library
         self.tenant_code = tenant_code
 
     def validate(self):
