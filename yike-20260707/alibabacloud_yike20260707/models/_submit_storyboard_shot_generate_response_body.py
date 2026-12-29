@@ -69,9 +69,9 @@ class SubmitStoryboardShotGenerateResponseBodyArtifacts(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The asset ID. This is the media asset ID obtained after registration.
+        # The asset ID, which is the media asset ID obtained after registration.
         self.asset_id = asset_id
-        # The asset name. The name must remain consistent for the same asset across calls.
+        # The asset name. The name of the same asset must remain consistent across consecutive calls.
         self.name = name
         # The asset status. Valid values: generating, completed, and failed.
         self.status = status

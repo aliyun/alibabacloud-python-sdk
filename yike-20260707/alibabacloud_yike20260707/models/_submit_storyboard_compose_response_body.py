@@ -69,13 +69,13 @@ class SubmitStoryboardComposeResponseBodyArtifacts(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The asset ID, which is the media asset ID obtained after registration.
+        # The ID of the asset, which is the media asset ID obtained after registration.
         self.asset_id = asset_id
-        # The asset name. The name of the same asset must remain consistent across consecutive calls.
+        # The name of the asset. The name of the same asset must remain consistent across calls.
         self.name = name
-        # The asset status. Valid values: generating, completed, and failed.
+        # The status of the asset. Valid values: generating, completed, and failed.
         self.status = status
-        # The asset type. Valid values: image, audio, video, document, mainBody, and editing.
+        # The Asset Type. Valid values: image, audio, video, document, mainBody, and editing.
         self.type = type
 
     def validate(self):

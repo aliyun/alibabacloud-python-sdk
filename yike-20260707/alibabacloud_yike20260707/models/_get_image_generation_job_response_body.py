@@ -49,6 +49,7 @@ class GetImageGenerationJobResponseBodyImageGenerationJob(DaraModel):
         self,
         aspect_ratio: str = None,
         error_message: str = None,
+        extend_data: str = None,
         input: str = None,
         job_id: str = None,
         job_parameters: str = None,
@@ -63,13 +64,15 @@ class GetImageGenerationJobResponseBodyImageGenerationJob(DaraModel):
     ):
         # The aspect ratio of the video.
         self.aspect_ratio = aspect_ratio
-        # The error message. The value is a string. This field is returned when the job status is Failed.
+        # The error message. The value is a string and is returned when the job status is Failed.
         self.error_message = error_message
+        # The extended response fields.
+        self.extend_data = extend_data
         # The job input.
         self.input = input
         # The job ID.
         self.job_id = job_id
-        # The job feature configurations. No configuration is required at this time.
+        # The job feature configurations. No configuration is required.
         self.job_parameters = job_parameters
         # The job type.
         self.job_type = job_type
@@ -88,8 +91,8 @@ class GetImageGenerationJobResponseBodyImageGenerationJob(DaraModel):
         self.scene = scene
         # The job status. Valid values:
         # - Created: The job is created.
-        # - Queuing: The job is queuing.
-        # - Executing: The job is executing.
+        # - Queuing: The job is queued.
+        # - Executing: The job is being executed.
         # - Finished: The job succeeded.
         # - Failed: The job failed.
         self.status = status
@@ -109,6 +112,9 @@ class GetImageGenerationJobResponseBodyImageGenerationJob(DaraModel):
 
         if self.error_message is not None:
             result['ErrorMessage'] = self.error_message
+
+        if self.extend_data is not None:
+            result['ExtendData'] = self.extend_data
 
         if self.input is not None:
             result['Input'] = self.input
@@ -152,6 +158,9 @@ class GetImageGenerationJobResponseBodyImageGenerationJob(DaraModel):
 
         if m.get('ErrorMessage') is not None:
             self.error_message = m.get('ErrorMessage')
+
+        if m.get('ExtendData') is not None:
+            self.extend_data = m.get('ExtendData')
 
         if m.get('Input') is not None:
             self.input = m.get('Input')

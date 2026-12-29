@@ -14,7 +14,7 @@ class SubmitStoryboardMaterialGenerateResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The list of assets.
+        # The list of artifacts.
         self.artifacts = artifacts
         # The job ID.
         self.job_id = job_id
@@ -69,13 +69,13 @@ class SubmitStoryboardMaterialGenerateResponseBodyArtifacts(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The asset ID, which is the media asset ID obtained after registration.
+        # The artifact ID, which is the media asset ID obtained after registration.
         self.asset_id = asset_id
-        # The asset name. The name of the same asset must remain consistent across calls.
+        # The artifact name. The name of the same artifact must remain consistent across consecutive calls.
         self.name = name
-        # The asset status. Valid values: generating, completed, and failed.
+        # The artifact status. Valid values: generating, completed, failed.
         self.status = status
-        # The asset type. Valid values: image, audio, video, document, mainBody, and editing.
+        # The asset type. Valid values: image, audio, video, document, mainBody, editing.
         self.type = type
 
     def validate(self):

@@ -21,45 +21,51 @@ class SubmitVideoGenerationJobRequest(DaraModel):
         scene: str = None,
         user_data: str = None,
     ):
-        # The aspect ratio. Valid values: 16:9 (default), 9:16, 4:3, 3:4, 1:1, 21:9, and adaptive. For Wonder-Select-*, adaptive is available only for video_edit and video_extend.
+        # The aspect ratio. Valid values: 16:9 (default), 9:16, 4:3, 3:4, 1:1, 21:9, and adaptive.
+        # - Wonder-Select-*: adaptive is available only for video_edit and video_extend.
+        # - kling-4.5-preview: This parameter can be set only for text-to-video tasks.
         self.aspect_ratio = aspect_ratio
-        # The idempotency parameter. A unique, case-sensitive, 32-character random string. This parameter ensures that the request is completed only once, preventing duplicate operations caused by multiple retries.
+        # The idempotency parameter. A unique, case-sensitive, 32-character random string. This parameter ensures that the request is completed only once and prevents duplicate operations caused by multiple retries.
         self.client_token = client_token
-        # The output duration. Valid values: 4 to 15 seconds. Default value: 5s.
-        # - For the video_edit type, only -1 (adaptive) can be specified.
-        # - For Wonder-Ultra-* models, the supported duration is 4 to 30 seconds.
-        # - For Wonder-Select-* models, the supported duration is 2 to 45 seconds.
+        # The output duration. Valid values: 4 to 15 seconds. Default value: 5 seconds.
+        # - video_edit: Only -1 (adaptive) can be specified.
+        # - Wonder-Ultra-*: Supports 4 to 30 seconds.
+        # - Wonder-Select-*: Supports 2 to 45 seconds.
+        # - kling-4.5-preview: Supports 3 to 45 seconds.
         self.duration = duration
         # The task input. Required. A JSON string that contains the following fields:
-        # - Prompt: String. Required. The prompt. For the Wonder-Select series, this field is required only for text-to-video and is optional for other job types.
+        # - Prompt: String. Required. The prompt.
+        #   - For the Wonder-Select series, this field is required only for text-to-video tasks and optional for other tasks.
+        #   - For kling-4.5-preview, this field is required only for text-to-video tasks and optional for other tasks.
         # - Medias: The media list.
         #   - When JobType is set to image_to_video, this field is required and only one media file is needed.
         #   - When JobType is set to first_last_frame, this field is required and exactly two media files are needed.
         #   - When JobType is set to last_frame, this field is required and only one media file is needed.
-        #   - When JobType is set to reference_to_video, this field is required. The maximum number of media files is 9 (up to 15 for Wonder-Pro and Wonder-Standard, up to 50 for Wonder-Ultra, up to 20 for Wonder-Ultra-Flash, and at least 1 for Wonder-Select-* with up to 50 images, 10 videos, and 10 audio files. The duration of a single video must be between 2 and 45 seconds).
-        # > The Media structure contains the following fields: Type, the media type. String. Valid values: `image`, `video`, and `audio`. URL, the media download URL. String. MediaId, the media asset ID. String.
+        #   - When JobType is set to reference_to_video, this field is required. A maximum of 9 media files are supported. For Wonder-Pro and Wonder-Standard, a maximum of 15 files are supported. For Wonder-Ultra, a maximum of 50 files are supported. For Wonder-Ultra-Flash, a maximum of 20 files are supported. For Wonder-Select-*, at least 1 file is required, with a maximum of 50 images, 10 videos, and 10 audio files. The duration of a single video must be between 2 and 45 seconds.
+        # > The Media structure contains the following fields: Type, the media type, String. Valid values: image, video, and audio. URL, the media download URL, String. MediaId, the media asset ID, String.
         # >
         self.input = input
-        # The job feature parameters. A JSON string that contains the following fields:
-        # - EnableAudio: Boolean. Optional. Specifies whether to output audio. Valid values: true (yes) and false (no).
-        # - Watermark: Boolean. Optional. Specifies whether to include a watermark. Valid values: true (includes an "AI-generated" watermark in the bottom right corner of the video) and false (no watermark).
-        # - OutputFormat: String. Optional. Valid values: mov and mp4. Valid only for Wonder-Ultra-* and Wonder-Select-*.
-        # - ReturnLastFrame: Boolean. Optional. Specifies whether to return the last frame. Valid values: true (yes) and false (no). Valid only for the Wonder series.
+        # The task feature parameters. A JSON string that contains the following fields:
+        # - EnableAudio: Bool. Optional. Specifies whether to output audio. Valid values: true and false.
+        #   - kling-4.5-preview does not support the EnableAudio parameter.
+        # - Watermark: Bool. Optional. Specifies whether to include a watermark. Valid values: true (the generated video contains an "AI-generated" watermark in the lower-right corner) and false (the generated video does not contain a watermark).
+        # - OutputFormat: String. Optional. The output format. Valid values: mov and mp4. Valid only for Wonder-Ultra-* and Wonder-Select-*.
+        # - ReturnLastFrame: Bool. Optional. Specifies whether to return the last frame. Valid values: true and false. Valid only for the Wonder series.
         self.job_parameters = job_parameters
-        # The job type. Required. Valid values:
-        # - text_to_video: text-to-video
-        # - image_to_video: image-to-video
-        # - first_last_frame: first and last frame-to-video
-        # - reference_to_video: reference-to-video
-        # - video_extend: video extension (valid only for Wonder-Ultra-* and Wonder-Select-*)
-        # - video_edit: video editing (valid only for Wonder-Ultra-* and Wonder-Select-*)
-        # - last_frame: last frame-to-video (valid only for Wonder-Select-*)
-        # - auto: all-purpose reference model (valid only for Wonder-Select-*)
+        # The task type. Required. Valid values:
+        # - text_to_video: Text-to-video.
+        # - image_to_video: Image-to-video.
+        # - first_last_frame: First and last frame-to-video.
+        # - reference_to_video: Reference-to-video.
+        # - video_extend: Video extension. Valid only for Wonder-Ultra-* and Wonder-Select-*.
+        # - video_edit: Video editing. Valid only for Wonder-Ultra-* and Wonder-Select-*.
+        # - last_frame: Last frame-to-video. Valid only for Wonder-Select-*.
+        # - auto: All-purpose reference model. Valid only for Wonder-Select-*.
+        # - draft_to_master: Draft-to-master. The Model parameter is not required.
         self.job_type = job_type
         # The media processing configuration. A JSON string that contains the following fields:
-        # - EnableSubtitleRemoval: Boolean. Specifies whether to remove subtitles. Valid values: true (yes) and false (no, default).
+        # - EnableSubtitleRemoval: Bool. Specifies whether to remove subtitles. Valid values: true and false (default).
         # - EnableAudioRemoval: Array. Specifies whether to remove unexpected audio effects. Valid values: empty or `[]` (no processing), `["bgm"]` (remove background music), and `["sfx"]` (remove sound effects).
-        # - EnableVideoEnhanced: Boolean. Specifies whether to enable image enhancement. Valid values: true (yes) and false (no, default). Valid only for Wonder-Select-*.
         self.media_processing = media_processing
         # The model name. Required. Valid values:
         # - Wonder-Ultra
@@ -68,19 +74,22 @@ class SubmitVideoGenerationJobRequest(DaraModel):
         # - Wonder-Standard
         # - Wonder-Select-Standard
         # - Wonder-Select-Prime
+        # - kling-4.5-preview
         self.model = model
         # The number of outputs. Valid values: 1 to 4. Default value: 1.
         self.n = n
-        # The output configuration JSON string. OssUri is the optional customer OSS output directory. If not specified, a signed URL for the service-generated artifact is returned.
+        # The output configuration JSON string. OssUri is the optional Object Storage Service (OSS) output directory of the customer. If this parameter is not specified, a signed URL for the service-generated artifact is returned.
         self.output = output
         # The resolution. Valid values:
         # - 1080P
         # - 720P (default)
         # - 480P
+        # 
+        # **Note:** kling-4.5-preview supports only 480P and 1080P. The default value is 1080P.
         self.resolution = resolution
-        # The scene type. Enumerated type. Currently, only `general` is supported.
+        # The scene type. Valid values: general.
         self.scene = scene
-        # The user-defined parameters. A JSON string that is returned as-is in the callback result. The system reserved field NotifyAddress specifies the callback URL. The system calls back this URL after the task is completed.
+        # The custom user parameters. A JSON string. The callback result returns this parameter as is. The system reserves the NotifyAddress field, which is the callback URL. A callback is triggered after the task is completed.
         self.user_data = user_data
 
     def validate(self):

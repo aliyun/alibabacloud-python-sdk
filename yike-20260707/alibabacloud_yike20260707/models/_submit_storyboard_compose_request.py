@@ -13,7 +13,7 @@ class SubmitStoryboardComposeRequest(DaraModel):
         # The composition parameters in JSON string format. This parameter is optional. Fields:
         # - subtitleParams (Object): The subtitle parameter object, which is passed through to the engine as-is.
         # - bgmUrl (String): The URL of the background music. The URL must start with http:// or https:// and be no more than 2,048 characters in length. Otherwise, the request is rejected.
-        # - shotIds (Array): The array of shot IDs that participate in the composition and their sequence. By default, all completed shots are used. If this field is specified, each item must be a completed shot that has the status of completed and video artifacts generated. Otherwise, the request is rejected.
+        # - shotIds (Array): The array of shot IDs to include in the composition and their order. By default, all completed shots are used. If specified, each item must be a completed shot that has the completed status and generated video artifacts. Otherwise, the request is rejected.
         self.compose_params = compose_params
         # The storyboard ID.
         self.storyboard_id = storyboard_id

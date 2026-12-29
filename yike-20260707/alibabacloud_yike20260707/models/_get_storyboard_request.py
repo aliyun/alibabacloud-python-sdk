@@ -9,7 +9,7 @@ class GetStoryboardRequest(DaraModel):
         self,
         storyboard_id: str = None,
     ):
-        # The ID of the storyboard. This ID is returned by the CreateStoryboard operation and serves as the unique identifier for the storyboard.
+        # The ID of the storyboard. This ID is returned by CreateStoryboard and serves as the unique identifier for the storyboard.
         self.storyboard_id = storyboard_id
 
     def validate(self):

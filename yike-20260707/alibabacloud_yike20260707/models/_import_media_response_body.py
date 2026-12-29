@@ -10,7 +10,7 @@ class ImportMediaResponseBody(DaraModel):
         media_id: str = None,
         request_id: str = None,
     ):
-        # The ICE media asset ID.
+        # The ID of the ICE media asset.
         self.media_id = media_id
         # The request ID.
         self.request_id = request_id

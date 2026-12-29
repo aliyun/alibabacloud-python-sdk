@@ -1,3 +1,26 @@
+2026-12-29 Version: 3.3.0
+- Support API GetMontageJob.
+- Support API SubmitMontageJob.
+- Update API BatchGetMedias: add request parameters IsPublicAsset.
+- Update API BatchGetMedias: add request parameters ProjectId.
+- Update API BatchGetMedias: add request parameters ReferenceIds.
+- Update API BatchGetMedias: add response parameters Body.MediaInfos.$.MediaBasicInfo.ReferenceId.
+- Update API CreateUploadMedia: add request parameters BizConfig.
+- Update API GetAIAppJob: add response parameters Body.AIAppJob.ExecutionScope.
+- Update API GetAIAppJob: add response parameters Body.AIAppJob.NodeRuns.
+- Update API GetAIAppJob: add response parameters Body.AIAppJob.RunId.
+- Update API GetImageGenerationJob: add response parameters Body.ImageGenerationJob.ExtendData.
+- Update API GetMedia: add request parameters IsPublicAsset.
+- Update API GetMedia: add request parameters ProjectId.
+- Update API GetMedia: add request parameters ReferenceId.
+- Update API GetMedia: add response parameters Body.MediaInfo.MediaBasicInfo.ReferenceId.
+- Update API GetVideoGenerationJob: add response parameters Body.VideoGenerationJob.ExtendData.
+- Update API ImportMedia: add request parameters ReferenceId.
+- Update API SearchMedia: add request parameters IsPublicAsset.
+- Update API SubmitAIAppJob: add response parameters Body.HistoryPending.
+- Update API SubmitAIAppJob: add response parameters Body.RunId.
+
+
 2026-12-16 Version: 3.2.0
 - Support API GetStoryboard.
 - Support API SubmitStoryboardCompose.

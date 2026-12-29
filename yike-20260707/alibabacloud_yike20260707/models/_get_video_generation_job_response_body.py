@@ -13,7 +13,7 @@ class GetVideoGenerationJobResponseBody(DaraModel):
     ):
         # Id of the request
         self.request_id = request_id
-        # The video generation task.
+        # The video generation job.
         self.video_generation_job = video_generation_job
 
     def validate(self):
@@ -50,6 +50,7 @@ class GetVideoGenerationJobResponseBodyVideoGenerationJob(DaraModel):
         aspect_ratio: str = None,
         duration: str = None,
         error_message: str = None,
+        extend_data: str = None,
         input: str = None,
         job_id: str = None,
         job_parameters: str = None,
@@ -64,15 +65,17 @@ class GetVideoGenerationJobResponseBodyVideoGenerationJob(DaraModel):
     ):
         # The aspect ratio.
         self.aspect_ratio = aspect_ratio
-        # The video duration. Unit: seconds.
+        # The video duration, in seconds.
         self.duration = duration
-        # The error message. The value is a string and is returned when the task status is Failed.
+        # The error message. This field is of the String type and is returned when the job status is Failed.
         self.error_message = error_message
-        # The task input.
+        # The extended response fields.
+        self.extend_data = extend_data
+        # The job input.
         self.input = input
         # The job ID.
         self.job_id = job_id
-        # The task feature configuration. Currently, no configuration is required.
+        # The job feature configuration. No configuration is required at this time.
         self.job_parameters = job_parameters
         # The job type.
         self.job_type = job_type
@@ -80,8 +83,9 @@ class GetVideoGenerationJobResponseBodyVideoGenerationJob(DaraModel):
         self.model = model
         # The number of generated videos.
         self.n = n
-        # The generation result. The value is a JSON string that contains the following fields:
-        # Medias: the list of media information (Media objects). The Media object includes the following fields:
+        # The generation result in JSON string format. It contains the following fields:
+        # 
+        # Medias: the list of media information (Media objects). The fields of a Media object include:
         # MediaId: String. The media asset ID.
         # OutputUrl: String. The media URL, including the authentication string.
         self.output = output
@@ -89,14 +93,14 @@ class GetVideoGenerationJobResponseBodyVideoGenerationJob(DaraModel):
         self.resolution = resolution
         # The scene type. Currently, only general is supported.
         self.scene = scene
-        # The task status. Valid values:
-        # - Created: The task is created.
-        # - Queuing: The task is queuing.
-        # - Executing: The task is executing.
-        # - Finished: The task ran successfully.
-        # - Failed: The task failed.
+        # The job status. Valid values:
+        # - Created: The job is created.
+        # - Queuing: The job is in the queue.
+        # - Executing: The job is being executed.
+        # - Finished: The job succeeded.
+        # - Failed: The job failed.
         self.status = status
-        # The user business information.
+        # The user business data.
         self.user_data = user_data
 
     def validate(self):
@@ -115,6 +119,9 @@ class GetVideoGenerationJobResponseBodyVideoGenerationJob(DaraModel):
 
         if self.error_message is not None:
             result['ErrorMessage'] = self.error_message
+
+        if self.extend_data is not None:
+            result['ExtendData'] = self.extend_data
 
         if self.input is not None:
             result['Input'] = self.input
@@ -161,6 +168,9 @@ class GetVideoGenerationJobResponseBodyVideoGenerationJob(DaraModel):
 
         if m.get('ErrorMessage') is not None:
             self.error_message = m.get('ErrorMessage')
+
+        if m.get('ExtendData') is not None:
+            self.extend_data = m.get('ExtendData')
 
         if m.get('Input') is not None:
             self.input = m.get('Input')

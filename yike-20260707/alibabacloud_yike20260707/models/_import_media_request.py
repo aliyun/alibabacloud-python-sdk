@@ -19,6 +19,7 @@ class ImportMediaRequest(DaraModel):
         media_type: str = None,
         overwrite: bool = None,
         project_id: str = None,
+        reference_id: str = None,
         register_config: str = None,
         title: str = None,
         user_data: str = None,
@@ -36,7 +37,7 @@ class ImportMediaRequest(DaraModel):
         self.dynamic_meta_data = dynamic_meta_data
         # The entity ID.
         self.entity_id = entity_id
-        # The source of the media asset. Set this parameter to url.
+        # The source of the media asset. Set the value to url.
         self.import_source = import_source
         # The URL of the media asset.
         self.input_url = input_url
@@ -48,6 +49,8 @@ class ImportMediaRequest(DaraModel):
         self.overwrite = overwrite
         # The project ID.
         self.project_id = project_id
+        # The user-defined unique identifier.
+        self.reference_id = reference_id
         # The configuration for registering the media asset.
         self.register_config = register_config
         # The title.
@@ -101,6 +104,9 @@ class ImportMediaRequest(DaraModel):
         if self.project_id is not None:
             result['ProjectId'] = self.project_id
 
+        if self.reference_id is not None:
+            result['ReferenceId'] = self.reference_id
+
         if self.register_config is not None:
             result['RegisterConfig'] = self.register_config
 
@@ -152,6 +158,9 @@ class ImportMediaRequest(DaraModel):
 
         if m.get('ProjectId') is not None:
             self.project_id = m.get('ProjectId')
+
+        if m.get('ReferenceId') is not None:
+            self.reference_id = m.get('ReferenceId')
 
         if m.get('RegisterConfig') is not None:
             self.register_config = m.get('RegisterConfig')

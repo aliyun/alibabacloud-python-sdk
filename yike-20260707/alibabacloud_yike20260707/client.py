@@ -129,8 +129,14 @@ class Client(OpenApiClient):
             query['AuthTimeout'] = request.auth_timeout
         if not DaraCore.is_null(request.biz_config):
             query['BizConfig'] = request.biz_config
+        if not DaraCore.is_null(request.is_public_asset):
+            query['IsPublicAsset'] = request.is_public_asset
         if not DaraCore.is_null(request.media_ids):
             query['MediaIds'] = request.media_ids
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.reference_ids):
+            query['ReferenceIds'] = request.reference_ids
         if not DaraCore.is_null(request.return_dynamic_meta):
             query['ReturnDynamicMeta'] = request.return_dynamic_meta
         req = open_api_util_models.OpenApiRequest(
@@ -163,8 +169,14 @@ class Client(OpenApiClient):
             query['AuthTimeout'] = request.auth_timeout
         if not DaraCore.is_null(request.biz_config):
             query['BizConfig'] = request.biz_config
+        if not DaraCore.is_null(request.is_public_asset):
+            query['IsPublicAsset'] = request.is_public_asset
         if not DaraCore.is_null(request.media_ids):
             query['MediaIds'] = request.media_ids
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.reference_ids):
+            query['ReferenceIds'] = request.reference_ids
         if not DaraCore.is_null(request.return_dynamic_meta):
             query['ReturnDynamicMeta'] = request.return_dynamic_meta
         req = open_api_util_models.OpenApiRequest(
@@ -777,6 +789,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateUploadMediaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.biz_config):
+            query['BizConfig'] = request.biz_config
         if not DaraCore.is_null(request.credential_type):
             query['CredentialType'] = request.credential_type
         if not DaraCore.is_null(request.entity_id):
@@ -821,6 +835,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateUploadMediaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.biz_config):
+            query['BizConfig'] = request.biz_config
         if not DaraCore.is_null(request.credential_type):
             query['CredentialType'] = request.credential_type
         if not DaraCore.is_null(request.entity_id):
@@ -1703,8 +1719,14 @@ class Client(OpenApiClient):
             query['BizConfig'] = request.biz_config
         if not DaraCore.is_null(request.input_url):
             query['InputURL'] = request.input_url
+        if not DaraCore.is_null(request.is_public_asset):
+            query['IsPublicAsset'] = request.is_public_asset
         if not DaraCore.is_null(request.media_id):
             query['MediaId'] = request.media_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.reference_id):
+            query['ReferenceId'] = request.reference_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -1737,8 +1759,14 @@ class Client(OpenApiClient):
             query['BizConfig'] = request.biz_config
         if not DaraCore.is_null(request.input_url):
             query['InputURL'] = request.input_url
+        if not DaraCore.is_null(request.is_public_asset):
+            query['IsPublicAsset'] = request.is_public_asset
         if not DaraCore.is_null(request.media_id):
             query['MediaId'] = request.media_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.reference_id):
+            query['ReferenceId'] = request.reference_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -1841,6 +1869,76 @@ class Client(OpenApiClient):
     ) -> main_models.GetMediaComprehensionJobResponse:
         runtime = RuntimeOptions()
         return await self.get_media_comprehension_job_with_options_async(request, runtime)
+
+    def get_montage_job_with_options(
+        self,
+        request: main_models.GetMontageJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMontageJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMontageJob',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMontageJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_montage_job_with_options_async(
+        self,
+        request: main_models.GetMontageJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMontageJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMontageJob',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMontageJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_montage_job(
+        self,
+        request: main_models.GetMontageJobRequest,
+    ) -> main_models.GetMontageJobResponse:
+        runtime = RuntimeOptions()
+        return self.get_montage_job_with_options(request, runtime)
+
+    async def get_montage_job_async(
+        self,
+        request: main_models.GetMontageJobRequest,
+    ) -> main_models.GetMontageJobResponse:
+        runtime = RuntimeOptions()
+        return await self.get_montage_job_with_options_async(request, runtime)
 
     def get_project_with_options(
         self,
@@ -2707,6 +2805,8 @@ class Client(OpenApiClient):
             query['Overwrite'] = request.overwrite
         if not DaraCore.is_null(request.project_id):
             query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.reference_id):
+            query['ReferenceId'] = request.reference_id
         if not DaraCore.is_null(request.register_config):
             query['RegisterConfig'] = request.register_config
         if not DaraCore.is_null(request.title):
@@ -2765,6 +2865,8 @@ class Client(OpenApiClient):
             query['Overwrite'] = request.overwrite
         if not DaraCore.is_null(request.project_id):
             query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.reference_id):
+            query['ReferenceId'] = request.reference_id
         if not DaraCore.is_null(request.register_config):
             query['RegisterConfig'] = request.register_config
         if not DaraCore.is_null(request.title):
@@ -3289,6 +3391,8 @@ class Client(OpenApiClient):
             query['BizConfig'] = request.biz_config
         if not DaraCore.is_null(request.category_id):
             query['CategoryId'] = request.category_id
+        if not DaraCore.is_null(request.is_public_asset):
+            query['IsPublicAsset'] = request.is_public_asset
         if not DaraCore.is_null(request.match):
             query['Match'] = request.match
         if not DaraCore.is_null(request.page_no):
@@ -3331,6 +3435,8 @@ class Client(OpenApiClient):
             query['BizConfig'] = request.biz_config
         if not DaraCore.is_null(request.category_id):
             query['CategoryId'] = request.category_id
+        if not DaraCore.is_null(request.is_public_asset):
+            query['IsPublicAsset'] = request.is_public_asset
         if not DaraCore.is_null(request.match):
             query['Match'] = request.match
         if not DaraCore.is_null(request.page_no):
@@ -3743,6 +3849,84 @@ class Client(OpenApiClient):
     ) -> main_models.SubmitMediaComprehensionJobResponse:
         runtime = RuntimeOptions()
         return await self.submit_media_comprehension_job_with_options_async(request, runtime)
+
+    def submit_montage_job_with_options(
+        self,
+        request: main_models.SubmitMontageJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitMontageJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.config):
+            query['Config'] = request.config
+        if not DaraCore.is_null(request.input):
+            query['Input'] = request.input
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitMontageJob',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitMontageJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_montage_job_with_options_async(
+        self,
+        request: main_models.SubmitMontageJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitMontageJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.config):
+            query['Config'] = request.config
+        if not DaraCore.is_null(request.input):
+            query['Input'] = request.input
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitMontageJob',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitMontageJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_montage_job(
+        self,
+        request: main_models.SubmitMontageJobRequest,
+    ) -> main_models.SubmitMontageJobResponse:
+        runtime = RuntimeOptions()
+        return self.submit_montage_job_with_options(request, runtime)
+
+    async def submit_montage_job_async(
+        self,
+        request: main_models.SubmitMontageJobRequest,
+    ) -> main_models.SubmitMontageJobResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_montage_job_with_options_async(request, runtime)
 
     def submit_storyboard_compose_with_options(
         self,

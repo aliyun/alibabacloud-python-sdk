@@ -13,7 +13,7 @@ class SubmitStoryboardMaterialGenerateRequest(DaraModel):
     ):
         # The generation type.
         self.generate_type = generate_type
-        # The list of target material IDs in the form of a JSON array string. All specified IDs must exist in the materials[] array of the storyboard. Only materials whose sourceType is ai_generated and that have a description or prompt can be submitted. Materials of the asset type are rejected. The operation is idempotent per object: materials that are already being generated are not resubmitted.
+        # The list of target material IDs as a JSON array string. All IDs must exist in the materials[] array of the storyboard. Only materials with sourceType set to ai_generated and containing a description or prompt can be submitted. Materials of the asset type are rejected. The operation is idempotent for each object: materials that are already being generated are not submitted again.
         self.material_ids = material_ids
         # The storyboard ID.
         self.storyboard_id = storyboard_id

@@ -71,6 +71,9 @@ from ._get_media_response import GetMediaResponse
 from ._get_media_comprehension_job_request import GetMediaComprehensionJobRequest
 from ._get_media_comprehension_job_response_body import GetMediaComprehensionJobResponseBody
 from ._get_media_comprehension_job_response import GetMediaComprehensionJobResponse
+from ._get_montage_job_request import GetMontageJobRequest
+from ._get_montage_job_response_body import GetMontageJobResponseBody
+from ._get_montage_job_response import GetMontageJobResponse
 from ._get_project_request import GetProjectRequest
 from ._get_project_response_body import GetProjectResponseBody
 from ._get_project_response import GetProjectResponse
@@ -143,6 +146,9 @@ from ._submit_image_generation_job_response import SubmitImageGenerationJobRespo
 from ._submit_media_comprehension_job_request import SubmitMediaComprehensionJobRequest
 from ._submit_media_comprehension_job_response_body import SubmitMediaComprehensionJobResponseBody
 from ._submit_media_comprehension_job_response import SubmitMediaComprehensionJobResponse
+from ._submit_montage_job_request import SubmitMontageJobRequest
+from ._submit_montage_job_response_body import SubmitMontageJobResponseBody
+from ._submit_montage_job_response import SubmitMontageJobResponse
 from ._submit_storyboard_compose_request import SubmitStoryboardComposeRequest
 from ._submit_storyboard_compose_response_body import SubmitStoryboardComposeResponseBody
 from ._submit_storyboard_compose_response import SubmitStoryboardComposeResponse
@@ -211,6 +217,8 @@ from ._batch_get_video_character_replace_jobs_response_body import BatchGetVideo
 from ._create_asset_category_response_body import CreateAssetCategoryResponseBodyCategory
 from ._create_oss_upload_response_body import CreateOssUploadResponseBodyUploadCredentials
 from ._create_upload_media_response_body import CreateUploadMediaResponseBodyUploadCredentials
+from ._get_aiapp_job_response_body import GetAIAppJobResponseBodyAIAppJobNodeRunsArtifacts
+from ._get_aiapp_job_response_body import GetAIAppJobResponseBodyAIAppJobNodeRuns
 from ._get_aiapp_job_response_body import GetAIAppJobResponseBodyAIAppJob
 from ._get_aiapp_job_response_body import GetAIAppJobResponseBodyArtifacts
 from ._get_agent_job_response_body import GetAgentJobResponseBodyJob
@@ -229,6 +237,7 @@ from ._get_media_response_body import GetMediaResponseBodyMediaInfoMediaDynamicI
 from ._get_media_response_body import GetMediaResponseBodyMediaInfo
 from ._get_media_comprehension_job_response_body import GetMediaComprehensionJobResponseBodyJob
 from ._get_media_comprehension_job_response_body import GetMediaComprehensionJobResponseBodyMediaComprehensionJob
+from ._get_montage_job_response_body import GetMontageJobResponseBodyMontageJob
 from ._get_project_response_body import GetProjectResponseBodyProject
 from ._get_storyboard_task_status_response_body import GetStoryboardTaskStatusResponseBodyArtifacts
 from ._get_storyboard_task_status_response_body import GetStoryboardTaskStatusResponseBodyTasks
@@ -336,6 +345,9 @@ __all__ = [
     GetMediaComprehensionJobRequest,
     GetMediaComprehensionJobResponseBody,
     GetMediaComprehensionJobResponse,
+    GetMontageJobRequest,
+    GetMontageJobResponseBody,
+    GetMontageJobResponse,
     GetProjectRequest,
     GetProjectResponseBody,
     GetProjectResponse,
@@ -408,6 +420,9 @@ __all__ = [
     SubmitMediaComprehensionJobRequest,
     SubmitMediaComprehensionJobResponseBody,
     SubmitMediaComprehensionJobResponse,
+    SubmitMontageJobRequest,
+    SubmitMontageJobResponseBody,
+    SubmitMontageJobResponse,
     SubmitStoryboardComposeRequest,
     SubmitStoryboardComposeResponseBody,
     SubmitStoryboardComposeResponse,
@@ -476,6 +491,8 @@ __all__ = [
     CreateAssetCategoryResponseBodyCategory,
     CreateOssUploadResponseBodyUploadCredentials,
     CreateUploadMediaResponseBodyUploadCredentials,
+    GetAIAppJobResponseBodyAIAppJobNodeRunsArtifacts,
+    GetAIAppJobResponseBodyAIAppJobNodeRuns,
     GetAIAppJobResponseBodyAIAppJob,
     GetAIAppJobResponseBodyArtifacts,
     GetAgentJobResponseBodyJob,
@@ -494,6 +511,7 @@ __all__ = [
     GetMediaResponseBodyMediaInfo,
     GetMediaComprehensionJobResponseBodyJob,
     GetMediaComprehensionJobResponseBodyMediaComprehensionJob,
+    GetMontageJobResponseBodyMontageJob,
     GetProjectResponseBodyProject,
     GetStoryboardTaskStatusResponseBodyArtifacts,
     GetStoryboardTaskStatusResponseBodyTasks,

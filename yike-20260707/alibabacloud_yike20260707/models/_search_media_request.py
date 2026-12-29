@@ -9,6 +9,7 @@ class SearchMediaRequest(DaraModel):
         self,
         biz_config: str = None,
         category_id: int = None,
+        is_public_asset: bool = None,
         match: str = None,
         page_no: int = None,
         page_size: int = None,
@@ -23,6 +24,8 @@ class SearchMediaRequest(DaraModel):
         # - When you create a category by calling the CreateAssetCategory operation, the category ID is the value of the CategoryId response parameter.
         # - When you query categories by calling the ListAssetCategories operation, the category ID is the value of the CategoryId parameter in the corresponding returned entry.
         self.category_id = category_id
+        # Specifies whether to query public media assets.
+        self.is_public_asset = is_public_asset
         # The filter conditions. For syntax rules, see [Media asset search protocol](https://www.alibabacloud.com/help/en/ims/developer-reference/media-asset-search-filter-description).
         self.match = match
         # The page number. Default value: 1.
@@ -49,6 +52,9 @@ class SearchMediaRequest(DaraModel):
 
         if self.category_id is not None:
             result['CategoryId'] = self.category_id
+
+        if self.is_public_asset is not None:
+            result['IsPublicAsset'] = self.is_public_asset
 
         if self.match is not None:
             result['Match'] = self.match
@@ -77,6 +83,9 @@ class SearchMediaRequest(DaraModel):
 
         if m.get('CategoryId') is not None:
             self.category_id = m.get('CategoryId')
+
+        if m.get('IsPublicAsset') is not None:
+            self.is_public_asset = m.get('IsPublicAsset')
 
         if m.get('Match') is not None:
             self.match = m.get('Match')

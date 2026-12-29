@@ -165,7 +165,7 @@ class GetMediaResponseBodyMediaInfoMediaDynamicInfoDynamicMetaData(DaraModel):
         self.data = data
         # The entity ID.
         self.entity_id = entity_id
-        # The type. This parameter is currently unavailable.
+        # The type. This field is currently unused.
         self.type = type
 
     def validate(self):
@@ -215,6 +215,7 @@ class GetMediaResponseBodyMediaInfoMediaBasicInfo(DaraModel):
         media_tags: str = None,
         media_type: str = None,
         modified_time: str = None,
+        reference_id: str = None,
         snapshots: str = None,
         source: str = None,
         sprite_images: str = None,
@@ -229,24 +230,26 @@ class GetMediaResponseBodyMediaInfoMediaBasicInfo(DaraModel):
         self.category_id = category_id
         # The category name.
         self.category_name = category_name
-        # The cover URL. This is a URL with an authenticated access address.
+        # The cover URL, which includes the authentication access address.
         self.cover_url = cover_url
         # The time when the media asset was created.
         self.create_time = create_time
-        # The description. This corresponds to the request parameter value of the media asset registration API.
+        # The description, which is the request parameter value for registering a media asset.
         self.description = description
         # The entity ID.
         self.entity_id = entity_id
-        # The publicly accessible HTTP URL, which is the request parameter value for the media asset registration API.
+        # The publicly accessible HTTP URL, which is the request parameter value for registering a media asset.
         self.input_url = input_url
         # The media asset ID.
         self.media_id = media_id
-        # The tags. Separate multiple tags with commas. This corresponds to the request parameter value of the media asset registration API.
+        # The tags, separated by commas. This is the request parameter value for registering a media asset.
         self.media_tags = media_tags
-        # The media type of the media asset. Valid values: image, audio, and video.
+        # The media type of the media asset, such as image, audio, or video.
         self.media_type = media_type
-        # The time when the media asset was modified.
+        # The time when the media asset was last modified.
         self.modified_time = modified_time
+        # The custom unique identifier.
+        self.reference_id = reference_id
         # The snapshots.
         self.snapshots = snapshots
         # The source. This parameter is currently unavailable.
@@ -255,11 +258,11 @@ class GetMediaResponseBodyMediaInfoMediaBasicInfo(DaraModel):
         self.sprite_images = sprite_images
         # The resource status.
         self.status = status
-        # The title. This corresponds to the request parameter value of the media asset registration API.
+        # The title, which is the request parameter value for registering a media asset.
         self.title = title
         # The upload source of the media asset.
         self.upload_source = upload_source
-        # The custom user data. This corresponds to the request parameter value of the media asset registration API.
+        # The custom user data, which is the request parameter value for registering a media asset.
         self.user_data = user_data
 
     def validate(self):
@@ -305,6 +308,9 @@ class GetMediaResponseBodyMediaInfoMediaBasicInfo(DaraModel):
 
         if self.modified_time is not None:
             result['ModifiedTime'] = self.modified_time
+
+        if self.reference_id is not None:
+            result['ReferenceId'] = self.reference_id
 
         if self.snapshots is not None:
             result['Snapshots'] = self.snapshots
@@ -367,6 +373,9 @@ class GetMediaResponseBodyMediaInfoMediaBasicInfo(DaraModel):
         if m.get('ModifiedTime') is not None:
             self.modified_time = m.get('ModifiedTime')
 
+        if m.get('ReferenceId') is not None:
+            self.reference_id = m.get('ReferenceId')
+
         if m.get('Snapshots') is not None:
             self.snapshots = m.get('Snapshots')
 
@@ -402,7 +411,7 @@ class GetMediaResponseBodyMediaInfoFileInfoList(DaraModel):
         self.audio_stream_info_list = audio_stream_info_list
         # The basic information of the file, including the duration and size.
         self.file_basic_info = file_basic_info
-        # The subtitle stream information. A media asset may have multiple subtitle streams.
+        # The subtitle stream information. A media asset may contain multiple subtitle streams.
         self.subtitle_stream_info_list = subtitle_stream_info_list
         # The video stream information. A media asset may contain multiple video streams.
         self.video_stream_info_list = video_stream_info_list
@@ -506,9 +515,9 @@ class GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList(DaraModel):
         self.avg_fps = avg_fps
         # The bitrate.
         self.bitrate = bitrate
-        # The long name of the codec.
+        # The long name of the codec format.
         self.codec_long_name = codec_long_name
-        # The short name of the codec.
+        # The short name of the codec format.
         self.codec_name = codec_name
         # The codec tag.
         self.codec_tag = codec_tag
@@ -526,7 +535,7 @@ class GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList(DaraModel):
         self.has_bframes = has_bframes
         # The height.
         self.height = height
-        # The video stream index.
+        # The index of the video stream.
         self.index = index
         # The language.
         self.lang = lang
@@ -723,9 +732,9 @@ class GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList(DaraModel)
         start_time: str = None,
         timebase: str = None,
     ):
-        # The long name of the codec.
+        # The long name of the codec format.
         self.codec_long_name = codec_long_name
-        # The short name of the codec.
+        # The short name of the codec format.
         self.codec_name = codec_name
         # The codec tag.
         self.codec_tag = codec_tag
@@ -855,7 +864,7 @@ class GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo(DaraModel):
         self.format_name = format_name
         # The height.
         self.height = height
-        # The time when the file was modified.
+        # The time when the file was last modified.
         self.modified_time = modified_time
         # The storage region of the file.
         self.region = region
@@ -982,9 +991,9 @@ class GetMediaResponseBodyMediaInfoFileInfoListAudioStreamInfoList(DaraModel):
         self.channel_layout = channel_layout
         # The number of channels.
         self.channels = channels
-        # The long name of the codec.
+        # The long name of the codec format.
         self.codec_long_name = codec_long_name
-        # The short name of the codec.
+        # The short name of the codec format.
         self.codec_name = codec_name
         # The codec tag.
         self.codec_tag = codec_tag

@@ -17,7 +17,7 @@ class SubmitAIAppJobRequest(DaraModel):
         self.app_id = app_id
         # The application version.
         self.app_version = app_version
-        # Ensures the idempotence of the request. You can generate the value on the client side and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
+        # Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
         self.client_token = client_token
         # The task input.
         self.inputs = inputs
