@@ -33,6 +33,7 @@ class JobSettings(DaraModel):
         job_reserved_policy: str = None,
         model_config: main_models.ModelConfig = None,
         oversold_type: str = None,
+        perf_tracker: main_models.JobSettingsPerfTracker = None,
         pipeline_id: str = None,
         sanity_check_args: str = None,
         shell: str = None,
@@ -43,9 +44,9 @@ class JobSettings(DaraModel):
         self.advanced_settings = advanced_settings
         # Specifies whether to mount all RDMA network interface controllers (NICs).
         self.allocate_all_rdmadevices = allocate_all_rdmadevices
-        # Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. If enabled, node status checks are skipped and corresponding bypass configurations are applied.
+        # Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. When enabled, node status checks are skipped and the corresponding bypass configurations are applied.
         self.allow_unschedulable_nodes = allow_unschedulable_nodes
-        # The ID of the user associated with the job.
+        # The ID of the business user associated with the job.
         self.business_user_id = business_user_id
         # The caller.
         self.caller = caller
@@ -63,7 +64,7 @@ class JobSettings(DaraModel):
         self.elastic_spot_job_max_restart_times = elastic_spot_job_max_restart_times
         # The CPU affinity settings. This setting takes effect only when general-purpose computing subscription resources are used.
         self.enable_cpuaffinity = enable_cpuaffinity
-        # Specifies whether to enable the DSW development mode for the job. If enabled, a sidecar container is injected into the pod.
+        # Specifies whether to enable the DSW development mode for the job. When enabled, a sidecar container is injected into the pod.
         self.enable_dswdev = enable_dswdev
         # Specifies whether to enable fault tolerance monitoring for the job. Valid values:
         # - true
@@ -91,19 +92,21 @@ class JobSettings(DaraModel):
         self.enable_tide_resource = enable_tide_resource
         # The configuration parameters for fault tolerance monitoring after it is enabled, such as specifying whether to enable log hang-based detection.
         self.error_monitoring_args = error_monitoring_args
-        # The retention duration after the job ends, in minutes.
+        # The retention duration after the job is completed, in minutes.
         self.job_reserved_minutes = job_reserved_minutes
-        # The retention policy after the job ends.
+        # The retention policy after the job is completed.
         self.job_reserved_policy = job_reserved_policy
         # The output model configuration. This parameter takes effect only in joint training scenarios.
         self.model_config = model_config
-        # The oversold resource usage mode for the job, such as not accepted, accepted, or only accepted.
+        # The oversold resource usage mode for the job (not accepted, accepted, or only accepted).
         self.oversold_type = oversold_type
+        # The performance collection configuration for training jobs, which is used to control whether to enable PerfTracker and configure the collection step range and other collection parameters. Only PyTorchJob-type jobs are supported.
+        self.perf_tracker = perf_tracker
         # The pipeline ID.
         self.pipeline_id = pipeline_id
         # The configuration parameters for the computing power health check.
         self.sanity_check_args = sanity_check_args
-        # The shell used to execute job commands. Valid values: /bin/sh and /bin/bash.
+        # The shell used to execute job commands, which can be /bin/sh or /bin/bash.
         self.shell = shell
         # The custom tags.
         self.tags = tags
@@ -119,6 +122,8 @@ class JobSettings(DaraModel):
             self.data_juicer_config.validate()
         if self.model_config:
             self.model_config.validate()
+        if self.perf_tracker:
+            self.perf_tracker.validate()
 
     def to_map(self):
         result = dict()
@@ -195,6 +200,9 @@ class JobSettings(DaraModel):
 
         if self.oversold_type is not None:
             result['OversoldType'] = self.oversold_type
+
+        if self.perf_tracker is not None:
+            result['PerfTracker'] = self.perf_tracker.to_map()
 
         if self.pipeline_id is not None:
             result['PipelineId'] = self.pipeline_id
@@ -289,6 +297,10 @@ class JobSettings(DaraModel):
         if m.get('OversoldType') is not None:
             self.oversold_type = m.get('OversoldType')
 
+        if m.get('PerfTracker') is not None:
+            temp_model = main_models.JobSettingsPerfTracker()
+            self.perf_tracker = temp_model.from_map(m.get('PerfTracker'))
+
         if m.get('PipelineId') is not None:
             self.pipeline_id = m.get('PipelineId')
 
@@ -303,6 +315,61 @@ class JobSettings(DaraModel):
 
         if m.get('TerminationGracePeriodSeconds') is not None:
             self.termination_grace_period_seconds = m.get('TerminationGracePeriodSeconds')
+
+        return self
+
+class JobSettingsPerfTracker(DaraModel):
+    def __init__(
+        self,
+        enabled: bool = None,
+        end_step: int = None,
+        params: str = None,
+        start_step: int = None,
+    ):
+        # Specifies whether to enable PerfTracker performance collection. A value of true indicates that the collection is enabled, and a value of false indicates that the collection is disabled. Default value: false. If the collection is enabled but no collection policy is configured, you can manually trigger the collection during job execution.
+        self.enabled = enabled
+        # The training step at which performance collection ends, excluding this step. The value must be greater than the actual start step of the collection. This parameter is not required in continuous collection mode.
+        self.end_step = end_step
+        # The additional startup parameters for PerfTracker. Separate multiple parameters with spaces. You can use this parameter to specify the rank for collection, continuous collection mode, and more. You cannot use this parameter to repeatedly specify the start and end steps for collection.
+        self.params = params
+        # The training step at which performance collection starts, including this step. The value must be an integer greater than or equal to 1. If this parameter is set to 1, the collection actually starts from step 2.
+        self.start_step = start_step
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.enabled is not None:
+            result['Enabled'] = self.enabled
+
+        if self.end_step is not None:
+            result['EndStep'] = self.end_step
+
+        if self.params is not None:
+            result['Params'] = self.params
+
+        if self.start_step is not None:
+            result['StartStep'] = self.start_step
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Enabled') is not None:
+            self.enabled = m.get('Enabled')
+
+        if m.get('EndStep') is not None:
+            self.end_step = m.get('EndStep')
+
+        if m.get('Params') is not None:
+            self.params = m.get('Params')
+
+        if m.get('StartStep') is not None:
+            self.start_step = m.get('StartStep')
 
         return self
 

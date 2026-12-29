@@ -314,6 +314,7 @@ from ._update_tensorboard_response import UpdateTensorboardResponse
 from ._job_item import JobItemCodeSource
 from ._job_item import JobItemDataSources
 from ._job_item import JobItemUserVpc
+from ._job_settings import JobSettingsPerfTracker
 from ._lifecycle import LifecyclePostStartExec
 from ._lifecycle import LifecyclePostStart
 from ._lifecycle import LifecyclePreStopExec
@@ -657,6 +658,7 @@ __all__ = [
     JobItemCodeSource,
     JobItemDataSources,
     JobItemUserVpc,
+    JobSettingsPerfTracker,
     LifecyclePostStartExec,
     LifecyclePostStart,
     LifecyclePreStopExec,

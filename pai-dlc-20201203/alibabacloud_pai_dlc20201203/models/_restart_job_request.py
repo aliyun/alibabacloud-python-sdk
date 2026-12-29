@@ -14,7 +14,7 @@ class RestartJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.job_id = job_id
-        # The restart reason.
+        # The reason for the restart.
         self.reason = reason
 
     def validate(self):
