@@ -15,7 +15,7 @@ class ListSessionsRequest(DaraModel):
         self.filters = filters
         # The maximum number of sessions to return per page. Default value: 20. Valid values: 1 to 100.
         self.max_results = max_results
-        # The pagination token. Omit this parameter for the first request. To retrieve the next page, keep the filter conditions unchanged and pass the next token returned in the previous response.
+        # The pagination token. Omit this parameter for the first query. To query the next page, keep the filter conditions unchanged and pass the next_token returned from the previous request as is.
         self.next_token = next_token
 
     def validate(self):

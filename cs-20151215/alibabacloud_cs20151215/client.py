@@ -3143,6 +3143,78 @@ class Client(OpenApiClient):
         headers = {}
         return await self.delete_policy_instance_with_options_async(cluster_id, policy_name, request, headers, runtime)
 
+    def delete_session_with_options(
+        self,
+        session_id: str,
+        request: main_models.DeleteSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSession',
+            version = '2015-12-15',
+            protocol = 'HTTPS',
+            pathname = f'/intelligence/sessions/{DaraURL.percent_encode(session_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSessionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_session_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.DeleteSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSession',
+            version = '2015-12-15',
+            protocol = 'HTTPS',
+            pathname = f'/intelligence/sessions/{DaraURL.percent_encode(session_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSessionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_session(
+        self,
+        session_id: str,
+        request: main_models.DeleteSessionRequest,
+    ) -> main_models.DeleteSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_session_with_options(session_id, request, headers, runtime)
+
+    async def delete_session_async(
+        self,
+        session_id: str,
+        request: main_models.DeleteSessionRequest,
+    ) -> main_models.DeleteSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_session_with_options_async(session_id, request, headers, runtime)
+
     def delete_template_with_options(
         self,
         template_id: str,
@@ -6286,6 +6358,162 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.describe_resources_delete_protection_with_options_async(cluster_id, resource_type, request, headers, runtime)
+
+    def describe_session_with_options(
+        self,
+        session_id: str,
+        request: main_models.DescribeSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSession',
+            version = '2015-12-15',
+            protocol = 'HTTPS',
+            pathname = f'/intelligence/sessions/{DaraURL.percent_encode(session_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSessionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_session_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.DescribeSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSession',
+            version = '2015-12-15',
+            protocol = 'HTTPS',
+            pathname = f'/intelligence/sessions/{DaraURL.percent_encode(session_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSessionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_session(
+        self,
+        session_id: str,
+        request: main_models.DescribeSessionRequest,
+    ) -> main_models.DescribeSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.describe_session_with_options(session_id, request, headers, runtime)
+
+    async def describe_session_async(
+        self,
+        session_id: str,
+        request: main_models.DescribeSessionRequest,
+    ) -> main_models.DescribeSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.describe_session_with_options_async(session_id, request, headers, runtime)
+
+    def describe_session_messages_with_options(
+        self,
+        session_id: str,
+        request: main_models.DescribeSessionMessagesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSessionMessagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['max_results'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['next_token'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSessionMessages',
+            version = '2015-12-15',
+            protocol = 'HTTPS',
+            pathname = f'/intelligence/sessions/{DaraURL.percent_encode(session_id)}/messages',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSessionMessagesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_session_messages_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.DescribeSessionMessagesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSessionMessagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['max_results'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['next_token'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSessionMessages',
+            version = '2015-12-15',
+            protocol = 'HTTPS',
+            pathname = f'/intelligence/sessions/{DaraURL.percent_encode(session_id)}/messages',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSessionMessagesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_session_messages(
+        self,
+        session_id: str,
+        request: main_models.DescribeSessionMessagesRequest,
+    ) -> main_models.DescribeSessionMessagesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.describe_session_messages_with_options(session_id, request, headers, runtime)
+
+    async def describe_session_messages_async(
+        self,
+        session_id: str,
+        request: main_models.DescribeSessionMessagesRequest,
+    ) -> main_models.DescribeSessionMessagesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.describe_session_messages_with_options_async(session_id, request, headers, runtime)
 
     def describe_subaccount_k8s_cluster_user_config_with_options(
         self,

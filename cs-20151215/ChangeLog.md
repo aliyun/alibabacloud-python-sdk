@@ -1,3 +1,9 @@
+2026-12-29 Version: 7.6.0
+- Support API DeleteSession.
+- Support API DescribeSession.
+- Support API DescribeSessionMessages.
+
+
 2026-12-24 Version: 7.5.0
 - Support API ListSessions.
 

@@ -97,6 +97,9 @@ from ._delete_node_pool_component_instance_response import DeleteNodePoolCompone
 from ._delete_policy_instance_request import DeletePolicyInstanceRequest
 from ._delete_policy_instance_response_body import DeletePolicyInstanceResponseBody
 from ._delete_policy_instance_response import DeletePolicyInstanceResponse
+from ._delete_session_request import DeleteSessionRequest
+from ._delete_session_response_body import DeleteSessionResponseBody
+from ._delete_session_response import DeleteSessionResponse
 from ._delete_template_response import DeleteTemplateResponse
 from ._delete_trigger_response import DeleteTriggerResponse
 from ._deploy_policy_instance_request import DeployPolicyInstanceRequest
@@ -185,6 +188,12 @@ from ._describe_regions_response_body import DescribeRegionsResponseBody
 from ._describe_regions_response import DescribeRegionsResponse
 from ._describe_resources_delete_protection_request import DescribeResourcesDeleteProtectionRequest
 from ._describe_resources_delete_protection_response import DescribeResourcesDeleteProtectionResponse
+from ._describe_session_request import DescribeSessionRequest
+from ._describe_session_response_body import DescribeSessionResponseBody
+from ._describe_session_response import DescribeSessionResponse
+from ._describe_session_messages_request import DescribeSessionMessagesRequest
+from ._describe_session_messages_response_body import DescribeSessionMessagesResponseBody
+from ._describe_session_messages_response import DescribeSessionMessagesResponse
 from ._describe_subaccount_k8s_cluster_user_config_request import DescribeSubaccountK8sClusterUserConfigRequest
 from ._describe_subaccount_k8s_cluster_user_config_response_body import DescribeSubaccountK8sClusterUserConfigResponseBody
 from ._describe_subaccount_k8s_cluster_user_config_response import DescribeSubaccountK8sClusterUserConfigResponse
@@ -590,6 +599,7 @@ from ._describe_policy_instances_response import DescribePolicyInstancesResponse
 from ._describe_policy_instances_status_response_body import DescribePolicyInstancesStatusResponseBodyPolicyInstances
 from ._describe_regions_response_body import DescribeRegionsResponseBodyRegions
 from ._describe_resources_delete_protection_response import DescribeResourcesDeleteProtectionResponseBody
+from ._describe_session_messages_response_body import DescribeSessionMessagesResponseBodyMessages
 from ._describe_task_info_response_body import DescribeTaskInfoResponseBodyError
 from ._describe_task_info_response_body import DescribeTaskInfoResponseBodyEvents
 from ._describe_task_info_response_body import DescribeTaskInfoResponseBodyStages
@@ -796,6 +806,9 @@ __all__ = [
     DeletePolicyInstanceRequest,
     DeletePolicyInstanceResponseBody,
     DeletePolicyInstanceResponse,
+    DeleteSessionRequest,
+    DeleteSessionResponseBody,
+    DeleteSessionResponse,
     DeleteTemplateResponse,
     DeleteTriggerResponse,
     DeployPolicyInstanceRequest,
@@ -884,6 +897,12 @@ __all__ = [
     DescribeRegionsResponse,
     DescribeResourcesDeleteProtectionRequest,
     DescribeResourcesDeleteProtectionResponse,
+    DescribeSessionRequest,
+    DescribeSessionResponseBody,
+    DescribeSessionResponse,
+    DescribeSessionMessagesRequest,
+    DescribeSessionMessagesResponseBody,
+    DescribeSessionMessagesResponse,
     DescribeSubaccountK8sClusterUserConfigRequest,
     DescribeSubaccountK8sClusterUserConfigResponseBody,
     DescribeSubaccountK8sClusterUserConfigResponse,
@@ -1289,6 +1308,7 @@ __all__ = [
     DescribePolicyInstancesStatusResponseBodyPolicyInstances,
     DescribeRegionsResponseBodyRegions,
     DescribeResourcesDeleteProtectionResponseBody,
+    DescribeSessionMessagesResponseBodyMessages,
     DescribeTaskInfoResponseBodyError,
     DescribeTaskInfoResponseBodyEvents,
     DescribeTaskInfoResponseBodyStages,

@@ -15,7 +15,7 @@ class ListSessionsResponseBody(DaraModel):
         sessions: List[main_models.ListSessionsResponseBodySessions] = None,
         total_count: int = None,
     ):
-        # The maximum number of sessions returned per page for this query.
+        # The maximum number of sessions to return per page for this query.
         self.max_results = max_results
         # The pagination token for the next page. An empty value indicates that no more pages are available.
         self.next_token = next_token
@@ -83,23 +83,23 @@ class ListSessionsResponseBodySessions(DaraModel):
         title: str = None,
         update_time: str = None,
     ):
-        # The session summary. The content varies depending on the session source and may be empty if no summary is generated.
+        # The session summary. The content varies based on the session source and may be empty if no summary is generated.
         self.abstract = abstract
         # The ID of the cluster associated with the session. This field may not be returned if the session is not associated with a cluster or if the cluster information cannot be obtained.
         self.cluster_id = cluster_id
-        # The session context. The specific content varies depending on the session scenario.
+        # The session context. The specific content varies based on the session scenario.
         self.context = context
-        # The time when the session was created, in RFC 3339 format and the UTC time zone.
+        # The time when the session was created. The time follows the RFC 3339 standard and is displayed in UTC.
         self.create_time = create_time
         # The session mode. agent indicates the agent mode, and chat indicates the conversation mode.
         self.mode = mode
-        # The ID of the session.
+        # The session ID, which is used to identify a session.
         self.session_id = session_id
         # The source of the session. For example, user indicates that the session is initiated by a user, and aiops-guard indicates that the session is initiated by AIOps Guard.
         self.source = source
         # The session title.
         self.title = title
-        # The time when the session was last updated, in RFC 3339 format and the UTC time zone.
+        # The time when the session was last updated. The time follows the RFC 3339 standard and is displayed in UTC.
         self.update_time = update_time
 
     def validate(self):
