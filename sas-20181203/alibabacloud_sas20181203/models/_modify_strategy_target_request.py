@@ -8,6 +8,7 @@ class ModifyStrategyTargetRequest(DaraModel):
     def __init__(
         self,
         config: str = None,
+        resource_directory_account_id: str = None,
         source_ip: str = None,
         target: str = None,
         type: str = None,
@@ -18,6 +19,7 @@ class ModifyStrategyTargetRequest(DaraModel):
         # 
         # This parameter is required.
         self.config = config
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip
         # The asset group to which the policy applies. This parameter is in JSON format and contains the following fields:
@@ -47,6 +49,9 @@ class ModifyStrategyTargetRequest(DaraModel):
         if self.config is not None:
             result['Config'] = self.config
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -62,6 +67,9 @@ class ModifyStrategyTargetRequest(DaraModel):
         m = m or dict()
         if m.get('Config') is not None:
             self.config = m.get('Config')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

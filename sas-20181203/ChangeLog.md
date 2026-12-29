@@ -1,3 +1,62 @@
+2026-12-29 Version: 12.4.0
+- Support API GetAttackSurfaceBillingStatistics.
+- Support API GetAttackSurfaceConfig.
+- Support API ModifyAttackSurfacePaidSwitch.
+- Support API ModifyDeleteVulWhitelist.
+- Update API AddCloudVendorAccountAK: add request parameters ResourceDirectoryAccountId.
+- Update API AddTagWithUuid: add request parameters ResourceDirectoryAccountId.
+- Update API AddUninstallClientsByUuids: add request parameters ResourceDirectoryAccountId.
+- Update API BindHybridProxy: add request parameters ResourceDirectoryAccountId.
+- Update API CreateCycleTask: add request parameters ResourceDirectoryAccountId.
+- Update API CreateUserSetting: add request parameters ResourceDirectoryAccountId.
+- Update API DeleteCycleTask: add request parameters ResourceDirectoryAccountId.
+- Update API DeleteStrategy: add request parameters ResourceDirectoryAccountId.
+- Update API DeleteTagWithUuid: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeAgentInstallStatus: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeAllGroups: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeClientProblemType: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeCloudVendorAccountAKList: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeConcernNecessity: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeCustomizedStrategyTargets: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeCycleTaskList: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeInstanceStatistics: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeLoginBaseConfigs: add request parameters ResourceDirectoryAccountId.
+- Update API DescribePropertyTypeScaItem: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeRiskType: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeSasPmAgentList: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeStrategy: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeStrategyDetail: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeStrategyTarget: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeSummaryInfo: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeTarget: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeUserSetting: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeVulConfig: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeVulTargetConfig: add request parameters ResourceDirectoryAccountId.
+- Update API DescribeVulTargetStatistics: add request parameters ResourceDirectoryAccountId.
+- Update API GetAssetDetailByUuid: add request parameters ResourceDirectoryAccountId.
+- Update API GetCheckSale: add request parameters ResourceDirectoryAccountId.
+- Update API GetInstallCodeForUuid: add request parameters ResourceDirectoryAccountId.
+- Update API GetModuleConfig: add request parameters ResourceDirectoryAccountId.
+- Update API GetSupportedModules: add request parameters ResourceDirectoryAccountId.
+- Update API InstallHybridProxy: add request parameters ResourceDirectoryAccountId.
+- Update API ListInstanceCatalog: add request parameters AllType.
+- Update API ListInstanceCatalog: add request parameters ResourceDirectoryAccountId.
+- Update API ListPluginForUuid: add request parameters ResourceDirectoryAccountId.
+- Update API ModifyAppVulScanCycle: add request parameters ResourceDirectoryAccountId.
+- Update API ModifyAssetGroup: add request parameters ResourceDirectoryAccountId.
+- Update API ModifyAssetImportant: add request parameters ResourceDirectoryAccountId.
+- Update API ModifyAutoDelConfig: add request parameters ResourceDirectoryAccountId.
+- Update API ModifyConcernNecessity: add request parameters ResourceDirectoryAccountId.
+- Update API ModifyCycleTask: add request parameters ResourceDirectoryAccountId.
+- Update API ModifyImageRegistry: add request parameters ResourceDirectoryAccountId.
+- Update API ModifyStrategy: add request parameters ResourceDirectoryAccountId.
+- Update API ModifyStrategyTarget: add request parameters ResourceDirectoryAccountId.
+- Update API ModifyVulConfig: add request parameters ResourceDirectoryAccountId.
+- Update API ModifyVulTarget: add request parameters ResourceDirectoryAccountId.
+- Update API OperateAgentClientInstall: add request parameters ResourceDirectoryAccountId.
+- Update API UnBindHybridProxy: add request parameters ResourceDirectoryAccountId.
+
+
 2026-12-28 Version: 12.3.5
 - Update API ModifyImageFixCycleConfig: add request parameters ResourceDirectoryAccountId.
 - Update API ModifyInstanceAntiBruteForceRule: add request parameters ResourceDirectoryAccountId.

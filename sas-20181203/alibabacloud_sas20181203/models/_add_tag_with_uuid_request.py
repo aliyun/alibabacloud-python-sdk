@@ -7,16 +7,19 @@ from darabonba.model import DaraModel
 class AddTagWithUuidRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         tag_name: str = None,
         uuid_list: str = None,
     ):
-        # The name of the tag.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The tag name.
         # 
         # This parameter is required.
         self.tag_name = tag_name
-        # The UUIDs of the servers. Separate multiple UUIDs with commas (,).
-        # 
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+        # The list of server UUIDs. Separate multiple UUIDs with commas (,).
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         self.uuid_list = uuid_list
 
     def validate(self):
@@ -27,6 +30,9 @@ class AddTagWithUuidRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.tag_name is not None:
             result['TagName'] = self.tag_name
 
@@ -37,6 +43,9 @@ class AddTagWithUuidRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('TagName') is not None:
             self.tag_name = m.get('TagName')
 

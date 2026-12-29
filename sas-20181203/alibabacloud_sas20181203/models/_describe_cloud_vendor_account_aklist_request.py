@@ -11,6 +11,7 @@ class DescribeCloudVendorAccountAKListRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         status: int = None,
         sub_account_name: str = None,
         vendor: str = None,
@@ -27,16 +28,19 @@ class DescribeCloudVendorAccountAKListRequest(DaraModel):
         self.lang = lang
         # The maximum number of entries to return on each page in a paging query. Default value: 20.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The status of the AK. Valid values:
         # 
         # - **0**: Enabled.
         # - **1**: Disabled.
         self.status = status
-        # The username of the sub-account of the cloud provider to which the AK belongs.
+        # The username of the sub-account of the cloud vendor to which the AK belongs.
         self.sub_account_name = sub_account_name
-        # The cloud asset provider. Valid values:
+        # The cloud asset vendor. Valid values:
         # - **Tencent**: Tencent Cloud.
-        # - **HUAWEICLOUD**: HUAWEI CLOUD.
+        # - **HUAWEICLOUD**: Huawei Cloud.
         # - **Azure**: Azure.
         # - **AWS**: AWS.
         # - **VOLCENGINE**: Volcengine.
@@ -49,7 +53,7 @@ class DescribeCloudVendorAccountAKListRequest(DaraModel):
         # - **BaiduCloud**: Baidu AI Cloud.
         # - **WIZ**: Wiz.
         # - **OracleCloud**: Oracle Cloud.
-        # - **StateCloud**: CTYun.
+        # - **StateCloud**: e-Surfing Cloud.
         self.vendor = vendor
         # The name of the AK account.
         self.vendor_auth_alias = vendor_auth_alias
@@ -73,6 +77,9 @@ class DescribeCloudVendorAccountAKListRequest(DaraModel):
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.status is not None:
             result['Status'] = self.status
@@ -101,6 +108,9 @@ class DescribeCloudVendorAccountAKListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

@@ -86,18 +86,18 @@ class GetAssetDetailByUuidResponseBodyAssetDetail(DaraModel):
         vpc_instance_id: str = None,
     ):
         # The asset type. Valid values:  
-        # - **0**: Elastic Compute Service (ECS) server
-        # - **1**: Server Load Balancer (SLB)
+        # - **0**: ECS instance
+        # - **1**: SLB instance
         # - **2**: NAT gateway
-        # - **3**: RDS database
-        # - **4**: MongoDB database
-        # - **5**: Redis database
+        # - **3**: ApsaraDB RDS instance
+        # - **4**: ApsaraDB for MongoDB instance
+        # - **5**: ApsaraDB for Redis instance
         # - **6**: Container image
         # - **7**: Container
         self.asset_type = asset_type
         # The timestamp when the asset authorization was bound. Unit: milliseconds.
         self.auth_modify_time = auth_modify_time
-        # The authorization version of the asset. Valid values:
+        # The authorization edition of the asset. Valid values:
         # 
         # - **1**: Free Edition (unauthorized)
         # - **6**: Anti-virus Edition
@@ -110,20 +110,20 @@ class GetAssetDetailByUuidResponseBodyAssetDetail(DaraModel):
         # - **true**: The asset is bound to an authorization.
         # - **false**: The asset is not bound to an authorization.
         self.bind = bind
-        # The status of the Security Center agent. Valid values:  
-        # - **pause**: Protection paused.
-        # - **online**: Protected.
-        # - **offline**: Unprotected.
+        # The status of the agent. Valid values:  
+        # - **pause**: protection paused
+        # - **online**: protected
+        # - **offline**: unprotected
         self.client_status = client_status
         # The sub-status of the agent on the instance. Valid values:
         # 
-        # - **online**: Online. This indicates that the Security Center agent on the asset is **enabled**.
-        # - **offline**: Offline. This indicates that the Security Center agent on the asset is **disabled**.
-        # - **pause**: Paused. This indicates that the Security Center agent on the asset is **paused for protection**.
-        # - **uninstalled**: Uninstalled. This indicates that the Security Center agent is **not installed** on the asset.
-        # - **stopped**: Stopped. This indicates that the server where the asset resides is **shut down**.
+        # - **online**: Online, which indicates that the agent is **enabled**.
+        # - **offline**: Offline, which indicates that the agent is **disabled**.
+        # - **pause**: Paused, which indicates that the agent protection is **paused**.
+        # - **uninstalled**: Uninstalled, which indicates that the agent is **not installed**.
+        # - **stopped**: Stopped, which indicates that the server is **shut down**.
         self.client_sub_status = client_sub_status
-        # The version of the Security Center agent.
+        # The version of the agent.
         self.client_version = client_version
         # The number of CPU cores.
         self.cpu = cpu
@@ -152,7 +152,7 @@ class GetAssetDetailByUuidResponseBodyAssetDetail(DaraModel):
         self.intranet_ip = intranet_ip
         # The IP address assigned to the ECS instance.
         self.ip = ip
-        # The IP addresses of the server.
+        # The list of IP addresses of the server.
         self.ip_list = ip_list
         # The kernel version of the operating system.
         self.kernel = kernel
@@ -164,7 +164,7 @@ class GetAssetDetailByUuidResponseBodyAssetDetail(DaraModel):
         self.memory = memory
         # The operating system type of the server.
         self.os = os
-        # The bit version of the operating system on the server.
+        # The bit length of the server operating system version.
         self.os_detail = os_detail
         # The name of the server operating system.
         self.os_name = os_name
@@ -181,9 +181,9 @@ class GetAssetDetailByUuidResponseBodyAssetDetail(DaraModel):
         # The UUID of the server.
         self.uuid = uuid
         # The name of the account to which the AccessKey pair belongs.
-        # > This parameter is returned only for third-party host assets. If the value of this parameter is empty, it is not returned.
+        # > This parameter is returned only for third-party host assets. If the value is empty, this parameter is not returned.
         self.vendor_auth_alias = vendor_auth_alias
-        # The instance ID of the VPC-connected instance where the server resides.
+        # The ID of the VPC where the server resides.
         self.vpc_instance_id = vpc_instance_id
 
     def validate(self):

@@ -9,6 +9,7 @@ class DeleteStrategyRequest(DaraModel):
         self,
         id: str = None,
         lang: str = None,
+        resource_directory_account_id: str = None,
         source_ip: str = None,
     ):
         # The ID of the policy to delete.
@@ -20,6 +21,7 @@ class DeleteStrategyRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip
 
@@ -37,6 +39,9 @@ class DeleteStrategyRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -49,6 +54,9 @@ class DeleteStrategyRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

@@ -15,10 +15,10 @@ class DescribeSecurityStatInfoRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
-        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The source IP address of the request.
+        # The source IP address.
         self.source_ip = source_ip
 
     def validate(self):

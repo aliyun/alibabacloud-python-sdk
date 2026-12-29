@@ -9,12 +9,16 @@ class CreateUserSettingRequest(DaraModel):
         self,
         alert_levels: str = None,
         invalid_warning_keep_days: int = None,
+        resource_directory_account_id: str = None,
         source_ip: str = None,
     ):
         # The list of alert notification levels.
         self.alert_levels = alert_levels
         # The number of days to retain invalid alerts.
         self.invalid_warning_keep_days = invalid_warning_keep_days
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip
 
@@ -32,6 +36,9 @@ class CreateUserSettingRequest(DaraModel):
         if self.invalid_warning_keep_days is not None:
             result['InvalidWarningKeepDays'] = self.invalid_warning_keep_days
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -44,6 +51,9 @@ class CreateUserSettingRequest(DaraModel):
 
         if m.get('InvalidWarningKeepDays') is not None:
             self.invalid_warning_keep_days = m.get('InvalidWarningKeepDays')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

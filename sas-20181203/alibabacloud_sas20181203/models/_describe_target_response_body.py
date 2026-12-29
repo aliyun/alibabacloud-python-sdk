@@ -16,9 +16,9 @@ class DescribeTargetResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The machine settings corresponding to the vulnerability type.
+        # The machine settings for the vulnerability type.
         self.targets = targets
-        # The total number of queried machine configurations.
+        # The total number of machine configurations returned.
         self.total_count = total_count
 
     def validate(self):
@@ -68,14 +68,14 @@ class DescribeTargetResponseBodyTargets(DaraModel):
         target: str = None,
         target_type: str = None,
     ):
-        # The flag. This field can be empty.
+        # The flag, which can be empty.
         self.flag = flag
-        # The target, which is the UUID of the server or the ID of the server group.
+        # The target, which is the server UUID or server group ID.
         self.target = target
         # The target type. Valid values:
         # 
-        # - **uuid**: add a single asset
-        # - **groupId**: add a server group
+        # - **uuid**: single asset
+        # - **groupId**: server group
         self.target_type = target_type
 
     def validate(self):

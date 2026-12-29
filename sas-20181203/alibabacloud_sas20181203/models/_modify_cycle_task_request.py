@@ -13,18 +13,20 @@ class ModifyCycleTaskRequest(DaraModel):
         interval_period: int = None,
         param: str = None,
         period_unit: str = None,
+        resource_directory_account_id: int = None,
         target_end_time: int = None,
         target_start_time: int = None,
         task_name: str = None,
         task_type: str = None,
     ):
-        # The ID of the configuration. You can call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to query the value of this parameter.
+        # The ID of the configuration.
+        # > You can call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.config_id = config_id
         # Specifies whether to enable the task. Valid values:
-        # - **1**: enabled
-        # - **0**: disabled
+        # - **1**: enabled.
+        # - **0**: disabled.
         self.enable = enable
         # The first execution time.
         self.first_date_str = first_date_str
@@ -33,22 +35,25 @@ class ModifyCycleTaskRequest(DaraModel):
         # The extended information field.
         self.param = param
         # The unit of the scan cycle. Valid values:
-        # - **day**: day
-        # - **hour**: hour
+        # - **day**: day.
+        # - **hour**: hour.
         self.period_unit = period_unit
+        # The ID of the member accounts of the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The end time of the task, in hours.
         self.target_end_time = target_end_time
         # The start time of the task, in hours.
         self.target_start_time = target_start_time
-        # The name of the node. Valid values:
-        # - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning
-        # - **IMAGE_SCAN**: image scanning
-        # - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning
+        # The name of the task. Valid values:
+        # - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
+        # - **IMAGE_SCAN**: image scanning.
+        # - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
         self.task_name = task_name
-        # The type of the node. Valid values:
-        # - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning
-        # - **IMAGE_SCAN**: image scanning
-        # - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning
+        # The type of the task. Valid values:
+        # - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
+        # - **IMAGE_SCAN**: image scanning.
+        # - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
         self.task_type = task_type
 
     def validate(self):
@@ -76,6 +81,9 @@ class ModifyCycleTaskRequest(DaraModel):
 
         if self.period_unit is not None:
             result['PeriodUnit'] = self.period_unit
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.target_end_time is not None:
             result['TargetEndTime'] = self.target_end_time
@@ -110,6 +118,9 @@ class ModifyCycleTaskRequest(DaraModel):
 
         if m.get('PeriodUnit') is not None:
             self.period_unit = m.get('PeriodUnit')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TargetEndTime') is not None:
             self.target_end_time = m.get('TargetEndTime')

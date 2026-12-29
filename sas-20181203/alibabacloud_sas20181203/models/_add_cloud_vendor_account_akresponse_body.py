@@ -13,7 +13,7 @@ class AddCloudVendorAccountAKResponseBody(DaraModel):
         data: main_models.AddCloudVendorAccountAKResponseBodyData = None,
         request_id: str = None,
     ):
-        # The added AK information.
+        # The added AccessKey information.
         self.data = data
         # The ID of the request.
         self.request_id = request_id
@@ -60,52 +60,52 @@ class AddCloudVendorAccountAKResponseBodyData(DaraModel):
         vendor: str = None,
         vendor_auth_alias: str = None,
     ):
-        # The AK type. Valid values:
+        # The AccessKey type. Valid values:
         # 
-        # - **primary**: Primary account.
-        # - **sub**: Sub-account.
+        # - **primary**: primary account
+        # - **sub**: sub-account
         self.ak_type = ak_type
-        # The unique ID of the AK.
+        # The unique ID of the AccessKey.
         self.auth_id = auth_id
-        # The list of modules associated with the AK.
+        # The list of modules associated with the AccessKey.
         self.auth_modules = auth_modules
         # The account ID.
         # 
         # > The account ID of the connected cloud vendor.
         self.ctdr_cloud_user_id = ctdr_cloud_user_id
-        # The AK exception information.
+        # The AccessKey exception message.
         self.message = message
-        # The AK parameter ID.
+        # The AccessKey ID.
         self.secret_id = secret_id
-        # The usage status of the AK. Valid values:
-        # - **0**: In use.
-        # - **1**: Usage exception.
-        # - **2**: Validity verification in progress.
-        # - **3**: Validity verification timed out.
+        # The usage status of the AccessKey. Valid values:
+        # - **0**: in use
+        # - **1**: abnormal
+        # - **2**: validating
+        # - **3**: validation timed out
         self.service_status = service_status
-        # The AK status. Valid values:
-        # - **0**: Enabled.
-        # - **1**: Disabled.
+        # The AccessKey status. Valid values:
+        # - **0**: enabled
+        # - **1**: disabled
         self.status = status
         # The cloud asset vendor. Valid values:
-        # - **Tencent**: Tencent Cloud.
-        # - **HUAWEICLOUD**: Huawei Cloud.
-        # - **Azure**: Azure.
-        # - **AWS**: AWS.
-        # - **VOLCENGINE**: Volcengine.
-        # - **google**: Google Cloud.
-        # - **CHAITIN**: Chaitin Tech.
-        # - **FORTINET**: Fortinet.
-        # - **THREATBOOK**: ThreatBook.
-        # - **KingsoftCloud**: Kingsoft Cloud.
-        # - **UCloud**: UCloud.
-        # - **BaiduCloud**: Baidu AI Cloud.
-        # - **WIZ**: Wiz.
-        # - **OracleCloud**: Oracle Cloud.
-        # - **StateCloud**: e-Surfing Cloud.
+        # - **Tencent**: Tencent Cloud
+        # - **HUAWEICLOUD**: Huawei Cloud
+        # - **Azure**: Azure
+        # - **AWS**: AWS
+        # - **VOLCENGINE**: Volcengine
+        # - **google**: Google Cloud
+        # - **CHAITIN**: Chaitin Tech
+        # - **FORTINET**: Fortinet
+        # - **THREATBOOK**: ThreatBook
+        # - **KingsoftCloud**: Kingsoft Cloud
+        # - **UCloud**: UCloud
+        # - **BaiduCloud**: Baidu AI Cloud
+        # - **WIZ**: Wiz
+        # - **OracleCloud**: Oracle Cloud
+        # - **StateCloud**: e-Surfing Cloud
         self.vendor = vendor
-        # The name of the AK account.
-        # >This parameter is used to identify the account information to which the third-party host assets belong.
+        # The name of the AccessKey account.
+        # >This parameter is used to identify the account to which the third-party host assets belong.
         self.vendor_auth_alias = vendor_auth_alias
 
     def validate(self):
@@ -200,25 +200,25 @@ class AddCloudVendorAccountAKResponseBodyDataAuthModules(DaraModel):
         module_service_status: int = None,
         module_statement: str = None,
     ):
-        # The module exception information.
+        # The module exception message.
         self.message = message
-        # The module code. Valid values:
-        # - **HOST**: Host.
-        # - **CSPM**: Cloud product configuration check.
-        # - **SIEM**: Cloud SIEM.
-        # - **TRIAL**: Log audit.
+        # The code of the module. Valid values:
+        # - **HOST**: host
+        # - **CSPM**: cloud product configuration check
+        # - **SIEM**: CloudSiem
+        # - **TRIAL**: log audit
         self.module = module
         # The description of the cloud assets associated with the module.
         self.module_asset_type = module_asset_type
         # The display name of the module.
         self.module_disp = module_disp
         # The module status. Valid values:
-        # - **0**: In use.
-        # - **1**: Usage exception.
-        # - **2**: Validity verification in progress.
-        # - **3**: Validity verification timed out.
+        # - **0**: in use
+        # - **1**: abnormal
+        # - **2**: validating
+        # - **3**: validation timed out
         self.module_service_status = module_service_status
-        # The description of the associated permissions for the module.
+        # The description of the associate permissions for the module.
         self.module_statement = module_statement
 
     def validate(self):

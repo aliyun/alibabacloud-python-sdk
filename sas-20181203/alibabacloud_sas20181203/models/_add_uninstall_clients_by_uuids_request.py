@@ -10,6 +10,7 @@ class AddUninstallClientsByUuidsRequest(DaraModel):
         call_method: str = None,
         feedback: str = None,
         region: str = None,
+        resource_directory_account_id: int = None,
         source_ip: str = None,
         uuids: str = None,
     ):
@@ -19,6 +20,7 @@ class AddUninstallClientsByUuidsRequest(DaraModel):
         self.feedback = feedback
         # The region in which the server resides.
         self.region = region
+        self.resource_directory_account_id = resource_directory_account_id
         # The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
         self.source_ip = source_ip
         # The UUID of the server that you want to unbind. Separate multiple UUIDs with commas (,).
@@ -45,6 +47,9 @@ class AddUninstallClientsByUuidsRequest(DaraModel):
         if self.region is not None:
             result['Region'] = self.region
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -63,6 +68,9 @@ class AddUninstallClientsByUuidsRequest(DaraModel):
 
         if m.get('Region') is not None:
             self.region = m.get('Region')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

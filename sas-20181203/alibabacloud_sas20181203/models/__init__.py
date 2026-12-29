@@ -1642,6 +1642,12 @@ from ._get_attack_path_sensitive_asset_config_response import GetAttackPathSensi
 from ._get_attack_path_whitelist_request import GetAttackPathWhitelistRequest
 from ._get_attack_path_whitelist_response_body import GetAttackPathWhitelistResponseBody
 from ._get_attack_path_whitelist_response import GetAttackPathWhitelistResponse
+from ._get_attack_surface_billing_statistics_request import GetAttackSurfaceBillingStatisticsRequest
+from ._get_attack_surface_billing_statistics_response_body import GetAttackSurfaceBillingStatisticsResponseBody
+from ._get_attack_surface_billing_statistics_response import GetAttackSurfaceBillingStatisticsResponse
+from ._get_attack_surface_config_request import GetAttackSurfaceConfigRequest
+from ._get_attack_surface_config_response_body import GetAttackSurfaceConfigResponseBody
+from ._get_attack_surface_config_response import GetAttackSurfaceConfigResponse
 from ._get_attack_surface_statistics_request import GetAttackSurfaceStatisticsRequest
 from ._get_attack_surface_statistics_response_body import GetAttackSurfaceStatisticsResponseBody
 from ._get_attack_surface_statistics_response import GetAttackSurfaceStatisticsResponse
@@ -2480,6 +2486,9 @@ from ._modify_asset_group_response import ModifyAssetGroupResponse
 from ._modify_asset_important_request import ModifyAssetImportantRequest
 from ._modify_asset_important_response_body import ModifyAssetImportantResponseBody
 from ._modify_asset_important_response import ModifyAssetImportantResponse
+from ._modify_attack_surface_paid_switch_request import ModifyAttackSurfacePaidSwitchRequest
+from ._modify_attack_surface_paid_switch_response_body import ModifyAttackSurfacePaidSwitchResponseBody
+from ._modify_attack_surface_paid_switch_response import ModifyAttackSurfacePaidSwitchResponse
 from ._modify_attestor_request import ModifyAttestorRequest
 from ._modify_attestor_response_body import ModifyAttestorResponseBody
 from ._modify_attestor_response import ModifyAttestorResponse
@@ -2545,6 +2554,9 @@ from ._modify_custom_block_record_response import ModifyCustomBlockRecordRespons
 from ._modify_cycle_task_request import ModifyCycleTaskRequest
 from ._modify_cycle_task_response_body import ModifyCycleTaskResponseBody
 from ._modify_cycle_task_response import ModifyCycleTaskResponse
+from ._modify_delete_vul_whitelist_request import ModifyDeleteVulWhitelistRequest
+from ._modify_delete_vul_whitelist_response_body import ModifyDeleteVulWhitelistResponseBody
+from ._modify_delete_vul_whitelist_response import ModifyDeleteVulWhitelistResponse
 from ._modify_ding_talk_status_request import ModifyDingTalkStatusRequest
 from ._modify_ding_talk_status_response_body import ModifyDingTalkStatusResponseBody
 from ._modify_ding_talk_status_response import ModifyDingTalkStatusResponse
@@ -3697,6 +3709,13 @@ from ._get_attack_path_sensitive_asset_config_response_body import GetAttackPath
 from ._get_attack_path_sensitive_asset_config_response_body import GetAttackPathSensitiveAssetConfigResponseBodyAttackPathSensitiveAssetConfig
 from ._get_attack_path_whitelist_response_body import GetAttackPathWhitelistResponseBodyAttackPathWhitelistAttackPathAssetList
 from ._get_attack_path_whitelist_response_body import GetAttackPathWhitelistResponseBodyAttackPathWhitelist
+from ._get_attack_surface_billing_statistics_response_body import GetAttackSurfaceBillingStatisticsResponseBodyStatisticsAssetTotal
+from ._get_attack_surface_billing_statistics_response_body import GetAttackSurfaceBillingStatisticsResponseBodyStatisticsPostPaidTrendPoints
+from ._get_attack_surface_billing_statistics_response_body import GetAttackSurfaceBillingStatisticsResponseBodyStatisticsPostPaidTrend
+from ._get_attack_surface_billing_statistics_response_body import GetAttackSurfaceBillingStatisticsResponseBodyStatistics
+from ._get_attack_surface_config_response_body import GetAttackSurfaceConfigResponseBodyAttackSurfaceConfigPostPaidInstance
+from ._get_attack_surface_config_response_body import GetAttackSurfaceConfigResponseBodyAttackSurfaceConfigResourceDirectoryPurchaseInfo
+from ._get_attack_surface_config_response_body import GetAttackSurfaceConfigResponseBodyAttackSurfaceConfig
 from ._get_attack_surface_statistics_response_body import GetAttackSurfaceStatisticsResponseBodyStatisticsAssetInfo
 from ._get_attack_surface_statistics_response_body import GetAttackSurfaceStatisticsResponseBodyStatisticsAssetTypeCatalog
 from ._get_attack_surface_statistics_response_body import GetAttackSurfaceStatisticsResponseBodyStatisticsPathInfo
@@ -5948,6 +5967,12 @@ __all__ = [
     GetAttackPathWhitelistRequest,
     GetAttackPathWhitelistResponseBody,
     GetAttackPathWhitelistResponse,
+    GetAttackSurfaceBillingStatisticsRequest,
+    GetAttackSurfaceBillingStatisticsResponseBody,
+    GetAttackSurfaceBillingStatisticsResponse,
+    GetAttackSurfaceConfigRequest,
+    GetAttackSurfaceConfigResponseBody,
+    GetAttackSurfaceConfigResponse,
     GetAttackSurfaceStatisticsRequest,
     GetAttackSurfaceStatisticsResponseBody,
     GetAttackSurfaceStatisticsResponse,
@@ -6786,6 +6811,9 @@ __all__ = [
     ModifyAssetImportantRequest,
     ModifyAssetImportantResponseBody,
     ModifyAssetImportantResponse,
+    ModifyAttackSurfacePaidSwitchRequest,
+    ModifyAttackSurfacePaidSwitchResponseBody,
+    ModifyAttackSurfacePaidSwitchResponse,
     ModifyAttestorRequest,
     ModifyAttestorResponseBody,
     ModifyAttestorResponse,
@@ -6851,6 +6879,9 @@ __all__ = [
     ModifyCycleTaskRequest,
     ModifyCycleTaskResponseBody,
     ModifyCycleTaskResponse,
+    ModifyDeleteVulWhitelistRequest,
+    ModifyDeleteVulWhitelistResponseBody,
+    ModifyDeleteVulWhitelistResponse,
     ModifyDingTalkStatusRequest,
     ModifyDingTalkStatusResponseBody,
     ModifyDingTalkStatusResponse,
@@ -8003,6 +8034,13 @@ __all__ = [
     GetAttackPathSensitiveAssetConfigResponseBodyAttackPathSensitiveAssetConfig,
     GetAttackPathWhitelistResponseBodyAttackPathWhitelistAttackPathAssetList,
     GetAttackPathWhitelistResponseBodyAttackPathWhitelist,
+    GetAttackSurfaceBillingStatisticsResponseBodyStatisticsAssetTotal,
+    GetAttackSurfaceBillingStatisticsResponseBodyStatisticsPostPaidTrendPoints,
+    GetAttackSurfaceBillingStatisticsResponseBodyStatisticsPostPaidTrend,
+    GetAttackSurfaceBillingStatisticsResponseBodyStatistics,
+    GetAttackSurfaceConfigResponseBodyAttackSurfaceConfigPostPaidInstance,
+    GetAttackSurfaceConfigResponseBodyAttackSurfaceConfigResourceDirectoryPurchaseInfo,
+    GetAttackSurfaceConfigResponseBodyAttackSurfaceConfig,
     GetAttackSurfaceStatisticsResponseBodyStatisticsAssetInfo,
     GetAttackSurfaceStatisticsResponseBodyStatisticsAssetTypeCatalog,
     GetAttackSurfaceStatisticsResponseBodyStatisticsPathInfo,

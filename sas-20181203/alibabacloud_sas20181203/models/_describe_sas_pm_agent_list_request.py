@@ -8,12 +8,16 @@ class DescribeSasPmAgentListRequest(DaraModel):
     def __init__(
         self,
         lang: str = None,
+        resource_directory_account_id: int = None,
         uuids: str = None,
     ):
-        # Sets the language type for requests and received messages. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response messages. Default value: **zh**. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).
         # 
         # This parameter is required.
@@ -30,6 +34,9 @@ class DescribeSasPmAgentListRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuids is not None:
             result['Uuids'] = self.uuids
 
@@ -39,6 +46,9 @@ class DescribeSasPmAgentListRequest(DaraModel):
         m = m or dict()
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuids') is not None:
             self.uuids = m.get('Uuids')

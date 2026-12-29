@@ -8,6 +8,7 @@ class DescribeRiskTypeRequest(DaraModel):
     def __init__(
         self,
         lang: str = None,
+        resource_directory_account_id: str = None,
         source: str = None,
         source_ip: str = None,
     ):
@@ -15,6 +16,9 @@ class DescribeRiskTypeRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The data source. Valid values:
         # - **default**: server baseline
         # - **agentless**: agentless baseline
@@ -33,6 +37,9 @@ class DescribeRiskTypeRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.source is not None:
             result['Source'] = self.source
 
@@ -45,6 +52,9 @@ class DescribeRiskTypeRequest(DaraModel):
         m = m or dict()
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Source') is not None:
             self.source = m.get('Source')

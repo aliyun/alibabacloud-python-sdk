@@ -16,9 +16,9 @@ class DescribeVulTargetConfigResponseBody(DaraModel):
     ):
         # The ID of the request.
         self.request_id = request_id
-        # An array that consists of the configurations.
+        # The list of server vulnerability configurations.
         self.target_configs = target_configs
-        # The total number of entries returned.
+        # The total number of returned results.
         self.total_count = total_count
 
     def validate(self):
@@ -68,22 +68,22 @@ class DescribeVulTargetConfigResponseBodyTargetConfigs(DaraModel):
         over_all_config: str = None,
         type: str = None,
     ):
-        # Indicates whether the vulnerability scan feature is enabled for the server.
+        # The vulnerability switch for the server. Valid values:
         # 
-        # *   **off**: disabled
-        # *   **on**: enabled
+        # - **off**: disabled
+        # - **on**: enabled
         self.config = config
-        # Indicates whether the vulnerability scan feature is enabled for all servers. Valid values:
+        # The global switch. Valid values:
         # 
-        # *   **off**: disabled
-        # *   **on**: enabled
+        # - **off**: disabled
+        # - **on**: enabled
         self.over_all_config = over_all_config
-        # The type of the vulnerability. Valid values:
+        # The type of vulnerability to query. Valid values:
         # 
-        # *   **cve**: Linux software vulnerability
-        # *   **sys**: Windows system vulnerability
-        # *   **cms**: Web-CMS vulnerability
-        # *   **emg**: urgent vulnerability
+        # - **cve**: Linux software vulnerability
+        # - **sys**: Windows system vulnerability
+        # - **cms**: Web-CMS vulnerability
+        # - **emg**: emergency vulnerability
         self.type = type
 
     def validate(self):

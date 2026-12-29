@@ -12,12 +12,13 @@ class ModifyImageRegistryRequest(DaraModel):
         password: str = None,
         port: int = None,
         registry_host_ip: str = None,
+        resource_directory_account_id: int = None,
         trans_per_hour: int = None,
         user_name: str = None,
     ):
         # The domain name.
         self.domain_name = domain_name
-        # The ID of the image registry. You can call the [PageImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation to obtain the ID.
+        # The ID of the image registry. You can obtain the image registry ID by calling the [PageImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation.
         self.id = id
         # The password.
         self.password = password
@@ -25,6 +26,9 @@ class ModifyImageRegistryRequest(DaraModel):
         self.port = port
         # The IP address of the registry.
         self.registry_host_ip = registry_host_ip
+        # The ID of the member account in the resource folder (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The number of images scanned per hour.
         self.trans_per_hour = trans_per_hour
         # The username.
@@ -53,6 +57,9 @@ class ModifyImageRegistryRequest(DaraModel):
         if self.registry_host_ip is not None:
             result['RegistryHostIp'] = self.registry_host_ip
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.trans_per_hour is not None:
             result['TransPerHour'] = self.trans_per_hour
 
@@ -77,6 +84,9 @@ class ModifyImageRegistryRequest(DaraModel):
 
         if m.get('RegistryHostIp') is not None:
             self.registry_host_ip = m.get('RegistryHostIp')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TransPerHour') is not None:
             self.trans_per_hour = m.get('TransPerHour')

@@ -10,16 +10,20 @@ class DescribePropertyTypeScaItemRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
         # The number of the page to return. Default value: 1.
         self.current_page = current_page
-        # The language of the request and response. Valid values:
+        # The language of the request and response messages. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The paging size, which specifies the maximum number of entries to return per page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned.
-        # > Specify a value for this parameter.
+        # The maximum number of entries to return on each page during paging. In a paged query, the default value is 20. If you leave this parameter empty, 20 entries are returned by default.
+        # > Specify a value for PageSize.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -38,6 +42,9 @@ class DescribePropertyTypeScaItemRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -50,6 +57,9 @@ class DescribePropertyTypeScaItemRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

@@ -11,11 +11,12 @@ class OperateAgentClientInstallRequest(DaraModel):
         lang: str = None,
         os: str = None,
         region: str = None,
+        resource_directory_account_id: int = None,
         uuids: str = None,
     ):
-        # The list of IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).
+        # The IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).
         # 
-        # > You must specify either **InstanceIds** or **Uuids** to successfully call this operation. If you specify **InstanceIds**, you must also specify **Region** and **Os**.
+        # > You must specify either **InstanceIds** or **Uuids** to call this operation. If you specify **InstanceIds**, you must also specify **Region** and **Os**.
         self.instance_ids = instance_ids
         # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
@@ -29,19 +30,22 @@ class OperateAgentClientInstallRequest(DaraModel):
         self.os = os
         # The region where the server resides. Valid values include but are not limited to:
         # 
-        # - cn-hangzhou: China (Hangzhou)
+        # - cn-hangzhou: Hangzhou
         # 
-        # - cn-beijing: China (Beijing)
+        # - cn-beijing: Beijing
         # 
-        # - cn-shanghai: China (Shanghai)
+        # - cn-shanghai: Shanghai
         # 
-        # - cn-zhangjiakou: China (Zhangjiakou)
+        # - cn-zhangjiakou: Zhangjiakou
         # 
-        # - cn-shenzhen: China (Shenzhen)
+        # - cn-shenzhen: Shenzhen
         self.region = region
-        # The list of UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).
         # 
-        # > You must specify either **InstanceIds** or **Uuids** to successfully call this operation.
+        # > You must specify either **InstanceIds** or **Uuids** to call this operation.
         self.uuids = uuids
 
     def validate(self):
@@ -64,6 +68,9 @@ class OperateAgentClientInstallRequest(DaraModel):
         if self.region is not None:
             result['Region'] = self.region
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.uuids is not None:
             result['Uuids'] = self.uuids
 
@@ -82,6 +89,9 @@ class OperateAgentClientInstallRequest(DaraModel):
 
         if m.get('Region') is not None:
             self.region = m.get('Region')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Uuids') is not None:
             self.uuids = m.get('Uuids')

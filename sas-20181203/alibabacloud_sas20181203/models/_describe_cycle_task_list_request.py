@@ -10,24 +10,28 @@ class DescribeCycleTaskListRequest(DaraModel):
         config_id: str = None,
         current_page: int = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         task_name: str = None,
         task_type: str = None,
     ):
         # The ID of the configuration.
-        # > You can obtain this parameter by calling the [CreateCycleTask](~~CreateCycleTask~~) operation.
+        # > You can call the [CreateCycleTask](~~CreateCycleTask~~) operation to obtain this parameter.
         self.config_id = config_id
-        # The page number of the current page for a paging query.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The maximum number of entries to return on each page for a paging query. Default value: 20.
+        # The maximum number of entries to return on each page in a paging query. Default value: 20.
         self.page_size = page_size
-        # The task name. Valid values:
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The node name. Valid values:
         # - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
-        # - **IMAGE_SCAN**: image scan.
+        # - **IMAGE_SCAN**: image scanning.
         # - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
         self.task_name = task_name
-        # The task type. Valid values:
+        # The node type. Valid values:
         # - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
-        # - **IMAGE_SCAN**: image scan.
+        # - **IMAGE_SCAN**: image scanning.
         # - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
         self.task_type = task_type
 
@@ -48,6 +52,9 @@ class DescribeCycleTaskListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.task_name is not None:
             result['TaskName'] = self.task_name
 
@@ -66,6 +73,9 @@ class DescribeCycleTaskListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TaskName') is not None:
             self.task_name = m.get('TaskName')

@@ -9,11 +9,14 @@ class GetModuleConfigRequest(DaraModel):
         self,
         current_page: str = None,
         page_size: str = None,
+        resource_directory_account_id: str = None,
     ):
-        # The page number of the current page in a paging query.
+        # The page number of the current page for a paged query during paging.
         self.current_page = current_page
-        # The number of asset fingerprint entries for account assets to return on each page in a paging query. Default value: **10**, which indicates that 10 entries are returned on each page.
+        # The Settings for the number of asset fingerprint entries to return on each page for a paged query during paging. Default value: **10**, which indicates that 10 asset fingerprint entries are displayed on each page.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -29,6 +32,9 @@ class GetModuleConfigRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -38,6 +44,9 @@ class GetModuleConfigRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

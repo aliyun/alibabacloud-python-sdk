@@ -10,12 +10,16 @@ class UnBindHybridProxyRequest(DaraModel):
     def __init__(
         self,
         cluster_name: str = None,
+        resource_directory_account_id: int = None,
         yundun_uuids: List[str] = None,
     ):
         # The name of the proxy cluster.
         # 
         # This parameter is required.
         self.cluster_name = cluster_name
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The list of Security Center client UUIDs for the machines connected to the proxy.
         # 
         # This parameter is required.
@@ -32,6 +36,9 @@ class UnBindHybridProxyRequest(DaraModel):
         if self.cluster_name is not None:
             result['ClusterName'] = self.cluster_name
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.yundun_uuids is not None:
             result['YundunUuids'] = self.yundun_uuids
 
@@ -41,6 +48,9 @@ class UnBindHybridProxyRequest(DaraModel):
         m = m or dict()
         if m.get('ClusterName') is not None:
             self.cluster_name = m.get('ClusterName')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('YundunUuids') is not None:
             self.yundun_uuids = m.get('YundunUuids')

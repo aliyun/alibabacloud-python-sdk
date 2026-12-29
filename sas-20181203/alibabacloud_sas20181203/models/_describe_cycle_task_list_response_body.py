@@ -72,11 +72,11 @@ class DescribeCycleTaskListResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page for a paging query.
+        # The number of entries returned on the current page in a paging query.
         self.count = count
-        # The page number of the current page for a paging query.
+        # The page number of the current page in a paging query.
         self.current_page = current_page
-        # The maximum number of entries returned on each page for a paging query.
+        # The maximum number of entries returned per page in a paging query.
         self.page_size = page_size
         # The total number of entries.
         self.total_count = total_count
@@ -138,8 +138,8 @@ class DescribeCycleTaskListResponseBodyCycleScheduleResponseList(DaraModel):
         # The ID of the configuration.
         self.config_id = config_id
         # Specifies whether the task is enabled. Valid values:
-        # - **1**: enabled
-        # - **0**: disabled
+        # - **1**: enabled.
+        # - **0**: disabled.
         self.enable = enable
         # The first execution time.
         self.first_date_str = first_date_str
@@ -152,12 +152,12 @@ class DescribeCycleTaskListResponseBodyCycleScheduleResponseList(DaraModel):
         # The extended information field.
         self.param = param
         # The unit of the scan period. Valid values:
-        # - **day**: day
-        # - **hour**: hour
+        # - **day**: day.
+        # - **hour**: hour.
         self.period_unit = period_unit
-        # The end time of the task, in hours.
+        # The end time of the task (in hours).
         self.target_end_time = target_end_time
-        # The start time of the task, in hours.
+        # The start time of the task (in hours).
         self.target_start_time = target_start_time
         # The task name.
         self.task_name = task_name

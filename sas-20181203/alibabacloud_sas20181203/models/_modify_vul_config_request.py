@@ -10,6 +10,7 @@ class ModifyVulConfigRequest(DaraModel):
         client_token: str = None,
         config: str = None,
         dry_run: bool = None,
+        resource_directory_account_id: str = None,
         type: str = None,
     ):
         # The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
@@ -27,6 +28,7 @@ class ModifyVulConfigRequest(DaraModel):
         # - true: Performs only a dry run and does not perform the actual operation.
         # - false: Performs the actual operation.
         self.dry_run = dry_run
+        self.resource_directory_account_id = resource_directory_account_id
         # The type of vulnerability to modify. Valid values:
         # 
         # - **cve**: Linux vulnerability.
@@ -55,6 +57,9 @@ class ModifyVulConfigRequest(DaraModel):
         if self.dry_run is not None:
             result['DryRun'] = self.dry_run
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -70,6 +75,9 @@ class ModifyVulConfigRequest(DaraModel):
 
         if m.get('DryRun') is not None:
             self.dry_run = m.get('DryRun')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')
