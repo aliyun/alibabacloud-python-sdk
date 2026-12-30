@@ -1,3 +1,7 @@
+2026-12-30 Version: 1.2.5
+- Update API ListAIAgentEvent: add request parameters WorkspaceId.
+
+
 2026-12-01 Version: 1.2.4
 - Generated python 2026-01-01 for AISC.
 

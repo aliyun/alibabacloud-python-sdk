@@ -14,7 +14,7 @@ class ListAIAgentEventResponseBody(DaraModel):
         page_info: main_models.ListAIAgentEventResponseBodyPageInfo = None,
         request_id: str = None,
     ):
-        # The list of returned event information.
+        # The list of returned events.
         self.data = data
         # The pagination information.
         self.page_info = page_info
@@ -150,18 +150,18 @@ class ListAIAgentEventResponseBodyData(DaraModel):
         # The asset name.
         self.asset_name = asset_name
         # The type of the risky asset. Valid values:
-        # 1. rag
-        # 2. internet
-        # 3. datasets
-        # 4. tool
-        # 5. model
-        # 6. skill
-        # 7. app
-        # 8. identity
+        # - rag
+        # - internet
+        # - datasets
+        # - tool
+        # - model
+        # - skill
+        # - app
+        # - identity
         self.asset_type = asset_type
         # The check time. The value is a UNIX timestamp in seconds.
         self.check_time = check_time
-        # The event processing time. The value is a UNIX timestamp in seconds.
+        # The event handling time. The value is a UNIX timestamp in seconds.
         self.handle_time = handle_time
         # The primary key ID.
         self.id = id
@@ -180,6 +180,7 @@ class ListAIAgentEventResponseBodyData(DaraModel):
         # The risk description.
         self.risk_desc = risk_desc
         # The risk level of the scanned alert. Valid values:
+        # 
         # - **high**: High risk.
         # - **medium**: Medium risk.
         # - **low**: Low risk.
@@ -189,26 +190,26 @@ class ListAIAgentEventResponseBodyData(DaraModel):
         # The ID of the associated skill.
         self.skill_id = skill_id
         # The event source. Valid values:
-        # 1. cspm
-        # 2. aiguard
-        # 3. SASE
-        # 4. SAS 
-        # 5. Agent-Runtime-Guard
+        # - cspm
+        # - aiguard
+        # - SASE
+        # - SAS 
+        # - Agent-Runtime-Guard
         self.source = source
         # The status. Valid values:
-        # 1. unhandled: Pending.
-        # 2. handling: Processing.
-        # 3. fixed: Fixed.
-        # 4. ignored: Ignored.
-        # 5. rescanned: Rescanned.
+        # - unhandled: pending
+        # - handling: processing
+        # - fixed: fixed
+        # - ignored: ignored
+        # - rescanned: rescanned
         self.status = status
         # The cloud asset vendor. Valid values:
-        # - ** DIFY**: DIFY.
-        # - ** BAILIAN**: BAILIAN.
-        # - ** VOLCAI**: VOLCAI.
-        # - ** AGENTRUN**: AGENTRUN.
-        # - ** PAI**: PAI.
-        # - ** OpenClaw**: OpenClaw.
+        # - ** DIFY**: DIFY
+        # - ** BAILIAN**: BAILIAN
+        # - ** VOLCAI**: VOLCAI
+        # - ** AGENTRUN**: AGENTRUN
+        # - ** PAI**: PAI
+        # - ** OpenClaw**: OpenClaw
         self.vendor = vendor
 
     def validate(self):

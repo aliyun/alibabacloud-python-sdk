@@ -28,6 +28,7 @@ class ListAIAgentEventRequest(DaraModel):
         status: str = None,
         status_list: List[str] = None,
         vendor: str = None,
+        workspace_id: str = None,
     ):
         # The ID of the agent application.
         self.app_id = app_id
@@ -36,36 +37,41 @@ class ListAIAgentEventRequest(DaraModel):
         # The asset name.
         self.asset_name = asset_name
         # The type of the agent asset. Valid values:
-        # 1. rag
-        # 2. internet
-        # 3. datasets
-        # 4. tool
-        # 5. model
-        # 6. skill
-        # 7. app
-        # 8. identity
+        # - rag
+        # - internet
+        # - datasets
+        # - tool
+        # - model
+        # - skill
+        # - app
+        # - identity
         self.asset_type = asset_type
         # The current page number.
         self.current_page = current_page
-        # The infrastructure instance ID.
+        # The instance ID of the basic Settings.
         self.infra_instance_id = infra_instance_id
         # The name of the infrastructure.
         self.infra_name = infra_name
         # The region of the infrastructure.
         self.infra_region_id = infra_region_id
         # The language of the notification message. Valid values:
-        # - **zh** (default): Chinese.
+        # 
+        # - **zh**: Chinese. This is the default value.
         # - **en**: English.
         self.lang = lang
-        # The sort order. Valid values: asc for ascending order; desc for descending order.
+        # The sort order. Valid values:
+        # - asc: ascending order
+        # - desc: descending order
         self.order = order
-        # The field used for sorting. Currently, only sorting by check time is supported.
+        # The field by which to sort the results. Currently, only sorting by check time is supported.
         self.order_by = order_by
         # The number of entries per page.
         self.page_size = page_size
-        # The ID of the member account in the resource directory (Alibaba Cloud account). You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # >You can call the [DescribeMonitorAccounts](https://api.aliyun.com/document/Sas/2018-12-03/DescribeMonitorAccounts) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The risk level of the check item to query. Valid values:
+        # 
         # - **high**: High risk.
         # - **medium**: Medium risk.
         # - **low**: Low risk.
@@ -73,29 +79,31 @@ class ListAIAgentEventRequest(DaraModel):
         # The risk name. Fuzzy match is supported.
         self.risk_name = risk_name
         # The event source. Valid values:
-        # 1. cspm
-        # 2. aiguard
-        # 3. SASE
-        # 4. SAS 
-        # 5. Agent-Runtime-Guard
+        # - cspm
+        # - aiguard
+        # - SASE
+        # - SAS 
+        # - Agent-Runtime-Guard
         self.source = source
         # The event status. Valid values:
-        # 1. unhandled: Pending.
-        # 2. handling: Processing.
-        # 3. fixed: Fixed.
-        # 4. ignored: Ignored.
-        # 5. rescanned: Rescanned.
+        # - unhandled: pending
+        # - handling: processing
+        # - fixed: fixed
+        # - ignored: ignored
+        # - rescanned: rescanned
         self.status = status
         # The list of statuses.
         self.status_list = status_list
         # The cloud asset vendor. Valid values:
-        # - ** DIFY**: DIFY.
-        # - ** BAILIAN**: BAILIAN.
-        # - ** VOLCAI**: VOLCAI.
-        # - ** AGENTRUN**: AGENTRUN.
-        # - ** PAI**: PAI.
-        # - ** OpenClaw**: OpenClaw.
+        # - ** DIFY**: DIFY
+        # - ** BAILIAN**: BAILIAN
+        # - ** VOLCAI**: VOLCAI
+        # - ** AGENTRUN**: AGENTRUN
+        # - ** PAI**: PAI
+        # - ** OpenClaw**: OpenClaw
         self.vendor = vendor
+        # The ID of the workspace to which the associated agent belongs. If you specify this parameter, only events in the specified workspace are returned. If you do not specify this parameter, events are not filtered by workspace.
+        self.workspace_id = workspace_id
 
     def validate(self):
         pass
@@ -162,6 +170,9 @@ class ListAIAgentEventRequest(DaraModel):
         if self.vendor is not None:
             result['Vendor'] = self.vendor
 
+        if self.workspace_id is not None:
+            result['WorkspaceId'] = self.workspace_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -222,6 +233,9 @@ class ListAIAgentEventRequest(DaraModel):
 
         if m.get('Vendor') is not None:
             self.vendor = m.get('Vendor')
+
+        if m.get('WorkspaceId') is not None:
+            self.workspace_id = m.get('WorkspaceId')
 
         return self
 
