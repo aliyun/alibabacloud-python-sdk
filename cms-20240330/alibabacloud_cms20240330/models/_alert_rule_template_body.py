@@ -20,23 +20,26 @@ class AlertRuleTemplateBody(DaraModel):
         tags: List[main_models.Tag] = None,
         template_name: str = None,
     ):
-        # 模板描述
+        # The template description.
         self.description = description
-        # 业务级 key-value 标签，JSON 对象字符串，如 {"env":"prod"}，缺省为空对象；空串等价于不传
+        # Business-level key-value labels, represented as a JSON object string, such as {"env":"prod"}. The default value is an empty object. An empty string is equivalent to not passing this parameter.
         self.labels = labels
-        # 仅自定义 v2 模板支持。创建时可指定资源组，须通过前置鉴权确认；省略时由前置检查确定。更新已有模板时仅允许省略或传入原资源组，迁移资源组请使用 ChangeResourceGroup。不能通过 labels 设置或修改资源组。
+        # Supported only for custom v2 templates. You can specify a resource group when creating a template, which must be confirmed through pre-authentication. If omitted, it is determined by pre-checks. When updating an existing template, you can only omit this parameter or pass the original resource group. To migrate a resource group, use ChangeResourceGroup. You cannot set or modify the resource group through labels.
         self.resource_group_id = resource_group_id
-        # 规则配置，v2 wire JSON 对象字符串，顶层必须包含 datasourceConfig
+        # The rule configuration, represented as a v2 wire JSON object string. The top level must contain datasourceConfig.
         self.rule_configs = rule_configs
-        # 场景标签，JSON 数组字符串，如 ["Runbook"]，缺省为空数组；空串等价于不传
+        # Scenario tags, represented as a JSON array string, such as ["Runbook"]. The default value is an empty array. An empty string is equivalent to not passing this parameter.
         self.scenes = scenes
-        # 模板 schema 版本，缺省为 v2；v1 已被后端拒绝
+        # The schema version of the template. The default value is v2. v1 is rejected by the backend.
         self.schema_version = schema_version
-        # 模板启用状态：1 启用，0 禁用；缺省为 1
+        # The enabling status of the template. Valid values:
+        # - 1: Enabled.
+        # - 0: Disabled.
+        # Default value: 1.
         self.status = status
-        # 仅自定义 v2 模板支持。省略时不额外替换用户标签；空数组清空用户标签；非空数组替换整个用户标签集合。与 labels 同键不同值时返回参数错误。最多 20 个标签，key/value 最长 64 个字符；key 不得为空、重复、以 _ 开头或为 acs:rm:rgId。内部标签与资源组字段不作为用户标签返回。
+        # Supported only for custom v2 templates. If omitted, user tags are not additionally replaced. An empty array clears user tags. A non-empty array replaces the entire set of user tags. If a key has different values in tags and labels, a parameter error is returned. A maximum of 20 tags are allowed. The key and value can be up to 64 characters in length. The key cannot be empty, duplicate, start with an underscore (_), or be acs:rm:rgId. Internal tags and resource group fields are not returned as user tags.
         self.tags = tags
-        # 模板名称
+        # The template name.
         self.template_name = template_name
 
     def validate(self):

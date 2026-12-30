@@ -13,7 +13,9 @@ class GetAddonMetricsResponseBody(DaraModel):
         groups: List[main_models.GetAddonMetricsResponseBodyGroups] = None,
         request_id: str = None,
     ):
+        # The list of metric groups for the add-on.
         self.groups = groups
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -57,8 +59,11 @@ class GetAddonMetricsResponseBodyGroups(DaraModel):
         labels: List[main_models.GetAddonMetricsResponseBodyGroupsLabels] = None,
         metrics: List[main_models.GetAddonMetricsResponseBodyGroupsMetrics] = None,
     ):
+        # The name of the metric group.
         self.group = group
+        # The list of label definitions for the metric group.
         self.labels = labels
+        # The list of metrics in the group.
         self.metrics = metrics
 
     def validate(self):
@@ -119,10 +124,15 @@ class GetAddonMetricsResponseBodyGroupsMetrics(DaraModel):
         type: str = None,
         unit: str = None,
     ):
+        # The description.
         self.description = description
+        # The list of label definitions for the metric.
         self.labels = labels
+        # The name of the metric.
         self.metric = metric
+        # The metric type, such as `Counter` or `Gauge`.
         self.type = type
+        # The unit.
         self.unit = unit
 
     def validate(self):
@@ -184,8 +194,11 @@ class GetAddonMetricsResponseBodyGroupsMetricsLabels(DaraModel):
         key: str = None,
         source: str = None,
     ):
+        # The description.
         self.description = description
+        # The key of the metric label.
         self.key = key
+        # The business source.
         self.source = source
 
     def validate(self):
@@ -227,8 +240,11 @@ class GetAddonMetricsResponseBodyGroupsLabels(DaraModel):
         key: str = None,
         source: str = None,
     ):
+        # The description of the group label.
         self.description = description
+        # The key of the group label.
         self.key = key
+        # The source identifier of the group label. This field is returned when the source value is not empty and is omitted when the value is empty.
         self.source = source
 
     def validate(self):

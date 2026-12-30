@@ -19,13 +19,13 @@ class ListDigitalEmployeesRequest(DaraModel):
         resource_group_id: str = None,
         tags: List[main_models.Tag] = None,
     ):
-        # 按数字员工渠道类型过滤。不填时使用默认渠道。
+        # The channel type.
         self.channel = channel
         # The display name of the digital employee.
         self.display_name = display_name
         # The type of the digital employee.
         self.employee_type = employee_type
-        # The page size.
+        # The maximum number of results to return per page.
         # Default value:
         # 	20
         # Maximum value:

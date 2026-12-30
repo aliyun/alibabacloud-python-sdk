@@ -15,7 +15,6 @@ class CloudLensSubscription(DaraModel):
         owner_instance_id: str = None,
         product: str = None,
         region_id: str = None,
-        scope: str = None,
         source: str = None,
         status: str = None,
         subscription_id: str = None,
@@ -29,7 +28,6 @@ class CloudLensSubscription(DaraModel):
         self.owner_instance_id = owner_instance_id
         self.product = product
         self.region_id = region_id
-        self.scope = scope
         self.source = source
         self.status = status
         self.subscription_id = subscription_id
@@ -66,9 +64,6 @@ class CloudLensSubscription(DaraModel):
 
         if self.region_id is not None:
             result['regionId'] = self.region_id
-
-        if self.scope is not None:
-            result['scope'] = self.scope
 
         if self.source is not None:
             result['source'] = self.source
@@ -109,9 +104,6 @@ class CloudLensSubscription(DaraModel):
 
         if m.get('regionId') is not None:
             self.region_id = m.get('regionId')
-
-        if m.get('scope') is not None:
-            self.scope = m.get('scope')
 
         if m.get('source') is not None:
             self.source = m.get('source')

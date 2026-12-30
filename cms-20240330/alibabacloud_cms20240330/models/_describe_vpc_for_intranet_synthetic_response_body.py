@@ -18,12 +18,21 @@ class DescribeVpcForIntranetSyntheticResponseBody(DaraModel):
         total_count: int = None,
         vpcs: List[main_models.DescribeVpcForIntranetSyntheticResponseBodyVpcs] = None,
     ):
+        # The description of the processing result for this request.
         self.message = message
+        # The page number of the current query result. When queryAll is set to true, the page number of the merged result is 1.
         self.page_number = page_number
+        # The page size of the current query result. When queryAll is set to true, this value indicates the number of VPCs returned in the merged result.
         self.page_size = page_size
+        # Id of the request
         self.request_id = request_id
+        # Indicates whether the request was processed successfully. Valid values:
+        # - true: The request was processed successfully.
+        # - false: The request failed.
         self.success = success
+        # The total number of VPCs that meet the query conditions. When queryAll is set to true, this value indicates the number of VPCs returned in the merged result.
         self.total_count = total_count
+        # The list of virtual private clouds (VPCs) returned by the query. Each item includes the VPC ID and name.
         self.vpcs = vpcs
 
     def validate(self):
@@ -96,7 +105,9 @@ class DescribeVpcForIntranetSyntheticResponseBodyVpcs(DaraModel):
         vpc_id: str = None,
         vpc_name: str = None,
     ):
+        # The ID of the returned virtual private cloud (VPC).
         self.vpc_id = vpc_id
+        # The name of the returned virtual private cloud (VPC).
         self.vpc_name = vpc_name
 
     def validate(self):

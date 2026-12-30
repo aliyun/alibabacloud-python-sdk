@@ -56,15 +56,15 @@ class GetLicenseKeyResponseBodyData(DaraModel):
     ):
         # The creation time.
         self.created_at = created_at
-        # The description of the purpose of the access credential. If not specified, null is returned.
+        # The description of the access credential. If not specified, null is returned.
         self.description = description
-        # Indicates whether the access credential is the default credential.
+        # Indicates whether the access credential is the default one.
         self.is_default = is_default
         # The name of the access credential. The name is case-sensitive and must be 1 to 32 characters in length.
         self.key_name = key_name
         # The plaintext value of the access credential. Keep it secure and avoid writing it to logs.
         self.license_key = license_key
-        # The last modified time.
+        # The last update time.
         self.updated_at = updated_at
 
     def validate(self):

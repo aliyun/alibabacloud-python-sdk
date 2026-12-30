@@ -10,9 +10,9 @@ class ListLicenseKeysRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The maximum number of results per page.
+        # The maximum number of results to return per page.
         self.max_results = max_results
-        # The next page token.
+        # The token for the next page.
         self.next_token = next_token
 
     def validate(self):

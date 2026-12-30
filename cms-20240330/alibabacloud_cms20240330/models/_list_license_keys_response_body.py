@@ -15,11 +15,11 @@ class ListLicenseKeysResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The list of access credential metadata in the workspace, excluding the credential plaintext.
+        # The list of collection credential metadata in the workspace. The plaintext of the credentials is not included.
         self.data = data
-        # The maximum number of results per page.
+        # The maximum number of results to return per page.
         self.max_results = max_results
-        # The next page token.
+        # The token for the next page.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -79,15 +79,15 @@ class ListLicenseKeysResponseBodyData(DaraModel):
         key_name: str = None,
         updated_at: str = None,
     ):
-        # The creation time.
+        # The time when the credential was created.
         self.created_at = created_at
-        # The description of the purpose of the access credential. If not specified, null is returned.
+        # The description of the collection credential. If no description is provided, null is returned.
         self.description = description
-        # Indicates whether the access credential is the default credential.
+        # Indicates whether the credential is the default collection credential.
         self.is_default = is_default
-        # The name of the access credential. The name is case-sensitive and must be 1 to 32 characters in length.
+        # The name of the collection credential. The name is case-sensitive and must be 1 to 32 characters in length.
         self.key_name = key_name
-        # The last modified time.
+        # The time when the credential was last modified.
         self.updated_at = updated_at
 
     def validate(self):

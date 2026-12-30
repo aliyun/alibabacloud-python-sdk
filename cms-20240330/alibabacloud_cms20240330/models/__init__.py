@@ -289,6 +289,9 @@ from ._create_alert_robot_response import CreateAlertRobotResponse
 from ._create_alert_rule_request import CreateAlertRuleRequest
 from ._create_alert_rule_response_body import CreateAlertRuleResponseBody
 from ._create_alert_rule_response import CreateAlertRuleResponse
+from ._create_alert_rule_template_request import CreateAlertRuleTemplateRequest
+from ._create_alert_rule_template_response_body import CreateAlertRuleTemplateResponseBody
+from ._create_alert_rule_template_response import CreateAlertRuleTemplateResponse
 from ._create_alert_webhook_request import CreateAlertWebhookRequest
 from ._create_alert_webhook_response_body import CreateAlertWebhookResponseBody
 from ._create_alert_webhook_response import CreateAlertWebhookResponse
@@ -432,6 +435,9 @@ from ._delete_alert_robots_request import DeleteAlertRobotsRequest
 from ._delete_alert_robots_shrink_request import DeleteAlertRobotsShrinkRequest
 from ._delete_alert_robots_response_body import DeleteAlertRobotsResponseBody
 from ._delete_alert_robots_response import DeleteAlertRobotsResponse
+from ._delete_alert_rule_template_request import DeleteAlertRuleTemplateRequest
+from ._delete_alert_rule_template_response_body import DeleteAlertRuleTemplateResponseBody
+from ._delete_alert_rule_template_response import DeleteAlertRuleTemplateResponse
 from ._delete_alert_rules_request import DeleteAlertRulesRequest
 from ._delete_alert_rules_shrink_request import DeleteAlertRulesShrinkRequest
 from ._delete_alert_rules_response_body import DeleteAlertRulesResponseBody
@@ -920,6 +926,10 @@ from ._list_alert_robots_request import ListAlertRobotsRequest
 from ._list_alert_robots_shrink_request import ListAlertRobotsShrinkRequest
 from ._list_alert_robots_response_body import ListAlertRobotsResponseBody
 from ._list_alert_robots_response import ListAlertRobotsResponse
+from ._list_alert_rule_template_request import ListAlertRuleTemplateRequest
+from ._list_alert_rule_template_shrink_request import ListAlertRuleTemplateShrinkRequest
+from ._list_alert_rule_template_response_body import ListAlertRuleTemplateResponseBody
+from ._list_alert_rule_template_response import ListAlertRuleTemplateResponse
 from ._list_alert_rule_templates_request import ListAlertRuleTemplatesRequest
 from ._list_alert_rule_templates_response_body import ListAlertRuleTemplatesResponseBody
 from ._list_alert_rule_templates_response import ListAlertRuleTemplatesResponse
@@ -1253,6 +1263,9 @@ from ._update_alert_robot_response import UpdateAlertRobotResponse
 from ._update_alert_rule_request import UpdateAlertRuleRequest
 from ._update_alert_rule_response_body import UpdateAlertRuleResponseBody
 from ._update_alert_rule_response import UpdateAlertRuleResponse
+from ._update_alert_rule_template_request import UpdateAlertRuleTemplateRequest
+from ._update_alert_rule_template_response_body import UpdateAlertRuleTemplateResponseBody
+from ._update_alert_rule_template_response import UpdateAlertRuleTemplateResponse
 from ._update_alert_rule_template_arms_sync_request import UpdateAlertRuleTemplateArmsSyncRequest
 from ._update_alert_rule_template_arms_sync_response_body import UpdateAlertRuleTemplateArmsSyncResponseBody
 from ._update_alert_rule_template_arms_sync_response import UpdateAlertRuleTemplateArmsSyncResponse
@@ -2398,6 +2411,9 @@ __all__ = [
     CreateAlertRuleRequest,
     CreateAlertRuleResponseBody,
     CreateAlertRuleResponse,
+    CreateAlertRuleTemplateRequest,
+    CreateAlertRuleTemplateResponseBody,
+    CreateAlertRuleTemplateResponse,
     CreateAlertWebhookRequest,
     CreateAlertWebhookResponseBody,
     CreateAlertWebhookResponse,
@@ -2541,6 +2557,9 @@ __all__ = [
     DeleteAlertRobotsShrinkRequest,
     DeleteAlertRobotsResponseBody,
     DeleteAlertRobotsResponse,
+    DeleteAlertRuleTemplateRequest,
+    DeleteAlertRuleTemplateResponseBody,
+    DeleteAlertRuleTemplateResponse,
     DeleteAlertRulesRequest,
     DeleteAlertRulesShrinkRequest,
     DeleteAlertRulesResponseBody,
@@ -3029,6 +3048,10 @@ __all__ = [
     ListAlertRobotsShrinkRequest,
     ListAlertRobotsResponseBody,
     ListAlertRobotsResponse,
+    ListAlertRuleTemplateRequest,
+    ListAlertRuleTemplateShrinkRequest,
+    ListAlertRuleTemplateResponseBody,
+    ListAlertRuleTemplateResponse,
     ListAlertRuleTemplatesRequest,
     ListAlertRuleTemplatesResponseBody,
     ListAlertRuleTemplatesResponse,
@@ -3362,6 +3385,9 @@ __all__ = [
     UpdateAlertRuleRequest,
     UpdateAlertRuleResponseBody,
     UpdateAlertRuleResponse,
+    UpdateAlertRuleTemplateRequest,
+    UpdateAlertRuleTemplateResponseBody,
+    UpdateAlertRuleTemplateResponse,
     UpdateAlertRuleTemplateArmsSyncRequest,
     UpdateAlertRuleTemplateArmsSyncResponseBody,
     UpdateAlertRuleTemplateArmsSyncResponse,

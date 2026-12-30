@@ -97,8 +97,9 @@ class ListDigitalEmployeesResponseBodyDigitalEmployees(DaraModel):
         tags: List[main_models.Tag] = None,
         update_time: str = None,
     ):
+        # The attributes.
         self.attributes = attributes
-        # 数字员工渠道类型。
+        # The channel type.
         self.channel = channel
         # The creation time.
         # 
@@ -120,7 +121,7 @@ class ListDigitalEmployeesResponseBodyDigitalEmployees(DaraModel):
         self.resource_group_id = resource_group_id
         # The ARN of the role.
         self.role_arn = role_arn
-        # 数字员工状态：0 表示正常，1 表示禁用。
+        # The status of the digital employee.
         self.status = status
         # The tags.
         self.tags = tags

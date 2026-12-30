@@ -15,12 +15,22 @@ class DescribeVpcForIntranetSyntheticRequest(DaraModel):
         region: str = None,
         vpc_id: str = None,
     ):
+        # The maximum number of data records to return in this request.
         self.max_results = max_results
+        # The optional string query parameter for pagination. The example value demonstrates the string format only and cannot be used directly for pagination. To query VPCs by page, omit this parameter and use pageNumber and pageSize to specify the page number and page size.
         self.next_token = next_token
+        # The page number to query. This parameter takes effect only when queryAll is set to false. Default value: 1.
         self.page_number = page_number
+        # The maximum number of VPCs to return per page. This parameter takes effect only when queryAll is set to false. Valid values: 1 to 50. Default value: 10.
         self.page_size = page_size
+        # Specifies whether to merge the query results of all pages. Valid values:
+        # - true: Merges the results of all pages.
+        # - false: Queries results by page.
+        # Default value: false.
         self.query_all = query_all
+        # The ID of the region where the VPCs to query are located.
         self.region = region
+        # The ID of the virtual private cloud (VPC) to query. This parameter is used to filter results by VPC.
         self.vpc_id = vpc_id
 
     def validate(self):

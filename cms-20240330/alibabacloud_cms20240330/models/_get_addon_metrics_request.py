@@ -11,8 +11,11 @@ class GetAddonMetricsRequest(DaraModel):
         environment_type: str = None,
         version: str = None,
     ):
+        # The locale. Default value: zh. Valid values: zh, en.
         self.aliyun_lang = aliyun_lang
+        # The environment.
         self.environment_type = environment_type
+        # The component version.
         self.version = version
 
     def validate(self):

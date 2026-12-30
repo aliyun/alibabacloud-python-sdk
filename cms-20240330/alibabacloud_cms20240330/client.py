@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+import builtins as _builtins
+import importlib as _importlib
 import json
 
 from typing import Dict, Generator, AsyncGenerator
@@ -16,6 +18,21 @@ from darabonba.runtime import RuntimeOptions
 from darabonba.url import Url as DaraURL
 from darabonba.utils.stream import Stream as DaraStream
 
+def _get_product_version(package_name):
+  try:
+    return _importlib.import_module('importlib.metadata').version(package_name) or 'u'
+  except ImportError:
+    try:
+      return _importlib.import_module('pkg_resources').get_distribution(package_name).version or 'u'
+    except Exception:
+      pass
+  except Exception:
+    pass
+  try:
+    return _importlib.import_module(__package__).__version__ or 'u'
+  except Exception:
+    return 'u'
+
 """
 """
 class Client(OpenApiClient):
@@ -25,6 +42,7 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        _endpoint_source = _builtins.getattr(self, '_endpoint', None)
         self._product_id = 'Cms'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
@@ -78,6 +96,16 @@ class Client(OpenApiClient):
         }
         self.check_config(config)
         self._endpoint = self.get_endpoint('cms', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
+        if _builtins.getattr(self, '_attribute_map', None) is not None:
+            if self._attribute_map.key is None:
+                self._attribute_map.key = {}
+            self._attribute_map.key['productVersion'] = _get_product_version("alibabacloud_cms20240330")
+            if not _builtins.getattr(self, '_endpoint', None):
+                self._attribute_map.key['endpointSource'] = 'u'
+            elif _builtins.getattr(self, '_endpoint', None) != _endpoint_source:
+                self._attribute_map.key['endpointSource'] = 'l'
+            else:
+                self._attribute_map.key['endpointSource'] = 'p'
 
     def get_endpoint(
         self,
@@ -1896,6 +1924,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.create_alert_rule_with_options_async(request, headers, runtime)
+
+    def create_alert_rule_template_with_options(
+        self,
+        request: main_models.CreateAlertRuleTemplateRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAlertRuleTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.body):
+            query['body'] = request.body
+        if not DaraCore.is_null(request.lang):
+            query['lang'] = request.lang
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(request.template_body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAlertRuleTemplate',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/alertRuleTemplate/create',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAlertRuleTemplateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_alert_rule_template_with_options_async(
+        self,
+        request: main_models.CreateAlertRuleTemplateRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAlertRuleTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.body):
+            query['body'] = request.body
+        if not DaraCore.is_null(request.lang):
+            query['lang'] = request.lang
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(request.template_body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAlertRuleTemplate',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/alertRuleTemplate/create',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAlertRuleTemplateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_alert_rule_template(
+        self,
+        request: main_models.CreateAlertRuleTemplateRequest,
+    ) -> main_models.CreateAlertRuleTemplateResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_alert_rule_template_with_options(request, headers, runtime)
+
+    async def create_alert_rule_template_async(
+        self,
+        request: main_models.CreateAlertRuleTemplateRequest,
+    ) -> main_models.CreateAlertRuleTemplateResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_alert_rule_template_with_options_async(request, headers, runtime)
 
     def create_alert_webhook_with_options(
         self,
@@ -6354,6 +6464,94 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.delete_alert_robots_with_options_async(request, headers, runtime)
+
+    def delete_alert_rule_template_with_options(
+        self,
+        request: main_models.DeleteAlertRuleTemplateRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAlertRuleTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.force_delete):
+            query['forceDelete'] = request.force_delete
+        if not DaraCore.is_null(request.id):
+            query['id'] = request.id
+        if not DaraCore.is_null(request.lang):
+            query['lang'] = request.lang
+        if not DaraCore.is_null(request.uuid):
+            query['uuid'] = request.uuid
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAlertRuleTemplate',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/alertRuleTemplate/delete',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAlertRuleTemplateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_alert_rule_template_with_options_async(
+        self,
+        request: main_models.DeleteAlertRuleTemplateRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAlertRuleTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.force_delete):
+            query['forceDelete'] = request.force_delete
+        if not DaraCore.is_null(request.id):
+            query['id'] = request.id
+        if not DaraCore.is_null(request.lang):
+            query['lang'] = request.lang
+        if not DaraCore.is_null(request.uuid):
+            query['uuid'] = request.uuid
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAlertRuleTemplate',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/alertRuleTemplate/delete',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAlertRuleTemplateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_alert_rule_template(
+        self,
+        request: main_models.DeleteAlertRuleTemplateRequest,
+    ) -> main_models.DeleteAlertRuleTemplateResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_alert_rule_template_with_options(request, headers, runtime)
+
+    async def delete_alert_rule_template_async(
+        self,
+        request: main_models.DeleteAlertRuleTemplateRequest,
+    ) -> main_models.DeleteAlertRuleTemplateResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_alert_rule_template_with_options_async(request, headers, runtime)
 
     def delete_alert_rules_with_options(
         self,
@@ -19543,6 +19741,166 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_alert_robots_with_options_async(request, headers, runtime)
 
+    def list_alert_rule_template_with_options(
+        self,
+        tmp_req: main_models.ListAlertRuleTemplateRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAlertRuleTemplateResponse:
+        tmp_req.validate()
+        request = main_models.ListAlertRuleTemplateShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.tags):
+            request.tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.tags, 'tags', 'json')
+        query = {}
+        if not DaraCore.is_null(request.alert_type):
+            query['alertType'] = request.alert_type
+        if not DaraCore.is_null(request.datasource):
+            query['datasource'] = request.datasource
+        if not DaraCore.is_null(request.filter_body):
+            query['filterBody'] = request.filter_body
+        if not DaraCore.is_null(request.is_system):
+            query['isSystem'] = request.is_system
+        if not DaraCore.is_null(request.label):
+            query['label'] = request.label
+        if not DaraCore.is_null(request.labels):
+            query['labels'] = request.labels
+        if not DaraCore.is_null(request.lang):
+            query['lang'] = request.lang
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.namespace):
+            query['namespace'] = request.namespace
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.product_category):
+            query['productCategory'] = request.product_category
+        if not DaraCore.is_null(request.resource_group_id):
+            query['resourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.scenes):
+            query['scenes'] = request.scenes
+        if not DaraCore.is_null(request.schema_version):
+            query['schemaVersion'] = request.schema_version
+        if not DaraCore.is_null(request.sub_type):
+            query['subType'] = request.sub_type
+        if not DaraCore.is_null(request.tags_shrink):
+            query['tags'] = request.tags_shrink
+        if not DaraCore.is_null(request.template_name):
+            query['templateName'] = request.template_name
+        if not DaraCore.is_null(request.uuid):
+            query['uuid'] = request.uuid
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAlertRuleTemplate',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/alertruleTemplate/list',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAlertRuleTemplateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_alert_rule_template_with_options_async(
+        self,
+        tmp_req: main_models.ListAlertRuleTemplateRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAlertRuleTemplateResponse:
+        tmp_req.validate()
+        request = main_models.ListAlertRuleTemplateShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.tags):
+            request.tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.tags, 'tags', 'json')
+        query = {}
+        if not DaraCore.is_null(request.alert_type):
+            query['alertType'] = request.alert_type
+        if not DaraCore.is_null(request.datasource):
+            query['datasource'] = request.datasource
+        if not DaraCore.is_null(request.filter_body):
+            query['filterBody'] = request.filter_body
+        if not DaraCore.is_null(request.is_system):
+            query['isSystem'] = request.is_system
+        if not DaraCore.is_null(request.label):
+            query['label'] = request.label
+        if not DaraCore.is_null(request.labels):
+            query['labels'] = request.labels
+        if not DaraCore.is_null(request.lang):
+            query['lang'] = request.lang
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.namespace):
+            query['namespace'] = request.namespace
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.product_category):
+            query['productCategory'] = request.product_category
+        if not DaraCore.is_null(request.resource_group_id):
+            query['resourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.scenes):
+            query['scenes'] = request.scenes
+        if not DaraCore.is_null(request.schema_version):
+            query['schemaVersion'] = request.schema_version
+        if not DaraCore.is_null(request.sub_type):
+            query['subType'] = request.sub_type
+        if not DaraCore.is_null(request.tags_shrink):
+            query['tags'] = request.tags_shrink
+        if not DaraCore.is_null(request.template_name):
+            query['templateName'] = request.template_name
+        if not DaraCore.is_null(request.uuid):
+            query['uuid'] = request.uuid
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAlertRuleTemplate',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/alertruleTemplate/list',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAlertRuleTemplateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_alert_rule_template(
+        self,
+        request: main_models.ListAlertRuleTemplateRequest,
+    ) -> main_models.ListAlertRuleTemplateResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_alert_rule_template_with_options(request, headers, runtime)
+
+    async def list_alert_rule_template_async(
+        self,
+        request: main_models.ListAlertRuleTemplateRequest,
+    ) -> main_models.ListAlertRuleTemplateResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_alert_rule_template_with_options_async(request, headers, runtime)
+
     def list_alert_rule_templates_with_options(
         self,
         request: main_models.ListAlertRuleTemplatesRequest,
@@ -29788,6 +30146,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_alert_rule_with_options_async(alert_rule_id, request, headers, runtime)
+
+    def update_alert_rule_template_with_options(
+        self,
+        request: main_models.UpdateAlertRuleTemplateRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAlertRuleTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.body):
+            query['body'] = request.body
+        if not DaraCore.is_null(request.lang):
+            query['lang'] = request.lang
+        if not DaraCore.is_null(request.uuid):
+            query['uuid'] = request.uuid
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(request.template_body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAlertRuleTemplate',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/alertRuleTemplate/update',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAlertRuleTemplateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_alert_rule_template_with_options_async(
+        self,
+        request: main_models.UpdateAlertRuleTemplateRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAlertRuleTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.body):
+            query['body'] = request.body
+        if not DaraCore.is_null(request.lang):
+            query['lang'] = request.lang
+        if not DaraCore.is_null(request.uuid):
+            query['uuid'] = request.uuid
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(request.template_body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAlertRuleTemplate',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/alertRuleTemplate/update',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAlertRuleTemplateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_alert_rule_template(
+        self,
+        request: main_models.UpdateAlertRuleTemplateRequest,
+    ) -> main_models.UpdateAlertRuleTemplateResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_alert_rule_template_with_options(request, headers, runtime)
+
+    async def update_alert_rule_template_async(
+        self,
+        request: main_models.UpdateAlertRuleTemplateRequest,
+    ) -> main_models.UpdateAlertRuleTemplateResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_alert_rule_template_with_options_async(request, headers, runtime)
 
     def update_alert_rule_template_arms_sync_with_options(
         self,
