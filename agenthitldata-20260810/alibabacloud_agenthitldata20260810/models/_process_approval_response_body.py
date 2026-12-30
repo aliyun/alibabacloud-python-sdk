@@ -10,12 +10,12 @@ class ProcessApprovalResponseBody(DaraModel):
         request_id: str = None,
         status: str = None,
     ):
-        # The ID of the API request, which is used to correlate requests and troubleshoot issues.
+        # The ID of the request. The ID is used to correlate requests and troubleshoot issues.
         self.request_id = request_id
         # The approval status after the action is performed. Valid values:
-        # - APPROVED: The request is approved.
-        # - REJECTED: The request is rejected.
-        # - RECALLED: The request is recalled.
+        # - APPROVED: The ticket is approved.
+        # - REJECTED: The ticket is rejected.
+        # - RECALLED: The ticket is recalled.
         self.status = status
 
     def validate(self):

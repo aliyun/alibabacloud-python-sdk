@@ -9,18 +9,21 @@ class ProcessApprovalRequest(DaraModel):
         self,
         approval_req_id: str = None,
         decision: str = None,
+        post_approval_execution_mode: str = None,
     ):
-        # The ID of the approval request. The value can be up to 128 characters in length.
+        # The ID of the approval ticket. The value can be up to 128 characters in length.
         # 
         # This parameter is required.
         self.approval_req_id = approval_req_id
-        # The action to perform on the approval request. Valid values:
-        # - Approve: Approves the request. Only designated approvers can approve the request.
-        # - Reject: Rejects the request. Only designated approvers can reject the request.
-        # - Recall: Recalls the request. Only the initiator can recall the request.
+        # The action to perform on the approval ticket. Valid values:
+        # - Approve: Approves the ticket. Only designated approvers can approve the ticket.
+        # - Reject: Rejects the ticket. Only designated approvers can reject the ticket.
+        # - Recall: Recalls the ticket. Only the initiator can recall the ticket.
         # 
         # This parameter is required.
         self.decision = decision
+        # The execution mode after the approval ticket is approved.
+        self.post_approval_execution_mode = post_approval_execution_mode
 
     def validate(self):
         pass
@@ -36,6 +39,9 @@ class ProcessApprovalRequest(DaraModel):
         if self.decision is not None:
             result['Decision'] = self.decision
 
+        if self.post_approval_execution_mode is not None:
+            result['PostApprovalExecutionMode'] = self.post_approval_execution_mode
+
         return result
 
     def from_map(self, m: dict = None):
@@ -45,6 +51,9 @@ class ProcessApprovalRequest(DaraModel):
 
         if m.get('Decision') is not None:
             self.decision = m.get('Decision')
+
+        if m.get('PostApprovalExecutionMode') is not None:
+            self.post_approval_execution_mode = m.get('PostApprovalExecutionMode')
 
         return self
 

@@ -22,6 +22,7 @@ class GetApprovalResponseBody(DaraModel):
         created_at: str = None,
         description: str = None,
         expired_at: str = None,
+        post_approval_execution: main_models.GetApprovalResponseBodyPostApprovalExecution = None,
         region_id: str = None,
         request_id: str = None,
         requester_principal_id: str = None,
@@ -34,40 +35,41 @@ class GetApprovalResponseBody(DaraModel):
     ):
         # The action plan submitted for approval, which lists the actions to be executed.
         self.action_plan = action_plan
-        # The execution scenario of the agent.
-        # 
+        # The execution scenario of the agent. Valid values:
         # - Chat
         # - ScheduledTask
         self.agent_scene = agent_scene
-        # The ID of the approval ticket. You can use this ID to query the details of the approval ticket or process the approval ticket.
+        # The ID of the approval request. You can use this ID to query the details of the approval request or process the approval request.
         self.approval_req_id = approval_req_id
-        # The time when the approval ticket was actually processed. This field may have a value when the ticket is approved, rejected, or recalled. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+        # The time when the approval request was actually processed. This field may have a value when the request is approved, rejected, or recalled. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
         self.approved_at = approved_at
-        # The identifier of the principal that actually performed the approve, reject, or recall operation.
+        # The ID of the principal that actually approved, rejected, or recalled the request.
         self.approver_principal_id = approver_principal_id
-        # The RAM username of the user who actually processed the approval ticket. This field is returned only when the username can be queried.
+        # The name of the RAM user who actually processed the approval request. This field is returned only when the username can be queried.
         self.approver_principal_name = approver_principal_name
-        # The type of the principal that actually processed the approval ticket. This type and ApproverPrincipalId together identify the actual processor.
+        # The type of the principal that actually processed the approval request. This type is used together with ApproverPrincipalId to identify the actual processor.
         self.approver_principal_type = approver_principal_type
-        # The information about the assigned approvers configured for the approval ticket.
+        # The information about the assigned approvers configured for the approval request.
         self.assigned_approver_info = assigned_approver_info
         # The name of the client agent that initiated the operation.
         self.client_agent_name = client_agent_name
-        # The creation time of the approval ticket. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+        # The time when the approval request was created. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
         self.created_at = created_at
-        # The description of the action plan provided by the initiator when submitting the approval ticket.
+        # The description of the action plan provided by the initiator when submitting the approval request.
         self.description = description
-        # The expiration time of the approval ticket. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+        # The expiration time of the approval request. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
         self.expired_at = expired_at
-        # The ID of the Alibaba Cloud region to which the approval ticket belongs.
+        # The information about the post-approval execution policy, including the supported execution modes, the default execution mode, and the selected execution mode after approval. This field is returned only when a post-approval execution policy is configured during the creation of the approval request.
+        self.post_approval_execution = post_approval_execution
+        # The ID of the Alibaba Cloud region to which the approval request belongs.
         self.region_id = region_id
-        # The ID of the request. You can use the ID to associate requests and troubleshoot issues.
+        # The ID of the request. You can use the ID to correlate requests and troubleshoot issues.
         self.request_id = request_id
-        # The identifier of the principal that initiated the approval ticket. This ID and RequesterPrincipalType together identify the initiator.
+        # The ID of the principal that initiated the approval request. This ID is used together with RequesterPrincipalType to identify the initiator.
         self.requester_principal_id = requester_principal_id
-        # The RAM username of the user who initiated the approval. This field is returned only when the username can be queried.
+        # The name of the RAM user who initiated the approval request. This field is returned only when the username can be queried.
         self.requester_principal_name = requester_principal_name
-        # The type of the principal that initiated the approval ticket. Valid values:
+        # The type of the principal that initiated the approval request. Valid values:
         # - sub: RAM user.
         # - customer: Alibaba Cloud account.
         # - AssumedRoleUser: session principal that assumes a RAM role.
@@ -76,19 +78,21 @@ class GetApprovalResponseBody(DaraModel):
         self.risk_summary = risk_summary
         # The name of the server agent involved in the operation.
         self.server_agent_name = server_agent_name
-        # The current status of the approval ticket. Valid values:
-        # - PENDING: Pending.
-        # - APPROVED: Approved.
-        # - REJECTED: Rejected.
-        # - RECALLED: Recalled.
-        # - EXPIRED: Expired.
+        # The current status of the approval request. Valid values:
+        # - PENDING: The request is pending.
+        # - APPROVED: The request is approved.
+        # - REJECTED: The request is rejected.
+        # - RECALLED: The request is recalled.
+        # - EXPIRED: The request has expired.
         self.status = status
-        # The title of the approval ticket, which summarizes the action plan submitted for approval.
+        # The title of the approval request, which summarizes the action plan submitted for approval.
         self.title = title
 
     def validate(self):
         if self.assigned_approver_info:
             self.assigned_approver_info.validate()
+        if self.post_approval_execution:
+            self.post_approval_execution.validate()
 
     def to_map(self):
         result = dict()
@@ -130,6 +134,9 @@ class GetApprovalResponseBody(DaraModel):
 
         if self.expired_at is not None:
             result['ExpiredAt'] = self.expired_at
+
+        if self.post_approval_execution is not None:
+            result['PostApprovalExecution'] = self.post_approval_execution.to_map()
 
         if self.region_id is not None:
             result['RegionId'] = self.region_id
@@ -199,6 +206,10 @@ class GetApprovalResponseBody(DaraModel):
         if m.get('ExpiredAt') is not None:
             self.expired_at = m.get('ExpiredAt')
 
+        if m.get('PostApprovalExecution') is not None:
+            temp_model = main_models.GetApprovalResponseBodyPostApprovalExecution()
+            self.post_approval_execution = temp_model.from_map(m.get('PostApprovalExecution'))
+
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
 
@@ -228,12 +239,62 @@ class GetApprovalResponseBody(DaraModel):
 
         return self
 
+class GetApprovalResponseBodyPostApprovalExecution(DaraModel):
+    def __init__(
+        self,
+        default_mode: str = None,
+        selected_mode: str = None,
+        supported_modes: List[str] = None,
+    ):
+        # The default post-approval execution mode for the approval request. This default value is used when you call ProcessApproval to approve the request without specifying an execution mode. Valid values:
+        # - RequireConfirm: Secondary confirmation is required before execution after the request is approved.
+        # - AutoExecute: The request is automatically executed after approval without secondary confirmation.
+        self.default_mode = default_mode
+        # The actual post-approval execution mode selected when the request is approved. This field is returned only when the status of the approval request is APPROVED and the execution mode is recorded. Valid values:
+        # - RequireConfirm: Secondary confirmation is required before execution after the request is approved.
+        # - AutoExecute: The request is automatically executed after approval without secondary confirmation.
+        self.selected_mode = selected_mode
+        # The list of post-approval execution modes supported by the approval request.
+        self.supported_modes = supported_modes
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.default_mode is not None:
+            result['DefaultMode'] = self.default_mode
+
+        if self.selected_mode is not None:
+            result['SelectedMode'] = self.selected_mode
+
+        if self.supported_modes is not None:
+            result['SupportedModes'] = self.supported_modes
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('DefaultMode') is not None:
+            self.default_mode = m.get('DefaultMode')
+
+        if m.get('SelectedMode') is not None:
+            self.selected_mode = m.get('SelectedMode')
+
+        if m.get('SupportedModes') is not None:
+            self.supported_modes = m.get('SupportedModes')
+
+        return self
+
 class GetApprovalResponseBodyAssignedApproverInfo(DaraModel):
     def __init__(
         self,
         approvers: List[main_models.GetApprovalResponseBodyAssignedApproverInfoApprovers] = None,
     ):
-        # The list of assigned approvers. Each item describes a principal assigned to process the approval ticket.
+        # The list of assigned approvers. Each item describes a principal assigned to process the request.
         self.approvers = approvers
 
     def validate(self):
@@ -273,11 +334,11 @@ class GetApprovalResponseBodyAssignedApproverInfoApprovers(DaraModel):
         approver_principal_name: str = None,
         approver_principal_type: str = None,
     ):
-        # The principal identifier of the assigned approver.
+        # The ID of the assigned approver.
         self.approver_principal_id = approver_principal_id
-        # The RAM username of the assigned approver. This field is returned only when the username can be queried.
+        # The name of the RAM user who is the assigned approver. This field is returned only when the username can be queried.
         self.approver_principal_name = approver_principal_name
-        # The principal type of the assigned approver.
+        # The type of the assigned approver.
         self.approver_principal_type = approver_principal_type
 
     def validate(self):

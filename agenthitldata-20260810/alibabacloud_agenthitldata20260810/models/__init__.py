@@ -13,6 +13,7 @@ from ._process_approval_response_body import ProcessApprovalResponseBody
 from ._process_approval_response import ProcessApprovalResponse
 from ._get_approval_response_body import GetApprovalResponseBodyAssignedApproverInfoApprovers
 from ._get_approval_response_body import GetApprovalResponseBodyAssignedApproverInfo
+from ._get_approval_response_body import GetApprovalResponseBodyPostApprovalExecution
 from ._list_approvals_response_body import ListApprovalsResponseBodyApprovals
 
 __all__ = [
@@ -27,5 +28,6 @@ __all__ = [
     ProcessApprovalResponse,
     GetApprovalResponseBodyAssignedApproverInfoApprovers,
     GetApprovalResponseBodyAssignedApproverInfo,
+    GetApprovalResponseBodyPostApprovalExecution,
     ListApprovalsResponseBodyApprovals
 ]

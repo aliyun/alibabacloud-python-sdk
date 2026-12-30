@@ -9,7 +9,7 @@ class GetApprovalRequest(DaraModel):
         self,
         approval_req_id: str = None,
     ):
-        # The ID of the approval ticket. The ID can be up to 128 characters in length.
+        # The ID of the approval request. The ID can be up to 128 characters in length.
         # 
         # This parameter is required.
         self.approval_req_id = approval_req_id
