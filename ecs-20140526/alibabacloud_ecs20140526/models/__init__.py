@@ -1572,6 +1572,7 @@ from ._describe_image_support_instance_types_request import DescribeImageSupport
 from ._describe_image_support_instance_types_response_body import DescribeImageSupportInstanceTypesResponseBodyInstanceTypesInstanceType
 from ._describe_image_support_instance_types_response_body import DescribeImageSupportInstanceTypesResponseBodyInstanceTypes
 from ._describe_images_request import DescribeImagesRequestFilter
+from ._describe_images_request import DescribeImagesRequestInstanceOptions
 from ._describe_images_request import DescribeImagesRequestTag
 from ._describe_images_response_body import DescribeImagesResponseBodyImagesImageDetectionOptionsItemsItem
 from ._describe_images_response_body import DescribeImagesResponseBodyImagesImageDetectionOptionsItems
@@ -3683,6 +3684,7 @@ __all__ = [
     DescribeImageSupportInstanceTypesResponseBodyInstanceTypesInstanceType,
     DescribeImageSupportInstanceTypesResponseBodyInstanceTypes,
     DescribeImagesRequestFilter,
+    DescribeImagesRequestInstanceOptions,
     DescribeImagesRequestTag,
     DescribeImagesResponseBodyImagesImageDetectionOptionsItemsItem,
     DescribeImagesResponseBodyImagesImageDetectionOptionsItems,

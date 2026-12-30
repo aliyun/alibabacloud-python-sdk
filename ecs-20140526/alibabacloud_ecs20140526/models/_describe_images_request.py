@@ -19,6 +19,7 @@ class DescribeImagesRequest(DaraModel):
         image_name: str = None,
         image_owner_alias: str = None,
         image_owner_id: int = None,
+        instance_options: main_models.DescribeImagesRequestInstanceOptions = None,
         instance_type: str = None,
         is_public: bool = None,
         is_support_cloudinit: bool = None,
@@ -39,10 +40,10 @@ class DescribeImagesRequest(DaraModel):
         usable: bool = None,
         usage: str = None,
     ):
-        # The scenario in which the image is used. Valid values:
+        # The scenario where the image is used. Valid values:
         # 
-        # - CreateEcs (default): Create an instance.
-        # - ChangeOS: Replace the system disk or operating system.
+        # - CreateEcs (default): Creates an instance.
+        # - ChangeOS: Replaces the system disk or operating system.
         self.action_type = action_type
         # The architecture of the image. Valid values:
         # 
@@ -50,10 +51,10 @@ class DescribeImagesRequest(DaraModel):
         # - x86_64
         # - arm64
         self.architecture = architecture
-        # Specifies whether to only perform a dry run for this request.
+        # Specifies whether to only perform a dry run on this request.
         #          
-        # - true: Sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, whether the Resource Access Management (RAM) user has authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the error code DryRunOperation is returned.  
-        # - false: Sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and resources are directly queried. 
+        # - true: Sends a check request and does not query resources. Check items include whether the AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether required parameters are specified. If the check fails, an error is returned. If the check succeeds, the DryRunOperation error code is returned.  
+        # - false: Sends a normal request. If the check succeeds, the 2XX HTTP status code is returned and resources are queried. 
         # 
         # Default value: false.
         self.dry_run = dry_run
@@ -62,16 +63,16 @@ class DescribeImagesRequest(DaraModel):
         # The name of the image family. You can set this parameter to filter images that belong to the specified image family when you query images.
         # 
         # Default value: null.
-        # > For information about the image families associated with official Alibaba Cloud images, see [Overview of public images](https://help.aliyun.com/document_detail/108393.html).
+        # > For information about the image family associated with official Alibaba Cloud images, see [Overview of public images](https://help.aliyun.com/document_detail/108393.html).
         self.image_family = image_family
         # The image ID.
         # 
         # <details>
         # <summary>Naming conventions for image IDs</summary>
         # 
-        # - Public images: Named based on the operating system version, architecture, language, and release date. For example, the image ID for the 64-bit English version of Windows Server 2008 R2 Enterprise Edition is win2008r2_64_ent_sp1_en-us_40G_alibase_20190318.vhd.
+        # - Public images: named after the operating system version, architecture, language, and release date. For example, the image ID for the 64-bit English version of Windows Server 2008 R2 Enterprise Edition is win2008r2_64_ent_sp1_en-us_40G_alibase_20190318.vhd.
         # 
-        # - Custom images, shared images, Alibaba Cloud Marketplace images, and community images: The image ID starts with the letter m.
+        # - Custom images, shared images, Alibaba Cloud Marketplace images, and community images: start with the letter m.
         # 
         # </details>
         self.image_id = image_id
@@ -79,25 +80,27 @@ class DescribeImagesRequest(DaraModel):
         self.image_name = image_name
         # The source of the image. Valid values:
         # 
-        # - system: Images provided by Alibaba Cloud that are not published in Alibaba Cloud Marketplace. This is different from the concept of public images in the console.
+        # - system: Public images provided by Alibaba Cloud that are not published in Alibaba Cloud Marketplace. This is different from the concept of public images in the console.
         # - self: Custom images that you created.
-        # - others: Shared images and community images. Shared images are images that are directly shared with you by other Alibaba Cloud users. Community images are custom images that are publicly shared by any Alibaba Cloud user. Take note of the following items:
-        #     - When you search for community images, you must set IsPublic to true.
-        #     - When you search for shared images, you must set IsPublic to false or leave it empty.
-        # - marketplace: Images published by Alibaba Cloud or third-party independent software vendors (ISVs) in Alibaba Cloud Marketplace. These images must be purchased together with ECS instances. Check the billing details of Alibaba Cloud Marketplace images.
+        # - others: Shared images that are directly shared with you by other Alibaba Cloud users, and community images that are custom images made fully public and shared by any Alibaba Cloud user. Note the following:
+        #     - When you search for community images, IsPublic must be set to true.
+        #     - When you search for shared images, IsPublic must be set to false or left empty.
+        # - marketplace: Images published in Alibaba Cloud Marketplace by Alibaba Cloud or third-party independent software vendors (ISVs). These images must be purchased together with ECS instances. Check the billing details of Alibaba Cloud Marketplace images.
         # 
         # Default value: null.
         # 
         # > A null value indicates that the results include images whose source is system, self, or others.
         self.image_owner_alias = image_owner_alias
-        # The Alibaba Cloud account ID of the image. This parameter takes effect only when you query shared images and community images.
+        # The Alibaba Cloud account ID to which the image belongs. This parameter takes effect only when you query shared images and community images.
         self.image_owner_id = image_owner_id
-        # The instance type for which you want to query available images.
+        # The instance-related filter parameters used when querying images.
+        self.instance_options = instance_options
+        # The instance type for which available images are queried.
         self.instance_type = instance_type
         # Specifies whether to query published community images. Valid values:
         # 
-        # - true: Queries published community images. When you set this parameter to true, you must set ImageOwnerAlias to others.
-        # - false: Queries image types other than community images. The specific image types depend on the value of the ImageOwnerAlias parameter.
+        # - true: Queries published community images. When you set this parameter to true, ImageOwnerAlias must be set to others.
+        # - false: Queries image types other than community images. The specific image types are subject to the value of the ImageOwnerAlias parameter.
         # 
         # Default value: false.
         self.is_public = is_public
@@ -112,7 +115,7 @@ class DescribeImagesRequest(DaraModel):
         self.ostype = ostype
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number of the image list.
+        # The page number of the image resources.
         # 
         # Starting value: 1.
         # 
@@ -124,7 +127,7 @@ class DescribeImagesRequest(DaraModel):
         # 
         # Default value: 10.
         self.page_size = page_size
-        # The region ID of the image. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+        # The region ID of the image. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest list of Alibaba Cloud regions.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -141,25 +144,25 @@ class DescribeImagesRequest(DaraModel):
         # The status of the images to query. Valid values:
         # 
         # - Creating: The image is being created.
-        # - Waiting: The image is queued for multiple tasks.
-        # - Available: The image is available for use.
-        # - UnAvailable: The image is unavailable for use.
+        # - Waiting: The image creation task is queued.
+        # - Available: The image is available.
+        # - UnAvailable: The image is unavailable.
         # - CreateFailed: The image failed to be created.
         # - Deprecated: The image is deprecated.
-        # - ALL: all statuses.
+        # - ALL: all image states.
         # 
-        # Default value: Available. The Status parameter is required and has no default value only when the Usable parameter is used.
-        # > This parameter supports multiple specific status values at the same time. Separate the values with commas (,). When this parameter is set to ALL, images in all statuses are queried. ALL cannot be used together with other status values.
+        # Default value: Available. This parameter is required and has no default value only when Usable is used.
+        # > This parameter supports multiple specific status values at the same time, separated by commas (,). When the parameter is set to ALL, images in all states can be queried. ALL cannot be used together with other status values.
         self.status = status
         # The list of tags.
         self.tag = tag
         # Specifies whether the image is available.
-        # > An available image can be immediately used to create an instance. For more information about available scenarios, see [Image instant access](https://help.aliyun.com/document_detail/3044728.html).
+        # > An available image can be immediately used to create an instance. For more available scenarios, see [Image instant access feature](https://help.aliyun.com/document_detail/3044728.html).
         self.usable = usable
         # Specifies whether the image is running on an ECS instance. Valid values:
         # 
-        # - instance: The image is running and is used by an ECS instance.
-        # - none: The image is idle and is not used by any ECS instance.
+        # - instance: The image is running and used by an ECS instance.
+        # - none: The image is idle and not used by any ECS instance.
         self.usage = usage
 
     def validate(self):
@@ -167,6 +170,8 @@ class DescribeImagesRequest(DaraModel):
             for v1 in self.filter:
                  if v1:
                     v1.validate()
+        if self.instance_options:
+            self.instance_options.validate()
         if self.tag:
             for v1 in self.tag:
                  if v1:
@@ -205,6 +210,9 @@ class DescribeImagesRequest(DaraModel):
 
         if self.image_owner_id is not None:
             result['ImageOwnerId'] = self.image_owner_id
+
+        if self.instance_options is not None:
+            result['InstanceOptions'] = self.instance_options.to_map()
 
         if self.instance_type is not None:
             result['InstanceType'] = self.instance_type
@@ -299,6 +307,10 @@ class DescribeImagesRequest(DaraModel):
         if m.get('ImageOwnerId') is not None:
             self.image_owner_id = m.get('ImageOwnerId')
 
+        if m.get('InstanceOptions') is not None:
+            temp_model = main_models.DescribeImagesRequestInstanceOptions()
+            self.instance_options = temp_model.from_map(m.get('InstanceOptions'))
+
         if m.get('InstanceType') is not None:
             self.instance_type = m.get('InstanceType')
 
@@ -369,7 +381,7 @@ class DescribeImagesRequestTag(DaraModel):
     ):
         # The tag key of the image. Valid values of N: 1 to 20.
         # 
-        # When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
+        # When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of queried resources that attach all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, use the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
         self.key = key
         # The tag value of the image. Valid values of N: 1 to 20.
         self.value = value
@@ -400,6 +412,37 @@ class DescribeImagesRequestTag(DaraModel):
 
         return self
 
+class DescribeImagesRequestInstanceOptions(DaraModel):
+    def __init__(
+        self,
+        cpu_platform: List[str] = None,
+    ):
+        # The CPU platform on which the instance runs. This parameter is valid only for instances of cross-platform instance types. Valid values:
+        # 
+        # - intel
+        # - amd
+        self.cpu_platform = cpu_platform
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.cpu_platform is not None:
+            result['CpuPlatform'] = self.cpu_platform
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('CpuPlatform') is not None:
+            self.cpu_platform = m.get('CpuPlatform')
+
+        return self
+
 class DescribeImagesRequestFilter(DaraModel):
     def __init__(
         self,
@@ -411,13 +454,13 @@ class DescribeImagesRequestFilter(DaraModel):
         # - When this parameter is set to `CreationStartTime`, you can query the resources created after the specified point in time (`Filter.N.Value`).
         # - When this parameter is set to `CreationEndTime`, you can query the resources created before the specified point in time (`Filter.N.Value`).
         # - When this parameter is set to `NetworkType`, you can query the resources of the specified network type.
-        # - When this parameter is set to `CpuOnlineUpgrade`, `CpuOnlineDowngrade`, `MemoryOnlineUpgrade`, or `MemoryOnlineDowngrade`, you can query the hot-plug support status of the CPU or memory for the specified image.
+        # - When this parameter is set to any of the following values: `CpuOnlineUpgrade`, `CpuOnlineDowngrade`, `MemoryOnlineUpgrade`, and `MemoryOnlineDowngrade`, you can query whether the specified image supports CPU or memory hot-plugging.
         # 
         # Default value: null.
         self.key = key
         # The filter value used when querying resources.
         # - When `Filter.N.Key` is set to `CreationStartTime` or `CreationEndTime`, the format is `yyyy-MM-ddTHH:mmZ`. The time is displayed in UTC+0.
-        # - When `Filter.N.Key` is set to `NetworkType`, you can specify the network type with values such as `vpc` and `classic`.
+        # - When `Filter.N.Key` is set to `NetworkType`, valid values for the network type include `vpc` and `classic`.
         # 
         # - When `Filter.N.Key` is set to `CpuOnlineUpgrade`, `CpuOnlineDowngrade`, `MemoryOnlineUpgrade`, or `MemoryOnlineDowngrade`, valid values are `supported` and `unsupported`.
         # 

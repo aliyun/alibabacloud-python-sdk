@@ -1,3 +1,8 @@
+2026-12-30 Version: 7.13.3
+- Update API DescribeImages: add request parameters InstanceOptions.
+- Update API ModifyInstanceAutoRenewAttribute: add request parameters DryRun.
+
+
 2026-12-29 Version: 7.13.2
 - Update API DescribeInstanceAttribute: add response parameters Body.CpuOptions.
 - Update API DescribeInstances: add response parameters Body.Instances.$.CpuOptions.AllowedCpuPlatforms.

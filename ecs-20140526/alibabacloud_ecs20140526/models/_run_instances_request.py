@@ -98,9 +98,9 @@ class RunInstancesRequest(DaraModel):
         self.system_disk = system_disk
         # Specifies whether the dedicated host instance is associated with a dedicated host. Valid values:
         # 
-        # - default: The instance is not associated with a dedicated host. If economical mode is enabled for the instance and the original dedicated host has insufficient resources when the instance is restarted after being stopped, the instance is placed on another dedicated host in the automatic deployment resource pool.
+        # - default: The instance is not associated with a dedicated host. If an instance with economical mode enabled is stopped and then started, and the original dedicated host has insufficient resources, the instance is placed on another dedicated host in the automatic deployment resource pool.
         # 
-        # - host: The instance is associated with a dedicated host. If economical mode is enabled for the instance and the instance is restarted after being stopped, the instance is still placed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to restart.
+        # - host: The instance is associated with a dedicated host. If an instance with economical mode enabled is stopped and then started, it is still placed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to restart.
         # 
         # Default value: default.
         self.affinity = affinity
@@ -108,22 +108,22 @@ class RunInstancesRequest(DaraModel):
         # 
         # The number of successfully created ECS instances depends on the specified Amount and minAmount values:
         # 
-        # - If minAmount is not specified: The system creates instances based on the Amount value. If the inventory is insufficient, the API returns a creation failure, and no instances are created.
+        # - If minAmount is not specified: The number of instances created is equal to the Amount value. If the inventory is insufficient, the API returns a creation failure, and no instances are created.
         # 
         # - If minAmount is specified:
         #   - If the ECS inventory is less than minAmount: No ECS instances are created, and the API returns a creation failure.
-        #   - If minAmount is less than or equal to the ECS inventory and the ECS inventory is less than Amount: Instances are created based on the inventory, and the API returns a creation success.
-        #   - If the ECS inventory is greater than or equal to Amount: Instances are created based on the specified Amount value, and the API returns a creation success.
+        #   - If minAmount is less than or equal to the ECS inventory and the inventory is less than Amount: Instances are created based on the inventory, and the API returns a creation success.
+        #   - If the ECS inventory is greater than or equal to Amount: Instances are created based on the specified Amount, and the API returns a creation success.
         # 
         # Default value: 1.
         self.amount = amount
-        # > This parameter is not yet available for use.
+        # > This parameter is not available.
         self.arn = arn
-        # Specifies whether to automatically pay for the instance when you create it. Valid values:
+        # Specifies whether to automatically pay for the instance when you create the instance. Valid values:
         # 
         # - true: Automatically pays for the instance.
         # 
-        #     > If you set this parameter to true, make sure that automatic payment method has sufficient balance. Otherwise, an abnormal order is generated and can only be canceled. If automatic payment method has insufficient balance, you can set `AutoPay` to `false`. In this case, an unpaid order is generated, and you can log on to the ECS console to pay for the order.
+        #     > If you set this parameter to true, make sure that automatic payment method has sufficient balance. Otherwise, an abnormal order is generated and can only be canceled. If automatic payment method has insufficient balance, you can set the `AutoPay` parameter to `false`. In this case, an unpaid order is generated, and you can log on to the ECS console to pay for the order.
         # 
         # - false: Generates an order without deducting fees.
         # 
@@ -133,139 +133,139 @@ class RunInstancesRequest(DaraModel):
         self.auto_pay = auto_pay
         # The automatic release time of the pay-as-you-go instance. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         # 
-        # - If the seconds (ss) value is not 00, it is automatically set to the start of the current minute (mm).
+        # - If the seconds (ss) value is not 00, the time is automatically rounded down to the current minute (mm).
         # 
-        # - The earliest release time is half an hour after the current time.
+        # - The minimum release time is half an hour after the current time.
         # 
-        # - The latest release time cannot be more than three years after the current time.
+        # - The maximum release time cannot be more than three years after the current time.
         self.auto_release_time = auto_release_time
         # Specifies whether to enable auto-renewal. This parameter takes effect only when the InstanceChargeType parameter is set to PrePaid. Valid values:
         # 
-        # - true: enables auto-renewal.
-        # - false: disables auto-renewal.
+        # - true: Enables auto-renewal.
+        # - false: Disables auto-renewal.
         # 
         # Default value: false.
         self.auto_renew = auto_renew
         # The auto-renewal duration. Valid values: 
         #          
         # <props="china">
-        # - When PeriodUnit is set to Week: 1, 2, and 3.
-        # - When PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
+        # - If PeriodUnit is set to Week: 1, 2, and 3.
+        # - If PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
         # 
         # 
         # 
-        # <props="intl">When PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
+        # <props="intl">If PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
         # 
         # Default value: 1.
         self.auto_renew_period = auto_renew_period
-        # The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. **ClientToken** can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken** value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
-        # The clock attributes of the instance.
+        # The clock attribute parameters of the instance.
         self.clock_options = clock_options
-        # The running mode of the burstable instance. Valid values:
+        # The performance mode of the burstable instance. Valid values:
         # 
-        # - Standard: standard mode. For more information about instance performance, see the Performance constraint mode section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
-        # - Unlimited: unlimited mode. For more information about instance performance, see the Unlimited mode section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
+        # - Standard: standard mode. For more information about instance performance, see the "Performance constraint mode" section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
+        # - Unlimited: unlimited mode. For more information about instance performance, see the "Unlimited mode" section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
         self.credit_specification = credit_specification
-        # The list of data disk configurations.
+        # The list of data disk information.
         self.data_disk = data_disk
         # The dedicated host ID.
-        # <props="china">You can call [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the list of dedicated host IDs.
+        # <props="china">You can call [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the dedicated host ID list.
         # 
-        # <props="intl">You can call [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the list of dedicated host IDs.
+        # <props="intl">You can call [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the dedicated host ID list.
         # 
         # >Notice: Dedicated hosts do not support the creation of spot instances. After you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.</notice>
         self.dedicated_host_id = dedicated_host_id
-        # Specifies whether release protection is enabled for the instance. This attribute determines whether the instance can be released by using the console or by calling the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation. Valid values:
+        # The release protection property of the instance. It specifies whether the instance can be released through the console or API ([DeleteInstance](https://help.aliyun.com/document_detail/25507.html)). Valid values: 
         # 
-        # - true: Enables release protection for the instance.
-        # - false: Disables release protection for the instance.
+        # -  true: Enables release protection.
+        # -  false: Disables release protection.
         # 
         # Default value: false.
         # 
-        # > This attribute applies only to pay-as-you-go instances. It restricts only manual release operations and does not prevent system-initiated release operations.
+        # > This property applies only to pay-as-you-go instances and can only restrict manual release operations. It does not take effect on system release operations.
         self.deletion_protection = deletion_protection
-        # The group number of the instance in the deployment set. If the policy of the deployment set is the high availability policy for deployment set groups (AvailabilityGroup), you can use this parameter to specify the group number. Valid values: 1 to 7.
+        # The group number of the instance in the deployment set. You can specify this parameter if the policy of the deployment set is the high availability policy (AvailabilityGroup). Valid values: 1 to 7.
         self.deployment_set_group_no = deployment_set_group_no
         # The ID of the deployment set.
         self.deployment_set_id = deployment_set_id
         # The instance description. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         self.description = description
-        # Specifies whether to only pre-check this request. Valid values:
+        # Specifies whether to pre-check this request. Valid values:
         # 
-        # - true: sends a check request, and no instance is created. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
-        # - false (default): sends a normal request, and the instance is created directly after the check succeeds.
+        # -  true: Sends a check request. No instances are created. The check items include whether required parameters are specified, request format, business limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
+        # -  false (default): Sends a regular request. Instances are created directly after the check succeeds.
         self.dry_run = dry_run
-        # The instance hostname. Limits:
+        # The hostname of the instance. Limits:
         # 
-        # - Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.
-        # - Windows instances: The hostname must be 2 to 15 characters in length. It cannot contain periods (.) or contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
-        # - Other instance types (such as Linux):
-        #     - The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
+        # - Periods (.) and hyphens (-) cannot be used as the first or last character and cannot be used consecutively.
+        # - Windows instances: The hostname must be 2 to 15 characters in length. It cannot contain periods (.) and cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
+        # - Other instances (such as Linux instances):
+        #     - The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two consecutive periods is a segment, which can contain uppercase and lowercase letters, digits, and hyphens (-).
         #     - You can use the ${instance_id} placeholder to write the instance ID into the HostName parameter. For example, if HostName=k8s-${instance_id} and the created ECS instance ID is i-123abc****, the hostname of the instance is k8s-i-123abc****.
         # 
         # When you create multiple ECS instances, you can:
         # 
-        # - Batch configure sequential hostnames. For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
-        # - Use the HostNames.N parameter to set hostnames for multiple instances separately. Note that you cannot set both the HostName and HostNames.N parameters.
+        # - Specify sequential hostnames in batches. For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+        # - Use the HostNames.N parameter to specify hostnames for multiple instances separately. Note that you cannot specify both HostName and HostNames.N.
         self.host_name = host_name
         # Specifies different hostnames for each instance when you create multiple instances.
         self.host_names = host_names
         # The ID of the HPC cluster to which the instance belongs. 
         # 
-        # This parameter is required when you create an SCC instance. You can refer to [CreateHpcCluster](https://help.aliyun.com/document_detail/109138.html) to create an HPC cluster.
+        # This parameter is required when you create an SCC instance. You can call [CreateHpcCluster](https://help.aliyun.com/document_detail/109138.html) to create an HPC cluster.
         self.hpc_cluster_id = hpc_cluster_id
         # Specifies whether to enable the access channel for instance metadata. Valid values:
-        # - enabled: enables the access channel.
-        # - disabled: disables the access channel.
+        # - enabled: The access channel is enabled.
+        # - disabled: The access channel is disabled.
         # 
         # Default value: enabled.
         # > For more information about instance metadata, see [Overview of instance metadata](https://help.aliyun.com/document_detail/49122.html).
         self.http_endpoint = http_endpoint
-        # > This parameter is not yet available for use.
+        # > This parameter is not available.
         self.http_put_response_hop_limit = http_put_response_hop_limit
-        # Specifies whether to forcibly use the hardened mode (IMDSv2) when you access instance metadata. Valid values:
-        # - optional: does not forcibly use the hardened mode.
-        # - required: forcibly uses the hardened mode. After you set this value, the normal mode cannot be used to access instance metadata.
+        # Specifies whether to forcibly use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
+        # - optional: The hardened mode is not forcibly used.
+        # - required: The hardened mode is forcibly used. After this value is set, instance metadata cannot be accessed in normal mode.
         # 
         # Default value: optional.
         # > For more information about the modes for accessing instance metadata, see [Instance metadata access modes](https://help.aliyun.com/document_detail/150575.html).
         self.http_tokens = http_tokens
-        # The name of the image family. Set this parameter to obtain the latest available image in the specified image family to create the instance.
+        # The name of the image family. You can set this parameter to obtain the latest available image in the specified image family to create the instance.
         # 
-        # The name must be 2 to 128 characters in length. It cannot start with a special character, a digit, http://, or https://. It can contain only the following special characters: periods (.), underscores (_), hyphens (-), and colons (:).
+        # The name must be 2 to 128 characters in length. It cannot start with a special character, digit, http://, or https://. It can contain only the following special characters: periods (.), underscores (_), hyphens (-), and colons (:).
         # 
         # Take note of the following items:
         # 
-        # - If ImageId is set, you cannot set this parameter.
-        # - If ImageId is not set but ImageId is set in the launch template specified by LaunchTemplateId or LaunchTemplateName, you cannot set this parameter.
-        # - If ImageId is not set and ImageId is not set in the launch template specified by LaunchTemplateId or LaunchTemplateName, you can set this parameter.
-        # - If ImageId, LaunchTemplateId, and LaunchTemplateName are not set, you can set this parameter.
+        # - If ImageId is specified, you cannot specify this parameter.
+        # - If ImageId is not specified but the launch template specified by LaunchTemplateId or LaunchTemplateName has ImageId configured, you cannot specify this parameter.
+        # - If ImageId is not specified and the launch template specified by LaunchTemplateId or LaunchTemplateName does not have ImageId configured, you can specify this parameter.
+        # - If neither ImageId nor LaunchTemplateId and LaunchTemplateName are specified, you can specify this parameter.
         # > For information about the image families associated with Alibaba Cloud official images, see [Public image overview](https://help.aliyun.com/document_detail/108393.html).
         self.image_family = image_family
         # The image ID. The image resource selected when the instance is started. You can call [DescribeImages](https://help.aliyun.com/document_detail/25534.html) to query available image resources. If you do not specify LaunchTemplateId or LaunchTemplateName to determine a launch template, and do not specify ImageFamily to use the latest available image in an image family, ImageId is required.
         self.image_id = image_id
-        # The image attributes.
+        # The image attribute information.
         self.image_options = image_options
         # The billing method of the instance. Valid values:
         # 
-        # - PrePaid: subscription.
-        # - PostPaid: pay-as-you-go.
+        # -  PrePaid: subscription.
+        # -  PostPaid: pay-as-you-go.
         # 
         # Default value: PostPaid.
         # 
-        # <props="china">If you select subscription, you must ensure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error is returned.
+        # <props="china">If you select subscription, ensure that your account supports balance payment or credit payment. Otherwise, an InvalidPayMethod error is returned.
         # 
-        # <props="intl">If you select subscription, you must ensure that your account supports credit payment. Otherwise, an InvalidPayMethod error is returned.
+        # <props="intl">If you select subscription, ensure that your account supports credit payment. Otherwise, an InvalidPayMethod error is returned.
         self.instance_charge_type = instance_charge_type
-        # The instance name. The name must be 2 to 128 characters in length. It can contain letters (including English and Chinese letters) and digits in the Unicode letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). The default value is the InstanceId of the instance.
+        # The instance name. The name must be 2 to 128 characters in length. It can contain letters and digits in the Unicode Letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). Default value: the InstanceId of the instance.
         # 
-        # When you create multiple ECS instances, you can batch configure sequential instance names, which can contain brackets ([]) and commas (,). For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+        # When you create multiple ECS instances, you can specify sequential instance names in batches. The names can contain square brackets ([]) and commas (,). For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
         self.instance_name = instance_name
-        # The instance type. If you do not specify `LaunchTemplateId` or `LaunchTemplateName` to determine a launch template, the `InstanceType` parameter is required.  
+        # The instance type. If you do not specify `LaunchTemplateId` or `LaunchTemplateName` to determine a launch template, `InstanceType` is a required parameter.  
         # 
-        # - Instance family selection: See [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance. You can also see [Best practices for instance type selection](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
-        # - Inventory query: invoke the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to view the resource active in a specific region or zone.
+        # - Instance type selection: See [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) to view the performance data of the target instance type. You can also see [Best practices for instance type selection](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
+        # - Inventory query: Invoke [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) to view the resource availability in a specified region or active zone.
         self.instance_type = instance_type
         # The network billing method. Valid values:
         # 
@@ -278,19 +278,19 @@ class RunInstancesRequest(DaraModel):
         self.internet_charge_type = internet_charge_type
         # The maximum inbound public bandwidth. Unit: Mbit/s. Valid values:
         # 
-        # - When the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.
-        # - When the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of InternetMaxBandwidthOut. Default value: the value of InternetMaxBandwidthOut.
+        # - If the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.
+        # - If the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of InternetMaxBandwidthOut. Default value: the value of InternetMaxBandwidthOut.
         self.internet_max_bandwidth_in = internet_max_bandwidth_in
         # The maximum outbound public bandwidth. Unit: Mbit/s. Valid values: 0 to 100.
         # 
         # Default value: 0.
         self.internet_max_bandwidth_out = internet_max_bandwidth_out
-        # Specifies whether the instance is an I/O optimized instance. The default value is `none` for [retired instance type](https://help.aliyun.com/document_detail/55263.html) and `optimized` for other instance type. Valid values:
+        # Specifies whether the instance is an I/O optimized instance. The default value is none for [retired instance types](https://help.aliyun.com/document_detail/55263.html) and optimized for other instance types. Valid values:
         # 
-        # - none: The instance is not I/O optimization.
-        # - optimized: The instance is I/O optimization.
+        # - none: The instance is not an I/O optimized instance.
+        # - optimized: The instance is an I/O optimized instance.
         self.io_optimized = io_optimized
-        # Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. That is, the valid values of N are 1 to 10.
+        # Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. Valid values of N: 1 to 10.
         # 
         # Example: `Ipv6Address.1=2001:db8:1234:1a00::***`.
         # 
@@ -304,14 +304,14 @@ class RunInstancesRequest(DaraModel):
         #          
         # Take note of the following items:
         # 
-        # - You cannot set both Ipv6Address.N and Ipv6AddressCount.
+        # - You cannot specify both Ipv6Address.N and Ipv6AddressCount.
         # 
-        # - If NetworkInterface.N.InstanceType is set to Primary, you cannot set Ipv6Address.N or Ipv6AddressCount. You can only set NetworkInterface.N.Ipv6Address.N or NetworkInterface.N.Ipv6AddressCount.
+        # - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify Ipv6Address.N or Ipv6AddressCount. You can only specify NetworkInterface.N.Ipv6Address.N or NetworkInterface.N.Ipv6AddressCount.
         self.ipv_6address_count = ipv_6address_count
-        # > This parameter is in invitational preview and is not yet available for use.
+        # > This parameter is in invitational preview and is not available.
         self.isp = isp
         # The name of the key pair.
-        # > For Windows instances, this parameter is ignored. The default value is empty. Even if this parameter is specified, only the Password parameter takes effect.
+        # > For Windows instances, this parameter is ignored. The default value is empty. Even if this parameter is specified, only the Password value is executed.
         self.key_pair_name = key_pair_name
         # The launch template ID. For more information, call [DescribeLaunchTemplates](https://help.aliyun.com/document_detail/73759.html).
         # 
@@ -321,32 +321,32 @@ class RunInstancesRequest(DaraModel):
         # 
         # When you use a launch template to create an instance, you must specify LaunchTemplateId or LaunchTemplateName to determine the launch template.
         self.launch_template_name = launch_template_name
-        # The launch template version. If you specify LaunchTemplateId or LaunchTemplateName without specifying the launch template version, the default version is used.
+        # The launch template version. If you specify LaunchTemplateId or LaunchTemplateName but do not specify the launch template version, the default version is used.
         self.launch_template_version = launch_template_version
-        # The unique identifier of the managed host, such as mh-f2d3647ca21****.
+        # The unique identifier of the managed host. Example: mh-f2d3647ca21****.
         self.managed_host_id = managed_host_id
-        # The minimum Quantity of ECS instances to purchase. Valid values: 1 to 100.
+        # The minimum quantity of ECS instances to purchase. Valid values: 1 to 100.
         # 
-        # The number of created ECS instances depends on the specified `Amount` and `MinAmount` values:
+        # The number of successfully created ECS instances depends on the specified `Amount` and `minAmount` values:
         # 
-        # - If `MinAmount` is not specified: Instances are created based on the `Amount` value. If the inventory is insufficient, the API returns a creation failed, and no instances are created.
+        # - If `minAmount` is not specified: The number of instances created is equal to the `Amount` value. If the inventory is insufficient, the API returns a creation failure, and no instances are created.
         # 
-        # - If `MinAmount` is specified:
-        #   - If the ECS inventory is less than `MinAmount`: No ECS instances are created, and the API returns a creation failed.
-        #   - If `MinAmount` ≤ ECS inventory < `Amount`: Instances are created based on the inventory, and the API returns a creation success.
-        #   - If the ECS inventory ≥ `Amount`: Instances are created based on the specified `Amount` value, and the API returns a creation success.
+        # - If `minAmount` is specified:
+        #   - If the ECS inventory is less than `minAmount`: No ECS instances are created, and the API returns a creation failure.
+        #   - If `minAmount` is less than or equal to the ECS inventory and the inventory is less than `Amount`: Instances are created based on the inventory, and the API returns a creation success.
+        #   - If the ECS inventory is greater than or equal to `Amount`: Instances are created based on the specified `Amount`, and the API returns a creation success.
         self.min_amount = min_amount
-        # The elastic network interface (ENI) information.
+        # The ENI information.
         self.network_interface = network_interface
         # The number of queues for the primary ENI. Take note of the following items:
         # 
         # - The value cannot exceed the maximum number of queues per ENI allowed by the instance type.
         # 
-        # - The total number of queues for all ENIs of the instance cannot exceed the total queue quota allowed by the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the MaximumQueueNumberPerEni and TotalEniQueueQuantity fields for the maximum number of queues per ENI and the total quota of the instance type.
+        # - The sum of queues for all ENIs of the instance cannot exceed the total queue quota allowed by the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the MaximumQueueNumberPerEni and TotalEniQueueQuantity fields for the maximum number of queues per ENI and the total quota of the instance type.
         # 
-        # - If NetworkInterface.N.InstanceType is set to Primary, you cannot set NetworkInterfaceQueueNumber. You can only set NetworkInterface.N.QueueNumber.
+        # - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify NetworkInterfaceQueueNumber. You can only specify NetworkInterface.N.QueueNumber.
         self.network_interface_queue_number = network_interface_queue_number
-        # The network attributes.
+        # The network attribute parameters.
         self.network_options = network_options
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -358,7 +358,7 @@ class RunInstancesRequest(DaraModel):
         # 
         # For Windows instances, the password cannot start with a forward slash (/).
         # 
-        # > If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.
+        # > If you pass in the Password parameter, use HTTPS to send the request to prevent password leaks.
         self.password = password
         # Specifies whether to use the preset password of the image. Valid values:
         # 
@@ -367,19 +367,19 @@ class RunInstancesRequest(DaraModel):
         # 
         # Default value: false.
         # 
-        # > When you use this parameter, the Password parameter must be empty, and you must ensure that the image in use has a preset password.
+        # > When you use this parameter, the Password parameter must be empty. Make sure that the image you use has a password configured.
         self.password_inherit = password_inherit
         # The subscription period of the resource. The unit is specified by PeriodUnit. This parameter takes effect and is required only when the InstanceChargeType parameter is set to PrePaid. If DedicatedHostId is specified, the value cannot exceed the subscription period of the dedicated host. Valid values:
         # 
         # <props="china">
-        # - When PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.
-        # - When PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+        # - If PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.
+        # - If PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
         # 
         # 
         # 
-        # <props="intl">When PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+        # <props="intl">If PeriodUnit is set to Month, valid values of Period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
         self.period = period
-        # The unit of the billing cycle for the subscription billing method. Valid values: 
+        # The time unit of the subscription billing method. Valid values: 
         # 
         # <props="china">
         # - Week.
@@ -389,25 +389,25 @@ class RunInstancesRequest(DaraModel):
         # 
         # <props="intl">Month (default).
         self.period_unit = period_unit
-        # The private DNS name configurations of the instance.
+        # The private domain name configuration information of the instance.
         # 
         # 
-        # For more information about private domain resolution, see [Private domain resolution for ECS](https://help.aliyun.com/document_detail/2844797.html).
+        # For more information about private private domain resolution, see [Private private domain resolution for ECS instances](https://help.aliyun.com/document_detail/2844797.html).
         self.private_dns_name_options = private_dns_name_options
-        # The private IP address of the instance. When you configure a private IP address for a VPC-type ECS instance, you must select an idle CIDR block from the vSwitch (VSwitchId).
+        # The private IP address of the instance. When you specify system reserved IP address for a VPC-connected ECS instance, the IP address must be selected from the idle CIDR block of the vSwitch (VSwitchId).
         # 
         # Take note of the following items:
         # 
-        # - After you set PrivateIpAddress:
-        #     - If the Amount parameter is set to 1, the specified private IP address is assigned to the created ECS instance.
-        #     - If the Amount parameter is set to a value greater than 1, consecutive private IP addresses starting from the specified private IP address are assigned to the ECS instances created in a batch. Note that in this case, you cannot bind secondary ENIs to the instances (that is, you cannot configure parameters such as NetworkInterface.N.*).
+        # - After PrivateIpAddress is specified:
+        #     - If the Amount parameter is set to 1, system reserved IP address is assigned to the created ECS instance.
+        #     - If the Amount parameter is greater than 1, consecutive private IP addresses starting from the specified private IP address are assigned to multiple ECS instances created in a batch. Note that in this case, you cannot bind secondary ENIs to the instances (that is, you cannot specify parameters such as NetworkInterface.N.*).
         # 
-        # - If NetworkInterface.N.InstanceType is set to Primary, you cannot set PrivateIpAddress. You can only set NetworkInterface.N.PrimaryIpAddress.
+        # -  If NetworkInterface.N.InstanceType is set to Primary, you cannot specify PrivateIpAddress. You can only specify NetworkInterface.N.PrimaryIpAddress.
         # 
-        # > The first and last three IP addresses of each vSwitch are system reserved IP addresses and cannot be specified.
-        # For example, if the CIDR block of the vSwitch is 192.168.1.0/24, the IP addresses 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255 are system reserved IP addresses.
+        # > The first and last three IP addresses of each vSwitch are system reserved addresses and cannot be specified.
+        # For example, if the CIDR block of the vSwitch is 192.168.1.0/24, the four addresses 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255 are system reserved addresses.
         self.private_ip_address = private_ip_address
-        # The name of the instance RAM role. You can use the RAM API [ListRoles](https://help.aliyun.com/document_detail/28713.html) to query the instance RAM roles that you have created.
+        # The name of the instance RAM role. You can use the RAM API operation [ListRoles](https://help.aliyun.com/document_detail/28713.html) to query the instance RAM roles that you have created.
         self.ram_role_name = ram_role_name
         # The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
         # 
@@ -419,20 +419,20 @@ class RunInstancesRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # Specifies whether to enable security hardening. Valid values:
         # 
-        # - Active: enables security hardening. This value takes effect only for public images.
-        # - Deactive: disables security hardening. This value takes effect for all image types.
+        # - Active: Enables security hardening. This value takes effect only for public images.
+        # - Deactive: Disables security hardening. This value takes effect for all image types.
         self.security_enhancement_strategy = security_enhancement_strategy
-        # The ID of the security group to which the new instance belongs. Instances in the same security group can access each other. The maximum number of instances that a security group can accommodate depends on the security group type. For more information, see the Security group section in [Limits](~~25412#SecurityGroupQuota~~).
+        # The ID of the security group to which the new instance belongs. Instances in the same security group can access each other. The maximum number of instances that a security group can contain depends on the security group type. For more information, see the "Security group limits" section in [Limits](~~25412#SecurityGroupQuota~~).
         # 
-        # > SecurityGroupId determines the network type of the instance. For example, if the network type of the specified security group is VPC, the instance is of the VPC type, and you must also specify the VSwitchId parameter.
+        # > SecurityGroupId determines the network type of the instance. For example, if the network type of the specified security group is VPC, the instance is a VPC-connected instance and the VSwitchId parameter must be specified.
         # 
-        # If you do not set LaunchTemplateId or LaunchTemplateName to determine a launch template, the security group ID is required. Take note of the following items:
+        # If you do not specify LaunchTemplateId or LaunchTemplateName to determine a launch template, the security group ID is required. Take note of the following items:
         # 
-        # - You can set SecurityGroupId to specify one security group, or set SecurityGroupIds.N to specify one or more security groups. However, you cannot set both SecurityGroupId and SecurityGroupIds.N.
+        # - You can use SecurityGroupId to specify one security group, or use SecurityGroupIds.N to specify one or more security groups. However, you cannot specify both SecurityGroupId and SecurityGroupIds.N.
         # 
-        # - If NetworkInterface.N.InstanceType is set to Primary, you cannot set SecurityGroupId or SecurityGroupIds.N. You can only set NetworkInterface.N.SecurityGroupId or NetworkInterface.N.SecurityGroupIds.N.
+        # - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify SecurityGroupId or SecurityGroupIds.N. You can only specify NetworkInterface.N.SecurityGroupId or NetworkInterface.N.SecurityGroupIds.N.
         self.security_group_id = security_group_id
-        # Adds the instance to multiple security groups. The valid values of N depend on the quota of security groups that the instance can join. For more information, see [Security group limits](https://help.aliyun.com/document_detail/101348.html).
+        # Adds the instance to multiple security groups at the same time. The valid values of N depend on the quota of security groups that the instance can join. For more information, see [Security group limits](https://help.aliyun.com/document_detail/101348.html).
         # 
         # Note:
         # 
@@ -440,45 +440,45 @@ class RunInstancesRequest(DaraModel):
         # - If `NetworkInterface.N.InstanceType` is set to `Primary`, you cannot specify `SecurityGroupId` or `SecurityGroupIds.N`. You can only specify `NetworkInterface.N.SecurityGroupId` or `NetworkInterface.N.SecurityGroupIds.N`.
         self.security_group_ids = security_group_ids
         # The protection period of the spot instance. Unit: hours. Valid values:
-        # - 1: Alibaba Cloud guarantees that the instance runs for 1 hour after creation and is not automatic release. After 1 hour, the system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.
-        # - 0: Alibaba Cloud does not guarantee the runtime of the instance after creation. The system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.
+        # - 1: After the instance is created, Alibaba Cloud guarantees that the instance is not automatically released within 1 hour. After 1 hour, the system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.
+        # - 0: After the instance is created, Alibaba Cloud does not guarantee the runtime of the instance. The system compares the bid price with the marketplace price in real-time and checks the resource inventory to determine whether to retain or revoke the instance.
         # 
         # Default value: 1.
         # > 
-        # > - This parameter can only be set to 0 or 1.
-        # > - Spot instances are billed by the second. We recommend that you select an appropriate protection period based on the execution duration of your specific task.
-        # > - Alibaba Cloud sends you a notification through an ECS system event 5 minutes before the instance is revoke.
+        # > - This parameter currently only supports 0 or 1.
+        # > - Spot instances are billed by second. Select an appropriate protection period based on the execution duration of your specific task.
+        # > - Alibaba Cloud sends a notification through an ECS system event 5 minutes before the instance is revoked.
         self.spot_duration = spot_duration
         # The break mode of the spot instance. Valid values:
         # 
-        # - Terminate: The instance is released.
-        # - Stop: The instance enters economical mode.
+        # - Terminate: Releases the instance.
+        # - Stop: Puts the instance into economical mode.
         # 
-        #   For more information about economical mode, see [economical mode for pay-as-you-go instances](https://help.aliyun.com/document_detail/63353.html).
+        #   For more information about economical mode, see [Economical mode for pay-as-you-go instances](https://help.aliyun.com/document_detail/63353.html).
         # 
         # Default value: Terminate.
         self.spot_interruption_behavior = spot_interruption_behavior
-        # The maximum hourly price of the instance. The value can contain up to three decimal places. This parameter takes effect when the SpotStrategy parameter is set to SpotWithPriceLimit.
+        # The maximum hourly price of the instance. The value can have up to three decimal places. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit.
         self.spot_price_limit = spot_price_limit
-        # The bidding policy for the pay-as-you-go instance. This parameter takes effect when the InstanceChargeType parameter is set to PostPaid. Valid values:
+        # The bidding policy for the pay-as-you-go instance. This parameter takes effect only when the InstanceChargeType parameter is set to PostPaid. Valid values:
         # 
         # - NoSpot: regular pay-as-you-go instance.
         # - SpotWithPriceLimit: spot instance with a maximum price limit.
-        # - SpotAsPriceGo: spot instance whose price is automatically set by the system based on the current market price.
+        # - SpotAsPriceGo: spot instance whose price is automatically offered based on the current market price.
         # 
         # Default value: NoSpot.
         self.spot_strategy = spot_strategy
         # The ID of the storage set.
         self.storage_set_id = storage_set_id
-        # The maximum number of partitions in the storage set. Valid values: greater than or equal to 1.
+        # The maximum number of partitions in the storage set. Valid values: integers greater than or equal to 1.
         self.storage_set_partition_number = storage_set_partition_number
-        # The tags of the instance, disks, and primary ENI.
+        # The tag information of the instance, cloud disks, and primary ENI.
         self.tag = tag
         # Specifies whether to create the instance on a dedicated host. Valid values:
         # 
-        # - default: The instance is not created on a dedicated host.
+        # - default: A non-dedicated host instance is created.
         # 
-        # - host: The instance is created on a dedicated host. If you do not specify `DedicatedHostId`, Alibaba Cloud automatically selects a dedicated host to place the instance.
+        # - host: A dedicated host instance is created. If you do not specify `DedicatedHostId`, Alibaba Cloud automatically selects a dedicated host for the instance.
         # 
         # Default value: default.
         self.tenancy = tenancy
@@ -488,27 +488,27 @@ class RunInstancesRequest(DaraModel):
         # 
         # Default value: false.
         # 
-        # If HostName or InstanceName is set in a specified sorting format without the naming suffix name_suffix (that is, the naming format is name_prefix[begin_number,bits]), UniqueSuffix does not take effect, and the names are sorted only in the specified order.
+        # If HostName or InstanceName is set in a specified sorting format and the naming suffix name_suffix is not specified (that is, the naming format is `name_prefix[begin_number,bits]`), UniqueSuffix does not take effect, and the names are sorted only in the specified order.
         # 
-        # For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+        # For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
         self.unique_suffix = unique_suffix
-        # The instance user data. The data must be Base64-encoded, and the size of the user data before Base64 encoding cannot exceed 32 KB.
+        # The user data of the instance. The data must be encoded in Base64. The maximum size of the custom data before Base64 encoding is 32 KB.
         # 
         # For more information about the limits, format, and execution frequency of instance user data, see [Instance user data](https://help.aliyun.com/document_detail/49121.html).
         # 
-        # > To ensure the security of UserData during transmission, avoid transmitting sensitive data such as passwords and private keys in plaintext. If you need to transmit such information, we recommend that you encrypt the data first, encode it in Base64, and then decrypt it inside the instance to ensure information security.
+        # > To ensure the security of UserData during transmission, avoid transmitting sensitive data such as passwords and private keys in plaintext. If you need to transmit such information, encrypt the data first, encode it in Base64, and then decrypt it inside the instance to ensure information security.
         self.user_data = user_data
-        # The vSwitch ID. If you create a VPC-type ECS instance, you must specify a vSwitch ID, and the security group and the vSwitch must belong to the same VPC. You can call [DescribeVSwitches](https://help.aliyun.com/document_detail/35748.html) to query information about created vSwitches.
+        # The vSwitch ID. If you create a VPC-connected ECS instance, you must specify a vSwitch ID. The security group and the vSwitch must belong to the same VPC. You can call [DescribeVSwitches](https://help.aliyun.com/document_detail/35748.html) to query information about created vSwitches.
         # 
         # Take note of the following items:
         # 
-        # - If you set the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter empty, and the system automatically selects the zone where the specified vSwitch resides.
+        # - If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave ZoneId unspecified, and the system automatically selects the zone where the specified vSwitch resides.
         # 
-        # - If NetworkInterface.N.InstanceType is set to Primary, you cannot set VSwitchId. You can only set NetworkInterface.N.VSwitchId.
+        # - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify VSwitchId. You can only specify NetworkInterface.N.VSwitchId.
         self.v_switch_id = v_switch_id
         # The zone ID of the instance. You can call [DescribeZones](https://help.aliyun.com/document_detail/25610.html) to obtain the zone list.
         # 
-        # > If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter empty, and the system automatically selects the zone where the specified vSwitch resides.
+        # > If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter unspecified, and the system automatically selects the zone where the specified vSwitch resides.
         # 
         # Default value: automatically selected by the system.
         self.zone_id = zone_id
@@ -1072,9 +1072,9 @@ class RunInstancesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the instance, disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # The tag key of the instance, cloud disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:, or contain http:// or https://.
         self.key = key
-        # The tag value of the instance, disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
+        # The tag value of the instance, cloud disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.
         self.value = value
 
     def validate(self):
@@ -1135,7 +1135,7 @@ class RunInstancesRequestPrivateDnsNameOptions(DaraModel):
         # 
         # Default value: false.
         self.enable_ip_dns_arecord = enable_ip_dns_arecord
-        # Specifies whether to enable or disable the reverse DNS resolution from IPv4 addresses to IP-based domain names. Valid values:
+        # Specifies whether to enable or disable the resolution of IPv4 addresses to IP-based domain names. Valid values:
         # 
         # - true: Enables the resolution.
         # - false: Disables the resolution.
@@ -1202,17 +1202,17 @@ class RunInstancesRequestNetworkOptions(DaraModel):
         enable_jumbo_frame: bool = None,
         enable_network_encryption: bool = None,
     ):
-        # The bandwidth weight of the instance. The valid values vary based on the instance type. You can call the DescribeInstanceTypes operation to query the valid values for a specific instance type. The BandwidthWeighting field in the response indicates the supported bandwidth weight levels. You can use the name field in the response as the dictionary value, such as Vpc-L1 and Ebs-L1.
+        # The bandwidth weight of the instance. The valid values vary based on the instance type. You can call the DescribeInstanceTypes operation to query the valid values supported by a specific instance type. The BandwidthWeighting field in the response indicates the bandwidth weight levels supported by the instance type. You can use the name field in the response as the dictionary value, such as Vpc-L1 and Ebs-L1.
         self.bandwidth_weighting = bandwidth_weighting
         # Specifies whether to enable the Jumbo Frame feature for the instance. Valid values:
         # 
-        # - false: Disables the Jumbo Frame feature. The maximum transmission unit (MTU) of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 1500.
+        # - false: Disables the Jumbo Frame feature. The MTU value of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 1500.
         # 
-        # - true: Enables the Jumbo Frame feature. The MTU of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 8500.
+        # - true: Enables the Jumbo Frame feature. The MTU value of all ENIs (including the primary ENI and secondary ENIs) of the instance is set to 8500.
         # 
         # Default value: true.
         # 
-        # > Only specific instance types of the eighth generation and later support the Jumbo Frame feature. For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
+        # >Only specific instance types of Generation 8 and later support the Jumbo Frame feature. For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
         self.enable_jumbo_frame = enable_jumbo_frame
         # > This parameter is in invitational preview and is not available.
         self.enable_network_encryption = enable_network_encryption
@@ -1280,17 +1280,17 @@ class RunInstancesRequestNetworkInterface(DaraModel):
         # 
         # Default value: true.
         # 
-        # > This parameter takes effect only for secondary ENIs.
+        # >This parameter takes effect only for secondary ENIs.
         self.delete_on_release = delete_on_release
-        # The description of the Elastic Network Interface (ENI).
+        # The description of the ENI.
         # 
-        # Take note of the following items:
+        # Note:
         # 
-        # - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+        # - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
         # - The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
-        # - If `NetworkInterface.N.InstanceType` is set to `Primary`, you do not need to set this parameter.
+        # - If `NetworkInterface.N.InstanceType` is specified as `Primary`, you do not need to specify this parameter.
         self.description = description
-        # The type of the Elastic Network Interface (ENI). The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+        # The ENI type. The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
         # 
         # Valid values:
         # 
@@ -1299,7 +1299,7 @@ class RunInstancesRequestNetworkInterface(DaraModel):
         # 
         # Default value: Secondary.
         self.instance_type = instance_type
-        # Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. That is, the valid values of the second N are 1 to 10.
+        # Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. Valid values of the second N: 1 to 10.
         # 
         # Example: `Ipv6Address.1=2001:db8:1234:1a00::***`
         # 
@@ -1317,75 +1317,75 @@ class RunInstancesRequestNetworkInterface(DaraModel):
         # 
         # - After you specify this parameter, you cannot specify `Ipv6AddressCount`, `Ipv6Address.N`, or `NetworkInterface.N.Ipv6Address.N`.
         self.ipv_6address_count = ipv_6address_count
-        # The index of the network card specified for the network interface controller (NIC).
+        # The index of the physical network card specified for the network interface controller (NIC).
         # 
-        # Take note of the following items:
-        # - Only specific instance types support specifying the network card index.
-        # - When NetworkInterface.N.InstanceType is set to Primary, for instance types that support network cards, if you set this parameter, you can only set it to 0.
-        # - When NetworkInterface.N.InstanceType is set to Secondary or left empty, for instance types that support network cards, you can set this parameter based on the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
+        # Note:
+        # - Only specific instance types support specifying the physical network card index.
+        # - When NetworkInterface.N.InstanceType is specified as Primary, if the instance type supports physical network cards and you specify this parameter, you can only specify it as 0.
+        # - When NetworkInterface.N.InstanceType is specified as Secondary or left empty, if the instance type supports physical network cards, you can specify this parameter based on the instance family. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
         self.network_card_index = network_card_index
-        # The ID of the Elastic Network Interface (ENI) attached to the instance.
+        # The ID of the ENI attached to the instance.
         # 
-        # After you set this parameter, you can only set `Amount` to 1.
+        # After you specify this parameter, the value of `Amount` can only be 1.
         # 
-        # >This parameter takes effect only on secondary Elastic Network Interfaces (ENIs). After you specify an existing secondary ENI, you cannot configure other ENI creation parameters.
+        # >This parameter takes effect only for secondary ENIs. After you specify an existing secondary ENI, you cannot configure other network interface controller (NIC) creation parameters.
         self.network_interface_id = network_interface_id
-        # The name of the Elastic Network Interface (ENI). The name must be 2 to 128 characters in length and can contain characters in the Unicode letter categorization (including English, Chinese, and digits). It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+        # The name of the ENI. The name must be 2 to 128 characters in length and can contain characters in the Letter categorization of Unicode, including letters, digits, and characters from other languages. It can contain colons (:), underscores (_), periods (.), and hyphens (-).
         # 
-        # Take note of the following items:
+        # Note:
         # 
-        # - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+        # - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
         # 
-        # - If `NetworkInterface.N.InstanceType` is set to `Primary`, you do not need to set this parameter.
+        # - If `NetworkInterface.N.InstanceType` is specified as `Primary`, you do not need to specify this parameter.
         self.network_interface_name = network_interface_name
         # The communication mode of the network interface controller (NIC). Valid values:
         # 
-        # - Standard: uses the TCP communication mode.
-        # - HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
+        # - Standard: Uses the TCP communication mode.
+        # - HighPerformance: Enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
         # 
         # Default value: Standard.
         # 
-        # > The number of Elastic Network Interfaces (ENIs) in RDMA mode cannot exceed the limit of the instance family. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
+        # >The number of ENIs in RDMA mode cannot exceed the limit of the instance family. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
         self.network_interface_traffic_mode = network_interface_traffic_mode
-        # Adds an Elastic Network Interface (ENI) and sets the primary IP address.
+        # Adds an ENI and specifies a primary IP address for the ENI.
         # 
-        # Take note of the following items:
+        # Note:
         # 
-        # - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
-        #     - When you configure one ENI, you can configure one primary ENI or one secondary ENI. If the `Amount` parameter is set to a value greater than 1, and you configure a primary ENI and set this parameter, consecutive primary IP addresses starting from the specified primary IP address are allocated to multiple ECS instances created in a batch. Note that you cannot attach secondary ENIs to target instances in this case.
-        #     - Note that if the `Amount` parameter is set to a value greater than 1 and you have set this parameter for the primary ENI, you cannot configure secondary ENIs (that is, you cannot set `NetworkInterface.2.InstanceType` to `Secondary`).
+        # - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
+        #     - When you configure one ENI, you can configure one primary ENI or one secondary ENI. If the value of the `Amount` parameter is greater than 1, and you configure a primary ENI and specify this parameter, consecutive primary IP addresses starting from the specified primary IP address are allocated to multiple ECS instances when you batch create target instances. Note that you cannot attach secondary ENIs to the target instances in this case.
+        #     - Note that if the value of the `Amount` parameter is greater than 1 and you have specified this parameter for the primary ENI, you cannot configure secondary ENIs (that is, you cannot specify `NetworkInterface.2.InstanceType` as `Secondary`).
         # 
-        # - If `NetworkInterface.N.InstanceType` is set to `Primary`, this parameter serves the same purpose as `PrivateIpAddress`, but you cannot set both `PrivateIpAddress` and this parameter at the same time.
+        # - If `NetworkInterface.N.InstanceType` is specified as `Primary`, this parameter serves the same purpose as `PrivateIpAddress`, but you cannot specify both `PrivateIpAddress` and this parameter.
         # 
-        # - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter specifies the primary IP address for the secondary ENI. By default, an IP address is randomly selected from the vSwitch CIDR block of the vSwitch to which the ENI belongs.
+        # - If `NetworkInterface.N.InstanceType` is specified as `Secondary` or left empty, this parameter specifies the primary IP address for the secondary ENI. By default, an IP address is randomly selected from the vSwitch CIDR block of the vSwitch to which the ENI belongs.
         # 
         # >- The first and last three IP addresses of each vSwitch are system reserved IP addresses and cannot be specified.
         # For example, if the vSwitch CIDR block is 192.168.1.0/24, the following four IP addresses are system reserved IP addresses: 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.
         self.primary_ip_address = primary_ip_address
-        # The number of queues for the Elastic Network Interface (ENI).
+        # The number of ENI queues.
         # 
-        # Take note of the following items:
+        # Note:
         # 
-        # - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+        # - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
         # 
-        # - The value cannot exceed the maximum number of queues per NIC allowed by the target instance type.
+        # - The value cannot exceed the maximum number of queues per ENI allowed by the instance type.
         # 
-        # - The total number of queues for all NICs of the target instance cannot exceed the total queue quota allowed by the target instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the `MaximumQueueNumberPerEni` and `TotalEniQueueQuantity` fields for the maximum number of queues per NIC and the total quota of the target instance type.
+        # - The total number of queues for all ENIs of the instance cannot exceed the total queue quota allowed by the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the `MaximumQueueNumberPerEni` and `TotalEniQueueQuantity` fields for the maximum number of queues per ENI and the total quota of the instance type.
         # 
-        # - If `NetworkInterface.N.InstanceType` is set to `Primary` and you set this parameter, you cannot set the `NetworkInterfaceQueueNumber` parameter.
+        # - If `NetworkInterface.N.InstanceType` is specified as `Primary` and you specify this parameter, you cannot specify the `NetworkInterfaceQueueNumber` parameter.
         self.queue_number = queue_number
-        # The number of queues for the RDMA ENI.
+        # The number of RDMA ENI queues.
         # 
-        # If you want to attach multiple RDMA ENIs to the instance, we recommend that you manually specify QueuePairNumber for each ENI based on the upper limit of `QueuePairNumber` for RDMA ENIs supported by the instance type and the number of ENIs you plan to use. Make sure that the total number of QueuePairNumber for all ENIs does not exceed the maximum value allowed for the instance type. Call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the upper limit for the instance type.
+        # If you want to attach multiple RDMA ENIs to the instance, we recommend that you manually specify the QueuePairNumber for each ENI based on the upper limit of QueuePairNumber for RDMA ENIs supported by the instance type and the planned number of ENIs. Make sure that the total number of QueuePairNumber for all ENIs does not exceed the maximum value allowed by the instance type. Call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the upper limit of the instance type.
         # 
-        # >Notice: If you do not specify QueuePairNumber for an RDMA ENI, the upper limit of QueuePairNumber for all RDMA ENIs supported by the instance type is used by default. Therefore, after you attach an RDMA ENI for which QueuePairNumber is not specified, you cannot attach more RDMA ENIs (regular ENIs are not subject to this limit).</notice>
+        # >Notice: If QueuePairNumber is not specified for an RDMA ENI, the upper limit of QueuePairNumber for all RDMA ENIs supported by the instance type is used by default. Therefore, after you attach an RDMA ENI for which QueuePairNumber is not specified, you cannot attach more RDMA ENIs (regular ENIs are not subject to this limit).</notice>
         self.queue_pair_number = queue_pair_number
-        # The inbound queue depth of the Elastic Network Interface (ENI).
+        # The inbound queue depth of the network interface controller (NIC).
         # 
         # 
         # <props="china">
         # 
-        # >This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for whitelist access.
+        # >This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to commit a whitelist application.
         # 
         # 
         # 
@@ -1394,43 +1394,43 @@ class RunInstancesRequestNetworkInterface(DaraModel):
         # 
         # <props="intl">
         # 
-        # > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for whitelist access.
+        # > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to commit a whitelist application.
         # 
         # 
         # 
-        # When you use this parameter, take note of the following items:
+        # When you use this parameter, note the following items:
         # 
-        # - This parameter applies only to ECS instance types of Generation 7 and later.
+        # - This parameter is applicable only to ECS instance types of Generation 7 and later.
         # 
-        # - This parameter applies only to Linux images.
+        # - This parameter is applicable only to Linux images.
         # 
         # - A larger inbound queue depth can improve inbound throughput and reduce the packet loss rate, but it consumes more memory.
         self.rx_queue_size = rx_queue_size
         # The number of secondary private IPv4 addresses to allocate to the network interface controller (NIC). Valid values: 1 to 49.
         # 
-        # - The value cannot exceed the limit on the number of IP addresses for the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
-        # - `NetworkInterface.N.SecondaryPrivateIpAddressCount` specifies the number of secondary private IPv4 addresses to allocate to the network interface controller (NIC) (excluding the primary private IP address of the NIC). The system randomly allocates the addresses from the active CIDR block of the vSwitch (`NetworkInterface.N.VSwitchId`) to which the NIC belongs.
+        # - The value cannot exceed the limit on the number of IP addresses for the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
+        # - `NetworkInterface.N.SecondaryPrivateIpAddressCount` is used to allocate the number of secondary private IPv4 addresses to the network interface controller (NIC) (excluding the primary private IP address of the network interface controller (NIC)). The system randomly allocates the addresses from the available CIDR block of the vSwitch (`NetworkInterface.N.VSwitchId`) to which the network interface controller (NIC) belongs.
         self.secondary_private_ip_address_count = secondary_private_ip_address_count
-        # The ID of the security group to which the Elastic Network Interface (ENI) belongs.
+        # The ID of the security group to which the ENI belongs.
         # 
-        # Take note of the following items:
+        # Note:
         # 
-        # - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
+        # - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
         # 
-        # - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must set this parameter. In this case, this parameter serves the same purpose as `SecurityGroupId`, but you cannot set `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupIds.N` at the same time.
+        # - If `NetworkInterface.N.InstanceType` is specified as `Primary`, you must specify this parameter. In this case, this parameter serves the same purpose as `SecurityGroupId`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupIds.N`.
         # 
-        # - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
+        # - If `NetworkInterface.N.InstanceType` is specified as `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
         self.security_group_id = security_group_id
-        # The IDs of one or more security groups to which the Elastic Network Interface (ENI) belongs.
+        # The IDs of one or more security groups to which the ENI belongs.
         # 
-        # - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.
-        # - The second N indicates that you can specify one or more security group IDs. The value range of N depends on the quota of security groups that the target instance can join. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
+        # - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.
+        # - The second N indicates that you can specify one or more security group IDs. The valid values of N depend on the quota of security groups that the instance can join. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
         # 
-        # Take note of the following items:
+        # Note:
         # 
-        # - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must set this parameter or `NetworkInterface.N.SecurityGroupId`. In this case, this parameter serves the same purpose as `SecurityGroupIds.N`, but you cannot set `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupId` at the same time.
+        # - If `NetworkInterface.N.InstanceType` is specified as `Primary`, you must specify this parameter or `NetworkInterface.N.SecurityGroupId`. In this case, this parameter serves the same purpose as `SecurityGroupIds.N`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupId`.
         # 
-        # - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
+        # - If `NetworkInterface.N.InstanceType` is specified as `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
         self.security_group_ids = security_group_ids
         # Specifies whether to enable the source/destination checking feature. We recommend that you enable this feature to improve network security. Valid values:
         # 
@@ -1442,12 +1442,12 @@ class RunInstancesRequestNetworkInterface(DaraModel):
         # 
         # > This feature is supported only in specific regions. Before you use this feature, read [Source/destination checking](https://help.aliyun.com/document_detail/2863210.html) carefully.
         self.source_dest_check = source_dest_check
-        # The outbound queue depth of the Elastic Network Interface (ENI).
+        # The outbound queue depth of the network interface controller (NIC).
         # 
         # 
         # <props="china">
         # 
-        # >This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for whitelist access.
+        # >This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to commit a whitelist application.
         # 
         # 
         # 
@@ -1456,26 +1456,26 @@ class RunInstancesRequestNetworkInterface(DaraModel):
         # 
         # <props="intl">
         # 
-        # > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for whitelist access.
+        # > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to commit a whitelist application.
         # 
         # 
         # 
-        # When you use this parameter, take note of the following items:
+        # When you use this parameter, note the following items:
         # 
-        # - This parameter applies only to ECS instance types of Generation 7 and later.
+        # - This parameter is applicable only to ECS instance types of Generation 7 and later.
         # 
-        # - This parameter applies only to Linux images.
+        # - This parameter is applicable only to Linux images.
         # 
         # - A larger outbound queue depth can improve outbound throughput and reduce the packet loss rate, but it consumes more memory.
         self.tx_queue_size = tx_queue_size
-        # The ID of the vSwitch to which the Elastic Network Interface (ENI) belongs.
+        # The ID of the vSwitch to which the ENI belongs.
         # 
-        # Take note of the following items:
+        # Note:
         # 
-        # - The value of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of NICs supported by the target instance type.  
-        # - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must set this parameter. In this case, this parameter serves the same purpose as `VSwitchId`, but you cannot set both `VSwitchId` and this parameter at the same time.
+        # - The valid values of N cannot exceed the maximum number of network interface controllers (NICs) supported by the instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controllers (NICs) supported by the target instance type.  
+        # - If `NetworkInterface.N.InstanceType` is specified as `Primary`, you must specify this parameter. In this case, this parameter serves the same purpose as `VSwitchId`, but you cannot specify both `VSwitchId` and this parameter.
         # 
-        # - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the vSwitch to which the ECS instance belongs.
+        # - If `NetworkInterface.N.InstanceType` is specified as `Secondary` or left empty, this parameter is optional. The default value is the vSwitch to which the ECS instance belongs.
         self.v_switch_id = v_switch_id
 
     def validate(self):
@@ -1611,11 +1611,11 @@ class RunInstancesRequestImageOptions(DaraModel):
         self,
         login_as_non_root: bool = None,
     ):
-        # Specifies whether the instance that uses the image supports logons by using the ecs-user username. Valid values:
+        # Specifies whether the instance that uses this image supports logon as the ecs-user user. Valid values:
         # 
-        # - true: Supports logons by using the ecs-user username.
+        # - true: Supports logon as the ecs-user user.
         # 
-        # - false: Does not support logons by using the ecs-user username.
+        # - false: Does not support logon as the ecs-user user.
         self.login_as_non_root = login_as_non_root
 
     def validate(self):
@@ -1664,26 +1664,26 @@ class RunInstancesRequestDataDisk(DaraModel):
         # - true: Enables the feature.
         # - false: Disables the feature.
         # 
-        # > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+        # >This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
         self.bursting_enabled = bursting_enabled
-        # Specifies the category of data disk N. Valid values:
+        # The category of data disk N. Valid values:
         # 
         # - cloud_efficiency: ultra disk.
         # - cloud_ssd: standard SSD.
         # - cloud_essd: ESSD.
         # - cloud: basic disk.
         # - cloud_auto: ESSD AutoPL disk.
-        # - cloud_regional_disk_auto: regional Enterprise SSD (ESSD).
+        # - cloud_regional_disk_auto: regional ESSD.
         # - cloud_essd_entry: ESSD Entry disk.
-        #   >This value is supported only when `InstanceType` is set to an instance type in the `ecs.u1` or `ecs.e` instance family.
-        # - elastic_ephemeral_disk_standard: standard elastic ephemeral disk.
-        # - elastic_ephemeral_disk_premium: premium elastic ephemeral disk.
+        #   >This value is supported only when `InstanceType` is specified as an instance type in the `ecs.u1` or `ecs.e` instance family.
+        # - elastic_ephemeral_disk_standard: Elastic Ephemeral Disk - Standard Edition.
+        # - elastic_ephemeral_disk_premium: Elastic Ephemeral Disk - Premium Edition.
         # 
         # For I/O optimized instances, the default value is cloud_efficiency. For non-I/O optimized instances, the default value is cloud.
-        # Default value description:
+        # Default parameter description:
         # 
-        # - If the instance type specified by InstanceType is a retired and non-I/O optimized instance type, the default value is `cloud`.
-        # - In other cases, the default value is `cloud_efficiency`.<props="china">After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default value is cloud_efficiency. Otherwise, the default value is cloud_auto, and the performance burst feature is enabled by default (which incurs additional fees. For more information, see [Billing examples](~~368372#p_75k_2hp_7gp~~)). For more information, see [Announcement](https://www.aliyun.com/notice/117844).
+        # - If InstanceType is specified as a retired and non-I/O optimized instance type, the default value is `cloud`.
+        # - In other cases, the default value is `cloud_efficiency`.<props="china">After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default value is cloud_efficiency. Otherwise, the default value is cloud_auto, and the performance burst feature is enabled by default (which incurs additional fees. For details, see [Billing examples](~~368372#p_75k_2hp_7gp~~)). For details, see [Announcement](https://www.aliyun.com/notice/117844).
         self.category = category
         # Specifies whether to release the data disk when the instance is released. Valid values:
         # - true: Releases the data disk when the instance is released.
@@ -1702,9 +1702,9 @@ class RunInstancesRequestDataDisk(DaraModel):
         # > - This parameter is applicable only to full images (instance images). You can set this parameter to the mount point of the data disk in the full image, and modify the `DataDisk.N.Size` and `DataDisk.N.Category` parameters to change the disk category and size of the data disk in the full image.
         # > - When you create an instance from a full image, the data disks in the full image are created as the first N data disks of the ECS instance.
         self.device = device
-        # The name of the data disk. The name must be 2 to 128 characters in length and can contain Unicode letters (such as English and Chinese characters) and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+        # The name of the data disk. The name must be 2 to 128 characters in length and can contain characters in the Letter category of Unicode, including letters, digits, and characters from other languages. It can contain colons (:), underscores (_), periods (.), and hyphens (-).
         self.disk_name = disk_name
-        # > This parameter is not yet available for use.
+        # > This parameter is not available.
         self.encrypt_algorithm = encrypt_algorithm
         # Specifies whether to encrypt data disk N. Valid values:
         # - true: Encrypts the data disk.
@@ -1713,30 +1713,30 @@ class RunInstancesRequestDataDisk(DaraModel):
         # Default value: false.
         # 
         # 
-        # >Notice: When you use a shared encrypted image to create a disk based on an encrypted snapshot, you must set the Encrypted request parameter of the disk to true. This ensures that the created disk uses the key of the shared image recipient.
+        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted of the cloud disk as true to ensure that the created cloud disk uses the key of the shared image recipient.
         self.encrypted = encrypted
-        # The ID of the Key Management Service (KMS) key used to encrypt the data disk.
+        # The ID of the KMS key used to encrypt the data disk.
         # 
-        # > If you set Encrypted to true but do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-        # > - If the disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
-        # > - If the disk is created from a shared encrypted snapshot, the service key is used by default.
-        # > - If the disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
-        # > - In other cases, the service key is used by default.
+        # > If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+        # > - - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
+        # > - - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+        # > - - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+        # > - - In other cases, the service key is used by default.
         self.kmskey_id = kmskey_id
-        # Sets the performance level of the ESSD when it is used as a data disk. The value of N must be the same as the value of N in `DataDisk.N.Category=cloud_essd`. Valid values:
+        # When you create an ESSD as a data disk, specify the performance level of the disk. The value of N must be the same as the value of N in `DataDisk.N.Category=cloud_essd`. Valid values:
         # 
         # - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
         # - PL1 (default): A single ESSD can deliver up to 50,000 random read/write IOPS.
         # - PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.
         # - PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
         # 
-        # For more information about how to select the performance level of an ESSD, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
+        # For more information about how to select an ESSD performance level, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
         self.performance_level = performance_level
         # The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Capacity - Baseline performance}.
         # 
         # Baseline performance = min{1,800 + 50 × Capacity, 50000}.
         # 
-        # > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+        # >This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
         self.provisioned_iops = provisioned_iops
         # The size of data disk N. Valid values of N: 1 to 16. Unit: GiB. Valid values:
         # 
@@ -1751,13 +1751,13 @@ class RunInstancesRequestDataDisk(DaraModel):
         # - cloud_auto: 1 to 65,536.
         # - cloud_essd_entry: 10 to 32768.
         # 
-        # > The value of this parameter must be greater than or equal to the size of the snapshot specified by the `SnapshotId` parameter.
+        # >The value of this parameter must be greater than or equal to the size of the snapshot specified by the `SnapshotId` parameter.
         self.size = size
         # The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16.
         # 
-        # If you specify the `DataDisk.N.SnapshotId` parameter, the `DataDisk.N.Size` parameter is ignored. The size of the created disk is the same as the size of the specified snapshot. You cannot use snapshots created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.
+        # If you specify the `DataDisk.N.SnapshotId` parameter, the `DataDisk.N.Size` parameter is ignored. The size of the created cloud disk is the same as the size of the specified snapshot. You cannot use snapshots created on or before July 15, 2013. Otherwise, the request is rejected with an error.
         self.snapshot_id = snapshot_id
-        # The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as data disks when you create an ECS instance, specify this parameter.
+        # The ID of the dedicated block storage cluster. If you want to use cloud disk resources in a dedicated block storage cluster as data disks when you create an ECS instance, specify this parameter.
         self.storage_cluster_id = storage_cluster_id
 
     def validate(self):
@@ -1869,7 +1869,7 @@ class RunInstancesRequestClockOptions(DaraModel):
         self,
         ptp_status: str = None,
     ):
-        # The Precision Time Protocol (PTP) status. Valid values:
+        # The PTP status. Valid values:
         # 
         # - enabled: Enables PTP.
         # 
@@ -1905,11 +1905,11 @@ class RunInstancesRequestArn(DaraModel):
         role_type: str = None,
         rolearn: str = None,
     ):
-        # > This parameter is not yet available for use.
+        # > This parameter is not available.
         self.assume_role_for = assume_role_for
-        # > This parameter is not yet available for use.
+        # > This parameter is not available.
         self.role_type = role_type
-        # > This parameter is not yet available for use.
+        # > This parameter is not available.
         self.rolearn = rolearn
 
     def validate(self):
@@ -1973,28 +1973,28 @@ class RunInstancesRequestSystemDisk(DaraModel):
         # 
         # Default value description:
         # 
-        # - If the instance type specified by `InstanceType` is a retired and non-I/O optimization instance type, the default value is `cloud`.
-        # - In other cases, the default value is `cloud_efficiency`. <props="china">After January 30, 2026, for instance type that only support `cloud_essd`, the default value is changed from `cloud_efficiency` to `cloud_essd` PL0. For more details, see [Announcement](https://www.aliyun.com/notice/117844).
+        # - If `InstanceType` is a retired and non-I/O optimization instance type, the default value is `cloud`.
+        # - In other cases, the default value is `cloud_efficiency`.<props="china">After January 30, 2026, for instance types that only support `cloud_essd`, the default value will be changed from `cloud_efficiency` to `cloud_essd` PL0. For details, see [Announcement](https://www.aliyun.com/notice/117844).
         # 
-        # > This parameter can be set to `cloud_essd_entry` only when `InstanceType` is set to [u1, universal instance family](https://help.aliyun.com/document_detail/457079.html) (`ecs.u1`) or [e, economy instance family](https://help.aliyun.com/document_detail/108489.html) (`ecs.e`).
+        # > You can set this parameter to `cloud_essd_entry` only when `InstanceType` is set to [u1, universal instance family](https://help.aliyun.com/document_detail/457079.html) (`ecs.u1`) or [e, economy instance family](https://help.aliyun.com/document_detail/108489.html) (`ecs.e`).
         self.category = category
-        # The system disk description. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
+        # The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         self.description = description
-        # The system disk name. The name must be 2 to 128 characters in length. It can contain letters (including English and Chinese letters) and digits in the Unicode letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+        # The name of the system disk. The name must be 2 to 128 characters in length. It can contain letters and digits in the Unicode Letter category. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
         self.disk_name = disk_name
-        # The performance level settings for the enterprise SSD used as the system disk. Valid values:
+        # The performance level of the ESSD used as the system disk. Valid values:
         # 
-        # - PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.
-        # - PL1 (default): A single enterprise SSD can deliver up to 50,000 random read/write IOPS.
-        # - PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.
-        # - PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.
+        # - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+        # - PL1 (default): A single disk can deliver up to 50,000 random read/write IOPS.
+        # - PL2: A single disk can deliver up to 100,000 random read/write IOPS.
+        # - PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.
         # 
-        # For more information about how to select an enterprise SSD performance level, see [enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
+        # For more information about how to select an ESSD performance level, see [enterprise SSD](https://help.aliyun.com/document_detail/122389.html).
         self.performance_level = performance_level
         # The size of the system disk. Unit: GiB. Valid values:
         # 
         # - Basic disk: 20 to 500.
-        # - enterprise SSD:
+        # - ESSD:
         #   - PL0: 1 to 2048.
         #   - PL1: 20 to 2048.
         #   - PL2: 461 to 2048.
@@ -2002,7 +2002,7 @@ class RunInstancesRequestSystemDisk(DaraModel):
         # - ESSD AutoPL disk: 1 to 2048.
         # - Other disk categories: 20 to 2048.
         # 
-        # The value of this parameter must be greater than or equal to max{1, ImageSize}.
+        # The value must be greater than or equal to max{1, ImageSize}.
         # 
         # Default value: max{40, the size of the image specified by the `ImageId` parameter}.
         self.size = size
@@ -2011,9 +2011,9 @@ class RunInstancesRequestSystemDisk(DaraModel):
         # - true: Enables the feature.
         # - false: Disables the feature.
         # 
-        # > This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+        # >This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
         self.bursting_enabled = bursting_enabled
-        # > This parameter is not yet available for use.
+        # > This parameter is not available.
         self.encrypt_algorithm = encrypt_algorithm
         # Specifies whether to encrypt the system disk. Valid values:
         # 
@@ -2025,23 +2025,23 @@ class RunInstancesRequestSystemDisk(DaraModel):
         # 
         # >System disk encryption during instance creation is not supported in Zone D of the China (Hong Kong) region and Zone A of the Singapore region.
         # 
-        # >Notice: When you use a shared encrypted image to create a disk based on an encrypted snapshot, you must set the Encrypted request parameter of the disk to true. This ensures that the created disk uses the key of the shared image recipient.
+        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted of the cloud disk as true to ensure that the created cloud disk uses the key of the shared image recipient.
         self.encrypted = encrypted
         # The ID of the KMS key used to encrypt the system disk.
         # 
-        # > If you set Encrypted to true but do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-        # > - If the disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
-        # > - If the disk is created from a shared encrypted snapshot, the service key is used by default.
-        # > - If the disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
-        # > - In other cases, the service key is used by default.
+        # > If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+        # > - - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
+        # > - - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+        # > - - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+        # > - - In other cases, the service key is used by default.
         self.kmskey_id = kmskey_id
         # The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Capacity - Baseline performance}.
         # 
         # Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
         # 
-        # > This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+        # >This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
         self.provisioned_iops = provisioned_iops
-        # The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as the system disk when you create an ECS instance, specify this parameter.
+        # The ID of the dedicated block storage cluster. If you want to use cloud disk resources in a dedicated block storage cluster as the system disk when you create an ECS instance, specify this parameter.
         self.storage_cluster_id = storage_cluster_id
 
     def validate(self):
@@ -2137,34 +2137,34 @@ class RunInstancesRequestSecurityOptions(DaraModel):
         trusted_system_mode: str = None,
         enable_secure_boot: bool = None,
     ):
-        # The confidential computing mode. Set the value to Enclave.
+        # The confidential computing mode. Valid value: Enclave.
         # 
-        # When this parameter is set to Enclave, the ECS instance uses Enclave to build a confidential computing environment. Currently, only the c7, g7, and r7 instance families support specifying this parameter to use Enclave-based confidential computing when you call RunInstances. Take note of the following items:
+        # If this parameter is set to Enclave, the ECS instance uses Enclave to build a confidential computing environment. Currently, only the c7, g7, and r7 instance families support specifying this parameter when you call `RunInstances` to use Enclave confidential computing. Take note of the following items:
         # 
         # - The confidential computing feature is in invitational preview.
         # 
-        # - To create an ECS instance with Enclave-based confidential computing by calling an API operation, you can only call RunInstances. CreateInstance does not support the SecurityOptions.ConfidentialComputingMode parameter.
+        # - When you create an ECS instance with Enclave confidential computing by calling an API operation, you can only call `RunInstances`. `CreateInstance` does not support the `SecurityOptions.ConfidentialComputingMode` parameter.
         # 
-        # - Enclave-based confidential computing relies on the trusted system (vTPM). When you specify that an ECS instance uses Enclave to build a confidential computing environment, the trusted system is also enabled for the instance. Therefore, when you call this operation and set SecurityOptions.ConfidentialComputingMode to Enclave, the created ECS instance will have both the Enclave-based confidential computing mode and the trusted system enabled, regardless of whether you set SecurityOptions.TrustedSystemMode to vTPM.
+        # - Enclave confidential computing relies on the trusted system (vTPM). When you specify that an ECS instance uses Enclave to build a confidential computing environment, the trusted system is also enabled for the instance. Therefore, if you set `SecurityOptions.ConfidentialComputingMode=Enclave` when you call this operation, the created ECS instance will have both the Enclave confidential computing mode and the trusted system enabled, regardless of whether you set `SecurityOptions.TrustedSystemMode=vTPM`.
         # 
-        # For more information about confidential computing, see [Build a confidential computing environment by using Enclave](https://help.aliyun.com/document_detail/203433.html).
+        # For more information about confidential computing, see [Use Enclave to build a confidential computing environment](https://help.aliyun.com/document_detail/203433.html).
         self.confidential_computing_mode = confidential_computing_mode
-        # The trusted system mode. Set the value to vTPM.
+        # The trusted system mode. Valid value: vTPM.
         # 
         # Currently, the trusted system mode supports the following instance families:
         # - g7, c7, and r7.
         # - Security-enhanced instance families (g7t, c7t, and r7t).
         # 
-        # When you create ECS instances of the preceding instance families, you must configure this parameter. Details:
+        # When you create an ECS instance of the preceding instance families, you must configure this parameter. Take note of the following items:
         # 
-        # - If you use the Alibaba Cloud trusted system, set this parameter to vTPM. The trusted verification is completed through the Alibaba Cloud trusted system when the instance starts.
-        # - If you do not use the Alibaba Cloud trusted system, you can leave this parameter unspecified. However, note that if the ECS instance you create uses the Enclave-based confidential computing mode (SecurityOptions.ConfidentialComputingMode=Enclave), the trusted system is also enabled for the instance.
-        # - To create a trusted ECS instance by calling an API operation, you can only call RunInstances. CreateInstance does not support the SecurityOptions.TrustedSystemMode parameter.
-        # > If you specify an instance as a trusted instance when you create it, you can only use images that support the trusted system when you replace the system disk.
+        # - If you use the Alibaba Cloud trusted system, set this parameter to vTPM. This allows the instance to complete trusted verification through the Alibaba Cloud trusted system upon startup.
+        # - If you do not use the Alibaba Cloud trusted system, you can leave this parameter unspecified. However, if the ECS instance you create uses the Enclave confidential computing mode (`SecurityOptions.ConfidentialComputingMode=Enclave`), the trusted system is also enabled for the instance.
+        # - When you create a trusted ECS instance by calling an API operation, you can only call `RunInstances`. `CreateInstance` does not support the `SecurityOptions.TrustedSystemMode` parameter.
+        # > If you specify an instance as a trusted instance when you create it, you can only use an image that supports the trusted system when you replace the system disk.
         # 
         # For more information about the trusted system, see [Overview of the trusted feature for security-enhanced instances](https://help.aliyun.com/document_detail/201394.html).
         self.trusted_system_mode = trusted_system_mode
-        # Specifies whether UEFI Secure Boot is enabled. Valid values:
+        # Specifies whether to enable UEFI Secure Boot. Valid values:
         # - true: Enabled.
         # - false: Disabled.
         # 
@@ -2212,7 +2212,7 @@ class RunInstancesRequestSchedulerOptions(DaraModel):
         # 
         # > This parameter takes effect only when `Tenancy` is set to `host`.
         # 
-        # When you specify both a dedicated host (`DedicatedHostId`) and a dedicated host cluster (`SchedulerOptions.DedicatedHostClusterId`):
+        # If you specify both a dedicated host (`DedicatedHostId`) and a dedicated host cluster (`SchedulerOptions.DedicatedHostClusterId`):
         # - If the dedicated host belongs to the dedicated host cluster, the ECS instance is preferentially deployed on the specified dedicated host.
         # - If the dedicated host does not belong to the dedicated host cluster, the ECS instance fails to be created.
         # 
@@ -2251,17 +2251,17 @@ class RunInstancesRequestPrivatePoolOptions(DaraModel):
     ):
         # The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation.
         self.id = id
-        # The private pool capacity option for instance startup. After an elasticity assurance or capacity reservation takes effect, a private pool capacity is generated for you to select when you start an instance. Valid values:
+        # The private pool capacity option for instance startup. After the elasticity assurance or capacity reservation service takes effect, private pool capacity is generated for you to select when starting an instance. Valid values:
         # 
-        # - Open: open mode. The system automatically matches an open private pool capacity. If no eligible private pool capacity is available, the instance is started by using public pool resources. In this mode, you do not need to specify the `PrivatePoolOptions.Id` parameter.
-        # - Target: specified mode. The instance is started by using the specified private pool capacity. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means the `PrivatePoolOptions.Id` parameter is required.
-        # - None: no private pool mode. The instance is started without using private pool capacity.
+        # - Open: The system automatically matches open private pool capacity. If no eligible private pool capacity is available, public pool resources are used for startup. In this mode, you do not need to specify the `PrivatePoolOptions.Id` parameter.
+        # - Target: The instance is started by using the specified private pool capacity. If the private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means the `PrivatePoolOptions.Id` parameter is required.
+        # - None: The instance is started without using private pool capacity.
         # 
         # Default value: None.
         # 
-        # In any of the following scenarios, the private pool capacity option for instance startup can only be set to `None` or left empty:
-        # - Creating a spot instance.
-        # - Creating an ECS instance on a dedicated host (DDH).
+        # In any of the following scenarios, the private pool capacity option for instance startup can only be set to `None` or left unspecified:
+        # - You create a spot instance.
+        # - You create an ECS instance on a dedicated host.
         self.match_criteria = match_criteria
 
     def validate(self):
@@ -2295,7 +2295,7 @@ class RunInstancesRequestHibernationOptions(DaraModel):
         self,
         configured: bool = None,
     ):
-        # > This parameter is in invitational preview and is not yet available for use.
+        # > This parameter is in invitational preview and is not available.
         self.configured = configured
 
     def validate(self):
@@ -2334,24 +2334,24 @@ class RunInstancesRequestCpuOptions(DaraModel):
         self.core = core
         # This parameter is deprecated.
         self.numa = numa
-        # The number of threads per core. The number of vCPUs of the ECS instance is calculated by using the following formula: Number of vCPUs = Value of `CpuOptions.Core` × Value of `CpuOptions.ThreadsPerCore`.
+        # The number of CPU threads. The number of vCPUs of the ECS instance is calculated by using the following formula: Number of vCPUs = Value of `CpuOptions.Core` × Value of `CpuOptions.ThreadsPerCore`.
         # 
-        # - A value of 1 for `CpuOptions.ThreadsPerCore` indicates that CPU hyper-threading is disabled.
+        # - `CpuOptions.ThreadsPerCore=1` indicates that CPU hyper-threading is disabled.
         # 
-        # - Only specific instance types support the configuration of the number of threads per core.
+        # - Only specific instance types support configuring the number of CPU threads.
         # 
         # <props="china">Valid values and default value: For more information, see [Customize CPU options](https://help.aliyun.com/document_detail/145895.html).
         self.threads_per_core = threads_per_core
         # The CPU topology type of the instance. Valid values:
         # 
-        # - ContinuousCoreToHTMapping: When ContinuousCoreToHTMapping is selected, the hyper-threads (HTs) of the same core in the CPU topology of the instance are continuous.
-        # - DiscreteCoreToHTMapping: When DiscreteCoreToHTMapping is selected, the HTs of the same core in the instance are discrete.
+        # - ContinuousCoreToHTMapping: The hyper-threads of the same core in the CPU topology of the instance are continuous.
+        # - DiscreteCoreToHTMapping: The hyper-threads of the same core in the CPU topology of the instance are discrete.
         # 
-        # Default value: none.
+        # Default value: None.
         # 
         # > Only specific instance families support this parameter. For more information about the supported instance families, see [View and modify the CPU topology](https://help.aliyun.com/document_detail/2636059.html).
         self.topology_type = topology_type
-        # The list of allowed CPU platforms, such as CpuOptions.AllowedCpuPlatforms.1=intel.
+        # The list of allowed CPU platforms. Example: CpuOptions.AllowedCpuPlatforms.1=intel.
         self.allowed_cpu_platforms = allowed_cpu_platforms
         # > This parameter is in invitational preview and is not available.
         self.nested_virtualization = nested_virtualization
