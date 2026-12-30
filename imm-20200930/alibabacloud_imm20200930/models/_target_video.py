@@ -16,23 +16,18 @@ class TargetVideo(DaraModel):
         transcode_video: main_models.TargetVideoTranscodeVideo = None,
     ):
         # Specifies whether to disable video stream generation. Valid values:
-        # 
-        # - true: Disables video stream generation. The output file will not contain a video stream.
-        # - false: Does not disable video stream generation. This is the default value.
+        # - true: Disabled. The output file will not contain a video stream.
+        # - false (default): Not disabled.
         self.disable_video = disable_video
-        # The video processing parameters. This parameter is invalid when the **TranscodeVideo** parameter is empty or **TranscodeVideo.Codec** is set to copy.
-        # 
-        # > This parameter is not supported when the API is GenerateVideoPlaylist.
+        # The video processing parameters. This parameter is invalid when the **TranscodeVideo** parameter is null or **TranscodeVideo.Codec** is set to copy.
+        # >This parameter is not supported when the API is GenerateVideoPlaylist.
         self.filter_video = filter_video
-        # The list of index numbers of the video streams in the source file to be processed. An empty value (default) indicates that the video stream with the smallest index number (the first video stream) is processed. An index number greater than 100 indicates that all video streams are processed.
-        # 
-        # - Example: `[0,1]` processes the video streams with index numbers 0 and 1; `[1]` processes the video stream with index number 1; `[101]` processes all video streams.
-        # 
+        # The list of video stream index numbers in the source file to be processed. A null value (default) indicates that the video stream with the smallest index number (the first video stream) is processed. An index number greater than 100 indicates that all video streams are processed.
+        # - Example: `[0,1]` processes the video streams with index numbers 0 and 1. `[1]` processes the video stream with index number 1. `[101]` processes all video streams.
         # > Only video streams with existing index numbers are processed. If a video stream corresponding to an index number does not exist, the index number is ignored.
         self.stream = stream
-        # The video transcoding parameters. An empty value indicates that video processing is disabled, and the output file will not contain a video stream.
-        # 
-        # > Do not disable video processing by setting this parameter to an empty value.
+        # The video transcoding parameters. A null value indicates that video processing is disabled, and the output file will not contain a video stream.
+        # > Do not disable video processing by setting this parameter to a null value.
         self.transcode_video = transcode_video
 
     def validate(self):
@@ -101,64 +96,51 @@ class TargetVideoTranscodeVideo(DaraModel):
         video_slim: int = None,
     ):
         # Specifies whether to enable adaptive long and short sides. Valid values:
-        # 
-        # - true: Enables adaptive long and short sides. In this case, the format of the **Resolution** parameter is `long side × short side`.
-        # - false: Disables adaptive long and short sides. In this case, the format of the **Resolution** parameter is `width × height`. This is the default value.
+        # - true: Yes. In this case, the format of the **Resolution** parameter is `Long sidexShort side`.
+        # - false (default): No. In this case, the format of the **Resolution** parameter is `WidthxHeight`.
         self.adaptive_resolution_direction = adaptive_resolution_direction
-        # The number of consecutive B-frames. Default value: 3.
+        # The number of consecutive B-frames. The default value is 3.
         self.bframes = bframes
         # The bitrate of the video stream, in bit/s.
-        # 
-        # > This parameter is mutually exclusive with **CRF**. If both this parameter and **CRF** are empty, the video is encoded with **CRF** set to 23.
+        # > This parameter is mutually exclusive with **CRF**. If both this parameter and the **CRF** parameter are null, the video is encoded with the **CRF** parameter set to 23.
         self.bitrate = bitrate
         # The video bitrate option. Valid values:
-        # 
         # - fixed: Always uses the specified target video bitrate.
-        # - adaptive: Uses the source video bitrate if it is less than the specified target video bitrate.
-        # - fall: Returns a failure if the source video bitrate is less than the specified target video bitrate.
-        # 
-        # Default value:
+        # - adaptive: Uses the source video bitrate if it is lower than the specified target video bitrate.
+        # - fall: Returns a failure if the source video bitrate is lower than the specified target video bitrate.
+        # Default values:
         # - When the API is CreateMediaConvert, the default value is fixed.
         # - When the API is GenerateVideoPlaylist, the default value is adaptive.
-        # 
         # > This parameter must be set together with the **Bitrate** parameter.
         self.bitrate_option = bitrate_option
         # The decode buffer size for variable bitrate, in bps.
-        # 
         # > This parameter is valid only when used together with the **CRF** parameter.
         self.buffer_size = buffer_size
-        # Specifies the constant quality mode. This parameter is mutually exclusive with the **Bitrate** parameter. Valid values: [0, 51]. A larger value indicates lower image quality. Recommended values: [18, 38].
+        # Specifies the constant quality mode. This parameter is mutually exclusive with the **Bitrate** parameter. Valid values: [0,51]. A larger value indicates lower video quality. The recommended value range is [18,38].
         self.crf = crf
-        # The video codec. Valid values:
-        # 
+        # The video codec format. Valid values:
         # - When the API is CreateMediaConvert: copy (default), h264, h265, and vp9.
-        # <warning>When this parameter is set to copy, the video stream to be processed is directly copied to the output file, and the other parameters under **TranscodeVideo** become invalid. The copy value cannot be used for video concatenation and is typically used in remuxing scenarios.
+        # <warning>When this parameter is set to copy, the video streams to be processed are directly copied to the output file, and the other parameters under **TranscodeVideo** become invalid. The copy value cannot be used for video concatenation and is typically used in remuxing scenarios.</warning>
         # - When the API is GenerateVideoPlaylist: h264 (default) and h265.
         self.codec = codec
-        # The video frame rate. By default, this parameter is consistent with the source video.
+        # The video frame rate. The default value is the same as that of the source video.
         self.frame_rate = frame_rate
         # The frame rate option. Valid values:
-        # 
         # - fixed: Always uses the specified target video frame rate.
-        # - adaptive: Uses the source video frame rate if it is less than the specified target video frame rate.
-        # - fall: Returns a failure if the source video frame rate is less than the specified target video frame rate.
-        # 
-        # Default value:
+        # - adaptive: Uses the source video frame rate if it is lower than the specified target video frame rate.
+        # - fall: Returns a failure if the source video frame rate is lower than the specified target video frame rate.
+        # Default values:
         # - When the API is CreateMediaConvert, the default value is fixed.
         # - When the API is GenerateVideoPlaylist, the default value is adaptive.
-        # 
         # > This parameter must be set together with the **FrameRate** parameter.
         self.frame_rate_option = frame_rate_option
-        # The number of frames between keyframes. Default value: 150.
-        # 
+        # The number of frames between keyframes. The default value is 150.
         # > This parameter is not supported when the API is GenerateVideoPlaylist.
         self.gopsize = gopsize
-        # The maximum bitrate limit for variable bitrate. When this parameter is used, the BufferSize parameter must be specified.
-        # 
+        # The maximum bitrate limit for variable bitrate. When using this parameter, specify the BufferSize parameter.
         # > This parameter is valid only when used together with the **CRF** parameter.
         self.max_bitrate = max_bitrate
-        # The pixel format. By default, this parameter is consistent with the source video. Valid values:
-        # 
+        # The pixel format. The default value is the same as that of the source video. Valid values:
         # - yuv420p
         # - yuv422p
         # - yuv444p
@@ -166,54 +148,43 @@ class TargetVideoTranscodeVideo(DaraModel):
         # - yuv422p10le
         # - yuv444p10le
         # - yuva420p
-        # 
-        # > yuva420p is available only when the API is CreateMediaConvert and the **Codec** parameter is set to vp9.
+        # > The yuva420p value is available only when the API is CreateMediaConvert and the **Codec** parameter is set to vp9.
         self.pixel_format = pixel_format
-        # The number of reference frames. Default value: 2.
+        # The number of reference frames. The default value is 2.
         self.refs = refs
-        # The resolution of the output video. Format: `width x height`. By default, this parameter is consistent with the playback resolution of the source video. You can configure both width and height, or configure only width or height. You can also configure both long and short sides, or configure only the long side or short side together with the **AdaptiveResolutionDirection** parameter. The valid value for a single side is (0, 4096].
-        # 
-        # - Example 1: If **AdaptiveResolutionDirection** is false, `1280x720` sets the width to 1280 and the height to 720; `1280x` sets the width to 1280 and keeps the height the same as the source video; `x720` sets the height to 720 and keeps the width the same as the source video.
-        # - Example 2: If **AdaptiveResolutionDirection** is true, `1280x720` sets the long side to 1280 and the short side to 720; `1280x` sets the long side to 1280 and keeps the short side the same as the source video; `x720` sets the short side to 720 and keeps the long side the same as the source video.
-        # 
+        # The resolution of the output video. The format is `WidthxHeight`. The default value is the same as the playback resolution of the source video. You can configure both width and height, or configure only the width or height. You can also configure the long and short sides together or configure only the long or short side in combination with the **AdaptiveResolutionDirection** parameter. The value range for a single side is (0,4096].
+        # - Example 1: If **AdaptiveResolutionDirection** is false, `1280x720` sets the width to 1280 and the height to 720. `1280x` sets the width to 1280 and keeps the height the same as the source video. `x720` sets the height to 720 and keeps the width the same as the source video.
+        # - Example 2: If **AdaptiveResolutionDirection** is true, `1280x720` sets the long side to 1280 and the short side to 720. `1280x` sets the long side to 1280 and keeps the short side the same as the source video. `x720` sets the short side to 720 and keeps the long side the same as the source video.
         # > If the source video contains rotation information, the width, height, long side, and short side are determined based on the rotated state, which is the playback resolution.
         self.resolution = resolution
         # The resolution option. Valid values:
-        # 
         # - fixed: Always uses the specified target video resolution.
-        # - adaptive: Uses the source video resolution if its area is less than the area of the specified target video resolution.
-        # - fall: Returns a failure if the area of the source video resolution is less than the area of the specified target video resolution.
-        # 
-        # Default value:
+        # - adaptive: Uses the source video resolution if its area is smaller than the area of the specified target video resolution.
+        # - fall: Returns a failure if the area of the source video resolution is smaller than the area of the specified target video resolution.
+        # Default values:
         # - When the API is CreateMediaConvert, the default value is fixed.
         # - When the API is GenerateVideoPlaylist, the default value is adaptive.
-        # 
         # > This parameter must be set together with the **Resolution** parameter.
         self.resolution_option = resolution_option
         # The clockwise rotation angle of the video. Valid values:
-        # 
-        # - 0: Default value.
+        # - 0 (default)
         # - 90
         # - 180
         # - 270
         self.rotation = rotation
         # The scaling mode. Valid values:
-        # 
-        # - stretch: Fixes the width and height or the long and short sides, forces scaling, and stretches the video to fill the blank areas. This is the default value.
-        # - crop: Scales the video proportionally to the minimum resolution that extends beyond the rectangular frame of the specified width and height or long and short sides, and then crops the excess part from the center.
-        # - fill: Scales the video proportionally to the maximum resolution within the rectangular frame of the specified width and height or long and short sides, and then fills the blank areas with black from the center.
-        # - fit: Scales the video proportionally to the maximum resolution within the rectangular frame of the specified width and height or long and short sides.
-        # 
+        # - stretch (default): Fixes the width and height or the long and short sides, and forcibly scales and stretches the video to fill the blank areas.
+        # - crop: Scales the video proportionally to the minimum resolution that extends beyond the specified width and height or long and short sides, and then crops the excess part from the center.
+        # - fill: Scales the video proportionally to the maximum resolution within the specified width and height or long and short sides, and then fills the blank areas with black from the center.
+        # - fit: Scales the video proportionally to the maximum resolution within the specified width and height or long and short sides.
         # > This parameter must be set together with the **Resolution** parameter.
         self.scale_type = scale_type
-        # Specifies whether to enable the lightweight high-definition mode. Valid values:
-        # 
-        # 0: Disables the lightweight high-definition mode. This is the default value.
-        # 
-        # 1: Enables the lightweight high-definition mode for transcoding.
-        # > For the best results, use the officially recommended Bitrate or CRF parameter for video transcoding in lightweight high-definition mode.
+        # Specifies whether to enable the narrowband HD mode. Valid values:
+        # 0: Default value, which indicates that the mode is disabled.
+        # 1: Transcodes the video in narrowband HD mode.
+        # > For optimal results, use the officially recommended Bitrate or CRF parameter for video transcoding in narrowband HD mode.
         # >
-        # >Notice: The lightweight high-definition mode supports only the H.264 and H.265 formats, yuv420p, and 8-bit depth. It does not support multi-target video transcoding output or video concatenation. For more information, refer to [Lightweight high-definition mode product introduction](https://help.aliyun.com/document_detail/2984556.html).
+        # >Notice: Narrowband HD supports only the H.264 and H.265 formats, and only supports yuv420p and 8-bit color depth. It does not support multi-destination video transcoding output or video concatenation. For more information, see [Narrowband HD product introduction](https://help.aliyun.com/document_detail/2984556.html).
         # </notice>
         self.video_slim = video_slim
 
@@ -348,22 +319,18 @@ class TargetVideoFilterVideo(DaraModel):
         super_resolution: main_models.TargetVideoFilterVideoSuperResolution = None,
         watermarks: List[main_models.TargetVideoFilterVideoWatermarks] = None,
     ):
-        # Blurs a rectangular area of the video to remove logos, station logos, and other watermarks.
+        # Blurs a rectangular area of the video to remove logos or station icons.
         self.delogos = delogos
         # The video desensitization configuration.
-        # 
         # >Notice: 
-        # 
-        # - Only applicable to the CreateMediaConvertTask API.
+        # - Applies only to the CreateMediaConvertTask API.
         self.desensitization = desensitization
-        # The video playback speed setting. Valid values: [0.5, 1.0]. Default value: 1.0.
-        # 
+        # The video playback speed setting. Valid values: [0.5,1.0]. The default value is 1.0.
         # > - The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.
-        # 
         # >Notice: 
-        # 
-        # - Only applicable to the CreateMediaConvertTask API.
+        # - Applies only to the CreateMediaConvertTask API.
         self.speed = speed
+        # The super resolution configuration.
         self.super_resolution = super_resolution
         # The list of video watermarks.
         self.watermarks = watermarks
@@ -455,84 +422,66 @@ class TargetVideoFilterVideoWatermarks(DaraModel):
         uri: str = None,
         width: float = None,
     ):
-        # The stroke color of the text watermark. Format: #RRGGBB. Default value: #000000. Values such as red and green are also supported.
-        # 
-        # >Notice:  This parameter takes effect only when the Type parameter is set to text.
+        # The border color of the text watermark. The format is #RRGGBB. The default value is #000000. Values such as "red" and "green" are also supported.
+        # >Notice:  This parameter takes effect only when the `Type` parameter is set to `text`.</notice>
         self.border_color = border_color
-        # The stroke width of the text watermark, in pixels (px). The value must be an integer. Valid values: [0, 4096]. Default value: 0.
-        # 
-        # >Notice:  This parameter takes effect only when the Type parameter is set to text.
+        # The border width of the text watermark, in pixels (px). The value must be an integer. Valid values: [0,4096]. The default value is 0.
+        # >Notice:  This parameter takes effect only when the `Type` parameter is set to `text`.</notice>
         self.border_width = border_width
-        # The content of the text watermark. Default value: empty.
-        # 
-        # >Notice:  This parameter takes effect only when the Type parameter is set to text.
+        # The content of the text watermark. The default value is empty.
+        # >Notice:  This parameter takes effect only when the `Type` parameter is set to `text`.</notice>
         self.content = content
-        # The duration of the watermark, in seconds. By default, the watermark lasts until the end of the video.
+        # The duration of the watermark, in seconds. The default value lasts until the end of the video.
         self.duration = duration
-        # The horizontal offset. The meaning varies based on whether the value is an integer or a decimal:
-        # 
-        # - 0: The offset in pixels and the ratio of the horizontal offset to the output resolution height are both 0. This is the default value.
-        # - Integer: The offset in pixels (px). Valid values: [1, 4096].
-        # - Decimal: The ratio of the horizontal offset to the output resolution height. Valid values: (0, 1).
+        # The meanings vary based on whether the value is an integer or a decimal:
+        # - 0 (default): Both the offset in pixels and the ratio of the horizontal offset to the output resolution height are 0.
+        # - Integer: Indicates the offset in pixels (px). Valid values: [1,4096].
+        # - Decimal: Indicates the ratio of the horizontal offset to the output resolution height. Valid values: (0,1).
         self.dx = dx
-        # The vertical offset. The meaning varies based on whether the value is an integer or a decimal:
-        # 
-        # - 0: The offset in pixels and the ratio of the vertical offset to the output resolution height are both 0. This is the default value.
-        # 
-        # - Integer: The offset in pixels (px). Valid values: [1, 4096].
-        # 
-        # - Decimal: The ratio of the vertical offset to the output resolution height. Valid values: (0, 1).
+        # The meanings vary based on whether the value is an integer or a decimal:
+        # - 0 (default): Both the offset in pixels and the ratio of the vertical offset to the output resolution height are 0.
+        # - Integer: Indicates the offset in pixels (px). Valid values: [1,4096].
+        # - Decimal: Indicates the ratio of the vertical offset to the output resolution height. Valid values: (0,1).
         self.dy = dy
-        # The font transparency of the text watermark. Valid values: (0, 1]. Default value: 1, which indicates completely opaque.
-        # 
-        # >Notice:  This parameter takes effect only when the Type parameter is set to text.
+        # The font transparency of the text watermark. Valid values: (0,1]. The default value is 1, which indicates completely opaque.
+        # >Notice:  This parameter takes effect only when the `Type` parameter is set to `text`.</notice>
         self.font_apha = font_apha
-        # The font color of the text watermark. Format: #RRGGBB. Default value: #000000. Values such as red and green are also supported.
-        # 
-        # >Notice:  This parameter takes effect only when the Type parameter is set to text.
+        # The font color of the text watermark. The format is #RRGGBB. The default value is #000000. Values such as "red" and "green" are also supported.
+        # >Notice:  This parameter takes effect only when the `Type` parameter is set to `text`.</notice>
         self.font_color = font_color
         # The font name of the text watermark. Valid values:
-        # 
-        # - SourceHanSans-Regular: Default value.
+        # - SourceHanSans-Regular (default)
         # - SourceHanSans-Bold
         # - SourceHanSerif-Regular
         # - SourceHanSerif-Bold
-        # 
-        # >Notice:  This parameter takes effect only when the Type parameter is set to text.
+        # >Notice:  This parameter takes effect only when the `Type` parameter is set to `text`.</notice>
         self.font_name = font_name
-        # The font size of the text watermark. Default value: 16. The value must be an integer. Valid values: (4, 120).
-        # 
-        # >Notice:  This parameter takes effect only when the Type parameter is set to text.
+        # The font size of the text watermark. The default value is 16. The value must be an integer. Valid values: (4,120).
+        # >Notice:  This parameter takes effect only when the `Type` parameter is set to `text`.</notice>
         self.font_size = font_size
-        # The height of the watermark image. Default value: the height of the original watermark image. The meaning varies based on whether the value is an integer or a decimal:
-        # 
-        # - Integer: The height in pixels (px). Valid values: [1, 4096].
-        # - Decimal: The ratio of the watermark height to the output video resolution height. Valid values: (0, 1).
+        # The height of the watermark image. The default value is the height of the original watermark image. The meanings vary based on whether the value is an integer or a decimal:
+        # - Integer: Indicates the height in pixels (px). Valid values: [1,4096].
+        # - Decimal: Indicates the ratio relative to the height of the output video resolution. Valid values: (0,1).
         self.height = height
         # The reference position for adding the watermark. Valid values:
-        # 
-        # - topleft: Top-left corner. This is the default value.
-        # - topright: Top-right corner.
-        # - bottomright: Bottom-right corner.
-        # - bottomleft: Bottom-left corner.
+        # - topleft (default): Top left
+        # - topright: Top right
+        # - bottomright: Bottom right
+        # - bottomleft: Bottom left
         self.refer_pos = refer_pos
-        # The start time for adding the watermark, in seconds. By default, the watermark is added from the start of the video.
+        # The start time for adding the watermark, in seconds. The default value is the start time of the video.
         self.start_time = start_time
         # The watermark type. Valid values:
-        # 
-        # - text: Text watermark. This is the default value.
+        # - text (default): Text watermark.
         # - file: Image or animated image watermark.
         self.type = type
         # The OSS URL of the watermark file. Supported formats are PNG and MOV.
-        # 
         # The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
-        # 
-        # >Notice:  This parameter takes effect only when the Type parameter is set to file.
+        # >Notice:  This parameter takes effect only when the `Type` parameter is set to `file`.</notice>
         self.uri = uri
-        # The width of the watermark image. Default value: the width of the original watermark image. The meaning varies based on whether the value is an integer or a decimal:
-        # 
-        # - Integer: The width in pixels (px). Valid values: [1, 4096].
-        # - Decimal: The ratio of the watermark width to the output video resolution width. Valid values: (0, 1).
+        # The width of the watermark image. The default value is the width of the original watermark image. The meanings vary based on whether the value is an integer or a decimal:
+        # - Integer: Indicates the width in pixels (px). Valid values: [1,4096].
+        # - Decimal: Indicates the ratio relative to the width of the output video resolution. Valid values: (0,1).
         self.width = width
 
     def validate(self):
@@ -651,7 +600,9 @@ class TargetVideoFilterVideoSuperResolution(DaraModel):
         strength: str = None,
         type: str = None,
     ):
+        # The super resolution strength. Valid values: low, medium, and high.
         self.strength = strength
+        # The super resolution type. Valid values: basement and enhancement.
         self.type = type
 
     def validate(self):
@@ -687,10 +638,10 @@ class TargetVideoFilterVideoDesensitization(DaraModel):
         license_plate: main_models.TargetVideoFilterVideoDesensitizationLicensePlate = None,
     ):
         # The face desensitization configuration.
-        # > This feature is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to [Contact us](https://help.aliyun.com/document_detail/84454.html).
+        # > This feature is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, see [Contact us](https://help.aliyun.com/document_detail/84454.html).
         self.face = face
         # The license plate desensitization configuration.
-        # > This feature is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to [Contact us](https://help.aliyun.com/document_detail/84454.html).
+        # > This feature is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, see [Contact us](https://help.aliyun.com/document_detail/84454.html).
         self.license_plate = license_plate
 
     def validate(self):
@@ -733,29 +684,23 @@ class TargetVideoFilterVideoDesensitizationLicensePlate(DaraModel):
         scale_ratio: float = None,
         transparency: float = None,
     ):
-        # The blur radius. Valid values: 1 to 100. Generally, a larger value results in a more blurred license plate area.
+        # The blur radius. Valid values: 1 to 100. Generally, a larger value results in a more blurred area.
         self.blur_radius = blur_radius
-        # The license plate confidence threshold, which specifies the lower limit of confidence for license plate recognition. If the confidence of a detected license plate is less than this threshold, the license plate is not desensitized.
+        # The license plate confidence threshold, which is used to set the lower limit of confidence for license plate recognition. If the confidence value of a recognized license plate is less than this threshold, the license plate is not desensitized.
         # - Valid values: 0.0 to 1.0.
         # - Default value: 0.0, which indicates that confidence filtering is not performed.
         self.confidence = confidence
-        # The minimum license plate size threshold, which specifies the minimum size of a license plate to be desensitized. If the width or height of a detected license plate is less than this threshold, the license plate is not desensitized. Unit: pixels. Default value: 0, which indicates that no limit is imposed on the license plate size.
+        # The minimum license plate size threshold, which is used to set the minimum size of license plates to be desensitized. If the width or height of a recognized license plate is less than this threshold, the license plate is not desensitized. Unit: pixels. Default value: 0, which indicates that the license plate size is not limited.
         self.min_size = min_size
         # The scaling ratio of the detection box. Valid values: 0.1 to 5.0. The width and height of the detection box are scaled simultaneously based on the center of the detection box.
-        # • > 1.0
-        # : Expands the blurred area.
-        # • < 1.0
-        # : Shrinks the blurred area.
-        # • = 1.0
-        # : Uses the original detection box.
+        # • > 1.0: Expands the blurred area.
+        # • < 1.0: Shrinks the blurred area.
+        # • = 1.0: Uses the original detection box.
         self.scale_ratio = scale_ratio
         # The transparency of the blurred area and the edge feathering intensity. Valid values: 0.0 to 1.0.
-        # • 0.0
-        # : Displays the full blur effect.
-        # • 1.0
-        # : Does not apply blur and displays only the original image.
-        # • 0.0 to 1.0
-        # : A larger value indicates a higher proportion of the original image, a smaller actual blur radius, and generally a larger edge feathering range.
+        # • 0.0: Displays the full blur effect.
+        # • 1.0: Does not perform blurring and displays only the original image.
+        # • 0.0 to 1.0: A larger value indicates a higher proportion of the original image, a smaller actual blur radius, and generally a larger edge feathering range.
         self.transparency = transparency
 
     def validate(self):
@@ -811,29 +756,23 @@ class TargetVideoFilterVideoDesensitizationFace(DaraModel):
         scale_ratio: float = None,
         transparency: float = None,
     ):
-        # The blur radius. Valid values: 1 to 100. Generally, a larger value results in a more blurred license plate area.
+        # The blur radius. Valid values: 1 to 100. Generally, a larger value results in a more blurred area.
         self.blur_radius = blur_radius
-        # The face confidence threshold, which specifies the lower limit of confidence for face recognition. If the confidence of a detected face is less than this threshold, the face is not desensitized.
+        # The face confidence threshold, which is used to set the lower limit of confidence for face recognition. If the confidence value of a recognized face is less than this threshold, the face is not desensitized.
         # - Valid values: 0.0 to 1.0.
         # - Default value: 0.0, which indicates that confidence filtering is not performed.
         self.confidence = confidence
-        # The minimum face size threshold, which specifies the minimum size of a face to be desensitized. If the width or height of a detected face is less than this threshold, the face is not desensitized. Unit: pixels. Default value: 0, which indicates that no limit is imposed on the face size.
+        # The minimum face size threshold, which is used to set the minimum size of faces to be desensitized. If the width or height of a recognized face is less than this threshold, the face is not desensitized. Unit: pixels. Default value: 0, which indicates that the face size is not limited.
         self.min_size = min_size
         # The scaling ratio of the detection box. Valid values: 0.1 to 5.0. The width and height of the detection box are scaled simultaneously based on the center of the detection box.
-        # • > 1.0
-        # : Expands the blurred area.
-        # • < 1.0
-        # : Shrinks the blurred area.
-        # • = 1.0
-        # : Uses the original detection box.
+        # • > 1.0: Expands the blurred area.
+        # • < 1.0: Shrinks the blurred area.
+        # • = 1.0: Uses the original detection box.
         self.scale_ratio = scale_ratio
         # The transparency of the blurred area and the edge feathering intensity. Valid values: 0.0 to 1.0.
-        # • 0.0
-        # : Displays the full blur effect.
-        # • 1.0
-        # : Does not apply blur and displays only the original image.
-        # • 0.0 to 1.0
-        # : A larger value indicates a higher proportion of the original image, a smaller actual blur radius, and generally a larger edge feathering range.
+        # • 0.0: Displays the full blur effect.
+        # • 1.0: Does not perform blurring and displays only the original image.
+        # • 0.0 to 1.0: A larger value indicates a higher proportion of the original image, a smaller actual blur radius, and generally a larger edge feathering range.
         self.transparency = transparency
 
     def validate(self):
@@ -891,38 +830,33 @@ class TargetVideoFilterVideoDelogos(DaraModel):
         start_time: float = None,
         width: float = None,
     ):
-        # The duration of the mosaic effect, in seconds. By default, the effect lasts until the end of the video.
+        # The duration of the mosaic, in seconds. The default value lasts until the end of the video.
         self.duration = duration
-        # The horizontal offset. The meaning varies based on whether the value is an integer or a decimal:
-        # 
-        # - 0: The offset in pixels and the ratio of the horizontal offset to the output resolution height are both 0. This is the default value.
-        # - Integer: The offset in pixels (px). Valid values: [1, 4096].
-        # - Decimal: The ratio of the horizontal offset to the output resolution height. Valid values: (0, 1).
+        # The meanings vary based on whether the value is an integer or a decimal:
+        # - 0 (default): Both the offset in pixels and the ratio of the horizontal offset to the output resolution height are 0.
+        # - Integer: Indicates the offset in pixels (px). Valid values: [1,4096].
+        # - Decimal: Indicates the ratio of the horizontal offset to the output resolution height. Valid values: (0,1).
         self.dx = dx
-        # The vertical offset. Default value: 0. The meaning varies based on whether the value is an integer or a decimal:
-        # 
-        # - 0: The offset in pixels and the ratio of the vertical offset to the output resolution height are both 0. This is the default value.
-        # - Integer: The offset in pixels (px). Valid values: [1, 4096].
-        # - Decimal: The ratio of the vertical offset to the output resolution height. Valid values: (0, 1).
+        # The default value is 0. The meanings vary based on whether the value is an integer or a decimal:
+        # - 0 (default): Both the offset in pixels and the ratio of the vertical offset to the output resolution height are 0.
+        # - Integer: Indicates the offset in pixels (px). Valid values: [1,4096].
+        # - Decimal: Indicates the ratio of the vertical offset to the output resolution height. Valid values: (0,1).
         self.dy = dy
-        # The height of the mosaic. Default value: 1.0 (decimal), which means the mosaic fills the height of the output video. The meaning varies based on whether the value is an integer or a decimal:
-        # 
-        # - Integer: The height in pixels (px). Valid values: [1, 4096].
-        # - Decimal: The ratio of the mosaic height to the output video resolution height. Valid values: (0, 1).
+        # The height of the mosaic. The default value is the decimal 1.0, which indicates that the mosaic fills the height of the output video. The meanings vary based on whether the value is an integer or a decimal:
+        # - Integer: Indicates the height in pixels (px). Valid values: [1,4096].
+        # - Decimal: Indicates the ratio relative to the height of the output video resolution. Valid values: (0,1).
         self.height = height
         # The reference position for adding the mosaic. Valid values:
-        # 
-        # - topleft: Top-left corner. This is the default value.
-        # - topright: Top-right corner.
-        # - bottomright: Bottom-right corner.
-        # - bottomleft: Bottom-left corner.
+        # - topleft (default): Top left
+        # - topright: Top right
+        # - bottomright: Bottom right
+        # - bottomleft: Bottom left
         self.refer_pos = refer_pos
-        # The start time for adding the mosaic, in seconds. By default, the mosaic is added from the start of the video.
+        # The start time for adding the mosaic, in seconds. The default value is the start time of the video.
         self.start_time = start_time
-        # The width of the mosaic. Default value: 1.0 (decimal), which means the mosaic fills the width of the output video. The meaning varies based on whether the value is an integer or a decimal:
-        # 
-        # - Integer: The width in pixels (px). Valid values: [1, 4096].
-        # - Decimal: The ratio of the mosaic width to the output video resolution width. Valid values: (0, 1).
+        # The width of the mosaic. The default value is the decimal 1.0, which indicates that the mosaic fills the width of the output video. The meanings vary based on whether the value is an integer or a decimal:
+        # - Integer: Indicates the width in pixels (px). Valid values: [1,4096].
+        # - Decimal: Indicates the ratio relative to the width of the output video resolution. Valid values: (0,1).
         self.width = width
 
     def validate(self):

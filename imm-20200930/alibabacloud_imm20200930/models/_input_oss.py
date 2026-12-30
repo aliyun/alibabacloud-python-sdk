@@ -17,9 +17,9 @@ class InputOSS(DaraModel):
         # 
         # This parameter is required.
         self.bucket = bucket
-        # The match expressions.
+        # The filter expression.
         self.match_expressions = match_expressions
-        # The object key prefix.
+        # The prefix of the object key.
         self.prefix = prefix
 
     def validate(self):

@@ -19,19 +19,21 @@ class Label(DaraModel):
         language: str = None,
         parent_label_name: str = None,
     ):
-        # The centric score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence level that the label is the main subject of the image.
+        # The centrality score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence that the label represents the main subject of the image.
         self.centric_score = centric_score
+        # The event clips.
         self.clips = clips
+        # The label alias.
         self.label_alias = label_alias
-        # The confidence level of the label. Valid values: 0 (lowest confidence level) to 1 (highest confidence level).
+        # The confidence level of the label. Valid values: 0 (lowest confidence) to 1 (highest confidence).
         self.label_confidence = label_confidence
-        # The level of the label. Valid values: 1, 2, and 3, which indicate a first-level, second-level, and third-level label, respectively.
+        # The label level. Valid values: 1, 2, and 3, which indicate the first-level, second-level, and third-level labels, respectively.
         self.label_level = label_level
-        # The name of the label.
+        # The label name.
         self.label_name = label_name
         # The language of the label, in BCP 47 format.
         self.language = language
-        # The name of the parent label.
+        # The parent label name.
         self.parent_label_name = parent_label_name
 
     def validate(self):

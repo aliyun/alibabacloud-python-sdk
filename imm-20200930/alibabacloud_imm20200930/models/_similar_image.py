@@ -12,7 +12,7 @@ class SimilarImage(DaraModel):
     ):
         # The aesthetic score.
         self.image_score = image_score
-        # The URI of the image.
+        # The image URI.
         self.uri = uri
 
     def validate(self):

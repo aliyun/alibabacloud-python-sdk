@@ -25,39 +25,39 @@ class AudioStream(DaraModel):
         start_time: float = None,
         time_base: str = None,
     ):
-        # Bitrate
+        # The bitrate, in bits per second (bit/s).
         self.bitrate = bitrate
-        # ChannelLayout
+        # The channel layout.
         self.channel_layout = channel_layout
-        # Channels
+        # The number of channels.
         self.channels = channels
-        # CodecLongName
+        # The full name of the codec.
         self.codec_long_name = codec_long_name
-        # CodecName
+        # The codec name.
         self.codec_name = codec_name
-        # CodecTag
+        # The codec tag.
         self.codec_tag = codec_tag
-        # CodecTagString
+        # The description of the codec tag.
         self.codec_tag_string = codec_tag_string
-        # CodecTimeBase
+        # The codec time base.
         self.codec_time_base = codec_time_base
-        # Duration
+        # The duration of the audio stream, in seconds (s).
         self.duration = duration
-        # FrameCount
+        # The number of frames.
         self.frame_count = frame_count
-        # Index
+        # The index of the audio stream.
         self.index = index
-        # Language
+        # The language used in the audio stream, in BCP 47 format.
         self.language = language
-        # Lyric
+        # The lyrics.
         self.lyric = lyric
-        # SampleFormat
+        # The sample format.
         self.sample_format = sample_format
-        # SampleRate
+        # The sample rate, in hertz (Hz).
         self.sample_rate = sample_rate
-        # StartTime
+        # The start time of the audio stream, in seconds (s).
         self.start_time = start_time
-        # TimeBase
+        # The time base.
         self.time_base = time_base
 
     def validate(self):

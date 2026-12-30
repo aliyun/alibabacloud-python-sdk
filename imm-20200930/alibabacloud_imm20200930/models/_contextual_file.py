@@ -20,23 +20,25 @@ class ContextualFile(DaraModel):
         project_name: str = None,
         uri: str = None,
     ):
-        # ContentType
+        # The file content type (MIME type).
         self.content_type = content_type
-        # DatasetName
+        # The dataset name.
         self.dataset_name = dataset_name
         # Elements
         self.elements = elements
-        # MediaType
+        # The media type of the current file.
         self.media_type = media_type
-        # OSSURI
+        # The URI path of the OSS file. This field is used only when the URI is a PDS address.
         self.ossuri = ossuri
-        # ObjectId
+        # The identifier of the corresponding file in the dataset.
         self.object_id = object_id
-        # OwnerId
+        # The user ID.
         self.owner_id = owner_id
-        # ProjectName
+        # The project name.
         self.project_name = project_name
-        # URI
+        # The file URI.
+        # The OSS address format is oss://${bucketname}/${objectname}, where ${bucketname} is the name of the OSS bucket that resides in the same region as the current project, and ${objectname} is the file path.
+        # The PDS address format is pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}.
         self.uri = uri
 
     def validate(self):

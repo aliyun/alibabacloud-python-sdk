@@ -1844,6 +1844,8 @@ class Client(OpenApiClient):
             query['StrengthLevel'] = request.strength_level
         if not DaraCore.is_null(request.target_uri):
             query['TargetURI'] = request.target_uri
+        if not DaraCore.is_null(request.user_data):
+            query['UserData'] = request.user_data
         if not DaraCore.is_null(request.watermark_type):
             query['WatermarkType'] = request.watermark_type
         req = open_api_util_models.OpenApiRequest(
@@ -1892,6 +1894,8 @@ class Client(OpenApiClient):
             query['StrengthLevel'] = request.strength_level
         if not DaraCore.is_null(request.target_uri):
             query['TargetURI'] = request.target_uri
+        if not DaraCore.is_null(request.user_data):
+            query['UserData'] = request.user_data
         if not DaraCore.is_null(request.watermark_type):
             query['WatermarkType'] = request.watermark_type
         req = open_api_util_models.OpenApiRequest(

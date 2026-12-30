@@ -17,17 +17,17 @@ class Image(DaraModel):
         image_width: int = None,
         ocrcontents: List[main_models.OCRContents] = None,
     ):
-        # The image cropping suggestions. This parameter is reserved and not available.
+        # The list of cropping suggestions for the image. This parameter is reserved and not currently provided.
         self.cropping_suggestions = cropping_suggestions
-        # The original EXIF information about the image. The EXIF information is stored in the serialized JSON format. For more information, see [Query image information](https://help.aliyun.com/document_detail/44975.html).
+        # The original EXIF information of the image, stored in the serialized format of a JSON object. Refer to [Obtain image information](https://help.aliyun.com/document_detail/44975.html).
         self.exif = exif
-        # The height of the image. Unit: pixels.
+        # The height of the image, in pixels (px).
         self.image_height = image_height
         # The image scoring information.
         self.image_score = image_score
-        # The width of the image. Unit: pixels.
+        # The width of the image, in pixels (px).
         self.image_width = image_width
-        # The results of optical character recognition (OCR). This parameter is reserved and not available.
+        # The list of OCR recognition results. This parameter is reserved and not currently provided.
         self.ocrcontents = ocrcontents
 
     def validate(self):

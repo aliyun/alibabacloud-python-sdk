@@ -11,11 +11,11 @@ class KdtreeOption(DaraModel):
         library_name: str = None,
         quantization_bits: int = None,
     ):
-        # The compression level. Valid values: 0 to 10. A greater value specifies a higher compression ratio and ensures better detail effects.
+        # The compression level. Valid values: 0 to 10. A larger value indicates better detail effects and a higher compression ratio.
         self.compression_level = compression_level
-        # The name of the library supported by a k-d tree. Set the value to draco. Default value: draco.
+        # The library name. Currently, Kdtree only supports draco. Default value: draco.
         self.library_name = library_name
-        # The number of bits for quantization. Valid values: 0 to 31. A greater value ensures that more details are retained. A value of 0 specifies that vertex compression is not performed.
+        # The number of quantization bits. Valid values: 0 to 31. A larger value preserves more details. A value of 0 indicates that vertex compression is not performed.
         self.quantization_bits = quantization_bits
 
     def validate(self):

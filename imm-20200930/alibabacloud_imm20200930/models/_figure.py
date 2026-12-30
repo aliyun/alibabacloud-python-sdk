@@ -35,56 +35,61 @@ class Figure(DaraModel):
         mouth_confidence: float = None,
         sharpness: float = None,
     ):
-        # Age
+        # The age.
         self.age = age
-        # AgeSD
+        # The standard deviation of the age.
         self.age_sd = age_sd
-        # Attractive
+        # The facial attractiveness score. A higher score indicates greater attractiveness. Valid values: 0 to 1.
         self.attractive = attractive
-        # Beard
+        # Indicates whether the person has a beard.
         self.beard = beard
-        # BeardConfidence
+        # The confidence level of the beard detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
         self.beard_confidence = beard_confidence
-        # Boundary
+        # The face boundary information.
         self.boundary = boundary
-        # Emotion
+        # The emotion.
         self.emotion = emotion
-        # EmotionConfidence
+        # The confidence level of the emotion detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
         self.emotion_confidence = emotion_confidence
-        # FaceQuality
+        # The face quality score. This score evaluates whether the image quality is suitable for face recognition. A higher score indicates better quality. Valid values: 0 to 1.
         self.face_quality = face_quality
-        # FigureClusterConfidence
+        # The confidence level of the clustering. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
         self.figure_cluster_confidence = figure_cluster_confidence
-        # FigureClusterId
+        # The figure cluster ID. This includes the following reserved special cluster ID names:
+        # 
+        # - figure-cluster-id-independent: The face does not have a suitable group yet. The face may be assigned to a group when face clustering is performed after new images are added to the dataset.
+        # 
+        # - figure-cluster-id-unavailable: The face has not been clustered yet. That is, face clustering has not been performed after new images are added to the dataset.
         self.figure_cluster_id = figure_cluster_id
-        # FigureConfidence
+        # The confidence level of the figure object. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
         self.figure_confidence = figure_confidence
-        # FigureId
+        # The figure object ID.
         self.figure_id = figure_id
-        # FigureType
+        # The figure type.
         self.figure_type = figure_type
-        # Gender
+        # The gender.
         self.gender = gender
-        # GenderConfidence
+        # The confidence level of the gender detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
         self.gender_confidence = gender_confidence
-        # Glasses
+        # Indicates whether the person wears glasses.
         self.glasses = glasses
-        # GlassesConfidence
+        # The confidence level of the glasses detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
         self.glasses_confidence = glasses_confidence
-        # Hat
+        # Indicates whether the person wears a hat.
         self.hat = hat
-        # HatConfidence
+        # The confidence level of the hat detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
         self.hat_confidence = hat_confidence
+        # The head pose information.
         self.head_pose = head_pose
-        # Mask
+        # Indicates whether the person wears a mask.
         self.mask = mask
-        # MaskConfidence
+        # The confidence level of the mask detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
         self.mask_confidence = mask_confidence
-        # Mouth
+        # Indicates whether the mouth is open.
         self.mouth = mouth
-        # MouthConfidence
+        # The confidence level of the mouth status detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
         self.mouth_confidence = mouth_confidence
-        # Sharpness
+        # The sharpness score. A higher score indicates a clearer face. Valid values: 0 to 1.
         self.sharpness = sharpness
 
     def validate(self):

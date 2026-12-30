@@ -14,22 +14,21 @@ class TargetSubtitle(DaraModel):
         extract_subtitle: main_models.TargetSubtitleExtractSubtitle = None,
         stream: List[int] = None,
     ):
-        # Specifies whether to disable subtitle generation. Valid values:
+        # Specifies whether to disable subtitle processing. Valid values:
         # 
-        # *   true
-        # *   false (default)
+        # - true: Disables subtitle processing. Subtitles will not be included in the output file.
+        # - false: Does not disable subtitle processing. Default value.
         # 
-        # >  If you call the GenerateVideoPlaylist operation and subtitles are required, you must set this parameter to false.
+        # > When the API operation is GenerateVideoPlaylist and subtitles are generated, this field is required and must be set to false.
         self.disable_subtitle = disable_subtitle
-        # The subtitle extraction settings.
-        # 
-        # >  The GenerateVideoPlaylist operation does not support this parameter.
+        # The subtitle extraction configuration.
+        # > When the API operation is GenerateVideoPlaylist, this field is not supported.
         self.extract_subtitle = extract_subtitle
-        # The index numbers of subtitle streams that need to be processed. If you set this parameter to null (default) or a value greater than 100, all subtitle streams are processed.
+        # The list of subtitle stream index numbers in the source file to be processed. An empty value (default) or an index number greater than 100 indicates that all subtitle streams are processed.
         # 
-        # *   For example, you can set the parameter to `[0,1]` to process subtitle streams with index numbers 0 and 1, `[1]` to process only the subtitle stream with the index number 1, and `[101]` to process all subtitle streams.
+        # - Example: `[0,1]` processes the subtitle streams with index numbers 0 and 1; `[1]` processes the subtitle stream with index number 1; `[101]` processes all subtitle streams.
         # 
-        # >  If you specify an index number but no subtitle stream with the index number is found, the index number is ignored.
+        # > Only subtitle streams with existing index numbers are processed. If a subtitle stream corresponding to an index number does not exist, the index number is ignored.
         self.stream = stream
 
     def validate(self):
@@ -72,15 +71,15 @@ class TargetSubtitleExtractSubtitle(DaraModel):
         format: str = None,
         uri: str = None,
     ):
-        # The format of the extracted subtitle file. Valid values:
+        # The output format for subtitle extraction. Valid values:
         # 
-        # *   ass
-        # *   srt
-        # *   webvtt
+        # - ass
+        # - srt
+        # - webvtt
         self.format = format
-        # The prefix of the OSS URI where the extracted subtitles are stored. The OSS URI is in the oss://bucket/object format, where bucket specifies the name of the OSS bucket that is in the same region as the current project and object specifies the full file path that includes the file name extension.
-        # 
-        # *   Example: If the prefix is oss://examplebucket/outputSubtitle, an output subtitle file has a URI in the format of oss://examplebucket/outputSubitile_${index}.${ext}. In the URI format, ${ext} is the file name extension of the output subtitle file, and ${index} is the same 0-based index number as that of the corresponding source subtitle stream file.
+        # The OSS URL prefix for saving extracted subtitles.
+        # The URL format is oss://bucket/object, where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the full path of the file including the file name extension.
+        # - Example: If the URI is oss://examplebucket/outputSubtitle, multiple OSS files with URLs in the format of oss://examplebucket/outputSubtitle_${index}.${ext} are generated, where ${ext} is the file name extension of the subtitle file, and ${index} is the 0-based sequence number of the generated subtitle file corresponding to the subtitle stream of the source video.
         self.uri = uri
 
     def validate(self):

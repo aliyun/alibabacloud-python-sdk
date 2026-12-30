@@ -10,9 +10,9 @@ class PointInt64(DaraModel):
         x: int = None,
         y: int = None,
     ):
-        # The distance from the X-coordinate of the vertex to the left edge. Unit: pixel.
+        # The distance of the vertex X-coordinate from the left edge, in pixels (px).
         self.x = x
-        # The distance from the Y-coordinate of the vertex to the top. Unit: pixel.
+        # The distance of the vertex Y-coordinate from the top edge, in pixels (px).
         self.y = y
 
     def validate(self):

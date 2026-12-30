@@ -15,24 +15,24 @@ class WebofficeWatermark(DaraModel):
         value: str = None,
         vertical: int = None,
     ):
-        # The color and transparency of the text watermark.
+        # The color and opacity of the text watermark.
         self.fill_style = fill_style
-        # The font of the text watermark.
+        # The font information of the text watermark.
         self.font = font
-        # The horizontal spacing of the text watermark. Unit: pixel.
+        # The horizontal spacing of the text watermark, in pixels (px).
         self.horizontal = horizontal
-        # The rotation of the text watermark. Unit: radian.
+        # The rotation angle of the text watermark, in radians.
         self.rotate = rotate
         # The watermark type. Valid values:
         # 
-        # *   0: no watermark.
-        # *   1: text watermark.
-        self.type = type
-        # The watermark text.
+        # - 0: no watermark
         # 
-        # >  This parameter takes effect only if you set the Type parameter to 1.
+        # - 1: text watermark
+        self.type = type
+        # The text of the text watermark.
+        # > You can specify this parameter only when Type is set to 1.
         self.value = value
-        # The vertical spacing of the text watermark. Unit: pixel.
+        # The vertical spacing of the text watermark, in pixels (px).
         self.vertical = vertical
 
     def validate(self):

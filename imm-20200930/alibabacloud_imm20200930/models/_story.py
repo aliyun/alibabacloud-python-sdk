@@ -29,41 +29,41 @@ class Story(DaraModel):
         story_type: str = None,
         update_time: str = None,
     ):
-        # The addresses.
+        # The list of address information.
         self.addresses = addresses
         # The story cover.
         self.cover = cover
-        # The time when the story was created.
+        # The creation time of the story.
         self.create_time = create_time
         # The custom ID.
         self.custom_id = custom_id
         # The custom labels.
         self.custom_labels = custom_labels
-        # The name of the dataset.
+        # The dataset name.
         self.dataset_name = dataset_name
-        # The fluster IDs.
+        # The list of figure cluster IDs.
         self.figure_cluster_ids = figure_cluster_ids
-        # The story files.
+        # The list of files included in the story.
         self.files = files
-        # The ID of the story object.
+        # The story object ID.
         self.object_id = object_id
-        # The type of the object.
+        # The story object type.
         self.object_type = object_type
-        # The ID of the owner to which the story belongs.
+        # The ID of the story owner.
         self.owner_id = owner_id
-        # The name of the project.
+        # The project name.
         self.project_name = project_name
-        # The time when the story ends.
+        # The end time of the story.
         self.story_end_time = story_end_time
-        # The name of the story.
+        # The story name.
         self.story_name = story_name
-        # The time when the story starts.
+        # The start time of the story.
         self.story_start_time = story_start_time
-        # The subtype of the story.
+        # The story subtype.
         self.story_sub_type = story_sub_type
         # The story type.
         self.story_type = story_type
-        # The time when the story was updated.
+        # The update time of the story.
         self.update_time = update_time
 
     def validate(self):

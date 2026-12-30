@@ -33,43 +33,43 @@ class Project(DaraModel):
         self.create_time = create_time
         # The current number of datasets in the project.
         self.dataset_count = dataset_count
-        # The maximum number of bindings per dataset. Valid values: 1 to 10. Default value: 10.
+        # The maximum number of bindings for each dataset. Valid values: 1 to 10. Default value: 10.
         self.dataset_max_bind_count = dataset_max_bind_count
-        # The maximum number of metadata entities per dataset. Default value: 10000000000.
+        # The maximum number of metadata entities in each dataset. Default value: 10000000000.
         # 
-        # > This field is reserved for future use and is not enforced.
+        # > This field is reserved and no actual limits are enforced.
         self.dataset_max_entity_count = dataset_max_entity_count
-        # The maximum number of files per dataset. Valid values: 1 to 100000000. Default value: 100000000.
+        # The maximum number of files in each dataset. Valid values: 1 to 100000000. Default value: 100000000.
         self.dataset_max_file_count = dataset_max_file_count
-        # The maximum number of metadata relationships per dataset. Default value: 100000000000.
+        # The maximum number of metadata relations in each dataset. Default value: 100000000000.
         # 
-        # > This field is reserved for future use and is not enforced.
+        # > This field is reserved and no actual limits are enforced.
         self.dataset_max_relation_count = dataset_max_relation_count
-        # The maximum total file size per dataset, in bytes. After this limit is exceeded, no more indexes can be added. Default value: 90000000000000000.
+        # The maximum total size of files in each dataset. If the limit is exceeded, no more indexes can be added. Default value: 90000000000000000. Unit: bytes.
         self.dataset_max_total_file_size = dataset_max_total_file_size
         # The description of the project.
         self.description = description
-        # The maximum number of tasks that the project can process per second. This specifies the maximum number of operators across the project that can run in parallel at the same time. Default value: 100.
+        # The maximum number of tasks that the project can process per second. This is the number of operators in the project that can run in parallel at the same time. Default value: 100.
         # 
-        # - Synchronous tasks: if the number of concurrent tasks exceeds this limit, task execution time increases until a timeout occurs.
+        # - Synchronous tasks: If the number of concurrently running tasks exceeds this limit, the task execution time is extended until a timeout occurs.
         # 
-        # - Asynchronous tasks: if the number of concurrent tasks exceeds this limit, tasks are queued for a period of time, which delays task completion. If the queuing time also exceeds the limit (typically tens of minutes), the task returns a failure.
+        # - Asynchronous tasks: If the number of concurrently running tasks exceeds this limit, the tasks are queued for a period of time, which delays task completion. If the queue time also exceeds the limit, which is usually tens of minutes, the task fails.
         self.engine_concurrency = engine_concurrency
         # The current number of files in the project.
         self.file_count = file_count
         # The maximum number of datasets in the project. Valid values: 1 to 1000000000. Default value: 1000000000.
         self.project_max_dataset_count = project_max_dataset_count
-        # The project name.
+        # The name of the project.
         self.project_name = project_name
-        # The maximum number of requests that the project can process per second. This specifies the maximum number of API calls allowed per second for all APIs in the project. Default value: 100.
+        # The maximum number of requests that the project can process per second. This is the number of allowed API calls per second for all APIs associated with the project. Default value: 100.
         self.project_queries_per_second = project_queries_per_second
         # The service role.
         self.service_role = service_role
         # The list of tags.
         self.tags = tags
-        # The workflow template ID.
+        # The ID of the workflow template.
         self.template_id = template_id
-        # The current total file size in the project, in bytes.
+        # The current total size of files in the project. Unit: bytes.
         self.total_file_size = total_file_size
         # The timestamp when the project was last modified, in RFC3339Nano format.
         # 

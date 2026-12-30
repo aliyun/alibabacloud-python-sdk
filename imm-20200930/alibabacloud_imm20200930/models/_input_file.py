@@ -29,41 +29,52 @@ class InputFile(DaraModel):
         title: str = None,
         uri: str = None,
     ):
-        # Addresses
+        # The list of address information.
+        # >Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice>
         self.addresses = addresses
-        # Album
+        # The album.
         self.album = album
-        # AlbumArtist
+        # The album artist.
         self.album_artist = album_artist
-        # Artist
+        # The artist.
         self.artist = artist
-        # Composer
+        # The composer.
         self.composer = composer
-        # ContentType
+        # Optional. Leave this field empty in most cases. The content type (MIME type) of the file.
         self.content_type = content_type
-        # CustomId
+        # Optional. The custom ID of the file. After the file is indexed into the dataset, this ID is stored as an attribute of the row metadata to associate and map the file with your business system. You can specify this value based on your business requirements, such as associating a URI with an ID in your system. Specify a globally unique value.
+        # 
+        # During queries, this field supports prefix queries and sorting. For more information, see [Supported fields and operators](https://help.aliyun.com/document_detail/2743991.html).
         self.custom_id = custom_id
-        # CustomLabels
+        # Optional. The list of custom labels for the file. This field stores custom key names and key-value pairs for your business. You can use these labels as filters during queries. For more information, see [Supported fields and operators](https://help.aliyun.com/document_detail/2743991.html).
         self.custom_labels = custom_labels
-        # Figures
+        # Optional. The list of figures to be updated. This field is used to remove a figure from a figure group or modify a figure group. For more information, see [Face clustering](https://help.aliyun.com/document_detail/477175.html).
+        # >Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice>
         self.figures = figures
-        # FileHash
+        # Optional. Leave this field empty in most cases. The hash value of the file. This field is required only when the URI is a PDS URI.
         self.file_hash = file_hash
-        # Labels
+        # The list of intelligent labels.
+        # >Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice>
         self.labels = labels
-        # LatLong
+        # The GPS latitude and longitude information.
         self.lat_long = lat_long
-        # MediaType
+        # Optional. Leave this field empty in most cases. The media type of the file.
         self.media_type = media_type
-        # OSSURI
+        # Optional. Leave this field empty in most cases. The path of the OSS file. This field is optional only when the URI is a PDS URI.
         self.ossuri = ossuri
-        # Performer
+        # The performer.
         self.performer = performer
-        # ProduceTime
+        # The time when the photo was taken.
         self.produce_time = produce_time
-        # Title
+        # The title of the file.
         self.title = title
-        # URI
+        # Required. The URI of the file object to be indexed or whose metadata is to be updated in the current request. OSS and PDS URIs are supported.
+        # 
+        # The format of an OSS URI is `oss://${Bucket}/${Object}`, where `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project, and `${Object}` is the full path of the file including the file name extension.
+        # 
+        # The format of a PDS URI is `pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}`.
+        # 
+        # >Notice: URIs that start with `HTTP` are not supported.</notice>
         self.uri = uri
 
     def validate(self):
@@ -221,11 +232,15 @@ class InputFileFigures(DaraModel):
         figure_id: str = None,
         figure_type: str = None,
     ):
-        # FigureClusterId
+        # The ID of the figure cluster. This includes the following reserved special cluster ID names:
+        # 
+        # - figure-cluster-id-independent: The face does not have a suitable group at the moment. When new images are added to the dataset and face clustering is performed, this face may be assigned to a group.
+        # 
+        # - figure-cluster-id-unavailable: The face has not been clustered yet. That is, face clustering has not been performed after new images are added to the dataset.
         self.figure_cluster_id = figure_cluster_id
-        # FigureId
+        # The ID of the figure object.
         self.figure_id = figure_id
-        # FigureType
+        # The figure type. Set this field to the fixed value `face`.
         self.figure_type = figure_type
 
     def validate(self):

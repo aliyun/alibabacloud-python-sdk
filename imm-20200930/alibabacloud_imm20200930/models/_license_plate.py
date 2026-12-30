@@ -12,7 +12,7 @@ class LicensePlate(DaraModel):
         confidence: float = None,
         content: str = None,
     ):
-        # The boundary information of the license plate.
+        # The license plate bounding box.
         self.boundary = boundary
         # The confidence level.
         self.confidence = confidence

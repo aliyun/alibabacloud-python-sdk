@@ -97,7 +97,7 @@ class File(DaraModel):
     ):
         # The allowed origins for cross-origin requests.
         self.access_control_allow_origin = access_control_allow_origin
-        # The allowed methods for the cross-origin request.
+        # The methods used in actual requests.
         self.access_control_request_method = access_control_request_method
         # The address information.
         self.addresses = addresses
@@ -107,143 +107,139 @@ class File(DaraModel):
         self.album_artist = album_artist
         # The artist.
         self.artist = artist
-        # The cover images for the audio.
+        # The audio covers.
         self.audio_covers = audio_covers
-        # A list of audio streams.
+        # The list of audio streams.
         self.audio_streams = audio_streams
         # The bitrate, in bit/s.
         self.bitrate = bitrate
-        # The web cache behavior that the browser should use when the object is downloaded.
+        # Specifies the web page caching behavior when the object is downloaded.
         # 
-        # This parameter is returned only if the Cache-Control HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+        # To set this field, configure the Cache-Control HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
         self.cache_control = cache_control
         # The composer.
         self.composer = composer
-        # The name of the object when it is downloaded.
+        # Specifies the name of the object when it is downloaded.
         # 
-        # This parameter is returned only if the Content-Disposition HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+        # To set this field, configure the Content-Disposition HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
         self.content_disposition = content_disposition
-        # The content encoding format of the object when it is downloaded.
+        # Specifies the content encoding format of the object when it is downloaded.
         # 
-        # This parameter is returned only if the Content-Encoding HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+        # To set this field, configure the Content-Encoding HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
         self.content_encoding = content_encoding
-        # The language of the object content.
+        # The language used for the object content.
         # 
-        # This parameter is returned only if the Content-Language HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+        # To set this field, configure the Content-Language HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
         self.content_language = content_language
-        # The MD5 hash of the object content.
+        # The MD5 hash value.
         self.content_md_5 = content_md_5
-        # The content type of the file (MIME type).
+        # The content type (MIME type) of the file.
         self.content_type = content_type
-        # The time when the metadata was created. The time is in the RFC3339Nano format.
+        # The timestamp when the metadata was created, in RFC3339Nano format.
         self.create_time = create_time
         # The cropping suggestions for the image.
-        # 
-        # > This feature is not supported.
+        # > Not supported.
         self.cropping_suggestions = cropping_suggestions
-        # The custom ID of the file, which you can use to associate the file with an ID in your business system. When the file is indexed into a dataset, this ID is stored as a metadata attribute. We recommend using a globally unique value.
+        # The custom ID of the file. After the file is indexed into a dataset, this ID is stored as a metadata attribute for the row to associate and map with your business system. You can pass this value based on your business requirements, such as associating a URI with an ID in your system. Pass a globally unique value.
         self.custom_id = custom_id
-        # Custom key-value labels for the file. This parameter is optional and can be used to store business-specific data and to filter queries.
+        # Optional. The list of custom labels for the file. Stores custom key names and key-value pairs for your business, which can be used as filters during queries.
         self.custom_labels = custom_labels
-        # The dataset name. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
+        # The name of the dataset. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
         self.dataset_name = dataset_name
         # The total duration of the video, in seconds.
         self.duration = duration
-        # An ETag is generated when an object is created. The ETag identifies the content of an object.
+        # The ETag generated when the object is created. The ETag is used to identify the content of an object.
         self.etag = etag
-        # The original EXIF information of the image, stored as a serialized JSON object. For more information, see [Obtain image information](https://help.aliyun.com/document_detail/44975.html).
+        # The original EXIF information of the image, stored in a serialized JSON object format. For more information, see [Obtain image information](https://help.aliyun.com/document_detail/44975.html).
         self.exif = exif
-        # A list of document fragments that match the current search content when you use the SemanticQuery API to perform a semantic search.
+        # The list of document fragment elements that match the current search content when you use the SemanticQuery API for semantic search.
         self.elements = elements
         # The number of figures.
         self.figure_count = figure_count
-        # A list of figures detected by the AI model.
+        # The list of figures. Automatically detected by the AI model.
         self.figures = figures
-        # The time when the file was last accessed. The time is in the RFC3339Nano format.
+        # The timestamp when the file was last accessed, in RFC3339Nano format.
         self.file_access_time = file_access_time
-        # The time when the file was created. The time is in the RFC3339Nano format.
+        # The timestamp when the file was created, in RFC3339Nano format.
         self.file_create_time = file_create_time
-        # The hash of the file.
+        # The hash value of the file.
         self.file_hash = file_hash
-        # The time when the file was last modified. The time is in the RFC3339Nano format.
+        # The timestamp when the file was last modified, in RFC3339Nano format.
         self.file_modified_time = file_modified_time
-        # The name of the file. For an OSS object, this parameter is the ObjectKey.
+        # The name of the file. For an OSS file, this is the object key.
         self.filename = filename
         # The full name of the media format.
         self.format_long_name = format_long_name
         # The name of the media format.
         self.format_name = format_name
-        # The height of the image, in pixels (px).
+        # The height of the image, in pixels.
         self.image_height = image_height
-        # The image score information, detected by an AI model.
+        # The image scoring information. Automatically detected by the AI model.
         self.image_score = image_score
-        # The width of the image, in pixels (px).
+        # The width of the image, in pixels.
         self.image_width = image_width
-        # Summary and description of the file.
-        # 
-        # > Currently not supported
+        # The summary and description of the file.
+        # > Not supported.
         self.insights = insights
-        # A list of AI-detected labels for the file.
+        # The list of file label information. Automatically detected by the AI model.
         self.labels = labels
-        # The language in BCP 47 format.
+        # The language, in BCP 47 format.
         self.language = language
-        # The GPS latitude and longitude.
+        # The GPS latitude and longitude information.
         self.lat_long = lat_long
         # The media type of the file.
         self.media_type = media_type
-        # The OCR results.
-        # 
-        # > This feature is not supported.
+        # The OCR recognition results.
+        # > Not supported.
         self.ocrcontents = ocrcontents
         # The text detected in the image.
         self.ocrtexts = ocrtexts
-        # The CRC-64 value of the object.
+        # The CRC64 value.
         self.osscrc64 = osscrc64
         # The OSS delete marker.
         self.ossdelete_marker = ossdelete_marker
-        # The expiration time of the OSS object.
+        # The OSS expiration time.
         # 
-        # This parameter is returned only if the Expires HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+        # To set this field, configure the Expires HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
         self.ossexpiration = ossexpiration
-        # The type of the OSS object. A common value is `Normal`.
+        # The OSS object type. Generally, the value is `Normal`.
         self.ossobject_type = ossobject_type
-        # The storage class of the OSS object.
+        # The OSS bucket type.
         self.ossstorage_class = ossstorage_class
-        # The tags of the OSS object.
+        # The OSS object tags.
         # 
         # For more information, see [Object tagging](https://help.aliyun.com/document_detail/106678.html).
         self.osstagging = osstagging
-        # The number of tags on the OSS object.
+        # The number of OSS object tags.
         # 
-        # This parameter is returned only if tags are set for the OSS object. For more information, see [Object tagging](https://help.aliyun.com/document_detail/106678.html).
+        # To set this field, configure the tags for the OSS object. For more information, see [Object tagging](https://help.aliyun.com/document_detail/106678.html).
         self.osstagging_count = osstagging_count
-        # The URI of the OSS file. This parameter is returned only if the URI is a PDS address.
+        # The URI path of the OSS file. Used only when the URI is a PDS address.
         self.ossuri = ossuri
-        # The user-defined metadata of the OSS object.
+        # The custom metadata of the OSS object.
         # 
-        # This parameter is returned only if user-defined metadata is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+        # To set this field, configure the custom metadata for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
         self.ossuser_meta = ossuser_meta
-        # The version ID of the OSS object.
+        # The OSS file version.
         # 
-        # This parameter is returned only if versioning is enabled for the bucket. For more information, see [Overview of versioning](https://help.aliyun.com/document_detail/109695.html).
+        # To use this field, enable versioning for the OSS bucket. For more information, see [Versioning overview](https://help.aliyun.com/document_detail/109695.html).
         self.ossversion_id = ossversion_id
-        # The access control list (ACL) of the OSS object.
+        # The ACL of the OSS object.
         self.object_acl = object_acl
         # The unique ID of the object.
         self.object_id = object_id
-        # File index status.
+        # The file status.
         self.object_status = object_status
-        # The type of the object. The value is always **file**.
+        # The object type. The value is fixed as **file**.
         self.object_type = object_type
-        # The rotation value of the image, read from its EXIF data.
+        # The image orientation value, obtained from the EXIF information.
         # 
-        # This parameter is returned only if this value is available in the EXIF data.
+        # If the EXIF information of the image does not contain this information, this parameter is not returned in the response.
         self.orientation = orientation
-        # The ID of the Alibaba Cloud account.
+        # The Alibaba Cloud account ID.
         self.owner_id = owner_id
         # The number of pages.
-        # 
-        # > This feature is not supported.
+        # > Not supported.
         self.page_count = page_count
         # The performer.
         self.performer = performer
@@ -251,59 +247,57 @@ class File(DaraModel):
         self.produce_time = produce_time
         # The number of programs in the media container.
         self.program_count = program_count
-        # The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+        # The name of the project. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
         self.project_name = project_name
-        # The reason the file failed to be indexed.
+        # The reason why file indexing failed.
         self.reason = reason
-        # A list of scene elements extracted from the video by the AI model during analysis.
+        # The list of video scene elements extracted after a large AI model analyzes the video.
         self.scene_elements = scene_elements
-        # Indicates why this file was returned when you use the SemanticQuery API to perform a semantic search.
+        # The list of reasons why the current file is retrieved when you use the SemanticQuery API for semantic search.
         self.semantic_types = semantic_types
         # The encryption algorithm of the object.
         # 
-        # This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+        # To use this field, you must configure server-side encryption for the OSS bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
         self.server_side_data_encryption = server_side_data_encryption
         # The server-side encryption method.
         # 
-        # This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+        # To use this field, you must configure server-side encryption for the OSS bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
         self.server_side_encryption = server_side_encryption
-        # The encryption algorithm used for server-side encryption with customer-provided keys.
+        # The encryption algorithm used for custom server-side encryption of files.
         self.server_side_encryption_customer_algorithm = server_side_encryption_customer_algorithm
-        # The ID of the customer master key (CMK) that is managed by KMS.
+        # The customer master key (CMK) managed by KMS.
         # 
-        # This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+        # To use this field, you must configure server-side encryption for the OSS bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
         self.server_side_encryption_key_id = server_side_encryption_key_id
         # The size of the file, in bytes.
         self.size = size
-        # The start time of the first frame, in seconds.
+        # The time of the first frame, in seconds.
         self.start_time = start_time
         # The number of media streams in the media container.
         self.stream_count = stream_count
-        # A list of subtitle streams.
+        # The list of subtitle streams.
         self.subtitles = subtitles
-        # The timezone.
-        # 
-        # > This feature is not supported.
+        # The time zone.
+        # > Not supported.
         self.timezone = timezone
         # The title of the file.
         self.title = title
-        # A reserved parameter.
-        # 
-        # > This feature is not supported.
+        # The reserved parameter.
+        # > Not supported.
         self.travel_cluster_id = travel_cluster_id
-        # The address of the file.
+        # The file URI.
         # 
-        # An OSS URI must be in the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of the bucket in the same region as the current project and `${Object}` is the full path to the object, including the file extension.
+        # The OSS address format is oss://${Bucket}/${Object}, where `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project, and `${Object}` is the full path of the file including the file name extension.
         # 
-        # A PDS URI must be in the `pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}` format.
+        # The PDS address format is pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}.
         self.uri = uri
-        # The time when the metadata was last updated. The time is in the RFC3339Nano format.
+        # The timestamp when the metadata was modified, in the RFC3339Nano format.
         self.update_time = update_time
-        # The height of the video, in pixels (px).
+        # The height of the video frame, in pixels.
         self.video_height = video_height
-        # A list of video streams.
+        # The list of video streams.
         self.video_streams = video_streams
-        # The width of the video, in pixels (px).
+        # The width of the video frame, in pixels.
         self.video_width = video_width
 
     def validate(self):

@@ -11,11 +11,11 @@ class HeadPose(DaraModel):
         roll: float = None,
         yaw: float = None,
     ):
-        # The angel of elevation or depression of the head. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -30 to 30.
+        # The pitch angle of the face. Valid values range from -180 to 180 degrees. The recommended reliable range is -30 to 30 degrees.
         self.pitch = pitch
-        # The angle of the tilt to the side. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -45 to 45.
+        # The roll angle. Valid values range from -180 to 180 degrees. The recommended reliable range is -45 to 45 degrees.
         self.roll = roll
-        # The angle of leftward or rightward rotation of the head. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -80 to 80.
+        # The yaw angle of the face. Valid values range from -180 to 180 degrees. The recommended reliable range is -80 to 80 degrees.
         self.yaw = yaw
 
     def validate(self):

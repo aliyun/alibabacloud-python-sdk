@@ -15,50 +15,51 @@ class CreateDecodeBlindWatermarkTaskShrinkRequest(DaraModel):
         source_uri: str = None,
         strength_level: str = None,
         target_uri: str = None,
+        user_data: str = None,
         watermark_type: str = None,
     ):
-        # A parameter from the earlier DecodeBlindWatermark API. It specifies the quality of the output image. The default value is 90. The value must be in the range of 70 to 100.
+        # A parameter from the legacy DecodeBlindWatermark operation. The quality of the output image. Valid values: 70 to 100. Default value: 90.
         # 
-        # A higher quality results in a larger image size and better watermark parsing quality.
+        # A higher quality value results in a larger image size and better watermark extraction quality.
         self.image_quality = image_quality
-        # A parameter from the earlier DecodeBlindWatermark API. It specifies the watermark algorithm model. Valid values include FFT, FFT_FULL, DWT, and DWT_IBG. The default value is FFT.
+        # A parameter from the legacy DecodeBlindWatermark operation. The watermark algorithm model. Valid values: FFT, FFT_FULL, DWT, and DWT_IBG. Default value: FFT.
         # 
-        # If this parameter is left empty, the new version of the blind watermarking feature is used. Otherwise, the earlier version is used.
+        # If this parameter is left empty, the new version is used. Otherwise, the legacy version is used.
         self.model = model
-        # The notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+        # The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
         self.notification_shrink = notification_shrink
-        # A parameter from the earlier DecodeBlindWatermark API. It specifies the OSS URI of the image before the blind watermark was added.
+        # A parameter from the legacy DecodeBlindWatermark operation. The OSS URI of the image before the blind watermark is added.
         # 
-        # This parameter is not required when Model is set to DWT or DWT_IBG.
+        # You do not need to set this parameter when the Model parameter is set to DWT or DWT_IBG.
         # 
-        # The OSS URI must be in the `oss://<bucket>/<object>` format. `<bucket>` is the name of the OSS bucket that is in the same region as the current project. `<object>` is the full path of the file, including the file name extension.
+        # The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
         self.original_image_uri = original_image_uri
-        # The project name. For information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
-        # >Notice: The project name must be the same as the one used to add the blind watermark with the [EncodeBlindWatermark](https://help.aliyun.com/document_detail/2743655.html) operation. Otherwise, the watermark cannot be extracted.
+        # The name of the project. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+        # >Notice: The project name must be the same as the one used when adding the blind watermark ([EncodeBlindWatermark](https://help.aliyun.com/document_detail/2743655.html)). Otherwise, the extraction fails.
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The Object Storage Service (OSS) URI of the image.
+        # The OSS URL of the image.
         # 
-        # The OSS URI must be in the `oss://<bucket>/<object>` format. `<bucket>` is the name of the OSS bucket that is in the same region as the current project. `<object>` is the full path of the file, including the file name extension.
+        # The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
         # 
         # This parameter is required.
         self.source_uri = source_uri
-        # The watermark extraction level, which controls the extraction precision. A higher level indicates a longer processing time and a better extraction effect. Valid values:
-        # 
+        # The extraction level of the watermark, which controls the extraction precision. A higher level increases the processing time but improves the extraction quality. Valid values:
         # - low
-        # 
         # - medium
-        # 
         # - high
         self.strength_level = strength_level
-        # A parameter from the earlier DecodeBlindWatermark API. It specifies the OSS URI where the image is saved after the blind watermark is parsed.
+        # A parameter from the legacy DecodeBlindWatermark operation. The OSS URI where the image is saved after the blind watermark is extracted.
         # 
-        # The OSS URI must be in the `oss://<bucket>/<object>` format. `<bucket>` is the name of the OSS bucket that is in the same region as the current project. `<object>` is the full path of the file, including the file name extension.
+        # The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
         self.target_uri = target_uri
-        # The type of the embedded watermark. Valid value: text
+        # The user-defined data. This data is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.
+        self.user_data = user_data
+        # The type of the embedded watermark. Valid values:
+        # - text
         # 
-        # (Image watermarks are not supported. Therefore, this parameter can only be set to text.)
+        # Image watermarks are not supported. Therefore, you can only set this parameter to text.
         self.watermark_type = watermark_type
 
     def validate(self):
@@ -93,6 +94,9 @@ class CreateDecodeBlindWatermarkTaskShrinkRequest(DaraModel):
         if self.target_uri is not None:
             result['TargetURI'] = self.target_uri
 
+        if self.user_data is not None:
+            result['UserData'] = self.user_data
+
         if self.watermark_type is not None:
             result['WatermarkType'] = self.watermark_type
 
@@ -123,6 +127,9 @@ class CreateDecodeBlindWatermarkTaskShrinkRequest(DaraModel):
 
         if m.get('TargetURI') is not None:
             self.target_uri = m.get('TargetURI')
+
+        if m.get('UserData') is not None:
+            self.user_data = m.get('UserData')
 
         if m.get('WatermarkType') is not None:
             self.watermark_type = m.get('WatermarkType')
