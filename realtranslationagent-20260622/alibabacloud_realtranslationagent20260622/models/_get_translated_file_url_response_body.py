@@ -77,14 +77,27 @@ class GetTranslatedFileUrlResponseBodyData(DaraModel):
         download_url: str = None,
         expire_time: int = None,
         file_name: str = None,
+        subtitle_ass_file_name: str = None,
+        subtitle_ass_url: str = None,
+        subtitle_srt_file_name: str = None,
+        subtitle_srt_url: str = None,
         top_up_required: bool = None,
     ):
-        # The download URL of the file.
+        # The file download URL.
         self.download_url = download_url
         # The expiration time. Unit: milliseconds.
         self.expire_time = expire_time
         # The name of the file.
         self.file_name = file_name
+        # The ASS file name.
+        self.subtitle_ass_file_name = subtitle_ass_file_name
+        # The ASS download URL.
+        self.subtitle_ass_url = subtitle_ass_url
+        # The SRT file name.
+        self.subtitle_srt_file_name = subtitle_srt_file_name
+        # The SRT download URL.
+        self.subtitle_srt_url = subtitle_srt_url
+        # Indicates whether credits need to be topped up. A value of true indicates that the balance is insufficient during freezing. A value of false indicates that the download URL of the translated file is successfully obtained.
         self.top_up_required = top_up_required
 
     def validate(self):
@@ -104,6 +117,18 @@ class GetTranslatedFileUrlResponseBodyData(DaraModel):
         if self.file_name is not None:
             result['FileName'] = self.file_name
 
+        if self.subtitle_ass_file_name is not None:
+            result['SubtitleAssFileName'] = self.subtitle_ass_file_name
+
+        if self.subtitle_ass_url is not None:
+            result['SubtitleAssUrl'] = self.subtitle_ass_url
+
+        if self.subtitle_srt_file_name is not None:
+            result['SubtitleSrtFileName'] = self.subtitle_srt_file_name
+
+        if self.subtitle_srt_url is not None:
+            result['SubtitleSrtUrl'] = self.subtitle_srt_url
+
         if self.top_up_required is not None:
             result['TopUpRequired'] = self.top_up_required
 
@@ -119,6 +144,18 @@ class GetTranslatedFileUrlResponseBodyData(DaraModel):
 
         if m.get('FileName') is not None:
             self.file_name = m.get('FileName')
+
+        if m.get('SubtitleAssFileName') is not None:
+            self.subtitle_ass_file_name = m.get('SubtitleAssFileName')
+
+        if m.get('SubtitleAssUrl') is not None:
+            self.subtitle_ass_url = m.get('SubtitleAssUrl')
+
+        if m.get('SubtitleSrtFileName') is not None:
+            self.subtitle_srt_file_name = m.get('SubtitleSrtFileName')
+
+        if m.get('SubtitleSrtUrl') is not None:
+            self.subtitle_srt_url = m.get('SubtitleSrtUrl')
 
         if m.get('TopUpRequired') is not None:
             self.top_up_required = m.get('TopUpRequired')

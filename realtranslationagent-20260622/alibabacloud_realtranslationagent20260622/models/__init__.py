@@ -28,6 +28,7 @@ from ._upload_translation_file_response import UploadTranslationFileResponse
 from ._cancel_translation_task_response_body import CancelTranslationTaskResponseBodyData
 from ._get_original_file_url_response_body import GetOriginalFileUrlResponseBodyData
 from ._get_translated_file_url_response_body import GetTranslatedFileUrlResponseBodyData
+from ._get_translation_task_response_body import GetTranslationTaskResponseBodyDataConfigVideoOutput
 from ._get_translation_task_response_body import GetTranslationTaskResponseBodyDataConfig
 from ._get_translation_task_response_body import GetTranslationTaskResponseBodyDataExtractedTerms
 from ._get_translation_task_response_body import GetTranslationTaskResponseBodyData
@@ -35,6 +36,7 @@ from ._list_translation_tasks_response_body import ListTranslationTasksResponseB
 from ._list_translation_tasks_response_body import ListTranslationTasksResponseBodyDataConcurrency
 from ._list_translation_tasks_response_body import ListTranslationTasksResponseBodyDataList
 from ._list_translation_tasks_response_body import ListTranslationTasksResponseBodyData
+from ._submit_translation_task_request import SubmitTranslationTaskRequestConfigVideoOutput
 from ._submit_translation_task_request import SubmitTranslationTaskRequestConfig
 from ._submit_translation_task_request import SubmitTranslationTaskRequestCustomTerms
 from ._submit_translation_task_response_body import SubmitTranslationTaskResponseBodyData
@@ -67,6 +69,7 @@ __all__ = [
     CancelTranslationTaskResponseBodyData,
     GetOriginalFileUrlResponseBodyData,
     GetTranslatedFileUrlResponseBodyData,
+    GetTranslationTaskResponseBodyDataConfigVideoOutput,
     GetTranslationTaskResponseBodyDataConfig,
     GetTranslationTaskResponseBodyDataExtractedTerms,
     GetTranslationTaskResponseBodyData,
@@ -74,6 +77,7 @@ __all__ = [
     ListTranslationTasksResponseBodyDataConcurrency,
     ListTranslationTasksResponseBodyDataList,
     ListTranslationTasksResponseBodyData,
+    SubmitTranslationTaskRequestConfigVideoOutput,
     SubmitTranslationTaskRequestConfig,
     SubmitTranslationTaskRequestCustomTerms,
     SubmitTranslationTaskResponseBodyData,

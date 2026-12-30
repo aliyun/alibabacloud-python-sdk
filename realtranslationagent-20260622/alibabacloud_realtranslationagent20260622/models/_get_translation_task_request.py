@@ -10,9 +10,9 @@ class GetTranslationTaskRequest(DaraModel):
         apikey: str = None,
         task_id: str = None,
     ):
-        # The API key that represents the identity of member accounts. You can obtain the API key from the Ruiyibao console.
+        # The API key that represents the identity of member accounts. You can obtain it from the Ruiyibao workspace.
         self.apikey = apikey
-        # The ID of the translation task. This ID is returned by the UploadTranslationFile operation.
+        # The ID of the translation task, which is obtained from UploadTranslationFile.
         # 
         # This parameter is required.
         self.task_id = task_id

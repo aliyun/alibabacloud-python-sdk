@@ -1,3 +1,14 @@
+2026-12-30 Version: 1.0.6
+- Update API GetTranslatedFileUrl: add response parameters Body.Data.SubtitleAssFileName.
+- Update API GetTranslatedFileUrl: add response parameters Body.Data.SubtitleAssUrl.
+- Update API GetTranslatedFileUrl: add response parameters Body.Data.SubtitleSrtFileName.
+- Update API GetTranslatedFileUrl: add response parameters Body.Data.SubtitleSrtUrl.
+- Update API GetTranslationTask: add response parameters Body.Data.FailureCode.
+- Update API GetTranslationTask: add response parameters Body.Data.Config.VideoOutput.
+- Update API ListTranslationTasks: add response parameters Body.Data.List.$.FailureCode.
+- Update API SubmitTranslationTask: add request parameters Config.VideoOutput.
+
+
 2026-12-24 Version: 1.0.5
 - Update API GetTranslatedFileUrl: add response parameters Body.Data.TopUpRequired.
 - Update API GetTranslationTask: add response parameters Body.Data.CreditsDeducted.

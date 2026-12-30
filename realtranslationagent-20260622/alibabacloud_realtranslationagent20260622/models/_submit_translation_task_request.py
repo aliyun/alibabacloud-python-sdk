@@ -17,10 +17,10 @@ class SubmitTranslationTaskRequest(DaraModel):
         task_id: str = None,
         use_new_commercial_flow: bool = None,
     ):
-        # The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.
+        # The API key that represents the identity of member accounts. You can obtain the API key from the Machine Translation console.
         self.apikey = apikey
-        # The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.
-        # - Specify either this parameter or TaskId.
+        # The ID of a previously submitted translation task. Pass this parameter when you resubmit a translation task.
+        # - You must specify either this parameter or TaskId.
         self.base_task_id = base_task_id
         # The translation configuration.
         # 
@@ -30,9 +30,10 @@ class SubmitTranslationTaskRequest(DaraModel):
         # >Notice: Custom terms are for reference only. The actual translation results may vary. The final output shall prevail.</notice>
         self.custom_terms = custom_terms
         # The translation task ID.
-        # - The task ID obtained from UploadTranslationFile.
-        # - Specify either this parameter or BaseTaskId.
+        # - The task ID obtained from the UploadTranslationFile operation.
+        # - You must specify either this parameter or BaseTaskId.
         self.task_id = task_id
+        # Specifies whether to use the new commercial billing. If you set this parameter to true, members without bound seats are allowed to submit translations, and billing occurs when the download link for the translated text is obtained for the first time. If you set this parameter to false or do not pass this parameter, the legacy billing method is used.
         self.use_new_commercial_flow = use_new_commercial_flow
 
     def validate(self):
@@ -142,13 +143,15 @@ class SubmitTranslationTaskRequestConfig(DaraModel):
         source_language: str = None,
         style: str = None,
         target_language: str = None,
+        video_output: main_models.SubmitTranslationTaskRequestConfigVideoOutput = None,
     ):
+        # The agent ID explicitly passed to the Agent Console platform.
         self.agent = agent
-        # The agent ID of the Agent Console platform.
+        # The agent ID explicitly passed to the Agent Console platform.
         self.agent_id = agent_id
         # The font.
-        # - For a new task, obtain the font from UploadTranslationFile.
-        # - For a resubmitted historical task, obtain the font from GetTranslationTask.
+        # - For a new task, obtain the font from the UploadTranslationFile operation.
+        # - For a historical task that is resubmitted for translation, obtain the font from the GetTranslationTask operation.
         self.font = font
         # The source language of the file.
         # 
@@ -160,9 +163,12 @@ class SubmitTranslationTaskRequestConfig(DaraModel):
         # 
         # This parameter is required.
         self.target_language = target_language
+        # The video subtitle and dubbing options. This parameter takes effect only for video tasks.
+        self.video_output = video_output
 
     def validate(self):
-        pass
+        if self.video_output:
+            self.video_output.validate()
 
     def to_map(self):
         result = dict()
@@ -187,6 +193,9 @@ class SubmitTranslationTaskRequestConfig(DaraModel):
         if self.target_language is not None:
             result['TargetLanguage'] = self.target_language
 
+        if self.video_output is not None:
+            result['VideoOutput'] = self.video_output.to_map()
+
         return result
 
     def from_map(self, m: dict = None):
@@ -208,6 +217,101 @@ class SubmitTranslationTaskRequestConfig(DaraModel):
 
         if m.get('TargetLanguage') is not None:
             self.target_language = m.get('TargetLanguage')
+
+        if m.get('VideoOutput') is not None:
+            temp_model = main_models.SubmitTranslationTaskRequestConfigVideoOutput()
+            self.video_output = temp_model.from_map(m.get('VideoOutput'))
+
+        return self
+
+class SubmitTranslationTaskRequestConfigVideoOutput(DaraModel):
+    def __init__(
+        self,
+        custom_subtitle_enabled: bool = None,
+        dubbing_enabled: bool = None,
+        lip_sync_enabled: bool = None,
+        source_subtitle_erased: bool = None,
+        subtitle_content: str = None,
+        subtitle_enabled: bool = None,
+        subtitle_file_enabled: bool = None,
+        subtitle_position: str = None,
+    ):
+        # Specifies whether to use custom subtitles.
+        self.custom_subtitle_enabled = custom_subtitle_enabled
+        # Specifies whether to generate dubbing for the translated text.
+        self.dubbing_enabled = dubbing_enabled
+        # Specifies whether to enable lip sync.
+        self.lip_sync_enabled = lip_sync_enabled
+        # Specifies whether to erase the subtitles in the original video.
+        self.source_subtitle_erased = source_subtitle_erased
+        # Specifies whether to display only the translated text or bilingual subtitles.
+        self.subtitle_content = subtitle_content
+        # Specifies whether to display subtitles on the screen.
+        self.subtitle_enabled = subtitle_enabled
+        # Specifies whether to deliver additional SRT and ASS subtitle files.
+        self.subtitle_file_enabled = subtitle_file_enabled
+        # The position of the subtitles.
+        self.subtitle_position = subtitle_position
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.custom_subtitle_enabled is not None:
+            result['CustomSubtitleEnabled'] = self.custom_subtitle_enabled
+
+        if self.dubbing_enabled is not None:
+            result['DubbingEnabled'] = self.dubbing_enabled
+
+        if self.lip_sync_enabled is not None:
+            result['LipSyncEnabled'] = self.lip_sync_enabled
+
+        if self.source_subtitle_erased is not None:
+            result['SourceSubtitleErased'] = self.source_subtitle_erased
+
+        if self.subtitle_content is not None:
+            result['SubtitleContent'] = self.subtitle_content
+
+        if self.subtitle_enabled is not None:
+            result['SubtitleEnabled'] = self.subtitle_enabled
+
+        if self.subtitle_file_enabled is not None:
+            result['SubtitleFileEnabled'] = self.subtitle_file_enabled
+
+        if self.subtitle_position is not None:
+            result['SubtitlePosition'] = self.subtitle_position
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('CustomSubtitleEnabled') is not None:
+            self.custom_subtitle_enabled = m.get('CustomSubtitleEnabled')
+
+        if m.get('DubbingEnabled') is not None:
+            self.dubbing_enabled = m.get('DubbingEnabled')
+
+        if m.get('LipSyncEnabled') is not None:
+            self.lip_sync_enabled = m.get('LipSyncEnabled')
+
+        if m.get('SourceSubtitleErased') is not None:
+            self.source_subtitle_erased = m.get('SourceSubtitleErased')
+
+        if m.get('SubtitleContent') is not None:
+            self.subtitle_content = m.get('SubtitleContent')
+
+        if m.get('SubtitleEnabled') is not None:
+            self.subtitle_enabled = m.get('SubtitleEnabled')
+
+        if m.get('SubtitleFileEnabled') is not None:
+            self.subtitle_file_enabled = m.get('SubtitleFileEnabled')
+
+        if m.get('SubtitlePosition') is not None:
+            self.subtitle_position = m.get('SubtitlePosition')
 
         return self
 

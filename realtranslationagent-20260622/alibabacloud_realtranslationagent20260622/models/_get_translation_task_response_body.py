@@ -16,11 +16,11 @@ class GetTranslationTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The return code.
+        # The response code.
         self.code = code
         # The business data.
         self.data = data
-        # The return message.
+        # The response message.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -88,6 +88,7 @@ class GetTranslationTaskResponseBodyData(DaraModel):
         estimated_cost_credits: float = None,
         estimated_time: int = None,
         extracted_terms: List[main_models.GetTranslationTaskResponseBodyDataExtractedTerms] = None,
+        failure_code: str = None,
         file_format: str = None,
         file_name: str = None,
         finished_at: str = None,
@@ -103,56 +104,60 @@ class GetTranslationTaskResponseBodyData(DaraModel):
         word_count: int = None,
         work_space_id: str = None,
     ):
-        # The request ID of the agent platform for document body translation. This field is empty if the ID is not obtained. This ID is different from the RequestId of the current query.
+        # The request ID of the agent platform for document body translation. This value is empty if not obtained. It is different from the RequestId of the current query.
         self.agent_request_id = agent_request_id
-        # The session ID of the agent used for document body translation. This field is empty if the ID is not obtained.
+        # The session ID of the agent used for document body translation. This value is empty if not obtained.
         self.agent_session_id = agent_session_id
-        # The trace ID of the agent platform for document body translation. This field is empty if the ID is not obtained.
+        # The trace ID of the agent platform for document body translation. This value is empty if not obtained.
         self.agent_trace_id = agent_trace_id
-        # The ID of the original translation task. This field is returned when a translation task is resubmitted.
+        # The ID of the previously submitted translation task. This parameter is passed when a translation task is resubmitted.
         self.base_task_id = base_task_id
         # The translation configuration.
         self.config = config
-        # The number of credits consumed by the task.
+        # The number of credits consumed by the current task.
         self.cost_credits = cost_credits
-        # The time consumed, in milliseconds.
+        # The time consumed in milliseconds.
         self.cost_time = cost_time
+        # Specifies whether the credits for the task have been confirmed and deducted.
         self.credits_deducted = credits_deducted
-        # The error message returned when the task fails.
+        # The error message when the task fails.
         self.error_message = error_message
         # The estimated number of credits to be consumed.
         self.estimated_cost_credits = estimated_cost_credits
-        # The estimated translation time, in **seconds**.
+        # The estimated translation time in **seconds**.
         self.estimated_time = estimated_time
-        # The terms used in the task.
+        # The terms used in the current task.
         self.extracted_terms = extracted_terms
+        # The failure code. This parameter has a value only when the task is blocked due to no human voice detected. The value is VIDEO_NO_SPEECH.
+        self.failure_code = failure_code
         # The parsed file format.
         self.file_format = file_format
-        # The name of the file.
+        # The file name.
         self.file_name = file_name
-        # The time when the task was completed. The value is a 13-digit timestamp.
+        # The task completion time. The value is a 13-digit timestamp.
         self.finished_at = finished_at
-        # The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.
+        # The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently supported languages include English, French, Indonesian, and Japanese.
         self.fonts = fonts
+        # Specifies whether a full preview of the translated text is allowed. In scenarios such as free retranslation, a full preview is allowed even if no fees have been deducted.
         self.full_preview_allowed = full_preview_allowed
-        # The ID of the organization to which the task belongs.
+        # The ID of the organization.
         self.org_id = org_id
-        # The URL of the source file.
+        # The source file URL.
         self.original_file_name = original_file_name
         # The page count of the uploaded file.
         self.page_count = page_count
-        # The progress of the task, represented as a percentage.
+        # The progress percentage.
         self.progress = progress
-        # The status of the task.
+        # The task status.
         self.status = status
         # The ID of the translation task.
         self.task_id = task_id
-        # The type of the task. Valid values:
+        # The task type. Valid values:
         # - DOCUMENT: Document.
         self.task_type = task_type
         # The word count of the uploaded document.
         self.word_count = word_count
-        # The ID of the workspace to which the task belongs.
+        # The ID of the workspace.
         self.work_space_id = work_space_id
 
     def validate(self):
@@ -205,6 +210,9 @@ class GetTranslationTaskResponseBodyData(DaraModel):
         if self.extracted_terms is not None:
             for k1 in self.extracted_terms:
                 result['ExtractedTerms'].append(k1.to_map() if k1 else None)
+
+        if self.failure_code is not None:
+            result['FailureCode'] = self.failure_code
 
         if self.file_format is not None:
             result['FileFormat'] = self.file_format
@@ -291,6 +299,9 @@ class GetTranslationTaskResponseBodyData(DaraModel):
             for k1 in m.get('ExtractedTerms'):
                 temp_model = main_models.GetTranslationTaskResponseBodyDataExtractedTerms()
                 self.extracted_terms.append(temp_model.from_map(k1))
+
+        if m.get('FailureCode') is not None:
+            self.failure_code = m.get('FailureCode')
 
         if m.get('FileFormat') is not None:
             self.file_format = m.get('FileFormat')
@@ -381,24 +392,28 @@ class GetTranslationTaskResponseBodyDataConfig(DaraModel):
         style: str = None,
         target_language: str = None,
         template: str = None,
+        video_output: main_models.GetTranslationTaskResponseBodyDataConfigVideoOutput = None,
     ):
         # The confidentiality level. Valid values:
         # - public: Standard confidentiality.
         self.security_level = security_level
         # The source language of the file.
         self.source_language = source_language
-        # The translation style. This setting takes effect only when the translated file is a PPT file. Valid values:
-        # - normal: Standard. Complete original information is preserved.
-        # - minimal: Minimalist. Information is more concise and the layout is more visually appealing.
+        # The translation style. This parameter takes effect only when the translated file is a PPT file. Valid values:
+        # - normal: Standard. The original information is fully preserved.
+        # - minimal: Concise. The information is more concise and the layout is more visually appealing.
         self.style = style
         # The target language.
         self.target_language = target_language
         # The translation template. Valid values:
         # - common: General.
         self.template = template
+        # The video subtitle and dubbing options. This parameter takes effect only for video tasks.
+        self.video_output = video_output
 
     def validate(self):
-        pass
+        if self.video_output:
+            self.video_output.validate()
 
     def to_map(self):
         result = dict()
@@ -420,6 +435,9 @@ class GetTranslationTaskResponseBodyDataConfig(DaraModel):
         if self.template is not None:
             result['Template'] = self.template
 
+        if self.video_output is not None:
+            result['VideoOutput'] = self.video_output.to_map()
+
         return result
 
     def from_map(self, m: dict = None):
@@ -438,6 +456,110 @@ class GetTranslationTaskResponseBodyDataConfig(DaraModel):
 
         if m.get('Template') is not None:
             self.template = m.get('Template')
+
+        if m.get('VideoOutput') is not None:
+            temp_model = main_models.GetTranslationTaskResponseBodyDataConfigVideoOutput()
+            self.video_output = temp_model.from_map(m.get('VideoOutput'))
+
+        return self
+
+class GetTranslationTaskResponseBodyDataConfigVideoOutput(DaraModel):
+    def __init__(
+        self,
+        custom_subtitle_cue_count: int = None,
+        custom_subtitle_enabled: bool = None,
+        dubbing_enabled: bool = None,
+        lip_sync_enabled: bool = None,
+        source_subtitle_erased: bool = None,
+        subtitle_content: str = None,
+        subtitle_enabled: bool = None,
+        subtitle_file_enabled: bool = None,
+        subtitle_position: str = None,
+    ):
+        # The number of custom subtitle cues. This parameter is returned only when custom subtitles are enabled.
+        self.custom_subtitle_cue_count = custom_subtitle_cue_count
+        # Specifies whether custom subtitles are used.
+        self.custom_subtitle_enabled = custom_subtitle_enabled
+        # Specifies whether to generate dubbing in the target language.
+        self.dubbing_enabled = dubbing_enabled
+        # Specifies whether lip sync is enabled for the current task.
+        self.lip_sync_enabled = lip_sync_enabled
+        # Specifies whether to erase the original subtitles in the video.
+        self.source_subtitle_erased = source_subtitle_erased
+        # Specifies whether to display only the translated text or bilingual subtitles.
+        self.subtitle_content = subtitle_content
+        # Specifies whether to display subtitles on the screen.
+        self.subtitle_enabled = subtitle_enabled
+        # Specifies whether to deliver additional SRT and ASS subtitle files.
+        self.subtitle_file_enabled = subtitle_file_enabled
+        # The position of the subtitles.
+        self.subtitle_position = subtitle_position
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.custom_subtitle_cue_count is not None:
+            result['CustomSubtitleCueCount'] = self.custom_subtitle_cue_count
+
+        if self.custom_subtitle_enabled is not None:
+            result['CustomSubtitleEnabled'] = self.custom_subtitle_enabled
+
+        if self.dubbing_enabled is not None:
+            result['DubbingEnabled'] = self.dubbing_enabled
+
+        if self.lip_sync_enabled is not None:
+            result['LipSyncEnabled'] = self.lip_sync_enabled
+
+        if self.source_subtitle_erased is not None:
+            result['SourceSubtitleErased'] = self.source_subtitle_erased
+
+        if self.subtitle_content is not None:
+            result['SubtitleContent'] = self.subtitle_content
+
+        if self.subtitle_enabled is not None:
+            result['SubtitleEnabled'] = self.subtitle_enabled
+
+        if self.subtitle_file_enabled is not None:
+            result['SubtitleFileEnabled'] = self.subtitle_file_enabled
+
+        if self.subtitle_position is not None:
+            result['SubtitlePosition'] = self.subtitle_position
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('CustomSubtitleCueCount') is not None:
+            self.custom_subtitle_cue_count = m.get('CustomSubtitleCueCount')
+
+        if m.get('CustomSubtitleEnabled') is not None:
+            self.custom_subtitle_enabled = m.get('CustomSubtitleEnabled')
+
+        if m.get('DubbingEnabled') is not None:
+            self.dubbing_enabled = m.get('DubbingEnabled')
+
+        if m.get('LipSyncEnabled') is not None:
+            self.lip_sync_enabled = m.get('LipSyncEnabled')
+
+        if m.get('SourceSubtitleErased') is not None:
+            self.source_subtitle_erased = m.get('SourceSubtitleErased')
+
+        if m.get('SubtitleContent') is not None:
+            self.subtitle_content = m.get('SubtitleContent')
+
+        if m.get('SubtitleEnabled') is not None:
+            self.subtitle_enabled = m.get('SubtitleEnabled')
+
+        if m.get('SubtitleFileEnabled') is not None:
+            self.subtitle_file_enabled = m.get('SubtitleFileEnabled')
+
+        if m.get('SubtitlePosition') is not None:
+            self.subtitle_position = m.get('SubtitlePosition')
 
         return self
 

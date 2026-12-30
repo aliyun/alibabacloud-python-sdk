@@ -16,15 +16,15 @@ class ListTranslationTasksResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The return code.
+        # The response code.
         self.code = code
         # The business data.
         self.data = data
-        # The return message.
+        # The response message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -82,14 +82,15 @@ class ListTranslationTasksResponseBodyData(DaraModel):
         next_token: str = None,
         total: int = None,
     ):
+        # The concurrent usage of the current member. This parameter is returned only when UseNewCommercialFlow is set to true.
         self.concurrency = concurrency
         # The data list.
         self.list = list
-        # The maximum number of results returned per request when using the NextToken-based pagination.
+        # The maximum number of results to return per query when you use the NextToken parameter for pagination.
         self.max_results = max_results
-        # Indicates whether a token exists for the next query. Valid values:
-        # - If **NextToken** is empty, no next query exists.
-        # - If **NextToken** has a value, the value is the token for the next query.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no next query is available.
+        # - If **NextToken** returns a value, the value is the token for the next query.
         self.next_token = next_token
         # The total number of entries.
         self.total = total
@@ -158,6 +159,7 @@ class ListTranslationTasksResponseBodyDataList(DaraModel):
         creator: str = None,
         creator_name: str = None,
         error_message: str = None,
+        failure_code: str = None,
         file_format: str = None,
         file_name: str = None,
         gmt_create: str = None,
@@ -175,58 +177,60 @@ class ListTranslationTasksResponseBodyDataList(DaraModel):
         word_count: int = None,
         work_space_id: str = None,
     ):
-        # The task completion time, in 13-digit timestamp format.
+        # The time when the task was completed. The value is a 13-digit timestamp.
         self.complete_time = complete_time
-        # The credits consumed by this task.
+        # The number of credits consumed by the task.
         self.cost_credits = cost_credits
-        # The time consumed, in milliseconds.
+        # The time consumed by the task, in milliseconds.
         self.cost_time = cost_time
-        # The creator ID.
+        # The ID of the creator.
         self.creator = creator
-        # The creator name.
+        # The name of the creator.
         self.creator_name = creator_name
-        # The error message when the task fails.
+        # The error message returned when the task fails.
         self.error_message = error_message
+        # The failure code. This parameter has a value only when the task is blocked because no human voice is detected. Valid value: VIDEO_NO_SPEECH.
+        self.failure_code = failure_code
         # The parsed file format.
         self.file_format = file_format
-        # The file name.
+        # The name of the file.
         self.file_name = file_name
-        # The task creation time, in 13-digit timestamp format.
+        # The time when the task was created. The value is a 13-digit timestamp.
         self.gmt_create = gmt_create
-        # The organization ID.
+        # The ID of the organization.
         self.org_id = org_id
-        # The source file address.
+        # The address of the source file.
         self.original_file_name = original_file_name
         # The page count of the uploaded file.
         self.page_count = page_count
-        # The task progress.
+        # The progress of the task.
         self.progress = progress
         # The language of the source file.
         self.source_language = source_language
-        # The task start time, in 13-digit timestamp format.
+        # The start time of the task. The value is a 13-digit timestamp.
         self.start_time = start_time
-        # The task status. Valid values:
-        # - CANCELLED: Cancelled.
-        # - COMPLETED: Completed.
-        # - FAILED: Failed.
-        # - PROCESSING: Processing.
-        # - PENDING: Pending.
-        # - ANALYZED: Analyzed.
+        # The status of the task. Valid values:
+        # - CANCELLED: The task is canceled.
+        # - COMPLETED: The task is completed.
+        # - FAILED: The task failed.
+        # - PROCESSING: The task is being processed.
+        # - PENDING: The task is pending.
+        # - ANALYZED: The task is analyzed.
         self.status = status
         # The target language.
         self.target_language = target_language
-        # The translation task ID.
+        # The ID of the translation task.
         self.task_id = task_id
-        # The task type. Valid values:
+        # The type of the task. Valid values:
         # 
-        # - DOCUMENT: document type.
+        # - DOCUMENT: Document.
         self.task_type = task_type
         # The translation template. Valid values:
         # - common: General.
         self.template = template
         # The word count of the uploaded file.
         self.word_count = word_count
-        # The workspace ID.
+        # The ID of the workspace.
         self.work_space_id = work_space_id
 
     def validate(self):
@@ -254,6 +258,9 @@ class ListTranslationTasksResponseBodyDataList(DaraModel):
 
         if self.error_message is not None:
             result['ErrorMessage'] = self.error_message
+
+        if self.failure_code is not None:
+            result['FailureCode'] = self.failure_code
 
         if self.file_format is not None:
             result['FileFormat'] = self.file_format
@@ -325,6 +332,9 @@ class ListTranslationTasksResponseBodyDataList(DaraModel):
         if m.get('ErrorMessage') is not None:
             self.error_message = m.get('ErrorMessage')
 
+        if m.get('FailureCode') is not None:
+            self.failure_code = m.get('FailureCode')
+
         if m.get('FileFormat') is not None:
             self.file_format = m.get('FileFormat')
 
@@ -381,7 +391,9 @@ class ListTranslationTasksResponseBodyDataConcurrency(DaraModel):
         categories: List[main_models.ListTranslationTasksResponseBodyDataConcurrencyCategories] = None,
         seat_tier: str = None,
     ):
+        # The concurrency limit and actual usage of translation tasks in each category for the current member.
         self.categories = categories
+        # The seat tier. Valid values: FREE, PRO, and MAX.
         self.seat_tier = seat_tier
 
     def validate(self):
@@ -425,8 +437,11 @@ class ListTranslationTasksResponseBodyDataConcurrencyCategories(DaraModel):
         processing_task_count: int = None,
         type: str = None,
     ):
+        # The concurrency limit for the current member in this category.
         self.limit = limit
+        # The number of tasks being processed in this category. Each simultaneous interpretation session is counted as one task.
         self.processing_task_count = processing_task_count
+        # The task category. Valid values: OFFICE, PDF_IMAGE, VIDEO, and REALTIME.
         self.type = type
 
     def validate(self):
