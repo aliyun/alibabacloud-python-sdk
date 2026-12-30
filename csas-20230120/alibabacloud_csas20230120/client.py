@@ -2,6 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+import builtins as _builtins
+import importlib as _importlib
+
 from typing import Dict
 
 from alibabacloud_csas20230120 import models as main_models
@@ -13,6 +16,21 @@ from darabonba.core import DaraCore as DaraCore
 from darabonba.core import DaraCore
 from darabonba.runtime import RuntimeOptions
 
+def _get_product_version(package_name):
+  try:
+    return _importlib.import_module('importlib.metadata').version(package_name) or 'u'
+  except ImportError:
+    try:
+      return _importlib.import_module('pkg_resources').get_distribution(package_name).version or 'u'
+    except Exception:
+      pass
+  except Exception:
+    pass
+  try:
+    return _importlib.import_module(__package__).__version__ or 'u'
+  except Exception:
+    return 'u'
+
 """
 """
 class Client(OpenApiClient):
@@ -22,6 +40,7 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        _endpoint_source = _builtins.getattr(self, '_endpoint', None)
         self._product_id = 'csas'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
@@ -32,6 +51,16 @@ class Client(OpenApiClient):
         }
         self.check_config(config)
         self._endpoint = self.get_endpoint('csas', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
+        if _builtins.getattr(self, '_attribute_map', None) is not None:
+            if self._attribute_map.key is None:
+                self._attribute_map.key = {}
+            self._attribute_map.key['productVersion'] = _get_product_version("alibabacloud_csas20230120")
+            if not _builtins.getattr(self, '_endpoint', None):
+                self._attribute_map.key['endpointSource'] = 'u'
+            elif _builtins.getattr(self, '_endpoint', None) != _endpoint_source:
+                self._attribute_map.key['endpointSource'] = 'l'
+            else:
+                self._attribute_map.key['endpointSource'] = 'p'
 
     def get_endpoint(
         self,
@@ -16353,10 +16382,14 @@ class Client(OpenApiClient):
 
     def update_private_access_application_l7switch_with_options(
         self,
-        request: main_models.UpdatePrivateAccessApplicationL7SwitchRequest,
+        tmp_req: main_models.UpdatePrivateAccessApplicationL7SwitchRequest,
         runtime: RuntimeOptions,
     ) -> main_models.UpdatePrivateAccessApplicationL7SwitchResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.UpdatePrivateAccessApplicationL7SwitchShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.url_access_paths_v2):
+            request.url_access_paths_v2shrink = Utils.array_to_string_with_specified_style(tmp_req.url_access_paths_v2, 'UrlAccessPathsV2', 'json')
         body = {}
         if not DaraCore.is_null(request.application_id):
             body['ApplicationId'] = request.application_id
@@ -16373,8 +16406,12 @@ class Client(OpenApiClient):
             body['Status'] = request.status
         if not DaraCore.is_null(request.timeout_sec):
             body['TimeoutSec'] = request.timeout_sec
+        if not DaraCore.is_null(request.url_access_mode):
+            body['UrlAccessMode'] = request.url_access_mode
         if not DaraCore.is_null(request.url_access_paths):
             body_flat['UrlAccessPaths'] = request.url_access_paths
+        if not DaraCore.is_null(request.url_access_paths_v2shrink):
+            body['UrlAccessPathsV2'] = request.url_access_paths_v2shrink
         if not DaraCore.is_null(request.user_mark_status):
             body['UserMarkStatus'] = request.user_mark_status
         if not DaraCore.is_null(request.zero_trust_status):
@@ -16401,10 +16438,14 @@ class Client(OpenApiClient):
 
     async def update_private_access_application_l7switch_with_options_async(
         self,
-        request: main_models.UpdatePrivateAccessApplicationL7SwitchRequest,
+        tmp_req: main_models.UpdatePrivateAccessApplicationL7SwitchRequest,
         runtime: RuntimeOptions,
     ) -> main_models.UpdatePrivateAccessApplicationL7SwitchResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.UpdatePrivateAccessApplicationL7SwitchShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.url_access_paths_v2):
+            request.url_access_paths_v2shrink = Utils.array_to_string_with_specified_style(tmp_req.url_access_paths_v2, 'UrlAccessPathsV2', 'json')
         body = {}
         if not DaraCore.is_null(request.application_id):
             body['ApplicationId'] = request.application_id
@@ -16421,8 +16462,12 @@ class Client(OpenApiClient):
             body['Status'] = request.status
         if not DaraCore.is_null(request.timeout_sec):
             body['TimeoutSec'] = request.timeout_sec
+        if not DaraCore.is_null(request.url_access_mode):
+            body['UrlAccessMode'] = request.url_access_mode
         if not DaraCore.is_null(request.url_access_paths):
             body_flat['UrlAccessPaths'] = request.url_access_paths
+        if not DaraCore.is_null(request.url_access_paths_v2shrink):
+            body['UrlAccessPathsV2'] = request.url_access_paths_v2shrink
         if not DaraCore.is_null(request.user_mark_status):
             body['UserMarkStatus'] = request.user_mark_status
         if not DaraCore.is_null(request.zero_trust_status):

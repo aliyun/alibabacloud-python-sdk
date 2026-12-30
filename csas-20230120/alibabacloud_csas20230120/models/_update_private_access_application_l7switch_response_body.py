@@ -56,6 +56,8 @@ class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch(DaraModel):
         src_ip_mark_status: str = None,
         status: str = None,
         timeout_sec: int = None,
+        url_access_mode: str = None,
+        url_access_path_limit: int = None,
         url_access_paths: List[main_models.UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchUrlAccessPaths] = None,
         user_mark_status: str = None,
         zero_trust_status: str = None,
@@ -70,7 +72,7 @@ class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch(DaraModel):
         # - **Enabled**: Enabled.
         # - **Disabled**: Disabled.
         self.download_audit_status = download_audit_status
-        # The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the port ranges already configured for the internal access application. An empty set is returned when Status is set to **Disabled**.
+        # The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the configured port ranges of the internal access application. If Status is set to **Disabled**, an empty set is returned.
         self.port_ranges = port_ranges
         # The source IP marking switch. Valid values:
         # - **Enabled**: Enabled.
@@ -82,13 +84,17 @@ class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch(DaraModel):
         self.status = status
         # The request timeout period in seconds.
         self.timeout_sec = timeout_sec
-        # The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when the request path and the method meet any group of rules at the same time. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by an access policy.
+        # The URL list type of the application. Allow indicates a whitelist, which allows only requests that match any rule group. Block indicates a blacklist, which blocks only requests that match any rule group. If no valid rules exist, access is not restricted.
+        self.url_access_mode = url_access_mode
+        # The maximum number of paths that the current tenant can configure in each URL rule group. Default value: 20. Exact paths and wildcard paths are counted together. A value of 0 indicates that only request methods can be configured.
+        self.url_access_path_limit = url_access_path_limit
+        # The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when both the request path and the method match any rule group. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by the access policy.
         self.url_access_paths = url_access_paths
         # The user marking switch. Valid values:
         # - **Enabled**: Enabled.
         # - **Disabled**: Disabled.
         self.user_mark_status = user_mark_status
-        # The host bypass prevention switch. Valid values:
+        # The host anti-bypass switch. Valid values:
         # - **Enabled**: Enabled.
         # - **Disabled**: Disabled.
         self.zero_trust_status = zero_trust_status
@@ -131,6 +137,12 @@ class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch(DaraModel):
         if self.timeout_sec is not None:
             result['TimeoutSec'] = self.timeout_sec
 
+        if self.url_access_mode is not None:
+            result['UrlAccessMode'] = self.url_access_mode
+
+        if self.url_access_path_limit is not None:
+            result['UrlAccessPathLimit'] = self.url_access_path_limit
+
         result['UrlAccessPaths'] = []
         if self.url_access_paths is not None:
             for k1 in self.url_access_paths:
@@ -170,6 +182,12 @@ class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch(DaraModel):
         if m.get('TimeoutSec') is not None:
             self.timeout_sec = m.get('TimeoutSec')
 
+        if m.get('UrlAccessMode') is not None:
+            self.url_access_mode = m.get('UrlAccessMode')
+
+        if m.get('UrlAccessPathLimit') is not None:
+            self.url_access_path_limit = m.get('UrlAccessPathLimit')
+
         self.url_access_paths = []
         if m.get('UrlAccessPaths') is not None:
             for k1 in m.get('UrlAccessPaths'):
@@ -192,7 +210,7 @@ class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchUrlAccessPaths(D
     ):
         # The list of HTTP request methods allowed for the paths in this group. An empty value indicates that request methods are not restricted.
         self.allow_methods = allow_methods
-        # The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part in the request, excluding the protocol, domain name, and query parameters.
+        # The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part of the request, excluding the protocol, domain name, and query parameters.
         self.urls = urls
 
     def validate(self):

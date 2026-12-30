@@ -1,3 +1,12 @@
+2026-12-30 Version: 1.26.6
+- Update API ListPrivateAccessApplicationL7Switches: add response parameters Body.L7Switches.$.UrlAccessMode.
+- Update API ListPrivateAccessApplicationL7Switches: add response parameters Body.L7Switches.$.UrlAccessPathLimit.
+- Update API UpdatePrivateAccessApplicationL7Switch: add request parameters UrlAccessMode.
+- Update API UpdatePrivateAccessApplicationL7Switch: add request parameters UrlAccessPathsV2.
+- Update API UpdatePrivateAccessApplicationL7Switch: add response parameters Body.L7Switch.UrlAccessMode.
+- Update API UpdatePrivateAccessApplicationL7Switch: add response parameters Body.L7Switch.UrlAccessPathLimit.
+
+
 2026-12-28 Version: 1.26.5
 - Update API GetUserDevice: add response parameters Body.Device.GraphicsAdapterInfo.
 - Update API GetUserDevice: add response parameters Body.Device.TunnelDisabledUntil.
