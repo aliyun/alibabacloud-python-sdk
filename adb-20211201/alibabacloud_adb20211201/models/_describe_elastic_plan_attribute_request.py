@@ -10,7 +10,7 @@ class DescribeElasticPlanAttributeRequest(DaraModel):
         dbcluster_id: str = None,
         elastic_plan_name: str = None,
     ):
-        # The ID of the cluster.
+        # The cluster ID.
         # > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the cluster ID.
         # 
         # This parameter is required.

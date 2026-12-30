@@ -28,7 +28,7 @@ class OpenLogSyncToSLSRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The Simple Log Service LogStore.
+        # The Simple Log Service Logstore.
         # 
         # This parameter is required.
         self.target_log_store = target_log_store

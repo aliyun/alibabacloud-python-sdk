@@ -11,9 +11,9 @@ class GetSemanticViewResponseBody(DaraModel):
         data: main_models.SemanticViewModel = None,
         request_id: str = None,
     ):
-        # The details of the semantic view.
+        # The returned data.
         self.data = data
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):

@@ -20,13 +20,13 @@ class DeleteLakeStorageResponseBody(DaraModel):
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The job ID returned if the creation API is implemented asynchronously.
+        # The explicit job ID returned if the creation API is implemented asynchronously.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call is successful.
-        # - **true**: The call is successful.
-        # - **false**: The call failed.
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):

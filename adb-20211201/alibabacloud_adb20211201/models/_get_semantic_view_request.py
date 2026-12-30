@@ -11,7 +11,7 @@ class GetSemanticViewRequest(DaraModel):
         schema_name: str = None,
         view_name: str = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Lakehouse Edition (V3.0) cluster.
+        # The ID of the ADB cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id

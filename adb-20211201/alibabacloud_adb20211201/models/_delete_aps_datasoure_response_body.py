@@ -14,23 +14,21 @@ class DeleteApsDatasoureResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The response code.
+        # The return code.
         self.code = code
         # The returned data.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The returned message. Valid values:
-        # 
-        # *   If the request was successful, a success message is returned.****
-        # *   If the request failed, an error message is returned.
+        # The message about the call result. Valid values:
+        # - If the request is normal, **Success** is returned. 
+        # - If the request is abnormal, specific error information is returned.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **True**
-        # *   **False**
+        # Indicates whether the request is successful. Valid values:
+        # - **True**: Successful.
+        # - **False**: Failed.
         self.success = success
 
     def validate(self):

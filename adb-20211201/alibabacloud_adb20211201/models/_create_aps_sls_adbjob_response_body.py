@@ -14,15 +14,15 @@ class CreateApsSlsADBJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The operation status code or POP error code.
+        # The API status or POP error code.
         self.code = code
         # The returned data.
         self.data = data
-        # The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.
+        # The HTTP status code. A value of 200 indicates that the request succeeded.
         self.http_status_code = http_status_code
-        # The message returned for the call result. Valid values:
+        # The message about the call result.
         # - If the request is normal, **Success** is returned. 
-        # - If the request is abnormal, the specific error message is returned.
+        # - If the request is abnormal, specific exception information is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id

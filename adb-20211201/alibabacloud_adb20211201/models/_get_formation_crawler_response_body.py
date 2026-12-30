@@ -25,8 +25,8 @@ class GetFormationCrawlerResponseBody(DaraModel):
         # The ID of the request.
         self.request_id = request_id
         # Indicates whether the call was successful. Valid values:
-        # - **true**: Successful.
-        # - **false**: Failed.
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

@@ -16,7 +16,7 @@ class DescribeElasticPlanJobsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The queried scaling plan jobs.
+        # The list of jobs.
         self.jobs = jobs
         # The page number.
         self.page_number = page_number
@@ -24,7 +24,7 @@ class DescribeElasticPlanJobsResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of scaling plan jobs.
+        # The total number of jobs.
         self.total_count = total_count
 
     def validate(self):
@@ -94,62 +94,43 @@ class DescribeElasticPlanJobsResponseBodyJobs(DaraModel):
         total_acu: str = None,
         type: str = None,
     ):
-        # The amount of elastic resources.
-        # 
-        # > 
-        # 
-        # *   If Type is set to EXECUTOR, ElasticAcu indicates the amount of elastic resources in the current resource group.
-        # 
-        # *   If Type is set to WORKER, ElasticAcu indicates the total amount of elastic storage resources in the current cluster.
+        # The elastic resources.
+        # > - If Type is set to EXECUTOR, this parameter indicates the elastic resources of the current resource group.
+        # > - If Type is set to WORKER, this parameter indicates the total elastic storage resources of the current cluster.
         self.elastic_acu = elastic_acu
-        # The name of the scaling plan.
+        # The name of the elastic plan.
         self.elastic_plan_name = elastic_plan_name
-        # The end time of the scaling plan job.
+        # The end time of the job.
         # 
-        # >  The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+        # > The time is in the yyyy-MM-ddTHH:mm:ssZ format.
         self.end_time = end_time
-        # The number of compute nodes or storage replica sets.
-        # 
-        # > 
-        # 
-        # *   If Type is set to EXECUTOR, InstanceSize indicates the number of compute nodes in the cluster.
-        # 
-        # *   If Type is set to EXECUTOR, InstanceSize indicates the number of storage replica sets in the cluster.
+        # The number of instances.
+        # > - If Type is set to EXECUTOR, this parameter indicates the current number of compute nodes.
+        # > - If Type is set to WORKER, this parameter indicates the number of storage replica sets in the current cluster.
         self.instance_size = instance_size
-        # The amount of reserved resources.
-        # 
-        # > 
-        # 
-        # *   If Type is set to EXECUTOR, ReserveAcu indicates the amount of reserved resources in the current resource group.
-        # 
-        # *   If Type is set to WORKER, ReserveAcu indicates the total amount of reserved storage resources in the current cluster.
+        # The reserved resources.
+        # > - If Type is set to EXECUTOR, this parameter indicates the reserved resources of the current resource group.
+        # > - If Type is set to WORKER, this parameter indicates the total reserved storage resources of the current cluster.
         self.reserve_acu = reserve_acu
         # The name of the resource group.
         self.resource_group_name = resource_group_name
-        # The start time of the scaling plan job.
-        # 
-        # >  The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+        # The start time of the job.
+        # > The time is in the yyyy-MM-ddTHH:mm:ssZ format.
         self.start_time = start_time
-        # The state of the scaling plan job. Valid values:
-        # 
-        # *   RUNNING
-        # *   SUCCESSFUL
-        # *   FAILED
+        # The job status. Valid values:
+        # - RUNNING: The job is running.
+        # - SUCCESSFUL: The job succeeded.
+        # - FAILED: The job failed.
         self.status = status
-        # The desired specifications of elastic resources after scaling.
+        # The target specifications.
         self.target_size = target_size
-        # The total amount of resources.
-        # 
-        # > 
-        # 
-        # *   If Type is set to EXECUTOR, TotalAcu indicates the total amount of computing resources in the current resource group.
-        # 
-        # *   If Type is set to WORKER, TotalAcu indicates the total amount of storage resources in the cluster.
+        # The total resources.
+        # > - If Type is set to EXECUTOR, this parameter indicates the total compute resources of the resource group.
+        # > - If Type is set to WORKER, this parameter indicates the total storage resources of the cluster.
         self.total_acu = total_acu
-        # The type of the scaling plan job. Valid values:
-        # 
-        # *   EXECUTOR: the interactive resource group type, which indicates the computing resource type.
-        # *   WORKER: the EIU type.
+        # The elastic plan job type. Valid values:
+        # - EXECUTORE: The Interactive resource group type, which is the compute resource type.
+        # - WORKER: The storage acceleration service (EIU).
         self.type = type
 
     def validate(self):

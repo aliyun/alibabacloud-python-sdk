@@ -18,7 +18,7 @@ class DescribeBackupsResponseBody(DaraModel):
         total_backup_size: int = None,
         total_count: str = None,
     ):
-        # The free quota for backup sets. Unit: bytes.
+        # The free storage size of the backup set. Unit: bytes.
         self.free_backup_size = free_backup_size
         self.items = items
         # The page number.
@@ -27,7 +27,7 @@ class DescribeBackupsResponseBody(DaraModel):
         self.page_size = page_size
         # The ID of the request.
         self.request_id = request_id
-        # The total size of backup sets. Unit: bytes.
+        # The total size of the backup sets. Unit: bytes.
         self.total_backup_size = total_backup_size
         # The total number of entries.
         self.total_count = total_count

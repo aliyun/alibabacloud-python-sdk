@@ -21,28 +21,28 @@ class CreateApsHiveJobRequest(DaraModel):
         target_type: str = None,
         workload_name: str = None,
     ):
-        # The advanced configuration.
+        # The advanced configurations.
         self.advanced_config = advanced_config
-        # The policy for handling databases and tables with the same name at the destination.
+        # The policy for handling databases or tables with the same name at the destination.
         self.conflict_strategy = conflict_strategy
-        # The AnalyticDB for MySQL cluster ID.
+        # The ID of the AnalyticDB for MySQL cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The data source ID.
+        # The ID of the data source.
         self.datasource_id = datasource_id
-        # The number of AnalyticDB compute units (ACUs) required for the migration.
+        # The number of ACUs required for the migration.
         # 
         # This parameter is required.
         self.full_compute_unit = full_compute_unit
-        # The destination lakehouse address, which is a full OSS path.
+        # The full OSS path of the destination data lakehouse.
         # 
         # This parameter is required.
         self.oss_location = oss_location
         # The number of parallel tasks.
         self.parallelism = parallelism
-        # The region ID of the O&M event.
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
+        # The ID of the region where the O&M event is located.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to view the regions and zones supported by AnalyticDB for MySQL, including region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -50,13 +50,13 @@ class CreateApsHiveJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_group = resource_group
-        # The expression that specifies the objects allowed for synchronization.
+        # The expression for allowed synchronization objects.
         self.sync_allow_expression = sync_allow_expression
-        # The expression that specifies the objects allowed for synchronization.
+        # The expression for allowed synchronization objects.
         self.sync_deny_expression = sync_deny_expression
-        # The destination type.
+        # The type of the destination.
         self.target_type = target_type
-        # The workload name.
+        # The name of the workload.
         # 
         # This parameter is required.
         self.workload_name = workload_name

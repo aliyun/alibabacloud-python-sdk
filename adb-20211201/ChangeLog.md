@@ -1,3 +1,24 @@
+2026-12-30 Version: 5.0.0
+- Support API CancelOperatorTask.
+- Support API GetLineageEdges.
+- Support API GetLineageEvidence.
+- Support API GetLineageLogicalObject.
+- Support API GetLineageObjectName.
+- Support API GetOperatorTask.
+- Support API ListEdgeEvidence.
+- Support API SubmitOperatorTask.
+- Support API UpdateKnowledgeFileTitle.
+- Update API CreateDBCluster: add request parameters RoutingControllerNodeCountPaid.
+- Update API CreateDBCluster: add request parameters RoutingControllerNodeSize.
+- Update API DescribeAuditLogRecords: add response parameters Body.Items.$.ErrorCode.
+- Update API DescribeAuditLogRecords: add response parameters Body.Items.$.ErrorMessage.
+- Update API DescribeDBClusterAttribute: add response parameters Body.Items.$.McpAccessEnabled.
+- Update API DescribeUserQuota: delete request parameters DBClusterId.
+- Update API GetKnowledgeRecall: add request parameters Config.
+- Update API ModifyDBCluster: add request parameters RoutingControllerNodeCountPaid.
+- Update API ModifyDBCluster: add request parameters RoutingControllerNodeSize.
+
+
 2026-11-25 Version: 4.6.1
 - Generated python 2021-12-01 for adb.
 

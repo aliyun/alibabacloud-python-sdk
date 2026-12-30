@@ -19,7 +19,7 @@ class ConfigureResultExportResponseBody(DaraModel):
         self.code = code
         # The configured result set export information.
         self.data = data
-        # The HTTP status code. A status code of 200 indicates that the request was successful.
+        # The HTTP status code returned. A status code of 200 indicates that the request was sent successfully.
         self.http_status_code = http_status_code
         # The additional information about the call result. Description:
         # 
@@ -93,13 +93,12 @@ class ConfigureResultExportResponseBodyData(DaraModel):
         sls_info: main_models.ConfigureResultExportResponseBodyDataSlsInfo = None,
     ):
         # The export type. Valid values:
-        # 
-        # - SLS: Exports data to SLS.
-        # - OSS: Exports data to OSS.
+        # - SLS: The export destination is SLS.
+        # - OSS: The export destination is OSS.
         self.export_type = export_type
-        # The OSS export information configured when the export destination is OSS.
+        # The configured OSS export information when the export type is OSS.
         self.oss_info = oss_info
-        # The SLS configuration information when the export destination is SLS.
+        # The SLS configuration information when the export type is SLS.
         self.sls_info = sls_info
 
     def validate(self):
@@ -146,7 +145,7 @@ class ConfigureResultExportResponseBodyDataSlsInfo(DaraModel):
         resource_group: str = None,
         sls_project: str = None,
     ):
-        # The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after expiration. The minimum value is 1 day and the maximum value is 30 days.
+        # The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after it expires. Valid values: 1 to 30.
         self.logstore_ttl = logstore_ttl
         # The name of the resource group in which the export SQL statement is executed.
         self.resource_group = resource_group
@@ -196,7 +195,7 @@ class ConfigureResultExportResponseBodyDataOssInfo(DaraModel):
         self.export_base_path = export_base_path
         # The name of the resource group in which the export SQL statement is executed.
         self.resource_group = resource_group
-        # The expiration time of the OSS file. Unit: days. The minimum value is 1 day and the maximum value is 30 days.
+        # The expiration time of the OSS file. Unit: days. Valid values: 1 to 30.
         self.result_file_ttl = result_file_ttl
 
     def validate(self):

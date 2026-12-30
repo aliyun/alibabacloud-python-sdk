@@ -14,9 +14,9 @@ class DescribeDownloadRecordsResponseBody(DaraModel):
         records: List[main_models.DescribeDownloadRecordsResponseBodyRecords] = None,
         request_id: str = None,
     ):
-        # The authentication failure message.
+        # The authentication failure information.
         self.access_denied_detail = access_denied_detail
-        # A list of download tasks.
+        # The details.
         self.records = records
         # The request ID.
         self.request_id = request_id
@@ -70,21 +70,18 @@ class DescribeDownloadRecordsResponseBodyRecords(DaraModel):
         status: str = None,
         url: str = None,
     ):
-        # The ID of the download task.
+        # The download task ID.
         self.download_id = download_id
-        # The exception message returned if the download task fails.
+        # The exception message returned when the download task fails.
         self.exception_msg = exception_msg
         # The name of the downloaded file.
         self.file_name = file_name
         # The task status. Valid values:
-        # 
-        # - **running**: The task is in progress.
-        # 
-        # - **finished**: The task is complete.
-        # 
-        # - **failed**: The task failed.
+        # - **running**: Downloading.
+        # - **finished**: Completed.
+        # - **failed**: Failed.
         self.status = status
-        # The download URL of the result file.
+        # The file download URL.
         self.url = url
 
     def validate(self):

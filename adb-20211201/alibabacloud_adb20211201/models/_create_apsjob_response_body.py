@@ -16,13 +16,13 @@ class CreateAPSJobResponseBody(DaraModel):
     ):
         # The ID of the task.
         self.aps_job_id = aps_job_id
-        # The API status code or POP error code.
+        # The status code of the operation or the POP error code.
         self.code = code
-        # The HTTP status code. A value of 200 indicates that the request was successful.
+        # The HTTP status code returned for the request. A value of 200 indicates that the request was sent successfully.
         self.http_status_code = http_status_code
         # The additional information about the call result. Valid values:
         # - If the request is normal, **OK** is returned.                                
-        # - If the request is abnormal, a specific error code is returned.
+        # - If an exception occurs, a specific error code is returned.
         self.message = message
         # The ID of the request.
         self.request_id = request_id

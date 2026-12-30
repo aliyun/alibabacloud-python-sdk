@@ -21,15 +21,15 @@ class GetLakeStorageResponseBody(DaraModel):
         self.code = code
         # The returned data.
         self.data = data
-        # The HTTP status code returned for the request. A value of 200 indicates that the request was successful.
+        # The HTTP status code. A value of 200 indicates that the request was successful.
         self.http_status_code = http_status_code
         # The additional information about the call result. Valid values:
-        # - If the request is normal, **Ok** is returned.                                
-        # - If the request is abnormal, a specific error code is returned.
+        # - **Ok**: The request was successful.                                
+        # - Specific error code: An exception occurred.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
+        # Specifies whether the call was successful. Valid values:
         # - **true**: The call was successful.
         # - **false**: The call failed.
         self.success = success
@@ -104,7 +104,7 @@ class GetLakeStorageResponseBodyData(DaraModel):
         table_count: int = None,
         update_time: str = None,
     ):
-        # The creation time.
+        # The creation time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).
         self.create_time = create_time
         # The UID of the creator.
         self.creator_uid = creator_uid
@@ -130,7 +130,7 @@ class GetLakeStorageResponseBodyData(DaraModel):
         self.row_count = row_count
         # The number of databases and tables.
         self.table_count = table_count
-        # The update time.
+        # The update time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).
         self.update_time = update_time
 
     def validate(self):

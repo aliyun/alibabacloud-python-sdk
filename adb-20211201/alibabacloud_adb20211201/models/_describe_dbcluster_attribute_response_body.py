@@ -107,6 +107,7 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         lock_mode: str = None,
         lock_reason: str = None,
         maintain_time: str = None,
+        mcp_access_enabled: bool = None,
         mode: str = None,
         pay_type: str = None,
         port: int = None,
@@ -117,6 +118,9 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         reserved_node_count: int = None,
         reserved_node_size: str = None,
         resource_group_id: str = None,
+        routing_controller_node_count_free: int = None,
+        routing_controller_node_count_paid: int = None,
+        routing_controller_node_size: str = None,
         secondary_vswitch_id: str = None,
         secondary_zone_id: str = None,
         storage_resource: str = None,
@@ -156,6 +160,8 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         self.lock_mode = lock_mode
         self.lock_reason = lock_reason
         self.maintain_time = maintain_time
+        # 部署在 ASI 上的普通实例返回 MCP 访问开关。true 表示已开启，false 表示已关闭。
+        self.mcp_access_enabled = mcp_access_enabled
         self.mode = mode
         self.pay_type = pay_type
         self.port = port
@@ -166,10 +172,14 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         self.reserved_node_count = reserved_node_count
         self.reserved_node_size = reserved_node_size
         self.resource_group_id = resource_group_id
+        self.routing_controller_node_count_free = routing_controller_node_count_free
+        self.routing_controller_node_count_paid = routing_controller_node_count_paid
+        self.routing_controller_node_size = routing_controller_node_size
         self.secondary_vswitch_id = secondary_vswitch_id
         self.secondary_zone_id = secondary_zone_id
         self.storage_resource = storage_resource
         self.storage_resource_total = storage_resource_total
+        # 实例支持的功能。McpAccess 与 AutoMC、ClickhouseEngine 取值格式相同。true 表示该普通实例部署在 ASI 上，支持 MCP；false 表示不支持。当前开关状态见 McpAccessEnabled。
         self.supported_features = supported_features
         self.tags = tags
         self.task_info = task_info
@@ -264,6 +274,9 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         if self.maintain_time is not None:
             result['MaintainTime'] = self.maintain_time
 
+        if self.mcp_access_enabled is not None:
+            result['McpAccessEnabled'] = self.mcp_access_enabled
+
         if self.mode is not None:
             result['Mode'] = self.mode
 
@@ -293,6 +306,15 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
 
         if self.resource_group_id is not None:
             result['ResourceGroupId'] = self.resource_group_id
+
+        if self.routing_controller_node_count_free is not None:
+            result['RoutingControllerNodeCountFree'] = self.routing_controller_node_count_free
+
+        if self.routing_controller_node_count_paid is not None:
+            result['RoutingControllerNodeCountPaid'] = self.routing_controller_node_count_paid
+
+        if self.routing_controller_node_size is not None:
+            result['RoutingControllerNodeSize'] = self.routing_controller_node_size
 
         if self.secondary_vswitch_id is not None:
             result['SecondaryVSwitchId'] = self.secondary_vswitch_id
@@ -412,6 +434,9 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         if m.get('MaintainTime') is not None:
             self.maintain_time = m.get('MaintainTime')
 
+        if m.get('McpAccessEnabled') is not None:
+            self.mcp_access_enabled = m.get('McpAccessEnabled')
+
         if m.get('Mode') is not None:
             self.mode = m.get('Mode')
 
@@ -441,6 +466,15 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
 
         if m.get('ResourceGroupId') is not None:
             self.resource_group_id = m.get('ResourceGroupId')
+
+        if m.get('RoutingControllerNodeCountFree') is not None:
+            self.routing_controller_node_count_free = m.get('RoutingControllerNodeCountFree')
+
+        if m.get('RoutingControllerNodeCountPaid') is not None:
+            self.routing_controller_node_count_paid = m.get('RoutingControllerNodeCountPaid')
+
+        if m.get('RoutingControllerNodeSize') is not None:
+            self.routing_controller_node_size = m.get('RoutingControllerNodeSize')
 
         if m.get('SecondaryVSwitchId') is not None:
             self.secondary_vswitch_id = m.get('SecondaryVSwitchId')

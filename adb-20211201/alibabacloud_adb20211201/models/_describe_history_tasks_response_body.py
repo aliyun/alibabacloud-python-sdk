@@ -155,9 +155,9 @@ class DescribeHistoryTasksResponseBodyItems(DaraModel):
         task_type: str = None,
         uid: str = None,
     ):
-        # The allowed operation information. When you use this parameter, the system matches the operation action based on the currentStepName and status in this information. If no action is matched, the current task status does not support the operation.
+        # The information about allowed operations. When you use this field, the operation action is matched based on currentStepName and status. If no action is matched, the operation is not supported in the current task status.
         self.action_info = action_info
-        # The ID of the requesting user. If callerSource is User, it represents the user UID.
+        # The ID of the requesting user. If callerSource is User, this field represents the user UID.
         self.caller_source = caller_source
         # The request source. Valid values:
         # 
@@ -165,11 +165,11 @@ class DescribeHistoryTasksResponseBodyItems(DaraModel):
         # 
         # - **User**: User.
         self.caller_uid = caller_uid
-        # The name of the current step. If this parameter is empty, the task has not started.
+        # The name of the current step. If this field is empty, the task has not started.
         self.current_step_name = current_step_name
         # The database type.
         self.db_type = db_type
-        # The end time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
+        # The end time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
         self.end_time = end_time
         # The cluster ID.
         self.instance_id = instance_id
@@ -187,9 +187,9 @@ class DescribeHistoryTasksResponseBodyItems(DaraModel):
         self.region_id = region_id
         # The estimated remaining execution time. Unit: seconds.
         self.remain_time = remain_time
-        # The start time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
+        # The start time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
         self.start_time = start_time
-        # The task status. Valid values:
+        # The task status.
         # 
         # - **Scheduled**: Pending execution.
         # 
@@ -199,11 +199,11 @@ class DescribeHistoryTasksResponseBodyItems(DaraModel):
         # 
         # - **Failed**: Failed.
         # 
-        # - **Cancelling**: Being canceled.
+        # - **Cancelling**: Canceling.
         # 
         # - **Canceled**: Canceled.
         # 
-        # - **Waiting**: Waiting for the scheduled time.
+        # - **Waiting**: Waiting for the preset time.
         self.status = status
         # The task details.
         self.task_detail = task_detail
@@ -375,10 +375,10 @@ class DescribeHistoryTasksResponseBodyAccessDeniedDetail(DaraModel):
         self.no_permission_type = no_permission_type
         # The type of the policy that causes the permission denial. Valid values:
         # - **ControlPolicy**: Control policy.
-        # - **SessionPolicy**: Session policy, which is an additional permission policy added to a temporary token.
-        # - **AssumeRolePolicy**: Assume role policy, which is the trust policy of a RAM role.
-        # - **AccountLevelIdentityBasedPolicy**: Account-level identity-access policy, which includes custom policies and system policies.
-        # - **ResourceGroupLevelIdentityBasedPolicy**: Resource group-level identity-access policy, which includes custom policies and system policies.
+        # - **SessionPolicy**: Session policy that is temporarily added to a token.
+        # - **AssumeRolePolicy**: Trust policy of a RAM role.
+        # - **AccountLevelIdentityBasedPolicy**: Identity-access policy at the account level, including custom policies and system policies.
+        # - **ResourceGroupLevelIdentityBasedPolicy**: Identity-access policy at the resource group level, including custom policies and system policies.
         self.policy_type = policy_type
 
     def validate(self):

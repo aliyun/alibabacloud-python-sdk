@@ -16,14 +16,14 @@ class BindAccountShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.account_name = account_name
-        # <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
-        # <props="intl">The ID of the Data Lakehouse Edition cluster.
+        # <props="china">The cluster ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
+        # <props="intl">The cluster ID of the Data Lakehouse Edition.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The ID of the Alibaba Cloud RAM user to bind.
+        # The ID of the Alibaba Cloud RAM user to associate.
         self.ram_user = ram_user
-        # The list of IDs of the Alibaba Cloud RAM users to bind. Currently, only one RAM user can be bound. If you specify this parameter, the RamUser parameter does not take effect.
+        # The list of IDs of the Alibaba Cloud RAM users to associate. Currently, only one RAM user can be associated. If you specify this parameter, the RamUser parameter does not take effect.
         self.ram_user_list_shrink = ram_user_list_shrink
 
     def validate(self):

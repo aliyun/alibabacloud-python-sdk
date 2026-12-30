@@ -37,7 +37,7 @@ class CreateAccountShrinkRequest(DaraModel):
         # This parameter is required.
         self.account_password = account_password
         # The type of the account. Valid values:
-        # - **Normal**: standard account.
+        # - **Normal**: regular account.
         # - **Super**: privileged account.
         # 
         # This parameter is required.
@@ -58,7 +58,7 @@ class CreateAccountShrinkRequest(DaraModel):
         self.promql_select_node_percentage = promql_select_node_percentage
         # The list of PromQL query permissions.
         self.promql_select_privileges_shrink = promql_select_privileges_shrink
-        # The IDs of the Alibaba Cloud Resource Access Management (RAM) users to bind. Currently, only one RAM user can be bound.
+        # The list of IDs of the Alibaba Cloud Resource Access Management (RAM) users to be bound. Currently, only one RAM user can be bound.
         self.ram_user_list_shrink = ram_user_list_shrink
         # The name of the resource group.
         self.resource_group_name = resource_group_name

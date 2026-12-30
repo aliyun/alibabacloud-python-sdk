@@ -11,7 +11,7 @@ class GenerateSqlBySemanticSqlResponseBody(DaraModel):
         data: main_models.GenerateSqlBySemanticSqlResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The response data.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -51,9 +51,9 @@ class GenerateSqlBySemanticSqlResponseBodyData(DaraModel):
         generated_sql: str = None,
         success: bool = None,
     ):
-        # The error message returned when the task fails to be created.
+        # The error message returned when task creation fails.
         self.error_message = error_message
-        # The generated executable SQL statement.
+        # The generated executable SQL.
         self.generated_sql = generated_sql
         # Indicates whether the generation request was successful. Valid values:
         # - **true**: Successful.

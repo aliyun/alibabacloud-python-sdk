@@ -15,7 +15,7 @@ class DeleteBackupsRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the backup set that you want to delete. Separate multiple backup set IDs with commas (,).
+        # The IDs of the backup sets to delete. Separate multiple IDs with commas (,).
         # 
         # This parameter is required.
         self.backup_ids = backup_ids
@@ -25,7 +25,7 @@ class DeleteBackupsRequest(DaraModel):
         self.dbcluster_id = dbcluster_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the cluster.
+        # The region ID.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

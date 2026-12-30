@@ -16,23 +16,19 @@ class DescribeApsResourceGroupsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The information about the resource groups.
+        # The list of resource group information.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # Additional information about the call. Valid values:
-        # 
-        # - Success is returned if the request is successful.
-        # 
-        # - An error code is returned if the request fails.
+        # The additional information about the call result. Valid values:
+        # - Success: The request is successful.
+        # - Specific error code: An exception occurred during the request.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - **True**
-        # 
-        # - **False**
+        # Indicates whether the request is successful. Valid values:
+        # - **True**: Successful.
+        # - **False**: Failed.
         self.success = success
 
     def validate(self):
@@ -87,13 +83,11 @@ class DescribeApsResourceGroupsResponseBodyData(DaraModel):
         resource_groups: List[main_models.DescribeApsResourceGroupsResponseBodyDataResourceGroups] = None,
         step: int = None,
     ):
-        # The resource groups.
+        # The list of resource groups.
         self.resource_groups = resource_groups
-        # The step size of the resource group, in ACU.
-        # 
-        # - If GroupType is **Interactive**, the step size is 16 ACU.
-        # 
-        # - If GroupType is **Job**, the step size is 8 ACU.
+        # The step size of the resource group. Unit: ACU.
+        # - When GroupType is **Interactive**, the step size is 16 ACU.
+        # - When GroupType is **Job**, the step size is 8 ACU.
         self.step = step
 
     def validate(self):
@@ -142,36 +136,27 @@ class DescribeApsResourceGroupsResponseBodyDataResourceGroups(DaraModel):
         min_compute_resource: int = None,
     ):
         # Indicates whether the resource group is available. Valid values:
-        # 
-        # - **True**
-        # 
-        # - **False**
+        # - **True**: Available.
+        # - **False**: Unavailable.
         self.available = available
-        # The resource gradient values.
+        # The list of resource gradient values.
         self.cu_options = cu_options
         # The name of the resource group.
         self.group_name = group_name
         # The type of the resource group. Valid values:
-        # 
         # - **Interactive**
-        # 
         # - **Job**
-        # 
-        # > For more information about resource groups in Data Lakehouse Edition, see [Resource groups](https://help.aliyun.com/document_detail/428610.html).
+        # > For more information about Data Lakehouse Edition resource groups, see [Resource group overview](https://help.aliyun.com/document_detail/428610.html).
         self.group_type = group_type
-        # The remaining computing resources, in ACU.
+        # The remaining compute resource. Unit: ACU.
         self.left_compute_resource = left_compute_resource
-        # The maximum reserved computing resources, in ACU.
-        # 
-        # - If GroupType is **Interactive**, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 16 ACU.
-        # 
-        # - If GroupType is **Job**, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 8 ACU.
+        # The maximum reserved compute resource. Unit: ACU.
+        # - When GroupType is **Interactive**, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 16 ACU.
+        # - When GroupType is **Job**, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 8 ACU.
         self.max_compute_resource = max_compute_resource
-        # The minimum reserved computing resources, in ACU.
-        # 
-        # - If GroupType is **Interactive**, the minimum reserved computing resources are 16 ACU.
-        # 
-        # - If GroupType is **Job**, the minimum reserved computing resources are 0 ACU.
+        # The minimum reserved compute resource. Unit: ACU.
+        # - When GroupType is **Interactive**, the minimum reserved compute resource is 16 ACU.
+        # - When GroupType is **Job**, the minimum reserved compute resource is 0 ACU.
         self.min_compute_resource = min_compute_resource
 
     def validate(self):

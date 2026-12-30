@@ -12,7 +12,7 @@ class AllocateClusterPublicConnectionRequest(DaraModel):
         engine: str = None,
         resource_group_name: str = None,
     ):
-        # Specifies the prefix of the public endpoint. The prefix must meet the following requirements:
+        # The prefix of the public network connection endpoint. The prefix must meet the following requirements:
         # - It must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-).
         # - It can be up to 30 characters in length.
         self.connection_string_prefix = connection_string_prefix

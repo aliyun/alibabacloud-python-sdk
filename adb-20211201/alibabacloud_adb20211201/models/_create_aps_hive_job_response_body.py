@@ -14,17 +14,17 @@ class CreateApsHiveJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The API status code or POP error code.
+        # The operation status code or POP error code.
         self.code = code
         # The data returned for the workload.
         self.data = data
-        # The HTTP status code. A value of 200 indicates that the request was successful.
+        # The HTTP status code returned for the request. A status code of 200 indicates that the request was successful.
         self.http_status_code = http_status_code
-        # The additional information about the result. Valid values:
-        # - If the request was successful, **Success** is returned.
-        # - If the request failed, the specific error code is returned.
+        # The additional information about the call result. Valid values:
+        # - If the request is successful, Success is returned.
+        # - If an exception occurs, a specific error code is returned.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # - **True**: The request was successful.

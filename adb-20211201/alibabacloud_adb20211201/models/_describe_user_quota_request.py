@@ -7,14 +7,10 @@ from darabonba.model import DaraModel
 class DescribeUserQuotaRequest(DaraModel):
     def __init__(
         self,
-        dbcluster_id: str = None,
         region_id: str = None,
     ):
-        # The cluster ID.
-        # 
-        # This parameter is required.
-        self.dbcluster_id = dbcluster_id
-        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of the specified cluster.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of the specified cluster.
         self.region_id = region_id
 
     def validate(self):
@@ -25,9 +21,6 @@ class DescribeUserQuotaRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
-        if self.dbcluster_id is not None:
-            result['DBClusterId'] = self.dbcluster_id
-
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
@@ -35,9 +28,6 @@ class DescribeUserQuotaRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
-        if m.get('DBClusterId') is not None:
-            self.dbcluster_id = m.get('DBClusterId')
-
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
 

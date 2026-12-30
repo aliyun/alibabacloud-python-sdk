@@ -19,19 +19,19 @@ class AddKnowledgeFileRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The file location. Only OSS paths are supported.
+        # The file location. Currently, only OSS paths are supported.
         # 
         # This parameter is required.
         self.file_location = file_location
         # The file type.
         self.file_type = file_type
-        # Specifies whether the object is a directory.
+        # Specifies whether it is a directory.
         self.is_dir = is_dir
         # The credibility or weight of the file.
         self.priority = priority
         # The tags of the file, in JSON format.
         self.tags = tags
-        # The user who uploads the file to the knowledge base.
+        # The user who uploaded the knowledge base.
         self.upload_user = upload_user
 
     def validate(self):

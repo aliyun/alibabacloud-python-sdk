@@ -18,13 +18,13 @@ class CreateApsCopyWorkloadResponseBody(DaraModel):
     ):
         # The API status code or POP error code.
         self.code = code
-        # The deleted application information.
+        # The information about the deleted application.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
         # The additional information about the call result. Valid values:
-        # - If the request is normal, Success is returned.
-        # - If the request is abnormal, a specific error code is returned.
+        # - Success: The request is normal.
+        # - Specific error code: The request is abnormal.
         self.message = message
         # The request ID.
         self.request_id = request_id

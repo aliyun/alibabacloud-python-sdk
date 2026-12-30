@@ -17,55 +17,55 @@ class DescribeSqlPatternCompareReportRequest(DaraModel):
         region_id: str = None,
         report_id: int = None,
     ):
-        # The average change rate filter range for CHANGED reports. The format is `left~right`, where values are expressed as percentages and the interval is left-exclusive and right-inclusive. Examples:
+        # The filtering interval of the average change rate for CHANGED reports. The format is `left~right`. The unit is percentage. The interval is left-open and right-closed. Examples:
         # 
-        # - `100~500`: greater than 100% and less than or equal to 500%.
-        # - `100~`: greater than 100% with no upper limit.
+        # - `100~500`: Greater than 100% and less than or equal to 500%.
+        # - `100~`: Greater than 100%, with no upper limit.
         # 
-        # > - The left boundary is required and must be no less than 0. The right boundary must be no less than the left boundary.
+        # > - The left boundary is required and cannot be less than 0. The right boundary cannot be less than the left boundary.
         # > - This parameter is ignored for NEW reports.
-        # > - When the time window 1 metric value is 0 and the time window 2 value is greater than 0, the Pattern is classified as zero-baseline growth and is categorized as `SEVERE` (significant change). To exclude such Patterns, set an upper limit for the change rate.
+        # > - If the metric value at Time 1 is 0 and the metric value at Time 2 is greater than 0, the pattern is considered a zero-baseline growth and is classified as `SEVERE` (severe change). To exclude such patterns, set an upper limit for the change rate.
         self.change_rate = change_rate
         # The ID of the AnalyticDB for MySQL instance.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # Specifies whether to return the parameterized SQL Pattern text. Valid values:
+        # Specifies whether to return the parameterized SQL pattern text. Valid values:
         # 
-        # - `true`: Returns the Pattern text.
-        # - `false`: Does not return the Pattern text, which reduces the response size.
+        # - `true`: Returns the pattern text.
+        # - `false`: Does not return the pattern text, which reduces the response size.
         # 
         # Default value: `true`.
         self.include_pattern = include_pattern
-        # The analysis metric. Valid values:
+        # The analysis dimension. Valid values:
         # 
-        # - `QUERY_COUNT`: the number of query executions.
-        # - `CPU_COST`: the CPU consumption.
-        # - `SHUFFLE_SIZE`: the amount of shuffle data.
-        # - `PEAK_MEMORY`: the peak memory consumption.
-        # - `SCAN_SIZE`: the amount of scanned data.
+        # - `QUERY_COUNT`: The number of query executions.
+        # - `CPU_COST`: The CPU consumption.
+        # - `SHUFFLE_SIZE`: The shuffle data volume.
+        # - `PEAK_MEMORY`: The peak memory consumption.
+        # - `SCAN_SIZE`: The scanned data volume.
         # 
         # This parameter is required.
         self.metric_type = metric_type
         # Sorts the query results by a specified field. The value is a JSON array string, such as `[{"Field":"Time2SumValue","Type":"Desc"}]`. The array can contain only one object. Parameters:
         # 
-        # - `Field`: the sort field. This parameter is case-sensitive. Valid values:
-        #     - NEW report: `Time2SumValue`, `Time2AvgValue`, `Time2MaxValue`.
-        #     - CHANGED report: `AvgChangeRatePercent`, `AvgTime1Value`, `AvgTime2Value`, `SumChangeRatePercent`, `SumTime1Value`, `SumTime2Value`, `MaxChangeRatePercent`, `MaxTime1Value`, `MaxTime2Value`.
-        #     - All report types and analysis metrics: `AvgRt`, `MaxRt`.
+        # - `Field`: The sort field. Case-sensitive. Valid values:
+        #     - NEW reports: `Time2SumValue`, `Time2AvgValue`, and `Time2MaxValue`.
+        #     - CHANGED reports: `AvgChangeRatePercent`, `AvgTime1Value`, `AvgTime2Value`, `SumChangeRatePercent`, `SumTime1Value`, `SumTime2Value`, `MaxChangeRatePercent`, `MaxTime1Value`, and `MaxTime2Value`.
+        #     - All report types and analysis dimensions: `AvgRt` and `MaxRt`.
         #     - `QUERY_COUNT`: `TotalQueryTime`.
-        #     - `CPU_COST`: `QueryCount`, `AvgPlanningTime`, `MaxPlanningTime`, `AvgExecutionTime`, `MaxExecutionTime`.
-        #     - `SHUFFLE_SIZE`, `PEAK_MEMORY`: `QueryCount`.
-        #     - `SCAN_SIZE`: `QueryCount`, `TotalScanCost`.
-        # - `Type`: the sort order. This parameter is case-insensitive. Valid values:
-        #     - `Asc`: ascending order.
-        #     - `Desc`: descending order.
+        #     - `CPU_COST`: `QueryCount`, `AvgPlanningTime`, `MaxPlanningTime`, `AvgExecutionTime`, and `MaxExecutionTime`.
+        #     - `SHUFFLE_SIZE` and `PEAK_MEMORY`: `QueryCount`.
+        #     - `SCAN_SIZE`: `QueryCount` and `TotalScanCost`.
+        # - `Type`: The sort order. Case-insensitive. Valid values:
+        #     - `Asc`: Ascending order.
+        #     - `Desc`: Descending order.
         # 
-        # > - NEW reports are sorted by `Time2SumValue` in descending order by default.
-        # > - CHANGED reports are sorted by `AvgChangeRatePercent` in descending order by default.
-        # > - The value of `Field` must be applicable to the current report type and `MetricType`.
+        # > - NEW reports are sorted by the `Time2SumValue` field in descending order by default.
+        # > - CHANGED reports are sorted by the `AvgChangeRatePercent` field in descending order by default.
+        # > - The `Field` must be applicable to the current report type and `MetricType`.
         self.order = order
-        # The page number. Pages start from page 1.
+        # The page number. Pages start from 1.
         # 
         # Default value: 1.
         self.page_number = page_number
@@ -77,7 +77,7 @@ class DescribeSqlPatternCompareReportRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the SQL Pattern comparison report.
+        # The ID of the SQL pattern comparison report.
         # 
         # This parameter is required.
         self.report_id = report_id

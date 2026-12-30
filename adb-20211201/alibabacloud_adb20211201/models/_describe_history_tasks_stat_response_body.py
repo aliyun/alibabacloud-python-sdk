@@ -24,7 +24,7 @@ class DescribeHistoryTasksStatResponseBody(DaraModel):
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The list of tasks.
+        # The list of task information.
         self.items = items
         # The additional information about the call result. Valid values:
         # 
@@ -34,8 +34,8 @@ class DescribeHistoryTasksStatResponseBody(DaraModel):
         # The request ID.
         self.request_id = request_id
         # Indicates whether the call was successful. Valid values:
-        # - **true**: The call was successful.
-        # - **false**: The call failed.
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):
@@ -121,7 +121,7 @@ class DescribeHistoryTasksStatResponseBodyItems(DaraModel):
         # 
         # - **Failed**: Failed.
         # 
-        # - **Cancelling**: Cancelling.
+        # - **Cancelling**: Canceling.
         # 
         # - **Canceled**: Canceled.
         # 
@@ -178,12 +178,12 @@ class DescribeHistoryTasksStatResponseBodyAccessDeniedDetail(DaraModel):
         # The encoded diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
         # The type of the access policy denial. Valid values:
-        # - **ImplicitDeny**: The resource owner has not configured a relevant access policy for the current user, and unauthorized operations are denied by default.
+        # - **ImplicitDeny**: The resource owner has not configured a relevant access policy for the current user. Unauthorized operations are denied by default.
         # - **ExplicitDeny**: The RAM policy configured by the resource owner explicitly denies the current user access to the corresponding resource.
         self.no_permission_type = no_permission_type
         # The type of the policy that caused the permission denial. Valid values:
         # - **ControlPolicy**: Control policy.
-        # - **SessionPolicy**: An additional permission policy added to the temporary token.
+        # - **SessionPolicy**: An additional permission policy attached to the temporary token.
         # - **AssumeRolePolicy**: The trust policy of the RAM role.
         # - **AccountLevelIdentityBasedPolicy**: The identity-access policy at the account level, including custom policies and system policies.
         # - **ResourceGroupLevelIdentityBasedPolicy**: The identity-access policy at the resource group level, including custom policies and system policies.

@@ -21,7 +21,7 @@ class CreateApsDatasoureResponseBody(DaraModel):
         self.dbcluster_id = dbcluster_id
         # The detailed usage of cluster resources.
         self.data = data
-        # The HTTP status code returned by the request. A value of 200 indicates that the request was successful.
+        # The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.
         self.http_status_code = http_status_code
         # The additional information about the call result. Valid values:
         # - If the request is normal, **Success** is returned. 

@@ -15,7 +15,7 @@ class DeleteSemanticViewRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The name of the schema.
+        # The schema name.
         # 
         # This parameter is required.
         self.schema_name = schema_name

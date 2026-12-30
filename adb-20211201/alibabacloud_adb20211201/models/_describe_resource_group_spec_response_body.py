@@ -13,9 +13,9 @@ class DescribeResourceGroupSpecResponseBody(DaraModel):
         request_id: str = None,
         specs: List[main_models.DescribeResourceGroupSpecResponseBodySpecs] = None,
     ):
-        # The request ID.
+        # requestId
         self.request_id = request_id
-        # The queried specifications.
+        # The list of specifications.
         self.specs = specs
 
     def validate(self):
@@ -60,9 +60,9 @@ class DescribeResourceGroupSpecResponseBodySpecs(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The allocation units supported by this specification.
+        # The list of allocation units supported by the specification.
         self.allocate_units = allocate_units
-        # The maximum number of resource groups that can be used with this specification.
+        # The maximum quantity that can be used for the specification.
         self.max_quantity = max_quantity
         # The name of the specification.
         self.name = name

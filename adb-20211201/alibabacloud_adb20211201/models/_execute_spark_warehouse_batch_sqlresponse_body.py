@@ -11,7 +11,7 @@ class ExecuteSparkWarehouseBatchSQLResponseBody(DaraModel):
         data: main_models.SparkBatchSQL = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id

@@ -11,7 +11,7 @@ class DeleteSparkTemplateResponseBody(DaraModel):
         data: main_models.DeleteSparkTemplateResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned result.
+        # The deletion result.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -49,10 +49,9 @@ class DeleteSparkTemplateResponseBodyData(DaraModel):
         self,
         succeeded: bool = None,
     ):
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **True**
-        # *   **False**
+        # Indicates whether the deletion is successful. Valid values:
+        # - **True**: The deletion is successful.
+        # - **False**: The deletion failed.
         self.succeeded = succeeded
 
     def validate(self):

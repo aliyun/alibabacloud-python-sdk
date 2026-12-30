@@ -14,9 +14,9 @@ class DescribeComputeResourceUsageResponseBody(DaraModel):
         data: main_models.DescribeComputeResourceUsageResponseBodyData = None,
         request_id: str = None,
     ):
-        # The HTTP status code.
+        # The status code or POP error code.
         self.code = code
-        # The queried resource usage.
+        # The returned data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -65,17 +65,17 @@ class DescribeComputeResourceUsageResponseBodyData(DaraModel):
         resource_group_type: str = None,
         start_time: str = None,
     ):
-        # The AnalyticDB compute unit (ACU) usage of the cluster.
+        # The ACU resource usage of the cluster.
         self.acu_info = acu_info
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
-        # The end time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+        # The end time of the query. Format: <i>yyyy-MM-ddTHH:mmZ</i>.
         self.end_time = end_time
         # The name of the resource group.
         self.resource_group_name = resource_group_name
         # The type of the resource group.
         self.resource_group_type = resource_group_type
-        # The start time of the query. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The start time of the query. Format: yyyy-MM-ddTHH:mmZ.
         self.start_time = start_time
 
     def validate(self):
@@ -142,13 +142,12 @@ class DescribeComputeResourceUsageResponseBodyDataAcuInfo(DaraModel):
         name: str = None,
         values: List[str] = None,
     ):
-        # The resource usage metric. Valid values:
-        # 
-        # *   `TotalAcuNumber`: the total number of ACUs.
-        # *   `ReservedAcuNumber`: the number of ACUs for the reserved resources.
-        # *   `ReservedAcuUsageNumber`: the number of ACUs for the reserved resources that are used.
+        # The status of the corresponding metric value. Valid values:
+        # - `TotalAcuNumber`: The total number of ACU resources.
+        # - `ReservedAcuNumber`: The number of reserved ACU resources.
+        # - `ReservedAcuUsageNumber`: The number of used reserved ACU resources.
         self.name = name
-        # The values of the metric at specific points in time.
+        # The list of values for the corresponding metric at each time point.
         self.values = values
 
     def validate(self):

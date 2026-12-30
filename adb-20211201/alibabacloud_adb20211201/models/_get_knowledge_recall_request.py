@@ -7,6 +7,7 @@ from darabonba.model import DaraModel
 class GetKnowledgeRecallRequest(DaraModel):
     def __init__(
         self,
+        config: str = None,
         dbcluster_id: str = None,
         images: str = None,
         path: str = None,
@@ -16,11 +17,13 @@ class GetKnowledgeRecallRequest(DaraModel):
         topk: int = None,
         user: str = None,
     ):
+        # The query configuration for retrieval. Use the k1=v1;k2=v2 format and separate configuration items with semicolons.
+        self.config = config
         # The ID of the AnalyticDB for MySQL cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The array of images to search for image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image and the mime_type key to the image format. For more information, see the examples.
+        # The array of images to search for during image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image result and the mime_type key to the image format. For more information, see the examples.
         self.images = images
         # The file path prefix. Only files that match the path prefix are retrieved.
         self.path = path
@@ -45,6 +48,9 @@ class GetKnowledgeRecallRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.config is not None:
+            result['Config'] = self.config
+
         if self.dbcluster_id is not None:
             result['DBClusterId'] = self.dbcluster_id
 
@@ -73,6 +79,9 @@ class GetKnowledgeRecallRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('Config') is not None:
+            self.config = m.get('Config')
+
         if m.get('DBClusterId') is not None:
             self.dbcluster_id = m.get('DBClusterId')
 

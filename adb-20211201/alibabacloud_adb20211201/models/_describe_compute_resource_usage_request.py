@@ -13,12 +13,11 @@ class DescribeComputeResourceUsageRequest(DaraModel):
         start_time: str = None,
     ):
         # The cluster ID.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The end of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time must be in UTC.
+        # The end time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -26,7 +25,7 @@ class DescribeComputeResourceUsageRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_group_name = resource_group_name
-        # The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The start time of the query. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         # 
         # This parameter is required.
         self.start_time = start_time

@@ -13,7 +13,7 @@ class ListSemanticViewNamesResponseBody(DaraModel):
         data: List[main_models.ListSemanticViewNamesResponseBodyData] = None,
         request_id: str = None,
     ):
-        # The returned result data.
+        # The returned data.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -59,11 +59,11 @@ class ListSemanticViewNamesResponseBodyData(DaraModel):
         view_name: str = None,
         view_schema: str = None,
     ):
-        # The annotation of the semantic view.
+        # The comment of the semantic view.
         self.comment = comment
         # The name of the semantic view.
         self.view_name = view_name
-        # The schema in which the semantic view resides.
+        # The schema where the semantic view is located.
         self.view_schema = view_schema
 
     def validate(self):

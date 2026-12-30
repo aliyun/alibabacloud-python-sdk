@@ -20,7 +20,7 @@ class CreateApsWebhookRequest(DaraModel):
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
         # The node type. Valid values:
-        # - ResultExport: SLS or OSS export task.
+        # - ResultExport: SLS/OSS export task.
         # 
         # This parameter is required.
         self.job_type = job_type

@@ -62,13 +62,13 @@ class ListKnowledgeFilesResponseBodyData(DaraModel):
         self.message = message
         # The current page number.
         self.page = page
-        # The number of entries per page.
+        # The number of records per page.
         self.page_size = page_size
         # Indicates whether the request is successful. Valid values:
-        # - **true**: The request is successful.
-        # - **false**: The request fails.
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
-        # The total number of entries.
+        # The total number of records.
         self.total = total
 
     def validate(self):
@@ -144,7 +144,7 @@ class ListKnowledgeFilesResponseBodyDataFiles(DaraModel):
         process_status: str = None,
         updated_at: str = None,
     ):
-        # The time when the file was added to the knowledge base. The time is in the yyyy-MM-dd HH:mm:ss format.
+        # The time when the file was added to the knowledge base. The format is yyyy-MM-dd HH:mm:ss.
         self.created_at = created_at
         # The ID of the file.
         self.file_id = file_id
@@ -152,7 +152,7 @@ class ListKnowledgeFilesResponseBodyDataFiles(DaraModel):
         self.file_size_bytes = file_size_bytes
         # The OSS URL of the file.
         self.file_url = file_url
-        # The format of the file.
+        # The format.
         self.format = format
         # Indicates whether the file is a directory.
         self.is_directory = is_directory
@@ -164,11 +164,11 @@ class ListKnowledgeFilesResponseBodyDataFiles(DaraModel):
         self.process_message = process_message
         # The status of the file in the knowledge base. Valid values:
         # 
-        # - Processing: The file is being processed.
+        # - Processing: In progress.
         # 
-        # - Finished: The file has been processed.
+        # - Finished: Completed.
         self.process_status = process_status
-        # The time when the file was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+        # The update time. The format is yyyy-MM-dd HH:mm:ss.
         self.updated_at = updated_at
 
     def validate(self):

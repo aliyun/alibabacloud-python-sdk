@@ -10,13 +10,12 @@ class DeleteApsJobRequest(DaraModel):
         aps_job_id: str = None,
         region_id: str = None,
     ):
-        # The job ID.
+        # The task ID.
         # 
         # This parameter is required.
         self.aps_job_id = aps_job_id
         # The region ID.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id

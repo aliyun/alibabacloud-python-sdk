@@ -15,9 +15,9 @@ class DescribeApsMigrationWorkloadsRequest(DaraModel):
         start_time: str = None,
         workload_name: str = None,
     ):
-        # The instance ID. This parameter is required. You can call the DescribeDBClusters operation to query the instance ID in the destination region.
+        # The instance ID. This parameter is required. You can call the DescribeDBClusters operation to query the cluster ID in the target region.
         self.dbcluster_id = dbcluster_id
-        # The end time of the query. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The end time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.end_time = end_time
         # The OSS address.
         self.oss_location = oss_location
@@ -29,7 +29,7 @@ class DescribeApsMigrationWorkloadsRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The start time of the query. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The start time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.start_time = start_time
         # The name of the workload.
         self.workload_name = workload_name

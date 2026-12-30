@@ -44,7 +44,7 @@ class CreateApsSlsADBJobShrinkRequest(DaraModel):
         self.across_role = across_role
         # The cross-account UID.
         self.across_uid = across_uid
-        # The advanced configuration.
+        # The advanced configurations.
         self.advanced_config = advanced_config
         # The column information.
         # 
@@ -66,11 +66,11 @@ class CreateApsSlsADBJobShrinkRequest(DaraModel):
         self.dirty_data_handle_mode = dirty_data_handle_mode
         # The dirty data processing mode.
         self.dirty_data_process_pattern = dirty_data_process_pattern
-        # Specifies whether exactly-once semantics is enabled.
+        # Specifies whether exactly-once consistency is enabled.
         self.exactly_once = exactly_once
         # The full ACUs.
         self.full_compute_unit = full_compute_unit
-        # The Hudi advanced configuration.
+        # The Hudi advanced configurations.
         self.hudi_advanced_config = hudi_advanced_config
         # The incremental ACUs.
         self.incremental_compute_unit = incremental_compute_unit
@@ -78,7 +78,7 @@ class CreateApsSlsADBJobShrinkRequest(DaraModel):
         self.lakehouse_id = lakehouse_id
         # The maximum number of offsets per trigger.
         self.max_offsets_per_trigger = max_offsets_per_trigger
-        # The OSS location.
+        # The OSS endpoint.
         self.oss_location = oss_location
         # The output format.
         self.output_format = output_format
@@ -104,13 +104,13 @@ class CreateApsSlsADBJobShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.starting_offsets = starting_offsets
-        # The SLS store.
+        # The SLS Logstore name.
         self.store = store
         # The table name.
         # 
         # This parameter is required.
         self.table_name = table_name
-        # The destination generation rule.
+        # **[Deprecated]** The destination generation rule. The backend no longer uses this parameter. The system processes it based on default rules. You do not need to pass this parameter.
         self.target_generate_rule = target_generate_rule
         # The destination type.
         self.target_type = target_type

@@ -13,7 +13,7 @@ class SearchSemanticViewsResponseBody(DaraModel):
         data: List[main_models.SemanticViewModel] = None,
         request_id: str = None,
     ):
-        # The response data body.
+        # The response body.
         self.data = data
         # Id of the request
         self.request_id = request_id

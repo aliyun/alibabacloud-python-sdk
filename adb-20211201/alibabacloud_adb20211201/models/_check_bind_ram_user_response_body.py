@@ -10,9 +10,9 @@ class CheckBindRamUserResponseBody(DaraModel):
         request_id: str = None,
         result: bool = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The result returned by the node. Valid values:
+        # The node return result. Valid values:
         # - **true**: The current Resource Access Management (RAM) user is attached to a database account.
         # - **false**: The current Resource Access Management (RAM) user is not attached to a database account.
         self.result = result

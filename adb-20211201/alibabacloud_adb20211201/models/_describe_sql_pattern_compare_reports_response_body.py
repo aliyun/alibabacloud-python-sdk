@@ -18,19 +18,19 @@ class DescribeSqlPatternCompareReportsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of reports on the current page. An empty array is returned if no reports match the conditions.
+        # The list of reports on the current page. If no reports meet the query conditions, an empty array is returned.
         self.items = items
-        # The number of rows per page used in this query.
+        # The number of entries per page used for the current query.
         self.max_results = max_results
-        # The token for the next page. An empty value indicates that no more pages are available.
+        # The token for the next page. An empty value indicates that no more pages exist.
         self.next_token = next_token
-        # The page number used in this query. Pages start from 1.
+        # The page number used for the current query. Pages start from 1.
         self.page_number = page_number
-        # The number of rows per page used in this query.
+        # The number of entries per page used for the current query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of reports that match the conditions.
+        # The total number of reports that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -113,41 +113,41 @@ class DescribeSqlPatternCompareReportsResponseBodyItems(DaraModel):
         start_time: str = None,
         status: str = None,
     ):
-        # Indicates whether the report can be canceled. The value is true when the report is in the PENDING or RUNNING state.
+        # Indicates whether the report can be canceled. The value is true when the status is PENDING or RUNNING.
         self.cancel_available = cancel_available
-        # The end time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+        # The end time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
         self.compare_end_time = compare_end_time
-        # The start time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+        # The start time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
         self.compare_start_time = compare_start_time
-        # The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+        # The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
         self.created_at = created_at
-        # Indicates whether report details can be queried. The value is true when the report is in the SUCCESS state.
+        # Indicates whether details can be queried. The value is true when the status is SUCCESS.
         self.detail_enabled = detail_enabled
-        # The end time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+        # The end time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
         self.end_time = end_time
-        # The ID of the SQL Pattern comparison report.
+        # The ID of the SQL pattern comparison report.
         self.report_id = report_id
         # The report type. Valid values:
         # 
-        # - `NEW`: new patterns.
-        # - `CHANGED`: patterns with increased metrics.
+        # - NEW: new pattern.
+        # - CHANGED: pattern with metric growth.
         self.report_type = report_type
         # The name of the report type.
         self.report_type_name = report_type_name
-        # The sequence number in the current sorted result. The value starts from 1.
+        # The sequence number in the current sorted result. Sequence numbers start from 1.
         self.row_number = row_number
-        # The start time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+        # The start time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
         self.start_time = start_time
         # The report status. Valid values:
         # 
-        # - `PENDING`: waiting to be generated.
-        # - `RUNNING`: being generated.
-        # - `SUCCESS`: generated.
-        # - `FAILED`: failed to be generated.
-        # - `CANCELED`: canceled.
-        # - `EXPIRED`: expired.
+        # - PENDING: waiting to be generated.
+        # - RUNNING: being generated.
+        # - SUCCESS: generated.
+        # - FAILED: generation failed.
+        # - CANCELED: canceled.
+        # - EXPIRED: expired.
         # 
-        # > The current list returns only reports in the `PENDING`, `RUNNING`, or `SUCCESS` state.
+        # > The current list returns only reports in the PENDING, RUNNING, or SUCCESS state.
         self.status = status
 
     def validate(self):

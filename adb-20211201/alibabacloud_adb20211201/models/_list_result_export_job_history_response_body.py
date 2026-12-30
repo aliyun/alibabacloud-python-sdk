@@ -22,15 +22,15 @@ class ListResultExportJobHistoryResponseBody(DaraModel):
     ):
         # The operation status code or POP error code.
         self.code = code
-        # The HTTP status code returned. A status code of 200 indicates that the request was successful.
+        # The HTTP status code. A status code of 200 indicates that the request was successful.
         self.http_status_code = http_status_code
         # The list details.
         self.items = items
         # The additional information about the call result. Valid values:
         # - **Ok**: The request is normal.                                
-        # - Specific error code: An exception occurred.
+        # - Specific error code: The request is abnormal.
         self.message = message
-        # The page number, which is the same as the value passed in the request.
+        # The page number, which is the same as the value of the request parameter.
         self.page_number = page_number
         # The number of entries on the current page.
         self.page_size = page_size
@@ -143,9 +143,9 @@ class ListResultExportJobHistoryResponseBodyItems(DaraModel):
         status: str = None,
         time_cost: int = None,
     ):
-        # The ID of the Resource Access Management (RAM) user.
+        # The ID of the Resource Access Management (RAM) users.
         self.ali_uid = ali_uid
-        # The time when the result set export task was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.
+        # The time when the result set export node was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.
         self.create_time = create_time
         # The ID of the AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
         self.dbcluster_id = dbcluster_id
@@ -156,43 +156,43 @@ class ListResultExportJobHistoryResponseBodyItems(DaraModel):
         self.end_time = end_time
         # The engine used to execute the task. Only XIHE is supported.
         self.engine = engine
-        # The unique identifier of the result set export task.
+        # The unique identifier of the result set export node.
         self.export_job_id = export_job_id
-        # The complete address of the result set.
+        # The full path of the result set.
         self.export_path = export_path
-        # The number of exported rows. This parameter is returned only when the operation call is successful.
+        # The number of exported rows. This parameter is returned only when the operation is successful.
         self.export_rows = export_rows
         # The export type.
         self.export_type = export_type
-        # Indicates whether the task has expired. Valid values:
+        # Indicates whether the job has expired. Valid values:
         # 
-        # - **false**: The task has not expired.
-        # - **true**: The task has expired.
+        # - **false**: The job has not expired.
+        # - **true**: The job has expired.
         self.is_expired = is_expired
-        # The error message of the SQL execution for the result set export. This message is returned only when the task fails.
+        # The error message of the SQL execution for the result set export. This parameter is returned only when the task fails.
         self.message = message
-        # The SQL query ID returned for diagnostics.
+        # The ID of the SQL query, which is returned for diagnostics.
         # > You can call the [DescribeDiagnosisSQLInfo](https://help.aliyun.com/document_detail/612495.html) operation to diagnose the query.
         self.process_id = process_id
-        # The export progress. Unit: percentage (%). Valid values: 0 to 100.
+        # The export progress. Unit: %. Valid values: 0 to 100.
         self.progress = progress
         # The resource group in which the task is executed.
         self.resource_group = resource_group
         # The name of the database.
         self.schema = schema
-        # The details of the SQL statement used in the result set export task.
+        # The details of the SQL statement used in the result set export node.
         self.sql = sql
         # The start time of the task. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.start_time = start_time
-        # The execution status of the export task. Valid values:
-        # 1. **SUBMITTED**: The task is submitted.
-        # 2. **RUNNING**: The task is running.
-        # 3. **SUCCEEDED**: The task succeeded.
-        # 4. **FAILED**: The task failed.
+        # The execution status of the export job. Valid values:
+        # 1. **SUBMITTED**: Export task is submitted.
+        # 2. **RUNNING**: Export task is running.
+        # 3. **SUCCEEDED**: Export task succeeded.
+        # 4. **FAILED**: Export task failed.
         self.status = status
-        # The time consumed for data export, in milliseconds.
+        # The duration of the data export, in milliseconds.
         # 
-        # > The time is calculated from the start of the data export task to the end of the export.
+        # > The duration is calculated from the start of the data export node to the end of the export.
         self.time_cost = time_cost
 
     def validate(self):

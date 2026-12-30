@@ -25,7 +25,7 @@ class DeleteMaterializedViewRecommendRequest(DaraModel):
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The name of the recommendation task.
+        # The name of the materialized view recommendation task.
         # 
         # This parameter is required.
         self.task_name = task_name

@@ -77,17 +77,17 @@ class CancelSparkReplStatementResponseBodyData(DaraModel):
         self.code_type = code_type
         # The column names of the table when the output is a table.
         self.columns = columns
-        # The end time of the execution, in milliseconds.
+        # The end time of the execution. The value is a timestamp in milliseconds.
         self.end_time = end_time
         # The error message.
         self.error = error
         # The code execution result. The value is a JSON-formatted string that complies with the Apache Livy output standard.
         self.output = output
         # The serialization format of the execution result. The structure is a JSON object. Valid values:
-        # - TEXT: The output is text content that complies with the Apache Livy standard.
-        # - TABLE: The output is table content that complies with the Apache Livy standard.
+        # - TEXT: The output is text content based on the Apache Livy standard.
+        # - TABLE: The output is table content based on the Apache Livy standard.
         self.output_type = output_type
-        # The start time of the execution, in milliseconds.
+        # The start time of the execution. The value is a timestamp in milliseconds.
         self.start_time = start_time
         # The unique ID of the code block in the Spark job.
         self.statement_id = statement_id

@@ -65,7 +65,7 @@ class AddKnowledgeUploadUserResponseBodyData(DaraModel):
         # - **true**: The request is successful.
         # - **false**: The request fails.
         self.success = success
-        # The number of successfully added users.
+        # The number of users that are successfully added.
         self.written = written
 
     def validate(self):
@@ -126,7 +126,7 @@ class AddKnowledgeUploadUserResponseBodyDataSkipped(DaraModel):
         reason: str = None,
         user: str = None,
     ):
-        # The reason for skipping.
+        # The reason why the user is skipped.
         self.reason = reason
         # The username of the authorized user.
         self.user = user

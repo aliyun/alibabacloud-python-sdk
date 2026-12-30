@@ -42,9 +42,9 @@ class CreateDBResourceGroupShrinkRequest(DaraModel):
         # - MultiCluster
         # - AI
         self.classification = classification
-        # The reserved parameter. This parameter is not applicable.
+        # The reserved parameter.
         self.cluster_mode = cluster_mode
-        # The reserved parameter. This parameter is not applicable.
+        # The reserved parameter.
         self.cluster_size_resource = cluster_size_resource
         # The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
         # 
@@ -77,7 +77,7 @@ class CreateDBResourceGroupShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.group_type = group_type
-        # The reserved parameter. This parameter is not applicable.
+        # The reserved parameter.
         self.max_cluster_count = max_cluster_count
         # The maximum reserved computing resources, in ACUs.
         # - If the resource group type is Interactive, the maximum reserved computing resources are the currently unallocated resources of the cluster, and the step size is 16 ACUs.
@@ -85,7 +85,7 @@ class CreateDBResourceGroupShrinkRequest(DaraModel):
         self.max_compute_resource = max_compute_resource
         # The maximum number of GPUs.
         self.max_gpu_quantity = max_gpu_quantity
-        # The reserved parameter. This parameter is not applicable.
+        # The reserved parameter.
         self.min_cluster_count = min_cluster_count
         # The minimum reserved computing resources, in ACUs.
         # - If the resource group type is Interactive, the minimum reserved computing resources are 16 ACUs.
@@ -100,16 +100,16 @@ class CreateDBResourceGroupShrinkRequest(DaraModel):
         # 
         # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/612393.html) operation to query the region ID of an AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
         self.region_id = region_id
-        # The job routing rules.
+        # The job delivery rules.
         self.rules_shrink = rules_shrink
-        # The scale-out policy for the resource group. Valid values:
-        # - AutoScaling: enables the AutoScaling policy for auto scaling.
-        # - Disable: disables auto scaling.
-        # - MultiCluster: enables the MultiCluster policy for auto scaling.
+        # The scale-out policy of the resource group. Valid values:
+        # - AutoScaling: enables the AutoScaling auto-elastic policy.
+        # - Disable: disables auto-elasticity.
+        # - MultiCluster: enables the MultiCluster auto-elastic policy.
         self.scale_policy = scale_policy
         # The specification name.
         self.spec_name = spec_name
-        # The name of the target resource group.
+        # The name of the destination resource group.
         self.target_resource_group_name = target_resource_group_name
 
     def validate(self):

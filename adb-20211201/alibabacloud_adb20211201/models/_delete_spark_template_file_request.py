@@ -10,13 +10,13 @@ class DeleteSparkTemplateFileRequest(DaraModel):
         dbcluster_id: str = None,
         id: int = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Lakehouse Edition cluster.
+        # <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
+        # <props="intl">The ID of the Data Lakehouse Edition cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The ID of the template file to be deleted.
-        # 
-        # >  You can call the [GetSparkTemplateFullTree](https://help.aliyun.com/document_detail/456205.html) operation to query all template file IDs.
+        # The ID of the template file to delete.
+        # > Call the [GetSparkTemplateFullTree](https://help.aliyun.com/document_detail/456205.html) operation to query the IDs of all existing template files.
         # 
         # This parameter is required.
         self.id = id

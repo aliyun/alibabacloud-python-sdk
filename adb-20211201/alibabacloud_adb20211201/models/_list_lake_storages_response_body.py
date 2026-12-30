@@ -20,29 +20,28 @@ class ListLakeStoragesResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The HTTP status code or the error code.
+        # The API status code or POP error code.
         self.code = code
-        # The response code. The status code 200 indicates that the request was successful.
+        # The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.
         self.http_status_code = http_status_code
-        # The queried lake storages.
+        # The array of returned example directories.
         self.items = items
-        # The returned message. Valid values:
-        # 
-        # *   If the request was successful, a success message is returned.****
-        # *   If the request failed, an error message is returned.
+        # The additional information about the call result. Valid values:
+        # - **Ok**: The request was successful.                                
+        # - Specific error code: An exception occurred during the request.
         self.message = message
-        # The token that is used for paging when the number of results is greater than the value of MaxResults.
+        # The pagination token used when the total number of results exceeds MaxResults.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the dry run succeeds. Valid values:
+        # The precheck result. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **success**: The check passed.
+        # - **false**: The check failed.
         self.success = success
-        # The total number of entries returned.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -139,33 +138,33 @@ class ListLakeStoragesResponseBodyItems(DaraModel):
         total_storage: str = None,
         update_time: str = None,
     ):
-        # The time when the lake storage was created.
+        # The creation time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).
         self.create_time = create_time
         # The creator UID.
         self.creator_uid = creator_uid
-        # The ID of the AnalyticDB for MySQL cluster.
+        # The ADB instance ID.
         self.dbcluster_id = dbcluster_id
-        # The description of the lake storage.
+        # The lake storage description.
         self.description = description
-        # The size of data files.
+        # The size of the data file.
         self.file_size = file_size
         # The unique identifier of the lake storage.
         self.lake_storage_id = lake_storage_id
         # The operator UID.
         self.operator_uid = operator_uid
-        # The queried lake storage.
+        # The owner UID.
         self.owner_uid = owner_uid
-        # The permissions on the lake storage.
+        # The lake storage permissions.
         self.permissions = permissions
         # The region ID.
         self.region_id = region_id
-        # The number of tables.
+        # The number of databases and tables.
         self.table_count = table_count
-        # The total number of entries returned.
+        # The total number of data rows.
         self.total_rows = total_rows
-        # The total storage size.
+        # The total storage capacity.
         self.total_storage = total_storage
-        # The time when the lake storage was last updated.
+        # The update time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).
         self.update_time = update_time
 
     def validate(self):
@@ -282,13 +281,13 @@ class ListLakeStoragesResponseBodyItemsPermissions(DaraModel):
         type: str = None,
         write: bool = None,
     ):
-        # The database account ID.
+        # The account ID.
         self.account = account
-        # The read permissions.
+        # The read permission.
         self.read = read
-        # The type of the database account.
+        # The account type.
         self.type = type
-        # The write permissions.
+        # The write permission.
         self.write = write
 
     def validate(self):

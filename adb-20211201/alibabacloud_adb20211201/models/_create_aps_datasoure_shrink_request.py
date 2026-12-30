@@ -45,7 +45,7 @@ class CreateApsDatasoureShrinkRequest(DaraModel):
         self.mode = mode
         # The PolarDB for MySQL data source information.
         self.polar_dbmysql_info_shrink = polar_dbmysql_info_shrink
-        # The PolarDB-X data source information.
+        # **[Deprecated]** The PolarDB-X data source information. This parameter is not required.
         self.polar_dbxinfo_shrink = polar_dbxinfo_shrink
         # The ApsaraDB RDS for MySQL data source information.
         self.rds_mysql_info_shrink = rds_mysql_info_shrink

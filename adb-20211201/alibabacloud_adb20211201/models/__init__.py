@@ -63,6 +63,9 @@ from ._bind_account_response import BindAccountResponse
 from ._bind_dbresource_group_with_user_request import BindDBResourceGroupWithUserRequest
 from ._bind_dbresource_group_with_user_response_body import BindDBResourceGroupWithUserResponseBody
 from ._bind_dbresource_group_with_user_response import BindDBResourceGroupWithUserResponse
+from ._cancel_operator_task_request import CancelOperatorTaskRequest
+from ._cancel_operator_task_response_body import CancelOperatorTaskResponseBody
+from ._cancel_operator_task_response import CancelOperatorTaskResponse
 from ._cancel_spark_repl_statement_request import CancelSparkReplStatementRequest
 from ._cancel_spark_repl_statement_response_body import CancelSparkReplStatementResponseBody
 from ._cancel_spark_repl_statement_response import CancelSparkReplStatementResponse
@@ -556,9 +559,24 @@ from ._get_knowledge_recall_response import GetKnowledgeRecallResponse
 from ._get_lake_storage_request import GetLakeStorageRequest
 from ._get_lake_storage_response_body import GetLakeStorageResponseBody
 from ._get_lake_storage_response import GetLakeStorageResponse
+from ._get_lineage_edges_request import GetLineageEdgesRequest
+from ._get_lineage_edges_response_body import GetLineageEdgesResponseBody
+from ._get_lineage_edges_response import GetLineageEdgesResponse
+from ._get_lineage_evidence_request import GetLineageEvidenceRequest
+from ._get_lineage_evidence_response_body import GetLineageEvidenceResponseBody
+from ._get_lineage_evidence_response import GetLineageEvidenceResponse
+from ._get_lineage_logical_object_request import GetLineageLogicalObjectRequest
+from ._get_lineage_logical_object_response_body import GetLineageLogicalObjectResponseBody
+from ._get_lineage_logical_object_response import GetLineageLogicalObjectResponse
+from ._get_lineage_object_name_request import GetLineageObjectNameRequest
+from ._get_lineage_object_name_response_body import GetLineageObjectNameResponseBody
+from ._get_lineage_object_name_response import GetLineageObjectNameResponse
 from ._get_log_sync_to_slsrequest import GetLogSyncToSLSRequest
 from ._get_log_sync_to_slsresponse_body import GetLogSyncToSLSResponseBody
 from ._get_log_sync_to_slsresponse import GetLogSyncToSLSResponse
+from ._get_operator_task_request import GetOperatorTaskRequest
+from ._get_operator_task_response_body import GetOperatorTaskResponseBody
+from ._get_operator_task_response import GetOperatorTaskResponse
 from ._get_semantic_view_request import GetSemanticViewRequest
 from ._get_semantic_view_response_body import GetSemanticViewResponseBody
 from ._get_semantic_view_response import GetSemanticViewResponse
@@ -643,6 +661,9 @@ from ._kill_spark_sqlengine_response import KillSparkSQLEngineResponse
 from ._list_aps_webhook_request import ListApsWebhookRequest
 from ._list_aps_webhook_response_body import ListApsWebhookResponseBody
 from ._list_aps_webhook_response import ListApsWebhookResponse
+from ._list_edge_evidence_request import ListEdgeEvidenceRequest
+from ._list_edge_evidence_response_body import ListEdgeEvidenceResponseBody
+from ._list_edge_evidence_response import ListEdgeEvidenceResponse
 from ._list_knowledge_files_request import ListKnowledgeFilesRequest
 from ._list_knowledge_files_response_body import ListKnowledgeFilesResponseBody
 from ._list_knowledge_files_response import ListKnowledgeFilesResponse
@@ -829,6 +850,9 @@ from ._start_spark_sqlengine_response import StartSparkSQLEngineResponse
 from ._stop_formation_crawler_request import StopFormationCrawlerRequest
 from ._stop_formation_crawler_response_body import StopFormationCrawlerResponseBody
 from ._stop_formation_crawler_response import StopFormationCrawlerResponse
+from ._submit_operator_task_request import SubmitOperatorTaskRequest
+from ._submit_operator_task_response_body import SubmitOperatorTaskResponseBody
+from ._submit_operator_task_response import SubmitOperatorTaskResponse
 from ._submit_result_export_job_request import SubmitResultExportJobRequest
 from ._submit_result_export_job_response_body import SubmitResultExportJobResponseBody
 from ._submit_result_export_job_response import SubmitResultExportJobResponse
@@ -860,6 +884,9 @@ from ._update_formation_crawler_response import UpdateFormationCrawlerResponse
 from ._update_formation_crawler_schedule_state_request import UpdateFormationCrawlerScheduleStateRequest
 from ._update_formation_crawler_schedule_state_response_body import UpdateFormationCrawlerScheduleStateResponseBody
 from ._update_formation_crawler_schedule_state_response import UpdateFormationCrawlerScheduleStateResponse
+from ._update_knowledge_file_title_request import UpdateKnowledgeFileTitleRequest
+from ._update_knowledge_file_title_response_body import UpdateKnowledgeFileTitleResponseBody
+from ._update_knowledge_file_title_response import UpdateKnowledgeFileTitleResponse
 from ._update_lake_storage_request import UpdateLakeStorageRequest
 from ._update_lake_storage_shrink_request import UpdateLakeStorageShrinkRequest
 from ._update_lake_storage_response_body import UpdateLakeStorageResponseBody
@@ -883,6 +910,7 @@ from ._add_knowledge_tags_response_body import AddKnowledgeTagsResponseBodyDataS
 from ._add_knowledge_tags_response_body import AddKnowledgeTagsResponseBodyData
 from ._add_knowledge_upload_user_response_body import AddKnowledgeUploadUserResponseBodyDataSkipped
 from ._add_knowledge_upload_user_response_body import AddKnowledgeUploadUserResponseBodyData
+from ._cancel_operator_task_response_body import CancelOperatorTaskResponseBodyData
 from ._cancel_spark_repl_statement_response_body import CancelSparkReplStatementResponseBodyData
 from ._configure_result_export_request import ConfigureResultExportRequestOssInfo
 from ._configure_result_export_request import ConfigureResultExportRequestSlsInfo
@@ -1109,7 +1137,14 @@ from ._get_database_objects_response_body import GetDatabaseObjectsResponseBodyD
 from ._get_knowledge_recall_response_body import GetKnowledgeRecallResponseBodyData
 from ._get_lake_storage_response_body import GetLakeStorageResponseBodyDataPermissions
 from ._get_lake_storage_response_body import GetLakeStorageResponseBodyData
+from ._get_lineage_edges_response_body import GetLineageEdgesResponseBodyDataDownstream
+from ._get_lineage_edges_response_body import GetLineageEdgesResponseBodyDataUpstream
+from ._get_lineage_edges_response_body import GetLineageEdgesResponseBodyData
+from ._get_lineage_evidence_response_body import GetLineageEvidenceResponseBodyData
+from ._get_lineage_logical_object_response_body import GetLineageLogicalObjectResponseBodyData
+from ._get_lineage_object_name_response_body import GetLineageObjectNameResponseBodyData
 from ._get_log_sync_to_slsresponse_body import GetLogSyncToSLSResponseBodyData
+from ._get_operator_task_response_body import GetOperatorTaskResponseBodyData
 from ._get_spark_app_attempt_log_response_body import GetSparkAppAttemptLogResponseBodyData
 from ._get_spark_app_log_response_body import GetSparkAppLogResponseBodyData
 from ._get_spark_app_metrics_response_body import GetSparkAppMetricsResponseBodyDataScanMetrics
@@ -1126,6 +1161,8 @@ from ._get_table_objects_response_body import GetTableObjectsResponseBodyData
 from ._get_view_objects_response_body import GetViewObjectsResponseBodyData
 from ._kill_spark_app_response_body import KillSparkAppResponseBodyData
 from ._list_aps_webhook_response_body import ListApsWebhookResponseBodyWebhook
+from ._list_edge_evidence_response_body import ListEdgeEvidenceResponseBodyDataItems
+from ._list_edge_evidence_response_body import ListEdgeEvidenceResponseBodyData
 from ._list_knowledge_files_response_body import ListKnowledgeFilesResponseBodyDataFiles
 from ._list_knowledge_files_response_body import ListKnowledgeFilesResponseBodyData
 from ._list_knowledge_tags_response_body import ListKnowledgeTagsResponseBodyDataTags
@@ -1173,9 +1210,11 @@ from ._remove_knowledge_upload_user_response_body import RemoveKnowledgeUploadUs
 from ._set_spark_app_log_root_path_response_body import SetSparkAppLogRootPathResponseBodyData
 from ._start_spark_repl_session_response_body import StartSparkReplSessionResponseBodyData
 from ._start_spark_sqlengine_response_body import StartSparkSQLEngineResponseBodyData
+from ._submit_operator_task_response_body import SubmitOperatorTaskResponseBodyData
 from ._submit_spark_app_response_body import SubmitSparkAppResponseBodyData
 from ._trigger_knowledge_file_parse_response_body import TriggerKnowledgeFileParseResponseBodyData
 from ._update_aps_webhook_request import UpdateApsWebhookRequestWebhook
+from ._update_knowledge_file_title_response_body import UpdateKnowledgeFileTitleResponseBodyData
 from ._update_lake_storage_request import UpdateLakeStorageRequestPermissions
 from ._update_lake_storage_response_body import UpdateLakeStorageResponseBodyDataPermissions
 from ._update_lake_storage_response_body import UpdateLakeStorageResponseBodyData
@@ -1243,6 +1282,9 @@ __all__ = [
     BindDBResourceGroupWithUserRequest,
     BindDBResourceGroupWithUserResponseBody,
     BindDBResourceGroupWithUserResponse,
+    CancelOperatorTaskRequest,
+    CancelOperatorTaskResponseBody,
+    CancelOperatorTaskResponse,
     CancelSparkReplStatementRequest,
     CancelSparkReplStatementResponseBody,
     CancelSparkReplStatementResponse,
@@ -1736,9 +1778,24 @@ __all__ = [
     GetLakeStorageRequest,
     GetLakeStorageResponseBody,
     GetLakeStorageResponse,
+    GetLineageEdgesRequest,
+    GetLineageEdgesResponseBody,
+    GetLineageEdgesResponse,
+    GetLineageEvidenceRequest,
+    GetLineageEvidenceResponseBody,
+    GetLineageEvidenceResponse,
+    GetLineageLogicalObjectRequest,
+    GetLineageLogicalObjectResponseBody,
+    GetLineageLogicalObjectResponse,
+    GetLineageObjectNameRequest,
+    GetLineageObjectNameResponseBody,
+    GetLineageObjectNameResponse,
     GetLogSyncToSLSRequest,
     GetLogSyncToSLSResponseBody,
     GetLogSyncToSLSResponse,
+    GetOperatorTaskRequest,
+    GetOperatorTaskResponseBody,
+    GetOperatorTaskResponse,
     GetSemanticViewRequest,
     GetSemanticViewResponseBody,
     GetSemanticViewResponse,
@@ -1823,6 +1880,9 @@ __all__ = [
     ListApsWebhookRequest,
     ListApsWebhookResponseBody,
     ListApsWebhookResponse,
+    ListEdgeEvidenceRequest,
+    ListEdgeEvidenceResponseBody,
+    ListEdgeEvidenceResponse,
     ListKnowledgeFilesRequest,
     ListKnowledgeFilesResponseBody,
     ListKnowledgeFilesResponse,
@@ -2009,6 +2069,9 @@ __all__ = [
     StopFormationCrawlerRequest,
     StopFormationCrawlerResponseBody,
     StopFormationCrawlerResponse,
+    SubmitOperatorTaskRequest,
+    SubmitOperatorTaskResponseBody,
+    SubmitOperatorTaskResponse,
     SubmitResultExportJobRequest,
     SubmitResultExportJobResponseBody,
     SubmitResultExportJobResponse,
@@ -2040,6 +2103,9 @@ __all__ = [
     UpdateFormationCrawlerScheduleStateRequest,
     UpdateFormationCrawlerScheduleStateResponseBody,
     UpdateFormationCrawlerScheduleStateResponse,
+    UpdateKnowledgeFileTitleRequest,
+    UpdateKnowledgeFileTitleResponseBody,
+    UpdateKnowledgeFileTitleResponse,
     UpdateLakeStorageRequest,
     UpdateLakeStorageShrinkRequest,
     UpdateLakeStorageResponseBody,
@@ -2063,6 +2129,7 @@ __all__ = [
     AddKnowledgeTagsResponseBodyData,
     AddKnowledgeUploadUserResponseBodyDataSkipped,
     AddKnowledgeUploadUserResponseBodyData,
+    CancelOperatorTaskResponseBodyData,
     CancelSparkReplStatementResponseBodyData,
     ConfigureResultExportRequestOssInfo,
     ConfigureResultExportRequestSlsInfo,
@@ -2289,7 +2356,14 @@ __all__ = [
     GetKnowledgeRecallResponseBodyData,
     GetLakeStorageResponseBodyDataPermissions,
     GetLakeStorageResponseBodyData,
+    GetLineageEdgesResponseBodyDataDownstream,
+    GetLineageEdgesResponseBodyDataUpstream,
+    GetLineageEdgesResponseBodyData,
+    GetLineageEvidenceResponseBodyData,
+    GetLineageLogicalObjectResponseBodyData,
+    GetLineageObjectNameResponseBodyData,
     GetLogSyncToSLSResponseBodyData,
+    GetOperatorTaskResponseBodyData,
     GetSparkAppAttemptLogResponseBodyData,
     GetSparkAppLogResponseBodyData,
     GetSparkAppMetricsResponseBodyDataScanMetrics,
@@ -2306,6 +2380,8 @@ __all__ = [
     GetViewObjectsResponseBodyData,
     KillSparkAppResponseBodyData,
     ListApsWebhookResponseBodyWebhook,
+    ListEdgeEvidenceResponseBodyDataItems,
+    ListEdgeEvidenceResponseBodyData,
     ListKnowledgeFilesResponseBodyDataFiles,
     ListKnowledgeFilesResponseBodyData,
     ListKnowledgeTagsResponseBodyDataTags,
@@ -2353,9 +2429,11 @@ __all__ = [
     SetSparkAppLogRootPathResponseBodyData,
     StartSparkReplSessionResponseBodyData,
     StartSparkSQLEngineResponseBodyData,
+    SubmitOperatorTaskResponseBodyData,
     SubmitSparkAppResponseBodyData,
     TriggerKnowledgeFileParseResponseBodyData,
     UpdateApsWebhookRequestWebhook,
+    UpdateKnowledgeFileTitleResponseBodyData,
     UpdateLakeStorageRequestPermissions,
     UpdateLakeStorageResponseBodyDataPermissions,
     UpdateLakeStorageResponseBodyData,

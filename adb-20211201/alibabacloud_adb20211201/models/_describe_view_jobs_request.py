@@ -21,7 +21,7 @@ class DescribeViewJobsRequest(DaraModel):
         self.dbcluster_id = dbcluster_id
         # The owner.
         self.filter_owner = filter_owner
-        # The name of the view.
+        # The view name.
         self.filter_view_name = filter_view_name
         # The view type. Valid values:
         # - VIRTUAL_VIEW
@@ -31,7 +31,7 @@ class DescribeViewJobsRequest(DaraModel):
         # The sort field. Valid values for the sort order:
         # - Asc
         # - Desc
-        # Valid values for the field:
+        # Valid values for the sort field:
         # - StartTime
         # - EndTime
         # - ScheduledStartTime
@@ -42,7 +42,7 @@ class DescribeViewJobsRequest(DaraModel):
         self.page_size = page_size
         # The region ID.
         self.region_id = region_id
-        # The name of the database.
+        # The database name.
         self.schema_name = schema_name
 
     def validate(self):

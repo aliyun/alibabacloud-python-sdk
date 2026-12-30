@@ -12,7 +12,8 @@ class DescribeColumnsRequest(DaraModel):
         schema_name: str = None,
         table_name: str = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Lakehouse Edition cluster.
+        # <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
+        # <props="intl">The ID of the Data Lakehouse Edition cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
@@ -22,7 +23,7 @@ class DescribeColumnsRequest(DaraModel):
         self.region_id = region_id
         # The name of the database.
         self.schema_name = schema_name
-        # The name of the table.
+        # The name of the table to query.
         self.table_name = table_name
 
     def validate(self):

@@ -18,9 +18,9 @@ class RemoveKnowledgeTagsRequest(DaraModel):
         self.dbcluster_id = dbcluster_id
         # The file ID.
         self.file_id = file_id
-        # The knowledge base document location.
+        # The location of the knowledge base document.
         self.file_location = file_location
-        # The JSON string of the tag array to be deleted.
+        # The JSON string of the array of tags to delete.
         self.tags = tags
 
     def validate(self):

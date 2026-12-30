@@ -16,7 +16,7 @@ class DescribeElasticPlansResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The queried scaling plans.
+        # The list of elastic plans.
         self.elastic_plans = elastic_plans
         # The page number.
         self.page_number = page_number
@@ -24,7 +24,7 @@ class DescribeElasticPlansResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of elastic plans.
         self.total_count = total_count
 
     def validate(self):
@@ -90,32 +90,27 @@ class DescribeElasticPlansResponseBodyElasticPlans(DaraModel):
         target_size: str = None,
         type: str = None,
     ):
-        # Indicates whether **Proportional Default Scaling for EIUs** is enabled. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Specifies whether to **enable default proportional elastic scaling for the storage acceleration service (EIU)**. Valid values:
+        # - **true**: Enabled.
+        # - **false**: Not enabled.
         self.auto_scale = auto_scale
-        # The name of the scaling plan.
+        # The name of the elastic plan.
         self.elastic_plan_name = elastic_plan_name
-        # Indicates whether the scaling plan is immediately enabled after the plan is created. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Specifies whether to immediately enable the elastic plan after it is created. Valid values:
+        # - **true**: Immediately enabled.
+        # - **false**: Not enabled.
         self.enabled = enabled
-        # The time when the next scheduling is performed.
-        # 
-        # > The time is in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The next scheduling time.
+        # > The time follows the yyyy-MM-ddTHH:mm:ssZ format.
         self.next_schedule_time = next_schedule_time
         # The name of the resource group.
-        # 
-        # > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the name of a resource group within a cluster.
+        # > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to view the resource group name of the cluster.
         self.resource_group_name = resource_group_name
-        # The amount of elastic resources after scaling.
+        # The target specifications.
         self.target_size = target_size
-        # The type of the scaling plan. Valid values:
-        # 
-        # *   **EXECUTOR**: the interactive resource group type, which specifies the computing resource type.
-        # *   **WORKER**: the EIU type.
+        # The type of the elastic plan. Valid values:
+        # - **EXECUTORE**: Interactive resource group type, which is a compute resource type.
+        # - **WORKER**: Storage acceleration service (EIU).
         self.type = type
 
     def validate(self):

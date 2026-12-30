@@ -13,7 +13,7 @@ class DescribeApsDatasourceResponseBody(DaraModel):
     ):
         # The APS data source information.
         self.aps_datasource = aps_datasource
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -61,7 +61,7 @@ class DescribeApsDatasourceResponseBodyApsDatasource(DaraModel):
     ):
         # The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time = create_time
-        # The ID of the cluster.
+        # The cluster ID.
         self.dbcluster_id = dbcluster_id
         # The Databricks information.
         self.databricks_info = databricks_info
@@ -75,9 +75,9 @@ class DescribeApsDatasourceResponseBodyApsDatasource(DaraModel):
         self.hive_info = hive_info
         # The Kafka instance information.
         self.kafka_info = kafka_info
-        # This parameter is no longer supported.
+        # This field is no longer supported.
         self.polar_dbmysql_info = polar_dbmysql_info
-        # This parameter is no longer supported.
+        # This field is no longer supported.
         self.rds_mysql_info = rds_mysql_info
         # The Simple Log Service (SLS) project.
         self.sls_info = sls_info
@@ -264,15 +264,15 @@ class DescribeApsDatasourceResponseBodyApsDatasourceRdsMysqlInfo(DaraModel):
         security_group: str = None,
         user_name: str = None,
     ):
-        # -
+        # The endpoint of the data source.
         self.connect_url = connect_url
-        # -
+        # The ID of the data source instance.
         self.instance_id = instance_id
-        # -
+        # The ID of the region where the data source resides.
         self.region_id = region_id
-        # -
+        # The security group ID.
         self.security_group = security_group
-        # -
+        # The username used to connect to the data source.
         self.user_name = user_name
 
     def validate(self):
@@ -331,21 +331,21 @@ class DescribeApsDatasourceResponseBodyApsDatasourcePolarDBMysqlInfo(DaraModel):
         security_group: str = None,
         user_name: str = None,
     ):
-        # -
+        # Specifies whether the resource belongs to a different account.
         self.across = across
-        # -
+        # The name of the cross-account role.
         self.across_role = across_role
-        # -
+        # The cross-account UID.
         self.across_uid = across_uid
-        # -
+        # The endpoint of the data source.
         self.connect_url = connect_url
-        # -
+        # The ID of the data source instance.
         self.instance_id = instance_id
-        # -
+        # The ID of the region where the data source resides.
         self.region_id = region_id
-        # -
+        # The security group ID.
         self.security_group = security_group
-        # -
+        # The username used to connect to the data source.
         self.user_name = user_name
 
     def validate(self):
@@ -455,7 +455,7 @@ class DescribeApsDatasourceResponseBodyApsDatasourceHiveInfo(DaraModel):
         security_group: str = None,
         vswitch: str = None,
     ):
-        # The ID of the EMR cluster.
+        # The EMR cluster ID.
         self.emr_cluster_id = emr_cluster_id
         # The Hive metastore URL.
         self.meta_store_uri = meta_store_uri
@@ -510,7 +510,7 @@ class DescribeApsDatasourceResponseBodyApsDatasourceDatabricksInfo(DaraModel):
     ):
         # The token used to access Databricks.
         self.access_token = access_token
-        # The URL of the workspace.
+        # The workspace URL.
         self.workspace_url = workspace_url
 
     def validate(self):

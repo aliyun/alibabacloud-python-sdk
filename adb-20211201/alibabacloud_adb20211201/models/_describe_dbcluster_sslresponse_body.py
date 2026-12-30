@@ -12,16 +12,15 @@ class DescribeDBClusterSSLResponseBody(DaraModel):
         request_id: str = None,
         sslenabled: bool = None,
     ):
-        # The endpoint that is protected by SSL encryption.
+        # The SSL-protected connection endpoint.
         self.connection_string = connection_string
-        # The validity period of the SSL certificate. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        # The validity period of the SSL certificate. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.expire_time = expire_time
-        # The unique ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether SSL encryption is enabled. Default value: true. Valid values:
-        # 
-        # *   true: enabled
-        # *   false: disabled
+        # Specifies whether SSL is enabled. Valid values: 
+        # - true: Enabled.
+        # - false: Disabled.
         self.sslenabled = sslenabled
 
     def validate(self):

@@ -14,7 +14,7 @@ class CreateApsKafkaHudiJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The code, which is the same as the HTTP status code.
+        # The status code. The value is the same as the HTTP status code.
         self.code = code
         # The ID of the created task.
         self.data = data
@@ -25,8 +25,8 @@ class CreateApsKafkaHudiJobResponseBody(DaraModel):
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful. Valid values:
-        # - True: successful.
-        # - False: unsuccessful.
+        # true: The request is successful.
+        # false: The request fails.
         self.success = success
 
     def validate(self):

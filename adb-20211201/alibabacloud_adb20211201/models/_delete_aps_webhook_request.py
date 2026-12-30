@@ -19,7 +19,7 @@ class DeleteApsWebhookRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the webhook to be deleted.
+        # The ID of the webhook to delete.
         # 
         # This parameter is required.
         self.webhook_id = webhook_id

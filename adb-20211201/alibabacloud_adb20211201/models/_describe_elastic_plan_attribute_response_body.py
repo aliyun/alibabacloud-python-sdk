@@ -13,7 +13,7 @@ class DescribeElasticPlanAttributeResponseBody(DaraModel):
     ):
         # The elastic plan.
         self.elastic_plan = elastic_plan
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -57,13 +57,13 @@ class DescribeElasticPlanAttributeResponseBodyElasticPlan(DaraModel):
         target_size: str = None,
         type: str = None,
     ):
-        # Indicates whether **proportional default elastic scaling for the storage acceleration service (EIU)** is enabled.
+        # Indicates whether **Elastic IO Unit (EIU) proportional elastic scaling** is enabled.
         # Valid values:
-        # - true: Enabled. After this feature is enabled, storage resources scale in or out along with the elastic scaling of compute resources.
+        # - true: Enabled. After this feature is enabled, storage resources scale along with compute resources.
         # - false: Disabled.
-        # > Only one storage elastic plan with proportional default elastic scaling for the storage acceleration service (EIU) can be enabled for the entire cluster. After this type of elastic plan is enabled, no other storage elastic plans can be enabled.
+        # > Only one storage elastic plan with EIU proportional elastic scaling can be enabled for a cluster. After this type of elastic plan is enabled, no other storage elastic plans can be enabled.
         self.auto_scale = auto_scale
-        # The cron expression, which indicates the scaling cycle and scaling time of the elastic plan.
+        # The cron expression, which specifies the scaling cycle and time of the elastic plan.
         self.cron_expression = cron_expression
         # The name of the elastic plan.
         self.elastic_plan_name = elastic_plan_name

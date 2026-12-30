@@ -23,13 +23,13 @@ class OperatorNode(DaraModel):
         self.children = children
         # The operator ID.
         self.id = id
-        # The total number of nodes at the tree level of the operator.
+        # The number of nodes at the tree level where the operator is located.
         self.level_width = level_width
         # The level of the operator in the tree.
         self.node_depth = node_depth
         # The operator name.
         self.node_name = node_name
-        # The left-to-right position of the node at the corresponding level.
+        # The position of the node from left to right at the corresponding level.
         self.node_width = node_width
         # The parent operator ID.
         self.parent_id = parent_id

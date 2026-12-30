@@ -62,7 +62,7 @@ class DescribeApsJobDetailResponseBodyAPSJobDetail(DaraModel):
         self.destination_endpoint_instance_id = destination_endpoint_instance_id
         # The region of the target instance.
         self.destination_endpoint_region = destination_endpoint_region
-        # The partition list.
+        # The list of partitions.
         self.partition_list = partition_list
         # The instance ID of the source database.
         self.source_endpoint_instance_id = source_endpoint_instance_id

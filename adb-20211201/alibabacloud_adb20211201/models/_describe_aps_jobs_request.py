@@ -14,7 +14,7 @@ class DescribeApsJobsRequest(DaraModel):
         page_size: int = None,
         region_id: str = None,
     ):
-        # The name of the task.
+        # The name of the APS task.
         self.aps_job_name = aps_job_name
         # The end of the creation time range.
         self.create_time_end = create_time_end

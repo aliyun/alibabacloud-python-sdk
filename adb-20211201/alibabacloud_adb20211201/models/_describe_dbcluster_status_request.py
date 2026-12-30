@@ -10,7 +10,7 @@ class DescribeDBClusterStatusRequest(DaraModel):
         region_id: str = None,
     ):
         # The region ID.
-        # >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available region IDs.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id

@@ -69,9 +69,9 @@ class DescribeApsHiveWorkloadResponseBodyApsWorkload(DaraModel):
         workload_name: str = None,
         workload_type_name: str = None,
     ):
-        # The advanced configuration.
+        # The advanced configurations.
         self.advanced_config = advanced_config
-        # The handling strategy for databases or tables with the same name in the destination.
+        # The handling strategy for databases or tables with the same name at the destination.
         self.conflict_strategy = conflict_strategy
         # The creation time.
         self.create_time = create_time

@@ -13,7 +13,7 @@ class CheckSampleDataSetResponseBody(DaraModel):
         # The request ID.
         self.request_id = request_id
         # The status of the built-in dataset. Valid values:
-        # - **SUCCEED**: Loaded successfully.
+        # - **SUCCEED**: Loaded.
         # 
         # - **INIT**: Loading.
         # 

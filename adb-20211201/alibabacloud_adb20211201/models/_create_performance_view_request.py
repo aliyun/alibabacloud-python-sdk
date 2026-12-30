@@ -21,10 +21,10 @@ class CreatePerformanceViewRequest(DaraModel):
         view_detail: main_models.CreatePerformanceViewRequestViewDetail = None,
         view_name: str = None,
     ):
-        # The type of the original monitoring dashboard from which the current monitoring dashboard is copied. Valid values:
+        # The type of the original monitoring view from which the current monitoring view is copied. Valid values:
         # 
-        # - **Basic**: basic dashboard.
-        # - **Advanced**: advanced dashboard.
+        # - **Basic**: basic view
+        # - **Advanced**: advanced view
         self.create_from_view_type = create_from_view_type
         # <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
         # <props="intl">The ID of the Data Lakehouse Edition cluster.
@@ -33,24 +33,24 @@ class CreatePerformanceViewRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # Specifies whether to populate the keys from the original monitoring dashboard when viewing the monitoring dashboard. Valid values:
-        # - **true**
-        # - **false**
+        # Specifies whether to populate the keys completed in the original monitoring view when viewing the monitoring view. Valid values:
+        # - **true**: Yes.
+        # - **false**: No.
         self.fill_origin_view_keys = fill_origin_view_keys
         self.owner_account = owner_account
         self.owner_id = owner_id
         # The region ID.
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the supported regions and zones, including region IDs.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query information about supported regions and zones, including region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The details of the monitoring dashboard.
+        # The details of the monitoring view.
         # 
         # This parameter is required.
         self.view_detail = view_detail
-        # The name of the monitoring dashboard.
+        # The name of the monitoring view.
         # 
         # This parameter is required.
         self.view_name = view_name
@@ -140,9 +140,9 @@ class CreatePerformanceViewRequestViewDetail(DaraModel):
     ):
         # The list of metric categories.
         self.categories = categories
-        # Indicates whether the linkage chart is enabled. Valid values:
-        # - **true**
-        # - **false**
+        # Specifies whether to enable linkage charts. Valid values:
+        # - **true**: Yes.
+        # - **false**: No.
         self.chart_linked = chart_linked
         # The number of charts displayed per row.
         self.charts_per_line = charts_per_line
@@ -194,10 +194,10 @@ class CreatePerformanceViewRequestViewDetailCategories(DaraModel):
         keys: List[main_models.CreatePerformanceViewRequestViewDetailCategoriesKeys] = None,
     ):
         # The name of the metric category. Valid values:
-        # * **Node**: node resource metrics.
-        # * **DiskData**: disk metrics.
-        # * **WorkLoad**: workload metrics.
-        # * **ResourceGroup**: resource group metrics.
+        # * **Node**: node resource metrics
+        # * **DiskData**: disk metrics
+        # * **WorkLoad**: workload metrics
+        # * **ResourceGroup**: resource group metrics
         self.category = category
         # The list of metrics.
         self.keys = keys
@@ -245,8 +245,8 @@ class CreatePerformanceViewRequestViewDetailCategoriesKeys(DaraModel):
         # The key of the metric.
         self.key_name = key_name
         # Specifies whether the metric is selected. Valid values:
-        # - **true**
-        # - **false**
+        # - **true**: Yes.
+        # - **false**: No.
         self.selected = selected
 
     def validate(self):

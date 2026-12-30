@@ -11,13 +11,13 @@ class DeletePerformanceViewResponseBody(DaraModel):
         delete_status: bool = None,
         request_id: str = None,
     ):
-        # The details about the access denial.
+        # The access denial details.
         # > This field is returned only when RAM authentication fails.
         self.access_denied_detail = access_denied_detail
-        # The deletion result. Valid values:
+        # Indicates whether the deletion was successful. Valid values:
         # 
-        # - **SUCCESS**: Succeeded.
-        # - **FAILED**: Failed.
+        # - true: Successful.
+        # - false: Failed.
         self.delete_status = delete_status
         # The request ID.
         self.request_id = request_id

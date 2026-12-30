@@ -15,22 +15,22 @@ class ConfigureResultExportRequest(DaraModel):
         sls_info: main_models.ConfigureResultExportRequestSlsInfo = None,
     ):
         # The cluster ID.
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the cluster IDs of all AnalyticDB for MySQL clusters in the destination region.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters in the specified region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
         # The export type. Valid values:
         # 
-        # - SLS: Exports data to SLS.
-        # - OSS: Exports data to OSS.
+        # - SLS: Exports data to Simple Log Service (SLS).
+        # - OSS: Exports data to Object Storage Service (OSS).
         self.export_type = export_type
-        # The OSS configuration information when the export destination is OSS.
+        # The OSS configuration information when the export type is OSS.
         self.oss_info = oss_info
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The SLS configuration information when the export destination is SLS.
+        # The SLS configuration information when the export type is SLS.
         self.sls_info = sls_info
 
     def validate(self):
@@ -89,7 +89,7 @@ class ConfigureResultExportRequestSlsInfo(DaraModel):
         resource_group: str = None,
         sls_project: str = None,
     ):
-        # The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after expiration. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.
+        # The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after it expires. Valid values: 1 to 30. An error is returned if the value is out of range.
         self.logstore_ttl = logstore_ttl
         # The name of the resource group in which the export SQL statement is executed.
         self.resource_group = resource_group
@@ -139,7 +139,7 @@ class ConfigureResultExportRequestOssInfo(DaraModel):
         self.export_base_path = export_base_path
         # The name of the resource group in which the export SQL statement is executed.
         self.resource_group = resource_group
-        # The expiration time of the OSS file. Unit: days. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.
+        # The expiration time of the OSS file. Unit: days. Valid values: 1 to 30. An error is returned if the value is out of range.
         self.result_file_ttl = result_file_ttl
 
     def validate(self):

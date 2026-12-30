@@ -55,9 +55,9 @@ class DeleteKnowledgeFileResponseBodyData(DaraModel):
         self.file_location = file_location
         # The message.
         self.message = message
-        # Indicates whether the request is successful. Valid values:
-        # - **true**: The request is successful.
-        # - **false**: The request fails.
+        # Specifies whether the request is successful. Valid values:
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):

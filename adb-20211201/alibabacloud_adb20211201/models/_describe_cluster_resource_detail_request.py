@@ -10,8 +10,7 @@ class DescribeClusterResourceDetailRequest(DaraModel):
         dbcluster_id: str = None,
     ):
         # The cluster ID.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specific region, including the cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id

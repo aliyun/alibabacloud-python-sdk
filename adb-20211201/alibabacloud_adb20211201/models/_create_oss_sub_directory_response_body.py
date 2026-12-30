@@ -16,17 +16,17 @@ class CreateOssSubDirectoryResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The HTTP status code returned. A value of 200 indicates that the request was successful.
+        # The HTTP status code returned for the request. A status code of 200 indicates that the request was sent successfully.
         self.http_status_code = http_status_code
         # The additional information about the call result. Valid values:
-        # - If the request was successful, **Success** is returned.                                
-        # - If the request failed, a specific error code is returned.
+        # - **Success**: The request is successful.                                
+        # - Specific error code: Returned when an exception occurs.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
-        # - **true**: The call was successful.
-        # - **false**: The call failed.
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):
@@ -83,9 +83,9 @@ class CreateOssSubDirectoryResponseBodyData(DaraModel):
         request_id: str = None,
         server_crc: int = None,
     ):
-        # The client CRC check value.
+        # The client CRC checksum.
         self.client_crc = client_crc
-        # The ETag of the OSS path.
+        # The tag of the OSS path.
         self.etag = etag
         # The request ID.
         self.request_id = request_id

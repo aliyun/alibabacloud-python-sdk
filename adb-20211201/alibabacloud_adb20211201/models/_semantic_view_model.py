@@ -13,15 +13,15 @@ class SemanticViewModel(DaraModel):
         view_name: str = None,
         view_schema: str = None,
     ):
-        # The annotation for the semantic view
+        # The comment for the semantic view.
         self.comment = comment
-        # The YAML definition of the semantic view
+        # The YAML definition of the semantic view.
         self.definition = definition
-        # The vector retrieval match score (defaults to 1; during retrieval queries, it is a decimal between 0 and 1 representing vector similarity)
+        # The AISearch match score. The default value is 1. When you retrieve, the value is a decimal between 0 and 1 indicating the vector match score.
         self.score = score
-        # The name of the semantic view
+        # The name of the semantic view.
         self.view_name = view_name
-        # The schema where the semantic view resides
+        # The schema that contains the semantic view.
         self.view_schema = view_schema
 
     def validate(self):

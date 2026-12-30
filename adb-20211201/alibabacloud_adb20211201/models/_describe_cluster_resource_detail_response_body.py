@@ -14,9 +14,9 @@ class DescribeClusterResourceDetailResponseBody(DaraModel):
         data: main_models.DescribeClusterResourceDetailResponseBodyData = None,
         request_id: str = None,
     ):
-        # The HTTP status code.
+        # The operation status or POP error code.
         self.code = code
-        # The queried resource usage.
+        # The detailed usage of cluster resources.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -64,15 +64,15 @@ class DescribeClusterResourceDetailResponseBodyData(DaraModel):
         resource_group_list: List[main_models.DescribeClusterResourceDetailResponseBodyDataResourceGroupList] = None,
         storage_resource: str = None,
     ):
-        # The amount of reserved computing resources. Unit: AnalyticDB compute units (ACUs). Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+        # The reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.
         self.compute_resource = compute_resource
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
-        # The amount of idle reserved computing resources. Unit: ACUs. Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+        # The idle reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.
         self.free_compute_resource = free_compute_resource
-        # The resource groups.
+        # The list of resource groups.
         self.resource_group_list = resource_group_list
-        # The amount of reserved storage resources. Unit: ACUs. Valid values: 0 to 2064. The value must be in increments of 24 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+        # The reserved storage resources. Valid values: 0 to 2064 ACUs, in steps of 24. One ACU is approximately equal to 1 core and 4 GB of memory.
         self.storage_resource = storage_resource
 
     def validate(self):
@@ -144,42 +144,40 @@ class DescribeClusterResourceDetailResponseBodyDataResourceGroupList(DaraModel):
         running_cluster_count: int = None,
         status: str = None,
     ):
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         # 
         # This parameter is required.
         self.cluster_mode = cluster_mode
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         self.cluster_size_resource = cluster_size_resource
-        # Indicates whether the preemptible instance feature is enabled for the resource group. After the preemptible instance feature is enabled, you are charged for resources at a lower unit price but the resources are probably released. Valid values:
+        # Specifies whether the spot instance feature is enabled for the resource group. After you enable spot instances, the unit price of resources decreases, but the instances may be released. Valid values:
+        # - **True**: The spot instance feature is enabled.
+        # - **False**: The spot instance feature is disabled.
         # 
-        # *   **true**
-        # *   **false**
-        # 
-        # The True value is returned only for job resource groups.
+        # This parameter can be set to True only for job resource groups.
         self.enable_spot = enable_spot
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         self.max_cluster_count = max_cluster_count
-        # The maximum amount of reserved computing resources.
+        # The maximum reserved compute resources, in ACUs.
         self.max_compute_resource = max_compute_resource
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         self.min_cluster_count = min_cluster_count
-        # The minimum amount of reserved computing resources.
+        # The minimum reserved compute resources, in ACUs.
         self.min_compute_resource = min_compute_resource
         # The resource group ID.
         self.pool_id = pool_id
-        # The name of the resource group.
+        # The resource group name.
         self.pool_name = pool_name
-        # The type of the resource group.
+        # The resource group type.
         self.pool_type = pool_type
-        # The user of the resource group.
+        # The users in the resource group.
         self.pool_users = pool_users
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         self.running_cluster_count = running_cluster_count
-        # The status of the resource group. Valid values:
-        # 
-        # *   **running**
-        # *   **deleting**
-        # *   **scaling**
+        # The resource group status. Valid values:
+        # - **running**: The resource group is running.
+        # - **deleting**: The resource group is being deleted.
+        # - **scaling**: The resource group is undergoing a specification change.
         self.status = status
 
     def validate(self):

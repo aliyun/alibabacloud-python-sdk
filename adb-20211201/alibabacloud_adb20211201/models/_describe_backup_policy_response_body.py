@@ -14,33 +14,25 @@ class DescribeBackupPolicyResponseBody(DaraModel):
         preferred_backup_time: str = None,
         request_id: str = None,
     ):
-        # The number of days to retain data backups.
+        # The data backup retention period in days.
         self.backup_retention_period = backup_retention_period
-        # Indicates whether real-time log backup is enabled. Valid values:
-        # 
-        # - **Enable**: enabled.
-        # 
-        # - **Disable**: disabled.
+        # Specifies whether to enable log (real-time) backup. Valid values:
+        # - **Enable**: Enabled.
+        # - **Disable**: Disabled.
         self.enable_backup_log = enable_backup_log
-        # The number of days to retain log backups.
+        # The log backup retention period in days.
         self.log_backup_retention_period = log_backup_retention_period
         # The data backup cycle. Separate multiple values with commas (,). Valid values:
         # 
-        # - Monday
-        # 
-        # - Tuesday
-        # 
-        # - Wednesday
-        # 
-        # - Thursday
-        # 
-        # - Friday
-        # 
-        # - Saturday
-        # 
-        # - Sunday
+        # - Monday: Monday.
+        # - Tuesday: Tuesday.
+        # - Wednesday: Wednesday.
+        # - Thursday: Thursday.
+        # - Friday: Friday.
+        # - Saturday: Saturday.
+        # - Sunday: Sunday.
         self.preferred_backup_period = preferred_backup_period
-        # The data backup time. The time is in the HH:mmZ-HH:mmZ format.
+        # The data backup time. Format: HH:mmZ-HH:mmZ.
         self.preferred_backup_time = preferred_backup_time
         # The request ID.
         self.request_id = request_id

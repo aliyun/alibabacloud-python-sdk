@@ -15,9 +15,9 @@ class DeleteApsWebhookResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # API status or POP error code.
+        # The API status or POP error code.
         self.code = code
-        # The cluster ID.
+        # The instance ID.
         self.dbcluster_id = dbcluster_id
         # The returned data.
         self.data = data
@@ -25,9 +25,9 @@ class DeleteApsWebhookResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The returned message.
         self.message = message
-        # The unique ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the operation is successful.
         self.success = success
 
     def validate(self):

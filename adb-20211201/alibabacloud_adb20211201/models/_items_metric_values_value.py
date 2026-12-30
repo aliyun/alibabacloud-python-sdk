@@ -16,31 +16,31 @@ class ItemsMetricValuesValue(DaraModel):
         sum: main_models.ItemsMetricValuesValueSum = None,
         max: main_models.ItemsMetricValuesValueMax = None,
     ):
-        # The primary metric code, which matches the key in `MetricValues` and the `MetricType` request parameter. Valid values:
+        # The primary metric code, which is consistent with the key of MetricValues and the MetricType request parameter. Valid values:
         # 
-        # - `QUERY_COUNT`: the number of query executions.
-        # - `CPU_COST`: the CPU consumption.
-        # - `SHUFFLE_SIZE`: the shuffle data volume.
-        # - `PEAK_MEMORY`: the peak memory consumption.
-        # - `SCAN_SIZE`: the scan data volume.
+        # - QUERY_COUNT: The number of query executions.
+        # - CPU_COST: The CPU consumption.
+        # - SHUFFLE_SIZE: The shuffle data volume.
+        # - PEAK_MEMORY: The peak memory consumption.
+        # - SCAN_SIZE: The scan data volume.
         self.metric_code = metric_code
-        # The primary metric name. The mapping is as follows:
+        # The primary metric name. The mappings are as follows:
         # 
-        # - `QUERY_COUNT`: `QueryCount`.
-        # - `CPU_COST`: `OperatorCost`.
-        # - `SHUFFLE_SIZE`: `ShuffleSize`.
-        # - `PEAK_MEMORY`: `PeakMemory`.
-        # - `SCAN_SIZE`: `ScanSize`.
+        # - QUERY_COUNT: QueryCount.
+        # - CPU_COST: OperatorCost.
+        # - SHUFFLE_SIZE: ShuffleSize.
+        # - PEAK_MEMORY: PeakMemory.
+        # - SCAN_SIZE: ScanSize.
         self.metric_name = metric_name
-        # Indicates whether this is the primary metric for the current analysis dimension. The current value is true.
+        # Indicates whether the metric is the primary metric for the current analysis dimension. Currently, true is returned.
         self.primary = primary
-        # The aggregated result for Time 2 in the NEW report. This field is returned only for NEW reports.
+        # The Time 2 aggregation result for NEW reports. Returned only in NEW reports.
         self.time_2 = time_2
-        # The dual-window comparison of the average value across active query minute buckets for the CHANGED report. This field is returned only for CHANGED reports.
+        # The dual-window comparison of the average value of valid query minute buckets for CHANGED reports. Returned only in CHANGED reports.
         self.avg = avg
-        # The dual-window comparison of the sum of metric values across active query minute buckets for the CHANGED report. This field is returned only for CHANGED reports.
+        # The dual-window comparison of the sum of metric values for valid query minute buckets for CHANGED reports. Returned only in CHANGED reports.
         self.sum = sum
-        # The dual-window comparison of the peak value in a single minute bucket for the CHANGED report. This field is returned only for CHANGED reports.
+        # The dual-window comparison of the peak value of a single minute bucket for CHANGED reports. Returned only in CHANGED reports.
         self.max = max
 
     def validate(self):
@@ -119,15 +119,15 @@ class ItemsMetricValuesValueMax(DaraModel):
         time_2value: float = None,
         time_2display_value: str = None,
     ):
-        # The change rate of the peak value in a single minute bucket, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.
+        # The change rate of the peak value of a single minute bucket, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.
         self.change_rate_percent = change_rate_percent
-        # The peak value in a single minute bucket for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+        # The peak value of a single minute bucket in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
         self.time_1value = time_1value
-        # The display string of the peak value in a single minute bucket for Time 1, with the unit included.
+        # The display string for the peak value of a single minute bucket in Time 1, including the unit.
         self.time_1display_value = time_1display_value
-        # The peak value in a single minute bucket for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+        # The peak value of a single minute bucket in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
         self.time_2value = time_2value
-        # The display string of the peak value in a single minute bucket for Time 2, with the unit included.
+        # The display string for the peak value of a single minute bucket in Time 2, including the unit.
         self.time_2display_value = time_2display_value
 
     def validate(self):
@@ -185,19 +185,19 @@ class ItemsMetricValuesValueSum(DaraModel):
         time_2display_value: str = None,
         time_2ratio_percent: float = None,
     ):
-        # The change rate of the sum of metric values across active query minute buckets, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.
+        # The change rate of the sum of metric values for valid query minute buckets, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.
         self.change_rate_percent = change_rate_percent
-        # The sum of metric values across active query minute buckets for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+        # The sum of metric values for valid query minute buckets in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
         self.time_1value = time_1value
-        # The display string of the sum of metric values across active query minute buckets for Time 1, with the unit included.
+        # The display string for the sum of metric values for valid query minute buckets in Time 1, including the unit.
         self.time_1display_value = time_1display_value
-        # The percentage of this Pattern\\"s Time 1 sum of metric values across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.
+        # The percentage of the Time 1 sum of metric values for valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.
         self.time_1ratio_percent = time_1ratio_percent
-        # The sum of metric values across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+        # The sum of metric values for valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
         self.time_2value = time_2value
-        # The display string of the sum of metric values across active query minute buckets for Time 2, with the unit included.
+        # The display string for the sum of metric values for valid query minute buckets in Time 2, including the unit.
         self.time_2display_value = time_2display_value
-        # The percentage of this Pattern\\"s Time 2 sum of metric values across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.
+        # The percentage of the Time 2 sum of metric values for valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.
         self.time_2ratio_percent = time_2ratio_percent
 
     def validate(self):
@@ -267,19 +267,19 @@ class ItemsMetricValuesValueAvg(DaraModel):
         time_2display_value: str = None,
         time_2ratio_percent: float = None,
     ):
-        # The change rate of the average value across active query minute buckets, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.
+        # The change rate of the average value of valid query minute buckets, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.
         self.change_rate_percent = change_rate_percent
-        # The average value across active query minute buckets for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+        # The average value of valid query minute buckets in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
         self.time_1value = time_1value
-        # The display string of the average value across active query minute buckets for Time 1, with the unit included.
+        # The display string for the average value of valid query minute buckets in Time 1, including the unit.
         self.time_1display_value = time_1display_value
-        # The percentage of this Pattern\\"s Time 1 average value across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.
+        # The percentage of the Time 1 average value of valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.
         self.time_1ratio_percent = time_1ratio_percent
-        # The average value across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+        # The average value of valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
         self.time_2value = time_2value
-        # The display string of the average value across active query minute buckets for Time 2, with the unit included.
+        # The display string for the average value of valid query minute buckets in Time 2, including the unit.
         self.time_2display_value = time_2display_value
-        # The percentage of this Pattern\\"s Time 2 average value across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.
+        # The percentage of the Time 2 average value of valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.
         self.time_2ratio_percent = time_2ratio_percent
 
     def validate(self):
@@ -350,21 +350,21 @@ class ItemsMetricValuesValueTime2(DaraModel):
         sum_ratio_percent: float = None,
         avg_ratio_percent: float = None,
     ):
-        # The sum of metric values across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+        # The sum of metric values for valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
         self.sum_value = sum_value
-        # The display string of the total sum for Time 2, with the unit included.
+        # The display string for the Time 2 sum, including the unit.
         self.sum_display_value = sum_display_value
-        # The average value across active query minute buckets for Time 2, calculated as the total sum divided by the number of minute buckets that contain queries for this Pattern. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+        # The average value of valid query minute buckets in Time 2, calculated by dividing the sum by the number of minute buckets that contain queries for this pattern. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
         self.avg_value = avg_value
-        # The display string of the average value across active query minute buckets for Time 2, with the unit included.
+        # The display string for the average value of valid query minute buckets in Time 2, including the unit.
         self.avg_display_value = avg_display_value
-        # The maximum metric value in a single minute bucket for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+        # The maximum metric value of a single minute bucket in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
         self.max_value = max_value
-        # The display string of the peak value in a single minute bucket for Time 2, with the unit included.
+        # The display string for the peak value of a single minute bucket in Time 2, including the unit.
         self.max_display_value = max_display_value
-        # The percentage of this Pattern\\"s Time 2 total sum relative to the total sum of all results before dimension filtering in the current report. A value of 10 indicates 10%.
+        # The percentage of the Time 2 sum for this pattern in the total sum of the unfiltered result set for the current report and dimension. A value of 10 indicates 10%.
         self.sum_ratio_percent = sum_ratio_percent
-        # The percentage of this Pattern\\"s Time 2 average value relative to the sum of average values across all Patterns before dimension filtering in the current report. A value of 10 indicates 10%.
+        # The percentage of the Time 2 average value for this pattern in the sum of the average values of all patterns before filtering for the current report and dimension. A value of 10 indicates 10%.
         self.avg_ratio_percent = avg_ratio_percent
 
     def validate(self):

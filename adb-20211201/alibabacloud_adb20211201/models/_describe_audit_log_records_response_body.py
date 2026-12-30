@@ -17,8 +17,8 @@ class DescribeAuditLogRecordsResponseBody(DaraModel):
         request_id: str = None,
         total_count: str = None,
     ):
-        # <props="china">The cluster ID of an Enterprise Edition, Basic Edition, or Lakehouse Edition cluster.
-        # <props="intl">The cluster ID of a Lakehouse Edition cluster.
+        # <props="china">The ID of the cluster. The cluster is of Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
+        # <props="intl">The ID of the Data Lakehouse Edition cluster.
         self.dbcluster_id = dbcluster_id
         # The list.
         self.items = items
@@ -28,7 +28,7 @@ class DescribeAuditLogRecordsResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of records.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -94,6 +94,8 @@ class DescribeAuditLogRecordsResponseBodyItems(DaraModel):
         self,
         conn_id: str = None,
         dbname: str = None,
+        error_code: str = None,
+        error_message: str = None,
         execute_time: str = None,
         execute_timestamp: int = None,
         has_diagnostic_info: bool = None,
@@ -107,11 +109,17 @@ class DescribeAuditLogRecordsResponseBodyItems(DaraModel):
     ):
         # The communication ID.
         self.conn_id = conn_id
-        # The name of the database on which the target SQL statement is executed.
+        # The name of the database in which the target SQL statement is executed.
         self.dbname = dbname
-        # The start time of the target SQL statement execution. The time is displayed in local time and in the yyyy-MM-dd HH:mm:ss format.
+        # - For Serverless SQL execution, this field is returned and indicates the error code if an exception occurs.
+        # - For data warehouse instance SQL execution, this field is not returned if an exception occurs.
+        self.error_code = error_code
+        # - For Serverless SQL execution, this field is returned and indicates the error message if an exception occurs.
+        # - For data warehouse instance SQL execution, this field is not returned if an exception occurs.
+        self.error_message = error_message
+        # The start time when the target SQL statement is executed. The time is displayed in the local time zone and in the yyyy-MM-dd HH:mm:ss format.
         self.execute_time = execute_time
-        # The start time of the target SQL statement execution, represented as a millisecond timestamp.
+        # The start time when the target SQL statement is executed. The value is a timestamp in milliseconds.
         self.execute_timestamp = execute_timestamp
         # Indicates whether diagnostic information is included.
         self.has_diagnostic_info = has_diagnostic_info
@@ -123,13 +131,13 @@ class DescribeAuditLogRecordsResponseBodyItems(DaraModel):
         self.sqltext = sqltext
         # The type of the target SQL statement.
         self.sqltype = sqltype
-        # Indicates whether the target SQL statement is executed successfully. Valid values:
-        # - **true**: The SQL statement is executed successfully.
-        # - **false**: The SQL statement fails to be executed.
+        # Indicates whether the target SQL statement is successfully executed. Valid values:
+        # - **true**: The execution is successful.
+        # - **false**: The execution fails.
         self.succeed = succeed
-        # The execution duration of the target SQL statement. Unit: milliseconds (ms).
+        # The execution duration of the target SQL statement. Unit: milliseconds.
         self.total_time = total_time
-        # The username that executes the target SQL statement.
+        # The username of the user who executes the target SQL statement.
         self.user = user
 
     def validate(self):
@@ -145,6 +153,12 @@ class DescribeAuditLogRecordsResponseBodyItems(DaraModel):
 
         if self.dbname is not None:
             result['DBName'] = self.dbname
+
+        if self.error_code is not None:
+            result['ErrorCode'] = self.error_code
+
+        if self.error_message is not None:
+            result['ErrorMessage'] = self.error_message
 
         if self.execute_time is not None:
             result['ExecuteTime'] = self.execute_time
@@ -185,6 +199,12 @@ class DescribeAuditLogRecordsResponseBodyItems(DaraModel):
 
         if m.get('DBName') is not None:
             self.dbname = m.get('DBName')
+
+        if m.get('ErrorCode') is not None:
+            self.error_code = m.get('ErrorCode')
+
+        if m.get('ErrorMessage') is not None:
+            self.error_message = m.get('ErrorMessage')
 
         if m.get('ExecuteTime') is not None:
             self.execute_time = m.get('ExecuteTime')

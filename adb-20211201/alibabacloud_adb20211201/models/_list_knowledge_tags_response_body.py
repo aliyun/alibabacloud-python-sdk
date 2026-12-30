@@ -54,15 +54,15 @@ class ListKnowledgeTagsResponseBodyData(DaraModel):
         success: bool = None,
         tags: List[main_models.ListKnowledgeTagsResponseBodyDataTags] = None,
     ):
-        # The location of the knowledge base file.
+        # The address of the knowledge base file.
         self.file_location = file_location
         # The message.
         self.message = message
-        # Indicates whether the request is successful. Valid values:
-        # - **true**: Successful.
-        # - **false**: Failed.
+        # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
-        # The details of the list.
+        # The list details.
         self.tags = tags
 
     def validate(self):

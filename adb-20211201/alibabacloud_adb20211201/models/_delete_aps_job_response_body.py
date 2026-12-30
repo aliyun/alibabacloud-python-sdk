@@ -16,24 +16,23 @@ class DeleteApsJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The job ID.
+        # The task ID.
         self.aps_job_id = aps_job_id
-        # The HTTP status code or the error code.
+        # The API status code or POP error code.
         self.code = code
-        # The error code returned when the request fails.
+        # The error code returned when an error occurs during the call.
         self.err_code = err_code
-        # The error code returned when the request fails.
+        # The error message returned when an error occurs during the call.
         self.err_message = err_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The returned message. Valid values:
-        # 
-        # *   If the request was successful, a success message is returned.****
-        # *   If the request failed, an error message is returned.
+        # The message about the call result. Valid values:
+        # - **Success**: The request is normal. 
+        # - Other values: The specific exception information returned when an exception occurs.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

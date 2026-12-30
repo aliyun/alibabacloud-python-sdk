@@ -46,7 +46,7 @@ class CreateApsDatasoureRequest(DaraModel):
         self.mode = mode
         # The PolarDB for MySQL data source information.
         self.polar_dbmysql_info = polar_dbmysql_info
-        # The PolarDB-X data source information.
+        # **[Deprecated]** The PolarDB-X data source information. This parameter is not required.
         self.polar_dbxinfo = polar_dbxinfo
         # The ApsaraDB RDS for MySQL data source information.
         self.rds_mysql_info = rds_mysql_info
@@ -189,7 +189,7 @@ class CreateApsDatasoureRequestSlsInfo(DaraModel):
         self.project = project
         # The region ID of the source cluster.
         self.source_region_id = source_region_id
-        # The Simple Log Service (SLS) Logstore.
+        # The SLS Logstore name.
         self.store = store
 
     def validate(self):
@@ -252,7 +252,7 @@ class CreateApsDatasoureRequestRdsMysqlInfo(DaraModel):
         security_group: str = None,
         user_name: str = None,
     ):
-        # The endpoint of the read-only instance.
+        # The connection endpoint of the ApsaraDB RDS for MySQL read-only instance, in the format of jdbc:mysql://<hostname>:<port>. Replace the hostname and port in the example with actual values.
         self.connect_url = connect_url
         # The instance ID.
         self.instance_id = instance_id
@@ -320,7 +320,7 @@ class CreateApsDatasoureRequestPolarDBXInfo(DaraModel):
         self,
         instance_id: str = None,
     ):
-        # The OceanBase cluster ID.
+        # **[Deprecated]** The PolarDB-X instance ID. This parameter is not required.
         self.instance_id = instance_id
 
     def validate(self):
@@ -365,7 +365,7 @@ class CreateApsDatasoureRequestPolarDBMysqlInfo(DaraModel):
         self.across_role = across_role
         # The cross-account UID.
         self.across_uid = across_uid
-        # The private custom RDS endpoint.
+        # The connection endpoint of the PolarDB for MySQL data source, in the format of jdbc:polar://<hostname>:<port>. Replace the hostname and port in the example with actual values.
         self.connect_url = connect_url
         # The instance ID.
         self.instance_id = instance_id
@@ -494,7 +494,7 @@ class CreateApsDatasoureRequestHiveInfo(DaraModel):
     ):
         # The instance ID.
         self.cluster_id = cluster_id
-        # The host configuration.
+        # The IP address and hostname mapping for the Hive data source. Separate the IP address and hostname in each pair with a space, and separate multiple pairs with commas. Replace the IP address and hostname in the example with actual values.
         self.host_config = host_config
         # The metastore endpoint.
         self.meta_store_uri = meta_store_uri

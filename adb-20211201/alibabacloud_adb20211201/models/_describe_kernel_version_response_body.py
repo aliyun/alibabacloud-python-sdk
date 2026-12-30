@@ -21,7 +21,7 @@ class DescribeKernelVersionResponseBody(DaraModel):
         self.expire_date = expire_date
         # The kernel version number of the cluster. Example: **3.1.8**.
         self.kernel_version = kernel_version
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -81,7 +81,7 @@ class DescribeKernelVersionResponseBodyAvailableKernelVersions(DaraModel):
         self.expire_date = expire_date
         # The kernel version number of the cluster. Example: **3.1.9**.
         self.kernel_version = kernel_version
-        # The release time of the kernel version. The time format is yyyy-MM-DD HH:mm:ss.
+        # The release time of the kernel version. The time is in the yyyy-MM-DD HH:mm:ss format.
         self.release_date = release_date
 
     def validate(self):

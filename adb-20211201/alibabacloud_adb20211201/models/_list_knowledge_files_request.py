@@ -15,21 +15,21 @@ class ListKnowledgeFilesRequest(DaraModel):
         status: str = None,
         user: str = None,
     ):
-        # The ID of the ADB instance.
+        # The ADB instance ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The JSON string of the file ID array, which contains up to 200 positive integers.
+        # The JSON string of the file ID array. A maximum of 200 positive integers are supported.
         self.file_ids = file_ids
         # The URL of the knowledge base file.
         self.file_location = file_location
-        # The page number. Pages start from 1. If you do not specify this parameter, the default value is 1.
+        # The page number. Pages start from 1. If this parameter is not specified, the default value is 1.
         self.page = page
-        # The number of entries per page. Valid values: 1 to 100. If you do not specify this parameter, the default value is 20.
+        # The number of entries per page. Valid values: 1 to 100. If this parameter is not specified, the default value is 20.
         self.page_size = page_size
         # The processing status. Valid values: PENDING, PROCESSING, COMPLETED, FAILED, DUPLICATED, and SKIPPED.
         self.status = status
-        # The stable ID of the authorized user. If you do not specify this parameter, all files in the knowledge base can be queried.
+        # The stable ID of the authorized user. If this parameter is not specified, all files in the knowledge base can be queried.
         self.user = user
 
     def validate(self):

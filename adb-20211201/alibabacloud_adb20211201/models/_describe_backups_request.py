@@ -24,11 +24,11 @@ class DescribeBackupsRequest(DaraModel):
         # <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
         # <props="intl">The ID of the Data Lakehouse Edition cluster.
         # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the IDs of all clusters in the specified region.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the IDs of all clusters in the target region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The end time of the query. The end time must be later than the start time. Specify the time in the yyyy-MM-ddTHH:mmZ format.
+        # The end time of the query. The end time must be later than the start time. Format: yyyy-MM-ddTHH:mmZ.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -48,7 +48,7 @@ class DescribeBackupsRequest(DaraModel):
         self.remote = remote
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The start time of the query. Specify the time in the yyyy-MM-ddTHH:mmZ format.
+        # The start time of the query. Format: yyyy-MM-ddTHH:mmZ.
         # 
         # This parameter is required.
         self.start_time = start_time

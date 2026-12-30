@@ -848,6 +848,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.bind_dbresource_group_with_user_with_options_async(request, runtime)
 
+    def cancel_operator_task_with_options(
+        self,
+        request: main_models.CancelOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelOperatorTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.item_ids):
+            query['ItemIds'] = request.item_ids
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelOperatorTask',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelOperatorTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def cancel_operator_task_with_options_async(
+        self,
+        request: main_models.CancelOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelOperatorTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.item_ids):
+            query['ItemIds'] = request.item_ids
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelOperatorTask',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelOperatorTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def cancel_operator_task(
+        self,
+        request: main_models.CancelOperatorTaskRequest,
+    ) -> main_models.CancelOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return self.cancel_operator_task_with_options(request, runtime)
+
+    async def cancel_operator_task_async(
+        self,
+        request: main_models.CancelOperatorTaskRequest,
+    ) -> main_models.CancelOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return await self.cancel_operator_task_with_options_async(request, runtime)
+
     def cancel_spark_repl_statement_with_options(
         self,
         request: main_models.CancelSparkReplStatementRequest,
@@ -2721,6 +2799,10 @@ class Client(OpenApiClient):
             query['RestoreToTime'] = request.restore_to_time
         if not DaraCore.is_null(request.restore_type):
             query['RestoreType'] = request.restore_type
+        if not DaraCore.is_null(request.routing_controller_node_count_paid):
+            query['RoutingControllerNodeCountPaid'] = request.routing_controller_node_count_paid
+        if not DaraCore.is_null(request.routing_controller_node_size):
+            query['RoutingControllerNodeSize'] = request.routing_controller_node_size
         if not DaraCore.is_null(request.secondary_vswitch_id):
             query['SecondaryVSwitchId'] = request.secondary_vswitch_id
         if not DaraCore.is_null(request.secondary_zone_id):
@@ -2809,6 +2891,10 @@ class Client(OpenApiClient):
             query['RestoreToTime'] = request.restore_to_time
         if not DaraCore.is_null(request.restore_type):
             query['RestoreType'] = request.restore_type
+        if not DaraCore.is_null(request.routing_controller_node_count_paid):
+            query['RoutingControllerNodeCountPaid'] = request.routing_controller_node_count_paid
+        if not DaraCore.is_null(request.routing_controller_node_size):
+            query['RoutingControllerNodeSize'] = request.routing_controller_node_size
         if not DaraCore.is_null(request.secondary_vswitch_id):
             query['SecondaryVSwitchId'] = request.secondary_vswitch_id
         if not DaraCore.is_null(request.secondary_zone_id):
@@ -15461,6 +15547,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetKnowledgeRecallResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.config):
+            query['Config'] = request.config
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.path):
@@ -15505,6 +15593,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetKnowledgeRecallResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.config):
+            query['Config'] = request.config
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.path):
@@ -15638,6 +15728,338 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_lake_storage_with_options_async(request, runtime)
 
+    def get_lineage_edges_with_options(
+        self,
+        request: main_models.GetLineageEdgesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLineageEdgesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.direction):
+            query['Direction'] = request.direction
+        if not DaraCore.is_null(request.object_name):
+            query['ObjectName'] = request.object_name
+        if not DaraCore.is_null(request.recent_seconds):
+            query['RecentSeconds'] = request.recent_seconds
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLineageEdges',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLineageEdgesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_lineage_edges_with_options_async(
+        self,
+        request: main_models.GetLineageEdgesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLineageEdgesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.direction):
+            query['Direction'] = request.direction
+        if not DaraCore.is_null(request.object_name):
+            query['ObjectName'] = request.object_name
+        if not DaraCore.is_null(request.recent_seconds):
+            query['RecentSeconds'] = request.recent_seconds
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLineageEdges',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLineageEdgesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_lineage_edges(
+        self,
+        request: main_models.GetLineageEdgesRequest,
+    ) -> main_models.GetLineageEdgesResponse:
+        runtime = RuntimeOptions()
+        return self.get_lineage_edges_with_options(request, runtime)
+
+    async def get_lineage_edges_async(
+        self,
+        request: main_models.GetLineageEdgesRequest,
+    ) -> main_models.GetLineageEdgesResponse:
+        runtime = RuntimeOptions()
+        return await self.get_lineage_edges_with_options_async(request, runtime)
+
+    def get_lineage_evidence_with_options(
+        self,
+        request: main_models.GetLineageEvidenceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLineageEvidenceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.process_id):
+            query['ProcessId'] = request.process_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLineageEvidence',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLineageEvidenceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_lineage_evidence_with_options_async(
+        self,
+        request: main_models.GetLineageEvidenceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLineageEvidenceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.process_id):
+            query['ProcessId'] = request.process_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLineageEvidence',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLineageEvidenceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_lineage_evidence(
+        self,
+        request: main_models.GetLineageEvidenceRequest,
+    ) -> main_models.GetLineageEvidenceResponse:
+        runtime = RuntimeOptions()
+        return self.get_lineage_evidence_with_options(request, runtime)
+
+    async def get_lineage_evidence_async(
+        self,
+        request: main_models.GetLineageEvidenceRequest,
+    ) -> main_models.GetLineageEvidenceResponse:
+        runtime = RuntimeOptions()
+        return await self.get_lineage_evidence_with_options_async(request, runtime)
+
+    def get_lineage_logical_object_with_options(
+        self,
+        request: main_models.GetLineageLogicalObjectRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLineageLogicalObjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.object_name):
+            query['ObjectName'] = request.object_name
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLineageLogicalObject',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLineageLogicalObjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_lineage_logical_object_with_options_async(
+        self,
+        request: main_models.GetLineageLogicalObjectRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLineageLogicalObjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.object_name):
+            query['ObjectName'] = request.object_name
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLineageLogicalObject',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLineageLogicalObjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_lineage_logical_object(
+        self,
+        request: main_models.GetLineageLogicalObjectRequest,
+    ) -> main_models.GetLineageLogicalObjectResponse:
+        runtime = RuntimeOptions()
+        return self.get_lineage_logical_object_with_options(request, runtime)
+
+    async def get_lineage_logical_object_async(
+        self,
+        request: main_models.GetLineageLogicalObjectRequest,
+    ) -> main_models.GetLineageLogicalObjectResponse:
+        runtime = RuntimeOptions()
+        return await self.get_lineage_logical_object_with_options_async(request, runtime)
+
+    def get_lineage_object_name_with_options(
+        self,
+        request: main_models.GetLineageObjectNameRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLineageObjectNameResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.catalog):
+            query['Catalog'] = request.catalog
+        if not DaraCore.is_null(request.column):
+            query['Column'] = request.column
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.schema):
+            query['Schema'] = request.schema
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLineageObjectName',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLineageObjectNameResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_lineage_object_name_with_options_async(
+        self,
+        request: main_models.GetLineageObjectNameRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLineageObjectNameResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.catalog):
+            query['Catalog'] = request.catalog
+        if not DaraCore.is_null(request.column):
+            query['Column'] = request.column
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.schema):
+            query['Schema'] = request.schema
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLineageObjectName',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLineageObjectNameResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_lineage_object_name(
+        self,
+        request: main_models.GetLineageObjectNameRequest,
+    ) -> main_models.GetLineageObjectNameResponse:
+        runtime = RuntimeOptions()
+        return self.get_lineage_object_name_with_options(request, runtime)
+
+    async def get_lineage_object_name_async(
+        self,
+        request: main_models.GetLineageObjectNameRequest,
+    ) -> main_models.GetLineageObjectNameResponse:
+        runtime = RuntimeOptions()
+        return await self.get_lineage_object_name_with_options_async(request, runtime)
+
     def get_log_sync_to_slswith_options(
         self,
         request: main_models.GetLogSyncToSLSRequest,
@@ -15715,6 +16137,88 @@ class Client(OpenApiClient):
     ) -> main_models.GetLogSyncToSLSResponse:
         runtime = RuntimeOptions()
         return await self.get_log_sync_to_slswith_options_async(request, runtime)
+
+    def get_operator_task_with_options(
+        self,
+        request: main_models.GetOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetOperatorTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.include_data):
+            query['IncludeData'] = request.include_data
+        if not DaraCore.is_null(request.item_ids):
+            query['ItemIds'] = request.item_ids
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetOperatorTask',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetOperatorTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_operator_task_with_options_async(
+        self,
+        request: main_models.GetOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetOperatorTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.include_data):
+            query['IncludeData'] = request.include_data
+        if not DaraCore.is_null(request.item_ids):
+            query['ItemIds'] = request.item_ids
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetOperatorTask',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetOperatorTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_operator_task(
+        self,
+        request: main_models.GetOperatorTaskRequest,
+    ) -> main_models.GetOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return self.get_operator_task_with_options(request, runtime)
+
+    async def get_operator_task_async(
+        self,
+        request: main_models.GetOperatorTaskRequest,
+    ) -> main_models.GetOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return await self.get_operator_task_with_options_async(request, runtime)
 
     def get_semantic_view_with_options(
         self,
@@ -17951,6 +18455,96 @@ class Client(OpenApiClient):
     ) -> main_models.ListApsWebhookResponse:
         runtime = RuntimeOptions()
         return await self.list_aps_webhook_with_options_async(request, runtime)
+
+    def list_edge_evidence_with_options(
+        self,
+        request: main_models.ListEdgeEvidenceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListEdgeEvidenceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.after_process_id):
+            query['AfterProcessId'] = request.after_process_id
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.source_object_name):
+            query['SourceObjectName'] = request.source_object_name
+        if not DaraCore.is_null(request.target_object_name):
+            query['TargetObjectName'] = request.target_object_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListEdgeEvidence',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListEdgeEvidenceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_edge_evidence_with_options_async(
+        self,
+        request: main_models.ListEdgeEvidenceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListEdgeEvidenceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.after_process_id):
+            query['AfterProcessId'] = request.after_process_id
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.source_object_name):
+            query['SourceObjectName'] = request.source_object_name
+        if not DaraCore.is_null(request.target_object_name):
+            query['TargetObjectName'] = request.target_object_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListEdgeEvidence',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListEdgeEvidenceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_edge_evidence(
+        self,
+        request: main_models.ListEdgeEvidenceRequest,
+    ) -> main_models.ListEdgeEvidenceResponse:
+        runtime = RuntimeOptions()
+        return self.list_edge_evidence_with_options(request, runtime)
+
+    async def list_edge_evidence_async(
+        self,
+        request: main_models.ListEdgeEvidenceRequest,
+    ) -> main_models.ListEdgeEvidenceResponse:
+        runtime = RuntimeOptions()
+        return await self.list_edge_evidence_with_options_async(request, runtime)
 
     def list_knowledge_files_with_options(
         self,
@@ -20225,6 +20819,10 @@ class Client(OpenApiClient):
             query['ReservedNodeCount'] = request.reserved_node_count
         if not DaraCore.is_null(request.reserved_node_size):
             query['ReservedNodeSize'] = request.reserved_node_size
+        if not DaraCore.is_null(request.routing_controller_node_count_paid):
+            query['RoutingControllerNodeCountPaid'] = request.routing_controller_node_count_paid
+        if not DaraCore.is_null(request.routing_controller_node_size):
+            query['RoutingControllerNodeSize'] = request.routing_controller_node_size
         if not DaraCore.is_null(request.storage_resource):
             query['StorageResource'] = request.storage_resource
         req = open_api_util_models.OpenApiRequest(
@@ -20273,6 +20871,10 @@ class Client(OpenApiClient):
             query['ReservedNodeCount'] = request.reserved_node_count
         if not DaraCore.is_null(request.reserved_node_size):
             query['ReservedNodeSize'] = request.reserved_node_size
+        if not DaraCore.is_null(request.routing_controller_node_count_paid):
+            query['RoutingControllerNodeCountPaid'] = request.routing_controller_node_count_paid
+        if not DaraCore.is_null(request.routing_controller_node_size):
+            query['RoutingControllerNodeSize'] = request.routing_controller_node_size
         if not DaraCore.is_null(request.storage_resource):
             query['StorageResource'] = request.storage_resource
         req = open_api_util_models.OpenApiRequest(
@@ -23316,6 +23918,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.stop_formation_crawler_with_options_async(request, runtime)
 
+    def submit_operator_task_with_options(
+        self,
+        request: main_models.SubmitOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitOperatorTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.idempotency_key):
+            query['IdempotencyKey'] = request.idempotency_key
+        if not DaraCore.is_null(request.inputs):
+            query['Inputs'] = request.inputs
+        if not DaraCore.is_null(request.operator):
+            query['Operator'] = request.operator
+        if not DaraCore.is_null(request.output):
+            query['Output'] = request.output
+        if not DaraCore.is_null(request.parameters):
+            query['Parameters'] = request.parameters
+        if not DaraCore.is_null(request.version):
+            query['Version'] = request.version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitOperatorTask',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitOperatorTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_operator_task_with_options_async(
+        self,
+        request: main_models.SubmitOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitOperatorTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.idempotency_key):
+            query['IdempotencyKey'] = request.idempotency_key
+        if not DaraCore.is_null(request.inputs):
+            query['Inputs'] = request.inputs
+        if not DaraCore.is_null(request.operator):
+            query['Operator'] = request.operator
+        if not DaraCore.is_null(request.output):
+            query['Output'] = request.output
+        if not DaraCore.is_null(request.parameters):
+            query['Parameters'] = request.parameters
+        if not DaraCore.is_null(request.version):
+            query['Version'] = request.version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitOperatorTask',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitOperatorTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_operator_task(
+        self,
+        request: main_models.SubmitOperatorTaskRequest,
+    ) -> main_models.SubmitOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return self.submit_operator_task_with_options(request, runtime)
+
+    async def submit_operator_task_async(
+        self,
+        request: main_models.SubmitOperatorTaskRequest,
+    ) -> main_models.SubmitOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_operator_task_with_options_async(request, runtime)
+
     def submit_result_export_job_with_options(
         self,
         request: main_models.SubmitResultExportJobRequest,
@@ -24135,6 +24831,88 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateFormationCrawlerScheduleStateResponse:
         runtime = RuntimeOptions()
         return await self.update_formation_crawler_schedule_state_with_options_async(request, runtime)
+
+    def update_knowledge_file_title_with_options(
+        self,
+        request: main_models.UpdateKnowledgeFileTitleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateKnowledgeFileTitleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.file_id):
+            query['FileId'] = request.file_id
+        if not DaraCore.is_null(request.file_location):
+            query['FileLocation'] = request.file_location
+        if not DaraCore.is_null(request.title):
+            query['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateKnowledgeFileTitle',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateKnowledgeFileTitleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_knowledge_file_title_with_options_async(
+        self,
+        request: main_models.UpdateKnowledgeFileTitleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateKnowledgeFileTitleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.file_id):
+            query['FileId'] = request.file_id
+        if not DaraCore.is_null(request.file_location):
+            query['FileLocation'] = request.file_location
+        if not DaraCore.is_null(request.title):
+            query['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateKnowledgeFileTitle',
+            version = '2021-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateKnowledgeFileTitleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_knowledge_file_title(
+        self,
+        request: main_models.UpdateKnowledgeFileTitleRequest,
+    ) -> main_models.UpdateKnowledgeFileTitleResponse:
+        runtime = RuntimeOptions()
+        return self.update_knowledge_file_title_with_options(request, runtime)
+
+    async def update_knowledge_file_title_async(
+        self,
+        request: main_models.UpdateKnowledgeFileTitleRequest,
+    ) -> main_models.UpdateKnowledgeFileTitleResponse:
+        runtime = RuntimeOptions()
+        return await self.update_knowledge_file_title_with_options_async(request, runtime)
 
     def update_lake_storage_with_options(
         self,

@@ -33,10 +33,9 @@ class ListResultExportJobHistoryRequest(DaraModel):
         # 
         # > The end time must be later than the start time.
         self.end_time = end_time
-        # The sorting conditions for SQL statements based on specified fields. The value is in JSON format and is an ordered JSON array that specifies composite sorting based on the sequence of the input array. The array contains the `Field` and `Type` fields. Example: `[{"Field":"CreateTimee", "Type": "desc" }]`. Details:
-        # 
-        # - `Field`: the name of the field by which to sort the statements. Valid values:
-        #     - `CreateTime`: the execution start time.
+        # The sorting rules for SQL statements based on specified fields. The value is a JSON array that specifies composite sorting in the order of the input array. The array contains the `Field` and `Type` fields. Example: `[{"Field":"CreateTimee", "Type": "desc" }]`.
+        # - `Field`: the name of the field by which to sort. Valid values:
+        #     - `CreateTime`: the start time of the execution.
         #     - `Status`: the execution status.
         #     - `DatabaseUser`: the username.
         #     - `TimeCost`: the execution duration.
@@ -49,7 +48,7 @@ class ListResultExportJobHistoryRequest(DaraModel):
         #     - `Desc`: descending order.
         #     - `Asc`: ascending order.
         self.order = order
-        # The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type.
+        # The page number. The value must be an integer greater than 0 and less than or equal to the maximum integer value.
         self.page_number = page_number
         # The number of entries per page. Valid values:
         # - **30** (default)

@@ -64,11 +64,11 @@ class DescribeLakeCacheSizeResponseBodyData(DaraModel):
         enable_lake_cache: bool = None,
         instances: List[str] = None,
     ):
-        # The size of the lake storage acceleration cache space, in GB.
+        # The size of the lake storage acceleration cache space. Unit: GB.
         self.capacity = capacity
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
-        # The used capacity of the lake storage cache space, in GB.
+        # The used capacity of the lake storage cache space. Unit: GB.
         self.data_size = data_size
         # Indicates whether lake storage acceleration is enabled.
         self.enable_lake_cache = enable_lake_cache

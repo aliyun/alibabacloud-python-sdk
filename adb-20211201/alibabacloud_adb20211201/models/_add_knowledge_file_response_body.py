@@ -11,9 +11,9 @@ class AddKnowledgeFileResponseBody(DaraModel):
         location: str = None,
         request_id: str = None,
     ):
-        # The ID of the imported file.
+        # The ID of the ingested file.
         self.id = id
-        # The location of the imported file.
+        # The location of the ingested file.
         self.location = location
         # Id of the request
         self.request_id = request_id

@@ -14,8 +14,7 @@ class DescribeBackupPolicyRequest(DaraModel):
         resource_owner_id: int = None,
     ):
         # The cluster ID.
-        # 
-        # > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the details of all AnalyticDB for MySQL clusters in the destination region, including the cluster ID.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specific region, including the cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id

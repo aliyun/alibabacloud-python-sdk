@@ -23,7 +23,7 @@ class DescribeAutoRenewalAttributeShrinkRequest(DaraModel):
         self.owner_id = owner_id
         # The page number. The value must be a positive integer that is greater than 0 and does not exceed the maximum value of the Integer data type. Default value: **1**.
         self.page_number = page_number
-        # The number of entries to return on each page. Valid values:
+        # The number of entries per page. Valid values:
         # - **30** (default)
         # - **50**
         # - **100**

@@ -34,7 +34,7 @@ class DescribePerformanceViewAttributeResponseBody(DaraModel):
         self.fill_origin_view_keys = fill_origin_view_keys
         # The request ID.
         self.request_id = request_id
-        # The details of the monitoring view.
+        # The monitoring view details.
         self.view_detail = view_detail
         # The name of the monitoring view.
         self.view_name = view_name
@@ -212,6 +212,12 @@ class DescribePerformanceViewAttributeResponseBodyViewDetailCategoriesKeys(DaraM
         key_name: str = None,
         selected: bool = None,
     ):
+        # The multi-cluster automatic scaling (AutoMC) status of the resource groups to which the monitoring metrics apply.
+        # 
+        # - `true`: matches resource groups with AutoMC enabled.
+        # - `false`: matches resource groups with AutoMC disabled.
+        # 
+        # If this field is not returned, the metrics are not filtered by AutoMC status. The chart for this metric is displayed only when `Selected` is `true` and all configured filter conditions are met.
         self.enable_auto_mc = enable_auto_mc
         # The list of applicable cluster engines.
         self.engine = engine

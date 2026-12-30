@@ -15,8 +15,8 @@ class CreatePerformanceViewResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # The creation result. Valid values:
         # 
-        # - **SUCCESS**: succeeded.
-        # - **FAILED**: failed.
+        # - **SUCCESS**: success
+        # - **FAILED**: failed
         self.create_status = create_status
         # The request ID.
         self.request_id = request_id

@@ -11,13 +11,13 @@ class ListKnowledgeTagsRequest(DaraModel):
         file_id: str = None,
         file_location: str = None,
     ):
-        # The ADB instance ID.
+        # The ID of the ADB instance.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The file ID.
+        # The ID of the file.
         self.file_id = file_id
-        # The location of the knowledge base document.
+        # The address of the knowledge base document.
         self.file_location = file_location
 
     def validate(self):

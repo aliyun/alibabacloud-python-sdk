@@ -14,7 +14,7 @@ class DescribeCompactionServiceSwitchRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The ID of the region where the instance resides. The value must be the same as the region of the instance specified by DBClusterId.
+        # The ID of the region where the instance resides. This value must match the region of the instance specified by DBClusterId.
         self.region_id = region_id
 
     def validate(self):

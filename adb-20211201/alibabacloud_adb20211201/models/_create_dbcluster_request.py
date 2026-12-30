@@ -32,6 +32,8 @@ class CreateDBClusterRequest(DaraModel):
         resource_group_id: str = None,
         restore_to_time: str = None,
         restore_type: str = None,
+        routing_controller_node_count_paid: str = None,
+        routing_controller_node_size: str = None,
         secondary_vswitch_id: str = None,
         secondary_zone_id: str = None,
         source_db_cluster_id: str = None,
@@ -47,13 +49,12 @@ class CreateDBClusterRequest(DaraModel):
         # The AI node specifications.
         self.ainode_spec = ainode_spec
         # The ID of the backup set used for restoration.
-        # > You can call the [DescribeBackups](https://help.aliyun.com/document_detail/612318.html) operation to query the backup sets of the cluster.
+        # You can call the [DescribeBackups](https://help.aliyun.com/document_detail/612318.html) operation to query the backup sets of the cluster.
         self.backup_set_id = backup_set_id
         # The region of the source cluster.
-        # > This parameter is required for cross-region cloning.
+        # This parameter is required for cross-region cloning.
         self.clone_source_region_id = clone_source_region_id
-        # The reserved compute resources. Valid values: 0 ACU to 4096 ACU, in steps of 16 ACU. 1 ACU is approximately equal to 1 core and 4 GB of memory.
-        # > You must include the unit when you specify this parameter.
+        # The reserved computing resources. Valid values: 0 ACU to 4096 ACU. Step: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory. Specify the unit when you set this parameter.
         self.compute_resource = compute_resource
         # The description of the cluster.
         # - The description cannot start with `http://` or `https://`.
@@ -67,7 +68,7 @@ class CreateDBClusterRequest(DaraModel):
         self.dbcluster_version = dbcluster_version
         # Specifies whether to enable cloud disk encryption.
         self.disk_encryption = disk_encryption
-        # Specifies whether to allocate all reserved compute resources to the default resource group (user_default). Valid values:
+        # Specifies whether to allocate all reserved computing resources to the default resource group (user_default). Valid values:
         # - **true** (default): yes.
         # - **false**: no.
         self.enable_default_resource_pool = enable_default_resource_pool
@@ -76,7 +77,7 @@ class CreateDBClusterRequest(DaraModel):
         # - **false**: disables SSL encryption.
         self.enable_ssl = enable_ssl
         # The ID of the key used to encrypt cloud disk data.
-        # > This parameter is used only when cloud disk encryption is enabled for the AnalyticDB for MySQL cluster.
+        # This parameter is used only when cloud disk encryption is enabled for the AnalyticDB for MySQL cluster.
         self.kms_id = kms_id
         # The billing method. Valid values:
         # - **Postpaid**: pay-as-you-go.
@@ -87,7 +88,7 @@ class CreateDBClusterRequest(DaraModel):
         # The subscription period of the subscription cluster. Valid values:
         # - **Year**: yearly subscription.
         # - **Month**: monthly subscription.
-        # > This parameter is required when PayType is set to **Prepaid**.
+        # This parameter is required when PayType is set to **Prepaid**.
         self.period = period
         # The product form. Valid values:
         # - **IntegrationForm**: integrated form.
@@ -96,17 +97,16 @@ class CreateDBClusterRequest(DaraModel):
         # The product edition. Valid values:
         # - **BasicVersion**: Basic Edition.
         # - **EnterpriseVersion**: Enterprise Edition.
-        # > This parameter is required only when ProductForm is set to IntegrationForm.
+        # This parameter is required only when ProductForm is set to IntegrationForm.
         self.product_version = product_version
-        # The region ID.
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of a specified Data Lakehouse Edition cluster.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of a specified Data Lakehouse Edition cluster.
         # 
         # This parameter is required.
         self.region_id = region_id
         # The number of reserved nodes. 
-        # - For Enterprise Edition, the default value is 3, and the step size is 3.
+        # - For Enterprise Edition, the default value is 3 and the step is 3.
         # - For Basic Edition, the default value is 1.
-        # > This parameter is required only when ProductForm is set to IntegrationForm.
+        # This parameter is required only when ProductForm is set to IntegrationForm.
         self.reserved_node_count = reserved_node_count
         # The reserved node specifications. Unit: ACU.
         self.reserved_node_size = reserved_node_size
@@ -115,26 +115,29 @@ class CreateDBClusterRequest(DaraModel):
         # The point in time to which you want to restore the cluster.
         self.restore_to_time = restore_to_time
         # The restoration method. Valid values:
-        # * **backup**: restores the cluster from a backup set. You must also specify the **BackupSetId** and **SourceDBClusterId** parameters.
-        # * **timepoint**: restores the cluster to a specific point in time. You must also specify the **RestoreToTime** and **SourceDBClusterId** parameters.
+        # - **backup**: restores the cluster from a backup set. You must also specify the **BackupSetId** and **SourceDBClusterId** parameters.
+        # - **timepoint**: restores the cluster to a specific point in time. You must also specify the **RestoreToTime** and **SourceDBClusterId** parameters.
         self.restore_type = restore_type
+        # The number of purchased routing controller (RC) nodes. Pass an integer string with a value from 1 to 128. This parameter is required when public cloud customers purchase instances that support RC purchases, and must be passed together with RoutingControllerNodeSize.
+        self.routing_controller_node_count_paid = routing_controller_node_count_paid
+        # The specifications of a single routing controller (RC) node. Unit: ACU. Pass a pure numeric string, such as 4 for 4 ACUs. The available specifications are subject to the sales configurations in the target region. This parameter is required when public cloud customers purchase instances that support RC purchases, and must be passed together with RoutingControllerNodeCountPaid.
+        self.routing_controller_node_size = routing_controller_node_size
         # The ID of the secondary vSwitch.
-        # > The value of this parameter cannot be the same as the value of the VSwitchId parameter.
+        # The value of this parameter cannot be the same as the value of the VSwitchId parameter.
         self.secondary_vswitch_id = secondary_vswitch_id
         # The ID of the secondary zone.
-        # > The value of this parameter cannot be the same as the value of the ZoneId parameter.
+        # The value of this parameter cannot be the same as the value of the ZoneId parameter.
         self.secondary_zone_id = secondary_zone_id
-        # The source instance ID of the AnalyticDB for MySQL Data Warehouse Edition cluster. If you specify this parameter, you can recover the Data Lakehouse Edition cluster from the Data Warehouse Edition cluster.
+        # The source instance ID of the AnalyticDB for MySQL Data Warehouse Edition cluster. If you specify this parameter, a Data Lakehouse Edition cluster is recovered from the Data Warehouse Edition cluster.
         self.source_db_cluster_id = source_db_cluster_id
-        # The reserved storage resources. Valid values: 0 ACU to 2064 ACU, in steps of 24 ACU. 1 ACU is approximately equal to 1 core and 4 GB of memory.
-        # > You must include the unit when you specify this parameter.
+        # The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory. Specify the unit when you set this parameter.
         self.storage_resource = storage_resource
         # The tags.
         self.tag = tag
         # The subscription duration of the subscription cluster. Valid values:
-        # - When **Period** is set to Year, valid values are 1 to 3.
-        # - When **Period** is set to Month, valid values are 1 to 9.
-        # > This parameter is required when PayType is set to **Prepaid**.
+        # - If **Period** is set to Year, valid values are 1 to 3.
+        # - If **Period** is set to Month, valid values are 1 to 9.
+        # This parameter is required when PayType is set to **Prepaid**.
         self.used_time = used_time
         # The ID of the virtual private cloud (VPC).
         # 
@@ -144,8 +147,7 @@ class CreateDBClusterRequest(DaraModel):
         # 
         # This parameter is required.
         self.v_switch_id = v_switch_id
-        # The zone ID.
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the zone ID of a specified Data Lakehouse Edition cluster.
+        # The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the zone ID of a specified Data Lakehouse Edition cluster.
         # 
         # This parameter is required.
         self.zone_id = zone_id
@@ -226,6 +228,12 @@ class CreateDBClusterRequest(DaraModel):
 
         if self.restore_type is not None:
             result['RestoreType'] = self.restore_type
+
+        if self.routing_controller_node_count_paid is not None:
+            result['RoutingControllerNodeCountPaid'] = self.routing_controller_node_count_paid
+
+        if self.routing_controller_node_size is not None:
+            result['RoutingControllerNodeSize'] = self.routing_controller_node_size
 
         if self.secondary_vswitch_id is not None:
             result['SecondaryVSwitchId'] = self.secondary_vswitch_id
@@ -326,6 +334,12 @@ class CreateDBClusterRequest(DaraModel):
         if m.get('RestoreType') is not None:
             self.restore_type = m.get('RestoreType')
 
+        if m.get('RoutingControllerNodeCountPaid') is not None:
+            self.routing_controller_node_count_paid = m.get('RoutingControllerNodeCountPaid')
+
+        if m.get('RoutingControllerNodeSize') is not None:
+            self.routing_controller_node_size = m.get('RoutingControllerNodeSize')
+
         if m.get('SecondaryVSwitchId') is not None:
             self.secondary_vswitch_id = m.get('SecondaryVSwitchId')
 
@@ -364,11 +378,11 @@ class CreateDBClusterRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
-        # > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+        # The tag key. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of Tag.N.Key corresponds to Tag.N.Value.
+        # The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
         self.key = key
-        # The tag value. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
-        # > The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+        # The tag value. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of Tag.N.Key corresponds to Tag.N.Value.
+        # The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
         self.value = value
 
     def validate(self):

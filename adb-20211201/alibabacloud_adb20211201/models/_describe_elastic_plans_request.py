@@ -16,19 +16,16 @@ class DescribeElasticPlansRequest(DaraModel):
         type: str = None,
     ):
         # The cluster ID.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612397.html) operation to query the IDs of all AnalyticDB for MySQL clusters within a region.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612397.html) operation to view the cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The name of the scaling plan.
-        # 
-        # > If you do not specify this parameter, all scaling plans are queried.
+        # The name of the elastic plan.
+        # > If you leave this parameter empty, all elastic plans are queried.
         self.elastic_plan_name = elastic_plan_name
-        # Specifies whether to query the scaling plans that are immediately enabled after the plans are created. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Specifies whether to enable the elastic plan after it is created. Valid values:
+        # - **true**: Enabled.
+        # - **false**: Not enabled.
         self.enabled = enabled
         # The page number.
         # 
@@ -39,14 +36,12 @@ class DescribeElasticPlansRequest(DaraModel):
         # This parameter is required.
         self.page_size = page_size
         # The name of the resource group.
-        # 
-        # > *   If you do not specify this parameter, the scaling plans of all resource groups are queried, covering the interactive resource group type and the elastic I/O unit (EIU) type.
-        # >*   You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the name of a resource group within a cluster.
+        # > - If you leave this parameter empty, elastic plans of all resource groups are queried, including Interactive resource groups and storage acceleration services (EIUs).
+        # > - You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to view the resource group name of the cluster.
         self.resource_group_name = resource_group_name
-        # The type of the scaling plan. Valid values:
-        # 
-        # *   **EXECUTOR**: the interactive resource group type, which specifies the computing resource type.
-        # *   **WORKER**: the EIU type.
+        # The type of the elastic plan. Valid values:
+        # - **EXECUTOR**: Interactive resource group, which is a compute resource type.
+        # - **WORKER**: Storage acceleration service (EIU).
         self.type = type
 
     def validate(self):

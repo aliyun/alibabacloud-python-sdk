@@ -11,13 +11,12 @@ class DescribeResourceGroupSpecRequest(DaraModel):
         region_id: str = None,
         resource_group_type: str = None,
     ):
-        # The Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster ID.
+        # The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The region ID of the cluster.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
         self.region_id = region_id
         # The type of the resource group.
         # 

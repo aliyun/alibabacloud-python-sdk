@@ -25,9 +25,9 @@ class ListApsWebhookResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The webhook array.
+        # The array of webhooks.
         self.webhook = webhook
 
     def validate(self):
@@ -103,7 +103,7 @@ class ListApsWebhookResponseBodyWebhook(DaraModel):
         self.name = name
         # The request URL.
         self.url = url
-        # The webhook ID.
+        # The ID of the webhook to be deleted.
         self.webhook_id = webhook_id
         # The webhook type.
         self.webhook_type = webhook_type

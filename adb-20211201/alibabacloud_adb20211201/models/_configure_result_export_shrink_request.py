@@ -14,22 +14,22 @@ class ConfigureResultExportShrinkRequest(DaraModel):
         sls_info_shrink: str = None,
     ):
         # The cluster ID.
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the cluster IDs of all AnalyticDB for MySQL clusters in the destination region.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters in the specified region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
         # The export type. Valid values:
         # 
-        # - SLS: Exports data to SLS.
-        # - OSS: Exports data to OSS.
+        # - SLS: Exports data to Simple Log Service (SLS).
+        # - OSS: Exports data to Object Storage Service (OSS).
         self.export_type = export_type
-        # The OSS configuration information when the export destination is OSS.
+        # The OSS configuration information when the export type is OSS.
         self.oss_info_shrink = oss_info_shrink
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The SLS configuration information when the export destination is SLS.
+        # The SLS configuration information when the export type is SLS.
         self.sls_info_shrink = sls_info_shrink
 
     def validate(self):

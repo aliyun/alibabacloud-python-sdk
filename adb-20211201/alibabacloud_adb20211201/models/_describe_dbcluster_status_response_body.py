@@ -14,7 +14,7 @@ class DescribeDBClusterStatusResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The cluster status list.
+        # The list of cluster statuses.
         self.status = status
 
     def validate(self):

@@ -24,7 +24,7 @@ class DescribeAPSADBInstancesResponseBody(DaraModel):
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The list of items.
+        # The list.
         self.items = items
         # The additional information about the call result. Valid values:
         # - If the request is normal, **Success** is returned. 
@@ -40,7 +40,7 @@ class DescribeAPSADBInstancesResponseBody(DaraModel):
         # - **true**: The call was successful.
         # - **false**: The call failed.
         self.success = success
-        # The total number of returned entries.
+        # The total number of entries returned.
         self.total_count = total_count
 
     def validate(self):
@@ -142,7 +142,7 @@ class DescribeAPSADBInstancesResponseBodyItems(DaraModel):
         self.reserved_acu = reserved_acu
         # The specifications of reserved storage resources.
         self.storage_resource = storage_resource
-        # The zone ID of the cluster.
+        # The ID of the zone where the cluster is deployed.
         self.zone_id = zone_id
 
     def validate(self):

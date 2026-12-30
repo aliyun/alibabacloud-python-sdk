@@ -18,9 +18,9 @@ class CreateLakeStorageResponseBody(DaraModel):
         self.code = code
         # The details of cluster resource usage.
         self.data = data
-        # The HTTP status code returned. 200 indicates that the request was successful.
+        # The HTTP status code returned. A status code of 200 indicates that the request was sent successfully.
         self.http_status_code = http_status_code
-        # The explicit job ID returned if the creation operation is asynchronous.
+        # The job ID returned if the creation operation is implemented asynchronously.
         self.message = message
         # Id of the request
         self.request_id = request_id

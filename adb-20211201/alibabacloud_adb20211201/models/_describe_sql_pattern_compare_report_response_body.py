@@ -18,25 +18,25 @@ class DescribeSqlPatternCompareReportResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The Pattern details on the current page. An empty array is returned if no results match the conditions.
+        # The pattern details on the current page. An empty array is returned if no matching results are found.
         self.items = items
-        # The analysis metric. Valid values:
+        # The analysis dimension. Valid values:
         # 
-        # - `QUERY_COUNT`: the number of query executions.
-        # - `CPU_COST`: the CPU consumption.
-        # - `SHUFFLE_SIZE`: the amount of shuffle data.
-        # - `PEAK_MEMORY`: the peak memory consumption.
-        # - `SCAN_SIZE`: the amount of scanned data.
+        # - `QUERY_COUNT`: The number of query executions.
+        # - `CPU_COST`: The CPU consumption.
+        # - `SHUFFLE_SIZE`: The shuffle data volume.
+        # - `PEAK_MEMORY`: The peak memory consumption.
+        # - `SCAN_SIZE`: The scanned data volume.
         self.metric_type = metric_type
-        # The page number of the returned page, starting from 1.
+        # The current page number, starting from 1.
         self.page_number = page_number
         # The maximum number of entries returned per page for this query.
         self.page_size = page_size
-        # The ID of the SQL Pattern comparison report.
+        # The ID of the SQL pattern comparison report.
         self.report_id = report_id
         # The request ID.
         self.request_id = request_id
-        # The total number of Patterns that match the current report, analysis dimension, and change rate filter conditions. This is not the number of entries on the current page.
+        # The total number of patterns that match the current report, analysis dimension, and change rate filter conditions. This is not the number of entries on the current page.
         self.total_count = total_count
 
     def validate(self):
@@ -122,51 +122,51 @@ class DescribeSqlPatternCompareReportResponseBodyItems(DaraModel):
         total_query_time: str = None,
         total_scan_cost: str = None,
     ):
-        # The display string of the average execution duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.
+        # The display string for the average execution duration in Time 2, in seconds. Returned only in the CPU_COST dimension.
         self.avg_execution_time = avg_execution_time
-        # The display string of the average planning duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.
+        # The display string for the average planning duration in Time 2, in seconds. Returned only in the CPU_COST dimension.
         self.avg_planning_time = avg_planning_time
-        # The display string of the average query response time for Time 2, in seconds. This field is returned for all analysis dimensions.
+        # The display string for the average query response time in Time 2, in seconds. Returned in all analysis dimensions.
         self.avg_rt = avg_rt
-        # The display string of the maximum execution duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.
+        # The display string for the maximum execution duration in Time 2, in seconds. Returned only in the CPU_COST dimension.
         self.max_execution_time = max_execution_time
-        # The display string of the maximum planning duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.
+        # The display string for the maximum planning duration in Time 2, in seconds. Returned only in the CPU_COST dimension.
         self.max_planning_time = max_planning_time
-        # The display string of the maximum query response time for Time 2, in seconds. This field is returned for all analysis dimensions.
+        # The display string for the maximum query response time in Time 2, in seconds. Returned in all analysis dimensions.
         self.max_rt = max_rt
-        # The primary metric mapping for the current analysis dimension. Valid keys:
+        # The primary metric mapping of the current analysis dimension. Valid values for the key:
         # 
-        # - `QUERY_COUNT`: the number of query executions.
-        # - `CPU_COST`: the CPU consumption.
-        # - `SHUFFLE_SIZE`: the shuffle data volume.
-        # - `PEAK_MEMORY`: the peak memory consumption.
-        # - `SCAN_SIZE`: the scan data volume.
+        # - QUERY_COUNT: The number of query executions.
+        # - CPU_COST: The CPU consumption.
+        # - SHUFFLE_SIZE: The shuffle data volume.
+        # - PEAK_MEMORY: The peak memory consumption.
+        # - SCAN_SIZE: The scan data volume.
         # 
-        # > Each result contains only one key that matches the `MetricType` request parameter.
+        # > Each result contains only one key that matches the MetricType request parameter.
         self.metric_values = metric_values
-        # The parameterized SQL Pattern text. This field is empty or not returned when IncludePattern is set to false. When the text is unavailable, a prompt containing a hash identifier may be returned.
+        # The parameterized SQL pattern text. If IncludePattern is false, this field is empty or not returned. If the text is unavailable, a prompt containing the hash identifier may be returned.
         self.pattern = pattern
-        # The number of query executions for Time 2, in count. This field is returned for the CPU_COST, SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE dimensions.
+        # The number of query executions in Time 2, in times. Returned in the CPU_COST, SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE dimensions.
         self.query_count = query_count
-        # The display string of the number of query executions for Time 2. The applicable scope is the same as QueryCount.
+        # The display string for the number of query executions in Time 2. The applicable scope is the same as that of QueryCount.
         self.query_count_display_value = query_count_display_value
-        # The global sequence number in the current filtered and sorted results, starting from 1 and numbered continuously across pages.
+        # The global serial number in the current filtered and sorted results. The number starts from 1 and is continuous across pages.
         self.rank = rank
-        # The change level for the current analysis dimension. Valid values:
+        # The change level of the current analysis dimension. Valid values:
         # 
-        # - `NEW`: A new Pattern. Returned only for NEW reports.
-        # - `SLIGHT`: A slight change. The average change rate is in the range of (0%, 20%].
-        # - `MODERATE`: A moderate change. The average change rate is in the range of (20%, 50%].
-        # - `HIGH`: A high change. The average change rate is in the range of (50%, 100%].
-        # - `SEVERE`: A severe change. The average change rate is greater than 100%, or the change represents zero-baseline growth.
+        # - NEW: New pattern. Returned only in NEW reports.
+        # - SLIGHT: Slight change. The average change rate is (0%, 20%].
+        # - MODERATE: Moderate change. The average change rate is (20%, 50%].
+        # - HIGH: High change. The average change rate is (50%, 100%].
+        # - SEVERE: Severe change. The average change rate is greater than 100%, or it belongs to zero-baseline growth.
         # 
-        # > The change level only indicates the magnitude of metric growth and cannot be used alone to determine the cause of a fault.
+        # > The change level only indicates the metric growth amplitude and cannot be used alone to determine the cause of a fault.
         self.risk_level = risk_level
-        # The hash identifier of the SQL Pattern, returned as a string. Store and pass this value as a string to avoid precision loss caused by numeric conversion.
+        # The hash identifier of the SQL pattern, returned as a string. Save and pass it as a string to avoid precision loss caused by converting it to a number.
         self.sql_pattern_hash = sql_pattern_hash
-        # The display string of the total query duration for Time 2, in seconds. This field is returned only for the QUERY_COUNT dimension.
+        # The display string for the total query duration in Time 2, in seconds. Returned only in the QUERY_COUNT dimension.
         self.total_query_time = total_query_time
-        # The display string of the total scan duration for Time 2, in seconds. This field is returned only for the SCAN_SIZE dimension.
+        # The display string for the total scan duration in Time 2, in seconds. Returned only in the SCAN_SIZE dimension.
         self.total_scan_cost = total_scan_cost
 
     def validate(self):

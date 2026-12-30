@@ -45,9 +45,9 @@ class CreateDBResourceGroupRequest(DaraModel):
         # - MultiCluster
         # - AI
         self.classification = classification
-        # The reserved parameter. This parameter is not applicable.
+        # The reserved parameter.
         self.cluster_mode = cluster_mode
-        # The reserved parameter. This parameter is not applicable.
+        # The reserved parameter.
         self.cluster_size_resource = cluster_size_resource
         # The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
         # 
@@ -80,7 +80,7 @@ class CreateDBResourceGroupRequest(DaraModel):
         # 
         # This parameter is required.
         self.group_type = group_type
-        # The reserved parameter. This parameter is not applicable.
+        # The reserved parameter.
         self.max_cluster_count = max_cluster_count
         # The maximum reserved computing resources, in ACUs.
         # - If the resource group type is Interactive, the maximum reserved computing resources are the currently unallocated resources of the cluster, and the step size is 16 ACUs.
@@ -88,7 +88,7 @@ class CreateDBResourceGroupRequest(DaraModel):
         self.max_compute_resource = max_compute_resource
         # The maximum number of GPUs.
         self.max_gpu_quantity = max_gpu_quantity
-        # The reserved parameter. This parameter is not applicable.
+        # The reserved parameter.
         self.min_cluster_count = min_cluster_count
         # The minimum reserved computing resources, in ACUs.
         # - If the resource group type is Interactive, the minimum reserved computing resources are 16 ACUs.
@@ -103,16 +103,16 @@ class CreateDBResourceGroupRequest(DaraModel):
         # 
         # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/612393.html) operation to query the region ID of an AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
         self.region_id = region_id
-        # The job routing rules.
+        # The job delivery rules.
         self.rules = rules
-        # The scale-out policy for the resource group. Valid values:
-        # - AutoScaling: enables the AutoScaling policy for auto scaling.
-        # - Disable: disables auto scaling.
-        # - MultiCluster: enables the MultiCluster policy for auto scaling.
+        # The scale-out policy of the resource group. Valid values:
+        # - AutoScaling: enables the AutoScaling auto-elastic policy.
+        # - Disable: disables auto-elasticity.
+        # - MultiCluster: enables the MultiCluster auto-elastic policy.
         self.scale_policy = scale_policy
         # The specification name.
         self.spec_name = spec_name
-        # The name of the target resource group.
+        # The name of the destination resource group.
         self.target_resource_group_name = target_resource_group_name
 
     def validate(self):
@@ -304,7 +304,7 @@ class CreateDBResourceGroupRequestRules(DaraModel):
         self.group_name = group_name
         # The query execution time threshold, in milliseconds.
         self.query_time = query_time
-        # The name of the target resource group.
+        # The name of the destination resource group.
         self.target_group_name = target_group_name
 
     def validate(self):
@@ -371,9 +371,9 @@ class CreateDBResourceGroupRequestRayConfig(DaraModel):
         self.head_spec = head_spec
         # The resource type of the head node.
         self.head_spec_type = head_spec_type
-        # The list of storage resources to mount.
+        # The list of storage to mount.
         self.storage_mounts = storage_mounts
-        # The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported. Shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.
+        # The custom Python dependencies for RayCluster. The content must be in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported, but shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.
         self.user_defined_requirements = user_defined_requirements
         # The list of Ray worker group configuration information.
         self.worker_groups = worker_groups
@@ -558,11 +558,11 @@ class CreateDBResourceGroupRequestRayConfigStorageMounts(DaraModel):
         storage_id: int = None,
         storage_name: str = None,
     ):
-        # The storage mount path.
+        # The mount path of the storage.
         self.mount_path = mount_path
-        # The ID of the storage resource to mount.
+        # The ID of the storage to mount.
         self.storage_id = storage_id
-        # The name of the storage resource to mount. This parameter and StorageId are mutually exclusive.
+        # The name of the storage to mount. This parameter and StorageId are mutually exclusive.
         self.storage_name = storage_name
 
     def validate(self):
@@ -650,9 +650,9 @@ class CreateDBResourceGroupRequestGpuElasticPlanRules(DaraModel):
         end_cron_expression: str = None,
         start_cron_expression: str = None,
     ):
-        # The end time, specified as a cron expression. The interval must be no less than 1 hour.
+        # The end time, which is a cron expression. The interval must be no less than 1 hour.
         self.end_cron_expression = end_cron_expression
-        # The start time, specified as a cron expression. The interval must be no less than 1 hour.
+        # The start time, which is a cron expression. The interval must be no less than 1 hour.
         self.start_cron_expression = start_cron_expression
 
     def validate(self):
@@ -704,7 +704,7 @@ class CreateDBResourceGroupRequestAtmConfig(DaraModel):
         self.insert_node_num = insert_node_num
         # The node specifications of the insert node ([0-9+] ACUs).
         self.insert_node_spec = insert_node_spec
-        # The cache size of the query node, in GB.
+        # The cache size of the query node (GB).
         self.select_node_cache_size = select_node_cache_size
         # The number of query nodes.
         self.select_node_num = select_node_num
@@ -712,11 +712,11 @@ class CreateDBResourceGroupRequestAtmConfig(DaraModel):
         self.select_node_spec = select_node_spec
         # The disk size of the storage node.
         self.storage_node_disk_size = storage_node_disk_size
-        # The disk type of the storage node (essd_pl1 or essd_pl2).
+        # The disk type of the storage node (essd_pl1, essd_pl2).
         self.storage_node_disk_type = storage_node_disk_type
         # The number of storage nodes.
         self.storage_node_num = storage_node_num
-        # The storage node specifications ([0-9+] ACUs).
+        # The node specifications of the storage node ([0-9+] ACUs).
         self.storage_node_spec = storage_node_spec
 
     def validate(self):
