@@ -52,6 +52,7 @@ class CacheCluster(DaraModel):
         self.create_time = create_time
         # The creator UID.
         self.creator = creator
+        # The additional metadata, represented as a JSON string.
         self.extra = extra
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.gmt_created = gmt_created

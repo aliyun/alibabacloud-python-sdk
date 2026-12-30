@@ -21,13 +21,13 @@ class UpdateWorkspaceRequest(DaraModel):
         workspace_name: str = None,
         region_id: str = None,
     ):
-        # The resource limit for the workspace.
+        # The resource limit of the workspace.
         self.cu = cu
         # The number of GPUs.
         self.gpu = gpu
-        # The GPU instance type.
+        # The GPU model.
         self.gpu_spec = gpu_spec
-        # The GPU subscription information.
+        # The subscription information for GPUs.
         self.gpu_subscription = gpu_subscription
         # The IP address whitelist of the workspace.
         self.ip_white_list = ip_white_list
@@ -135,19 +135,19 @@ class UpdateWorkspaceRequestSubscription(DaraModel):
     ):
         # Specifies whether to enable auto-renewal. This parameter is required for the subscription billing method.
         self.auto_renew = auto_renew
-        # The auto-renewal period. This parameter is required for the subscription billing method.
+        # The auto-renewal duration. This parameter is required for the subscription billing method.
         self.auto_renew_period = auto_renew_period
         # The auto-renewal epoch. This parameter is required for the subscription billing method.
         self.auto_renew_period_unit = auto_renew_period_unit
-        # The client token for idempotence verification.
+        # The client token for idempotency verification.
         self.client_token = client_token
         # The number of subscription periods. This parameter is required for the subscription billing method.
         self.duration = duration
         # The subscription period unit.
         self.payment_duration_unit = payment_duration_unit
-        # Supported only when you switch the billing method of CUs from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
+        # Supported only when you switch the CU billing method from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
         self.promotion_option_no = promotion_option_no
-        # The list of running queues to be converted.
+        # The list of running queues to be switched.
         self.queue = queue
 
     def validate(self):
@@ -232,13 +232,13 @@ class UpdateWorkspaceRequestGpuSubscription(DaraModel):
         self.gpu_machine_num = gpu_machine_num
         # The ID of the GPU quota instance to be upgraded. This parameter is required when the operation parameter is set to UPGRADE.
         self.instance_id = instance_id
-        # The GPU instance type.
+        # The GPU model.
         self.instance_type_id = instance_type_id
         # The operation type. Valid values: BUY and UPGRADE. BUY indicates a new purchase. UPGRADE indicates an upgrade. If you set this parameter to UPGRADE, you must specify the orderId parameter. Default value: BUY.
         self.operation = operation
         # The subscription period unit.
         self.payment_duration_unit = payment_duration_unit
-        # Supported only for new GPU subscription purchases (BUY). Not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
+        # Supported only for new GPU subscription purchases (BUY) and not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
         self.promotion_option_no = promotion_option_no
 
     def validate(self):

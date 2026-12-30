@@ -13,15 +13,12 @@ class ResourceSpec(DaraModel):
         instance_type_id: str = None,
         max_cu: int = None,
     ):
-        # The number of CUs. Currently, 1 CU is equivalent to 1 vCPU and 4 GB of memory.
+        # cu 数，目前 1cu = 1c4g。
         self.cu = cu
-        # The number of GPUs.
         self.gpu = gpu
-        # The number of GPU machines.
         self.gpu_machine_num = gpu_machine_num
-        # The instance type ID.
         self.instance_type_id = instance_type_id
-        # The upper limit of the absolute value for the queue quota. If not specified, the backend falls back to the number of CUs.
+        # 队列配额的绝对值上限；不传时后端回落到 cu。
         self.max_cu = max_cu
 
     def validate(self):

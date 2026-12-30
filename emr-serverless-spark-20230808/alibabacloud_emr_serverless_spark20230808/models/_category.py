@@ -16,34 +16,19 @@ class Category(DaraModel):
         parent_biz_id: str = None,
         type: str = None,
     ):
-        # The ID of the folder.
-        # 
         # This parameter is required.
         self.biz_id = biz_id
-        # The UID of the creator.
-        # 
         # This parameter is required.
         self.creator = creator
-        # The creation time.
-        # 
         # This parameter is required.
         self.gmt_created = gmt_created
-        # The last updated time.
-        # 
         # This parameter is required.
         self.gmt_modified = gmt_modified
-        # The UID of the last updater.
-        # 
         # This parameter is required.
         self.modifier = modifier
-        # The name of the folder.
-        # 
         # This parameter is required.
         self.name = name
-        # The ID of the parent folder.
         self.parent_biz_id = parent_biz_id
-        # The type of the folder.
-        # 
         # This parameter is required.
         self.type = type
 

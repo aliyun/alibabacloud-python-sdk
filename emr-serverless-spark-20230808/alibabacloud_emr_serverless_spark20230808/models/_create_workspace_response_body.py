@@ -11,7 +11,7 @@ class CreateWorkspaceResponseBody(DaraModel):
         request_id: str = None,
         workspace_id: str = None,
     ):
-        # The ID of the operation flow.
+        # The ID of the operation.
         self.operation_id = operation_id
         # The request ID.
         self.request_id = request_id

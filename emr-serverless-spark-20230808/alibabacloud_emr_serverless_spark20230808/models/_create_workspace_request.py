@@ -33,13 +33,13 @@ class CreateWorkspaceRequest(DaraModel):
     ):
         # Specifies whether to enable auto-renewal. This parameter is required when the paymentType parameter is set to Pre.
         self.auto_renew = auto_renew
-        # The auto-renewal duration. This parameter is required when the paymentType parameter is set to Pre.
+        # The auto-renewal period. This parameter is required when the paymentType parameter is set to Pre.
         self.auto_renew_period = auto_renew_period
-        # The auto-renewal cycle. This parameter is required when the paymentType parameter is set to Pre.
+        # The auto-renewal epoch. This parameter is required when the paymentType parameter is set to Pre.
         self.auto_renew_period_unit = auto_renew_period_unit
         # Specifies whether to automatically start a session.
         self.auto_start_session_cluster = auto_start_session_cluster
-        # The client token used to ensure the idempotence of the request.
+        # The client token that is used to ensure idempotence.
         self.client_token = client_token
         # The DLF catalog information.
         self.dlf_catalog_id = dlf_catalog_id
@@ -51,14 +51,14 @@ class CreateWorkspaceRequest(DaraModel):
         self.gpu_spec = gpu_spec
         # The OSS bucket.
         self.oss_bucket = oss_bucket
-        # The unit of the subscription period.
+        # The subscription period.
         self.payment_duration_unit = payment_duration_unit
         # The billing method of the instance. Valid values:
         # 
-        # - PayAsYouGo: pay-as-you-go
-        # - Pre: subscription
+        # - PayAsYouGo: pay-as-you-go.
+        # - Pre: subscription.
         self.payment_type = payment_type
-        # Supported only for subscription instances. Use the voucher option ID returned by the price inquiry API. To not use a voucher, pass youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous calling behavior is maintained.
+        # This parameter is supported only when you create a subscription instance. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous call behavior is maintained.
         self.promotion_option_no = promotion_option_no
         # The name of the RAM role used to execute Spark jobs.
         self.ram_role_name = ram_role_name
@@ -263,7 +263,7 @@ class CreateWorkspaceRequestResourceSpec(DaraModel):
         cu: str = None,
         gpu: int = None,
     ):
-        # The maximum resource limit for the workspace.
+        # The resource limit of the workspace.
         self.cu = cu
         # The number of GPUs.
         self.gpu = gpu

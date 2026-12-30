@@ -96,6 +96,9 @@ from ._delete_ray_cluster_response import DeleteRayClusterResponse
 from ._delete_secret_value_request import DeleteSecretValueRequest
 from ._delete_secret_value_response_body import DeleteSecretValueResponseBody
 from ._delete_secret_value_response import DeleteSecretValueResponse
+from ._delete_workspace_request import DeleteWorkspaceRequest
+from ._delete_workspace_response_body import DeleteWorkspaceResponseBody
+from ._delete_workspace_response import DeleteWorkspaceResponse
 from ._delete_workspace_queue_request import DeleteWorkspaceQueueRequest
 from ._delete_workspace_queue_response_body import DeleteWorkspaceQueueResponseBody
 from ._delete_workspace_queue_response import DeleteWorkspaceQueueResponse
@@ -154,6 +157,9 @@ from ._get_template_response import GetTemplateResponse
 from ._get_workspace_request import GetWorkspaceRequest
 from ._get_workspace_response_body import GetWorkspaceResponseBody
 from ._get_workspace_response import GetWorkspaceResponse
+from ._get_workspace_operation_request import GetWorkspaceOperationRequest
+from ._get_workspace_operation_response_body import GetWorkspaceOperationResponseBody
+from ._get_workspace_operation_response import GetWorkspaceOperationResponse
 from ._grant_role_to_users_request import GrantRoleToUsersRequest
 from ._grant_role_to_users_response_body import GrantRoleToUsersResponseBody
 from ._grant_role_to_users_response import GrantRoleToUsersResponse
@@ -226,6 +232,10 @@ from ._list_session_clusters_response import ListSessionClustersResponse
 from ._list_sql_statement_contents_request import ListSqlStatementContentsRequest
 from ._list_sql_statement_contents_response_body import ListSqlStatementContentsResponseBody
 from ._list_sql_statement_contents_response import ListSqlStatementContentsResponse
+from ._list_tag_resources_request import ListTagResourcesRequest
+from ._list_tag_resources_shrink_request import ListTagResourcesShrinkRequest
+from ._list_tag_resources_response_body import ListTagResourcesResponseBody
+from ._list_tag_resources_response import ListTagResourcesResponse
 from ._list_template_request import ListTemplateRequest
 from ._list_template_response_body import ListTemplateResponseBody
 from ._list_template_response import ListTemplateResponse
@@ -286,9 +296,16 @@ from ._stop_session_cluster_response import StopSessionClusterResponse
 from ._submit_ray_job_request import SubmitRayJobRequest
 from ._submit_ray_job_response_body import SubmitRayJobResponseBody
 from ._submit_ray_job_response import SubmitRayJobResponse
+from ._tag_resources_request import TagResourcesRequest
+from ._tag_resources_response_body import TagResourcesResponseBody
+from ._tag_resources_response import TagResourcesResponse
 from ._terminate_sql_statement_request import TerminateSqlStatementRequest
 from ._terminate_sql_statement_response_body import TerminateSqlStatementResponseBody
 from ._terminate_sql_statement_response import TerminateSqlStatementResponse
+from ._untag_resources_request import UntagResourcesRequest
+from ._untag_resources_shrink_request import UntagResourcesShrinkRequest
+from ._untag_resources_response_body import UntagResourcesResponseBody
+from ._untag_resources_response import UntagResourcesResponse
 from ._update_kyuubi_service_request import UpdateKyuubiServiceRequest
 from ._update_kyuubi_service_response_body import UpdateKyuubiServiceResponseBody
 from ._update_kyuubi_service_response import UpdateKyuubiServiceResponse
@@ -387,6 +404,8 @@ from ._get_workspace_response_body import GetWorkspaceResponseBodyWorkspacePrePa
 from ._get_workspace_response_body import GetWorkspaceResponseBodyWorkspaceStateChangeReason
 from ._get_workspace_response_body import GetWorkspaceResponseBodyWorkspaceTags
 from ._get_workspace_response_body import GetWorkspaceResponseBodyWorkspace
+from ._get_workspace_operation_response_body import GetWorkspaceOperationResponseBodyOperationStateChangeReason
+from ._get_workspace_operation_response_body import GetWorkspaceOperationResponseBodyOperation
 from ._list_catalogs_response_body import ListCatalogsResponseBodyCatalogs
 from ._list_executor_logs_response_body import ListExecutorLogsResponseBodyLogs
 from ._list_job_executors_response_body import ListJobExecutorsResponseBodyExexutors
@@ -436,6 +455,8 @@ from ._list_session_clusters_response_body import ListSessionClustersResponseBod
 from ._list_session_clusters_response_body import ListSessionClustersResponseBodySessionClustersStateChangeReason
 from ._list_session_clusters_response_body import ListSessionClustersResponseBodySessionClusters
 from ._list_sql_statement_contents_response_body import ListSqlStatementContentsResponseBodySqlStatementContents
+from ._list_tag_resources_request import ListTagResourcesRequestTag
+from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResources
 from ._list_workspace_queues_response_body import ListWorkspaceQueuesResponseBodyQueuesAllowActions
 from ._list_workspace_queues_response_body import ListWorkspaceQueuesResponseBodyQueues
 from ._list_workspaces_request import ListWorkspacesRequestTag
@@ -453,6 +474,7 @@ from ._start_job_run_request import StartJobRunRequestConfigurationOverrides
 from ._submit_ray_job_request import SubmitRayJobRequestHeadSpec
 from ._submit_ray_job_request import SubmitRayJobRequestTags
 from ._submit_ray_job_request import SubmitRayJobRequestWorkerSpec
+from ._tag_resources_request import TagResourcesRequestTag
 from ._update_kyuubi_token_request import UpdateKyuubiTokenRequestAutoExpireConfiguration
 from ._update_livy_compute_request import UpdateLivyComputeRequestAutoStartConfiguration
 from ._update_livy_compute_request import UpdateLivyComputeRequestAutoStopConfiguration
@@ -566,6 +588,9 @@ __all__ = [
     DeleteSecretValueRequest,
     DeleteSecretValueResponseBody,
     DeleteSecretValueResponse,
+    DeleteWorkspaceRequest,
+    DeleteWorkspaceResponseBody,
+    DeleteWorkspaceResponse,
     DeleteWorkspaceQueueRequest,
     DeleteWorkspaceQueueResponseBody,
     DeleteWorkspaceQueueResponse,
@@ -624,6 +649,9 @@ __all__ = [
     GetWorkspaceRequest,
     GetWorkspaceResponseBody,
     GetWorkspaceResponse,
+    GetWorkspaceOperationRequest,
+    GetWorkspaceOperationResponseBody,
+    GetWorkspaceOperationResponse,
     GrantRoleToUsersRequest,
     GrantRoleToUsersResponseBody,
     GrantRoleToUsersResponse,
@@ -696,6 +724,10 @@ __all__ = [
     ListSqlStatementContentsRequest,
     ListSqlStatementContentsResponseBody,
     ListSqlStatementContentsResponse,
+    ListTagResourcesRequest,
+    ListTagResourcesShrinkRequest,
+    ListTagResourcesResponseBody,
+    ListTagResourcesResponse,
     ListTemplateRequest,
     ListTemplateResponseBody,
     ListTemplateResponse,
@@ -756,9 +788,16 @@ __all__ = [
     SubmitRayJobRequest,
     SubmitRayJobResponseBody,
     SubmitRayJobResponse,
+    TagResourcesRequest,
+    TagResourcesResponseBody,
+    TagResourcesResponse,
     TerminateSqlStatementRequest,
     TerminateSqlStatementResponseBody,
     TerminateSqlStatementResponse,
+    UntagResourcesRequest,
+    UntagResourcesShrinkRequest,
+    UntagResourcesResponseBody,
+    UntagResourcesResponse,
     UpdateKyuubiServiceRequest,
     UpdateKyuubiServiceResponseBody,
     UpdateKyuubiServiceResponse,
@@ -857,6 +896,8 @@ __all__ = [
     GetWorkspaceResponseBodyWorkspaceStateChangeReason,
     GetWorkspaceResponseBodyWorkspaceTags,
     GetWorkspaceResponseBodyWorkspace,
+    GetWorkspaceOperationResponseBodyOperationStateChangeReason,
+    GetWorkspaceOperationResponseBodyOperation,
     ListCatalogsResponseBodyCatalogs,
     ListExecutorLogsResponseBodyLogs,
     ListJobExecutorsResponseBodyExexutors,
@@ -906,6 +947,8 @@ __all__ = [
     ListSessionClustersResponseBodySessionClustersStateChangeReason,
     ListSessionClustersResponseBodySessionClusters,
     ListSqlStatementContentsResponseBodySqlStatementContents,
+    ListTagResourcesRequestTag,
+    ListTagResourcesResponseBodyTagResources,
     ListWorkspaceQueuesResponseBodyQueuesAllowActions,
     ListWorkspaceQueuesResponseBodyQueues,
     ListWorkspacesRequestTag,
@@ -923,6 +966,7 @@ __all__ = [
     SubmitRayJobRequestHeadSpec,
     SubmitRayJobRequestTags,
     SubmitRayJobRequestWorkerSpec,
+    TagResourcesRequestTag,
     UpdateKyuubiTokenRequestAutoExpireConfiguration,
     UpdateLivyComputeRequestAutoStartConfiguration,
     UpdateLivyComputeRequestAutoStopConfiguration,

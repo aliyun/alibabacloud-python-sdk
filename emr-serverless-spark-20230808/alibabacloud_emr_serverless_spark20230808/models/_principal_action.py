@@ -10,9 +10,7 @@ class PrincipalAction(DaraModel):
         action_arn: str = None,
         principal_arn: str = None,
     ):
-        # The action ARN.
         self.action_arn = action_arn
-        # The principal ARN.
         self.principal_arn = principal_arn
 
     def validate(self):

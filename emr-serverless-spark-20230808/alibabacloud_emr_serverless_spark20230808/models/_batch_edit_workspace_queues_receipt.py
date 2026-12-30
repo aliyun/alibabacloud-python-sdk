@@ -14,13 +14,13 @@ class BatchEditWorkspaceQueuesReceipt(DaraModel):
         workflow_instance_id: int = None,
         workspace_id: str = None,
     ):
-        # The target states of these queues are progressively written during the workflow.
+        # 这些队列的目标形态会在工作流里被逐步写下去。
         self.accepted_queues = accepted_queues
-        # The current values are already equal to the target values, so no write operations are required.
+        # 现值已经等于目标值，无需任何写入。
         self.skipped_queues = skipped_queues
-        # A null value indicates that all queues in this request are already in the target state and no workflow is started (idempotent no-op).
+        # 为 null 表示本次请求的全部队列都已经是目标形态，没有起工作流（幂等 no-op）。
         self.workflow_instance_id = workflow_instance_id
-        # The workspace ID.
+        # 工作空间id。
         self.workspace_id = workspace_id
 
     def validate(self):

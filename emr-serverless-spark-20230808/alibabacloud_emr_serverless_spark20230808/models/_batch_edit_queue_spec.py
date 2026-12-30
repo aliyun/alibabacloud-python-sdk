@@ -16,15 +16,15 @@ class BatchEditQueueSpec(DaraModel):
         resource_spec: main_models.ResourceSpec = None,
         workspace_queue_name: str = None,
     ):
-        # The description of the queue. If this parameter is not specified, the description is not modified.
+        # 队列描述。不传表示不修改。
         self.description = description
-        # The runtime environments. If this parameter is not specified, the runtime environments are not modified.
+        # 运行环境。不传表示不修改。
         self.environments = environments
-        # The list of GPU instance types. If this parameter is not specified, the GPU specifications are not modified.
+        # GPU 机型列表。不传表示不修改。
         self.gpu_spec = gpu_spec
-        # The resource specifications, which represent the absolute target value. If this parameter is not specified, only the description, environments, or GPU specifications are modified, and the quota is not recalculated.
+        # 资源规格（绝对目标值）。不传表示只修改描述 / 环境 / gpuSpec，不重算配额。
         self.resource_spec = resource_spec
-        # The name of the queue.
+        # 队列名称。
         # 
         # This parameter is required.
         self.workspace_queue_name = workspace_queue_name
