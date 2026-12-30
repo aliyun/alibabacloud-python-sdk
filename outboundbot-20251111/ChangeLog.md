@@ -1,3 +1,8 @@
+2026-12-30 Version: 1.8.1
+- Update API BridgeTrialWebCall: add request parameters Callee.
+- Update API GetTrialAccessChannel: add response parameters Body.Data.ChannelScripts.$.OmniModel.
+
+
 2026-12-03 Version: 1.8.0
 - Support API ListCallDetailRecords.
 

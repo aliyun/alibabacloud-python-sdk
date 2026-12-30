@@ -17,17 +17,17 @@ class BridgeTrialWebCallResponseBody(DaraModel):
         params: List[str] = None,
         request_id: str = None,
     ):
-        # The business processing status code. OK indicates success. When an exception occurs, the corresponding business error code is returned. The error types and mapping rules follow the current API configuration, and no error codes are added or modified this time.
+        # The business processing status code. OK indicates success. When an exception occurs, the corresponding business error code is returned. The error types and mapping rules follow the current API configuration. No error codes are added or modified in this update.
         self.code = code
-        # The session, channel, service address, and temporary authentication token for this web voice call. Use the actually returned connection parameters.
+        # The session, channel, service address, and temporary authentication token for this web voice call. Use the actual returned connection parameters.
         self.data = data
-        # The HTTP status code recorded in the business response body. A normal return is 200. To determine whether the business is successful, you must also check Code. You cannot determine that the call is successful solely based on the existence of this field.
+        # The HTTP status code recorded in the business response body. A normal return value is 200. To determine whether the business operation is successful, you must also check Code. You cannot determine that the call is successful based only on the presence of this field.
         self.http_status_code = http_status_code
-        # The business response or error description. It is usually empty or not returned upon success, and it is not required to return a fixed text upon success. Upon failure, it is an error description used to assist troubleshooting, and it is combined with Code and Params to understand the cause of the error. The example is an error message when the trial link visitor token expires (corresponding to the Code Expired.VisitorToken), and is for format reference only.
+        # The business response or error description. This field is usually empty or not returned upon success. A fixed text cannot be required upon success. Upon failure, it provides an error description to assist in troubleshooting. Combine it with Code and Params to understand the cause of the error. The example is an error message when the trial link visitor token expires (corresponding to the Expired.VisitorToken code) and is for format reference only.
         self.message = message
-        # The list of parameters used for the localized display of error messages. It is not a scenario variable or business result. A normal successful response is usually an empty array. When an error occurs, parameters corresponding to the error template may be returned.
+        # The list of parameters used for the localized display of error messages. These are not scenario variables or business results. A normal successful response is usually an empty array. When an error occurs, parameters corresponding to the error template may be returned.
         self.params = params
-        # The ID used to associate and troubleshoot this POP request. The value in the response corresponds to this request. System request parameters are injected by the gateway, and the caller does not need to fill in the system fields.
+        # The ID used to associate and troubleshoot this POP request. The value in the response corresponds to this request. System request parameters are injected by the gateway, and the caller does not need to fill in system fields.
         self.request_id = request_id
 
     def validate(self):
@@ -92,17 +92,17 @@ class BridgeTrialWebCallResponseBodyData(DaraModel):
         session_id: str = None,
         token: str = None,
     ):
-        # The web voice connection channel ID assigned or returned by the RTC gateway. It is used to associate and connect the voice channel for this call. It is different from the trial channel AccessChannelId. You must use the real value returned by this API.
+        # The web voice connection channel ID assigned or returned by the RTC gateway. It is used to associate and connect the voice channel for this call. This is different from the AccessChannelId of the trial channel. You must use the real value returned by this API.
         self.channel_id = channel_id
-        # The expiration time of the web voice connection token for this call. The current POP type is string, and the backend WebCallContext type is long. The code does not mark the time unit. The format and unit must be confirmed according to the actual service provider agreement. The example is only a numeric string and does not represent a verified validity period unit.
+        # The expiration time of the web voice connection token for this call. The current POP type is string, and the backend WebCallContext type is long. The code does not specify the time unit. The format and unit must be confirmed according to the conventions of the actual service provider. The example is only a numeric string and does not represent a verified validity period unit.
         self.expiration_time = expiration_time
         # The instance identity of the associated product. You must use an instance that the invoker has access to and that actually exists. The instance must be consistent with the instance to which the scenario, channel, and session belong. The maximum length is subject to the current POP parameter definition.
         self.instance_id = instance_id
-        # The service address used to establish the web voice connection for this call. The format and protocol are determined by the service provider of the RTC gateway. You must use the actual returned value and cannot concatenate it yourself. The example is an unconnectable desensitized address and does not represent a production domain name or protocol guarantee.
+        # The service address used to establish the web voice connection for this call. The format and protocol are determined by the service provider of the RTC gateway. You must use the actual returned value and cannot concatenate it manually. The example is a desensitized address that cannot be connected and does not represent a production domain name or protocol guarantee.
         self.server_url = server_url
-        # The session ID used to uniquely associate this interaction. For a text session, it is the text- identifier returned when the session is started. For a web voice session, it is the ws- identifier. For a real number outbound call test, it is the test- identifier. Subsequent calls must use the actual returned value.
+        # The session ID used to uniquely associate this interaction. For text sessions, it is the text- identifier returned when the session is started. For web voice, it is the ws- identifier. For real number outbound call tests, it is the test- identifier. Subsequent calls must use the actual returned value.
         self.session_id = session_id
-        # The temporary token used to connect to the voice channel for this call. It must be used together with the ServerUrl and ChannelId returned this time. Do not disclose or record the actual token without desensitization. The example is not a valid credential, and the format and validity period are determined by the service provider.
+        # The temporary token used to connect to the voice channel for this call. It must be used together with the ServerUrl and ChannelId returned in this response. Do not disclose or record actual tokens without desensitization. The example is not a valid credential. The format and validity period are determined by the service provider.
         self.token = token
 
     def validate(self):

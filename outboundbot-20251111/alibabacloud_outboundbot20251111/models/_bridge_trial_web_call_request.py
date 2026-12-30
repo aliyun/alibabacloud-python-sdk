@@ -7,6 +7,7 @@ from darabonba.model import DaraModel
 class BridgeTrialWebCallRequest(DaraModel):
     def __init__(
         self,
+        callee: str = None,
         caller: str = None,
         device_id: str = None,
         draft_version: bool = None,
@@ -17,23 +18,28 @@ class BridgeTrialWebCallRequest(DaraModel):
         timeout_seconds: int = None,
         visitor_token: str = None,
     ):
-        # The caller information used to display and associate with the web call. It is not equivalent to the actual outbound caller phone number. If it is not provided or is empty, the current web call implementation uses the caller identifier as the caller display information.
+        # The callee information used for display and association in web calls. This is not equivalent to the actual outbound callee phone number. If this parameter is not provided or is empty, the current web call implementation uses the caller identifier as the callee display information.
+        self.callee = callee
+        # The caller information used for display and association in web calls. This is not equivalent to the actual outbound caller phone number. If this parameter is not provided or is empty, the current web call implementation uses the caller identifier as the caller display information.
         self.caller = caller
         # The ID of the client device that initiates the web voice call or receives data channel events. The same DeviceId must be used when the same client obtains data channel credentials and initiates a call. The example is only a business device identifier, not a real credential assigned by the platform.
         self.device_id = device_id
-        # Specifies whether to use the draft version. Valid values: true: uses the draft version. false: uses the published version. This is not a scenario publishing operation. Ensure that the selected scenario version exists before the call.
+        # Specifies whether to use the draft version. Valid values:
+        # - true: Uses the draft version.
+        # - false: Uses the published version.
+        # This is not a scenario publishing operation. Ensure that the selected scenario version exists before the call.
         self.draft_version = draft_version
         # The instance identity of the associated product. You must use an instance that the invoker has access to and that actually exists. The instance must be consistent with the instance to which the scenario, channel, and session belong. The maximum length is subject to the current POP parameter definition.
         self.instance_id = instance_id
-        # The audio sampling rate for web voice, in Hz. The backend default is 8000. It must match the client audio and gateway capabilities. The current API code does not define a complete list of allowed values, and other sampling rates are not written as guaranteed supported enumerations.
+        # The audio sampling rate for web voice, in Hz. The backend default is 8000. This value must match the client audio and gateway capabilities. The current API code does not define a complete list of allowed values, and other sampling rates are not written as guaranteed supported enums.
         self.sample_rate = sample_rate
-        # The ID of the dialogue scenario under the instance. Specify an existing scenario. Subsequent dialogues and end requests for the same text session must use the scenario specified when the session is started.
+        # The ID of the dialog scenario under the instance. Specify an existing scenario. Subsequent dialog and end requests for the same text session must use the scenario specified when the session is started.
         self.script_id = script_id
-        # The attached data string passed to the call link. It uses the key=value format. Multiple key-value pairs are separated by semicolons. It is not in JSON format. For example, the Callee key can be used by the web call service to read the called party information. The example number is a placeholder value. For actual business, fill it in according to the access agreement. Do not overwrite internal tags that are not within the business custom scope.
+        # The attached data string passed to the call link. Use the key=value format. Separate multiple key-value pairs with semicolons. Do not use JSON. For example, the web call service can read the callee information from the Callee key. The example number is a placeholder value. Specify actual values based on access conventions. Do not overwrite internal tags that do not belong to the business custom scope.
         self.tags = tags
-        # The timeout period for waiting for the call to be answered, in seconds. If the call is not answered within this period, it is actively hung up. The backend default is 60 seconds. This is not the maximum duration of an answered call. The current request object does not declare additional upper and lower limits, and unverified value ranges are not added to the documentation.
+        # The timeout period for waiting for a call to be connected, in seconds. If the call is not connected within this period, it is actively hung up. The backend default is 60 seconds. This is not the maximum duration of a connected call. The current request object does not declare additional upper and lower limits, and unverified value ranges are not added to the documentation.
         self.timeout_seconds = timeout_seconds
-        # The visitor token obtained from the trial link. It is used to locate the trial channel and verify the access permissions and validity period. The token is generated by the channel service and must not be constructed manually. It cannot be empty and must still be within the validity period. The example is a placeholder value that cannot be used for authentication. Do not disclose the real token to unrelated personnel.
+        # The visitor token obtained from the trial link. It is used to locate the trial channel and verify access permissions and validity period. The token is generated by the channel service and must not be constructed manually. It cannot be empty and must be within the validity period. The example is a placeholder value that cannot be used for authentication. Do not disclose real tokens to unauthorized personnel.
         # 
         # This parameter is required.
         self.visitor_token = visitor_token
@@ -46,6 +52,9 @@ class BridgeTrialWebCallRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.callee is not None:
+            result['Callee'] = self.callee
+
         if self.caller is not None:
             result['Caller'] = self.caller
 
@@ -77,6 +86,9 @@ class BridgeTrialWebCallRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('Callee') is not None:
+            self.callee = m.get('Callee')
+
         if m.get('Caller') is not None:
             self.caller = m.get('Caller')
 

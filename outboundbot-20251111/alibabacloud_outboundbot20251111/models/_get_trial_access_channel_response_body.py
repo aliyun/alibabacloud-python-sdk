@@ -17,17 +17,17 @@ class GetTrialAccessChannelResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business processing status code. A value of OK indicates success. When an exception occurs, the corresponding business error code is returned. The error types and mapping rules follow the current API configuration. No error codes are added or modified in this update.
+        # The business processing status code. OK indicates success. When an exception occurs, the corresponding business error code is returned. The error types and mapping rules follow the current API configuration. No error codes are added or modified in this update.
         self.code = code
-        # The channel configuration corresponding to the VisitorToken and its associated scenarios, used for trial page initialization.
+        # The channel configuration corresponding to the VisitorToken and its associated scenarios. It is used for trial page initialization.
         self.data = data
-        # The HTTP status code recorded in the business response body. A normal return value is 200. To determine whether the business operation is successful, you must also check the Code field. The presence of this field alone does not indicate a successful call.
+        # The HTTP status code recorded in the business response body. A normal return value is 200. To determine whether the business operation is successful, you must also check Code. You cannot determine that the call is successful solely based on the presence of this field.
         self.http_status_code = http_status_code
-        # The business response or error description. It is usually empty or not returned upon success, and a fixed text cannot be required for successful responses. Upon failure, it provides an error description to assist in troubleshooting. Combine it with Code and Params to understand the cause of the error. The example shows an error message when the trial link visitor token expires (corresponding to the Code Expired.VisitorToken) and is for format reference only.
+        # The business response or error description. It is usually empty or not returned upon success. Do not require a fixed text to be returned upon success. Upon failure, it provides an error description to assist in troubleshooting. Combine it with Code and Params to understand the cause of the error. The example shows an error message when the trial link visitor token expires (corresponding to the Code Expired.VisitorToken) and is for format reference only.
         self.message = message
-        # The ID used to associate and troubleshoot this POP request. The value in the response corresponds to the current request. System request parameters are injected by the gateway, and callers do not need to fill in system fields manually.
+        # The ID used to associate and troubleshoot this POP request. The value in the response corresponds to the current request. System request parameters are injected by the gateway, and callers do not need to fill in system fields.
         self.request_id = request_id
-        # Indicates whether the business processing is successful. A value of true indicates success, and false indicates failure. The current general response implementation determines success based on whether the Code is OK.
+        # Indicates whether the business processing is successful. A value of true indicates success, and a value of false indicates failure. The current general response implementation determines success based on whether Code is OK.
         self.success = success
 
     def validate(self):
@@ -99,31 +99,31 @@ class GetTrialAccessChannelResponseBodyData(DaraModel):
         updated_time: int = None,
         visitor_token: str = None,
     ):
-        # The ID of the channel associated with the trial link or specific access configuration. When a channel needs to be associated, use the ID actually returned by the channel service. It is not the ChannelId returned by a call, and the two must not be mixed. The configuration layer uses a UUID as the channel ID when creating a new channel.
+        # The ID of the channel associated with the trial link or specific access configuration. When a channel needs to be associated, use the ID actually returned by the channel service. It is not the ChannelId returned by a call, and the two must not be mixed. When a new channel is created at the configuration layer, a UUID is used as the channel ID.
         self.access_channel_id = access_channel_id
         # Identifies the access source of the current interaction. The configuration layer enumerations are TEST (voice test window or real number outbound call test), TEXT_TEST (text test window), TRIAL (web voice trial link), and TEXT_TRIAL (text trial link). The existing default values and visibility of each API remain unchanged. If the current definition uses the historical value Text, it should be processed according to the existing definition and is not modified in this documentation update.
         self.access_channel_type = access_channel_type
-        # The scenario building method. The configuration layer enumerations are FLOW and LITE. This field is not declared in the current business layer channel response object. Therefore, whether it is actually returned depends on the deployment version.
+        # The scenario construction method. The configuration layer enumerations are FLOW and LITE. This field is not declared in the current business layer channel response object. Therefore, whether it is actually returned needs to be verified with the deployment version.
         self.builder_type = builder_type
-        # The scenarios associated with this channel and their display, variable, and label configurations. The trial page should use the ScriptId actually returned in the list and must not specify scenarios outside the channel.
+        # The scenarios associated with this channel and their display, variable, and label configurations. The trial page should use the ScriptId actually returned in the list and should not specify scenarios outside the channel.
         self.channel_scripts = channel_scripts
-        # The display configuration of the trial channel, which is a JSON object string. The content is configured during channel creation and agreed upon with the trial page, and may include display information such as Images. The current code does not provide a complete fixed structure, and the empty object in the example only illustrates the serialization format.
+        # The display configuration of the trial channel, which is a JSON object string. The content is configured when the channel is created and agreed upon with the trial page. It may contain display information such as Images. The current code does not provide a complete fixed structure, and the example empty object only illustrates the serialization format.
         self.channel_setting = channel_setting
-        # The creation time of the channel, in Unix timestamp format and measured in milliseconds. It is converted from the creation time of the configuration layer entity.
+        # The time when the channel was created. It is a UNIX timestamp in milliseconds and is converted from the creation time of the configuration layer entity.
         self.created_time = created_time
-        # The expiration time of the trial channel and the visitor token, in Unix timestamp format and measured in milliseconds. The service compares the validity period with the current system time in milliseconds. Expired tokens cannot continue the trial.
+        # The expiration time of the trial channel and the visitor token. It is a UNIX timestamp in milliseconds. The service compares the validity period with the current system time in milliseconds. Expired tokens cannot continue the trial.
         self.expiration_time = expiration_time
-        # The instance identity of the product to which it belongs. You must use an instance that the invoker has permission to access and that actually exists. It must be consistent with the instance to which the scenario, channel, and session belong. The maximum length is subject to the current POP parameter definition.
+        # The instance identity of the product. You must use an instance that the invoker has permission to access and that actually exists. It must be consistent with the instance to which the scenario, channel, and session belong. The maximum length is subject to the current POP parameter definition.
         self.instance_id = instance_id
-        # The name of the trial channel, used for display and identification on the trial page. The content is configured by the channel creator.
+        # The name of the trial channel. It is used for display and identification on the trial page. The content is configured by the channel creator.
         self.name = name
-        # The natural language understanding (NLU) engine type defined in the configuration layer. Valid values: BEEBOT, PROMPTS, and FUNCTION. This field is not declared in the current business layer channel response object. Therefore, whether it can be returned through this operation depends on the deployment version and must not be assumed to always exist on the client.
+        # The natural language understanding engine type defined at the configuration layer, including BEEBOT, PROMPTS, and FUNCTION. This field is not declared in the current business layer channel response object. Therefore, whether it can be returned through this operation needs to be verified with the deployment version. Do not assume that it must exist on the client.
         self.nlu_engine = nlu_engine
-        # The channel status. Valid values: Active (effective) and Expired (invalid). Trial access still requires server-side token and validity period verification. You cannot bypass the verification based solely on the status value saved on the client.
+        # The channel status. Active indicates that the channel is active, and Expired indicates that the channel has expired. Trial access still requires server-side token and validity period verification. You cannot bypass the verification solely based on the status value saved on the client.
         self.state = state
-        # The last update time of the channel, in Unix timestamp format and measured in milliseconds. It is converted from the update time of the configuration layer entity.
+        # The time when the channel was last modified. It is a UNIX timestamp in milliseconds and is converted from the modification time of the configuration layer entity.
         self.updated_time = updated_time
-        # The visitor token obtained from the trial link. It is used to locate the trial channel and verify access permissions and the validity period. The token is generated by the channel service and must not be constructed manually. It cannot be empty and must be within its validity period. The example is a placeholder value that cannot be used for authentication. Do not disclose actual tokens to unauthorized personnel.
+        # The visitor token obtained from the trial link. It is used to locate the trial channel and verify access permissions and the validity period. The token is generated by the channel service and must not be constructed manually. It cannot be empty and must still be within its validity period. The example is a placeholder value that cannot be used for authentication. Do not disclose the actual token to unauthorized personnel.
         self.visitor_token = visitor_token
 
     def validate(self):
@@ -230,17 +230,20 @@ class GetTrialAccessChannelResponseBodyDataChannelScripts(DaraModel):
     def __init__(
         self,
         label_configs: str = None,
+        omni_model: bool = None,
         script_id: str = None,
         script_name: str = None,
         variable_configs: str = None,
     ):
-        # The JSON string of the label configuration exported from the scenario version. The specific fields are determined by the scenario version. The empty JSON array in the example only indicates that there are no configuration items and must not be confused with the call parameter Tags.
+        # The JSON string of the label configuration exported by the scenario version. The specific fields are determined by the scenario version. The example empty JSON array only indicates that there are no configuration items and should not be confused with the call parameter Tags.
         self.label_configs = label_configs
-        # The ID of the dialog scenario under the instance. Specify an existing scenario. Subsequent dialogs and end requests for the same text session should use the scenario specified when the session is started.
+        # Indicates whether the Omni model is enabled for the scenario.
+        self.omni_model = omni_model
+        # The ID of the dialogue scenario under the instance. Specify an actually existing scenario. Subsequent dialogues and end requests for the same text session should use the scenario used when the session is started.
         self.script_id = script_id
-        # The name of the scenario associated with the channel, used for display on the trial page. Use the actual value returned by the service.
+        # The name of the scenario associated with the channel. It is used for display on the trial page. Use the actual value returned by the service.
         self.script_name = script_name
-        # The JSON string of the variable configuration exported from the scenario version. It is not the variable values passed in this interaction. The specific configuration items are determined by the scenario version. The empty JSON array in the example only indicates that there are no configuration items and does not declare unverified internal fields.
+        # The JSON string of the variable configuration exported by the scenario version. It is not the variable values passed in this interaction. The specific configuration items are determined by the scenario version. The example empty JSON array only indicates that there are no configuration items and does not declare unverified internal fields.
         self.variable_configs = variable_configs
 
     def validate(self):
@@ -253,6 +256,9 @@ class GetTrialAccessChannelResponseBodyDataChannelScripts(DaraModel):
             result = _map
         if self.label_configs is not None:
             result['LabelConfigs'] = self.label_configs
+
+        if self.omni_model is not None:
+            result['OmniModel'] = self.omni_model
 
         if self.script_id is not None:
             result['ScriptId'] = self.script_id
@@ -269,6 +275,9 @@ class GetTrialAccessChannelResponseBodyDataChannelScripts(DaraModel):
         m = m or dict()
         if m.get('LabelConfigs') is not None:
             self.label_configs = m.get('LabelConfigs')
+
+        if m.get('OmniModel') is not None:
+            self.omni_model = m.get('OmniModel')
 
         if m.get('ScriptId') is not None:
             self.script_id = m.get('ScriptId')
