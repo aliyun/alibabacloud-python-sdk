@@ -15,13 +15,13 @@ class SubmitBatchTaskResponseBody(DaraModel):
         submit_result: main_models.SubmitBatchTaskResponseBodySubmitResult = None,
         success: bool = None,
     ):
-        # The error code. OK indicates that the request is successful.
+        # The error code returned. A value of OK indicates that the request is normal.
         self.code = code
         # The HTTP status code returned by the backend.
         self.http_status_code = http_status_code
-        # The error message.
+        # The error message returned.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The submission result.
         self.submit_result = submit_result
@@ -86,7 +86,7 @@ class SubmitBatchTaskResponseBodySubmitResult(DaraModel):
         node_id: str = None,
         submit_id: int = None,
     ):
-        # The ID of the task scheduling node.
+        # The ID of the scheduling node.
         self.node_id = node_id
         # The ID of the object to be published.
         self.submit_id = submit_id

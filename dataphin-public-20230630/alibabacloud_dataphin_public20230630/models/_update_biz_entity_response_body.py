@@ -13,11 +13,11 @@ class UpdateBizEntityResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code. A value of OK indicates that the request is normal.
+        # The error code of the request. A value of OK indicates that the request is normal.
         self.code = code
-        # The HTTP status code returned by the backend.
+        # The HTTP status code of the backend response.
         self.http_status_code = http_status_code
-        # The error message.
+        # The error message of the request.
         self.message = message
         # The request ID.
         self.request_id = request_id

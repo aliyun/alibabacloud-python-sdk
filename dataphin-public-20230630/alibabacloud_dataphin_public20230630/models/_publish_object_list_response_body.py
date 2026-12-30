@@ -87,7 +87,7 @@ class PublishObjectListResponseBodyPublishResult(DaraModel):
         self,
         submit_id_list: List[int] = None,
     ):
-        # The list of pending publish record IDs.
+        # The list of submit record IDs.
         self.submit_id_list = submit_id_list
 
     def validate(self):

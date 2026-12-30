@@ -1,3 +1,48 @@
+2026-12-30 Version: 2.19.0
+- Support API UpdatePipelineIncrementallyByAsync.
+- Update API ApplyResourcePermission: add request parameters ApplyCommand.ResourceEnv.
+- Update API ApplyResourcePermission: add request parameters ApplyCommand.ResourceList.$.Children.
+- Update API ExecuteDDL: add request parameters DDLCommand.Engine.
+- Update API ExecuteDDL: add request parameters DDLCommand.TableFormat.
+- Update API GetComputeSource: add response parameters Body.ComputeSourceInfo.ConfigList.
+- Update API GetDataServiceApiErrorImpact: add response parameters Body.Data.ErrorApiList.$.ApiId.
+- Update API GrantResourcePermission: add request parameters GrantCommand.AccountType.
+- Update API GrantResourcePermission: add request parameters GrantCommand.AuthScope.
+- Update API GrantResourcePermission: add request parameters GrantCommand.ResourceEnv.
+- Update API GrantResourcePermission: add request parameters GrantCommand.ResourceList.$.ResourceEnv.
+- Update API ListAssetDirectories: add request parameters ListQuery.SearchScope.
+- Update API ListAssetDirectories: add response parameters Body.Data.TopicStatus.
+- Update API ListAssetTopics: add request parameters ListQuery.Status.
+- Update API ListAssetTopics: add response parameters Body.Data.TopicList.$.Status.
+- Update API ListComputeSources: add response parameters Body.PageResult.ComputeSourceList.$.ConfigList.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.AutoRetryTimes.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.BelongBaselineName.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.HasRelatedBaseline.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.InNonSchedulePeriod.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.RetryTimes.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.ScheduleInPeriod.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.Type.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.BizUnitId.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.BriefResourceGroupDto.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.ConfigBriefResourceGroupDto.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.DirectoryConfig.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.HttpPath.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.NodeTaskTagList.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.OutputTables.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.ProcessWays.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.ProjectDTO.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.SourceSystems.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.Tag.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.TaskGroup.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.TaskTagIdList.
+- Update API ListInstances: add response parameters Body.PageResult.Data.$.NodeInfo.Tenant.
+- Update API PublishObjectList: add request parameters PublishCommand.ApplyReason.
+- Update API SubmitBatchTask: add request parameters SubmitCommand.CustomCronExpression.
+- Update API UpdateBatchTask: add request parameters UpdateCommand.CustomCronExpression.
+- Update API UpdateBizEntity: add request parameters UpdateCommand.BizObject.ClearParent.
+- Update API UpdateDataDomain: add request parameters UpdateCommand.ClearParent.
+
+
 2026-12-29 Version: 2.18.1
 - Update API GetTableColumns: add request parameters IncludeStandards.
 - Update API GetTableColumns: add response parameters Body.ColumnList.$.StandardRuleInfo.

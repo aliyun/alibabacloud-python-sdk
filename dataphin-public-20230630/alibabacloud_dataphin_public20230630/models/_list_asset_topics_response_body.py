@@ -23,11 +23,11 @@ class ListAssetTopicsResponseBody(DaraModel):
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The details of the backend exception.
+        # The backend exception details.
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -88,9 +88,9 @@ class ListAssetTopicsResponseBodyData(DaraModel):
         topic_list: List[main_models.ListAssetTopicsResponseBodyDataTopicList] = None,
         total_count: int = None,
     ):
-        # The list of topics.
+        # The topic list.
         self.topic_list = topic_list
-        # The total number of records that match the query conditions.
+        # The total number of records that meet the conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -133,6 +133,7 @@ class ListAssetTopicsResponseBodyDataTopicList(DaraModel):
         asset_type: str = None,
         modify_time: str = None,
         owners: List[main_models.ListAssetTopicsResponseBodyDataTopicListOwners] = None,
+        status: str = None,
         topic_description: str = None,
         topic_id: int = None,
         topic_name: str = None,
@@ -142,17 +143,19 @@ class ListAssetTopicsResponseBodyDataTopicList(DaraModel):
     ):
         # The asset type.
         self.asset_type = asset_type
-        # The last modified time.
+        # The last modification time. Format: YYYY-MM-DD HH:mm:ss.
         self.modify_time = modify_time
         # The topic administrators.
         self.owners = owners
+        # The topic status. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+        self.status = status
         # The topic description.
         self.topic_description = topic_description
         # The topic ID.
         self.topic_id = topic_id
         # The topic name.
         self.topic_name = topic_name
-        # The visibility scope. Valid values: PUBLIC, SPECIFIED.
+        # The visibility scope. Valid values: PUBLIC and SPECIFIED.
         self.visibility_type = visibility_type
         # The explicitly visible user groups. Returns null for PUBLIC topics.
         self.visible_user_groups = visible_user_groups
@@ -188,6 +191,9 @@ class ListAssetTopicsResponseBodyDataTopicList(DaraModel):
         if self.owners is not None:
             for k1 in self.owners:
                 result['Owners'].append(k1.to_map() if k1 else None)
+
+        if self.status is not None:
+            result['Status'] = self.status
 
         if self.topic_description is not None:
             result['TopicDescription'] = self.topic_description
@@ -226,6 +232,9 @@ class ListAssetTopicsResponseBodyDataTopicList(DaraModel):
             for k1 in m.get('Owners'):
                 temp_model = main_models.ListAssetTopicsResponseBodyDataTopicListOwners()
                 self.owners.append(temp_model.from_map(k1))
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
 
         if m.get('TopicDescription') is not None:
             self.topic_description = m.get('TopicDescription')

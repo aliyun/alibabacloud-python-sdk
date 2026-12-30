@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from alibabacloud_dataphin_public20230630 import models as main_models
 from darabonba.model import DaraModel
 
@@ -15,7 +17,7 @@ class GetComputeSourceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code. OK indicates that the request is successful.
+        # The error code of the request. OK indicates that the request is successful.
         self.code = code
         # The compute source details.
         self.compute_source_info = compute_source_info
@@ -86,6 +88,7 @@ class GetComputeSourceResponseBodyComputeSourceInfo(DaraModel):
         bind_project: bool = None,
         bind_project_id: int = None,
         bind_project_name: str = None,
+        config_list: List[main_models.GetComputeSourceResponseBodyComputeSourceInfoConfigList] = None,
         creator: str = None,
         creator_name: str = None,
         description: str = None,
@@ -104,6 +107,8 @@ class GetComputeSourceResponseBodyComputeSourceInfo(DaraModel):
         self.bind_project_id = bind_project_id
         # The name of the bound project.
         self.bind_project_name = bind_project_name
+        # The effective configurations of the compute source. Viewing these configurations requires tenant-level permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.
+        self.config_list = config_list
         # The ID of the compute source creator.
         self.creator = creator
         # The name of the compute source creator.
@@ -128,7 +133,10 @@ class GetComputeSourceResponseBodyComputeSourceInfo(DaraModel):
         self.type = type
 
     def validate(self):
-        pass
+        if self.config_list:
+            for v1 in self.config_list:
+                 if v1:
+                    v1.validate()
 
     def to_map(self):
         result = dict()
@@ -143,6 +151,11 @@ class GetComputeSourceResponseBodyComputeSourceInfo(DaraModel):
 
         if self.bind_project_name is not None:
             result['BindProjectName'] = self.bind_project_name
+
+        result['ConfigList'] = []
+        if self.config_list is not None:
+            for k1 in self.config_list:
+                result['ConfigList'].append(k1.to_map() if k1 else None)
 
         if self.creator is not None:
             result['Creator'] = self.creator
@@ -190,6 +203,12 @@ class GetComputeSourceResponseBodyComputeSourceInfo(DaraModel):
         if m.get('BindProjectName') is not None:
             self.bind_project_name = m.get('BindProjectName')
 
+        self.config_list = []
+        if m.get('ConfigList') is not None:
+            for k1 in m.get('ConfigList'):
+                temp_model = main_models.GetComputeSourceResponseBodyComputeSourceInfoConfigList()
+                self.config_list.append(temp_model.from_map(k1))
+
         if m.get('Creator') is not None:
             self.creator = m.get('Creator')
 
@@ -222,6 +241,43 @@ class GetComputeSourceResponseBodyComputeSourceInfo(DaraModel):
 
         if m.get('Type') is not None:
             self.type = m.get('Type')
+
+        return self
+
+class GetComputeSourceResponseBodyComputeSourceInfoConfigList(DaraModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        # The name of the configuration item.
+        self.key = key
+        # The value of the configuration item.
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.key is not None:
+            result['Key'] = self.key
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Key') is not None:
+            self.key = m.get('Key')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
 
         return self
 

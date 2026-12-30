@@ -21,7 +21,7 @@ class UpdateBatchTaskResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The error message.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -85,7 +85,7 @@ class UpdateBatchTaskResponseBodyUpdateResult(DaraModel):
         self,
         file_id: int = None,
     ):
-        # The ID of the node in the task directory tree.
+        # The ID of the task directory tree node.
         self.file_id = file_id
 
     def validate(self):

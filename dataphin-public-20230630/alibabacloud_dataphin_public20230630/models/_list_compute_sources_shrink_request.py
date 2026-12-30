@@ -11,7 +11,7 @@ class ListComputeSourcesShrinkRequest(DaraModel):
         op_tenant_id: int = None,
         op_user_id: str = None,
     ):
-        # The query conditions.
+        # The search criteria.
         # 
         # This parameter is required.
         self.list_query_shrink = list_query_shrink

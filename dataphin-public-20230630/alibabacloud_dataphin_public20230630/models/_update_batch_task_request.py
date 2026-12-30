@@ -18,7 +18,7 @@ class UpdateBatchTaskRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The operator ID.
+        # The ID of the operator.
         self.op_user_id = op_user_id
         # The update request.
         # 
@@ -70,6 +70,7 @@ class UpdateBatchTaskRequestUpdateCommand(DaraModel):
         context_param_list: List[main_models.UpdateBatchTaskRequestUpdateCommandContextParamList] = None,
         cpu_resource: str = None,
         cron_expression: str = None,
+        custom_cron_expression: bool = None,
         custom_schedule_config: main_models.UpdateBatchTaskRequestUpdateCommandCustomScheduleConfig = None,
         data_source_catalog: str = None,
         data_source_id: str = None,
@@ -106,7 +107,7 @@ class UpdateBatchTaskRequestUpdateCommand(DaraModel):
         valid_end_date: str = None,
         valid_start_date: str = None,
     ):
-        # The base schedule template ID. This parameter applies when the configuration method is set to schedule template. If this parameter is not specified and no other scheduling fields are specified, the original binding is retained.
+        # The ID of the base schedule template. This parameter applies when the configuration method is set to schedule template. If this parameter and all other schedule fields are not specified, the original binding is retained.
         self.base_schedule_template_id = base_schedule_template_id
         # The task code.
         # 
@@ -114,40 +115,42 @@ class UpdateBatchTaskRequestUpdateCommand(DaraModel):
         self.code = code
         # Specifies whether to enable conditional scheduling.
         self.condition_schedule_enable = condition_schedule_enable
-        # The conditional scheduling configuration details. This parameter fully overwrites the existing configuration. If this parameter is not specified, the original configuration remains unchanged. This parameter is supported only for periodic tasks.
+        # The details of the conditional scheduling configurations. This parameter fully overwrites the existing configurations. If you do not specify this parameter, the original configurations remain unchanged. This parameter is supported only for periodic nodes.
         self.condition_schedule_param_list = condition_schedule_param_list
-        # The conditional scheduling template ID.
+        # The ID of the conditional schedule template.
         self.condition_schedule_template_id = condition_schedule_template_id
-        # The cross-node parameters, which are the output parameters declared by the current node for downstream nodes to reference. This parameter fully overwrites the existing parameters. If this parameter is not specified, the original parameters remain unchanged.
+        # The list of cross-node parameters. These are output parameters declared by the current node for downstream nodes to reference. This parameter fully overwrites the existing parameters. If you do not specify this parameter, the original parameters remain unchanged.
         self.context_param_list = context_param_list
         # The amount of CPU resources.
         self.cpu_resource = cpu_resource
         # The cron expression for automatic scheduling. You can refer to Linux cron expressions.
         self.cron_expression = cron_expression
+        # Specifies whether to use custom time points for hourly scheduling. This feature is enabled only when you explicitly set this parameter to true. Each segment represents a fixed daily time, and multiple times are separated by a vertical bar (|), such as 0 2 3 * * ?|0 6 5 * * ?. Set this parameter to false to disable the feature. Passing a multi-segment expression alone does not automatically enable this feature.
+        self.custom_cron_expression = custom_cron_expression
         # The custom scheduling interval configuration.
         self.custom_schedule_config = custom_schedule_config
-        # The data source catalog for database SQL tasks. This parameter takes effect only for data source types that require a catalog, such as Presto.
+        # The data source catalog for database SQL nodes. This parameter takes effect only for data source types that require a catalog, such as Presto.
         self.data_source_catalog = data_source_catalog
-        # The data source ID for database SQL tasks.
+        # The data source ID for database SQL nodes.
         self.data_source_id = data_source_id
-        # The data source schema for database SQL tasks. This parameter takes effect only for data source types that require a schema, such as Oracle.
+        # The data source schema for database SQL nodes. This parameter takes effect only for data source types that require a schema, such as Oracle.
         self.data_source_schema = data_source_schema
-        # The HTTP path in the development environment for Databricks tasks.
+        # The HTTP path in the development environment. This parameter is used for Databricks nodes.
         self.dev_http_path = dev_http_path
-        # The schedule resource group ID for development tasks.
+        # The ID of the schedule resource group for development nodes.
         self.dev_resource_group_id = dev_resource_group_id
-        # The list of lead developer IDs.
+        # The list of development owner IDs.
         self.develop_owner_id_list = develop_owner_id_list
-        # The task execution engine, such as Python tasks. Valid values:
-        # - PYTHON2_7: Python 2.7.
-        # - PYTHON3_7: Python 3.7.
-        # - PYTHON3_11: Python 3.11.
+        # The execution engine of the task, such as Python. Valid values:
+        # - PYTHON2_7
+        # - PYTHON3_7
+        # - PYTHON3_11
         self.engine = engine
-        # The failure retry configuration. If not specified, the current configuration of the node is retained. If specified, the entire configuration object is replaced.
+        # The failure retry configuration. If this parameter is not specified, the current configuration of the node is retained. If this parameter is specified, the entire configuration object is replaced.
         self.execute_rerun_config = execute_rerun_config
-        # The execution timeout configuration. If not specified, the current configuration of the node is retained. If specified, the entire configuration object is replaced.
+        # The execution timeout configuration. If this parameter is not specified, the current configuration of the node is retained. If this parameter is specified, the entire configuration object is replaced.
         self.execute_time_out_config = execute_time_out_config
-        # The ID of the node in the task directory tree.
+        # The ID of the task directory tree node.
         # 
         # This parameter is required.
         self.file_id = file_id
@@ -157,54 +160,54 @@ class UpdateBatchTaskRequestUpdateCommand(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The description of the node.
+        # The task description.
         self.node_description = node_description
         # The list of node output names.
         self.node_output_name_list = node_output_name_list
-        # The status of the node. Valid values:
+        # The node status. Valid values:
         # - 1: Normal.
         # - 2: Paused.
         # - 3: Dry run.
         self.node_status = node_status
-        # The list of O&M owner IDs. If not specified, the O&M owners are not modified.
+        # The list of O&M owner IDs. If you do not specify this parameter, the O&M owners are not modified.
         self.ops_owner_id_list = ops_owner_id_list
         # The list of custom parameters.
         self.param_list = param_list
-        # The scheduling priority of the node. Valid values: 1 to 9. A larger value indicates a lower priority.
+        # The task scheduling priority. Valid values: 1 to 9. A larger value indicates a lower priority.
         self.priority = priority
         # The HTTP path in the production environment. This parameter is used for Databricks nodes.
         self.prod_http_path = prod_http_path
-        # The ID of the project to which the node belongs.
+        # The ID of the project to which the task belongs.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The third-party Python packages that the node depends on.
+        # The Python third-party packages that the node depends on.
         self.python_module_list = python_module_list
-        # The ID of the scheduling resource group for production nodes.
+        # The ID of the schedule resource group for production nodes.
         self.resource_group_id = resource_group_id
-        # The list of referenced resources, specified by resource name.
+        # The list of referenced resources by resource name.
         self.resource_reference_list = resource_reference_list
-        # Specifies whether to retry the node upon timeout.
+        # Specifies whether to retry upon timeout.
         self.retry_on_timeout_enable = retry_on_timeout_enable
-        # The scheduling cycle. Valid values:
-        # - YEARLY
-        # - MONTHLY
-        # - WEEKLY
-        # - DAILY
-        # - HOURLY
-        # - MINUTELY
+        # The scheduling period. Valid values:
+        # - YEARLY: Yearly.
+        # - MONTHLY: Monthly.
+        # - WEEKLY: Weekly.
+        # - DAILY: Daily.
+        # - HOURLY: Hourly.
+        # - MINUTELY: Minutely.
         self.schedule_period = schedule_period
         # The Spark client.
         self.spark_client_info = spark_client_info
-        # The switch for Spark dynamic resources.
+        # Specifies whether to enable dynamic resources for Spark.
         self.spark_dynamic_resource_switch = spark_dynamic_resource_switch
         # The effective scope of the Spark resource configuration.
         self.spark_resource_effect_scope = spark_resource_effect_scope
-        # The resource configuration for the Spark node. The value is a JSON string, such as {"spark.executor.memory":"2g"}.
+        # The resource configuration for the Spark task. The value is a JSON string, such as {"spark.executor.memory":"2g"}.
         self.spark_sql_resource_config_map = spark_sql_resource_config_map
-        # The list of node tag names. This parameter overwrites all existing tags. If not specified, the original tags remain unchanged.
+        # The list of task tag names. This parameter fully overwrites the existing tags. If you do not specify this parameter, the original tags remain unchanged.
         self.task_tag_list = task_tag_list
-        # The type of the node. Valid values:
+        # The task type. Valid values:
         # - 1: Hive_SQL.
         # - 5: MaxCompute_SQL.
         # - 10: Shell.
@@ -214,9 +217,9 @@ class UpdateBatchTaskRequestUpdateCommand(DaraModel):
         self.task_type = task_type
         # The upstream dependencies.
         self.up_stream_list = up_stream_list
-        # The end date of the validity period. Format: yyyy-MM-dd. This parameter must be specified together with ValidStartDate.
+        # The effective end date. Format: yyyy-MM-dd. This parameter must be specified together with ValidStartDate.
         self.valid_end_date = valid_end_date
-        # The start date of the validity period. Format: yyyy-MM-dd. This parameter must be specified together with ValidEndDate.
+        # The effective start date. Format: yyyy-MM-dd. This parameter must be specified together with ValidEndDate.
         self.valid_start_date = valid_start_date
 
     def validate(self):
@@ -277,6 +280,9 @@ class UpdateBatchTaskRequestUpdateCommand(DaraModel):
 
         if self.cron_expression is not None:
             result['CronExpression'] = self.cron_expression
+
+        if self.custom_cron_expression is not None:
+            result['CustomCronExpression'] = self.custom_cron_expression
 
         if self.custom_schedule_config is not None:
             result['CustomScheduleConfig'] = self.custom_schedule_config.to_map()
@@ -421,6 +427,9 @@ class UpdateBatchTaskRequestUpdateCommand(DaraModel):
         if m.get('CronExpression') is not None:
             self.cron_expression = m.get('CronExpression')
 
+        if m.get('CustomCronExpression') is not None:
+            self.custom_cron_expression = m.get('CustomCronExpression')
+
         if m.get('CustomScheduleConfig') is not None:
             temp_model = main_models.UpdateBatchTaskRequestUpdateCommandCustomScheduleConfig()
             self.custom_schedule_config = temp_model.from_map(m.get('CustomScheduleConfig'))
@@ -554,18 +563,18 @@ class UpdateBatchTaskRequestUpdateCommandUpStreamList(DaraModel):
         # The dependency period.
         self.depend_period = depend_period
         # The dependency strategy. Valid values:
-        # - ALL: All.
-        # - FIRST: First.
-        # - LAST: Last.
-        # - NEAR: Nearest.
+        # - ALL: all
+        # - FIRST: first
+        # - LAST: last
+        # - NEAR: nearest
         self.depend_strategy = depend_strategy
         # The dependent logical table fields.
         self.field_list = field_list
-        # The upstream dependency node type. Valid values:
-        # - PHYSICAL: Physical node.
-        # - LOGICAL: Logical table dependency.
+        # The type of the upstream dependency node. Valid values:
+        # - PHYSICAL: physical node
+        # - LOGICAL: logical table dependency
         self.node_type = node_type
-        # The period difference. A value of 0 indicates a same-period dependency. A positive number indicates a dependency on the previous N periods.
+        # The period difference. A value of 0 indicates a dependency on the same period. A positive number indicates a dependency on the previous N periods.
         # 
         # This parameter is required.
         self.period_diff = period_diff
@@ -659,10 +668,10 @@ class UpdateBatchTaskRequestUpdateCommandUpStreamListDependPeriod(DaraModel):
         # The period offset. This parameter is required when dependencyPeriodType is set to LAST_N_PERIOD.
         self.period_offset = period_offset
         # The dependency period type. Valid values:
-        # - CURRENT_PERIOD: Current period.
-        # - LAST_PERIOD: Last period.
-        # - LAST_N_PERIOD: Last N days.
-        # - LAST_24_HOUR: Last 24 hours.
+        # - CURRENT_PERIOD: current period
+        # - LAST_PERIOD: previous period
+        # - LAST_N_PERIOD: last N days
+        # - LAST_24_HOUR: last 24 hours
         # 
         # This parameter is required.
         self.period_type = period_type
@@ -810,7 +819,7 @@ class UpdateBatchTaskRequestUpdateCommandExecuteRerunConfig(DaraModel):
     ):
         # The custom retry interval.
         self.custom_rerun_interval = custom_rerun_interval
-        # The custom retry count.
+        # The custom number of retries.
         self.custom_rerun_times = custom_rerun_times
         # Specifies whether to follow the system retry configuration.
         self.follow_system = follow_system
@@ -870,7 +879,7 @@ class UpdateBatchTaskRequestUpdateCommandCustomScheduleConfig(DaraModel):
         # 
         # This parameter is required.
         self.interval_unit = interval_unit
-        # The scheduling cycle. Valid values:
+        # The scheduling period. Valid values:
         # - YEARLY: Yearly.
         # - MONTHLY: Monthly.
         # - WEEKLY: Weekly.
@@ -986,22 +995,22 @@ class UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList(DaraModel):
         schedule_condition_json: str = None,
         schedule_time: str = None,
     ):
-        # The condition name.
+        # The name of the condition.
         self.condition_name = condition_name
         # The cron expression used after the condition is met.
         self.cron_expression = cron_expression
         # Specifies whether to enable the condition.
         self.enable = enable
-        # Specifies whether to follow the main scheduling parameters.
+        # Specifies whether to follow the primary scheduling parameters.
         self.follow_schedule_param = follow_schedule_param
-        # The node scheduling status after the condition is met. Valid values:
+        # The scheduling status of the node after the condition is met. Valid values:
         # - 1: Normal.
         # - 2: Paused.
         # - 3: Dry run.
         self.node_status = node_status
-        # The JSON string of the conditional expression tree. The keys use lower camel case characters and must be parsed by the invoker.
+        # The JSON string of the conditional expression tree. The key names use lower camel case characters and must be parsed by the invoker.
         self.schedule_condition_json = schedule_condition_json
-        # The schedule time used after the condition is met.
+        # The scheduling time used after the condition is met.
         self.schedule_time = schedule_time
 
     def validate(self):

@@ -18,7 +18,7 @@ class PublishObjectListRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The ID of the operator.
+        # The operator user ID.
         self.op_user_id = op_user_id
         # The publish command.
         # 
@@ -62,12 +62,15 @@ class PublishObjectListRequest(DaraModel):
 class PublishObjectListRequestPublishCommand(DaraModel):
     def __init__(
         self,
+        apply_reason: str = None,
         comment: str = None,
         open_publish_approve: bool = None,
         project_id: int = None,
         submit_id_list: List[int] = None,
     ):
-        # The publish information. The maximum length of the string is 1,024 characters.
+        # The publish remark.
+        self.apply_reason = apply_reason
+        # The publish comment. The maximum string length is 1,024 characters.
         # 
         # This parameter is required.
         self.comment = comment
@@ -77,7 +80,7 @@ class PublishObjectListRequestPublishCommand(DaraModel):
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The list of pending publish record IDs to be published. The maximum number of submit IDs is 50.
+        # The list of IDs for the pending submit records to be published. A maximum of 50 submit IDs are supported.
         # 
         # This parameter is required.
         self.submit_id_list = submit_id_list
@@ -90,6 +93,9 @@ class PublishObjectListRequestPublishCommand(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.apply_reason is not None:
+            result['ApplyReason'] = self.apply_reason
+
         if self.comment is not None:
             result['Comment'] = self.comment
 
@@ -106,6 +112,9 @@ class PublishObjectListRequestPublishCommand(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ApplyReason') is not None:
+            self.apply_reason = m.get('ApplyReason')
+
         if m.get('Comment') is not None:
             self.comment = m.get('Comment')
 

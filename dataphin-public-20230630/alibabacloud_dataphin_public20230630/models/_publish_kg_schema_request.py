@@ -125,21 +125,15 @@ class PublishKgSchemaRequestPublishCommandDataAdjustmentPolicies(DaraModel):
         type: str = None,
         type_code: str = None,
     ):
-        # The default value backfill policy for properties. This policy takes effect only when the policy type is BackFillDefault.
-        # 
-        # This parameter is required.
+        # The backfill property default value policy. This parameter is valid only when PolicyType is set to BackFillDefault.
         self.back_fill_default_value_policy = back_fill_default_value_policy
-        # The policy type. Valid value: BackFillDefault (backfills default values when a property changes from optional to required).
+        # The policy type. Valid values: BackFillDefault: backfills default values when a property changes from optional to required.
         # 
         # This parameter is required.
         self.policy_type = policy_type
-        # The policy scope. Valid values: ENTITY (applies to entity types) and RELATION (applies to relationship types).
-        # 
-        # This parameter is required.
+        # The policy effective type. Valid values: ENTITY: applies to entity types. RELATION: applies to relation types.
         self.type = type
-        # The code of the entity type or relationship type.
-        # 
-        # This parameter is required.
+        # The code of the entity type or relation type.
         self.type_code = type_code
 
     def validate(self):
@@ -188,13 +182,9 @@ class PublishKgSchemaRequestPublishCommandDataAdjustmentPoliciesBackFillDefaultV
         default_value: str = None,
         property_code: str = None,
     ):
-        # The default value to be backfilled for the property.
-        # 
-        # This parameter is required.
+        # The default value of the property to be backfilled.
         self.default_value = default_value
         # The property code.
-        # 
-        # This parameter is required.
         self.property_code = property_code
 
     def validate(self):

@@ -23,11 +23,11 @@ class GetAssetAttributesResponseBody(DaraModel):
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The details of the backend exception.
+        # The backend exception details.
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -87,7 +87,7 @@ class GetAssetAttributesResponseBodyData(DaraModel):
         self,
         asset_attribute_list: List[main_models.GetAssetAttributesResponseBodyDataAssetAttributeList] = None,
     ):
-        # The list of asset properties.
+        # The list of asset attributes.
         self.asset_attribute_list = asset_attribute_list
 
     def validate(self):
@@ -131,11 +131,11 @@ class GetAssetAttributesResponseBodyDataAssetAttributeList(DaraModel):
         self.asset_name = asset_name
         # The asset type.
         self.asset_type = asset_type
-        # The list of property values.
+        # The list of attribute values.
         self.attribute_list = attribute_list
         # The unique identifier of the asset.
         self.guid = guid
-        # The last modified time, in the format of yyyy-MM-dd HH:mm:ss.
+        # The last modified time, in the yyyy-MM-dd HH:mm:ss format.
         self.last_modified_time = last_modified_time
 
     def validate(self):
@@ -198,13 +198,13 @@ class GetAssetAttributesResponseBodyDataAssetAttributeListAttributeList(DaraMode
         required: bool = None,
         values: List[str] = None,
     ):
-        # The property code.
+        # The attribute code.
         self.attribute_code = attribute_code
-        # The display name of the property.
+        # The display name of the attribute.
         self.attribute_name = attribute_name
-        # Indicates whether the property is required.
+        # Indicates whether the attribute is required.
         self.required = required
-        # The list of property values.
+        # The list of attribute values.
         self.values = values
 
     def validate(self):

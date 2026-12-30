@@ -18,9 +18,9 @@ class GetAssetAttributesRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The ID of the operator user.
+        # The user ID of the operator.
         self.op_user_id = op_user_id
-        # The query instruction.
+        # The query command.
         # 
         # This parameter is required.
         self.query_command = query_command
@@ -65,7 +65,7 @@ class GetAssetAttributesRequestQueryCommand(DaraModel):
         attribute_code_list: List[str] = None,
         guid_list: List[str] = None,
     ):
-        # The list of property codes to return. If this parameter is not specified, all custom properties of the asset are returned.
+        # Specifies the list of attribute codes to return. If not specified, all custom attributes of the asset are returned.
         self.attribute_code_list = attribute_code_list
         # The list of asset GUIDs. A maximum of 50 GUIDs are supported.
         # 

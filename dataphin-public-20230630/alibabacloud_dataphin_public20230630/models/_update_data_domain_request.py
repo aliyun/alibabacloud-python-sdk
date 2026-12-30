@@ -62,6 +62,7 @@ class UpdateDataDomainRequestUpdateCommand(DaraModel):
         self,
         abbreviation: str = None,
         biz_unit_id: int = None,
+        clear_parent: bool = None,
         data_domain_id: int = None,
         description: str = None,
         display_name: str = None,
@@ -76,6 +77,8 @@ class UpdateDataDomainRequestUpdateCommand(DaraModel):
         # 
         # This parameter is required.
         self.biz_unit_id = biz_unit_id
+        # Specifies whether to clear the parent relationship. If you omit this parameter or set it to false, the parent relationship is not cleared. If you set it to true, the data domain is moved to the root level. In this case, you must omit ParentId. Otherwise, the request fails.
+        self.clear_parent = clear_parent
         # The data domain ID.
         # 
         # This parameter is required.
@@ -107,6 +110,9 @@ class UpdateDataDomainRequestUpdateCommand(DaraModel):
         if self.biz_unit_id is not None:
             result['BizUnitId'] = self.biz_unit_id
 
+        if self.clear_parent is not None:
+            result['ClearParent'] = self.clear_parent
+
         if self.data_domain_id is not None:
             result['DataDomainId'] = self.data_domain_id
 
@@ -131,6 +137,9 @@ class UpdateDataDomainRequestUpdateCommand(DaraModel):
 
         if m.get('BizUnitId') is not None:
             self.biz_unit_id = m.get('BizUnitId')
+
+        if m.get('ClearParent') is not None:
+            self.clear_parent = m.get('ClearParent')
 
         if m.get('DataDomainId') is not None:
             self.data_domain_id = m.get('DataDomainId')

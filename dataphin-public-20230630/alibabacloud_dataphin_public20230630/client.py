@@ -2,6 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+import builtins as _builtins
+import importlib as _importlib
+
 from typing import Dict
 
 from alibabacloud_dataphin_public20230630 import models as main_models
@@ -12,6 +15,21 @@ from alibabacloud_tea_openapi.utils import Utils
 from darabonba.core import DaraCore as DaraCore
 from darabonba.runtime import RuntimeOptions
 
+def _get_product_version(package_name):
+  try:
+    return _importlib.import_module('importlib.metadata').version(package_name) or 'u'
+  except ImportError:
+    try:
+      return _importlib.import_module('pkg_resources').get_distribution(package_name).version or 'u'
+    except Exception:
+      pass
+  except Exception:
+    pass
+  try:
+    return _importlib.import_module(__package__).__version__ or 'u'
+  except Exception:
+    return 'u'
+
 """
 """
 class Client(OpenApiClient):
@@ -21,12 +39,23 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        _endpoint_source = _builtins.getattr(self, '_endpoint', None)
         self._product_id = 'dataphin-public'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('dataphin-public', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
+        if _builtins.getattr(self, '_attribute_map', None) is not None:
+            if self._attribute_map.key is None:
+                self._attribute_map.key = {}
+            self._attribute_map.key['productVersion'] = _get_product_version("alibabacloud_dataphin_public20230630")
+            if not _builtins.getattr(self, '_endpoint', None):
+                self._attribute_map.key['endpointSource'] = 'u'
+            elif _builtins.getattr(self, '_endpoint', None) != _endpoint_source:
+                self._attribute_map.key['endpointSource'] = 'l'
+            else:
+                self._attribute_map.key['endpointSource'] = 'p'
 
     def get_endpoint(
         self,
@@ -38297,6 +38326,104 @@ class Client(OpenApiClient):
     ) -> main_models.UpdatePipelineByAsyncResponse:
         runtime = RuntimeOptions()
         return await self.update_pipeline_by_async_with_options_async(request, runtime)
+
+    def update_pipeline_incrementally_by_async_with_options(
+        self,
+        tmp_req: main_models.UpdatePipelineIncrementallyByAsyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdatePipelineIncrementallyByAsyncResponse:
+        tmp_req.validate()
+        request = main_models.UpdatePipelineIncrementallyByAsyncShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.context):
+            request.context_shrink = Utils.array_to_string_with_specified_style(tmp_req.context, 'Context', 'json')
+        if not DaraCore.is_null(tmp_req.update_command):
+            request.update_command_shrink = Utils.array_to_string_with_specified_style(tmp_req.update_command, 'UpdateCommand', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        body = {}
+        if not DaraCore.is_null(request.context_shrink):
+            body['Context'] = request.context_shrink
+        if not DaraCore.is_null(request.update_command_shrink):
+            body['UpdateCommand'] = request.update_command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdatePipelineIncrementallyByAsync',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdatePipelineIncrementallyByAsyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_pipeline_incrementally_by_async_with_options_async(
+        self,
+        tmp_req: main_models.UpdatePipelineIncrementallyByAsyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdatePipelineIncrementallyByAsyncResponse:
+        tmp_req.validate()
+        request = main_models.UpdatePipelineIncrementallyByAsyncShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.context):
+            request.context_shrink = Utils.array_to_string_with_specified_style(tmp_req.context, 'Context', 'json')
+        if not DaraCore.is_null(tmp_req.update_command):
+            request.update_command_shrink = Utils.array_to_string_with_specified_style(tmp_req.update_command, 'UpdateCommand', 'json')
+        query = {}
+        if not DaraCore.is_null(request.op_tenant_id):
+            query['OpTenantId'] = request.op_tenant_id
+        if not DaraCore.is_null(request.op_user_id):
+            query['OpUserId'] = request.op_user_id
+        body = {}
+        if not DaraCore.is_null(request.context_shrink):
+            body['Context'] = request.context_shrink
+        if not DaraCore.is_null(request.update_command_shrink):
+            body['UpdateCommand'] = request.update_command_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdatePipelineIncrementallyByAsync',
+            version = '2023-06-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdatePipelineIncrementallyByAsyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_pipeline_incrementally_by_async(
+        self,
+        request: main_models.UpdatePipelineIncrementallyByAsyncRequest,
+    ) -> main_models.UpdatePipelineIncrementallyByAsyncResponse:
+        runtime = RuntimeOptions()
+        return self.update_pipeline_incrementally_by_async_with_options(request, runtime)
+
+    async def update_pipeline_incrementally_by_async_async(
+        self,
+        request: main_models.UpdatePipelineIncrementallyByAsyncRequest,
+    ) -> main_models.UpdatePipelineIncrementallyByAsyncResponse:
+        runtime = RuntimeOptions()
+        return await self.update_pipeline_incrementally_by_async_with_options_async(request, runtime)
 
     def update_project_member_with_options(
         self,

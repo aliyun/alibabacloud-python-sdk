@@ -94,7 +94,7 @@ class CheckResourcePermissionResponseBodyResourcePermissionList(DaraModel):
         has_permission: bool = None,
         resource_id: str = None,
     ):
-        # Indicates whether the user has the specified resource permissions.
+        # Indicates whether the user has the specified resource permission.
         self.has_permission = has_permission
         # The resource ID.
         self.resource_id = resource_id

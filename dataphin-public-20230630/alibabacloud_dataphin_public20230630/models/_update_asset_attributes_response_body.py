@@ -19,15 +19,15 @@ class UpdateAssetAttributesResponseBody(DaraModel):
     ):
         # The backend response code.
         self.code = code
-        # The result of updating asset property values.
+        # The result of updating the asset attribute values.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The backend exception details.
+        # The details of the backend exception.
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -90,11 +90,11 @@ class UpdateAssetAttributesResponseBodyData(DaraModel):
         success_count: int = None,
         total_count: int = None,
     ):
-        # The number of assets that failed to be updated.
+        # The number of assets that fail to be updated.
         self.fail_count = fail_count
-        # The update results for each asset.
+        # The itemized update results. A successful request does not mean that every item is successfully updated. Check the Success and ErrorCode fields by GUID.
         self.result_list = result_list
-        # The number of assets that were updated successfully.
+        # The number of assets that are successfully updated.
         self.success_count = success_count
         # The total number of assets.
         self.total_count = total_count
@@ -153,13 +153,13 @@ class UpdateAssetAttributesResponseBodyDataResultList(DaraModel):
         guid: str = None,
         success: bool = None,
     ):
-        # The error code returned when the update fails. This value is empty when the update succeeds.
+        # The error code returned when the update fails. This parameter is empty when the update is successful.
         self.error_code = error_code
-        # The error message returned when the update fails. This value is empty when the update succeeds.
+        # The error message returned when the update fails. This parameter is empty when the update is successful.
         self.error_message = error_message
-        # The globally unique identifier (GUID) of the asset.
+        # The GUID of the asset.
         self.guid = guid
-        # Indicates whether the asset was updated successfully.
+        # Indicates whether the asset is successfully updated.
         self.success = success
 
     def validate(self):

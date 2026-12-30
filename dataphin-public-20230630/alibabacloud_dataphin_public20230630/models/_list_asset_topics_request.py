@@ -64,8 +64,9 @@ class ListAssetTopicsRequestListQuery(DaraModel):
         keyword: str = None,
         page: int = None,
         page_size: int = None,
+        status: str = None,
     ):
-        # The asset type. Valid values: TABLE, INDEX, API, DASHBOARD.
+        # The asset type. Valid values: TABLE, INDEX, API, and DASHBOARD.
         # 
         # This parameter is required.
         self.asset_type = asset_type
@@ -75,6 +76,8 @@ class ListAssetTopicsRequestListQuery(DaraModel):
         self.page = page
         # The number of entries per page. Default value: 50. Valid values: 1 to 200.
         self.page_size = page_size
+        # The topic status. If this parameter is not specified, topics in all statuses are returned. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+        self.status = status
 
     def validate(self):
         pass
@@ -96,6 +99,9 @@ class ListAssetTopicsRequestListQuery(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.status is not None:
+            result['Status'] = self.status
+
         return result
 
     def from_map(self, m: dict = None):
@@ -111,6 +117,9 @@ class ListAssetTopicsRequestListQuery(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
 
         return self
 

@@ -17,7 +17,7 @@ class ListInstancesRequest(DaraModel):
     ):
         # The environment identifier. Valid values:
         # - DEV: Development environment. 
-        # - PROD (default): Production environment.
+        # - PROD: Production environment. This is the default value.
         self.env = env
         # The query request.
         self.list_query = list_query
@@ -25,7 +25,7 @@ class ListInstancesRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The operator user ID.
+        # The operator ID.
         self.op_user_id = op_user_id
 
     def validate(self):
@@ -93,21 +93,20 @@ class ListInstancesRequestListQuery(DaraModel):
         tag_list: List[str] = None,
     ):
         # The business type. Valid values:
-        # 
         # - SCRIPT: Script instance.
         # - LOGICAL_TABLE: Logical table.
         self.biz_type = biz_type
-        # The business unit ID. Required when querying aggregate logical tables.
+        # The business unit ID. This parameter is required when you query aggregate logical tables.
         self.biz_unit_id = biz_unit_id
-        # The workflow ID.
+        # The task flow ID.
         self.flow_id = flow_id
-        # The end business date and time. The time format must match the partition format specified by the business unit.
+        # The end business date and time. The time format must comply with the partition format specified by the business unit.
         self.max_biz_date = max_biz_date
-        # The maximum instance run time.
+        # The maximum instance run time, in the YYYY-MM-DD format.
         self.max_run_date = max_run_date
-        # The start business date and time. The time format must match the partition format specified by the business unit.
+        # The start business date and time. The time format must comply with the partition format specified by the business unit.
         self.min_biz_date = min_biz_date
-        # The minimum instance run time.
+        # The minimum instance run time, in the YYYY-MM-DD format.
         self.min_run_date = min_run_date
         # The node ID.
         self.node_id = node_id
@@ -117,11 +116,11 @@ class ListInstancesRequestListQuery(DaraModel):
         # 
         # This parameter is required.
         self.page = page
-        # The number of entries per page.
+        # The number of records per page.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The priority. Valid values:
+        # The priorities. Valid values:
         # - HIGHEST
         # - HIGH
         # - MIDDLE
@@ -133,18 +132,18 @@ class ListInstancesRequestListQuery(DaraModel):
         # This parameter is required.
         self.project_id = project_id
         # The run status. Valid values:
-        # - INIT: Init.
-        # - WAIT_SUBMISSION: Waiting for submission.
-        # - WAIT_SCHEDULE: Waiting for schedule time.
+        # - INIT: Initialization.
+        # - WAIT_SUBMISSION: Waiting for commit.
+        # - WAIT_SCHEDULE: Waiting for the scheduling time.
         # - DISPATCH_BLOCKED: Throttled.
-        # - WAIT_RESOURCE: Waiting for schedule resource.
+        # - WAIT_RESOURCE: Waiting for scheduling resources.
         # - RUNNING: Running.
         # - SUCCESS: Succeeded.
         # - FAILED: Failed.
         self.run_status_list = run_status_list
         # Specifies whether scheduling is paused.
         self.schedule_paused = schedule_paused
-        # The scheduling period. Valid values:
+        # The scheduling periods. Valid values:
         # - YEARLY
         # - MONTHLY
         # - WEEKLY
@@ -158,9 +157,9 @@ class ListInstancesRequestListQuery(DaraModel):
         # 
         # This parameter is required.
         self.schedule_type = schedule_type
-        # Fuzzy match by node name or exact match by node ID.
+        # The search text for fuzzy matching by node name or exact matching by node ID.
         self.search_text = search_text
-        # The sub-business type. Valid values:
+        # The sub-business types. Valid values:
         # - MAX_COMPUTE_SQL
         # - HIVE_SQL
         # - SHELL
@@ -168,7 +167,7 @@ class ListInstancesRequestListQuery(DaraModel):
         # - ONE_SERVICE_SQL
         # - DATABASE_SQL
         self.sub_biz_type_list = sub_biz_type_list
-        # The node tag filter list. Each element is a numeric string of a node tag ID (such as "123"). Filters the instance list by node tags. If not specified or empty, no filtering is applied and all instances are returned. Multiple tags use OR logic. Invalid elements (non-numeric or overflow) are ignored.
+        # The task tag filter list. Elements are numeric strings of task tag IDs, such as "123". Filters the instance list by task tags. If this parameter is not specified or is empty, no filtering is applied and all instances are returned. If multiple tags are specified, instances matching any of the tags are returned (OR logic). Invalid elements, such as non-numeric values or values that exceed the maximum length, are ignored.
         self.tag_list = tag_list
 
     def validate(self):

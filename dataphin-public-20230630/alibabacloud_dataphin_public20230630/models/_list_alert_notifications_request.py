@@ -73,7 +73,7 @@ class ListAlertNotificationsRequestListQuery(DaraModel):
         status_list: List[str] = None,
         user_id_list: List[str] = None,
     ):
-        # The list of alert reasons.
+        # The list of alert causes.
         self.alert_reason_list = alert_reason_list
         # The list of push channel types.
         self.channel_type_list = channel_type_list

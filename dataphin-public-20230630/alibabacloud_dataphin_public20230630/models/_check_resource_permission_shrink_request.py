@@ -11,7 +11,7 @@ class CheckResourcePermissionShrinkRequest(DaraModel):
         op_tenant_id: int = None,
         op_user_id: str = None,
     ):
-        # The user resource permission check command.
+        # Checks the resource permissions of a user.
         # 
         # This parameter is required.
         self.check_command_shrink = check_command_shrink
@@ -19,7 +19,7 @@ class CheckResourcePermissionShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The ID of the operator.
+        # The operator ID.
         self.op_user_id = op_user_id
 
     def validate(self):

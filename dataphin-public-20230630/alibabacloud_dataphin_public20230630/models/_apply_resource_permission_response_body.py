@@ -17,13 +17,13 @@ class ApplyResourcePermissionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code of the request. A value of OK indicates that the request is successful.
+        # The error code. A value of OK indicates that the request is normal.
         self.code = code
         # The application result.
         self.data = data
         # The HTTP status code returned by the backend.
         self.http_status_code = http_status_code
-        # The error message of the request.
+        # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id

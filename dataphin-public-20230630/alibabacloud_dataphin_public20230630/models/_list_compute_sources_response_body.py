@@ -88,9 +88,9 @@ class ListComputeSourcesResponseBodyPageResult(DaraModel):
         compute_source_list: List[main_models.ListComputeSourcesResponseBodyPageResultComputeSourceList] = None,
         total_count: int = None,
     ):
-        # The paginated list of compute sources.
+        # The list of compute sources.
         self.compute_source_list = compute_source_list
-        # The total number of entries.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -133,6 +133,7 @@ class ListComputeSourcesResponseBodyPageResultComputeSourceList(DaraModel):
         bind_project: bool = None,
         bind_project_id: int = None,
         bind_project_name: str = None,
+        config_list: List[main_models.ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList] = None,
         creator: str = None,
         creator_name: str = None,
         description: str = None,
@@ -151,6 +152,8 @@ class ListComputeSourcesResponseBodyPageResultComputeSourceList(DaraModel):
         self.bind_project_id = bind_project_id
         # The name of the bound project.
         self.bind_project_name = bind_project_name
+        # The effective configurations of the compute source. Requires tenant-level configuration viewing permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.
+        self.config_list = config_list
         # The creator.
         self.creator = creator
         # The creator.
@@ -175,7 +178,10 @@ class ListComputeSourcesResponseBodyPageResultComputeSourceList(DaraModel):
         self.type = type
 
     def validate(self):
-        pass
+        if self.config_list:
+            for v1 in self.config_list:
+                 if v1:
+                    v1.validate()
 
     def to_map(self):
         result = dict()
@@ -190,6 +196,11 @@ class ListComputeSourcesResponseBodyPageResultComputeSourceList(DaraModel):
 
         if self.bind_project_name is not None:
             result['BindProjectName'] = self.bind_project_name
+
+        result['ConfigList'] = []
+        if self.config_list is not None:
+            for k1 in self.config_list:
+                result['ConfigList'].append(k1.to_map() if k1 else None)
 
         if self.creator is not None:
             result['Creator'] = self.creator
@@ -237,6 +248,12 @@ class ListComputeSourcesResponseBodyPageResultComputeSourceList(DaraModel):
         if m.get('BindProjectName') is not None:
             self.bind_project_name = m.get('BindProjectName')
 
+        self.config_list = []
+        if m.get('ConfigList') is not None:
+            for k1 in m.get('ConfigList'):
+                temp_model = main_models.ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList()
+                self.config_list.append(temp_model.from_map(k1))
+
         if m.get('Creator') is not None:
             self.creator = m.get('Creator')
 
@@ -269,6 +286,43 @@ class ListComputeSourcesResponseBodyPageResultComputeSourceList(DaraModel):
 
         if m.get('Type') is not None:
             self.type = m.get('Type')
+
+        return self
+
+class ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList(DaraModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        # The name of the configuration item.
+        self.key = key
+        # The value of the configuration item.
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.key is not None:
+            result['Key'] = self.key
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Key') is not None:
+            self.key = m.get('Key')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
 
         return self
 

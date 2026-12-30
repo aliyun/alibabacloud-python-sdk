@@ -20,7 +20,7 @@ class ListAssetDirectoriesRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The ID of the operator user.
+        # The operator user ID.
         self.op_user_id = op_user_id
 
     def validate(self):
@@ -65,9 +65,10 @@ class ListAssetDirectoriesRequestListQuery(DaraModel):
         page: int = None,
         page_size: int = None,
         parent_directory_id: int = None,
+        search_scope: str = None,
         topic_id: int = None,
     ):
-        # The folder name keyword. Maximum length: 128 characters.
+        # The keyword for the directory name. Maximum length: 128 characters.
         self.keyword = keyword
         # The maximum number of expansion levels. This parameter takes effect only in browse mode. Valid values: 1 to 10.
         self.max_level = max_level
@@ -75,8 +76,10 @@ class ListAssetDirectoriesRequestListQuery(DaraModel):
         self.page = page
         # The number of entries per page. Default value: 50. Valid values: 1 to 200.
         self.page_size = page_size
-        # The parent folder ID. This parameter takes effect only in browse mode.
+        # The ID of the parent directory. This parameter takes effect only in browse mode.
         self.parent_directory_id = parent_directory_id
+        # The keyword scope. Default value: NAME. Valid values: NAME, NAME_AND_DESCRIPTION.
+        self.search_scope = search_scope
         # The topic ID.
         # 
         # This parameter is required.
@@ -105,6 +108,9 @@ class ListAssetDirectoriesRequestListQuery(DaraModel):
         if self.parent_directory_id is not None:
             result['ParentDirectoryId'] = self.parent_directory_id
 
+        if self.search_scope is not None:
+            result['SearchScope'] = self.search_scope
+
         if self.topic_id is not None:
             result['TopicId'] = self.topic_id
 
@@ -126,6 +132,9 @@ class ListAssetDirectoriesRequestListQuery(DaraModel):
 
         if m.get('ParentDirectoryId') is not None:
             self.parent_directory_id = m.get('ParentDirectoryId')
+
+        if m.get('SearchScope') is not None:
+            self.search_scope = m.get('SearchScope')
 
         if m.get('TopicId') is not None:
             self.topic_id = m.get('TopicId')

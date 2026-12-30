@@ -18,7 +18,7 @@ class UpdateBizEntityRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The ID of the user who performs the operation.
+        # The user ID of the operator.
         self.op_user_id = op_user_id
         # The update request.
         # 
@@ -77,15 +77,15 @@ class UpdateBizEntityRequestUpdateCommand(DaraModel):
         # 
         # This parameter is required.
         self.biz_unit_id = biz_unit_id
-        # The ID of the subject domain to which the business activity belongs.
+        # The ID of the data domain to which the business activity belongs.
         # 
         # This parameter is required.
         self.data_domain_id = data_domain_id
-        # The ID of the business entity.
+        # The business entity ID.
         # 
         # This parameter is required.
         self.id = id
-        # The type of the business entity. For more information, see the Create a business entity operation.
+        # The business entity type. Refer to the Create business entity operation.
         # 
         # This parameter is required.
         self.type = type
@@ -156,25 +156,25 @@ class UpdateBizEntityRequestUpdateCommandBizProcess(DaraModel):
         pre_biz_process_id_list: List[int] = None,
         ref_biz_entity_id_list: List[int] = None,
     ):
-        # The list of IDs of business event activities included in the business process activity. This parameter is valid only when the current activity is a business process activity.
+        # Valid only when the current entity is a business flow activity. The list of IDs of business event activities included in the business flow activity.
         self.biz_event_entity_id_list = biz_event_entity_id_list
         # The description of the business activity. The description can be up to 128 characters in length.
         self.description = description
-        # The display name of the business activity. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores (_), and hyphens (-).
+        # The name of the business activity. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores, and hyphens.
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The coded name of the business activity. The name can be up to 64 characters in length and can contain only letters, digits, and underscores (_). If the ADB_PG engine is used, the coded name can be up to 40 characters in length.
+        # The code name of the business activity. The name can be up to 64 characters in length and can contain only letters, digits, and underscores. For the ADB_PG engine, the code name can be up to 40 characters in length.
         # 
         # This parameter is required.
         self.name = name
-        # The ID of the user who is the owner of the business activity.
+        # The user ID of the business activity owner.
         # 
         # This parameter is required.
         self.owner_user_id = owner_user_id
-        # The preceding business process activities of the business process activity.
+        # The preceding business flow activities of the business flow activity.
         self.pre_biz_process_id_list = pre_biz_process_id_list
-        # The list of IDs of associated online business entities. If you do not specify this parameter, the original values are cleared.
+        # The list of IDs of associated online business entities. If this parameter is not specified, the original values are cleared.
         self.ref_biz_entity_id_list = ref_biz_entity_id_list
 
     def validate(self):
@@ -236,6 +236,7 @@ class UpdateBizEntityRequestUpdateCommandBizProcess(DaraModel):
 class UpdateBizEntityRequestUpdateCommandBizObject(DaraModel):
     def __init__(
         self,
+        clear_parent: bool = None,
         description: str = None,
         display_name: str = None,
         name: str = None,
@@ -243,23 +244,25 @@ class UpdateBizEntityRequestUpdateCommandBizObject(DaraModel):
         parent_id: int = None,
         ref_biz_entity_id_list: List[int] = None,
     ):
+        # Specifies whether to remove the parent-child relationship. Set this parameter to true only when removing the inheritance of a common business object, and omit ParentId. Specifying both is rejected. If this parameter is omitted or set to false, the inheritance is not actively removed. Inheritance cannot be removed if a logical table is associated.
+        self.clear_parent = clear_parent
         # The description of the business object. The description can be up to 128 characters in length.
         self.description = description
-        # The display name of the business object. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores (_), and hyphens (-).
+        # The name of the business object. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores, and hyphens.
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The coded name of the business object. The name can be up to 64 characters in length and can contain only letters, digits, and underscores (_). If the ADB_PG engine is used, the coded name can be up to 40 characters in length.
+        # The code name of the business object. The name can be up to 64 characters in length and can contain only letters, digits, and underscores. For the ADB_PG engine, the code name can be up to 40 characters in length.
         # 
         # This parameter is required.
         self.name = name
-        # The ID of the user who is the owner of the business object.
+        # The user ID of the business object owner.
         # 
         # This parameter is required.
         self.owner_user_id = owner_user_id
-        # The ID of the parent entity inherited by the business object. Only common business objects can be configured to inherit entities, and they can only inherit online business objects.
+        # The inheritance entity information of the business object. Only common business objects can be configured with inheritance entities, and they can only inherit online business objects.
         self.parent_id = parent_id
-        # The list of IDs of associated online business entities. If you do not specify this parameter, the original values are cleared.
+        # The list of IDs of associated online business entities. If this parameter is not specified, the original values are cleared.
         self.ref_biz_entity_id_list = ref_biz_entity_id_list
 
     def validate(self):
@@ -270,6 +273,9 @@ class UpdateBizEntityRequestUpdateCommandBizObject(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.clear_parent is not None:
+            result['ClearParent'] = self.clear_parent
+
         if self.description is not None:
             result['Description'] = self.description
 
@@ -292,6 +298,9 @@ class UpdateBizEntityRequestUpdateCommandBizObject(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ClearParent') is not None:
+            self.clear_parent = m.get('ClearParent')
+
         if m.get('Description') is not None:
             self.description = m.get('Description')
 

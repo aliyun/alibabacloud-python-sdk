@@ -14,7 +14,7 @@ class CheckResourcePermissionRequest(DaraModel):
         op_tenant_id: int = None,
         op_user_id: str = None,
     ):
-        # The user resource permission check command.
+        # Checks the resource permissions of a user.
         # 
         # This parameter is required.
         self.check_command = check_command
@@ -22,7 +22,7 @@ class CheckResourcePermissionRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The ID of the operator.
+        # The operator ID.
         self.op_user_id = op_user_id
 
     def validate(self):
@@ -71,33 +71,33 @@ class CheckResourcePermissionRequestCheckCommand(DaraModel):
         # 
         # This parameter is required.
         self.operate = operate
-        # The resources.
+        # The permission resources.
         # 
         # This parameter is required.
         self.resource_list = resource_list
         # The resource type. Valid values:
-        # - PHYSICAL_TABLE: Physical table.
-        # - PHYSICAL_FIELD: Physical table field.
-        # - LOGICAL_TABLE: Logical fact table.
-        # - LOGICAL_FIELD: Logical fact table field.
-        # - LABEL_TABLE: Logical label table.
-        # - LABEL_FIELD: Logical label table field.
-        # - DATASOURCE: Data source.
-        # - GLOBAL_PARAM: Global parameter.
-        # - REALTIME_LOGICAL_TABLE: Real-time metadata table.
-        # - REALTIME_LOGICAL_FIELD: Real-time metadata table field.
-        # - REALTIME_MIRROR_TABLE: Mirror table.
-        # - REALTIME_MIRROR_FIELD: Real-time mirror table field.
-        # - FUNCTION: Function.
-        # - FEATURE: Feature permission.
-        # - PHYSICAL_VIEW: Physical view.
-        # - LOGICAL_VIEW: Logical view.
-        # - QD_SERVICE_FEATURE: Service label.
-        # - QD_ADVANCED_FEATURE: Advanced label.
-        # - QD_CLUSTER: Group.
-        # - QD_EVENT: Event.
-        # - QD_OFFLINE_SERVICE: Offline label service task.
-        # - PHYSICAL_MATERIALIZED_VIEW: Materialized view.
+        # - PHYSICAL_TABLE: physical table
+        # - PHYSICAL_FIELD: physical table field
+        # - LOGICAL_TABLE: logical fact table
+        # - LOGICAL_FIELD: logical fact table field
+        # - LABEL_TABLE: logical label table
+        # - LABEL_FIELD: logical label table field
+        # - DATASOURCE: data source
+        # - GLOBAL_PARAM: global parameter
+        # - REALTIME_LOGICAL_TABLE: real-time logical table
+        # - REALTIME_LOGICAL_FIELD: real-time logical table field
+        # - REALTIME_MIRROR_TABLE: mirror table
+        # - REALTIME_MIRROR_FIELD: real-time mirror table field
+        # - FUNCTION: function
+        # - FEATURE: feature permission
+        # - PHYSICAL_VIEW: physical view
+        # - LOGICAL_VIEW: logical view
+        # - QD_SERVICE_FEATURE: service label
+        # - QD_ADVANCED_FEATURE: advanced label
+        # - QD_CLUSTER: group
+        # - QD_EVENT: event
+        # - QD_OFFLINE_SERVICE: offline label service task
+        # - PHYSICAL_MATERIALIZED_VIEW: materialized view
         # 
         # This parameter is required.
         self.resource_type = resource_type

@@ -17,13 +17,13 @@ class GetDataServiceApiErrorImpactResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The backend status code.
+        # The backend response code.
         self.code = code
-        # The summary of invocation error impacts.
+        # The exception impact summary.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The backend error details.
+        # The backend exception details.
         self.message = message
         # Id of the request
         self.request_id = request_id
@@ -88,9 +88,9 @@ class GetDataServiceApiErrorImpactResponseBodyData(DaraModel):
         error_api_list: List[main_models.GetDataServiceApiErrorImpactResponseBodyDataErrorApiList] = None,
         error_app_list: List[main_models.GetDataServiceApiErrorImpactResponseBodyDataErrorAppList] = None,
     ):
-        # The APIs impacted by errors.
+        # The APIs affected by exceptions.
         self.error_api_list = error_api_list
-        # The applications impacted by errors.
+        # The applications affected by exceptions.
         self.error_app_list = error_app_list
 
     def validate(self):
@@ -150,7 +150,7 @@ class GetDataServiceApiErrorImpactResponseBodyDataErrorAppList(DaraModel):
         self.app_key = app_key
         # The name of the application.
         self.app_name = app_name
-        # The number of errors for the application.
+        # The number of exceptions for the application.
         self.error_count = error_count
 
     def validate(self):
@@ -194,15 +194,18 @@ class GetDataServiceApiErrorImpactResponseBodyDataErrorAppList(DaraModel):
 class GetDataServiceApiErrorImpactResponseBodyDataErrorApiList(DaraModel):
     def __init__(
         self,
+        api_id: int = None,
         api_name: str = None,
         app_id: int = None,
         error_count: int = None,
     ):
+        # The API code.
+        self.api_id = api_id
         # The name of the API.
         self.api_name = api_name
-        # The code of the API.
+        # The API code.
         self.app_id = app_id
-        # The number of errors for the API.
+        # The number of exceptions for the API.
         self.error_count = error_count
 
     def validate(self):
@@ -213,6 +216,9 @@ class GetDataServiceApiErrorImpactResponseBodyDataErrorApiList(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.api_id is not None:
+            result['ApiId'] = self.api_id
+
         if self.api_name is not None:
             result['ApiName'] = self.api_name
 
@@ -226,6 +232,9 @@ class GetDataServiceApiErrorImpactResponseBodyDataErrorApiList(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ApiId') is not None:
+            self.api_id = m.get('ApiId')
+
         if m.get('ApiName') is not None:
             self.api_name = m.get('ApiName')
 

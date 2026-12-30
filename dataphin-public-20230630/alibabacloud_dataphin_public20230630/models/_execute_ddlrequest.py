@@ -68,6 +68,8 @@ class ExecuteDDLRequestDDLCommand(DaraModel):
         datasource_id: main_models.ExecuteDDLRequestDDLCommandDatasourceId = None,
         ddl: str = None,
         drop_table: bool = None,
+        engine: str = None,
+        table_format: str = None,
     ):
         # The identifier of the data source, compute source, or dataset used for table creation.
         # 
@@ -79,6 +81,10 @@ class ExecuteDDLRequestDDLCommand(DaraModel):
         self.ddl = ddl
         # Specifies whether to drop the table if it already exists.
         self.drop_table = drop_table
+        # The execution engine. Valid values: spark and hive.
+        self.engine = engine
+        # The lakehouse table format. Valid values: hudi, iceberg, and paimon.
+        self.table_format = table_format
 
     def validate(self):
         if self.datasource_id:
@@ -98,6 +104,12 @@ class ExecuteDDLRequestDDLCommand(DaraModel):
         if self.drop_table is not None:
             result['DropTable'] = self.drop_table
 
+        if self.engine is not None:
+            result['Engine'] = self.engine
+
+        if self.table_format is not None:
+            result['TableFormat'] = self.table_format
+
         return result
 
     def from_map(self, m: dict = None):
@@ -111,6 +123,12 @@ class ExecuteDDLRequestDDLCommand(DaraModel):
 
         if m.get('DropTable') is not None:
             self.drop_table = m.get('DropTable')
+
+        if m.get('Engine') is not None:
+            self.engine = m.get('Engine')
+
+        if m.get('TableFormat') is not None:
+            self.table_format = m.get('TableFormat')
 
         return self
 
@@ -127,26 +145,13 @@ class ExecuteDDLRequestDDLCommandDatasourceId(DaraModel):
     ):
         # The catalog of the data source or compute cluster. This parameter is required only in OneCatalog scenarios.
         self.catalog = catalog
-        # The data source category. Valid values:
-        # 
-        # - DATA_SOURCE: physical data source.
-        # - PROJECT_COMPUTE_SOURCE: compute source bound to a project.
-        # - ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog).
-        # - DATA_SET: dataset.
-        # 
-        # This parameter is optional. The system automatically infers the category based on other fields if this parameter is not specified.
+        # The data source category. Valid values: DATA_SOURCE: physical data source. PROJECT_COMPUTE_SOURCE: compute source bound to a project. ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog). DATA_SET: dataset. If this parameter is left empty, the system automatically infers the value based on other fields.
         self.ds_category = ds_category
-        # The ID of the data source, compute source, or dataset. This parameter is optional when DsCategory is set to PROJECT_COMPUTE_SOURCE.
+        # The ID of the data source, compute source, or dataset. You do not need to specify the compute source ID for a project compute source.
         self.ds_id = ds_id
-        # The environment. Valid values:
-        # 
-        # - DEV: development environment.
-        # - PROD: production environment.
+        # The environment. Valid values: DEV: development environment. PROD: production environment.
         self.env = env
-        # The catalog type when DsCategory is set to ONE_CATALOG. Valid values:
-        # 
-        # - COMPUTE_CLUSTER: compute cluster.
-        # - DATA_SOURCE: physical data source.
+        # The catalog type when DsCategory is set to ONE_CATALOG. Valid values: COMPUTE_CLUSTER: compute cluster. DATA_SOURCE: physical data source.
         self.one_catalog_type = one_catalog_type
         # The ID of the project bound to the compute source. This parameter is required only when DsCategory is set to PROJECT_COMPUTE_SOURCE.
         self.project_id = project_id
@@ -215,10 +220,7 @@ class ExecuteDDLRequestContext(DaraModel):
         env: str = None,
         project_id: int = None,
     ):
-        # The current operating environment. Valid values:
-        # 
-        # - DEV: development environment.
-        # - PROD: production environment.
+        # The current operation environment. Valid values: DEV: the development environment. PROD: the production environment.
         # 
         # This parameter is required.
         self.env = env

@@ -19,7 +19,7 @@ class ListAssetDirectoriesResponseBody(DaraModel):
     ):
         # The backend response code.
         self.code = code
-        # The paginated result of asset topic folders.
+        # The paged results of asset topic directories.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
@@ -27,7 +27,7 @@ class ListAssetDirectoriesResponseBody(DaraModel):
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -88,15 +88,18 @@ class ListAssetDirectoriesResponseBodyData(DaraModel):
         directory_list: List[main_models.ListAssetDirectoriesResponseBodyDataDirectoryList] = None,
         topic_id: int = None,
         topic_name: str = None,
+        topic_status: str = None,
         total_count: int = None,
     ):
-        # The folder list.
+        # The directory list.
         self.directory_list = directory_list
         # The topic ID.
         self.topic_id = topic_id
         # The topic name.
         self.topic_name = topic_name
-        # The total number of records that match the conditions.
+        # The status of the associated topic. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+        self.topic_status = topic_status
+        # The total number of records that meet the specified conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -121,6 +124,9 @@ class ListAssetDirectoriesResponseBodyData(DaraModel):
         if self.topic_name is not None:
             result['TopicName'] = self.topic_name
 
+        if self.topic_status is not None:
+            result['TopicStatus'] = self.topic_status
+
         if self.total_count is not None:
             result['TotalCount'] = self.total_count
 
@@ -139,6 +145,9 @@ class ListAssetDirectoriesResponseBodyData(DaraModel):
 
         if m.get('TopicName') is not None:
             self.topic_name = m.get('TopicName')
+
+        if m.get('TopicStatus') is not None:
+            self.topic_status = m.get('TopicStatus')
 
         if m.get('TotalCount') is not None:
             self.total_count = m.get('TotalCount')
@@ -160,27 +169,27 @@ class ListAssetDirectoriesResponseBodyDataDirectoryList(DaraModel):
         modify_time: str = None,
         parent_directory_id: int = None,
     ):
-        # The folder description.
+        # The directory description.
         self.directory_description = directory_description
-        # The folder ID.
+        # The directory ID.
         self.directory_id = directory_id
-        # The folder name.
+        # The directory name.
         self.directory_name = directory_name
         # The display path.
         self.full_path = full_path
-        # The ID path from the top level to the current folder.
+        # The ID path from the top level to the current directory.
         self.full_path_ids = full_path_ids
-        # The name path from the top level to the current folder.
+        # The name path from the top level to the current directory.
         self.full_path_names = full_path_names
-        # Indicates whether published direct child folders exist.
+        # Indicates whether published direct child directories exist.
         self.has_children = has_children
-        # The absolute level of the folder.
+        # The absolute level of the directory.
         self.level = level
         # The last modifier.
         self.modifier = modifier
-        # The last modified time.
+        # The last modification time. The format is YYYY-MM-DD HH:mm:ss.
         self.modify_time = modify_time
-        # The parent folder ID.
+        # The parent directory ID.
         self.parent_directory_id = parent_directory_id
 
     def validate(self):
