@@ -2,6 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+import builtins as _builtins
+import importlib as _importlib
+
 from typing import Dict
 
 from alibabacloud_gateway_pop.client import Client as GatewayClientClient
@@ -21,6 +24,21 @@ from darabonba.utils.form import Form as DaraForm
 from darabonba.utils.stream import Stream as DaraStream
 from darabonba.utils.xml import XML as DaraXML
 
+def _get_product_version(package_name):
+  try:
+    return _importlib.import_module('importlib.metadata').version(package_name) or 'u'
+  except ImportError:
+    try:
+      return _importlib.import_module('pkg_resources').get_distribution(package_name).version or 'u'
+    except Exception:
+      pass
+  except Exception:
+    pass
+  try:
+    return _importlib.import_module(__package__).__version__ or 'u'
+  except Exception:
+    return 'u'
+
 """
 """
 class Client(OpenApiClient):
@@ -30,6 +48,7 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        _endpoint_source = _builtins.getattr(self, '_endpoint', None)
         self._product_id = 'RealTranslationAgent'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
@@ -39,6 +58,16 @@ class Client(OpenApiClient):
         }
         self.check_config(config)
         self._endpoint = self.get_endpoint('realtranslationagent', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
+        if _builtins.getattr(self, '_attribute_map', None) is not None:
+            if self._attribute_map.key is None:
+                self._attribute_map.key = {}
+            self._attribute_map.key['productVersion'] = _get_product_version("alibabacloud_realtranslationagent20260622")
+            if not _builtins.getattr(self, '_endpoint', None):
+                self._attribute_map.key['endpointSource'] = 'u'
+            elif _builtins.getattr(self, '_endpoint', None) != _endpoint_source:
+                self._attribute_map.key['endpointSource'] = 'l'
+            else:
+                self._attribute_map.key['endpointSource'] = 'p'
 
     def _post_ossobject(
         self,
@@ -150,7 +179,7 @@ class Client(OpenApiClient):
             if _retries_attempted > 0:
                 _backoff_time = DaraCore.get_backoff_time(_runtime.get('retryOptions'), _context)
                 if _backoff_time > 0:
-                    DaraCore.sleep(_backoff_time)
+                    await DaraCore.sleep_async(_backoff_time)
             _retries_attempted = _retries_attempted + 1
             try:
                 _request = DaraRequest()
@@ -367,6 +396,84 @@ class Client(OpenApiClient):
     ) -> main_models.GetOriginalFileUrlResponse:
         runtime = RuntimeOptions()
         return await self.get_original_file_url_with_options_async(request, runtime)
+
+    def get_subtitle_upload_credential_with_options(
+        self,
+        request: main_models.GetSubtitleUploadCredentialRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSubtitleUploadCredentialResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.apikey):
+            query['APIKey'] = request.apikey
+        body = {}
+        if not DaraCore.is_null(request.task_id):
+            body['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSubtitleUploadCredential',
+            version = '2026-06-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSubtitleUploadCredentialResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_subtitle_upload_credential_with_options_async(
+        self,
+        request: main_models.GetSubtitleUploadCredentialRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSubtitleUploadCredentialResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.apikey):
+            query['APIKey'] = request.apikey
+        body = {}
+        if not DaraCore.is_null(request.task_id):
+            body['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSubtitleUploadCredential',
+            version = '2026-06-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSubtitleUploadCredentialResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_subtitle_upload_credential(
+        self,
+        request: main_models.GetSubtitleUploadCredentialRequest,
+    ) -> main_models.GetSubtitleUploadCredentialResponse:
+        runtime = RuntimeOptions()
+        return self.get_subtitle_upload_credential_with_options(request, runtime)
+
+    async def get_subtitle_upload_credential_async(
+        self,
+        request: main_models.GetSubtitleUploadCredentialRequest,
+    ) -> main_models.GetSubtitleUploadCredentialResponse:
+        runtime = RuntimeOptions()
+        return await self.get_subtitle_upload_credential_with_options_async(request, runtime)
 
     def get_translated_file_url_with_options(
         self,

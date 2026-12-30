@@ -1,3 +1,7 @@
+2026-12-30 Version: 1.1.0
+- Support API GetSubtitleUploadCredential.
+
+
 2026-12-30 Version: 1.0.6
 - Update API GetTranslatedFileUrl: add response parameters Body.Data.SubtitleAssFileName.
 - Update API GetTranslatedFileUrl: add response parameters Body.Data.SubtitleAssUrl.

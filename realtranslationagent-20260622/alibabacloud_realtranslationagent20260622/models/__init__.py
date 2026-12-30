@@ -8,6 +8,9 @@ from ._cancel_translation_task_response import CancelTranslationTaskResponse
 from ._get_original_file_url_request import GetOriginalFileUrlRequest
 from ._get_original_file_url_response_body import GetOriginalFileUrlResponseBody
 from ._get_original_file_url_response import GetOriginalFileUrlResponse
+from ._get_subtitle_upload_credential_request import GetSubtitleUploadCredentialRequest
+from ._get_subtitle_upload_credential_response_body import GetSubtitleUploadCredentialResponseBody
+from ._get_subtitle_upload_credential_response import GetSubtitleUploadCredentialResponse
 from ._get_translated_file_url_request import GetTranslatedFileUrlRequest
 from ._get_translated_file_url_response_body import GetTranslatedFileUrlResponseBody
 from ._get_translated_file_url_response import GetTranslatedFileUrlResponse
@@ -27,6 +30,7 @@ from ._upload_translation_file_response_body import UploadTranslationFileRespons
 from ._upload_translation_file_response import UploadTranslationFileResponse
 from ._cancel_translation_task_response_body import CancelTranslationTaskResponseBodyData
 from ._get_original_file_url_response_body import GetOriginalFileUrlResponseBodyData
+from ._get_subtitle_upload_credential_response_body import GetSubtitleUploadCredentialResponseBodyData
 from ._get_translated_file_url_response_body import GetTranslatedFileUrlResponseBodyData
 from ._get_translation_task_response_body import GetTranslationTaskResponseBodyDataConfigVideoOutput
 from ._get_translation_task_response_body import GetTranslationTaskResponseBodyDataConfig
@@ -49,6 +53,9 @@ __all__ = [
     GetOriginalFileUrlRequest,
     GetOriginalFileUrlResponseBody,
     GetOriginalFileUrlResponse,
+    GetSubtitleUploadCredentialRequest,
+    GetSubtitleUploadCredentialResponseBody,
+    GetSubtitleUploadCredentialResponse,
     GetTranslatedFileUrlRequest,
     GetTranslatedFileUrlResponseBody,
     GetTranslatedFileUrlResponse,
@@ -68,6 +75,7 @@ __all__ = [
     UploadTranslationFileResponse,
     CancelTranslationTaskResponseBodyData,
     GetOriginalFileUrlResponseBodyData,
+    GetSubtitleUploadCredentialResponseBodyData,
     GetTranslatedFileUrlResponseBodyData,
     GetTranslationTaskResponseBodyDataConfigVideoOutput,
     GetTranslationTaskResponseBodyDataConfig,
