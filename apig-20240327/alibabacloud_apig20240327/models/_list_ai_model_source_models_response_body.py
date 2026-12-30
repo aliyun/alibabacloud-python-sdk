@@ -15,9 +15,9 @@ class ListAiModelSourceModelsResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code. The value is Ok for a successful request, or a specific business error code for a failed request.
+        # The response status code. A value of Ok indicates success, and a specific business error code indicates failure.
         self.code = code
-        # The business result returned by the operation on models in the source.
+        # The business result returned for operations on models in a source.
         self.data = data
         # The response message that describes the request processing result.
         self.message = message
@@ -76,7 +76,7 @@ class ListAiModelSourceModelsResponseBodyData(DaraModel):
         self.items = items
         # The maximum number of records returned per page.
         self.max_results = max_results
-        # The pagination token returned from the previous page. Do not specify this parameter when you query the first page.
+        # The pagination token returned from the previous page. Do not specify this parameter when querying the first page.
         self.next_token = next_token
         # The total number of records that match the current query conditions.
         self.total_count = total_count
@@ -151,11 +151,11 @@ class ListAiModelSourceModelsResponseBodyDataItems(DaraModel):
     ):
         # The protocols and call paths supported by the model.
         self.available_paths = available_paths
-        # The full name used to call the model, in the format of Valid call name prefix of the model source/Model name. If the model source uses the default prefix, the prefix is the provider identifier.
+        # The full name used when calling this model, in the format of Valid call name prefix of the model source/Model name. When the model source uses the default prefix, the prefix is the provider identifier.
         self.call_name = call_name
         # The credit pricing configuration of the model.
         self.credit = credit
-        # The endpoint schema version. A default value or 1 indicates that the original rules are used. A value of 2 indicates that the confirmed call method is used.
+        # The endpoint declaration version. A default value or 1 follows the original rules, and 2 uses the confirmed call method.
         self.endpoint_schema_version = endpoint_schema_version
         # The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
         self.features = features
@@ -163,7 +163,7 @@ class ListAiModelSourceModelsResponseBodyDataItems(DaraModel):
         self.gateway_id = gateway_id
         # The token limits and input and output modality information of the model.
         self.meta = meta
-        # The model identifier. Common models use the source model card ID, and logical model entries use the vm- identifier.
+        # The model identifier. For standard models, the source model card ID is used. For logical model entries, the vm- prefix is used.
         self.model_card_id = model_card_id
         # The actual model name used by the upstream service.
         self.model_name = model_name
@@ -173,13 +173,13 @@ class ListAiModelSourceModelsResponseBodyDataItems(DaraModel):
         self.model_source_id = model_source_id
         # The display name of the model source.
         self.model_source_name = model_source_name
-        # The current version of the model source to which the model belongs.
+        # The current version of the associated model source.
         self.model_source_version = model_source_version
-        # The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.
+        # The synchronization status of the model pricing configuration. Pending indicates that the current version is not yet synchronized, and Ready indicates that it is synchronized.
         self.pricing_status = pricing_status
         # The ID of the actual AI service bound to the model source.
         self.service_id = service_id
-        # The source of the model asset. A value of user indicates a user model, and a value of builtin indicates a system built-in model.
+        # The source of the model asset. user indicates a user model, and builtin indicates a system built-in model.
         self.source = source
         # The time of the last business update, in RFC 3339 format and UTC time zone.
         self.update_time = update_time
@@ -328,8 +328,11 @@ class ListAiModelSourceModelsResponseBodyDataItemsMeta(DaraModel):
         max_input_tokens: int = None,
         max_output_tokens: int = None,
         max_tokens: int = None,
+        media_metering: main_models.ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering = None,
+        media_template: str = None,
         supported_input_modalities: List[str] = None,
         supported_output_modalities: List[str] = None,
+        usage_weights: Dict[str, int] = None,
     ):
         # The maximum number of input tokens supported by the model.
         self.max_input_tokens = max_input_tokens
@@ -337,13 +340,20 @@ class ListAiModelSourceModelsResponseBodyDataItemsMeta(DaraModel):
         self.max_output_tokens = max_output_tokens
         # The maximum number of context tokens supported by the model.
         self.max_tokens = max_tokens
+        # The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.
+        self.media_metering = media_metering
+        # The standard model name of the same provider reused by out-of-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.
+        self.media_template = media_template
         # The input modalities supported by the model.
         self.supported_input_modalities = supported_input_modalities
         # The output modalities supported by the model.
         self.supported_output_modalities = supported_output_modalities
+        # The itemized unit prices. The key is the metric name or Metric name:Tier, and the value is an integer from 0 to 1000000000000, in microcredits.
+        self.usage_weights = usage_weights
 
     def validate(self):
-        pass
+        if self.media_metering:
+            self.media_metering.validate()
 
     def to_map(self):
         result = dict()
@@ -359,11 +369,20 @@ class ListAiModelSourceModelsResponseBodyDataItemsMeta(DaraModel):
         if self.max_tokens is not None:
             result['maxTokens'] = self.max_tokens
 
+        if self.media_metering is not None:
+            result['mediaMetering'] = self.media_metering.to_map()
+
+        if self.media_template is not None:
+            result['mediaTemplate'] = self.media_template
+
         if self.supported_input_modalities is not None:
             result['supportedInputModalities'] = self.supported_input_modalities
 
         if self.supported_output_modalities is not None:
             result['supportedOutputModalities'] = self.supported_output_modalities
+
+        if self.usage_weights is not None:
+            result['usageWeights'] = self.usage_weights
 
         return result
 
@@ -378,11 +397,76 @@ class ListAiModelSourceModelsResponseBodyDataItemsMeta(DaraModel):
         if m.get('maxTokens') is not None:
             self.max_tokens = m.get('maxTokens')
 
+        if m.get('mediaMetering') is not None:
+            temp_model = main_models.ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering()
+            self.media_metering = temp_model.from_map(m.get('mediaMetering'))
+
+        if m.get('mediaTemplate') is not None:
+            self.media_template = m.get('mediaTemplate')
+
         if m.get('supportedInputModalities') is not None:
             self.supported_input_modalities = m.get('supportedInputModalities')
 
         if m.get('supportedOutputModalities') is not None:
             self.supported_output_modalities = m.get('supportedOutputModalities')
+
+        if m.get('usageWeights') is not None:
+            self.usage_weights = m.get('usageWeights')
+
+        return self
+
+class ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering(DaraModel):
+    def __init__(
+        self,
+        labels: Dict[str, str] = None,
+        program: Dict[str, Any] = None,
+        tiers: List[str] = None,
+        units: Dict[str, str] = None,
+    ):
+        # The display name of each metering metric. The key must be consistent with the metric name in dimensions.
+        self.labels = labels
+        # Submit a JSON object and retain the original field names and nested structure of the rule. strategy specifies the pre-occupation method. dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. Fixed pre-occupation uses fixed_micros, in microcredits.
+        self.program = program
+        # The custom pricing tiers. Omit this parameter if no tiers are defined.
+        self.tiers = tiers
+        # The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.
+        self.units = units
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.labels is not None:
+            result['labels'] = self.labels
+
+        if self.program is not None:
+            result['program'] = self.program
+
+        if self.tiers is not None:
+            result['tiers'] = self.tiers
+
+        if self.units is not None:
+            result['units'] = self.units
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('labels') is not None:
+            self.labels = m.get('labels')
+
+        if m.get('program') is not None:
+            self.program = m.get('program')
+
+        if m.get('tiers') is not None:
+            self.tiers = m.get('tiers')
+
+        if m.get('units') is not None:
+            self.units = m.get('units')
 
         return self
 
@@ -448,7 +532,7 @@ class ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths(DaraModel):
         path: str = None,
         type: str = None,
     ):
-        # The conversion path. Set this value to /v1/chat/completions only when converting new Messages.
+        # Specify /v1/chat/completions only when converting to the new Messages format.
         self.convert_to = convert_to
         # The call path of the model.
         self.path = path

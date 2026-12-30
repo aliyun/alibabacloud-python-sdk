@@ -1,3 +1,47 @@
+2026-12-30 Version: 12.0.0
+- Update API CreateAiModelCard: add request parameters body.meta.mediaMetering.
+- Update API CreateAiModelCard: add request parameters body.meta.mediaTemplate.
+- Update API CreateAiModelCard: add request parameters body.meta.usageWeights.
+- Update API CreateAiModelCard: add response parameters Body.data.meta.mediaMetering.
+- Update API CreateAiModelCard: add response parameters Body.data.meta.mediaTemplate.
+- Update API CreateAiModelCard: add response parameters Body.data.meta.usageWeights.
+- Update API CreateAiModelSourceModel: add request parameters body.meta.mediaMetering.
+- Update API CreateAiModelSourceModel: add request parameters body.meta.mediaTemplate.
+- Update API CreateAiModelSourceModel: add request parameters body.meta.usageWeights.
+- Update API CreateAiModelSourceModel: add response parameters Body.data.meta.mediaMetering.
+- Update API CreateAiModelSourceModel: add response parameters Body.data.meta.mediaTemplate.
+- Update API CreateAiModelSourceModel: add response parameters Body.data.meta.usageWeights.
+- Update API GetAiModelCard: add response parameters Body.data.mediaPricing.
+- Update API GetAiModelCard: add response parameters Body.data.meta.mediaMetering.
+- Update API GetAiModelCard: add response parameters Body.data.meta.mediaTemplate.
+- Update API GetAiModelCard: add response parameters Body.data.meta.usageWeights.
+- Update API GetAiModelSourceModel: add response parameters Body.data.meta.mediaMetering.
+- Update API GetAiModelSourceModel: add response parameters Body.data.meta.mediaTemplate.
+- Update API GetAiModelSourceModel: add response parameters Body.data.meta.usageWeights.
+- Update API GetGatewayQuotaRuleSubjectUsage: add response parameters Body.data.periodCredit.packageBalance.
+- Update API GetGatewayQuotaRuleSubjectUsage: delete response parameters Body.data.periodCredit.package.
+- Update API ListAiModelCards: add response parameters Body.data.items.$.mediaPricing.
+- Update API ListAiModelCards: add response parameters Body.data.items.$.meta.mediaMetering.
+- Update API ListAiModelCards: add response parameters Body.data.items.$.meta.mediaTemplate.
+- Update API ListAiModelCards: add response parameters Body.data.items.$.meta.usageWeights.
+- Update API ListAiModelSourceModels: add response parameters Body.data.items.$.meta.mediaMetering.
+- Update API ListAiModelSourceModels: add response parameters Body.data.items.$.meta.mediaTemplate.
+- Update API ListAiModelSourceModels: add response parameters Body.data.items.$.meta.usageWeights.
+- Update API ListModelCards: add response parameters Body.data.$.mediaPricing.
+- Update API UpdateAiModelCard: add request parameters body.meta.mediaMetering.
+- Update API UpdateAiModelCard: add request parameters body.meta.mediaTemplate.
+- Update API UpdateAiModelCard: add request parameters body.meta.usageWeights.
+- Update API UpdateAiModelCard: add response parameters Body.data.meta.mediaMetering.
+- Update API UpdateAiModelCard: add response parameters Body.data.meta.mediaTemplate.
+- Update API UpdateAiModelCard: add response parameters Body.data.meta.usageWeights.
+- Update API UpdateAiModelSourceModel: add request parameters body.meta.mediaMetering.
+- Update API UpdateAiModelSourceModel: add request parameters body.meta.mediaTemplate.
+- Update API UpdateAiModelSourceModel: add request parameters body.meta.usageWeights.
+- Update API UpdateAiModelSourceModel: add response parameters Body.data.meta.mediaMetering.
+- Update API UpdateAiModelSourceModel: add response parameters Body.data.meta.mediaTemplate.
+- Update API UpdateAiModelSourceModel: add response parameters Body.data.meta.usageWeights.
+
+
 2026-12-29 Version: 11.19.0
 - Support API ListGatewayQuotaRuleSubjectPackageOperations.
 - Support API RechargeGatewayQuotaRuleSubjectPackage.

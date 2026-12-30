@@ -25,7 +25,7 @@ class ListAiModelSourceModelsRequest(DaraModel):
         self.max_results = max_results
         # The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.
         self.model_source_id = model_source_id
-        # The pagination token returned from the previous page. Omit this parameter for the first page. The value is empty or omitted for the last page.
+        # The query position returned from the previous page. Omit this parameter for the first page. For the last page, this parameter is empty or omitted.
         self.next_token = next_token
 
     def validate(self):

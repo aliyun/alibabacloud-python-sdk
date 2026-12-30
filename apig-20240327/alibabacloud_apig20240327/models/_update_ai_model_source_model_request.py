@@ -23,9 +23,9 @@ class UpdateAiModelSourceModelRequest(DaraModel):
         self.available_paths = available_paths
         # The credit pricing configuration for the model.
         self.credit = credit
-        # The endpoint declaration version. If this parameter is left empty or set to 1, the original rules are used. If this parameter is set to 2, the confirmed invocation method is used.
+        # The endpoint declaration version. If omitted or set to 1, the original rules are used. If set to 2, the confirmed invocation method is used.
         self.endpoint_schema_version = endpoint_schema_version
-        # The confirmation basis returned in the preview after you bind the model source. If you use the new version declaration, submit this parameter together with the complete endpoint list.
+        # The confirmation basis returned in the preview after binding the model source. Submit this together with the complete endpoint list when using the new declaration version.
         self.expected_endpoint_basis = expected_endpoint_basis
         # The expected object version. Use the version returned by the most recent query.
         # 
@@ -33,7 +33,7 @@ class UpdateAiModelSourceModelRequest(DaraModel):
         self.expected_version = expected_version
         # The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
         self.features = features
-        # The token limits and input and output modality information for the model.
+        # The token limits and input and output modality information of the model.
         self.meta = meta
         # The actual model name used by the upstream service.
         self.model_name = model_name
@@ -120,8 +120,11 @@ class UpdateAiModelSourceModelRequestMeta(DaraModel):
         max_input_tokens: int = None,
         max_output_tokens: int = None,
         max_tokens: int = None,
+        media_metering: main_models.UpdateAiModelSourceModelRequestMetaMediaMetering = None,
+        media_template: str = None,
         supported_input_modalities: List[str] = None,
         supported_output_modalities: List[str] = None,
+        usage_weights: Dict[str, int] = None,
     ):
         # The maximum number of input tokens supported by the model.
         self.max_input_tokens = max_input_tokens
@@ -129,13 +132,20 @@ class UpdateAiModelSourceModelRequestMeta(DaraModel):
         self.max_output_tokens = max_output_tokens
         # The maximum number of context tokens supported by the model.
         self.max_tokens = max_tokens
+        # The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.
+        self.media_metering = media_metering
+        # The standard model name from the same provider reused for out-of-catalog models. Use this together with usageWeights. Omit this for standard models.
+        self.media_template = media_template
         # The input modalities supported by the model.
         self.supported_input_modalities = supported_input_modalities
         # The output modalities supported by the model.
         self.supported_output_modalities = supported_output_modalities
+        # The itemized unit prices. The key is the metric name or "metric name:tier", and the value is an integer from 0 to 1000000000000, in millionths of a credit.
+        self.usage_weights = usage_weights
 
     def validate(self):
-        pass
+        if self.media_metering:
+            self.media_metering.validate()
 
     def to_map(self):
         result = dict()
@@ -151,11 +161,20 @@ class UpdateAiModelSourceModelRequestMeta(DaraModel):
         if self.max_tokens is not None:
             result['maxTokens'] = self.max_tokens
 
+        if self.media_metering is not None:
+            result['mediaMetering'] = self.media_metering.to_map()
+
+        if self.media_template is not None:
+            result['mediaTemplate'] = self.media_template
+
         if self.supported_input_modalities is not None:
             result['supportedInputModalities'] = self.supported_input_modalities
 
         if self.supported_output_modalities is not None:
             result['supportedOutputModalities'] = self.supported_output_modalities
+
+        if self.usage_weights is not None:
+            result['usageWeights'] = self.usage_weights
 
         return result
 
@@ -170,11 +189,76 @@ class UpdateAiModelSourceModelRequestMeta(DaraModel):
         if m.get('maxTokens') is not None:
             self.max_tokens = m.get('maxTokens')
 
+        if m.get('mediaMetering') is not None:
+            temp_model = main_models.UpdateAiModelSourceModelRequestMetaMediaMetering()
+            self.media_metering = temp_model.from_map(m.get('mediaMetering'))
+
+        if m.get('mediaTemplate') is not None:
+            self.media_template = m.get('mediaTemplate')
+
         if m.get('supportedInputModalities') is not None:
             self.supported_input_modalities = m.get('supportedInputModalities')
 
         if m.get('supportedOutputModalities') is not None:
             self.supported_output_modalities = m.get('supportedOutputModalities')
+
+        if m.get('usageWeights') is not None:
+            self.usage_weights = m.get('usageWeights')
+
+        return self
+
+class UpdateAiModelSourceModelRequestMetaMediaMetering(DaraModel):
+    def __init__(
+        self,
+        labels: Dict[str, str] = None,
+        program: Dict[str, Any] = None,
+        tiers: List[str] = None,
+        units: Dict[str, str] = None,
+    ):
+        # The display name for each metering metric. The key must match the metric name in dimensions.
+        self.labels = labels
+        # Submit a JSON object and retain the original field names and nested structure of the rules. strategy specifies the reservation method. dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. For fixed reservation, use fixed_micros, in millionths of a credit.
+        self.program = program
+        # The custom pricing tiers. Omit this if there are no tiers.
+        self.tiers = tiers
+        # The pricing unit for each metering metric. The key must match the metric name in dimensions.
+        self.units = units
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.labels is not None:
+            result['labels'] = self.labels
+
+        if self.program is not None:
+            result['program'] = self.program
+
+        if self.tiers is not None:
+            result['tiers'] = self.tiers
+
+        if self.units is not None:
+            result['units'] = self.units
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('labels') is not None:
+            self.labels = m.get('labels')
+
+        if m.get('program') is not None:
+            self.program = m.get('program')
+
+        if m.get('tiers') is not None:
+            self.tiers = m.get('tiers')
+
+        if m.get('units') is not None:
+            self.units = m.get('units')
 
         return self
 
@@ -186,13 +270,13 @@ class UpdateAiModelSourceModelRequestCredit(DaraModel):
         output_cost: float = None,
         type: str = None,
     ):
-        # The number of credits per million cached input tokens. This must be a non-negative number. A value of 0 indicates that cached input is free.
+        # The number of credits per million cached input tokens. This must be a non-negative number. A value of 0 indicates that the cached input is free of charge.
         self.cache_cost = cache_cost
-        # The number of credits per million input tokens. This must be a non-negative number. A value of 0 indicates that the input is free.
+        # The number of credits per million input tokens. This must be a non-negative number. A value of 0 indicates that the input is free of charge.
         self.input_cost = input_cost
-        # The number of credits per million output tokens. This must be a non-negative number. A value of 0 indicates that the output is free.
+        # The number of credits per million output tokens. This must be a non-negative number. A value of 0 indicates that the output is free of charge.
         self.output_cost = output_cost
-        # The pricing method. Currently, only fixed (fixed credit pricing) is supported.
+        # The pricing method. Valid values: fixed (fixed credit pricing).
         self.type = type
 
     def validate(self):
@@ -240,11 +324,11 @@ class UpdateAiModelSourceModelRequestAvailablePaths(DaraModel):
         path: str = None,
         type: str = None,
     ):
-        # Set this parameter to /v1/chat/completions only when you use the new Messages conversion.
+        # Specify /v1/chat/completions only when converting to the new Messages format.
         self.convert_to = convert_to
-        # The invocation path for the model.
+        # The invocation path of the model.
         self.path = path
-        # The protocol type used for the invocation path.
+        # The protocol type used by the invocation path.
         self.type = type
 
     def validate(self):

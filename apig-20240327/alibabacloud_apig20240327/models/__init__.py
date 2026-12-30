@@ -1121,9 +1121,11 @@ from ._change_gateway_spec_response_body import ChangeGatewaySpecResponseBodyDat
 from ._check_commodity_status_response_body import CheckCommodityStatusResponseBodyCommodities
 from ._create_ai_model_card_request import CreateAiModelCardRequestAvailablePaths
 from ._create_ai_model_card_request import CreateAiModelCardRequestCredit
+from ._create_ai_model_card_request import CreateAiModelCardRequestMetaMediaMetering
 from ._create_ai_model_card_request import CreateAiModelCardRequestMeta
 from ._create_ai_model_card_response_body import CreateAiModelCardResponseBodyDataAvailablePaths
 from ._create_ai_model_card_response_body import CreateAiModelCardResponseBodyDataCredit
+from ._create_ai_model_card_response_body import CreateAiModelCardResponseBodyDataMetaMediaMetering
 from ._create_ai_model_card_response_body import CreateAiModelCardResponseBodyDataMeta
 from ._create_ai_model_card_response_body import CreateAiModelCardResponseBodyData
 from ._create_ai_model_provider_response_body import CreateAiModelProviderResponseBodyDataModelCardsAvailablePaths
@@ -1134,9 +1136,11 @@ from ._create_ai_model_provider_response_body import CreateAiModelProviderRespon
 from ._create_ai_model_source_response_body import CreateAiModelSourceResponseBodyData
 from ._create_ai_model_source_model_request import CreateAiModelSourceModelRequestAvailablePaths
 from ._create_ai_model_source_model_request import CreateAiModelSourceModelRequestCredit
+from ._create_ai_model_source_model_request import CreateAiModelSourceModelRequestMetaMediaMetering
 from ._create_ai_model_source_model_request import CreateAiModelSourceModelRequestMeta
 from ._create_ai_model_source_model_response_body import CreateAiModelSourceModelResponseBodyDataAvailablePaths
 from ._create_ai_model_source_model_response_body import CreateAiModelSourceModelResponseBodyDataCredit
+from ._create_ai_model_source_model_response_body import CreateAiModelSourceModelResponseBodyDataMetaMediaMetering
 from ._create_ai_model_source_model_response_body import CreateAiModelSourceModelResponseBodyDataMeta
 from ._create_ai_model_source_model_response_body import CreateAiModelSourceModelResponseBodyData
 from ._create_and_attach_policy_response_body import CreateAndAttachPolicyResponseBodyData
@@ -1235,6 +1239,8 @@ from ._force_delete_source_response_body import ForceDeleteSourceResponseBodyDat
 from ._force_delete_source_response_body import ForceDeleteSourceResponseBodyData
 from ._get_ai_model_card_response_body import GetAiModelCardResponseBodyDataAvailablePaths
 from ._get_ai_model_card_response_body import GetAiModelCardResponseBodyDataCredit
+from ._get_ai_model_card_response_body import GetAiModelCardResponseBodyDataMediaPricing
+from ._get_ai_model_card_response_body import GetAiModelCardResponseBodyDataMetaMediaMetering
 from ._get_ai_model_card_response_body import GetAiModelCardResponseBodyDataMeta
 from ._get_ai_model_card_response_body import GetAiModelCardResponseBodyData
 from ._get_ai_model_provider_response_body import GetAiModelProviderResponseBodyDataModelCardsAvailablePaths
@@ -1247,6 +1253,7 @@ from ._get_ai_model_source_edit_impact_response_body import GetAiModelSourceEdit
 from ._get_ai_model_source_edit_impact_response_body import GetAiModelSourceEditImpactResponseBodyData
 from ._get_ai_model_source_model_response_body import GetAiModelSourceModelResponseBodyDataAvailablePaths
 from ._get_ai_model_source_model_response_body import GetAiModelSourceModelResponseBodyDataCredit
+from ._get_ai_model_source_model_response_body import GetAiModelSourceModelResponseBodyDataMetaMediaMetering
 from ._get_ai_model_source_model_response_body import GetAiModelSourceModelResponseBodyDataMeta
 from ._get_ai_model_source_model_response_body import GetAiModelSourceModelResponseBodyData
 from ._get_api_path_field_config_response_body import GetApiPathFieldConfigResponseBodyDataPathConfigs
@@ -1336,7 +1343,7 @@ from ._get_gateway_quota_rule_response_body import GetGatewayQuotaRuleResponseBo
 from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems
 from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails
 from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase
-from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage
+from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance
 from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit
 from ._get_gateway_quota_rule_subject_usage_response_body import GetGatewayQuotaRuleSubjectUsageResponseBodyData
 from ._get_gateway_quota_rule_subject_usage_export_task_response_body import GetGatewayQuotaRuleSubjectUsageExportTaskResponseBodyDataResult
@@ -1419,6 +1426,8 @@ from ._invoke_aiagent_request import InvokeAIAgentRequestHistory
 from ._invoke_aiagent_response_body import InvokeAIAgentResponseBodyData
 from ._list_ai_model_cards_response_body import ListAiModelCardsResponseBodyDataItemsAvailablePaths
 from ._list_ai_model_cards_response_body import ListAiModelCardsResponseBodyDataItemsCredit
+from ._list_ai_model_cards_response_body import ListAiModelCardsResponseBodyDataItemsMediaPricing
+from ._list_ai_model_cards_response_body import ListAiModelCardsResponseBodyDataItemsMetaMediaMetering
 from ._list_ai_model_cards_response_body import ListAiModelCardsResponseBodyDataItemsMeta
 from ._list_ai_model_cards_response_body import ListAiModelCardsResponseBodyDataItems
 from ._list_ai_model_cards_response_body import ListAiModelCardsResponseBodyData
@@ -1432,6 +1441,7 @@ from ._list_ai_model_providers_response_body import ListAiModelProvidersResponse
 from ._list_ai_model_providers_response_body import ListAiModelProvidersResponseBodyData
 from ._list_ai_model_source_models_response_body import ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths
 from ._list_ai_model_source_models_response_body import ListAiModelSourceModelsResponseBodyDataItemsCredit
+from ._list_ai_model_source_models_response_body import ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering
 from ._list_ai_model_source_models_response_body import ListAiModelSourceModelsResponseBodyDataItemsMeta
 from ._list_ai_model_source_models_response_body import ListAiModelSourceModelsResponseBodyDataItems
 from ._list_ai_model_source_models_response_body import ListAiModelSourceModelsResponseBodyData
@@ -1547,6 +1557,7 @@ from ._list_migration_tasks_response_body import ListMigrationTasksResponseBodyD
 from ._list_model_apis_response_body import ListModelApisResponseBodyDataItems
 from ._list_model_apis_response_body import ListModelApisResponseBodyData
 from ._list_model_cards_response_body import ListModelCardsResponseBodyDataAvailablePaths
+from ._list_model_cards_response_body import ListModelCardsResponseBodyDataMediaPricing
 from ._list_model_cards_response_body import ListModelCardsResponseBodyDataMeta
 from ._list_model_cards_response_body import ListModelCardsResponseBodyData
 from ._list_model_groups_response_body import ListModelGroupsResponseBodyDataItemsConfigurationDeployment
@@ -1641,9 +1652,11 @@ from ._sync_mcpservers_response_body import SyncMCPServersResponseBodyData
 from ._tag_resources_request import TagResourcesRequestTag
 from ._update_ai_model_card_request import UpdateAiModelCardRequestAvailablePaths
 from ._update_ai_model_card_request import UpdateAiModelCardRequestCredit
+from ._update_ai_model_card_request import UpdateAiModelCardRequestMetaMediaMetering
 from ._update_ai_model_card_request import UpdateAiModelCardRequestMeta
 from ._update_ai_model_card_response_body import UpdateAiModelCardResponseBodyDataAvailablePaths
 from ._update_ai_model_card_response_body import UpdateAiModelCardResponseBodyDataCredit
+from ._update_ai_model_card_response_body import UpdateAiModelCardResponseBodyDataMetaMediaMetering
 from ._update_ai_model_card_response_body import UpdateAiModelCardResponseBodyDataMeta
 from ._update_ai_model_card_response_body import UpdateAiModelCardResponseBodyData
 from ._update_ai_model_provider_response_body import UpdateAiModelProviderResponseBodyDataModelCardsAvailablePaths
@@ -1654,9 +1667,11 @@ from ._update_ai_model_provider_response_body import UpdateAiModelProviderRespon
 from ._update_ai_model_source_response_body import UpdateAiModelSourceResponseBodyData
 from ._update_ai_model_source_model_request import UpdateAiModelSourceModelRequestAvailablePaths
 from ._update_ai_model_source_model_request import UpdateAiModelSourceModelRequestCredit
+from ._update_ai_model_source_model_request import UpdateAiModelSourceModelRequestMetaMediaMetering
 from ._update_ai_model_source_model_request import UpdateAiModelSourceModelRequestMeta
 from ._update_ai_model_source_model_response_body import UpdateAiModelSourceModelResponseBodyDataAvailablePaths
 from ._update_ai_model_source_model_response_body import UpdateAiModelSourceModelResponseBodyDataCredit
+from ._update_ai_model_source_model_response_body import UpdateAiModelSourceModelResponseBodyDataMetaMediaMetering
 from ._update_ai_model_source_model_response_body import UpdateAiModelSourceModelResponseBodyDataMeta
 from ._update_ai_model_source_model_response_body import UpdateAiModelSourceModelResponseBodyData
 from ._update_domain_response_body import UpdateDomainResponseBodyData
@@ -2849,9 +2864,11 @@ __all__ = [
     CheckCommodityStatusResponseBodyCommodities,
     CreateAiModelCardRequestAvailablePaths,
     CreateAiModelCardRequestCredit,
+    CreateAiModelCardRequestMetaMediaMetering,
     CreateAiModelCardRequestMeta,
     CreateAiModelCardResponseBodyDataAvailablePaths,
     CreateAiModelCardResponseBodyDataCredit,
+    CreateAiModelCardResponseBodyDataMetaMediaMetering,
     CreateAiModelCardResponseBodyDataMeta,
     CreateAiModelCardResponseBodyData,
     CreateAiModelProviderResponseBodyDataModelCardsAvailablePaths,
@@ -2862,9 +2879,11 @@ __all__ = [
     CreateAiModelSourceResponseBodyData,
     CreateAiModelSourceModelRequestAvailablePaths,
     CreateAiModelSourceModelRequestCredit,
+    CreateAiModelSourceModelRequestMetaMediaMetering,
     CreateAiModelSourceModelRequestMeta,
     CreateAiModelSourceModelResponseBodyDataAvailablePaths,
     CreateAiModelSourceModelResponseBodyDataCredit,
+    CreateAiModelSourceModelResponseBodyDataMetaMediaMetering,
     CreateAiModelSourceModelResponseBodyDataMeta,
     CreateAiModelSourceModelResponseBodyData,
     CreateAndAttachPolicyResponseBodyData,
@@ -2963,6 +2982,8 @@ __all__ = [
     ForceDeleteSourceResponseBodyData,
     GetAiModelCardResponseBodyDataAvailablePaths,
     GetAiModelCardResponseBodyDataCredit,
+    GetAiModelCardResponseBodyDataMediaPricing,
+    GetAiModelCardResponseBodyDataMetaMediaMetering,
     GetAiModelCardResponseBodyDataMeta,
     GetAiModelCardResponseBodyData,
     GetAiModelProviderResponseBodyDataModelCardsAvailablePaths,
@@ -2975,6 +2996,7 @@ __all__ = [
     GetAiModelSourceEditImpactResponseBodyData,
     GetAiModelSourceModelResponseBodyDataAvailablePaths,
     GetAiModelSourceModelResponseBodyDataCredit,
+    GetAiModelSourceModelResponseBodyDataMetaMediaMetering,
     GetAiModelSourceModelResponseBodyDataMeta,
     GetAiModelSourceModelResponseBodyData,
     GetApiPathFieldConfigResponseBodyDataPathConfigs,
@@ -3064,7 +3086,7 @@ __all__ = [
     GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems,
     GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails,
     GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase,
-    GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage,
+    GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance,
     GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit,
     GetGatewayQuotaRuleSubjectUsageResponseBodyData,
     GetGatewayQuotaRuleSubjectUsageExportTaskResponseBodyDataResult,
@@ -3147,6 +3169,8 @@ __all__ = [
     InvokeAIAgentResponseBodyData,
     ListAiModelCardsResponseBodyDataItemsAvailablePaths,
     ListAiModelCardsResponseBodyDataItemsCredit,
+    ListAiModelCardsResponseBodyDataItemsMediaPricing,
+    ListAiModelCardsResponseBodyDataItemsMetaMediaMetering,
     ListAiModelCardsResponseBodyDataItemsMeta,
     ListAiModelCardsResponseBodyDataItems,
     ListAiModelCardsResponseBodyData,
@@ -3160,6 +3184,7 @@ __all__ = [
     ListAiModelProvidersResponseBodyData,
     ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths,
     ListAiModelSourceModelsResponseBodyDataItemsCredit,
+    ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering,
     ListAiModelSourceModelsResponseBodyDataItemsMeta,
     ListAiModelSourceModelsResponseBodyDataItems,
     ListAiModelSourceModelsResponseBodyData,
@@ -3275,6 +3300,7 @@ __all__ = [
     ListModelApisResponseBodyDataItems,
     ListModelApisResponseBodyData,
     ListModelCardsResponseBodyDataAvailablePaths,
+    ListModelCardsResponseBodyDataMediaPricing,
     ListModelCardsResponseBodyDataMeta,
     ListModelCardsResponseBodyData,
     ListModelGroupsResponseBodyDataItemsConfigurationDeployment,
@@ -3369,9 +3395,11 @@ __all__ = [
     TagResourcesRequestTag,
     UpdateAiModelCardRequestAvailablePaths,
     UpdateAiModelCardRequestCredit,
+    UpdateAiModelCardRequestMetaMediaMetering,
     UpdateAiModelCardRequestMeta,
     UpdateAiModelCardResponseBodyDataAvailablePaths,
     UpdateAiModelCardResponseBodyDataCredit,
+    UpdateAiModelCardResponseBodyDataMetaMediaMetering,
     UpdateAiModelCardResponseBodyDataMeta,
     UpdateAiModelCardResponseBodyData,
     UpdateAiModelProviderResponseBodyDataModelCardsAvailablePaths,
@@ -3382,9 +3410,11 @@ __all__ = [
     UpdateAiModelSourceResponseBodyData,
     UpdateAiModelSourceModelRequestAvailablePaths,
     UpdateAiModelSourceModelRequestCredit,
+    UpdateAiModelSourceModelRequestMetaMediaMetering,
     UpdateAiModelSourceModelRequestMeta,
     UpdateAiModelSourceModelResponseBodyDataAvailablePaths,
     UpdateAiModelSourceModelResponseBodyDataCredit,
+    UpdateAiModelSourceModelResponseBodyDataMetaMediaMetering,
     UpdateAiModelSourceModelResponseBodyDataMeta,
     UpdateAiModelSourceModelResponseBodyData,
     UpdateDomainResponseBodyData,

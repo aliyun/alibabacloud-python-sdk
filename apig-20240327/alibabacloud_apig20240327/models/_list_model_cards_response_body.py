@@ -15,11 +15,11 @@ class ListModelCardsResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code. Returns OK when the request is successful.
+        # The response status code. Returns Ok when the request is successful.
         self.code = code
         # The response data, which contains the list of model cards.
         self.data = data
-        # The response message that describes the request processing result.
+        # The response message, used to describe the request processing result.
         self.message = message
         # The request ID used to track the call.
         self.request_id = request_id
@@ -76,6 +76,7 @@ class ListModelCardsResponseBodyData(DaraModel):
         available_paths: List[main_models.ListModelCardsResponseBodyDataAvailablePaths] = None,
         endpoint_schema_version: int = None,
         features: Dict[str, Any] = None,
+        media_pricing: main_models.ListModelCardsResponseBodyDataMediaPricing = None,
         meta: main_models.ListModelCardsResponseBodyDataMeta = None,
         model_name: str = None,
         pricing: Dict[str, Any] = None,
@@ -84,23 +85,25 @@ class ListModelCardsResponseBodyData(DaraModel):
         snapshots: List[Dict[str, Any]] = None,
         source: str = None,
     ):
-        # The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for determining availability.
+        # The list of availablePaths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
         self.available_paths = available_paths
-        # The endpoint declaration version. A default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
+        # The endpoint declaration version. A value of default or 1 follows the original rules, and 2 uses the confirmed invocation method.
         self.endpoint_schema_version = endpoint_schema_version
         # The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
         self.features = features
-        # The metadata container of the model card. The API definition in this document declares only the description member.
+        # The read-only pricing template. Omitted when no matching metering template is found.
+        self.media_pricing = media_pricing
+        # The metadata container of the model card. The API definition in this document only declares the description member.
         self.meta = meta
         # The model name, such as qwen-plus.
         self.model_name = model_name
-        # The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
+        # The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and billing criteria are not declared in the API definition.
         self.pricing = pricing
-        # The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free of charge.
+        # The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free.
         self.pricing_per_million_tokens = pricing_per_million_tokens
         # The model provider identifier corresponding to the model card.
         self.provider = provider
-        # The list of snapshots for the model card. Array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
+        # The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
         self.snapshots = snapshots
         # The source identifier of the model card. The set of valid values is not declared in the API definition.
         self.source = source
@@ -110,6 +113,8 @@ class ListModelCardsResponseBodyData(DaraModel):
             for v1 in self.available_paths:
                  if v1:
                     v1.validate()
+        if self.media_pricing:
+            self.media_pricing.validate()
         if self.meta:
             self.meta.validate()
         if self.pricing_per_million_tokens:
@@ -132,6 +137,9 @@ class ListModelCardsResponseBodyData(DaraModel):
 
         if self.features is not None:
             result['features'] = self.features
+
+        if self.media_pricing is not None:
+            result['mediaPricing'] = self.media_pricing.to_map()
 
         if self.meta is not None:
             result['meta'] = self.meta.to_map()
@@ -171,6 +179,10 @@ class ListModelCardsResponseBodyData(DaraModel):
 
         if m.get('features') is not None:
             self.features = m.get('features')
+
+        if m.get('mediaPricing') is not None:
+            temp_model = main_models.ListModelCardsResponseBodyDataMediaPricing()
+            self.media_pricing = temp_model.from_map(m.get('mediaPricing'))
 
         if m.get('meta') is not None:
             temp_model = main_models.ListModelCardsResponseBodyDataMeta()
@@ -227,6 +239,106 @@ class ListModelCardsResponseBodyDataMeta(DaraModel):
 
         return self
 
+class ListModelCardsResponseBodyDataMediaPricing(DaraModel):
+    def __init__(
+        self,
+        divisors: Dict[str, int] = None,
+        kind: str = None,
+        labels: Dict[str, str] = None,
+        metrics: Dict[str, str] = None,
+        mode: str = None,
+        note: str = None,
+        sources: Dict[str, str] = None,
+        tiers: List[str] = None,
+        units: Dict[str, str] = None,
+    ):
+        # Divides the extracted usage by the corresponding divisor to obtain the billable quantity used to calculate credits. The default value is 1.
+        self.divisors = divisors
+        # The model type corresponding to the template. Valid values: image, video, audio, and text.
+        self.kind = kind
+        # The display names of the metrics.
+        self.labels = labels
+        # The key is the metric name used when configuring usageWeights, and the value is the usage field path or extraction method.
+        self.metrics = metrics
+        # Valid values: sync for synchronous, async for asynchronous, and both for both modes. The actual available modes depend on the published endpoints.
+        self.mode = mode
+        # The template description.
+        self.note = note
+        # The source description of the usage or tiers.
+        self.sources = sources
+        # When tiers exist, metric name:tier is used as the unit price key, preserving the original case. When no tiers exist, only the metric name is used.
+        self.tiers = tiers
+        # The pricing units of the metrics.
+        self.units = units
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.divisors is not None:
+            result['divisors'] = self.divisors
+
+        if self.kind is not None:
+            result['kind'] = self.kind
+
+        if self.labels is not None:
+            result['labels'] = self.labels
+
+        if self.metrics is not None:
+            result['metrics'] = self.metrics
+
+        if self.mode is not None:
+            result['mode'] = self.mode
+
+        if self.note is not None:
+            result['note'] = self.note
+
+        if self.sources is not None:
+            result['sources'] = self.sources
+
+        if self.tiers is not None:
+            result['tiers'] = self.tiers
+
+        if self.units is not None:
+            result['units'] = self.units
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('divisors') is not None:
+            self.divisors = m.get('divisors')
+
+        if m.get('kind') is not None:
+            self.kind = m.get('kind')
+
+        if m.get('labels') is not None:
+            self.labels = m.get('labels')
+
+        if m.get('metrics') is not None:
+            self.metrics = m.get('metrics')
+
+        if m.get('mode') is not None:
+            self.mode = m.get('mode')
+
+        if m.get('note') is not None:
+            self.note = m.get('note')
+
+        if m.get('sources') is not None:
+            self.sources = m.get('sources')
+
+        if m.get('tiers') is not None:
+            self.tiers = m.get('tiers')
+
+        if m.get('units') is not None:
+            self.units = m.get('units')
+
+        return self
+
 class ListModelCardsResponseBodyDataAvailablePaths(DaraModel):
     def __init__(
         self,
@@ -234,11 +346,11 @@ class ListModelCardsResponseBodyDataAvailablePaths(DaraModel):
         path: str = None,
         type: str = None,
     ):
-        # Specify /v1/chat/completions only when converting to the new Messages format.
+        # Specify /v1/chat/completions only during the conversion of new Messages.
         self.convert_to = convert_to
         # The request path of the API.
         self.path = path
-        # The type identifier of the available path record. The set of valid values is not declared in the API definition.
+        # The type identifier of this availablePaths record. The set of valid values is not declared in the API definition.
         self.type = type
 
     def validate(self):
