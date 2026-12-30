@@ -21,7 +21,7 @@ class GetEgressProxyConfigurationAttributeResponseBody(DaraModel):
         status: str = None,
         tags: List[main_models.GetEgressProxyConfigurationAttributeResponseBodyTags] = None,
     ):
-        # The creation time of the egress proxy configuration. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The time when the egress proxy configuration was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time = create_time
         # The default actions executed in each effective phase (PreDns, PreRequest, and PostResponse) when traffic does not match any rules.
         self.default_rule_phase_actions = default_rule_phase_actions
@@ -148,7 +148,7 @@ class GetEgressProxyConfigurationAttributeResponseBodyTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+        # The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
         # The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
         self.value = value
@@ -223,19 +223,19 @@ class GetEgressProxyConfigurationAttributeResponseBodyDefaultRulePhaseActions(Da
         pre_dns: str = None,
         pre_request: str = None,
     ):
-        # The default action executed in the PostResponse phase (after a response is returned) when traffic does not match any rules. This phase only supports the value **Allow** (default), which indicates that the traffic is allowed.
+        # The default action executed in the PostResponse phase (after the response is returned) when traffic does not match any rules. This phase only supports the **Allow** value, which allows the traffic. This is the default value.
         self.post_response = post_response
         # The default action executed in the PreDns phase (before DNS resolution) when traffic does not match any rules. Valid values:
         # 
-        # - **Allow** (default): allows the traffic.
+        # - **Allow**: Allows the traffic. This is the default value.
         # 
-        # - **Deny**: denies the traffic.
+        # - **Deny**: Denies the traffic.
         self.pre_dns = pre_dns
-        # The default action executed in the PreRequest phase (before a request is forwarded) when traffic does not match any rules. Valid values:
+        # The default action executed in the PreRequest phase (before request forwarding) when traffic does not match any rules. Valid values:
         # 
-        # - **Allow** (default): allows the traffic.
+        # - **Allow**: Allows the traffic. This is the default value.
         # 
-        # - **Deny**: denies the traffic.
+        # - **Deny**: Denies the traffic.
         self.pre_request = pre_request
 
     def validate(self):

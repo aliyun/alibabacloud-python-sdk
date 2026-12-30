@@ -9,6 +9,8 @@ class GetEgressProxyRuleGroupAttributeRequest(DaraModel):
         self,
         egress_proxy_rule_group_id: str = None,
     ):
+        # The ID of the egress proxy rule group.
+        # 
         # This parameter is required.
         self.egress_proxy_rule_group_id = egress_proxy_rule_group_id
 

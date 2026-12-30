@@ -9,6 +9,8 @@ class GetEgressProxyIpPoolAttributeRequest(DaraModel):
         self,
         egress_proxy_ip_pool_id: str = None,
     ):
+        # The ID of the egress proxy IP pool.
+        # 
         # This parameter is required.
         self.egress_proxy_ip_pool_id = egress_proxy_ip_pool_id
 

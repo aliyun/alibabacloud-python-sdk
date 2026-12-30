@@ -19,13 +19,34 @@ class ListEgressProxyRuleGroupsRequest(DaraModel):
         status: str = None,
         tag: List[main_models.ListEgressProxyRuleGroupsRequestTag] = None,
     ):
+        # The list of egress proxy rule group IDs.
         self.egress_proxy_rule_group_ids = egress_proxy_rule_group_ids
+        # The list of egress proxy rule group names.
         self.egress_proxy_rule_group_names = egress_proxy_rule_group_names
+        # The maximum number of entries per page. Valid values: 0 to 1000. Default value: 20.
         self.max_results = max_results
+        # The token for the next query. Valid values:
+        # 
+        # - Leave this parameter empty for the first query or when no next query is required.
+        # - If a next query is required, set the value to the NextToken value returned by the previous API call.
         self.next_token = next_token
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
+        # The number of entries to skip. The value must be greater than or equal to 0. Default value: 0.
         self.skip = skip
+        # Filters the results by the status of the egress proxy rule group. Valid values:
+        # 
+        # - **Provisioning**: being created
+        # 
+        # - **Available**: available
+        # 
+        # - **Configuring**: being modified
+        # 
+        # - **Attaching**: being associated
+        # 
+        # - **Detaching**: being disassociated
         self.status = status
+        # The list of tags used to filter the results.
         self.tag = tag
 
     def validate(self):
@@ -104,7 +125,9 @@ class ListEgressProxyRuleGroupsRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
+        # The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

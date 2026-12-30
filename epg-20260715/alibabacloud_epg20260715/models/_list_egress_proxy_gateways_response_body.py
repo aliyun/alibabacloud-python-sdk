@@ -16,10 +16,18 @@ class ListEgressProxyGatewaysResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
+        # The list of egress proxy gateway instances.
         self.egress_proxy_gateways = egress_proxy_gateways
+        # The maximum number of entries returned for this request.
         self.max_results = max_results
+        # The token used to retrieve the next page of results. Valid values:
+        # 
+        # - If NextToken is empty, no subsequent query is required.
+        # - If NextToken is returned, the value indicates the token used to start the next query.
         self.next_token = next_token
+        # The request ID.
         self.request_id = request_id
+        # The total number of egress proxy gateway instances that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -88,15 +96,33 @@ class ListEgressProxyGatewaysResponseBodyEgressProxyGateways(DaraModel):
         tags: List[main_models.ListEgressProxyGatewaysResponseBodyEgressProxyGatewaysTags] = None,
         vpc_id: str = None,
     ):
+        # The time when the egress proxy gateway instance was created. The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
         self.create_time = create_time
+        # The ID of the default egress IP pool for the egress proxy gateway instance. Traffic that does not match any egress rules uses the default egress IP pool.
         self.default_egress_proxy_ip_pool_id = default_egress_proxy_ip_pool_id
+        # The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
         self.description = description
+        # The ID of the egress proxy configuration associated with the egress proxy gateway instance.
         self.egress_proxy_configuration_id = egress_proxy_configuration_id
+        # The ID of the egress proxy gateway instance.
         self.egress_proxy_gateway_id = egress_proxy_gateway_id
+        # The name of the egress proxy gateway instance. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain Chinese characters, letters, digits, periods (.), underscores (_), and hyphens (-).
         self.egress_proxy_gateway_name = egress_proxy_gateway_name
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
+        # The status of the egress proxy gateway instance. Valid values:
+        # 
+        # - **Provisioning**: The instance is being created.
+        # 
+        # - **Active**: The instance is running.
+        # 
+        # - **Configuring**: The instance is being reconfigured.
+        # 
+        # - **Inactive**: The instance is stopped.
         self.status = status
+        # The list of tags.
         self.tags = tags
+        # The ID of the VPC to which the egress proxy gateway instance belongs.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -187,7 +213,9 @@ class ListEgressProxyGatewaysResponseBodyEgressProxyGatewaysTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
+        # The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

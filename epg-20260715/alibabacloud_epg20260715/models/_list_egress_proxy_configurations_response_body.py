@@ -18,12 +18,12 @@ class ListEgressProxyConfigurationsResponseBody(DaraModel):
     ):
         # The list of egress proxy configurations.
         self.egress_proxy_configurations = egress_proxy_configurations
-        # The maximum number of entries returned for the current request.
+        # The maximum number of entries returned for this request.
         self.max_results = max_results
-        # The token for the next query. Valid values:
+        # The token used to query the next page of results. Valid values:
         # 
-        # - If NextToken is empty, no next query is required.
-        # - If NextToken is returned, the value indicates the token for the next query.
+        # - If NextToken is empty, no subsequent query is required.
+        # - If NextToken has a value, the value is the token used to start the next query.
         self.next_token = next_token
         # The ID of the request.
         self.request_id = request_id
@@ -95,11 +95,11 @@ class ListEgressProxyConfigurationsResponseBodyEgressProxyConfigurations(DaraMod
     ):
         # The time when the egress proxy configuration was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time = create_time
-        # The description of the egress proxy configuration. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+        # The description of the egress proxy configuration. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
         self.description = description
         # The ID of the egress proxy configuration.
         self.egress_proxy_configuration_id = egress_proxy_configuration_id
-        # The name of the egress proxy configuration. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+        # The name of the egress proxy configuration. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).
         self.egress_proxy_configuration_name = egress_proxy_configuration_name
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
@@ -109,7 +109,7 @@ class ListEgressProxyConfigurationsResponseBodyEgressProxyConfigurations(DaraMod
         # 
         # - **Available**: The egress proxy configuration is available.
         # 
-        # - **Configuring**: The specifications of the egress proxy configuration are being changed.
+        # - **Configuring**: The egress proxy configuration is being modified.
         self.status = status
         # The list of tags.
         self.tags = tags

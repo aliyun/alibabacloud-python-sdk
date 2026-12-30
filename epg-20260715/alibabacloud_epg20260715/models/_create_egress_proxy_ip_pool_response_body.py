@@ -10,7 +10,9 @@ class CreateEgressProxyIpPoolResponseBody(DaraModel):
         egress_proxy_ip_pool_id: str = None,
         request_id: str = None,
     ):
+        # The ID of the created egress proxy IP pool.
         self.egress_proxy_ip_pool_id = egress_proxy_ip_pool_id
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

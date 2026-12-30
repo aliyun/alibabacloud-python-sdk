@@ -13,7 +13,7 @@ class CreateEgressProxyRulesResponseBody(DaraModel):
         egress_proxy_rules: main_models.CreateEgressProxyRulesResponseBodyEgressProxyRules = None,
         request_id: str = None,
     ):
-        # The list of egress rules grouped by effective phase (PreDns, PreRequest, or PostResponse).
+        # The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).
         self.egress_proxy_rules = egress_proxy_rules
         # The request ID.
         self.request_id = request_id
@@ -55,9 +55,9 @@ class CreateEgressProxyRulesResponseBodyEgressProxyRules(DaraModel):
     ):
         # The list of rules in the PostResponse phase (after the response is returned).
         self.post_response = post_response
-        # The list of rules for the pre-DNS stage (before DNS resolution).
+        # The list of rules for the PreDns phase (before DNS resolution).
         self.pre_dns = pre_dns
-        # The list of rules in the PreRequest stage (before request forwarding).
+        # The list of rules for the PreRequest stage (before request forwarding).
         self.pre_request = pre_request
 
     def validate(self):
@@ -126,7 +126,7 @@ class CreateEgressProxyRulesResponseBodyEgressProxyRulesPreRequest(DaraModel):
     ):
         # The ID of the egress rule.
         self.egress_proxy_rule_id = egress_proxy_rule_id
-        # The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+        # The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
         self.priority = priority
 
     def validate(self):
@@ -163,7 +163,7 @@ class CreateEgressProxyRulesResponseBodyEgressProxyRulesPreDns(DaraModel):
     ):
         # The ID of the egress rule.
         self.egress_proxy_rule_id = egress_proxy_rule_id
-        # The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+        # The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
         self.priority = priority
 
     def validate(self):
@@ -200,7 +200,7 @@ class CreateEgressProxyRulesResponseBodyEgressProxyRulesPostResponse(DaraModel):
     ):
         # The ID of the egress rule.
         self.egress_proxy_rule_id = egress_proxy_rule_id
-        # The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+        # The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
         self.priority = priority
 
     def validate(self):

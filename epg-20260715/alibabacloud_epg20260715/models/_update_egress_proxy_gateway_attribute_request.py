@@ -20,15 +20,39 @@ class UpdateEgressProxyGatewayAttributeRequest(DaraModel):
         remove_listener_properties: List[main_models.UpdateEgressProxyGatewayAttributeRequestRemoveListenerProperties] = None,
         tls_intercept_properties: main_models.UpdateEgressProxyGatewayAttributeRequestTlsInterceptProperties = None,
     ):
+        # The listeners to add.
+        # 
+        # Listeners in the same gateway instance cannot use the same port.
         self.add_listener_properties = add_listener_properties
+        # The client token that is used to ensure the idempotence of the request.
+        # 
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+        # 
+        # > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
         self.client_token = client_token
+        # The ID of the default egress IP pool.
         self.default_egress_proxy_ip_pool_id = default_egress_proxy_ip_pool_id
+        # The description of the egress proxy gateway instance.
+        # 
+        # The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
         self.description = description
+        # Specifies whether to perform a dry run. Valid values:
+        # 
+        # - **true**: performs a dry run without updating the gateway information. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+        # 
+        # - **false** (default): performs a dry run and sends the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
+        # The ID of the egress proxy gateway instance.
+        # 
         # This parameter is required.
         self.egress_proxy_gateway_id = egress_proxy_gateway_id
+        # The name of the egress proxy gateway instance.
+        # 
+        # The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain Chinese characters, letters, digits, periods (.), underscores (_), and hyphens (-).
         self.egress_proxy_gateway_name = egress_proxy_gateway_name
+        # The listeners to remove.
         self.remove_listener_properties = remove_listener_properties
+        # The TLS interception configuration of the egress proxy gateway instance.
         self.tls_intercept_properties = tls_intercept_properties
 
     def validate(self):
@@ -125,7 +149,17 @@ class UpdateEgressProxyGatewayAttributeRequestTlsInterceptProperties(DaraModel):
         private_ca_certificate_id: str = None,
         tls_intercept_mode: str = None,
     ):
+        # The ID of the private CA certificate.
+        # 
+        # - This parameter is required when **TlsInterceptMode** is set to **enable**.
+        # - Do not specify this parameter when **TlsInterceptMode** is set to **disable**.
         self.private_ca_certificate_id = private_ca_certificate_id
+        # Specifies whether to enable TLS interception. Valid values:
+        # 
+        # - **enable**: enables TLS interception.
+        # 
+        # - **disable**: disables TLS interception.
+        # 
         # This parameter is required.
         self.tls_intercept_mode = tls_intercept_mode
 
@@ -161,8 +195,18 @@ class UpdateEgressProxyGatewayAttributeRequestRemoveListenerProperties(DaraModel
         port: int = None,
         protocol: str = None,
     ):
+        # The listener port number.
+        # 
+        # Valid values: **1** to **65535**.
+        # 
         # This parameter is required.
         self.port = port
+        # The protocol type of the listener. Valid values:
+        # 
+        # - **HTTP**: HTTP.
+        # 
+        # - **HTTPS**: HTTPS.
+        # 
         # This parameter is required.
         self.protocol = protocol
 
@@ -198,8 +242,18 @@ class UpdateEgressProxyGatewayAttributeRequestAddListenerProperties(DaraModel):
         port: int = None,
         protocol: str = None,
     ):
+        # The listener port number.
+        # 
+        # Valid values: **1** to **65535**.
+        # 
         # This parameter is required.
         self.port = port
+        # The protocol type of the listener. Valid values:
+        # 
+        # - **HTTP**: HTTP.
+        # 
+        # - **HTTPS**: HTTPS.
+        # 
         # This parameter is required.
         self.protocol = protocol
 

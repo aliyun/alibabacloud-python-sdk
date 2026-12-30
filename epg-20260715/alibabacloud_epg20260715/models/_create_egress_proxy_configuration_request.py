@@ -20,21 +20,21 @@ class CreateEgressProxyConfigurationRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.
         # 
-        # > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
+        # > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.
         self.client_token = client_token
         # The default actions to be performed in each effective phase (PreDns, PreRequest, and PostResponse) when traffic does not match any rules.
         self.default_rule_phase_actions = default_rule_phase_actions
-        # The description of the egress proxy configuration. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+        # The description of the egress proxy configuration. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
         self.description = description
-        # Specifies whether to perform a dry run of the request. Valid values:
+        # Specifies whether to only precheck the request. Valid values:
         # 
-        # - **true**: performs a dry run and does not create the egress proxy configuration. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the corresponding error code is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+        # - **true**: Sends a check request. No egress proxy configuration is created. The system checks whether the required parameters are specified, the request format, and the service limits. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
         # 
-        # - **false** (default): sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.
+        # - **false** (default): Sends a normal request. After the check succeeds, the HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
-        # The name of the egress proxy configuration. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+        # The name of the egress proxy configuration. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
         # 
         # This parameter is required.
         self.egress_proxy_configuration_name = egress_proxy_configuration_name
@@ -116,9 +116,9 @@ class CreateEgressProxyConfigurationRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value. The value can be up to 256 characters in length, and cannot contain `http://` or `https://`.
+        # The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):
@@ -154,19 +154,19 @@ class CreateEgressProxyConfigurationRequestDefaultRulePhaseActions(DaraModel):
         pre_dns: str = None,
         pre_request: str = None,
     ):
-        # The default action to be performed in the PostResponse phase (after the response is returned) when traffic does not match any rules. This phase supports only the **Allow** value (default), which allows the traffic to pass through.
+        # The default action to be performed in the PostResponse phase (after the response is returned) when traffic does not match any rules. This phase only supports the **Allow** value (default), which allows the traffic.
         self.post_response = post_response
         # The default action to be performed in the PreDns phase (before DNS resolution) when traffic does not match any rules. Valid values:
         # 
-        # - **Allow** (default): allows the traffic to pass through.
+        # - **Allow** (default): Allows the traffic.
         # 
-        # - **Deny**: denies the traffic.
+        # - **Deny**: Denies the traffic.
         self.pre_dns = pre_dns
-        # The default action to be performed in the PreRequest phase (before the request is forwarded) when traffic does not match any rules. Valid values:
+        # The default action to be performed in the PreRequest phase (before request forwarding) when traffic does not match any rules. Valid values:
         # 
-        # - **Allow** (default): allows the traffic to pass through.
+        # - **Allow** (default): Allows the traffic.
         # 
-        # - **Deny**: denies the traffic.
+        # - **Deny**: Denies the traffic.
         self.pre_request = pre_request
 
     def validate(self):

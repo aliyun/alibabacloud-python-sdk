@@ -17,27 +17,27 @@ class MoveResourceGroupRequest(DaraModel):
         # 
         # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.
+        # > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
         self.client_token = client_token
         # Specifies whether to perform a dry run. Valid values:
         # 
-        # - **true**: performs a dry run. The system checks the request for potential issues, including missing required parameters, incorrect request format, and service limits. The resource group is not modified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+        # - **true**: performs a dry run without modifying the resource group. The system checks whether required parameters are specified, and validates the request format and service limits. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.
         # 
-        # - **false** (default): sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.
+        # - **false** (default): sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the operation is directly performed.
         self.dry_run = dry_run
         # The ID of the destination resource group.
         # 
         # This parameter is required.
         self.new_resource_group_id = new_resource_group_id
-        # The resource ID.
+        # The ID of the resource.
         # 
         # This parameter is required.
         self.resource_id = resource_id
         # The resource type. Valid values:
         # 
         # - **EgressProxyGateway**: egress proxy gateway instance.
-        # - **EgressProxyConfiguration**: egress configuration.
-        # - **EgressProxyRuleGroup**: egress rule group.
+        # - **EgressProxyConfiguration**: egress proxy configuration.
+        # - **EgressProxyRuleGroup**: egress proxy rule group.
         # 
         # This parameter is required.
         self.resource_type = resource_type

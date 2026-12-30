@@ -23,16 +23,15 @@ class ListEgressProxyConfigurationsRequest(DaraModel):
         self.egress_proxy_configuration_ids = egress_proxy_configuration_ids
         # The list of egress proxy configuration names.
         self.egress_proxy_configuration_names = egress_proxy_configuration_names
-        # The maximum number of entries to return per page during paging in a paged query. Valid values: 0 to 1000. Default value: 20.
+        # The maximum number of entries to return per page for paging. Valid values: 0 to 1000. Default value: 20.
         self.max_results = max_results
-        # The token for the next query. Valid values:
-        # 
-        # - Leave this parameter empty for the first query or when no next query is required.
-        # - If a next query is required, set this parameter to the value of NextToken returned from the previous API call.
+        # The token used to query the next page of results. Valid values:
+        # - Leave this parameter empty for the first query or when no subsequent query is required.
+        # - If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.
         self.next_token = next_token
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The number of entries to skip during paging in a paged query. The value must be greater than or equal to 0. Default value: 0.
+        # The number of entries to skip for paging. The value must be greater than or equal to 0. Default value: 0.
         self.skip = skip
         # Filters egress proxy configurations by status. Valid values:
         # 
@@ -40,7 +39,7 @@ class ListEgressProxyConfigurationsRequest(DaraModel):
         # 
         # - **Available**: The egress proxy configuration is available.
         # 
-        # - **Configuring**: The specifications of the egress proxy configuration are being changed.
+        # - **Configuring**: The egress proxy configuration is being modified.
         self.status = status
         # The list of tags.
         self.tag = tag

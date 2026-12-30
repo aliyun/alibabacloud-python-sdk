@@ -15,7 +15,7 @@ class ListTagResourcesResponseBody(DaraModel):
         request_id: str = None,
         tag_resources: List[main_models.ListTagResourcesResponseBodyTagResources] = None,
     ):
-        # The maximum number of entries returned for the current request.
+        # The maximum number of entries returned in the current request.
         self.max_results = max_results
         # The token for the next query. Valid values:
         # 

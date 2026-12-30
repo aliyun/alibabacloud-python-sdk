@@ -15,10 +15,24 @@ class UpdateEgressProxyRulesAttributeRequest(DaraModel):
         egress_proxy_rule_group_id: str = None,
         egress_proxy_rules: List[main_models.UpdateEgressProxyRulesAttributeRequestEgressProxyRules] = None,
     ):
+        # The client token that is used to ensure the idempotence of the request.
+        # 
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.
+        # 
+        # > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.
         self.client_token = client_token
+        # Specifies whether to perform only a dry run on the request. Valid values:
+        # 
+        # - **true**: performs a dry run and does not update the rules. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+        # 
+        # - **false** (default): performs a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
+        # The ID of the egress rule group.
+        # 
         # This parameter is required.
         self.egress_proxy_rule_group_id = egress_proxy_rule_group_id
+        # The list of egress proxy rules.
+        # 
         # This parameter is required.
         self.egress_proxy_rules = egress_proxy_rules
 
@@ -79,13 +93,26 @@ class UpdateEgressProxyRulesAttributeRequestEgressProxyRules(DaraModel):
         priority: int = None,
         remove_conditions: List[main_models.UpdateEgressProxyRulesAttributeRequestEgressProxyRulesRemoveConditions] = None,
     ):
+        # The action to perform on the matched traffic after the rule is hit. Valid values:
+        # 
+        # - **Allow**: allows the traffic that matches the rule.
+        # 
+        # - **Deny**: blocks the traffic that matches the rule.
         self.action = action
+        # The list of match conditions added to the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues).
         self.add_conditions = add_conditions
+        # The description of the egress proxy rule.
+        # The description must be 2 to 256 characters in length. It can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
         self.description = description
+        # The ID of the egress proxy rule.
+        # 
         # This parameter is required.
         self.egress_proxy_rule_id = egress_proxy_rule_id
+        # The name of the egress proxy rule. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).
         self.egress_proxy_rule_name = egress_proxy_rule_name
+        # The priority of the egress proxy rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Rule priorities must be unique within the same phase of a rule group.
         self.priority = priority
+        # The list of match conditions removed from the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues).
         self.remove_conditions = remove_conditions
 
     def validate(self):
@@ -168,10 +195,72 @@ class UpdateEgressProxyRulesAttributeRequestEgressProxyRulesRemoveConditions(Dar
         condition_operator: str = None,
         condition_values: List[str] = None,
     ):
+        # The key of the match condition. The value must match the effective phase of the rule and be used with the corresponding category of operator. Valid values:
+        # 
+        # - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
+        # 
+        # - **request:DestinationDomain**: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
+        # 
+        # - **request:Http:Uri**: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+        # 
+        # - **request:Http:Method**: the HTTP request method. Used with string operators. Supported in the PreRequest phase.
+        # 
+        # - **request:Http:UserAgent**: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+        # 
+        # - **request:Http:ContentType**: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+        # 
+        # - **request:Http:Header**: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When used, append the header name to the key in the format of request:Http:Header/<HeaderName>.
+        # 
+        # - **request:Protocol**: the request protocol. Used with string operators. Supported in the PreRequest phase.
+        # 
         # This parameter is required.
         self.condition_key = condition_key
+        # The operator of the match condition. Must be used with a condition key. Valid values:
+        # 
+        # - **StringEquals**: exact string match.
+        # 
+        # - **StringNotEquals**: string not equal.
+        # 
+        # - **StringEqualsIgnoreCase**: case-insensitive exact string match.
+        # 
+        # - **StringNotEqualsIgnoreCase**: case-insensitive string not equal.
+        # 
+        # - **StringPrefixMatch**: string prefix match.
+        # 
+        # - **StringPrefixMatchIgnoreCase**: case-insensitive string prefix match.
+        # 
+        # - **StringPrefixNotMatch**: string prefix not match.
+        # 
+        # - **StringPrefixNotMatchIgnoreCase**: case-insensitive string prefix not match.
+        # 
+        # - **StringSuffixMatch**: string suffix match.
+        # 
+        # - **StringSuffixMatchIgnoreCase**: case-insensitive string suffix match.
+        # 
+        # - **StringSuffixNotMatch**: string suffix not match.
+        # 
+        # - **StringSuffixNotMatchIgnoreCase**: case-insensitive string suffix not match.
+        # 
+        # - **StringRegexMatch**: string regular expression match.
+        # 
+        # - **StringRegexNotMatch**: string regular expression not match.
+        # 
+        # - **StringWildcardMatch**: string wildcard match.
+        # 
+        # - **StringWildcardMatchIgnoreCase**: case-insensitive string wildcard match.
+        # 
+        # - **StringWildcardNotMatch**: string wildcard not match.
+        # 
+        # - **StringWildcardNotMatchIgnoreCase**: case-insensitive string wildcard not match.
+        # 
+        # - **IpAddress**: the source IP address belongs to the specified IP address or CIDR block.
+        # 
+        # - **NotIpAddress**: the source IP address does not belong to the specified IP address or CIDR block.
+        # 
         # This parameter is required.
         self.condition_operator = condition_operator
+        # The list of condition values.
+        # 
         # This parameter is required.
         self.condition_values = condition_values
 
@@ -214,10 +303,72 @@ class UpdateEgressProxyRulesAttributeRequestEgressProxyRulesAddConditions(DaraMo
         condition_operator: str = None,
         condition_values: List[str] = None,
     ):
+        # The key of the match condition. The value must match the effective phase of the rule and be used with the corresponding category of operator. Valid values:
+        # 
+        # - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
+        # 
+        # - **request:DestinationDomain**: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
+        # 
+        # - **request:Http:Uri**: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+        # 
+        # - **request:Http:Method**: the HTTP request method. Used with string operators. Supported in the PreRequest phase.
+        # 
+        # - **request:Http:UserAgent**: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+        # 
+        # - **request:Http:ContentType**: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+        # 
+        # - **request:Http:Header**: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When used, append the header name to the key in the format of request:Http:Header/<HeaderName>.
+        # 
+        # - **request:Protocol**: the request protocol. Used with string operators. Supported in the PreRequest phase.
+        # 
         # This parameter is required.
         self.condition_key = condition_key
+        # The operator of the match condition. Must be used with a condition key. Valid values:
+        # 
+        # - **StringEquals**: exact string match.
+        # 
+        # - **StringNotEquals**: string not equal.
+        # 
+        # - **StringEqualsIgnoreCase**: case-insensitive exact string match.
+        # 
+        # - **StringNotEqualsIgnoreCase**: case-insensitive string not equal.
+        # 
+        # - **StringPrefixMatch**: string prefix match.
+        # 
+        # - **StringPrefixMatchIgnoreCase**: case-insensitive string prefix match.
+        # 
+        # - **StringPrefixNotMatch**: string prefix not match.
+        # 
+        # - **StringPrefixNotMatchIgnoreCase**: case-insensitive string prefix not match.
+        # 
+        # - **StringSuffixMatch**: string suffix match.
+        # 
+        # - **StringSuffixMatchIgnoreCase**: case-insensitive string suffix match.
+        # 
+        # - **StringSuffixNotMatch**: string suffix not match.
+        # 
+        # - **StringSuffixNotMatchIgnoreCase**: case-insensitive string suffix not match.
+        # 
+        # - **StringRegexMatch**: string regular expression match.
+        # 
+        # - **StringRegexNotMatch**: string regular expression not match.
+        # 
+        # - **StringWildcardMatch**: string wildcard match.
+        # 
+        # - **StringWildcardMatchIgnoreCase**: case-insensitive string wildcard match.
+        # 
+        # - **StringWildcardNotMatch**: string wildcard not match.
+        # 
+        # - **StringWildcardNotMatchIgnoreCase**: case-insensitive string wildcard not match.
+        # 
+        # - **IpAddress**: the source IP address belongs to the specified IP address or CIDR block.
+        # 
+        # - **NotIpAddress**: the source IP address does not belong to the specified IP address or CIDR block.
+        # 
         # This parameter is required.
         self.condition_operator = condition_operator
+        # The list of condition values.
+        # 
         # This parameter is required.
         self.condition_values = condition_values
 

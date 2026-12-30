@@ -16,10 +16,18 @@ class ListEgressProxyIpPoolsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
+        # The list of egress proxy IP pools.
         self.egress_proxy_ip_pools = egress_proxy_ip_pools
+        # The maximum number of entries returned per page in the current query.
         self.max_results = max_results
+        # The token for the next query. Valid values:
+        # 
+        # - If NextToken is empty, no next query is required.
+        # - If NextToken has a value, the value is the token for the next query.
         self.next_token = next_token
+        # The request ID.
         self.request_id = request_id
+        # The total number of egress proxy IP pools that meet the conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -89,16 +97,47 @@ class ListEgressProxyIpPoolsResponseBodyEgressProxyIpPools(DaraModel):
         status: str = None,
         tags: List[main_models.ListEgressProxyIpPoolsResponseBodyEgressProxyIpPoolsTags] = None,
     ):
+        # The address type of the egress proxy IP pool. Valid values:
+        # 
+        # - **Intranet**: Private network address. Only private network IPv4 addresses (PrivateIpv4Address) in a vSwitch can be added.
+        # 
+        # - **Internet**: Public IP address. Only elastic IP addresses (EipAllocationId) can be added.
         self.address_type = address_type
+        # The time when the egress proxy IP pool was created. The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
         self.create_time = create_time
+        # The description of the egress proxy IP pool. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
         self.description = description
+        # The ID of the egress proxy gateway to which the egress proxy IP pool belongs.
         self.egress_proxy_gateway_id = egress_proxy_gateway_id
+        # The ID of the egress proxy IP pool.
         self.egress_proxy_ip_pool_id = egress_proxy_ip_pool_id
+        # The name of the egress proxy IP pool. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
         self.egress_proxy_ip_pool_name = egress_proxy_ip_pool_name
+        # The hash factor used for consistent hashing scheduling. This parameter is returned only when the Scheduler parameter is set to ConsistentHash. Valid values:
+        # 
+        # - **SourceIP**: Source IP address.
+        # 
+        # - **FiveTuple**: 5-tuple.
+        # 
+        # - **HttpHeader**: HTTP request header.
         self.hash_factor = hash_factor
+        # The name of the custom hash request header. This parameter is returned only when the HashFactor parameter is set to HttpHeader.
         self.hash_header_name = hash_header_name
+        # The scheduling algorithm for egress IP addresses, which determines how an egress IP address is selected from the IP pool. Valid values:
+        # 
+        # - **Random**: Random scheduling.
+        # 
+        # - **ConsistentHash**: Consistent hashing. If this value is used, the HashFactor parameter is also returned.
         self.scheduler = scheduler
+        # The status of the egress proxy IP pool. Valid values:
+        # 
+        # - **Provisioning**: The IP pool is being created.
+        # 
+        # - **Available**: The IP pool is available.
+        # 
+        # - **Configuring**: The IP pool is being modified.
         self.status = status
+        # The list of tags.
         self.tags = tags
 
     def validate(self):
@@ -195,7 +234,9 @@ class ListEgressProxyIpPoolsResponseBodyEgressProxyIpPoolsTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.key = key
+        # The tag value. The value can be up to 256 characters in length, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

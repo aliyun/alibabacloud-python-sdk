@@ -30,7 +30,7 @@ class GetEgressProxyGatewayAttributeResponseBody(DaraModel):
         self.create_time = create_time
         # The ID of the default egress IP pool.
         self.default_egress_proxy_ip_pool_id = default_egress_proxy_ip_pool_id
-        # The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain Chinese characters and English letters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
+        # The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain letters, Chinese characters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
         self.description = description
         # The DNS domain name.
         self.dns_name = dns_name
@@ -38,19 +38,19 @@ class GetEgressProxyGatewayAttributeResponseBody(DaraModel):
         self.egress_proxy_configuration_id = egress_proxy_configuration_id
         # The ID of the egress proxy gateway instance.
         self.egress_proxy_gateway_id = egress_proxy_gateway_id
-        # The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain English letters and Chinese characters. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).
+        # The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
         self.egress_proxy_gateway_name = egress_proxy_gateway_name
         # The list of listener properties.
         self.listener_properties = listener_properties
         # The request ID.
         self.request_id = request_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The instance status of the egress proxy gateway. Valid values:
         # 
         # - **Provisioning**: The instance is being created.
         # - **Active**: The instance is running.
-        # - **Configuring**: The instance is being reconfigured.
+        # - **Configuring**: Upgrade/Downgrade in progress.
         # - **Inactive**: The instance is stopped.
         self.status = status
         # The list of tags.
@@ -198,15 +198,18 @@ class GetEgressProxyGatewayAttributeResponseBody(DaraModel):
 class GetEgressProxyGatewayAttributeResponseBodyZoneMappings(DaraModel):
     def __init__(
         self,
+        hc_status: main_models.GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus = None,
         status: str = None,
         v_switch_id: str = None,
         zone_id: str = None,
     ):
-        # The zone status. Valid values:
+        # The health check status of the gateway private IP address in the zone.
+        self.hc_status = hc_status
+        # The status of the zone. Valid values:
         # 
         # - **Provisioning**: The zone is being created.
         # - **Available**: The zone is available.
-        # - **Configuring**: The zone is being reconfigured.
+        # - **Configuring**: The zone configuration is being changed.
         self.status = status
         # The ID of the vSwitch that corresponds to the zone.
         self.v_switch_id = v_switch_id
@@ -214,13 +217,17 @@ class GetEgressProxyGatewayAttributeResponseBodyZoneMappings(DaraModel):
         self.zone_id = zone_id
 
     def validate(self):
-        pass
+        if self.hc_status:
+            self.hc_status.validate()
 
     def to_map(self):
         result = dict()
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.hc_status is not None:
+            result['HcStatus'] = self.hc_status.to_map()
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -234,6 +241,10 @@ class GetEgressProxyGatewayAttributeResponseBodyZoneMappings(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('HcStatus') is not None:
+            temp_model = main_models.GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus()
+            self.hc_status = temp_model.from_map(m.get('HcStatus'))
+
         if m.get('Status') is not None:
             self.status = m.get('Status')
 
@@ -242,6 +253,34 @@ class GetEgressProxyGatewayAttributeResponseBodyZoneMappings(DaraModel):
 
         if m.get('ZoneId') is not None:
             self.zone_id = m.get('ZoneId')
+
+        return self
+
+class GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus(DaraModel):
+    def __init__(
+        self,
+        private_ipv_4hc_status: str = None,
+    ):
+        # The health check status of the private IPv4 address. A value of Healthy indicates that the address is healthy. A value of Unhealthy indicates that the address is unhealthy.
+        self.private_ipv_4hc_status = private_ipv_4hc_status
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.private_ipv_4hc_status is not None:
+            result['PrivateIpv4HcStatus'] = self.private_ipv_4hc_status
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('PrivateIpv4HcStatus') is not None:
+            self.private_ipv_4hc_status = m.get('PrivateIpv4HcStatus')
 
         return self
 
@@ -291,7 +330,7 @@ class GetEgressProxyGatewayAttributeResponseBodyTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+        # The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         self.key = key
         # The tag value. The value can be up to 256 characters in length and cannot contain http:// or https://.
         self.value = value

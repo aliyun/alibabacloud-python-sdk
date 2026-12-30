@@ -13,7 +13,7 @@ class DescribeRegionsResponseBody(DaraModel):
         regions: List[main_models.DescribeRegionsResponseBodyRegions] = None,
         request_id: str = None,
     ):
-        # The region list.
+        # The list of regions.
         self.regions = regions
         # The request ID.
         self.request_id = request_id

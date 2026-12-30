@@ -15,10 +15,23 @@ class RemoveIpAddressesFromEgressProxyIpPoolRequest(DaraModel):
         egress_proxy_ip_pool_id: str = None,
         zone_mappings: List[main_models.RemoveIpAddressesFromEgressProxyIpPoolRequestZoneMappings] = None,
     ):
+        # The client token that is used to ensure the idempotence of the request.
+        # 
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+        # 
+        # > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.
         self.client_token = client_token
+        # Specifies whether to only precheck the request. Valid values:
+        # 
+        # - true: prechecks the request without removing addresses from the IP address pool. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
+        # - false (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
+        # The ID of the egress proxy IP address pool from which you want to remove IP addresses.
+        # 
         # This parameter is required.
         self.egress_proxy_ip_pool_id = egress_proxy_ip_pool_id
+        # The zone mappings, which are used to specify the zones from which you want to remove IP addresses and the addresses to be removed.
+        # 
         # This parameter is required.
         self.zone_mappings = zone_mappings
 
@@ -74,8 +87,12 @@ class RemoveIpAddressesFromEgressProxyIpPoolRequestZoneMappings(DaraModel):
         ip_addresses: List[main_models.RemoveIpAddressesFromEgressProxyIpPoolRequestZoneMappingsIpAddresses] = None,
         zone_id: str = None,
     ):
+        # The list of IP addresses to be removed.
+        # 
         # This parameter is required.
         self.ip_addresses = ip_addresses
+        # The zone ID. The zone must already exist in the egress proxy IP address pool.
+        # 
         # This parameter is required.
         self.zone_id = zone_id
 
@@ -119,7 +136,9 @@ class RemoveIpAddressesFromEgressProxyIpPoolRequestZoneMappingsIpAddresses(DaraM
         eip_allocation_id: str = None,
         private_ipv_4address: str = None,
     ):
+        # The ID of the elastic IP address (EIP) to be removed. Specify this parameter only when the address type (AddressType) of the IP address pool is Internet.
         self.eip_allocation_id = eip_allocation_id
+        # The private IPv4 address to be removed. Specify this parameter only when the address type (AddressType) of the IP address pool is Intranet.
         self.private_ipv_4address = private_ipv_4address
 
     def validate(self):

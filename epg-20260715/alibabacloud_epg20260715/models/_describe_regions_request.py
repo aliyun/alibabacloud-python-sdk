@@ -10,9 +10,8 @@ class DescribeRegionsRequest(DaraModel):
         accept_language: str = None,
     ):
         # The supported languages. Valid values:
-        # 
         # - **zh-CN**: Chinese
-        # - **en-US** (default): English
+        # - **en-US**: English (default)
         # - **ja**: Japanese
         self.accept_language = accept_language
 

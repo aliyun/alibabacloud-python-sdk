@@ -11,19 +11,17 @@ class DeleteEgressProxyRuleGroupRequest(DaraModel):
         dry_run: bool = None,
         egress_proxy_rule_group_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # You can generate the value of this parameter on the client side. Make sure that the value is unique among different requests. The client token can contain only ASCII characters.
-        # 
-        # > **Note**: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
+        # > Note: If you do not specify this parameter, the system automatically uses the request ID of the API request as the client token. The request ID of each API request is unique.
         self.client_token = client_token
         # Specifies whether to perform only a dry run on the request. Valid values:
         # 
-        # - **true**: sends a check request and does not delete the rule group. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the check fails, the corresponding error is returned. If the check succeeds, the error code DryRunOperation is returned.
+        # - **true**: sends a check request, and the rule group is not deleted. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
         # 
-        # - **false** (default): sends a regular request. If the check succeeds, the HTTP 2xx status code is returned and the operation is performed.
+        # - **false** (default): sends a regular request. If the check succeeds, the system returns an HTTP 2xx status code and performs the operation.
         self.dry_run = dry_run
-        # The ID of the egress proxy rule group that you want to delete.
+        # The ID of the egress rule group that you want to delete.
         # 
         # This parameter is required.
         self.egress_proxy_rule_group_id = egress_proxy_rule_group_id

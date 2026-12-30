@@ -13,17 +13,17 @@ class DeleteEgressProxyConfigurationRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can generate the value of this parameter on the client side. The value must be unique across different requests. The client token can contain only ASCII characters.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
+        # > **Note**: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
         self.client_token = client_token
-        # Specifies whether to perform only a dry run on the request. Valid values:
+        # Specifies whether to perform a dry run on the request. Valid values:
         # 
-        # - **true**: sends a check request and does not delete the configuration. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, an error is returned. If the check succeeds, the DryRunOperation error code is returned.
+        # - **true**: The system sends a dry run request and does not delete the configuration. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the check, an error is returned. If the request passes the check, the DryRunOperation error code is returned.
         # 
-        # - **false** (default): sends a regular request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.
+        # - **false** (default): The system sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
-        # The ID of the egress proxy configuration.
+        # The ID of the egress configuration.
         # 
         # This parameter is required.
         self.egress_proxy_configuration_id = egress_proxy_configuration_id

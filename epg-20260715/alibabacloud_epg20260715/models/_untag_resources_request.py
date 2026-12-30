@@ -23,15 +23,15 @@ class UntagResourcesRequest(DaraModel):
         self.all = all
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can generate the client token on the client side. Make sure that the client token is unique across different requests. The client token can only contain ASCII characters.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.
         # 
-        # > Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
+        # > Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is unique.
         self.client_token = client_token
         # Specifies whether to perform a dry run. Valid values:
         # 
-        # - **true**: Performs a dry run. The system checks the request without removing the resource tags. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
+        # - **true**: Performs a dry run without removing resource tags. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
         # 
-        # - **false** (default): Performs a normal request. If the check succeeds, an HTTP 2xx status code is returned and the operation is directly executed.
+        # - **false** (default): Sends a normal request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
         # The list of resource IDs. You can specify up to 50 resource IDs in a single call.
         # 
@@ -39,10 +39,10 @@ class UntagResourcesRequest(DaraModel):
         self.resource_id = resource_id
         # The resource type. Valid values:
         # 
-        # - **EgressProxyGateway**: egress proxy gateway instance
-        # - **EgressProxyIpPool**: egress proxy IP address pool
-        # - **EgressProxyConfiguration**: egress proxy configuration
-        # - **EgressProxyRuleGroup**: egress proxy rule group
+        # - **EgressProxyGateway**: Egress proxy gateway instance.
+        # - **EgressProxyIpPool**: Egress proxy IP address pool.
+        # - **EgressProxyConfiguration**: Egress configuration.
+        # - **EgressProxyRuleGroup**: Egress rule group.
         # 
         # This parameter is required.
         self.resource_type = resource_type

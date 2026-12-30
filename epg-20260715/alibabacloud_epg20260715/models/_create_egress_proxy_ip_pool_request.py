@@ -22,19 +22,56 @@ class CreateEgressProxyIpPoolRequest(DaraModel):
         tag: List[main_models.CreateEgressProxyIpPoolRequestTag] = None,
         zone_mappings: List[main_models.CreateEgressProxyIpPoolRequestZoneMappings] = None,
     ):
+        # The address type of the egress proxy IP pool. The address type cannot be modified after creation. Valid values:
+        # 
+        # - **Intranet**: private network address. Only private network IPv4 addresses (PrivateIpv4Address) in a vSwitch are supported.
+        # 
+        # - **Internet**: public IP address. Only elastic IP addresses (EipAllocationId) are supported.
+        # 
         # This parameter is required.
         self.address_type = address_type
+        # The client token that is used to ensure the idempotence of the request.
+        # 
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter supports only ASCII characters.
+        # 
+        # > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.
         self.client_token = client_token
+        # The description of the egress proxy address pool. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
         self.description = description
+        # Specifies whether to perform only a dry run on the request. Valid values:
+        # 
+        # - **true**: performs a dry run and does not create the egress proxy IP pool. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+        # 
+        # - **false** (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
+        # The ID of the egress proxy gateway to which the egress proxy IP pool belongs.
+        # 
         # This parameter is required.
         self.egress_proxy_gateway_id = egress_proxy_gateway_id
+        # The name of the egress proxy address pool. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).
+        # 
         # This parameter is required.
         self.egress_proxy_ip_pool_name = egress_proxy_ip_pool_name
+        # The hash factor used for consistent hash scheduling. This parameter is required when the Scheduler parameter is set to ConsistentHash. Valid values:
+        # 
+        # - **SourceIP**: source IP address.
+        # 
+        # - **FiveTuple**: 5-tuple.
+        # 
+        # - **HttpHeader**: HTTP request header. If this value is used, you must also specify the corresponding HTTP request header name.
         self.hash_factor = hash_factor
+        # The name of the custom hash request header. This parameter is required when the HashFactor parameter is set to HttpHeader. The name must be 1 to 128 characters in length.
         self.hash_header_name = hash_header_name
+        # The scheduling algorithm for egress IP addresses, which specifies how an egress IP address is selected from the IP pool. Valid values:
+        # 
+        # - **Random** (default): random scheduling.
+        # 
+        # - **ConsistentHash**: consistent hashing. If this value is used, you must specify the HashFactor parameter.
         self.scheduler = scheduler
+        # The list of tags.
         self.tag = tag
+        # The mappings between zones and vSwitches, which are used to specify the zones, vSwitches, and IP addresses for the deployment of the egress proxy IP pool.
+        # 
         # This parameter is required.
         self.zone_mappings = zone_mappings
 
@@ -143,10 +180,22 @@ class CreateEgressProxyIpPoolRequestZoneMappings(DaraModel):
         v_switch_id: str = None,
         zone_id: str = None,
     ):
+        # The list of IP addresses. You can specify up to 100 IP addresses for each zone.
+        # 
+        # - If the AddressType parameter is set to Internet (public IP address), specify EipAllocationId.
+        # 
+        # - If the AddressType parameter is set to Intranet (private network address), specify PrivateIpv4Address.
         self.ip_addresses = ip_addresses
+        # The number of private IPv4 addresses to be automatically allocated. This parameter takes effect only when the AddressType parameter is set to Intranet. The system automatically allocates the specified number of private IPv4 addresses in the vSwitch corresponding to the zone.
+        # 
+        # > Note If you specify both PrivateIpv4Address in IpAddresses and IpCount, the number of specified PrivateIpv4Address values cannot exceed the value of IpCount.
         self.ip_count = ip_count
+        # The ID of the vSwitch corresponding to the zone. Private IPv4 addresses are allocated from the CIDR block of the vSwitch.
+        # 
         # This parameter is required.
         self.v_switch_id = v_switch_id
+        # The zone ID. You can call the DescribeZones operation to query the zone information corresponding to the zone ID.
+        # 
         # This parameter is required.
         self.zone_id = zone_id
 
@@ -202,7 +251,9 @@ class CreateEgressProxyIpPoolRequestZoneMappingsIpAddresses(DaraModel):
         eip_allocation_id: str = None,
         private_ipv_4address: str = None,
     ):
+        # The ID of the elastic IP address (EIP) instance. Specify this parameter only when the AddressType parameter is set to Internet.
         self.eip_allocation_id = eip_allocation_id
+        # The private network IPv4 address. The address must be an active address in the vSwitch CIDR block. Specify this parameter only when the AddressType parameter is set to Intranet.
         self.private_ipv_4address = private_ipv_4address
 
     def validate(self):
@@ -237,7 +288,9 @@ class CreateEgressProxyIpPoolRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
+        # The tag value. The value can be up to 256 characters in length, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

@@ -19,13 +19,24 @@ class ListEgressProxyIpPoolsRequest(DaraModel):
         status: str = None,
         tag: List[main_models.ListEgressProxyIpPoolsRequestTag] = None,
     ):
+        # Filters by egress proxy gateway ID.
         self.egress_proxy_gateway_ids = egress_proxy_gateway_ids
+        # Filters by egress proxy IP pool ID.
         self.egress_proxy_ip_pool_ids = egress_proxy_ip_pool_ids
+        # Filters by egress proxy IP pool name.
         self.egress_proxy_ip_pool_names = egress_proxy_ip_pool_names
+        # The maximum number of entries to return per page during paging. Valid values: 1 to 1000. Default value: 20.
         self.max_results = max_results
+        # The token for the next query. Valid values:
+        # 
+        # - For the first query or when no next query is required, leave this parameter empty.
+        # - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
         self.next_token = next_token
+        # The number of entries to skip during paging. Default value: 0.
         self.skip = skip
+        # Filters by the status of the egress proxy IP pool.
         self.status = status
+        # Filters by tag.
         self.tag = tag
 
     def validate(self):
@@ -104,7 +115,9 @@ class ListEgressProxyIpPoolsRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.key = key
+        # The tag value. The value can be up to 256 characters in length, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

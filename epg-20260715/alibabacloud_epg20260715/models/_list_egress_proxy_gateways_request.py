@@ -21,15 +21,36 @@ class ListEgressProxyGatewaysRequest(DaraModel):
         tag: List[main_models.ListEgressProxyGatewaysRequestTag] = None,
         vpc_ids: List[str] = None,
     ):
+        # The IDs of the egress proxy configurations.
         self.egress_proxy_configuration_ids = egress_proxy_configuration_ids
+        # The IDs of the egress proxy gateway instances.
         self.egress_proxy_gateway_ids = egress_proxy_gateway_ids
+        # The names of the egress proxy gateway instances.
         self.egress_proxy_gateway_names = egress_proxy_gateway_names
+        # The maximum number of entries to return per page during paging for a paged query. Valid values: 1 to 1000. Default value: 20.
         self.max_results = max_results
+        # The token used to retrieve the next page of results. Valid values:
+        # 
+        # - Leave this parameter empty for the first query or when no subsequent query is required.
+        # - If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.
         self.next_token = next_token
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
+        # The number of entries to skip during paging for a paged query. The value must be greater than or equal to 0. Default value: 0.
         self.skip = skip
+        # Filters the results by the instance status. Valid values:
+        # 
+        # - **Provisioning**: The instance is being created.
+        # 
+        # - **Active**: The instance is running.
+        # 
+        # - **Configuring**: The instance is being reconfigured.
+        # 
+        # - **Inactive**: The instance is stopped.
         self.status = status
+        # The list of tags used to filter the results.
         self.tag = tag
+        # The IDs of the virtual private clouds (VPCs) to which the instances belong.
         self.vpc_ids = vpc_ids
 
     def validate(self):
@@ -120,7 +141,9 @@ class ListEgressProxyGatewaysRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
+        # The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

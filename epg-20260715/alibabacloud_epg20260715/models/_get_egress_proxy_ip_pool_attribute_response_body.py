@@ -24,18 +24,51 @@ class GetEgressProxyIpPoolAttributeResponseBody(DaraModel):
         tags: List[main_models.GetEgressProxyIpPoolAttributeResponseBodyTags] = None,
         zone_mappings: List[main_models.GetEgressProxyIpPoolAttributeResponseBodyZoneMappings] = None,
     ):
+        # The address type of the egress proxy IP pool. Valid values:
+        # 
+        # - **Intranet**: private IP address. Only private IPv4 addresses (PrivateIpv4Address) within a vSwitch can be added.
+        # 
+        # - **Internet**: public IP address. Only elastic IP addresses (EipAllocationId) can be added.
         self.address_type = address_type
+        # The time when the egress proxy IP pool was created. The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
         self.create_time = create_time
+        # The description of the egress proxy IP pool. The description must be 2 to 256 characters in length and can contain Chinese characters and letters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
         self.description = description
+        # The ID of the egress proxy gateway to which the egress proxy IP pool belongs.
         self.egress_proxy_gateway_id = egress_proxy_gateway_id
+        # The ID of the egress proxy IP pool.
         self.egress_proxy_ip_pool_id = egress_proxy_ip_pool_id
+        # The name of the egress proxy IP pool. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
         self.egress_proxy_ip_pool_name = egress_proxy_ip_pool_name
+        # The hash factor used for consistent hashing scheduling. This parameter is returned only when the Scheduler parameter is set to ConsistentHash. Valid values:
+        # 
+        # - **SourceIP**: source IP address.
+        # 
+        # - **FiveTuple**: 5-tuple.
+        # 
+        # - **HttpHeader**: HTTP request header.
         self.hash_factor = hash_factor
+        # The name of the custom hash request header. This parameter is returned only when the HashFactor parameter is set to HttpHeader.
         self.hash_header_name = hash_header_name
+        # The request ID.
         self.request_id = request_id
+        # The scheduling algorithm for egress IP addresses, which determines how an egress IP address is selected from the IP pool. Valid values:
+        # 
+        # - **Random**: random scheduling.
+        # 
+        # - **ConsistentHash**: consistent hashing. If this value is used, the hash factor HashFactor is also returned.
         self.scheduler = scheduler
+        # The status of the egress proxy IP pool. Valid values:
+        # 
+        # - **Provisioning**: The pool is being created.
+        # 
+        # - **Available**: The pool is available.
+        # 
+        # - **Configuring**: The pool is being reconfigured.
         self.status = status
+        # The list of tags.
         self.tags = tags
+        # The list of zone and vSwitch mappings for the egress proxy IP pool, including the IP addresses in each zone.
         self.zone_mappings = zone_mappings
 
     def validate(self):
@@ -154,8 +187,11 @@ class GetEgressProxyIpPoolAttributeResponseBodyZoneMappings(DaraModel):
         v_switch_id: str = None,
         zone_id: str = None,
     ):
+        # The list of IP addresses in the zone.
         self.ip_addresses = ip_addresses
+        # The ID of the vSwitch that corresponds to the zone. Private IPv4 addresses are allocated from the CIDR block of this vSwitch.
         self.v_switch_id = v_switch_id
+        # The zone ID. You can call the DescribeZones operation to query information about zones in a region.
         self.zone_id = zone_id
 
     def validate(self):
@@ -205,8 +241,11 @@ class GetEgressProxyIpPoolAttributeResponseBodyZoneMappingsIpAddresses(DaraModel
         private_ipv_4address: str = None,
         public_ipv_4address: str = None,
     ):
+        # The ID of the elastic IP address (EIP) instance. This parameter is returned when the AddressType parameter is set to Internet.
         self.eip_allocation_id = eip_allocation_id
+        # The private IPv4 address. When the AddressType parameter is set to Intranet, this is a private IPv4 address within the vSwitch CIDR block.
         self.private_ipv_4address = private_ipv_4address
+        # The public IPv4 address. When the AddressType parameter is set to Internet, this is the public IPv4 address that corresponds to the elastic IP address (EIP).
         self.public_ipv_4address = public_ipv_4address
 
     def validate(self):
@@ -247,7 +286,9 @@ class GetEgressProxyIpPoolAttributeResponseBodyTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key. The key can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
+        # The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):
