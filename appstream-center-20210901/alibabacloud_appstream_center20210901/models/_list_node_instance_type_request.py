@@ -28,19 +28,19 @@ class ListNodeInstanceTypeRequest(DaraModel):
         product_type: str = None,
         sort_type: str = None,
     ):
-        # The region ID of the resource. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
+        # The ID of the region to which the resource belongs. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
         self.biz_region_id = biz_region_id
-        # This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
+        # The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
         self.biz_type = biz_type
-        # The billing method. When pay-as-you-go purchases are disabled for WUYING Model Server, purchase queries are filtered by PrePaid by default. If you specify PostPaid, an empty list is returned.
+        # The billing method.
         self.charge_type = charge_type
         # The number of CPU cores.
         self.cpu = cpu
         # The number of GPUs.
         self.gpu = gpu
-        # The GPU memory size. This value is applicable to GPU-accelerated cloud computers. Unit: MB.
+        # The GPU memory size. This value is meaningful for GPU-accelerated cloud desktops. Unit: MB.
         self.gpu_memory = gpu_memory
-        # The GPU model for exact match. This parameter takes effect only when you configure WUYING Model Server by model.
+        # The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a WUYING Model Server by model.
         self.gpu_spec = gpu_spec
         # The current specification of the instance to be modified.
         self.instance_type_for_modify = instance_type_for_modify
@@ -48,7 +48,7 @@ class ListNodeInstanceTypeRequest(DaraModel):
         self.language = language
         # The memory size. Unit: MB.
         self.memory = memory
-        # The model ID. Specify this parameter when you configure WUYING Model Server by model.
+        # The model ID. This parameter is required when you configure a WUYING Model Server by model.
         self.model_id = model_id
         # The resource specification type to query. If you do not specify this parameter, all specification types are returned.
         self.node_instance_type = node_instance_type
@@ -60,11 +60,11 @@ class ListNodeInstanceTypeRequest(DaraModel):
         self.order_type = order_type
         # The supported operating system type.
         self.os_type = os_type
-        # The page number of the returned results.
+        # The page number of the query result to return.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 100.
+        # The number of entries to return on each page. Valid values: 1 to 100.
         # 
         # This parameter is required.
         self.page_size = page_size

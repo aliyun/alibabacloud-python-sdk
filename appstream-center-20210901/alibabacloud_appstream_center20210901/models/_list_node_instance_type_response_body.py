@@ -18,7 +18,7 @@ class ListNodeInstanceTypeResponseBody(DaraModel):
     ):
         # The list of resource specifications.
         self.node_instance_type_models = node_instance_type_models
-        # The current page number of the query results.
+        # The page number of the current query results.
         self.page_number = page_number
         # The number of query results per page.
         self.page_size = page_size
@@ -84,6 +84,7 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
         self,
         cpu: str = None,
         ecs_gpu_memory: int = None,
+        fixed_system_disk_size: int = None,
         gpu: str = None,
         gpu_memory: int = None,
         gpu_spec: str = None,
@@ -97,32 +98,34 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
     ):
         # The number of vCPUs.
         self.cpu = cpu
-        # The GPU memory capacity of a single physical card, in MB. This parameter is empty if not configured.
+        # The GPU memory capacity of a single full card, in MB. This parameter is empty when not configured.
         self.ecs_gpu_memory = ecs_gpu_memory
+        # The fixed system cloud disk size of the instance type, in GiB. This parameter is not returned if the size is not limited.
+        self.fixed_system_disk_size = fixed_system_disk_size
         # The number of GPUs.
         self.gpu = gpu
         # The size of the GPU memory, in MB.
         self.gpu_memory = gpu_memory
-        # The GPU model for specifications with optional models.
+        # The GPU model for the optional model specification.
         self.gpu_spec = gpu_spec
-        # The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource simultaneously. If too many sessions are connected simultaneously, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
+        # The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the user experience of the application may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
         # 
-        # - appstreaming.general.2c4g: 1.
-        # - appstreaming.general.4c8g: 1 to 2.
-        # - appstreaming.general.8c16g: 1 to 4.
-        # - appstreaming.vgpu.8c16g.4g: 1 to 4.
-        # - appstreaming.vgpu.8c31g.16g: 1 to 4.
-        # - appstreaming.vgpu.14c93g.12g: 1 to 7.
-        # - appstreaming.vgpu.4c10g.2gt4: 1 to 2.
-        # - appstreaming.vgpu.4c16g.2ga10: 1 to 2.
-        # - appstreaming.vgpu.8c16g.4g: 1 to 4.
-        # - appstreaming.vgpu.8c31g.16g: 1 to 4.
-        # - appstreaming.vgpu.8c16g.4gt4: 1 to 4.
-        # - appstreaming.vgpu.8c32g.4ga10: 1 to 4.
-        # - appstreaming.vgpu.12c46g.11g28: 1 to 6.
-        # - appstreaming.vgpu.14c93g.12g: 1 to 7.
-        # - appstreaming.vgpu.16c32g.8g: 1 to 8.
-        # - appstreaming.vgpu.16c62g.8ga10: 1 to 8.
+        # - appstreaming.general.2c4g: 1
+        # - appstreaming.general.4c8g: 1 to 2
+        # - appstreaming.general.8c16g: 1 to 4
+        # - appstreaming.vgpu.8c16g.4g: 1 to 4
+        # - appstreaming.vgpu.8c31g.16g: 1 to 4
+        # - appstreaming.vgpu.14c93g.12g: 1 to 7
+        # - appstreaming.vgpu.4c10g.2gt4: 1 to 2
+        # - appstreaming.vgpu.4c16g.2ga10: 1 to 2
+        # - appstreaming.vgpu.8c16g.4g: 1 to 4
+        # - appstreaming.vgpu.8c31g.16g: 1 to 4
+        # - appstreaming.vgpu.8c16g.4gt4: 1 to 4
+        # - appstreaming.vgpu.8c32g.4ga10: 1 to 4
+        # - appstreaming.vgpu.12c46g.11g28: 1 to 6
+        # - appstreaming.vgpu.14c93g.12g: 1 to 7
+        # - appstreaming.vgpu.16c32g.8g: 1 to 8
+        # - appstreaming.vgpu.16c62g.8ga10: 1 to 8
         self.max_capacity = max_capacity
         # The memory size. Unit: MB.
         self.memory = memory
@@ -134,7 +137,7 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
         self.node_type_name = node_type_name
         # The request ID.
         self.request_id = request_id
-        # The deployment parameters of the selected model for the current specification. This parameter is returned when a model is selected.
+        # The deployment parameters of the selected model under the current specification. This parameter is returned when a model is selected.
         self.wuying_server_model_meta_info = wuying_server_model_meta_info
 
     def validate(self):
@@ -151,6 +154,9 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
 
         if self.ecs_gpu_memory is not None:
             result['EcsGpuMemory'] = self.ecs_gpu_memory
+
+        if self.fixed_system_disk_size is not None:
+            result['FixedSystemDiskSize'] = self.fixed_system_disk_size
 
         if self.gpu is not None:
             result['Gpu'] = self.gpu
@@ -191,6 +197,9 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
 
         if m.get('EcsGpuMemory') is not None:
             self.ecs_gpu_memory = m.get('EcsGpuMemory')
+
+        if m.get('FixedSystemDiskSize') is not None:
+            self.fixed_system_disk_size = m.get('FixedSystemDiskSize')
 
         if m.get('Gpu') is not None:
             self.gpu = m.get('Gpu')
@@ -249,31 +258,31 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMet
         run_config_defaults: Dict[str, Any] = None,
         run_config_options: Dict[str, List[Any]] = None,
     ):
-        # The default inference engine for the model under the current specification. This parameter is empty if not configured.
+        # The default inference engine of the model under the current specification. This parameter is empty when not configured.
         self.default_inference_engine = default_inference_engine
-        # The model description returned in the requested language. If the corresponding text is missing, it falls back to zh-CN.
+        # The model description returned in the requested language. This parameter falls back to zh-CN when the corresponding text is missing.
         self.description = description
-        # The model display properties for the current specification, such as the output resolution and the reference time consumed for video generation.
+        # The model display properties for the current specification, such as the output resolution and the reference duration for video generation.
         self.display_properties = display_properties
-        # The reference first token latency, in seconds. This parameter is empty if not evaluated.
+        # The reference first token latency, in seconds. This parameter is empty when not evaluated.
         self.first_token_latency_seconds = first_token_latency_seconds
-        # The ID of the central image used by the model for the current specification.
+        # The ID of the central image used by the model under the current specification.
         self.image_id = image_id
         # The list of input modalities.
         self.input_modalities = input_modalities
-        # The reference input processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
+        # The reference input processing speed of the entire machine, in tokens/s. This parameter is empty when not configured.
         self.machine_input_tokens_per_second = machine_input_tokens_per_second
-        # The reference output processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
+        # The reference output processing speed of the entire machine, in tokens/s. This parameter is empty when not configured.
         self.machine_output_tokens_per_second = machine_output_tokens_per_second
-        # The default maximum context, in tokens.
+        # The default maximum context length, in tokens.
         self.max_model_len = max_model_len
-        # The upper limit of the configurable maximum contextual length, in tokens. The boundary value is included.
+        # The upper limit of the configurable maximum contextual length, in tokens, including the border.
         self.max_model_len_max = max_model_len_max
-        # The lower limit of the configurable maximum contextual length, in tokens. The boundary value is included.
+        # The lower limit of the configurable maximum contextual length, in tokens, including the border.
         self.max_model_len_min = max_model_len_min
-        # The upper limit of the configurable maximum concurrency. The boundary value is included.
+        # The upper limit of the configurable maximum concurrency, inclusive.
         self.max_num_seqs_max = max_num_seqs_max
-        # The lower limit of the configurable maximum concurrency. The boundary value is included.
+        # The lower limit of the configurable maximum concurrency, inclusive.
         self.max_num_seqs_min = max_num_seqs_min
         # The model ID.
         self.model_id = model_id
@@ -281,7 +290,7 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMet
         self.model_name = model_name
         # The list of output modalities.
         self.output_modalities = output_modalities
-        # Specifies whether the current specification is recommended for the model. The default value is false if not configured.
+        # Specifies whether the model is recommended to use the current specification. The default value is false when not configured.
         self.recommended = recommended
         # The recommended maximum concurrency.
         self.recommended_max_num_seqs = recommended_max_num_seqs
