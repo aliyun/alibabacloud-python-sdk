@@ -20,19 +20,19 @@ class ListGatewaysRequest(DaraModel):
         tag: List[main_models.ListGatewaysRequestTag] = None,
         vpc_id: str = None,
     ):
-        # The gateway ID for exact match queries.
+        # The gateway ID for exact match.
         self.gateway_id = gateway_id
         # The gateway type.
         self.gateway_type = gateway_type
-        # The keyword for case-insensitive full match searches.
+        # The keyword for full match search. The search is case-insensitive.
         self.keyword = keyword
-        # The gateway name for exact match queries.
+        # The gateway name for exact match.
         self.name = name
         # The page number.
         self.page_number = page_number
         # The page size.
         self.page_size = page_size
-        # The ID of the resource group.
+        # The resource group.
         self.resource_group_id = resource_group_id
         # The list of tags.
         self.tag = tag

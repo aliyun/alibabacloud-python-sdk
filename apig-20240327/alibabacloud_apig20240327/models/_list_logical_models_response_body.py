@@ -74,11 +74,11 @@ class ListLogicalModelsResponseBodyData(DaraModel):
     ):
         # The list of logical models.
         self.items = items
-        # The maximum number of entries returned for the current request.
+        # The maximum number of entries returned in this request.
         self.max_results = max_results
-        # The cursor token for querying the next page. This parameter is not returned if no more data is available.
+        # The cursor token for querying the next page. This field is not returned when no more data is available.
         self.next_token = next_token
-        # The total number of entries.
+        # The total number of items.
         self.total_count = total_count
 
     def validate(self):
@@ -131,7 +131,9 @@ class ListLogicalModelsResponseBodyDataItems(DaraModel):
     def __init__(
         self,
         available_paths: List[main_models.ListLogicalModelsResponseBodyDataItemsAvailablePaths] = None,
+        billing_mode: str = None,
         call_strategy: str = None,
+        credit: main_models.ListLogicalModelsResponseBodyDataItemsCredit = None,
         deployment: main_models.ListLogicalModelsResponseBodyDataItemsDeployment = None,
         fallback_targets: List[main_models.ListLogicalModelsResponseBodyDataItemsFallbackTargets] = None,
         features: Dict[str, Any] = None,
@@ -149,35 +151,39 @@ class ListLogicalModelsResponseBodyDataItems(DaraModel):
     ):
         # The list of call paths commonly supported by all primary targets.
         self.available_paths = available_paths
-        # The call strategy. This parameter is returned only for the Auto policy. Valid values: balanced, cheap, fast, and quality. This parameter can be omitted. If omitted, the default strategy is balanced. This parameter is not returned for the Mapping and Weighted policies.
+        # The billing basis for FinOps credits. Logical applies unified pricing based on the entry. Actual applies pricing based on the actual executed model. The default value for creation is Actual. If omitted during an update, the original configuration is retained.
+        self.billing_mode = billing_mode
+        # The call strategy returned only for Auto. Valid values: balanced, cheap, fast, and quality. This field can be omitted. If omitted, the default strategy is balanced. This field is not returned for Mapping or Weighted.
         self.call_strategy = call_strategy
-        # The configuration delivery record. A successful API response only indicates that the request is accepted and does not mean that the configuration has taken effect.
+        # The credit configuration, which is provided only for Logical. It specifies the credits per million tokens for input, output, and cache hits. All three fields are required and can be zero.
+        self.credit = credit
+        # The configuration delivery record. A successful API response only indicates that the request is accepted, not that the configuration has taken effect.
         self.deployment = deployment
-        # The ordered fallback targets. A maximum of 5 fallback targets are supported. The targets are deduplicated by the actual card ID. This parameter can be an empty array.
+        # The ordered fallback targets. A maximum of 5 targets are supported. They are deduplicated by the actual card ID and can be an empty array.
         self.fallback_targets = fallback_targets
         # The intersection of the Boolean capabilities of all primary targets.
         self.features = features
         # The ID of the gateway instance to which the logical model belongs.
         self.gateway_id = gateway_id
-        # The logical model ID. The ID starts with vm-.
+        # The logical model ID, which starts with vm-.
         self.logical_model_id = logical_model_id
-        # The aggregated information about the capabilities of the primary targets.
+        # The aggregated information of the primary target capabilities.
         self.meta = meta
-        # The client logical call name. The name must be encoded in UTF-8, up to 256 bytes in length, and cannot contain spaces or slashes, or start with auto.
+        # The client logical call name. It supports up to 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with auto.
         self.name = name
-        # Specifies whether activation is required. This parameter is returned only for the Auto policy. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. This parameter is omitted if the read operation fails or the status is unknown. This parameter is omitted for the Mapping and Weighted policies.
+        # Returned only for Auto. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. This field is omitted if the read operation fails or the status is unknown. This field is also omitted for Mapping or Weighted.
         self.requires_activation = requires_activation
-        # The response model type. If the value is Actual, the public name of the actual model is returned. If the value is Logical, the entry name of the logical model is returned.
+        # The response model type. Actual returns the public name of the actual model. Logical returns the entry name of the logical model.
         self.response_model = response_model
-        # The object version number. The initial value is 1 upon creation and increments with each successful update.
+        # The object version number. It is set to 1 upon creation and increments with each successful update.
         self.revision = revision
-        # The routing policy. Valid values: Mapping, Weighted, and Auto. If the value is Auto, the targets parameter must be an empty array and the slots parameter is required.
+        # The routing policy. Valid values: Mapping, Weighted, or Auto. If Auto is specified, targets must be an empty array and slots is required.
         self.routing_policy = routing_policy
-        # The slots. This parameter is returned only for the Auto policy. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This parameter is omitted for the Mapping and Weighted policies.
+        # The slots. This field is returned only for Auto. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This field is omitted for Mapping and Weighted.
         self.slots = slots
-        # The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this must be an empty array.
+        # The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, it must be an empty array.
         self.targets = targets
-        # The last modification time. The time is in the ISO 8601 (RFC 3339) format and in the UTC time zone, such as 2026-05-15T10:00:00Z.
+        # The last modification time in ISO 8601 (RFC 3339) format in the UTC time zone, such as 2026-05-15T10:00:00Z.
         self.update_time = update_time
 
     def validate(self):
@@ -185,6 +191,8 @@ class ListLogicalModelsResponseBodyDataItems(DaraModel):
             for v1 in self.available_paths:
                  if v1:
                     v1.validate()
+        if self.credit:
+            self.credit.validate()
         if self.deployment:
             self.deployment.validate()
         if self.fallback_targets:
@@ -210,8 +218,14 @@ class ListLogicalModelsResponseBodyDataItems(DaraModel):
             for k1 in self.available_paths:
                 result['availablePaths'].append(k1.to_map() if k1 else None)
 
+        if self.billing_mode is not None:
+            result['billingMode'] = self.billing_mode
+
         if self.call_strategy is not None:
             result['callStrategy'] = self.call_strategy
+
+        if self.credit is not None:
+            result['credit'] = self.credit.to_map()
 
         if self.deployment is not None:
             result['deployment'] = self.deployment.to_map()
@@ -269,8 +283,15 @@ class ListLogicalModelsResponseBodyDataItems(DaraModel):
                 temp_model = main_models.ListLogicalModelsResponseBodyDataItemsAvailablePaths()
                 self.available_paths.append(temp_model.from_map(k1))
 
+        if m.get('billingMode') is not None:
+            self.billing_mode = m.get('billingMode')
+
         if m.get('callStrategy') is not None:
             self.call_strategy = m.get('callStrategy')
+
+        if m.get('credit') is not None:
+            temp_model = main_models.ListLogicalModelsResponseBodyDataItemsCredit()
+            self.credit = temp_model.from_map(m.get('credit'))
 
         if m.get('deployment') is not None:
             temp_model = main_models.ListLogicalModelsResponseBodyDataItemsDeployment()
@@ -331,11 +352,11 @@ class ListLogicalModelsResponseBodyDataItemsTargets(DaraModel):
         model_card_id: str = None,
         weight: int = None,
     ):
-        # The ID of the actual source model card within the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.
+        # The ID of the actual source model card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
         # 
         # This parameter is required.
         self.model_card_id = model_card_id
-        # The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.
+        # The weight. It must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.
         # 
         # This parameter is required.
         self.weight = weight
@@ -449,7 +470,7 @@ class ListLogicalModelsResponseBodyDataItemsSlotsStandard(DaraModel):
         self,
         model_card_id: str = None,
     ):
-        # The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+        # The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
         # 
         # This parameter is required.
         self.model_card_id = model_card_id
@@ -479,7 +500,7 @@ class ListLogicalModelsResponseBodyDataItemsSlotsSimple(DaraModel):
         self,
         model_card_id: str = None,
     ):
-        # The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+        # The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
         # 
         # This parameter is required.
         self.model_card_id = model_card_id
@@ -509,7 +530,7 @@ class ListLogicalModelsResponseBodyDataItemsSlotsComplex(DaraModel):
         self,
         model_card_id: str = None,
     ):
-        # The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+        # The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
         # 
         # This parameter is required.
         self.model_card_id = model_card_id
@@ -543,11 +564,11 @@ class ListLogicalModelsResponseBodyDataItemsMeta(DaraModel):
         supported_input_modalities: List[str] = None,
         supported_output_modalities: List[str] = None,
     ):
-        # The minimum input token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+        # The minimum input token limit when all primary targets declare it. This field is not returned if any target is unknown.
         self.max_input_tokens = max_input_tokens
-        # The minimum output token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+        # The minimum output token limit when all primary targets declare it. This field is not returned if any target is unknown.
         self.max_output_tokens = max_output_tokens
-        # The minimum total token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+        # The minimum total token limit when all primary targets declare it. This field is not returned if any target is unknown.
         self.max_tokens = max_tokens
         # The input modalities commonly supported by all primary targets.
         self.supported_input_modalities = supported_input_modalities
@@ -637,9 +658,9 @@ class ListLogicalModelsResponseBodyDataItemsDeployment(DaraModel):
     ):
         # The ID of the current configuration delivery operation.
         self.operation_id = operation_id
-        # The object configuration version.
+        # The configuration version of the object.
         self.revision = revision
-        # The configuration delivery status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This status is independent of the API release status.
+        # The configuration deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This status is unrelated to the API release status.
         self.status = status
 
     def validate(self):
@@ -674,6 +695,61 @@ class ListLogicalModelsResponseBodyDataItemsDeployment(DaraModel):
 
         return self
 
+class ListLogicalModelsResponseBodyDataItemsCredit(DaraModel):
+    def __init__(
+        self,
+        cache_cost: float = None,
+        input_cost: float = None,
+        output_cost: float = None,
+        type: str = None,
+    ):
+        # The unit price per million cache hit tokens, in credits. The value cannot be less than 0.
+        self.cache_cost = cache_cost
+        # The unit price per million input tokens, in credits. Cache hits are billed based on cacheCost. The value cannot be less than 0.
+        self.input_cost = input_cost
+        # The unit price per million output tokens, in credits. The value cannot be less than 0.
+        self.output_cost = output_cost
+        # The pricing type. Valid value: fixed, which indicates that credits are deducted based on a fixed unit price.
+        self.type = type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.cache_cost is not None:
+            result['cacheCost'] = self.cache_cost
+
+        if self.input_cost is not None:
+            result['inputCost'] = self.input_cost
+
+        if self.output_cost is not None:
+            result['outputCost'] = self.output_cost
+
+        if self.type is not None:
+            result['type'] = self.type
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('cacheCost') is not None:
+            self.cache_cost = m.get('cacheCost')
+
+        if m.get('inputCost') is not None:
+            self.input_cost = m.get('inputCost')
+
+        if m.get('outputCost') is not None:
+            self.output_cost = m.get('outputCost')
+
+        if m.get('type') is not None:
+            self.type = m.get('type')
+
+        return self
+
 class ListLogicalModelsResponseBodyDataItemsAvailablePaths(DaraModel):
     def __init__(
         self,
@@ -681,7 +757,7 @@ class ListLogicalModelsResponseBodyDataItemsAvailablePaths(DaraModel):
         path: str = None,
         type: str = None,
     ):
-        # The conversion target path. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.
+        # The target path for conversion. This field is set to /v1/chat/completions only when the new Messages conversion is used.
         self.convert_to = convert_to
         # The call path.
         self.path = path

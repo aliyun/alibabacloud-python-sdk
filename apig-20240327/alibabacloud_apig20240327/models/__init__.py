@@ -1023,6 +1023,7 @@ from ._hi_market_oidc_config import HiMarketOidcConfigIdentityMapping
 from ._hi_market_portal_deploy_config import HiMarketPortalDeployConfigSaeConfig
 from ._hi_market_product_ref_config import HiMarketProductRefConfigApigRefConfig
 from ._http_api_api_info import HttpApiApiInfoEnvironmentsGatewayInfo
+from ._http_api_api_info import HttpApiApiInfoEnvironmentsPublishedDomains
 from ._http_api_api_info import HttpApiApiInfoEnvironmentsServiceConfigs
 from ._http_api_api_info import HttpApiApiInfoEnvironmentsSubDomains
 from ._http_api_api_info import HttpApiApiInfoEnvironments
@@ -1052,6 +1053,7 @@ from ._http_dubbo_transcoder import HttpDubboTranscoderMethodMapList
 from ._http_route import HttpRouteDfpConfig
 from ._http_route import HttpRouteDomainInfos
 from ._http_route import HttpRouteEnvironmentInfoGatewayInfo
+from ._http_route import HttpRouteEnvironmentInfoPublishedDomains
 from ._http_route import HttpRouteEnvironmentInfoSubDomains
 from ._http_route import HttpRouteEnvironmentInfo
 from ._http_route import HttpRouteMcpServerInfoMcpRouteConfig
@@ -1171,6 +1173,7 @@ from ._create_http_api_route_request import CreateHttpApiRouteRequestBackendConf
 from ._create_http_api_route_request import CreateHttpApiRouteRequestDfpConfig
 from ._create_http_api_route_request import CreateHttpApiRouteRequestMcpRouteConfig
 from ._create_http_api_route_response_body import CreateHttpApiRouteResponseBodyData
+from ._create_logical_model_request import CreateLogicalModelRequestCredit
 from ._create_logical_model_request import CreateLogicalModelRequestFallbackTargets
 from ._create_logical_model_request import CreateLogicalModelRequestSlotsComplex
 from ._create_logical_model_request import CreateLogicalModelRequestSlotsSimple
@@ -1178,6 +1181,7 @@ from ._create_logical_model_request import CreateLogicalModelRequestSlotsStandar
 from ._create_logical_model_request import CreateLogicalModelRequestSlots
 from ._create_logical_model_request import CreateLogicalModelRequestTargets
 from ._create_logical_model_response_body import CreateLogicalModelResponseBodyDataAvailablePaths
+from ._create_logical_model_response_body import CreateLogicalModelResponseBodyDataCredit
 from ._create_logical_model_response_body import CreateLogicalModelResponseBodyDataDeployment
 from ._create_logical_model_response_body import CreateLogicalModelResponseBodyDataFallbackTargets
 from ._create_logical_model_response_body import CreateLogicalModelResponseBodyDataMeta
@@ -1354,6 +1358,7 @@ from ._get_gateway_websocket_usage_response_body import GetGatewayWebsocketUsage
 from ._get_hi_market_consumer_response_body import GetHiMarketConsumerResponseBodyData
 from ._get_hi_market_consumer_credential_response_body import GetHiMarketConsumerCredentialResponseBodyData
 from ._get_logical_model_response_body import GetLogicalModelResponseBodyDataAvailablePaths
+from ._get_logical_model_response_body import GetLogicalModelResponseBodyDataCredit
 from ._get_logical_model_response_body import GetLogicalModelResponseBodyDataDeployment
 from ._get_logical_model_response_body import GetLogicalModelResponseBodyDataFallbackTargets
 from ._get_logical_model_response_body import GetLogicalModelResponseBodyDataMeta
@@ -1534,6 +1539,7 @@ from ._list_installable_gateways_response_body import ListInstallableGatewaysRes
 from ._list_k8s_cluster_sources_response_body import ListK8sClusterSourcesResponseBodyDataItems
 from ._list_k8s_cluster_sources_response_body import ListK8sClusterSourcesResponseBodyData
 from ._list_logical_models_response_body import ListLogicalModelsResponseBodyDataItemsAvailablePaths
+from ._list_logical_models_response_body import ListLogicalModelsResponseBodyDataItemsCredit
 from ._list_logical_models_response_body import ListLogicalModelsResponseBodyDataItemsDeployment
 from ._list_logical_models_response_body import ListLogicalModelsResponseBodyDataItemsFallbackTargets
 from ._list_logical_models_response_body import ListLogicalModelsResponseBodyDataItemsMeta
@@ -1622,6 +1628,7 @@ from ._preview_ai_model_source_model_endpoints_response_body import PreviewAiMod
 from ._preview_ai_model_source_model_endpoints_response_body import PreviewAiModelSourceModelEndpointsResponseBodyDataItemsRemoved
 from ._preview_ai_model_source_model_endpoints_response_body import PreviewAiModelSourceModelEndpointsResponseBodyDataItems
 from ._preview_ai_model_source_model_endpoints_response_body import PreviewAiModelSourceModelEndpointsResponseBodyData
+from ._preview_logical_model_update_request import PreviewLogicalModelUpdateRequestCredit
 from ._preview_logical_model_update_request import PreviewLogicalModelUpdateRequestFallbackTargets
 from ._preview_logical_model_update_request import PreviewLogicalModelUpdateRequestSlotsComplex
 from ._preview_logical_model_update_request import PreviewLogicalModelUpdateRequestSlotsSimple
@@ -1693,6 +1700,7 @@ from ._update_http_api_route_request import UpdateHttpApiRouteRequestBackendConf
 from ._update_http_api_route_request import UpdateHttpApiRouteRequestBackendConfig
 from ._update_http_api_route_request import UpdateHttpApiRouteRequestDfpConfig
 from ._update_http_api_route_request import UpdateHttpApiRouteRequestMcpRouteConfig
+from ._update_logical_model_request import UpdateLogicalModelRequestCredit
 from ._update_logical_model_request import UpdateLogicalModelRequestFallbackTargets
 from ._update_logical_model_request import UpdateLogicalModelRequestSlotsComplex
 from ._update_logical_model_request import UpdateLogicalModelRequestSlotsSimple
@@ -1700,6 +1708,7 @@ from ._update_logical_model_request import UpdateLogicalModelRequestSlotsStandar
 from ._update_logical_model_request import UpdateLogicalModelRequestSlots
 from ._update_logical_model_request import UpdateLogicalModelRequestTargets
 from ._update_logical_model_response_body import UpdateLogicalModelResponseBodyDataAvailablePaths
+from ._update_logical_model_response_body import UpdateLogicalModelResponseBodyDataCredit
 from ._update_logical_model_response_body import UpdateLogicalModelResponseBodyDataDeployment
 from ._update_logical_model_response_body import UpdateLogicalModelResponseBodyDataFallbackTargets
 from ._update_logical_model_response_body import UpdateLogicalModelResponseBodyDataMeta
@@ -2766,6 +2775,7 @@ __all__ = [
     HiMarketPortalDeployConfigSaeConfig,
     HiMarketProductRefConfigApigRefConfig,
     HttpApiApiInfoEnvironmentsGatewayInfo,
+    HttpApiApiInfoEnvironmentsPublishedDomains,
     HttpApiApiInfoEnvironmentsServiceConfigs,
     HttpApiApiInfoEnvironmentsSubDomains,
     HttpApiApiInfoEnvironments,
@@ -2795,6 +2805,7 @@ __all__ = [
     HttpRouteDfpConfig,
     HttpRouteDomainInfos,
     HttpRouteEnvironmentInfoGatewayInfo,
+    HttpRouteEnvironmentInfoPublishedDomains,
     HttpRouteEnvironmentInfoSubDomains,
     HttpRouteEnvironmentInfo,
     HttpRouteMcpServerInfoMcpRouteConfig,
@@ -2914,6 +2925,7 @@ __all__ = [
     CreateHttpApiRouteRequestDfpConfig,
     CreateHttpApiRouteRequestMcpRouteConfig,
     CreateHttpApiRouteResponseBodyData,
+    CreateLogicalModelRequestCredit,
     CreateLogicalModelRequestFallbackTargets,
     CreateLogicalModelRequestSlotsComplex,
     CreateLogicalModelRequestSlotsSimple,
@@ -2921,6 +2933,7 @@ __all__ = [
     CreateLogicalModelRequestSlots,
     CreateLogicalModelRequestTargets,
     CreateLogicalModelResponseBodyDataAvailablePaths,
+    CreateLogicalModelResponseBodyDataCredit,
     CreateLogicalModelResponseBodyDataDeployment,
     CreateLogicalModelResponseBodyDataFallbackTargets,
     CreateLogicalModelResponseBodyDataMeta,
@@ -3097,6 +3110,7 @@ __all__ = [
     GetHiMarketConsumerResponseBodyData,
     GetHiMarketConsumerCredentialResponseBodyData,
     GetLogicalModelResponseBodyDataAvailablePaths,
+    GetLogicalModelResponseBodyDataCredit,
     GetLogicalModelResponseBodyDataDeployment,
     GetLogicalModelResponseBodyDataFallbackTargets,
     GetLogicalModelResponseBodyDataMeta,
@@ -3277,6 +3291,7 @@ __all__ = [
     ListK8sClusterSourcesResponseBodyDataItems,
     ListK8sClusterSourcesResponseBodyData,
     ListLogicalModelsResponseBodyDataItemsAvailablePaths,
+    ListLogicalModelsResponseBodyDataItemsCredit,
     ListLogicalModelsResponseBodyDataItemsDeployment,
     ListLogicalModelsResponseBodyDataItemsFallbackTargets,
     ListLogicalModelsResponseBodyDataItemsMeta,
@@ -3365,6 +3380,7 @@ __all__ = [
     PreviewAiModelSourceModelEndpointsResponseBodyDataItemsRemoved,
     PreviewAiModelSourceModelEndpointsResponseBodyDataItems,
     PreviewAiModelSourceModelEndpointsResponseBodyData,
+    PreviewLogicalModelUpdateRequestCredit,
     PreviewLogicalModelUpdateRequestFallbackTargets,
     PreviewLogicalModelUpdateRequestSlotsComplex,
     PreviewLogicalModelUpdateRequestSlotsSimple,
@@ -3436,6 +3452,7 @@ __all__ = [
     UpdateHttpApiRouteRequestBackendConfig,
     UpdateHttpApiRouteRequestDfpConfig,
     UpdateHttpApiRouteRequestMcpRouteConfig,
+    UpdateLogicalModelRequestCredit,
     UpdateLogicalModelRequestFallbackTargets,
     UpdateLogicalModelRequestSlotsComplex,
     UpdateLogicalModelRequestSlotsSimple,
@@ -3443,6 +3460,7 @@ __all__ = [
     UpdateLogicalModelRequestSlots,
     UpdateLogicalModelRequestTargets,
     UpdateLogicalModelResponseBodyDataAvailablePaths,
+    UpdateLogicalModelResponseBodyDataCredit,
     UpdateLogicalModelResponseBodyDataDeployment,
     UpdateLogicalModelResponseBodyDataFallbackTargets,
     UpdateLogicalModelResponseBodyDataMeta,

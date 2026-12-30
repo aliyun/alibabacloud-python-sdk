@@ -13,13 +13,13 @@ class GetHttpApiResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code. Ok is returned if the request is successful.
+        # The response status code. Ok is returned when the request is successful.
         self.code = code
         # The details of the HTTP API.
         self.data = data
-        # The response message that indicates the request processing result.
+        # The response message that describes the request processing result.
         self.message = message
-        # The request ID used to track this call.
+        # The request ID used to track the call.
         self.request_id = request_id
 
     def validate(self):

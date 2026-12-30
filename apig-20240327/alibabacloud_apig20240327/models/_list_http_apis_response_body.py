@@ -21,7 +21,7 @@ class ListHttpApisResponseBody(DaraModel):
         self.data = data
         # The response message.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -76,9 +76,9 @@ class ListHttpApisResponseBodyData(DaraModel):
         self.items = items
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
-        # The total number of entries.
+        # The total count.
         self.total_size = total_size
 
     def validate(self):

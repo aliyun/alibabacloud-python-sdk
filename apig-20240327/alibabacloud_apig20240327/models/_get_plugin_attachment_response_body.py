@@ -77,7 +77,7 @@ class GetPluginAttachmentResponseBodyData(DaraModel):
         plugin_id: str = None,
         resource_infos: List[main_models.ResourceInfo] = None,
     ):
-        # Indicates whether the plugin is enabled.
+        # Indicates whether the plug-in is enabled.
         self.enable = enable
         # The environment context.
         self.environment_info = environment_info
@@ -85,13 +85,13 @@ class GetPluginAttachmentResponseBodyData(DaraModel):
         self.gateway_info = gateway_info
         # The parent mounted resource information.
         self.parent_resource_info = parent_resource_info
-        # The ID of the plugin attachment.
+        # The ID of the plug-in attachment.
         self.plugin_attachment_id = plugin_attachment_id
-        # The plugin class information.
+        # The plug-in class information.
         self.plugin_class_info = plugin_class_info
-        # The Base64-encoded content of the original plugin configuration.
+        # The Base64-encoded content of the original plug-in configuration.
         self.plugin_config = plugin_config
-        # The ID of the plugin.
+        # The ID of the plug-in.
         self.plugin_id = plugin_id
         # The list of mounted resource information.
         self.resource_infos = resource_infos

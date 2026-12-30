@@ -1,3 +1,21 @@
+2026-12-30 Version: 12.0.1
+- Update API CreateLogicalModel: add request parameters body.billingMode.
+- Update API CreateLogicalModel: add request parameters body.credit.
+- Update API CreateLogicalModel: add response parameters Body.data.billingMode.
+- Update API CreateLogicalModel: add response parameters Body.data.credit.
+- Update API GetLogicalModel: add response parameters Body.data.billingMode.
+- Update API GetLogicalModel: add response parameters Body.data.credit.
+- Update API ListGateways: add response parameters Body.data.items.$.vpc.name.
+- Update API ListLogicalModels: add response parameters Body.data.items.$.billingMode.
+- Update API ListLogicalModels: add response parameters Body.data.items.$.credit.
+- Update API PreviewLogicalModelUpdate: add request parameters body.billingMode.
+- Update API PreviewLogicalModelUpdate: add request parameters body.credit.
+- Update API UpdateLogicalModel: add request parameters body.billingMode.
+- Update API UpdateLogicalModel: add request parameters body.credit.
+- Update API UpdateLogicalModel: add response parameters Body.data.billingMode.
+- Update API UpdateLogicalModel: add response parameters Body.data.credit.
+
+
 2026-12-30 Version: 12.0.0
 - Update API CreateAiModelCard: add request parameters body.meta.mediaMetering.
 - Update API CreateAiModelCard: add request parameters body.meta.mediaTemplate.

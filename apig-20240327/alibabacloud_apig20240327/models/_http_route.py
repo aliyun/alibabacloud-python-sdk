@@ -13,6 +13,7 @@ class HttpRoute(DaraModel):
         backend: main_models.Backend = None,
         builtin: str = None,
         create_timestamp: int = None,
+        deploy_error_message: str = None,
         deploy_status: str = None,
         description: str = None,
         dfp_config: main_models.HttpRouteDfpConfig = None,
@@ -31,19 +32,21 @@ class HttpRoute(DaraModel):
         self.backend = backend
         # Specifies whether the route is a built-in system route.
         self.builtin = builtin
-        # The creation time. Unit: milliseconds.
+        # The creation time, in milliseconds.
         self.create_timestamp = create_timestamp
+        # The reason for the last deployment failure.
+        self.deploy_error_message = deploy_error_message
         # The deployment status.
         self.deploy_status = deploy_status
         # The route description.
         self.description = description
-        # The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.
+        # The ExtProc service selection mounted to the fixed dynamic forwarding route. This field is not returned when there is no matching binding.
         self.dfp_config = dfp_config
         # The list of domain name information.
         self.domain_infos = domain_infos
         # The environment context of the routing.
         self.environment_info = environment_info
-        # The route publish status.
+        # The routing publish status.
         self.gateway_status = gateway_status
         # The matching rules for the route.
         self.match = match
@@ -51,13 +54,13 @@ class HttpRoute(DaraModel):
         self.mcp_server_info = mcp_server_info
         # The route name.
         self.name = name
-        # The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.
+        # The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect after the next successful publication.
         self.policy_configs = policy_configs
-        # The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.
+        # The version of the current policy list returned by GetHttpApiRoute. Pass this value to expectedPolicyRevision when updating.
         self.policy_revision = policy_revision
         # The HTTP API route ID.
         self.route_id = route_id
-        # The update time. Unit: milliseconds.
+        # The update time, in milliseconds.
         self.update_timestamp = update_timestamp
 
     def validate(self):
@@ -93,6 +96,9 @@ class HttpRoute(DaraModel):
 
         if self.create_timestamp is not None:
             result['createTimestamp'] = self.create_timestamp
+
+        if self.deploy_error_message is not None:
+            result['deployErrorMessage'] = self.deploy_error_message
 
         if self.deploy_status is not None:
             result['deployStatus'] = self.deploy_status
@@ -150,6 +156,9 @@ class HttpRoute(DaraModel):
 
         if m.get('createTimestamp') is not None:
             self.create_timestamp = m.get('createTimestamp')
+
+        if m.get('deployErrorMessage') is not None:
+            self.deploy_error_message = m.get('deployErrorMessage')
 
         if m.get('deployStatus') is not None:
             self.deploy_status = m.get('deployStatus')
@@ -216,11 +225,11 @@ class HttpRouteMcpServerInfo(DaraModel):
         self.create_from_type = create_from_type
         # The Nacos instance ID.
         self.import_instance_id = import_instance_id
-        # The Nacos MCP server identifier.
+        # The Nacos MCP server ID.
         self.import_mcp_server_id = import_mcp_server_id
         # The Nacos namespace.
         self.import_namespace = import_namespace
-        # The MCP routing information.
+        # The MCP route information.
         self.mcp_route_config = mcp_route_config
         # The MCP server metadata configuration.
         self.mcp_server_config = mcp_server_config
@@ -321,6 +330,7 @@ class HttpRouteEnvironmentInfo(DaraModel):
         environment_id: str = None,
         gateway_info: main_models.HttpRouteEnvironmentInfoGatewayInfo = None,
         name: str = None,
+        published_domains: List[main_models.HttpRouteEnvironmentInfoPublishedDomains] = None,
         sub_domains: List[main_models.HttpRouteEnvironmentInfoSubDomains] = None,
         sub_domains_published: bool = None,
     ):
@@ -332,14 +342,20 @@ class HttpRouteEnvironmentInfo(DaraModel):
         self.gateway_info = gateway_info
         # The environment name.
         self.name = name
-        # The list of default second-level domain names for the environment.
+        # The actually published domain names of the current route. This field is returned only for HTTP and WebSocket API routes. An empty array indicates that no domain names are published. If this field is not returned, it indicates that the information cannot be obtained.
+        self.published_domains = published_domains
+        # The list of default second-level domain names of the environment.
         self.sub_domains = sub_domains
-        # Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+        # Specifies whether to display only the successfully published default domain names of the environment. If set to true, the absence of a default domain name indicates that no default entry is currently published. If this field is not returned, the original semantics of environment candidate domain names apply.
         self.sub_domains_published = sub_domains_published
 
     def validate(self):
         if self.gateway_info:
             self.gateway_info.validate()
+        if self.published_domains:
+            for v1 in self.published_domains:
+                 if v1:
+                    v1.validate()
         if self.sub_domains:
             for v1 in self.sub_domains:
                  if v1:
@@ -361,6 +377,11 @@ class HttpRouteEnvironmentInfo(DaraModel):
 
         if self.name is not None:
             result['name'] = self.name
+
+        result['publishedDomains'] = []
+        if self.published_domains is not None:
+            for k1 in self.published_domains:
+                result['publishedDomains'].append(k1.to_map() if k1 else None)
 
         result['subDomains'] = []
         if self.sub_domains is not None:
@@ -386,6 +407,12 @@ class HttpRouteEnvironmentInfo(DaraModel):
 
         if m.get('name') is not None:
             self.name = m.get('name')
+
+        self.published_domains = []
+        if m.get('publishedDomains') is not None:
+            for k1 in m.get('publishedDomains'):
+                temp_model = main_models.HttpRouteEnvironmentInfoPublishedDomains()
+                self.published_domains.append(temp_model.from_map(k1))
 
         self.sub_domains = []
         if m.get('subDomains') is not None:
@@ -413,6 +440,61 @@ class HttpRouteEnvironmentInfoSubDomains(DaraModel):
         # The domain name access type.
         self.network_type = network_type
         # The domain name protocol.
+        self.protocol = protocol
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.domain_id is not None:
+            result['domainId'] = self.domain_id
+
+        if self.name is not None:
+            result['name'] = self.name
+
+        if self.network_type is not None:
+            result['networkType'] = self.network_type
+
+        if self.protocol is not None:
+            result['protocol'] = self.protocol
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('domainId') is not None:
+            self.domain_id = m.get('domainId')
+
+        if m.get('name') is not None:
+            self.name = m.get('name')
+
+        if m.get('networkType') is not None:
+            self.network_type = m.get('networkType')
+
+        if m.get('protocol') is not None:
+            self.protocol = m.get('protocol')
+
+        return self
+
+class HttpRouteEnvironmentInfoPublishedDomains(DaraModel):
+    def __init__(
+        self,
+        domain_id: str = None,
+        name: str = None,
+        network_type: str = None,
+        protocol: str = None,
+    ):
+        # The domain name ID. This field is not returned when it cannot be mapped to an existing domain name record.
+        self.domain_id = domain_id
+        # The domain name.
+        self.name = name
+        # The network type. Valid values: Internet and Intranet. This field is returned only for the default domain names of the environment.
+        self.network_type = network_type
+        # The access protocol. Valid values: HTTP and HTTPS.
         self.protocol = protocol
 
     def validate(self):

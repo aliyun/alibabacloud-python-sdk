@@ -3450,8 +3450,12 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(request.client_token):
             query['clientToken'] = request.client_token
         body = {}
+        if not DaraCore.is_null(request.billing_mode):
+            body['billingMode'] = request.billing_mode
         if not DaraCore.is_null(request.call_strategy):
             body['callStrategy'] = request.call_strategy
+        if not DaraCore.is_null(request.credit):
+            body['credit'] = request.credit
         if not DaraCore.is_null(request.fallback_targets):
             body['fallbackTargets'] = request.fallback_targets
         if not DaraCore.is_null(request.gateway_id):
@@ -3498,8 +3502,12 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(request.client_token):
             query['clientToken'] = request.client_token
         body = {}
+        if not DaraCore.is_null(request.billing_mode):
+            body['billingMode'] = request.billing_mode
         if not DaraCore.is_null(request.call_strategy):
             body['callStrategy'] = request.call_strategy
+        if not DaraCore.is_null(request.credit):
+            body['credit'] = request.credit
         if not DaraCore.is_null(request.fallback_targets):
             body['fallbackTargets'] = request.fallback_targets
         if not DaraCore.is_null(request.gateway_id):
@@ -19730,8 +19738,12 @@ class Client(OpenApiClient):
     ) -> main_models.PreviewLogicalModelUpdateResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.billing_mode):
+            body['billingMode'] = request.billing_mode
         if not DaraCore.is_null(request.call_strategy):
             body['callStrategy'] = request.call_strategy
+        if not DaraCore.is_null(request.credit):
+            body['credit'] = request.credit
         if not DaraCore.is_null(request.fallback_targets):
             body['fallbackTargets'] = request.fallback_targets
         if not DaraCore.is_null(request.name):
@@ -19773,8 +19785,12 @@ class Client(OpenApiClient):
     ) -> main_models.PreviewLogicalModelUpdateResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.billing_mode):
+            body['billingMode'] = request.billing_mode
         if not DaraCore.is_null(request.call_strategy):
             body['callStrategy'] = request.call_strategy
+        if not DaraCore.is_null(request.credit):
+            body['credit'] = request.credit
         if not DaraCore.is_null(request.fallback_targets):
             body['fallbackTargets'] = request.fallback_targets
         if not DaraCore.is_null(request.name):
@@ -23635,8 +23651,12 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(request.expected_revision):
             query['expectedRevision'] = request.expected_revision
         body = {}
+        if not DaraCore.is_null(request.billing_mode):
+            body['billingMode'] = request.billing_mode
         if not DaraCore.is_null(request.call_strategy):
             body['callStrategy'] = request.call_strategy
+        if not DaraCore.is_null(request.credit):
+            body['credit'] = request.credit
         if not DaraCore.is_null(request.fallback_targets):
             body['fallbackTargets'] = request.fallback_targets
         if not DaraCore.is_null(request.name):
@@ -23684,8 +23704,12 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(request.expected_revision):
             query['expectedRevision'] = request.expected_revision
         body = {}
+        if not DaraCore.is_null(request.billing_mode):
+            body['billingMode'] = request.billing_mode
         if not DaraCore.is_null(request.call_strategy):
             body['callStrategy'] = request.call_strategy
+        if not DaraCore.is_null(request.credit):
+            body['credit'] = request.credit
         if not DaraCore.is_null(request.fallback_targets):
             body['fallbackTargets'] = request.fallback_targets
         if not DaraCore.is_null(request.name):

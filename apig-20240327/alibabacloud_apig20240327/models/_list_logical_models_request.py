@@ -18,11 +18,11 @@ class ListLogicalModelsRequest(DaraModel):
         self.gateway_id = gateway_id
         # The keyword used to filter logical models.
         self.keyword = keyword
-        # The maximum number of entries to return per page. Valid values: 1 to 100. This parameter is required. This operation uses token-based pagination with maxResults and nextToken instead of pageNumber and pageSize.
+        # The maximum number of entries to return per page. Valid values: 1 to 100. This parameter is required. This operation uses token-based pagination with maxResults and nextToken, and does not use pageNumber or pageSize.
         # 
         # This parameter is required.
         self.max_results = max_results
-        # The nextToken value returned in the response of the previous page. Do not specify this parameter for the first page. The nextToken value is not returned on the last page.
+        # The nextToken value returned in the response of the previous page. Do not specify this parameter for the first page. The nextToken parameter is not returned on the last page.
         self.next_token = next_token
 
     def validate(self):

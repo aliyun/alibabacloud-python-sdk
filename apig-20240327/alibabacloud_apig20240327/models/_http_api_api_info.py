@@ -35,15 +35,15 @@ class HttpApiApiInfo(DaraModel):
         self.ai_protocols = ai_protocols
         # The authentication configuration.
         self.auth_config = auth_config
-        # The API base path.
+        # The base path of the API.
         self.base_path = base_path
-        # The deployment status of API operations.
+        # The publishing status of API operations.
         self.deploy_cnt_map = deploy_cnt_map
         # The list of API deployment configurations.
         self.deploy_configs = deploy_configs
-        # The API description.
+        # The description of the API.
         self.description = description
-        # Specifies whether to enable authentication.
+        # Specifies whether authentication is enabled.
         self.enable_auth = enable_auth
         # The publish environment context of the API.
         self.environments = environments
@@ -51,7 +51,7 @@ class HttpApiApiInfo(DaraModel):
         self.gateway_id = gateway_id
         # The ID of the HTTP API.
         self.http_api_id = http_api_id
-        # The HTTP Ingress API information.
+        # The information about the HTTP Ingress API.
         self.ingress_info = ingress_info
         # The model category.
         self.model_category = model_category
@@ -63,7 +63,7 @@ class HttpApiApiInfo(DaraModel):
         self.resource_group_id = resource_group_id
         # The API type.
         self.type = type
-        # The API versioning information.
+        # The versioning information of the API.
         self.version_info = version_info
 
     def validate(self):
@@ -235,7 +235,7 @@ class HttpApiApiInfoIngressInfo(DaraModel):
     ):
         # The environment context.
         self.environment_info = environment_info
-        # The Ingress class to listen to.
+        # The Ingress class to listen on.
         self.ingress_class = ingress_class
         # The Kubernetes cluster information.
         self.k_8s_cluster_info = k_8s_cluster_info
@@ -243,7 +243,7 @@ class HttpApiApiInfoIngressInfo(DaraModel):
         self.override_ingress_ip = override_ingress_ip
         # The source ID.
         self.source_id = source_id
-        # The watched namespace.
+        # The namespace to watch.
         self.watch_namespace = watch_namespace
 
     def validate(self):
@@ -361,38 +361,50 @@ class HttpApiApiInfoEnvironments(DaraModel):
     def __init__(
         self,
         alias: str = None,
+        api_instance_id: str = None,
         backend_scene: str = None,
         backend_type: str = None,
+        current_revision_id: str = None,
         custom_domains: List[main_models.HttpApiDomainInfo] = None,
+        deploy_error_message: str = None,
         deploy_status: str = None,
         environment_id: str = None,
         gateway_info: main_models.HttpApiApiInfoEnvironmentsGatewayInfo = None,
         name: str = None,
+        published_domains: List[main_models.HttpApiApiInfoEnvironmentsPublishedDomains] = None,
         service_configs: List[main_models.HttpApiApiInfoEnvironmentsServiceConfigs] = None,
         sub_domains: List[main_models.HttpApiApiInfoEnvironmentsSubDomains] = None,
         sub_domains_published: bool = None,
     ):
         # The environment alias.
         self.alias = alias
+        # The API deployment instance ID. This is returned only for REST APIs. Each deployment within the same gateway has a unique ID.
+        self.api_instance_id = api_instance_id
         # The deployment scenario.
         self.backend_scene = backend_scene
         # The backend type.
         self.backend_type = backend_type
+        # The ID of the API revision used in the current deployment. This parameter is not returned if no revision exists.
+        self.current_revision_id = current_revision_id
         # The custom domain name information.
         self.custom_domains = custom_domains
+        # The cause of the most recent deployment failure.
+        self.deploy_error_message = deploy_error_message
         # The deployment status of the API in the current environment.
         self.deploy_status = deploy_status
         # The environment ID.
         self.environment_id = environment_id
-        # The information about the gateway instance to which the current environment belongs.
+        # The gateway instance information for the current environment.
         self.gateway_info = gateway_info
         # The environment name.
         self.name = name
-        # The existing service configurations.
+        # The domain names actually published in the current deployment. An empty array indicates that no domain names are published. If this parameter is not returned, the domain names cannot be obtained.
+        self.published_domains = published_domains
+        # The existing service configuration.
         self.service_configs = service_configs
         # The list of default domain names for the environment.
         self.sub_domains = sub_domains
-        # Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+        # Specifies whether to display only the default domain names of the environment that are successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry is published. If this parameter is not returned, the original semantics of candidate domain names for the environment apply.
         self.sub_domains_published = sub_domains_published
 
     def validate(self):
@@ -402,6 +414,10 @@ class HttpApiApiInfoEnvironments(DaraModel):
                     v1.validate()
         if self.gateway_info:
             self.gateway_info.validate()
+        if self.published_domains:
+            for v1 in self.published_domains:
+                 if v1:
+                    v1.validate()
         if self.service_configs:
             for v1 in self.service_configs:
                  if v1:
@@ -419,16 +435,25 @@ class HttpApiApiInfoEnvironments(DaraModel):
         if self.alias is not None:
             result['alias'] = self.alias
 
+        if self.api_instance_id is not None:
+            result['apiInstanceId'] = self.api_instance_id
+
         if self.backend_scene is not None:
             result['backendScene'] = self.backend_scene
 
         if self.backend_type is not None:
             result['backendType'] = self.backend_type
 
+        if self.current_revision_id is not None:
+            result['currentRevisionId'] = self.current_revision_id
+
         result['customDomains'] = []
         if self.custom_domains is not None:
             for k1 in self.custom_domains:
                 result['customDomains'].append(k1.to_map() if k1 else None)
+
+        if self.deploy_error_message is not None:
+            result['deployErrorMessage'] = self.deploy_error_message
 
         if self.deploy_status is not None:
             result['deployStatus'] = self.deploy_status
@@ -441,6 +466,11 @@ class HttpApiApiInfoEnvironments(DaraModel):
 
         if self.name is not None:
             result['name'] = self.name
+
+        result['publishedDomains'] = []
+        if self.published_domains is not None:
+            for k1 in self.published_domains:
+                result['publishedDomains'].append(k1.to_map() if k1 else None)
 
         result['serviceConfigs'] = []
         if self.service_configs is not None:
@@ -462,17 +492,26 @@ class HttpApiApiInfoEnvironments(DaraModel):
         if m.get('alias') is not None:
             self.alias = m.get('alias')
 
+        if m.get('apiInstanceId') is not None:
+            self.api_instance_id = m.get('apiInstanceId')
+
         if m.get('backendScene') is not None:
             self.backend_scene = m.get('backendScene')
 
         if m.get('backendType') is not None:
             self.backend_type = m.get('backendType')
 
+        if m.get('currentRevisionId') is not None:
+            self.current_revision_id = m.get('currentRevisionId')
+
         self.custom_domains = []
         if m.get('customDomains') is not None:
             for k1 in m.get('customDomains'):
                 temp_model = main_models.HttpApiDomainInfo()
                 self.custom_domains.append(temp_model.from_map(k1))
+
+        if m.get('deployErrorMessage') is not None:
+            self.deploy_error_message = m.get('deployErrorMessage')
 
         if m.get('deployStatus') is not None:
             self.deploy_status = m.get('deployStatus')
@@ -486,6 +525,12 @@ class HttpApiApiInfoEnvironments(DaraModel):
 
         if m.get('name') is not None:
             self.name = m.get('name')
+
+        self.published_domains = []
+        if m.get('publishedDomains') is not None:
+            for k1 in m.get('publishedDomains'):
+                temp_model = main_models.HttpApiApiInfoEnvironmentsPublishedDomains()
+                self.published_domains.append(temp_model.from_map(k1))
 
         self.service_configs = []
         if m.get('serviceConfigs') is not None:
@@ -573,7 +618,7 @@ class HttpApiApiInfoEnvironmentsServiceConfigs(DaraModel):
     ):
         # The service ID.
         self.gateway_service_id = gateway_service_id
-        # The match condition.
+        # The matching condition.
         self.match = match
         # The service name.
         self.name = name
@@ -649,6 +694,61 @@ class HttpApiApiInfoEnvironmentsServiceConfigs(DaraModel):
 
         if m.get('weight') is not None:
             self.weight = m.get('weight')
+
+        return self
+
+class HttpApiApiInfoEnvironmentsPublishedDomains(DaraModel):
+    def __init__(
+        self,
+        domain_id: str = None,
+        name: str = None,
+        network_type: str = None,
+        protocol: str = None,
+    ):
+        # The domain name ID. This parameter is not returned if it cannot be mapped to an existing domain name record.
+        self.domain_id = domain_id
+        # The domain name.
+        self.name = name
+        # The network type. Valid values: Internet and Intranet. This parameter is returned only for the default domain name of the environment.
+        self.network_type = network_type
+        # The access protocol. Valid values: HTTP and HTTPS.
+        self.protocol = protocol
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.domain_id is not None:
+            result['domainId'] = self.domain_id
+
+        if self.name is not None:
+            result['name'] = self.name
+
+        if self.network_type is not None:
+            result['networkType'] = self.network_type
+
+        if self.protocol is not None:
+            result['protocol'] = self.protocol
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('domainId') is not None:
+            self.domain_id = m.get('domainId')
+
+        if m.get('name') is not None:
+            self.name = m.get('name')
+
+        if m.get('networkType') is not None:
+            self.network_type = m.get('networkType')
+
+        if m.get('protocol') is not None:
+            self.protocol = m.get('protocol')
 
         return self
 
