@@ -2,6 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+import builtins as _builtins
+import importlib as _importlib
+
 from typing import Dict
 
 from alibabacloud_gateway_pop.client import Client as GatewayClientClient
@@ -13,6 +16,21 @@ from darabonba.core import DaraCore as DaraCore
 from darabonba.runtime import RuntimeOptions
 from darabonba.url import Url as DaraURL
 
+def _get_product_version(package_name):
+  try:
+    return _importlib.import_module('importlib.metadata').version(package_name) or 'u'
+  except ImportError:
+    try:
+      return _importlib.import_module('pkg_resources').get_distribution(package_name).version or 'u'
+    except Exception:
+      pass
+  except Exception:
+    pass
+  try:
+    return _importlib.import_module(__package__).__version__ or 'u'
+  except Exception:
+    return 'u'
+
 """
 """
 class Client(OpenApiClient):
@@ -22,12 +40,23 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        _endpoint_source = _builtins.getattr(self, '_endpoint', None)
         self._product_id = 'ModelStudio'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('modelstudio', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
+        if _builtins.getattr(self, '_attribute_map', None) is not None:
+            if self._attribute_map.key is None:
+                self._attribute_map.key = {}
+            self._attribute_map.key['productVersion'] = _get_product_version("alibabacloud_modelstudio20260210")
+            if not _builtins.getattr(self, '_endpoint', None):
+                self._attribute_map.key['endpointSource'] = 'u'
+            elif _builtins.getattr(self, '_endpoint', None) != _endpoint_source:
+                self._attribute_map.key['endpointSource'] = 'l'
+            else:
+                self._attribute_map.key['endpointSource'] = 'p'
 
     def get_endpoint(
         self,
@@ -2865,6 +2894,98 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_workspaces_with_options_async(request, headers, runtime)
 
+    def query_pay_as_you_go_quota_rule_with_options(
+        self,
+        tmp_req: main_models.QueryPayAsYouGoQuotaRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryPayAsYouGoQuotaRuleResponse:
+        tmp_req.validate()
+        request = main_models.QueryPayAsYouGoQuotaRuleShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acc_sub_obj_values):
+            request.acc_sub_obj_values_shrink = Utils.array_to_string_with_specified_style(tmp_req.acc_sub_obj_values, 'accSubObjValues', 'json')
+        query = {}
+        if not DaraCore.is_null(request.acc_sub_obj_type):
+            query['accSubObjType'] = request.acc_sub_obj_type
+        if not DaraCore.is_null(request.acc_sub_obj_values_shrink):
+            query['accSubObjValues'] = request.acc_sub_obj_values_shrink
+        if not DaraCore.is_null(request.bill_time):
+            query['billTime'] = request.bill_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryPayAsYouGoQuotaRule',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/budget/queryPayAsYouGoQuotaRule',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryPayAsYouGoQuotaRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_pay_as_you_go_quota_rule_with_options_async(
+        self,
+        tmp_req: main_models.QueryPayAsYouGoQuotaRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryPayAsYouGoQuotaRuleResponse:
+        tmp_req.validate()
+        request = main_models.QueryPayAsYouGoQuotaRuleShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acc_sub_obj_values):
+            request.acc_sub_obj_values_shrink = Utils.array_to_string_with_specified_style(tmp_req.acc_sub_obj_values, 'accSubObjValues', 'json')
+        query = {}
+        if not DaraCore.is_null(request.acc_sub_obj_type):
+            query['accSubObjType'] = request.acc_sub_obj_type
+        if not DaraCore.is_null(request.acc_sub_obj_values_shrink):
+            query['accSubObjValues'] = request.acc_sub_obj_values_shrink
+        if not DaraCore.is_null(request.bill_time):
+            query['billTime'] = request.bill_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryPayAsYouGoQuotaRule',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/budget/queryPayAsYouGoQuotaRule',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryPayAsYouGoQuotaRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_pay_as_you_go_quota_rule(
+        self,
+        request: main_models.QueryPayAsYouGoQuotaRuleRequest,
+    ) -> main_models.QueryPayAsYouGoQuotaRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.query_pay_as_you_go_quota_rule_with_options(request, headers, runtime)
+
+    async def query_pay_as_you_go_quota_rule_async(
+        self,
+        request: main_models.QueryPayAsYouGoQuotaRuleRequest,
+    ) -> main_models.QueryPayAsYouGoQuotaRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.query_pay_as_you_go_quota_rule_with_options_async(request, headers, runtime)
+
     def remove_organization_member_with_options(
         self,
         request: main_models.RemoveOrganizationMemberRequest,
@@ -3160,6 +3281,110 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.rotate_token_plan_key_with_options_async(request, headers, runtime)
+
+    def set_pay_as_you_go_quota_rule_with_options(
+        self,
+        tmp_req: main_models.SetPayAsYouGoQuotaRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SetPayAsYouGoQuotaRuleResponse:
+        tmp_req.validate()
+        request = main_models.SetPayAsYouGoQuotaRuleShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acc_sub_obj_values):
+            request.acc_sub_obj_values_shrink = Utils.array_to_string_with_specified_style(tmp_req.acc_sub_obj_values, 'accSubObjValues', 'json')
+        query = {}
+        if not DaraCore.is_null(request.acc_sub_obj_type):
+            query['accSubObjType'] = request.acc_sub_obj_type
+        if not DaraCore.is_null(request.acc_sub_obj_values_shrink):
+            query['accSubObjValues'] = request.acc_sub_obj_values_shrink
+        if not DaraCore.is_null(request.alert_status):
+            query['alertStatus'] = request.alert_status
+        if not DaraCore.is_null(request.alert_threshold_amount):
+            query['alertThresholdAmount'] = request.alert_threshold_amount
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.threshold_amount):
+            query['thresholdAmount'] = request.threshold_amount
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetPayAsYouGoQuotaRule',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/budget/setPayAsYouGoQuotaRule',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetPayAsYouGoQuotaRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def set_pay_as_you_go_quota_rule_with_options_async(
+        self,
+        tmp_req: main_models.SetPayAsYouGoQuotaRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SetPayAsYouGoQuotaRuleResponse:
+        tmp_req.validate()
+        request = main_models.SetPayAsYouGoQuotaRuleShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.acc_sub_obj_values):
+            request.acc_sub_obj_values_shrink = Utils.array_to_string_with_specified_style(tmp_req.acc_sub_obj_values, 'accSubObjValues', 'json')
+        query = {}
+        if not DaraCore.is_null(request.acc_sub_obj_type):
+            query['accSubObjType'] = request.acc_sub_obj_type
+        if not DaraCore.is_null(request.acc_sub_obj_values_shrink):
+            query['accSubObjValues'] = request.acc_sub_obj_values_shrink
+        if not DaraCore.is_null(request.alert_status):
+            query['alertStatus'] = request.alert_status
+        if not DaraCore.is_null(request.alert_threshold_amount):
+            query['alertThresholdAmount'] = request.alert_threshold_amount
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.threshold_amount):
+            query['thresholdAmount'] = request.threshold_amount
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetPayAsYouGoQuotaRule',
+            version = '2026-02-10',
+            protocol = 'HTTPS',
+            pathname = f'/modelstudio/budget/setPayAsYouGoQuotaRule',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetPayAsYouGoQuotaRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def set_pay_as_you_go_quota_rule(
+        self,
+        request: main_models.SetPayAsYouGoQuotaRuleRequest,
+    ) -> main_models.SetPayAsYouGoQuotaRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.set_pay_as_you_go_quota_rule_with_options(request, headers, runtime)
+
+    async def set_pay_as_you_go_quota_rule_async(
+        self,
+        request: main_models.SetPayAsYouGoQuotaRuleRequest,
+    ) -> main_models.SetPayAsYouGoQuotaRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.set_pay_as_you_go_quota_rule_with_options_async(request, headers, runtime)
 
     def set_token_plan_org_invite_config_with_options(
         self,

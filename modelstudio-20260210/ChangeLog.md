@@ -1,3 +1,8 @@
+2026-12-30 Version: 2.4.0
+- Support API QueryPayAsYouGoQuotaRule.
+- Support API SetPayAsYouGoQuotaRule.
+
+
 2026-12-24 Version: 2.3.0
 - Support API DisableTelemetry.
 - Support API EnableTelemetry.
