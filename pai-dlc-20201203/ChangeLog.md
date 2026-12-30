@@ -1,3 +1,8 @@
+2026-12-30 Version: 1.15.2
+- Update API ListRLSamples: add request parameters GlobalStep.
+- Update API ListRLSamples: add request parameters Task.
+
+
 2026-12-29 Version: 1.15.1
 - Generated python 2020-12-03 for pai-dlc.
 
