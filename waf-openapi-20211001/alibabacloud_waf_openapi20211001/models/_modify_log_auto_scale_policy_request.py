@@ -24,11 +24,11 @@ class ModifyLogAutoScalePolicyRequest(DaraModel):
         self.expand_enabled = expand_enabled
         # The maximum log storage capacity for automatic scaling. Unit: TB. Valid values: 0.1 to 500. The value can be rounded to one decimal place. This parameter is required when **ExpandEnabled** is set to **true**.
         # 
-        # > Automatic scaling stops when the capacity of the Logstore reaches or exceeds the upper limit.
+        # > Automatic scaling stops when the capacity of the Logstore reaches or exceeds the specified upper limit.
         self.expand_max_capacity_tb = expand_max_capacity_tb
-        # The log storage capacity increment per scaling. Unit: TB. Valid values: 0.1 to 10. The value can be rounded to one decimal place. This parameter is required when **ExpandEnabled** is set to **true**.
+        # The log storage capacity increment for each scaling event. Unit: TB. Valid values: 0.1 to 10. The value can be rounded to one decimal place. This parameter is required when **ExpandEnabled** is set to **true**.
         self.expand_step_tb = expand_step_tb
-        # The log usage threshold that triggers automatic scaling. Unit: percent. Valid values: 50 to 95. This parameter is required when **ExpandEnabled** is set to **true**.
+        # The log usage threshold that triggers automatic scaling. Unit: percentage. Valid values: 50 to 95. This parameter is required when **ExpandEnabled** is set to **true**.
         self.expand_threshold_percent = expand_threshold_percent
         # Instance ID of the WAF instance.
         # 

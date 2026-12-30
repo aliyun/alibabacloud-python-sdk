@@ -2,6 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+import builtins as _builtins
+import importlib as _importlib
+
 from typing import Dict
 
 from alibabacloud_gateway_pop.client import Client as GatewayClientClient
@@ -12,6 +15,21 @@ from alibabacloud_waf_openapi20211001 import models as main_models
 from darabonba.core import DaraCore as DaraCore
 from darabonba.runtime import RuntimeOptions
 
+def _get_product_version(package_name):
+  try:
+    return _importlib.import_module('importlib.metadata').version(package_name) or 'u'
+  except ImportError:
+    try:
+      return _importlib.import_module('pkg_resources').get_distribution(package_name).version or 'u'
+    except Exception:
+      pass
+  except Exception:
+    pass
+  try:
+    return _importlib.import_module(__package__).__version__ or 'u'
+  except Exception:
+    return 'u'
+
 """
 """
 class Client(OpenApiClient):
@@ -21,6 +39,7 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        _endpoint_source = _builtins.getattr(self, '_endpoint', None)
         self._product_id = 'waf-openapi'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
@@ -53,6 +72,16 @@ class Client(OpenApiClient):
         }
         self.check_config(config)
         self._endpoint = self.get_endpoint('waf-openapi', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
+        if _builtins.getattr(self, '_attribute_map', None) is not None:
+            if self._attribute_map.key is None:
+                self._attribute_map.key = {}
+            self._attribute_map.key['productVersion'] = _get_product_version("alibabacloud_waf_openapi20211001")
+            if not _builtins.getattr(self, '_endpoint', None):
+                self._attribute_map.key['endpointSource'] = 'u'
+            elif _builtins.getattr(self, '_endpoint', None) != _endpoint_source:
+                self._attribute_map.key['endpointSource'] = 'l'
+            else:
+                self._attribute_map.key['endpointSource'] = 'p'
 
     def get_endpoint(
         self,
@@ -409,6 +438,8 @@ class Client(OpenApiClient):
     ) -> main_models.CopyDefenseTemplateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
@@ -445,6 +476,8 @@ class Client(OpenApiClient):
     ) -> main_models.CopyDefenseTemplateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
@@ -1103,6 +1136,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDefenseRuleResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.defense_scene):
             query['DefenseScene'] = request.defense_scene
         if not DaraCore.is_null(request.defense_type):
@@ -1151,6 +1186,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDefenseRuleResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.defense_scene):
             query['DefenseScene'] = request.defense_scene
         if not DaraCore.is_null(request.defense_type):
@@ -1213,6 +1250,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDefenseTemplateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.defense_scene):
             query['DefenseScene'] = request.defense_scene
         if not DaraCore.is_null(request.defense_sub_scene):
@@ -1267,6 +1306,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDefenseTemplateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.defense_scene):
             query['DefenseScene'] = request.defense_scene
         if not DaraCore.is_null(request.defense_sub_scene):
@@ -2929,6 +2970,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteDefenseRuleResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.defense_type):
             query['DefenseType'] = request.defense_type
         if not DaraCore.is_null(request.dry_run):
@@ -2973,6 +3016,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteDefenseRuleResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.defense_type):
             query['DefenseType'] = request.defense_type
         if not DaraCore.is_null(request.dry_run):
@@ -3117,6 +3162,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteDefenseTemplateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
@@ -3153,6 +3200,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteDefenseTemplateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
@@ -20369,6 +20418,8 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDefenseRuleResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.defense_scene):
             query['DefenseScene'] = request.defense_scene
         if not DaraCore.is_null(request.defense_type):
@@ -20417,6 +20468,8 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDefenseRuleResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.defense_scene):
             query['DefenseScene'] = request.defense_scene
         if not DaraCore.is_null(request.defense_type):
@@ -20565,6 +20618,8 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDefenseRuleStatusResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.defense_type):
             query['DefenseType'] = request.defense_type
         if not DaraCore.is_null(request.dry_run):
@@ -20611,6 +20666,8 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDefenseRuleStatusResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.defense_type):
             query['DefenseType'] = request.defense_type
         if not DaraCore.is_null(request.dry_run):
@@ -20761,6 +20818,8 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDefenseTemplateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
         if not DaraCore.is_null(request.detail):
@@ -20803,6 +20862,8 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDefenseTemplateResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
         if not DaraCore.is_null(request.detail):
@@ -20859,6 +20920,8 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDefenseTemplateStatusResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
@@ -20897,6 +20960,8 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDefenseTemplateStatusResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
@@ -22653,6 +22718,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.trace_config):
             request.trace_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.trace_config, 'TraceConfig', 'json')
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
@@ -22699,6 +22766,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.trace_config):
             request.trace_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.trace_config, 'TraceConfig', 'json')
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
@@ -22761,6 +22830,8 @@ class Client(OpenApiClient):
             query['BindResourceGroups'] = request.bind_resource_groups
         if not DaraCore.is_null(request.bind_resources):
             query['BindResources'] = request.bind_resources
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
@@ -22809,6 +22880,8 @@ class Client(OpenApiClient):
             query['BindResourceGroups'] = request.bind_resource_groups
         if not DaraCore.is_null(request.bind_resources):
             query['BindResources'] = request.bind_resources
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):

@@ -7,6 +7,7 @@ from darabonba.model import DaraModel
 class ModifyDefenseRuleStatusRequest(DaraModel):
     def __init__(
         self,
+        client_token: str = None,
         defense_type: str = None,
         dry_run: bool = None,
         instance_id: str = None,
@@ -18,13 +19,25 @@ class ModifyDefenseRuleStatusRequest(DaraModel):
         rule_status: int = None,
         template_id: int = None,
     ):
+        # The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, idempotence is not verified. You can use the client to generate the value, but you must ensure that it is unique among different requests. We recommend that you use a UUID. The token must be 1 to 64 characters in length, and can contain only letters, digits, and hyphens (-). It is case-sensitive.
+        # 
+        # - When you retry a request, use the same **ClientToken** and keep other business request parameters unchanged.
+        # 
+        # - Within the idempotence validity period, if the original request has been successfully executed, a repeated request returns the business result of the original request.
+        # 
+        # - If the original request is being processed, the **IdempotentRequestInProgress** error is returned. Try again later.
+        # 
+        # - If you use the same **ClientToken** but specify different business request parameters, the **IdempotentParameterMismatch** error is returned.
+        # 
+        # - The idempotence record of a successful request is valid for **10** minutes. After the validity period expires, a repeated request may be executed again.
+        self.client_token = client_token
         # The type of the protection rule.
         self.defense_type = defense_type
-        # Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is initiated. Valid values:
+        # Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is sent. Valid values:
         # 
-        # - **true**: initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the operations specified in the request. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
+        # - **true**: Sends a dry run request. The system only checks whether the request meets the execution conditions and does not perform the operation specified by the request. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the Defense.Control.DryRunOperation error code is returned.
         # 
-        # - **false**: initiates a normal request. If the check succeeds, the operations specified in the request are performed.
+        # - **false**: Sends a normal request. If the check succeeds, the operation specified by the request is performed.
         self.dry_run = dry_run
         # Instance ID of the WAF instance.
         # 
@@ -34,18 +47,18 @@ class ModifyDefenseRuleStatusRequest(DaraModel):
         self.instance_id = instance_id
         # The region where the WAF instance resides. Valid values:
         # 
-        # - **cn-hangzhou**: the Chinese mainland.
+        # - **cn-hangzhou**: The Chinese mainland.
         # 
-        # - **ap-southeast-1**: outside the Chinese mainland.
+        # - **ap-southeast-1**: Outside the Chinese mainland.
         self.region_id = region_id
-        # The protection object or protection group. This parameter is used for protection rules whose **DefenseType** is **resource**. Specify the name of the protection object or protection group based on **ResourceType**.
+        # The protected object or protected group. This parameter is used for protection rules whose **DefenseType** is **resource**. Specify the name of the protected object or protected group based on **ResourceType**.
         self.resource = resource
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The type of the protection target. This parameter is applicable to rules whose **DefenseType** is **resource**. Valid values:
+        # The type of the protected target. This parameter is applicable to rules whose **DefenseType** is **resource**. Valid values:
         # 
-        # - **single (default)**: single protection object.
-        # - **group**: protection group.
+        # - **single (default)**: A single protected object.
+        # - **group**: A protected group.
         self.resource_type = resource_type
         # The ID of the protection rule to be modified.
         # 
@@ -53,9 +66,9 @@ class ModifyDefenseRuleStatusRequest(DaraModel):
         # 
         # This parameter is required.
         self.rule_id = rule_id
-        # The status of the protection rule to be modified. Valid values: 
-        # - **0**: disabled  
-        # - **1**: enabled
+        # The target status of the protection rule. Valid values: 
+        # - **0**: Disabled.  
+        # - **1**: Enabled.
         # 
         # This parameter is required.
         self.rule_status = rule_status
@@ -70,6 +83,9 @@ class ModifyDefenseRuleStatusRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.client_token is not None:
+            result['ClientToken'] = self.client_token
+
         if self.defense_type is not None:
             result['DefenseType'] = self.defense_type
 
@@ -104,6 +120,9 @@ class ModifyDefenseRuleStatusRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ClientToken') is not None:
+            self.client_token = m.get('ClientToken')
+
         if m.get('DefenseType') is not None:
             self.defense_type = m.get('DefenseType')
 

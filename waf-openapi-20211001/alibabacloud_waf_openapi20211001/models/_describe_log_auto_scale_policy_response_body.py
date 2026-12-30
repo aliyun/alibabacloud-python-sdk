@@ -13,7 +13,7 @@ class DescribeLogAutoScalePolicyResponseBody(DaraModel):
         expand_threshold_percent: int = None,
         request_id: str = None,
     ):
-        # Specifies whether automatic log expansion is enabled. Valid values:
+        # Indicates whether automatic capacity expansion for logs is enabled. Valid values:
         # 
         # - **true**: enabled.
         # 
@@ -21,9 +21,9 @@ class DescribeLogAutoScalePolicyResponseBody(DaraModel):
         self.expand_enabled = expand_enabled
         # The maximum capacity for automatic log expansion. Unit: TB.
         self.expand_max_capacity_tb = expand_max_capacity_tb
-        # The log capacity increased per expansion. Unit: TB.
+        # The log capacity increment for each expansion. Unit: TB.
         self.expand_step_tb = expand_step_tb
-        # The log usage threshold that triggers expansion. Unit: %.
+        # The log usage threshold that triggers capacity expansion. Unit: percentage.
         self.expand_threshold_percent = expand_threshold_percent
         # The ID of the request.
         self.request_id = request_id

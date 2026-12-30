@@ -7,30 +7,43 @@ from darabonba.model import DaraModel
 class CopyDefenseTemplateRequest(DaraModel):
     def __init__(
         self,
+        client_token: str = None,
         dry_run: bool = None,
         instance_id: str = None,
         region_id: str = None,
         resource_manager_resource_group_id: str = None,
         template_id: int = None,
     ):
-        # Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is sent. Valid values:
-        # - **true**: A dry run request is sent. The system checks whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
-        # - **false**: A normal request is sent. The specified operation is performed after the request passes the check.
+        # The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, idempotence is not verified. The client generates the token value and ensures that it is unique across different requests. We recommend that you use a UUID. The token must be 1 to 64 characters in length and can contain only letters, digits, and hyphens (-). The token is case-sensitive.
+        # 
+        # - When you retry a request, use the same **ClientToken** and keep other business request parameters unchanged.
+        # 
+        # - Within the idempotence validity period, if the original request was successfully executed, a repeated request returns the business result of the original request.
+        # 
+        # - If the original request is being processed, the **IdempotentRequestInProgress** error is returned. Try again later.
+        # 
+        # - If you use the same **ClientToken** but specify different business request parameters, the **IdempotentParameterMismatch** error is returned.
+        # 
+        # - The idempotence record of a successful request is valid for **10** minutes. After the validity period expires, a repeated request may be executed again.
+        self.client_token = client_token
+        # Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is initiated. Valid values:
+        # - **true**: A dry run request is initiated. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the Defense.Control.DryRunOperation error code is returned.
+        # - **false**: A normal request is initiated. If the check succeeds, the specified operation is performed.
         self.dry_run = dry_run
         # The ID of the WAF instance.
-        # > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the current WAF instance.
+        # > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to view the ID of the current WAF instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The region where the WAF instance is deployed. Valid values:
+        # The region where the WAF instance resides. Valid values:
         # 
         # - **cn-hangzhou**: the Chinese mainland.
         # 
         # - **ap-southeast-1**: outside the Chinese mainland.
         self.region_id = region_id
-        # The Alibaba Cloud resource group ID.
+        # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The ID of the mitigation template to copy.
+        # The ID of the protection rule template to copy.
         # 
         # This parameter is required.
         self.template_id = template_id
@@ -43,6 +56,9 @@ class CopyDefenseTemplateRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.client_token is not None:
+            result['ClientToken'] = self.client_token
+
         if self.dry_run is not None:
             result['DryRun'] = self.dry_run
 
@@ -62,6 +78,9 @@ class CopyDefenseTemplateRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ClientToken') is not None:
+            self.client_token = m.get('ClientToken')
+
         if m.get('DryRun') is not None:
             self.dry_run = m.get('DryRun')
 

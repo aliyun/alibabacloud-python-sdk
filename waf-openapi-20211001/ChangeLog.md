@@ -1,3 +1,17 @@
+2026-12-30 Version: 7.11.1
+- Update API CopyDefenseTemplate: add request parameters ClientToken.
+- Update API CreateDefenseRule: add request parameters ClientToken.
+- Update API CreateDefenseTemplate: add request parameters ClientToken.
+- Update API DeleteDefenseRule: add request parameters ClientToken.
+- Update API DeleteDefenseTemplate: add request parameters ClientToken.
+- Update API ModifyDefenseRule: add request parameters ClientToken.
+- Update API ModifyDefenseRuleStatus: add request parameters ClientToken.
+- Update API ModifyDefenseTemplate: add request parameters ClientToken.
+- Update API ModifyDefenseTemplateStatus: add request parameters ClientToken.
+- Update API ModifyResourceLogStatus: add request parameters ClientToken.
+- Update API ModifyTemplateResources: add request parameters ClientToken.
+
+
 2026-12-25 Version: 7.11.0
 - Support API DescribeLogAutoScalePolicy.
 - Support API ModifyLogAutoScalePolicy.
