@@ -1,3 +1,7 @@
+2026-12-30 Version: 1.3.7
+- Update API UpdateInstance: add request parameters body.resizePreviewId.
+
+
 2026-10-15 Version: 1.3.5
 - Update API ModifyInstanceConfig: add request parameters body.
 

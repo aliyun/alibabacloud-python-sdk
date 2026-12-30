@@ -18,7 +18,7 @@ class GetInstanceDetailResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denied details.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The response data.
         self.data = data
@@ -128,10 +128,11 @@ class GetInstanceDetailResponseBodyData(DaraModel):
         vsw_id: str = None,
         zone_id: str = None,
         maintainable_period_time_zone: str = None,
+        resource_owner_id: int = None,
     ):
-        # The ID of the public network access control list (ACL).
+        # The ACL ID for public network access control.
         self.acl_id = acl_id
-        # The start time. It is a UNIX timestamp in milliseconds.
+        # The start time, which is a UNIX timestamp in milliseconds.
         self.begin_time = begin_time
         # The bucket name.
         self.bucket_name = bucket_name
@@ -145,16 +146,16 @@ class GetInstanceDetailResponseBodyData(DaraModel):
         self.enable_ha = enable_ha
         # The encryption information of the instance.
         self.encrypted = encrypted
-        # The expiration time. It is a UNIX timestamp in milliseconds.
+        # The expiration time, which is a UNIX timestamp in milliseconds.
         self.expire_time = expire_time
-        # The high availability configuration information of the instance.
+        # The high-availability configuration information of the instance.
         self.high_availability = high_availability
         # The instance ID.
         self.instance_id = instance_id
         # The instance status. Valid values:
         # - creating: The instance is being created.
         # - running: The instance is running.
-        # - updating: The instance is being updated. This includes specification changes, configuration changes, and enabling or disabling public network access.
+        # - updating: The instance is being upgraded. This includes cluster specification upgrades and downgrades, configuration changes, and enabling or disabling public network access.
         # - disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.
         # - deleting: The instance is being deleted.
         # - deleted: The instance is deleted.
@@ -168,19 +169,18 @@ class GetInstanceDetailResponseBodyData(DaraModel):
         # The zone deployment mode of the instance.
         self.multi_zone_mode = multi_zone_mode
         # The node type. Valid values:
-        # * perf: compute-optimized
-        # * cap: storage-optimized
+        # * perf: Compute-optimized instance.
+        # * cap: Storage-optimized.
         self.node_type = node_type
         # Indicates whether public network access is enabled.
         self.open_public_net = open_public_net
         # The edition details. Valid values:
-        # 
-        # - trial: starter edition
-        # - standard: standard edition
+        # - trial: Starter Edition.
+        # - standard: Standard Edition.
         self.package_type = package_type
         # The billing method. Valid values:
-        # - 0: pay-as-you-go
-        # - 1: subscription
+        # - 0: Pay-as-you-go.
+        # - 1: Subscription.
         self.pay_type = pay_type
         # The commodity code.
         self.product_code = product_code
@@ -208,7 +208,10 @@ class GetInstanceDetailResponseBodyData(DaraModel):
         self.vsw_id = vsw_id
         # The zone ID.
         self.zone_id = zone_id
+        # The time zone used for the instance maintenance time window.
         self.maintainable_period_time_zone = maintainable_period_time_zone
+        # The Alibaba Cloud account ID of the resource owner.
+        self.resource_owner_id = resource_owner_id
 
     def validate(self):
         if self.cluster_info:
@@ -337,6 +340,9 @@ class GetInstanceDetailResponseBodyData(DaraModel):
         if self.maintainable_period_time_zone is not None:
             result['maintainablePeriodTimeZone'] = self.maintainable_period_time_zone
 
+        if self.resource_owner_id is not None:
+            result['resourceOwnerId'] = self.resource_owner_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -452,6 +458,9 @@ class GetInstanceDetailResponseBodyData(DaraModel):
         if m.get('maintainablePeriodTimeZone') is not None:
             self.maintainable_period_time_zone = m.get('maintainablePeriodTimeZone')
 
+        if m.get('resourceOwnerId') is not None:
+            self.resource_owner_id = m.get('resourceOwnerId')
+
         return self
 
 class GetInstanceDetailResponseBodyDataVSwitches(DaraModel):
@@ -542,23 +551,23 @@ class GetInstanceDetailResponseBodyDataMeasureConfig(DaraModel):
         query_node_cu_num: int = None,
         query_node_replica: int = None,
     ):
-        # The number of compute units (CUs) for data nodes.
+        # The number of CUs for data nodes.
         self.data_node_cu_num = data_node_cu_num
         # The number of replicas for data nodes.
         self.data_node_replica = data_node_replica
-        # The number of compute units (CUs) for index nodes.
+        # The number of CUs for index nodes.
         self.index_node_cu_num = index_node_cu_num
         # The number of replicas for index nodes.
         self.index_node_replica = index_node_replica
-        # The number of compute units (CUs) for MixCoordinator nodes.
+        # The number of CUs for mix coordinator nodes.
         self.mix_coodinator_node_cu_num = mix_coodinator_node_cu_num
-        # The number of replicas for MixCoordinator nodes.
+        # The number of replicas for mix coordinator nodes.
         self.mix_coodinator_node_replica = mix_coodinator_node_replica
-        # The number of compute units (CUs) for proxy nodes.
+        # The number of CUs for proxy nodes.
         self.proxy_node_cu_num = proxy_node_cu_num
         # The number of replicas for proxy nodes.
         self.proxy_node_replica = proxy_node_replica
-        # The number of compute units (CUs) for query nodes.
+        # The number of CUs for query nodes.
         self.query_node_cu_num = query_node_cu_num
         # The number of replicas for query nodes.
         self.query_node_replica = query_node_replica
@@ -647,11 +656,11 @@ class GetInstanceDetailResponseBodyDataHighAvailability(DaraModel):
     ):
         # The current active zone.
         self.current_active_az = current_active_az
-        # The high availability pattern.
+        # The high-availability mode.
         self.mode = mode
-        # The ID of the primary zone in the high availability deployment.
+        # The primary zone ID in the high-availability deployment.
         self.primary_zone_id = primary_zone_id
-        # The ID of the secondary zone in the high availability deployment.
+        # The secondary zone ID in the high-availability deployment.
         self.secondary_zone_id = secondary_zone_id
 
     def validate(self):
@@ -724,9 +733,9 @@ class GetInstanceDetailResponseBodyDataClusterInfo(DaraModel):
         self.milvus_resource_info_list = milvus_resource_info_list
         # The size of data stored in OSS.
         self.oss_storage_size = oss_storage_size
-        # The time when the OSS storage metric is collected.
+        # The timestamp for OSS storage metrics.
         self.oss_storage_timestamp = oss_storage_timestamp
-        # The port of the proxy.
+        # The proxy port.
         self.proxy_port = proxy_port
         # The TLS public domain name.
         self.secure_internet_url = secure_internet_url
@@ -736,7 +745,7 @@ class GetInstanceDetailResponseBodyDataClusterInfo(DaraModel):
         self.secure_proxy_port = secure_proxy_port
         # The total number of CUs.
         self.total_cu_num = total_cu_num
-        # The total disk size.
+        # The total number of disks.
         self.total_disk_size = total_disk_size
 
     def validate(self):
@@ -860,6 +869,7 @@ class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList(DaraMod
         data_disk_size: int = None,
         data_disk_storage_class: str = None,
         pods_list: List[main_models.GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoListPodsList] = None,
+        service_local_disk: bool = None,
     ):
         # The component type. Valid values:
         # - standalone
@@ -869,11 +879,11 @@ class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList(DaraMod
         # - index
         # - data
         self.component_type = component_type
-        # The number of compute units (CUs).
+        # The number of CUs.
         self.cu_num = cu_num
         # The CU specification. Valid values:
-        # - 4: 1 core corresponds to 4 GB.
-        # - 8: 1 core corresponds to 8 GB.
+        # * 4: 1 core corresponds to 4 GB.
+        # * 8: 1 core corresponds to 8 GB.
         self.cu_ratio = cu_ratio
         # The disk size.
         self.disk_size = disk_size
@@ -885,14 +895,16 @@ class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList(DaraMod
         self.replica = replica
         # The ID of the zone where the component is deployed.
         self.zone_id = zone_id
-        # Indicates whether the data cloud disk is enabled.
+        # Specifies whether the data disk is enabled.
         self.data_disk_enabled = data_disk_enabled
-        # The capacity of the data cloud disk. Unit: GiB.
+        # The capacity of the data disk, in GiB.
         self.data_disk_size = data_disk_size
-        # The storage class of the data cloud disk.
+        # The storage class of the data disk.
         self.data_disk_storage_class = data_disk_storage_class
         # The list of pods for the component.
         self.pods_list = pods_list
+        # Specifies whether the DN/SN uses a local disk. If this parameter is not returned, the legacy storage policy is used.
+        self.service_local_disk = service_local_disk
 
     def validate(self):
         if self.pods_list:
@@ -943,6 +955,9 @@ class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList(DaraMod
             for k1 in self.pods_list:
                 result['podsList'].append(k1.to_map() if k1 else None)
 
+        if self.service_local_disk is not None:
+            result['serviceLocalDisk'] = self.service_local_disk
+
         return result
 
     def from_map(self, m: dict = None):
@@ -985,6 +1000,9 @@ class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList(DaraMod
             for k1 in m.get('podsList'):
                 temp_model = main_models.GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoListPodsList()
                 self.pods_list.append(temp_model.from_map(k1))
+
+        if m.get('serviceLocalDisk') is not None:
+            self.service_local_disk = m.get('serviceLocalDisk')
 
         return self
 

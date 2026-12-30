@@ -12,13 +12,13 @@ class DeleteInstanceResponseBody(DaraModel):
         order_id: str = None,
         success: bool = None,
     ):
-        # The unique request ID.
+        # The request ID.
         self.request_id = request_id
         # The instance ID.
         self.instance_id = instance_id
         # The order ID.
         self.order_id = order_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

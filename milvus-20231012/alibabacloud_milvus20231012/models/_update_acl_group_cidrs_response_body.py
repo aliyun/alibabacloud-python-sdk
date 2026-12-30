@@ -15,9 +15,9 @@ class UpdateAclGroupCidrsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about why access was denied. Returned only when RAM denies access due to insufficient permissions.
+        # The details of the access denial. This parameter is returned only when access is denied due to insufficient RAM permissions.
         self.access_denied_detail = access_denied_detail
-        # A value of `true` indicates that the operation was successful.
+        # The operation result.
         self.data = data
         # The error code.
         self.err_code = err_code

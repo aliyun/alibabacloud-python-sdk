@@ -11,7 +11,7 @@ class UpdateAccessControlListRequest(DaraModel):
         cidr: str = None,
         instance_id: str = None,
     ):
-        # The public access control ID.
+        # The public network access control ID.
         self.acl_id = acl_id
         # The CIDR block.
         self.cidr = cidr

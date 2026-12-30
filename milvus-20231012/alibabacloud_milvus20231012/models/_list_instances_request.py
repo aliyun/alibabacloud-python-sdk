@@ -17,6 +17,8 @@ class ListInstancesRequest(DaraModel):
         region_id: str = None,
         resource_group_id: str = None,
         tag: List[main_models.ListInstancesRequestTag] = None,
+        db_version: str = None,
+        exclude_db_version: str = None,
     ):
         # The instance ID.
         self.cluster_id = cluster_id
@@ -24,7 +26,7 @@ class ListInstancesRequest(DaraModel):
         self.cluster_name = cluster_name
         # The page number.
         self.page_number = page_number
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The region ID.
         self.region_id = region_id
@@ -32,6 +34,10 @@ class ListInstancesRequest(DaraModel):
         self.resource_group_id = resource_group_id
         # The tag information.
         self.tag = tag
+        # The Milvus version.
+        self.db_version = db_version
+        # The Milvus versions to exclude.
+        self.exclude_db_version = exclude_db_version
 
     def validate(self):
         if self.tag:
@@ -67,6 +73,12 @@ class ListInstancesRequest(DaraModel):
             for k1 in self.tag:
                 result['Tag'].append(k1.to_map() if k1 else None)
 
+        if self.db_version is not None:
+            result['dbVersion'] = self.db_version
+
+        if self.exclude_db_version is not None:
+            result['excludeDbVersion'] = self.exclude_db_version
+
         return result
 
     def from_map(self, m: dict = None):
@@ -94,6 +106,12 @@ class ListInstancesRequest(DaraModel):
             for k1 in m.get('Tag'):
                 temp_model = main_models.ListInstancesRequestTag()
                 self.tag.append(temp_model.from_map(k1))
+
+        if m.get('dbVersion') is not None:
+            self.db_version = m.get('dbVersion')
+
+        if m.get('excludeDbVersion') is not None:
+            self.exclude_db_version = m.get('excludeDbVersion')
 
         return self
 

@@ -19,21 +19,13 @@ class ScalingRule(DaraModel):
         start_time: int = None,
         time_zone: str = None,
     ):
-        # The list of target resource configurations for each component.
         self.adjust_infos = adjust_infos
-        # The scheduled execution expression of the rule.
         self.cron_str = cron_str
-        # Indicates whether the rule is disabled.
         self.disabled = disabled
-        # The end time of the effective period for the rule.
         self.end_time = end_time
-        # The ID of the elastic scaling rule.
         self.rule_id = rule_id
-        # The name of the elastic scaling rule.
         self.scaling_rule_name = scaling_rule_name
-        # The start time of the effective period for the rule.
         self.start_time = start_time
-        # The time zone used for the execution time of the rule.
         self.time_zone = time_zone
 
     def validate(self):
@@ -112,9 +104,7 @@ class ScalingRuleAdjustInfos(DaraModel):
         component_type: str = None,
         target_value: str = None,
     ):
-        # index  query data proxy streaming mix_coordinator
         self.component_type = component_type
-        # The target number of nodes for the component after the rule is executed.
         self.target_value = target_value
 
     def validate(self):

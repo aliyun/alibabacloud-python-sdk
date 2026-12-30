@@ -10,11 +10,11 @@ class UpdateInstanceNameRequest(DaraModel):
         cluster_name: str = None,
         instance_id: str = None,
     ):
-        # The name of the instance.
+        # The instance name.
         # 
         # This parameter is required.
         self.cluster_name = cluster_name
-        # The ID of the instance.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id

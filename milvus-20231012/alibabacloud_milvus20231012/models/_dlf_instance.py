@@ -13,15 +13,10 @@ class DlfInstance(DaraModel):
         region_id: str = None,
         status: str = None,
     ):
-        # The DLF instance ID.
         self.instance_id = instance_id
-        # The DLF instance name.
         self.instance_name = instance_name
-        # The instance type.
         self.instance_type = instance_type
-        # The region ID.
         self.region_id = region_id
-        # The instance status.
         self.status = status
 
     def validate(self):

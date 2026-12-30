@@ -15,7 +15,7 @@ class UpdateInstanceNameResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about the access denied error.
+        # The access denied details.
         self.access_denied_detail = access_denied_detail
         # The returned data.
         self.data = data

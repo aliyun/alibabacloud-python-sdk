@@ -15,9 +15,9 @@ class ChangeResourceGroupResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # AccessDeniedDetail
         self.access_denied_detail = access_denied_detail
-        # The data returned.
+        # The returned data.
         self.data = data
         # The error code.
         self.err_code = err_code

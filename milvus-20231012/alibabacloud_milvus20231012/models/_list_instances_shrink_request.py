@@ -14,6 +14,8 @@ class ListInstancesShrinkRequest(DaraModel):
         region_id: str = None,
         resource_group_id: str = None,
         tag_shrink: str = None,
+        db_version: str = None,
+        exclude_db_version: str = None,
     ):
         # The instance ID.
         self.cluster_id = cluster_id
@@ -21,7 +23,7 @@ class ListInstancesShrinkRequest(DaraModel):
         self.cluster_name = cluster_name
         # The page number.
         self.page_number = page_number
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The region ID.
         self.region_id = region_id
@@ -29,6 +31,10 @@ class ListInstancesShrinkRequest(DaraModel):
         self.resource_group_id = resource_group_id
         # The tag information.
         self.tag_shrink = tag_shrink
+        # The Milvus version.
+        self.db_version = db_version
+        # The Milvus versions to exclude.
+        self.exclude_db_version = exclude_db_version
 
     def validate(self):
         pass
@@ -59,6 +65,12 @@ class ListInstancesShrinkRequest(DaraModel):
         if self.tag_shrink is not None:
             result['Tag'] = self.tag_shrink
 
+        if self.db_version is not None:
+            result['dbVersion'] = self.db_version
+
+        if self.exclude_db_version is not None:
+            result['excludeDbVersion'] = self.exclude_db_version
+
         return result
 
     def from_map(self, m: dict = None):
@@ -83,6 +95,12 @@ class ListInstancesShrinkRequest(DaraModel):
 
         if m.get('Tag') is not None:
             self.tag_shrink = m.get('Tag')
+
+        if m.get('dbVersion') is not None:
+            self.db_version = m.get('dbVersion')
+
+        if m.get('excludeDbVersion') is not None:
+            self.exclude_db_version = m.get('excludeDbVersion')
 
         return self
 

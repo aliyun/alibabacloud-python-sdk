@@ -12,9 +12,9 @@ class CreateAclGroupRequest(DaraModel):
         instance_id: str = None,
         region_id: str = None,
     ):
-        # Specify one or more CIDR blocks, separated by commas.
+        # A comma-separated list of CIDR blocks.
         self.cidrs = cidrs
-        # The name of the ACL group.
+        # The ACL group name.
         self.group_name = group_name
         # The instance ID.
         self.instance_id = instance_id

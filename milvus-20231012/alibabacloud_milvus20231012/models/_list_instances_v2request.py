@@ -26,9 +26,9 @@ class ListInstancesV2Request(DaraModel):
         self.instance_id = instance_id
         # The cluster name.
         self.instance_name = instance_name
-        # The maximum number of records to retrieve in a single request.
+        # The maximum number of records to return in a single request.
         self.max_results = max_results
-        # The pagination token for the next request (not currently enabled).
+        # The pagination token for the next request. This parameter is currently not enabled.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number

@@ -13,7 +13,7 @@ class ChangeResourceGroupRequest(DaraModel):
         resource_id: str = None,
         resource_type: str = None,
     ):
-        # The new resource group ID.
+        # The ID of the destination resource group.
         # 
         # This parameter is required.
         self.new_resource_group_id = new_resource_group_id

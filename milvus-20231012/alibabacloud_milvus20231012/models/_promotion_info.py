@@ -15,19 +15,12 @@ class PromotionInfo(DaraModel):
         promotion_option_no: str = None,
         selected: bool = None,
     ):
-        # The available discount amount.
         self.can_prom_fee = can_prom_fee
-        # Specifies whether the promotion is selected.
         self.is_selected = is_selected
-        # The promotion description.
         self.promotion_desc = promotion_desc
-        # The promotion name.
         self.promotion_name = promotion_name
-        # The promotion option code.
         self.promotion_option_code = promotion_option_code
-        # The promotion option number.
         self.promotion_option_no = promotion_option_no
-        # Indicates whether the promotion is selected.
         self.selected = selected
 
     def validate(self):

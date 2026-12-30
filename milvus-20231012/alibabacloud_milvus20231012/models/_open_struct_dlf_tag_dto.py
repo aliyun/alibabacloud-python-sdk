@@ -8,11 +8,13 @@ class OpenStructDlfTagDto(DaraModel):
     def __init__(
         self,
         snapshot_id: int = None,
+        snapshot_id_string: str = None,
         tag_name: str = None,
         time_millis: int = None,
         total_record_count: int = None,
     ):
         self.snapshot_id = snapshot_id
+        self.snapshot_id_string = snapshot_id_string
         self.tag_name = tag_name
         self.time_millis = time_millis
         self.total_record_count = total_record_count
@@ -27,6 +29,9 @@ class OpenStructDlfTagDto(DaraModel):
             result = _map
         if self.snapshot_id is not None:
             result['snapshotId'] = self.snapshot_id
+
+        if self.snapshot_id_string is not None:
+            result['snapshotIdString'] = self.snapshot_id_string
 
         if self.tag_name is not None:
             result['tagName'] = self.tag_name
@@ -43,6 +48,9 @@ class OpenStructDlfTagDto(DaraModel):
         m = m or dict()
         if m.get('snapshotId') is not None:
             self.snapshot_id = m.get('snapshotId')
+
+        if m.get('snapshotIdString') is not None:
+            self.snapshot_id_string = m.get('snapshotIdString')
 
         if m.get('tagName') is not None:
             self.tag_name = m.get('tagName')

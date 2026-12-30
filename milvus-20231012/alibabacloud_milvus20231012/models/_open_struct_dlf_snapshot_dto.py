@@ -12,6 +12,7 @@ class OpenStructDlfSnapshotDto(DaraModel):
         delta_record_count: int = None,
         schema_id: int = None,
         snapshot_id: int = None,
+        snapshot_id_string: str = None,
         time_millis: int = None,
         total_record_count: int = None,
     ):
@@ -20,6 +21,7 @@ class OpenStructDlfSnapshotDto(DaraModel):
         self.delta_record_count = delta_record_count
         self.schema_id = schema_id
         self.snapshot_id = snapshot_id
+        self.snapshot_id_string = snapshot_id_string
         self.time_millis = time_millis
         self.total_record_count = total_record_count
 
@@ -46,6 +48,9 @@ class OpenStructDlfSnapshotDto(DaraModel):
         if self.snapshot_id is not None:
             result['snapshotId'] = self.snapshot_id
 
+        if self.snapshot_id_string is not None:
+            result['snapshotIdString'] = self.snapshot_id_string
+
         if self.time_millis is not None:
             result['timeMillis'] = self.time_millis
 
@@ -70,6 +75,9 @@ class OpenStructDlfSnapshotDto(DaraModel):
 
         if m.get('snapshotId') is not None:
             self.snapshot_id = m.get('snapshotId')
+
+        if m.get('snapshotIdString') is not None:
+            self.snapshot_id_string = m.get('snapshotIdString')
 
         if m.get('timeMillis') is not None:
             self.time_millis = m.get('timeMillis')

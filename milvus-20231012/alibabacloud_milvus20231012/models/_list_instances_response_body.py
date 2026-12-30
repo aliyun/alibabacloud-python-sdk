@@ -148,22 +148,22 @@ class ListInstancesResponseBodyData(DaraModel):
         # The instance status. Valid values:
         # - creating: The instance is being created.
         # - running: The instance is running.
-        # - updating: The instance is being upgraded, such as cluster specification changes, configuration modifications, and public endpoint toggling.
-        # - disable: The instance is unavailable because the cluster has expired and requires renewal.
+        # - updating: The instance is being upgraded, such as cluster scaling, configuration changes, and enabling or disabling public network access.
+        # - disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.
         # - deleting: The instance is being deleted.
         # - deleted: The instance is deleted.
         self.instance_status = instance_status
         # The node type.
         self.node_type = node_type
-        # Indicates whether the public endpoint is enabled.
+        # Indicates whether public network access is enabled.
         self.open_public_net = open_public_net
         # The edition details. Valid values:
-        # - trial: trial edition
-        # - standard: standard edition
+        # - trial: Starter Edition.
+        # - standard: Standard Edition.
         self.package_type = package_type
         # The billing method. Valid values:
-        # - 0: pay-as-you-go
-        # - 1: subscription
+        # - 0: Pay-as-you-go.
+        # - 1: Subscription.
         self.pay_type = pay_type
         # The commodity code.
         self.product_code = product_code
@@ -173,7 +173,7 @@ class ListInstancesResponseBodyData(DaraModel):
         self.resource_group_id = resource_group_id
         # The account ID of the resource owner.
         self.resource_owner_id = resource_owner_id
-        # The running duration of the instance, in seconds.
+        # The runtime of the instance, in seconds.
         self.running_time = running_time
         # The security group ID.
         self.sg_id = sg_id
@@ -187,7 +187,7 @@ class ListInstancesResponseBodyData(DaraModel):
         self.vpc_id = vpc_id
         # The vSwitch ID.
         self.vsw_id = vsw_id
-        # The zone.
+        # The zone ID.
         self.zone_id = zone_id
 
     def validate(self):
@@ -402,11 +402,11 @@ class ListInstancesResponseBodyDataClusterInfo(DaraModel):
         total_cu_num: int = None,
         total_disk_size: int = None,
     ):
-        # The port of the Attu component.
+        # The Attu component port.
         self.attu_port = attu_port
-        # The public endpoint.
+        # The public network address.
         self.internet_url = internet_url
-        # The internal endpoint.
+        # The internal network address.
         self.intranet_url = intranet_url
         # The resource details.
         self.milvus_resource_info_list = milvus_resource_info_list

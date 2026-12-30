@@ -18,19 +18,19 @@ class DescribeAccessControlListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed information about the failed permission verification.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
-        # The returned result.
+        # The response data.
         self.data = data
         # The error message.
         self.err_message = err_message
-        # The error code returned.
+        # The error code.
         self.error_code = error_code
-        # The HTTP status code.
+        # The HTTP request status code.
         self.http_status_code = http_status_code
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -97,9 +97,9 @@ class DescribeAccessControlListResponseBodyData(DaraModel):
         acl_id: str = None,
         cidr: List[str] = None,
     ):
-        # AclId for public network access control.
+        # The ACL ID for public network access control.
         self.acl_id = acl_id
-        # The CIDR blocks.
+        # The CIDR block.
         self.cidr = cidr
 
     def validate(self):

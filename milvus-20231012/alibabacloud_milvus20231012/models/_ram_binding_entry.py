@@ -11,11 +11,8 @@ class RamBindingEntry(DaraModel):
         bound_user_name: str = None,
         milvus_username: str = None,
     ):
-        # The bound Alibaba Cloud UID.
         self.bound_uid = bound_uid
-        # The name of the bound RAM user.
         self.bound_user_name = bound_user_name
-        # The Milvus database username.
         self.milvus_username = milvus_username
 
     def validate(self):

@@ -12,13 +12,9 @@ class RamAccount(DaraModel):
         uid: str = None,
         user_name: str = None,
     ):
-        # Indicates whether the RAM user can be bound.
         self.bindable = bindable
-        # The display name.
         self.display_name = display_name
-        # The Alibaba Cloud UID.
         self.uid = uid
-        # The RAM username.
         self.user_name = user_name
 
     def validate(self):

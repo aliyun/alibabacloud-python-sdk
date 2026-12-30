@@ -11,11 +11,8 @@ class DlfDatabase(DaraModel):
         description: str = None,
         table_count: int = None,
     ):
-        # The database name.
         self.database_name = database_name
-        # The database description.
         self.description = description
-        # The number of tables.
         self.table_count = table_count
 
     def validate(self):

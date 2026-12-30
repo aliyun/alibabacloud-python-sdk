@@ -90,6 +90,7 @@ from ._instance_detail import InstanceDetailTags
 from ._instance_detail import InstanceDetailVSwitchIds
 from ._migration_source import MigrationSourceAuthInfo
 from ._migration_source import MigrationSourceEndpoint
+from ._price_info import PriceInfoMaxPriceModules
 from ._price_info import PriceInfoPriceModules
 from ._price_info import PriceInfoRules
 from ._scaling_rule import ScalingRuleAdjustInfos
@@ -209,6 +210,7 @@ __all__ = [
     InstanceDetailVSwitchIds,
     MigrationSourceAuthInfo,
     MigrationSourceEndpoint,
+    PriceInfoMaxPriceModules,
     PriceInfoPriceModules,
     PriceInfoRules,
     ScalingRuleAdjustInfos,

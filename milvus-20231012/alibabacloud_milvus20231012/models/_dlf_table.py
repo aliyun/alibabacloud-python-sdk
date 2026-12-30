@@ -13,15 +13,10 @@ class DlfTable(DaraModel):
         table_name: str = None,
         table_type: str = None,
     ):
-        # The table description.
         self.description = description
-        # The table storage location.
         self.location = location
-        # The table format.
         self.table_format = table_format
-        # The table name.
         self.table_name = table_name
-        # The table type.
         self.table_type = table_type
 
     def validate(self):

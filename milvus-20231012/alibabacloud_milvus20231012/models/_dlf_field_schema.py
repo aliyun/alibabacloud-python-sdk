@@ -18,25 +18,15 @@ class DlfFieldSchema(DaraModel):
         nullable: bool = None,
         unsupported_reason: str = None,
     ):
-        # The field comment.
         self.comment = comment
-        # The vector dimensions.
         self.dimension = dimension
-        # The DLF field type.
         self.dlf_field_type = dlf_field_type
-        # The field name.
         self.field_name = field_name
-        # Indicates whether the field is a primary key.
         self.is_primary_key = is_primary_key
-        # Indicates whether mapping is supported.
         self.is_supported = is_supported
-        # Indicates whether the field is a vector field.
         self.is_vector_field = is_vector_field
-        # The Milvus field type.
         self.milvus_field_type = milvus_field_type
-        # Indicates whether the field can be null.
         self.nullable = nullable
-        # The reason mapping is not supported.
         self.unsupported_reason = unsupported_reason
 
     def validate(self):

@@ -13,13 +13,13 @@ class UnTagResourcesShrinkRequest(DaraModel):
         resource_type: str = None,
         tag_key_shrink: str = None,
     ):
-        # Specifies whether to remove all tags from the resources. This parameter takes effect only when the TagKey parameter is left empty. Valid values: true, false, True, and False. Default: false.
+        # Specifies whether to delete all tags. This parameter takes effect only when the tags parameter is empty. Valid values: true, false, True, and False. Default value: false.
         self.all = all
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource IDs. A maximum of 50 resource IDs are supported.
+        # The resource IDs. You can specify up to 50 resource IDs.
         # 
         # This parameter is required.
         self.resource_id_shrink = resource_id_shrink
@@ -27,7 +27,7 @@ class UnTagResourcesShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tag keys to remove. A maximum of 20 tag keys are supported.
+        # The tag keys. You can specify up to 20 tag keys.
         self.tag_key_shrink = tag_key_shrink
 
     def validate(self):

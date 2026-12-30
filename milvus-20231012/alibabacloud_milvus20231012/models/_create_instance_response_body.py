@@ -12,7 +12,7 @@ class CreateInstanceResponseBody(DaraModel):
         data: main_models.CreateInstanceResponseBodyData = None,
         success: bool = None,
     ):
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
         # The returned result.
         self.data = data

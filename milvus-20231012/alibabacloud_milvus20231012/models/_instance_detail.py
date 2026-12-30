@@ -65,8 +65,8 @@ class InstanceDetail(DaraModel):
         # The order ID.
         self.order_id = order_id
         # The billing method. Valid values:
-        # - PayAsYouGo: pay-as-you-go billing method.
-        # - Subscription: subscription.
+        # - PayAsYouGo: pay-as-you-go billing method
+        # - Subscription: subscription
         self.payment_type = payment_type
         # The region ID.
         self.region_id = region_id
@@ -79,8 +79,8 @@ class InstanceDetail(DaraModel):
         # The instance status. Valid values:
         # - creating: The instance is being created.
         # - running: The instance is running.
-        # - updating: The instance is being upgraded, such as cluster scaling, configuration changes, and enabling or disabling public network access.
-        # - disable: The instance is unavailable. The cluster has expired and must be renewed for activation.
+        # - updating: The instance is being updated, such as cluster scaling, configuration changes, and enabling or disabling public network access.
+        # - disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.
         # - deleting: The instance is being deleted.
         # - deleted: The instance is deleted.
         self.status = status
@@ -90,7 +90,7 @@ class InstanceDetail(DaraModel):
         self.v_switch_ids = v_switch_ids
         # The VPC ID.
         self.vpc_id = vpc_id
-        # The zone ID of the instance.
+        # The ID of the zone where the instance is located.
         self.zone_id = zone_id
 
     def validate(self):
@@ -361,13 +361,13 @@ class InstanceDetailComponents(DaraModel):
         self.cu_num = cu_num
         # The CU type.
         self.cu_type = cu_type
-        # The query node data cloud disk configuration.
+        # The data cloud disk configuration of the query node.
         self.data_disk = data_disk
-        # The disk size type of the query node. The value is Large for storage-optimized configurations, and Normal for other configurations.
+        # The disk size type of the query node. The value is Large for storage-optimized configurations and Normal for other configurations.
         self.disk_size_type = disk_size_type
         # The billing method of the component.
         self.pay_type = pay_type
-        # The pod list of the component.
+        # The list of pods for the component.
         self.pods_list = pods_list
         # The number of replicas.
         self.replica = replica
@@ -453,7 +453,7 @@ class InstanceDetailComponentsPodsList(DaraModel):
         pod_id: str = None,
         pod_name: str = None,
     ):
-        # The Pod ID.
+        # The pod ID.
         self.pod_id = pod_id
         # The pod name.
         self.pod_name = pod_name
@@ -492,7 +492,7 @@ class InstanceDetailComponentsDataDisk(DaraModel):
         size: int = None,
         storage_class: str = None,
     ):
-        # Specifies whether to enable the data cloud disk for the query node.
+        # Specifies whether the data cloud disk of the query node is enabled.
         self.enabled = enabled
         # The performance level of the ESSD.
         self.performance_level = performance_level

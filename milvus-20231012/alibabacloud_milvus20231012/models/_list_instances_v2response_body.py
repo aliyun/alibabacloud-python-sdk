@@ -21,13 +21,13 @@ class ListInstancesV2ResponseBody(DaraModel):
         self.request_id = request_id
         # The list of instances.
         self.instances = instances
-        # The maximum number of records to retrieve in a single request.
+        # The maximum number of records to return in a single request.
         self.max_results = max_results
-        # The pagination token (not currently enabled).
+        # The pagination token. This parameter is currently not enabled.
         self.next_token = next_token
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The total number of records.
+        # The total number of entries.
         self.total = total
 
     def validate(self):

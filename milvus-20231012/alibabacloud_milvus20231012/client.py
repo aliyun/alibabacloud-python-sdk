@@ -2,14 +2,33 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+import builtins as _builtins
+import importlib as _importlib
+
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_milvus20231012 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
 from darabonba.core import DaraCore as DaraCore
 from darabonba.runtime import RuntimeOptions
+
+def _get_product_version(package_name):
+  try:
+    return _importlib.import_module('importlib.metadata').version(package_name) or 'u'
+  except ImportError:
+    try:
+      return _importlib.import_module('pkg_resources').get_distribution(package_name).version or 'u'
+    except Exception:
+      pass
+  except Exception:
+    pass
+  try:
+    return _importlib.import_module(__package__).__version__ or 'u'
+  except Exception:
+    return 'u'
 
 """
 """
@@ -20,9 +39,23 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        _endpoint_source = _builtins.getattr(self, '_endpoint', None)
+        self._product_id = 'milvus'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('milvus', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
+        if _builtins.getattr(self, '_attribute_map', None) is not None:
+            if self._attribute_map.key is None:
+                self._attribute_map.key = {}
+            self._attribute_map.key['productVersion'] = _get_product_version("alibabacloud_milvus20231012")
+            if not _builtins.getattr(self, '_endpoint', None):
+                self._attribute_map.key['endpointSource'] = 'u'
+            elif _builtins.getattr(self, '_endpoint', None) != _endpoint_source:
+                self._attribute_map.key['endpointSource'] = 'l'
+            else:
+                self._attribute_map.key['endpointSource'] = 'p'
 
     def get_endpoint(
         self,
@@ -286,6 +319,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateInstanceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.client_token):
@@ -372,6 +407,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateInstanceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.client_token):
@@ -960,6 +997,10 @@ class Client(OpenApiClient):
             query['ResourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.tag_shrink):
             query['Tag'] = request.tag_shrink
+        if not DaraCore.is_null(request.db_version):
+            query['dbVersion'] = request.db_version
+        if not DaraCore.is_null(request.exclude_db_version):
+            query['excludeDbVersion'] = request.exclude_db_version
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -1006,6 +1047,10 @@ class Client(OpenApiClient):
             query['ResourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.tag_shrink):
             query['Tag'] = request.tag_shrink
+        if not DaraCore.is_null(request.db_version):
+            query['dbVersion'] = request.db_version
+        if not DaraCore.is_null(request.exclude_db_version):
+            query['excludeDbVersion'] = request.exclude_db_version
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -1645,6 +1690,8 @@ class Client(OpenApiClient):
             body['instanceId'] = request.instance_id
         if not DaraCore.is_null(request.instance_name):
             body['instanceName'] = request.instance_name
+        if not DaraCore.is_null(request.resize_preview_id):
+            body['resizePreviewId'] = request.resize_preview_id
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query),
@@ -1693,6 +1740,8 @@ class Client(OpenApiClient):
             body['instanceId'] = request.instance_id
         if not DaraCore.is_null(request.instance_name):
             body['instanceName'] = request.instance_name
+        if not DaraCore.is_null(request.resize_preview_id):
+            body['resizePreviewId'] = request.resize_preview_id
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query),
