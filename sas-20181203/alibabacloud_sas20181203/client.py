@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+import builtins as _builtins
+import importlib as _importlib
 import json
 
 from typing import Dict, Generator, AsyncGenerator
@@ -14,6 +16,21 @@ from alibabacloud_tea_openapi.utils import Utils
 from darabonba.core import DaraCore as DaraCore
 from darabonba.runtime import RuntimeOptions
 
+def _get_product_version(package_name):
+  try:
+    return _importlib.import_module('importlib.metadata').version(package_name) or 'u'
+  except ImportError:
+    try:
+      return _importlib.import_module('pkg_resources').get_distribution(package_name).version or 'u'
+    except Exception:
+      pass
+  except Exception:
+    pass
+  try:
+    return _importlib.import_module(__package__).__version__ or 'u'
+  except Exception:
+    return 'u'
+
 """
 """
 class Client(OpenApiClient):
@@ -23,6 +40,7 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        _endpoint_source = _builtins.getattr(self, '_endpoint', None)
         self._product_id = 'Sas'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
@@ -70,6 +88,16 @@ class Client(OpenApiClient):
         }
         self.check_config(config)
         self._endpoint = self.get_endpoint('sas', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
+        if _builtins.getattr(self, '_attribute_map', None) is not None:
+            if self._attribute_map.key is None:
+                self._attribute_map.key = {}
+            self._attribute_map.key['productVersion'] = _get_product_version("alibabacloud_sas20181203")
+            if not _builtins.getattr(self, '_endpoint', None):
+                self._attribute_map.key['endpointSource'] = 'u'
+            elif _builtins.getattr(self, '_endpoint', None) != _endpoint_source:
+                self._attribute_map.key['endpointSource'] = 'l'
+            else:
+                self._attribute_map.key['endpointSource'] = 'p'
 
     def get_endpoint(
         self,
@@ -75058,12 +75086,16 @@ class Client(OpenApiClient):
             query['AuthItem'] = request.auth_item
         if not DaraCore.is_null(request.auto_bind):
             query['AutoBind'] = request.auto_bind
+        if not DaraCore.is_null(request.auto_open_serverless):
+            query['AutoOpenServerless'] = request.auto_open_serverless
         if not DaraCore.is_null(request.bind_all):
             query['BindAll'] = request.bind_all
         if not DaraCore.is_null(request.bind_app_list):
             query['BindAppList'] = request.bind_app_list
         if not DaraCore.is_null(request.bind_asset_type):
             query['BindAssetType'] = request.bind_asset_type
+        if not DaraCore.is_null(request.bind_template_id_list):
+            query['BindTemplateIdList'] = request.bind_template_id_list
         if not DaraCore.is_null(request.bind_uuid_list):
             query['BindUuidList'] = request.bind_uuid_list
         if not DaraCore.is_null(request.client_token):
@@ -75084,6 +75116,8 @@ class Client(OpenApiClient):
             query['ResourceDirectoryUid'] = request.resource_directory_uid
         if not DaraCore.is_null(request.un_bind_app_list):
             query['UnBindAppList'] = request.un_bind_app_list
+        if not DaraCore.is_null(request.un_bind_template_id_list):
+            query['UnBindTemplateIdList'] = request.un_bind_template_id_list
         if not DaraCore.is_null(request.un_bind_uuid_list):
             query['UnBindUuidList'] = request.un_bind_uuid_list
         req = open_api_util_models.OpenApiRequest(
@@ -75118,12 +75152,16 @@ class Client(OpenApiClient):
             query['AuthItem'] = request.auth_item
         if not DaraCore.is_null(request.auto_bind):
             query['AutoBind'] = request.auto_bind
+        if not DaraCore.is_null(request.auto_open_serverless):
+            query['AutoOpenServerless'] = request.auto_open_serverless
         if not DaraCore.is_null(request.bind_all):
             query['BindAll'] = request.bind_all
         if not DaraCore.is_null(request.bind_app_list):
             query['BindAppList'] = request.bind_app_list
         if not DaraCore.is_null(request.bind_asset_type):
             query['BindAssetType'] = request.bind_asset_type
+        if not DaraCore.is_null(request.bind_template_id_list):
+            query['BindTemplateIdList'] = request.bind_template_id_list
         if not DaraCore.is_null(request.bind_uuid_list):
             query['BindUuidList'] = request.bind_uuid_list
         if not DaraCore.is_null(request.client_token):
@@ -75144,6 +75182,8 @@ class Client(OpenApiClient):
             query['ResourceDirectoryUid'] = request.resource_directory_uid
         if not DaraCore.is_null(request.un_bind_app_list):
             query['UnBindAppList'] = request.un_bind_app_list
+        if not DaraCore.is_null(request.un_bind_template_id_list):
+            query['UnBindTemplateIdList'] = request.un_bind_template_id_list
         if not DaraCore.is_null(request.un_bind_uuid_list):
             query['UnBindUuidList'] = request.un_bind_uuid_list
         req = open_api_util_models.OpenApiRequest(

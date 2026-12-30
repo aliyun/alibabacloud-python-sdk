@@ -20,7 +20,7 @@ class ListAgentlessAssetRequest(DaraModel):
         scan_region_id: str = None,
         target_type: int = None,
     ):
-        # The page number of the current page during paging for a paged query.
+        # The page number of the current page for paging in a paged query.
         self.current_page = current_page
         # The cloud disk type. Valid values:
         # 
@@ -34,20 +34,22 @@ class ListAgentlessAssetRequest(DaraModel):
         self.instance_ids = instance_ids
         # The name of the asset instance.
         self.instance_name = instance_name
-        # The maximum number of entries to return per page during paging for a paged query.
+        # The maximum number of entries to return on each page for paging in a paged query.
         self.page_size = page_size
         # The operating system type.
         self.platform = platform
+        # The ID of the Alibaba Cloud account that belongs to the member accounts in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The region ID.
         self.scan_region_id = scan_region_id
-        # The object type. Valid values:
+        # The object type to scan. Valid values:
         # 
         # - **3**: user snapshot
         # 
         # - **4**: custom image
         # 
-        # This parameter is required. If this parameter is not specified, the service returns InvalidTargetTypeParam (HTTP 400).
+        # This parameter is required. If it is not provided, the service returns InvalidTargetTypeParam (HTTP 400).
         self.target_type = target_type
 
     def validate(self):

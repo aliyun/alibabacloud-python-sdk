@@ -1,3 +1,11 @@
+2026-12-30 Version: 12.4.1
+- Update API ModifyServerlessAuthToMachine: add request parameters AutoOpenServerless.
+- Update API ModifyServerlessAuthToMachine: add request parameters BindTemplateIdList.
+- Update API ModifyServerlessAuthToMachine: add request parameters UnBindTemplateIdList.
+- Update API UpdateMultiUserInstances: add request parameters MemberInstances.$.OrderId.
+- Update API UpdateMultiUserInstances: add response parameters Body.Result.$.OrderId.
+
+
 2026-12-29 Version: 12.4.0
 - Support API GetAttackSurfaceBillingStatistics.
 - Support API GetAttackSurfaceConfig.

@@ -16,7 +16,7 @@ class UpdateMultiUserInstancesRequest(DaraModel):
         # The member instances.
         self.member_instances = member_instances
         # The ID of the member accounts in the resource folder (Alibaba Cloud account).
-        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
@@ -65,6 +65,7 @@ class UpdateMultiUserInstancesRequestMemberInstances(DaraModel):
         image_scan_capacity: int = None,
         instance_id: str = None,
         opt_type: str = None,
+        order_id: int = None,
         rasp_capacity: int = None,
         sdk_capacity: int = None,
         sls_capacity: int = None,
@@ -80,9 +81,8 @@ class UpdateMultiUserInstancesRequestMemberInstances(DaraModel):
         # The anti-ransomware capacity allocated to the member. Unit: GB.
         self.anti_ransomware_capacity = anti_ransomware_capacity
         # The billing method. Valid values:
-        # - **PREPAID**: subscription.
-        # - **POSTPAID**: pay-as-you-go.
-        # Default value: POSTPAID.
+        # - **PREPAID**: subscription
+        # - **POSTPAID** (default): pay-as-you-go
         self.charge_type = charge_type
         # The number of cloud platform configuration check scans allocated to the member. Unit: scans per month.
         self.cspm_capacity = cspm_capacity
@@ -92,14 +92,16 @@ class UpdateMultiUserInstancesRequestMemberInstances(DaraModel):
         self.honeypot_capacity = honeypot_capacity
         # The number of image scan authorizations allocated to the member.
         self.image_scan_capacity = image_scan_capacity
-        # The Security Center instance ID purchased by the member accounts.
+        # The instance ID of the Security Center purchased by the member accounts.
         self.instance_id = instance_id
         # The operation type. Valid values:  
         # - **ADD**: add 
         # - **CHANGE**: change
         # - **DEL**: delete
         self.opt_type = opt_type
-        # The number of application protection authorizations allocated to the member. Unit: authorizations per month.
+        # The synthetic order ID pre-registered by the frontend for custom binding during new purchases. This is not a real transaction order ID. If you specify this parameter, the system uses it and skips the default binding. If you do not specify this parameter, the backend generates an ID and performs the default binding.
+        self.order_id = order_id
+        # The application protection quota allocated to the member. Unit: quotas per month.
         self.rasp_capacity = rasp_capacity
         # The number of malicious file detection SDK authorizations allocated to the member.
         self.sdk_capacity = sdk_capacity
@@ -111,9 +113,9 @@ class UpdateMultiUserInstancesRequestMemberInstances(DaraModel):
         self.status = status
         # The threat analysis capacity allocated to the member. Unit: GB.
         self.threat_analysis_capacity = threat_analysis_capacity
-        # The log ingestion traffic for Cloud Threat Detection and Response (CTDR) allocated to the member. Unit: GB per day.
+        # The log ingestion traffic for Cloud Threat Detection and Response allocated to the member. Unit: GB per day.
         self.threat_analysis_flow = threat_analysis_flow
-        # The Security Center edition to be bound. Valid values:  
+        # The Security Center edition to bind. Valid values:  
         # - **1**: Free Edition 
         # - **3**: Enterprise Edition
         # - **5**: Premium Edition
@@ -162,6 +164,9 @@ class UpdateMultiUserInstancesRequestMemberInstances(DaraModel):
 
         if self.opt_type is not None:
             result['OptType'] = self.opt_type
+
+        if self.order_id is not None:
+            result['OrderId'] = self.order_id
 
         if self.rasp_capacity is not None:
             result['RaspCapacity'] = self.rasp_capacity
@@ -223,6 +228,9 @@ class UpdateMultiUserInstancesRequestMemberInstances(DaraModel):
         if m.get('OptType') is not None:
             self.opt_type = m.get('OptType')
 
+        if m.get('OrderId') is not None:
+            self.order_id = m.get('OrderId')
+
         if m.get('RaspCapacity') is not None:
             self.rasp_capacity = m.get('RaspCapacity')
 
@@ -262,9 +270,9 @@ class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary(DaraModel):
         ecs_count: int = None,
         version: int = None,
     ):
-        # The number of core authorizations allocated to the member.
+        # The number of authorized cores allocated to the member.
         self.core_count = core_count
-        # The number of ECS instance authorizations allocated to the member.
+        # The number of authorized instances allocated to the member.
         self.ecs_count = ecs_count
         # The Security Center edition of the member accounts. Valid values:  
         # - **1**: Free Edition 
@@ -272,7 +280,7 @@ class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary(DaraModel):
         # - **5**: Premium Edition
         # - **6**: Anti-virus Edition    
         # - **7**: Ultimate Edition   
-        # - **8**: Multi-edition   
+        # - **8**: Multiple editions   
         # - **10**: Value-added services only
         self.version = version
 

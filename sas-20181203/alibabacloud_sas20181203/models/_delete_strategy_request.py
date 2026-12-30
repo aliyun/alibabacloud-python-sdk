@@ -16,11 +16,13 @@ class DeleteStrategyRequest(DaraModel):
         # 
         # This parameter is required.
         self.id = id
-        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # Specifies the language for the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member account (Alibaba Cloud account) in the resource directory.
+        # >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The source IP address.
         self.source_ip = source_ip

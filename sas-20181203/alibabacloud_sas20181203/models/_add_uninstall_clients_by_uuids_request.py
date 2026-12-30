@@ -16,16 +16,17 @@ class AddUninstallClientsByUuidsRequest(DaraModel):
     ):
         # The method name. Default value: init.
         self.call_method = call_method
-        # The feedback.
+        # The feedback information.
         self.feedback = feedback
-        # The region in which the server resides.
+        # The region where the server is located.
         self.region = region
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+        # The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
         self.source_ip = source_ip
-        # The UUID of the server that you want to unbind. Separate multiple UUIDs with commas (,).
-        # 
-        # >  You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to query the UUIDs of servers.
+        # The UUIDs of the non-Alibaba Cloud servers to unbind. Separate multiple UUIDs with commas (,).
+        # > Call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.uuids = uuids
