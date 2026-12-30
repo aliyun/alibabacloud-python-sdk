@@ -11,7 +11,7 @@ class DescribeCACertificateRequest(DaraModel):
     ):
         # The unique identifier of the CA certificate that you want to query.
         # 
-        # > You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/465957.html) to query the unique identifiers of all CA certificates.
+        # > You can call the [DescribeCACertificateList](https://help.aliyun.com/document_detail/465957.html) operation to query the unique identifiers of all CA certificates.
         self.identifier = identifier
 
     def validate(self):

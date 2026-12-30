@@ -13,9 +13,9 @@ class ListTagResourcesResponseBody(DaraModel):
         data: main_models.ListTagResourcesResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The data returned by the API operation.
         self.data = data
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -53,11 +53,10 @@ class ListTagResourcesResponseBodyData(DaraModel):
         next_token: str = None,
         tag_resources: main_models.ListTagResourcesResponseBodyDataTagResources = None,
     ):
-        # The maximum number of entries returned for this call.
+        # The maximum number of entries to return for the current request.
         self.max_results = max_results
-        # The token that is used to start the next query. If this parameter is empty, no more results exist.
+        # The token for the next query. An empty value indicates that no more results are available.
         self.next_token = next_token
-        # The tag resources.
         self.tag_resources = tag_resources
 
     def validate(self):

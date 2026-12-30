@@ -18,32 +18,36 @@ class ListCertRequest(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The host record bound to the certificate, in the YYYY-MM-DD format.
+        # The host record bound to the certificate (YYYY-MM-DD).
         self.after_date = after_date
-        # The modification time of the certificate, in the YYYY-MM-DD format.
+        # The modification time of the certificate (YYYY-MM-DD).
         self.before_date = before_date
         # The page number of the current page.
         self.current_page = current_page
         # The UUID of the instance.
         self.instance_uuid = instance_uuid
-        # The maximum number of entries to return.
+        # The maximum number of entries to return in this request.
         self.max_results = max_results
-        # The token for the next query. If this parameter is empty, no more results exist.
+        # The token used to start the next query. If NextToken is empty, no more results are available.
         self.next_token = next_token
-        # The identifier of the intermediate CA that issued the certificate. You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/465957.html) to query the unique identifier of a CA certificate.
+        # The identifier of the intermediate CA that issued the certificate. You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/465957.html) to query the unique identifier of the CA certificate.
+        # 
+        # This parameter is actually required. If it is not provided, the API returns MissingParameter.CaIdentifier (400), where CaIdentifier corresponds to ParentIdentifier.
+        # 
+        # You must first call DescribeCACertificateList to obtain the CA identifier and pass it as ParentIdentifier.
         self.parent_identifier = parent_identifier
         # The total size of the certificate. Unit: bytes.
         self.show_size = show_size
-        # The certificate status. Valid values:
+        # The status of the certificate. Valid values:
         # 
         # - ISSUE: Normal.
         # - REVOKE: Revoked.
         self.status = status
-        # The certificate type. Valid values:
+        # The type of the certificate. Valid values:
         # 
-        # - SERVER: server certificate.
-        # - CLIENT: client certificate.
-        # - END_ENTITY: end-entity certificate.
+        # - SERVER: Server certificate.
+        # - CLIENT: Client certificate.
+        # - END_ENTITY: End-entity certificate.
         self.type = type
 
     def validate(self):

@@ -13,7 +13,7 @@ class AssignCertificateCountResponseBody(DaraModel):
     ):
         # The number of allocated certificates.
         self.cert_count = cert_count
-        # The number of free certificates in the current year.
+        # The number of free certificates for the current year. **[Deprecated]**
         self.current_year_free_cert_count = current_year_free_cert_count
         # The request ID.
         self.request_id = request_id

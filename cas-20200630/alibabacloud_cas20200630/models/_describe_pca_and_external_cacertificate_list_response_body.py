@@ -25,7 +25,7 @@ class DescribePcaAndExternalCACertificateListResponseBody(DaraModel):
         self.page_count = page_count
         # The request ID.
         self.request_id = request_id
-        # The number of records to display per page. Default value: 50.
+        # Specifies the number of records to display on each page. Default value: 50.
         self.show_size = show_size
         # The total number of records.
         self.total_count = total_count
@@ -103,6 +103,7 @@ class DescribePcaAndExternalCACertificateListResponseBodyCertificateList(DaraMod
         md_5: str = None,
         organization: str = None,
         organization_unit: str = None,
+        owner_user_id: int = None,
         parent_identifier: str = None,
         sans: str = None,
         serial_number: str = None,
@@ -114,31 +115,33 @@ class DescribePcaAndExternalCACertificateListResponseBodyCertificateList(DaraMod
         x_509certificate: str = None,
         years: int = None,
     ):
-        # The certificate expiration time. The value is a timestamp in milliseconds.
+        # The expiration time of the certificate. The value is a timestamp in milliseconds.
         self.after_date = after_date
-        # The certificate ID.
+        # The ID of the certificate.
         self.algorithm = algorithm
-        # The certificate issuance time. The value is a timestamp in milliseconds.
+        # The issuance time of the certificate. The value is a timestamp in milliseconds.
         self.before_date = before_date
-        # The certificate type.
+        # The type of the certificate.
         self.certificate_type = certificate_type
         # The primary domain name bound to the certificate.
         self.common_name = common_name
         # The country code of the certificate.
         self.country_code = country_code
-        # The certificate ID.
+        # The ID of the certificate.
         self.identifier = identifier
-        # The size of the certificate key. Unit: GB.
+        # The size of the certificate key, in GB.
         self.key_size = key_size
         # The primary domain name bound to the certificate.
         self.locality = locality
         # The MD5 value bound to the certificate.
         self.md_5 = md_5
-        # The certificate organization.
+        # The organization of the certificate.
         self.organization = organization
-        # The certification authority that issued the certificate.
+        # The certificate issuer.
         self.organization_unit = organization_unit
-        # The parent certificate ID.
+        # The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+        self.owner_user_id = owner_user_id
+        # The ID of the parent certificate.
         self.parent_identifier = parent_identifier
         # All domain names bound to the certificate.
         self.sans = sans
@@ -146,30 +149,30 @@ class DescribePcaAndExternalCACertificateListResponseBodyCertificateList(DaraMod
         self.serial_number = serial_number
         # The primary domain name bound to the certificate.
         self.sha_2 = sha_2
-        # The certificate signature algorithm. Valid values:
+        # The signature algorithm of the certificate. Valid values:
         # - **prefix**: Prefix match.
         # - **match**: Exact match.
         # - **any**: Match all.
         self.sign_algorithm = sign_algorithm
         # The certificate state. Valid values:
         # - **success**: Effective.
-        # - **checking**: Checking whether the domain name is on Alibaba Cloud Dynamic Route for CDN.
-        # - **cname_error**: The domain name is not pointed to an Alibaba Cloud Global Accelerator (GA) instance.
+        # - **checking**: Checking whether the domain name is added to Alibaba Cloud DCDN.
+        # - **cname_error**: The domain name is not switched to a Global Accelerator instance.
         # - **domain_invalid**: The domain name contains invalid characters.
         # - **unsupport_wildcard**: Wildcard domain names are not supported.
         self.state = state
         # The certificate status. Valid values:
         # - **payed**: Paid.
-        # - **checking**: Being reviewed.
+        # - **checking**: Under review.
         # - **issued**: Issued.
         # - **revoked**: Revoked.
         # - **checked_fail**: Review failed.
         self.status = status
-        # The certificate subject (owner), represented in DN format.
+        # The subject (owner) of the certificate, represented by a distinguished name (DN).
         self.subject_dn = subject_dn
         # The x.509 certificate.
         self.x_509certificate = x_509certificate
-        # The number of years for which the certificate was purchased.
+        # The purchase duration of the certificate in years.
         self.years = years
 
     def validate(self):
@@ -215,6 +218,9 @@ class DescribePcaAndExternalCACertificateListResponseBodyCertificateList(DaraMod
 
         if self.organization_unit is not None:
             result['OrganizationUnit'] = self.organization_unit
+
+        if self.owner_user_id is not None:
+            result['OwnerUserId'] = self.owner_user_id
 
         if self.parent_identifier is not None:
             result['ParentIdentifier'] = self.parent_identifier
@@ -285,6 +291,9 @@ class DescribePcaAndExternalCACertificateListResponseBodyCertificateList(DaraMod
 
         if m.get('OrganizationUnit') is not None:
             self.organization_unit = m.get('OrganizationUnit')
+
+        if m.get('OwnerUserId') is not None:
+            self.owner_user_id = m.get('OwnerUserId')
 
         if m.get('ParentIdentifier') is not None:
             self.parent_identifier = m.get('ParentIdentifier')

@@ -12,18 +12,21 @@ class GetCaInstanceCrlAddressResponseBody(DaraModel):
         crl_url: str = None,
         hash_code: str = None,
         next_update_time: str = None,
+        owner_user_id: int = None,
         request_id: str = None,
     ):
         # The status of the CA instance.
         self.ca_instance_status = ca_instance_status
-        # The CA type.
+        # The type of the CA.
         self.ca_type = ca_type
         # The CRL URL.
         self.crl_url = crl_url
-        # The hash code used to identify whether new revoked certificates exist in the CRL.
+        # Indicates whether the CRL contains newly revoked certificates.
         self.hash_code = hash_code
-        # The next update time of the CRL. The value is a UNIX timestamp in milliseconds.
+        # The next update time of the CRL. The value is a timestamp in milliseconds.
         self.next_update_time = next_update_time
+        # The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+        self.owner_user_id = owner_user_id
         # Id of the request
         self.request_id = request_id
 
@@ -50,6 +53,9 @@ class GetCaInstanceCrlAddressResponseBody(DaraModel):
         if self.next_update_time is not None:
             result['NextUpdateTime'] = self.next_update_time
 
+        if self.owner_user_id is not None:
+            result['OwnerUserId'] = self.owner_user_id
+
         if self.request_id is not None:
             result['RequestId'] = self.request_id
 
@@ -71,6 +77,9 @@ class GetCaInstanceCrlAddressResponseBody(DaraModel):
 
         if m.get('NextUpdateTime') is not None:
             self.next_update_time = m.get('NextUpdateTime')
+
+        if m.get('OwnerUserId') is not None:
+            self.owner_user_id = m.get('OwnerUserId')
 
         if m.get('RequestId') is not None:
             self.request_id = m.get('RequestId')

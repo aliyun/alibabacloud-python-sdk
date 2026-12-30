@@ -20,53 +20,64 @@ class CreateCustomCertificateRequest(DaraModel):
         validity: str = None,
         custom_identifier: str = None,
     ):
-        # Pass-through parameters.
+        # The pass-through parameter. Call example:
+        # `  {
+        #     "apiPassthrough": {
+        #       "extensions": {
+        #         "keyUsage": {
+        #           "digitalSignature": true,
+        #           "keyEncipherment": true
+        #         },
+        #         "extendedKeyUsages": ["serverAuth", "clientAuth"],
+        #         "subjectAlternativeNames": [
+        #           {"type": "dNSName", "value": "www.example.com"},
+        #           {"type": "dNSName", "value": "example.com"},
+        #           {"type": "iPAddress", "value": "192.168.1.1"}
+        #         ],
+        #         "criticals": ["ExtendedKeyUsages"]
+        #       }
+        #     }
+        #   }`
         self.api_passthrough = api_passthrough
-        # The content of the CSR. You can generate a CSR using tools such as OpenSSL or Keytool. For more information, see [Create a CSR file](https://help.aliyun.com/document_detail/42218.html).
+        # The CSR content. You can generate a CSR by using the OpenSSL or Keytool tool. For more information, see [How to create a CSR file](https://help.aliyun.com/document_detail/42218.html).
         # 
         # This parameter is required.
         self.csr = csr
-        # Specifies whether to include a CRL address.
+        # Specifies whether to include the CRL address. Valid values:
         # 
-        # - 0 - No
-        # 
-        # - 1 - Yes
+        # - 0: No.
+        # - 1: Yes.
         self.enable_crl = enable_crl
-        # Obtain the certificate immediately.
+        # Specifies whether to obtain the certificate immediately. Valid values:
         # 
-        # - 0 - Issue the certificate asynchronously.
-        # 
-        # - 1 - Issue the certificate immediately.
-        # 
-        # - 2 - Issue the certificate immediately and return the CA certificate chain.
+        # - 0: Issues the certificate asynchronously.
+        # - 1: Issues the certificate immediately.
+        # - 2: Issues the certificate immediately and returns the CA certificate chain.
         self.immediately = immediately
-        # The identifier of the CA certificate.
+        # The CA certificate identifier. This parameter must point to a SUB_ROOT (end-entity) CA. If a ROOT CA is used, the API operation returns OperationDenied.NotSupport.
         # 
         # This parameter is required.
         self.parent_identifier = parent_identifier
-        # The ID of the resource group. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
+        # The resource group ID. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) API operation.
         self.resource_group_id = resource_group_id
         # The list of tags.
         self.tags = tags
-        # The validity period of the certificate. This period cannot exceed the validity period of the instance. You can use relative time or absolute time.
+        # The certificate validity period. The validity period cannot exceed the instance validity period. Both relative time and absolute time are supported.
         # 
-        # Relative time: Supports years, months, and days.
+        # Relative time: The supported units are year, month, and day.
         # 
-        # - Year - y
+        # - Year: y
+        # - Month: m
+        # - Day: d
         # 
-        # - Month - m
+        # Absolute time: GMT time is used. Format: `yyyy-MM-dd\"T\"HH:mm:ss\"Z\"`
         # 
-        # - Day - d
-        # 
-        # Absolute time: Uses GMT. Format: `yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\"`
-        # 
-        # - Specify the end time - $NotAfter
-        # 
-        # - Specify the start and end times - $NotBefore/$NotAfter
+        # - Specify the end time: $NotAfter
+        # - Specify the start time and end time: $NotBefore/$NotAfter
         # 
         # This parameter is required.
         self.validity = validity
-        # A custom identifier.
+        # The user-defined identifier.
         self.custom_identifier = custom_identifier
 
     def validate(self):
@@ -194,9 +205,9 @@ class CreateCustomCertificateRequestApiPassthrough(DaraModel):
     ):
         # The certificate extensions.
         self.extensions = extensions
-        # The custom serial number of the certificate. Must be a long integer.
+        # The serial number of the custom certificate (must be a long integer).
         self.serial_number = serial_number
-        # The certificate subject.
+        # The certificate subject name.
         self.subject = subject
 
     def validate(self):
@@ -247,19 +258,20 @@ class CreateCustomCertificateRequestApiPassthroughSubject(DaraModel):
         organization_unit: str = None,
         state: str = None,
     ):
-        # The common name of the certificate user.
+        # The common name of the certificate subject.
         self.common_name = common_name
-        # The country code. Use the two-letter country code from ISO 3166-1. For more information, see [ISO](https://www.iso.org/obp/ui/#search/code/).
+        # The country code. Use the two-letter country code defined in ISO 3166-1. For more information, see [ISO](https://www.iso.org/obp/ui/#search/code/).
         self.country = country
-        # The custom subject properties of the certificate.
+        # The subject property of the custom certificate.
         self.custom_attributes = custom_attributes
-        # The name of the city where the organization is located. Chinese characters and letters are supported.
+        # The name of the city where the organization is located. Chinese and English characters are supported.
         self.locality = locality
-        # The name of the organization.
+        # The organization name.
         self.organization = organization
-        # The name of the department or branch within the organization.
+        # The name of the department or branch under the organization.
         self.organization_unit = organization_unit
-        # The province or state where the organization is located.
+        # <props="china">The name of the province, municipality, or autonomous region where the organization associated with the CA certificate is located.
+        # <props="intl">The name of the province or state where the organization associated with the CA certificate is located.
         self.state = state
 
     def validate(self):
@@ -332,35 +344,23 @@ class CreateCustomCertificateRequestApiPassthroughSubjectCustomAttributes(DaraMo
         object_identifier: str = None,
         value: str = None,
     ):
-        # The key of the custom property. It must comply with industry standards. Examples:
+        # The custom attribute key, which must comply with industry standards. Examples:
         # 
         # - 2.5.4.6: Country code
-        # 
         # - 2.5.4.10: Organization
-        # 
         # - 2.5.4.11: Organizational unit name
-        # 
         # - 2.5.4.12: Title
-        # 
         # - 2.5.4.3: Common name
-        # 
         # - 2.5.4.9: Street
-        # 
         # - 2.5.4.5: Serial number
-        # 
         # - 2.5.4.7: Locality
-        # 
         # - 2.5.4.8: State or province
-        # 
         # - 1.3.6.1.4.1.37244.1.1: Matter certificate - Node ID
-        # 
         # - 1.3.6.1.4.1.37244.1.5: Matter certificate - Fabric ID
-        # 
         # - 1.3.6.1.4.1.37244.2.1: Matter certificate Vendor ID (VID)
-        # 
         # - 1.3.6.1.4.1.37244.2.2: Matter certificate Product ID (PID)
         self.object_identifier = object_identifier
-        # The value of the custom property.
+        # The custom attribute value.
         self.value = value
 
     def validate(self):
@@ -397,13 +397,13 @@ class CreateCustomCertificateRequestApiPassthroughExtensions(DaraModel):
         key_usage: main_models.CreateCustomCertificateRequestApiPassthroughExtensionsKeyUsage = None,
         subject_alternative_names: List[main_models.CreateCustomCertificateRequestApiPassthroughExtensionsSubjectAlternativeNames] = None,
     ):
-        # If an extension is critical, its name is included in the criticals list.
+        # Controls the critical flag of the extension. If a parameter is required, the criticals list includes the parameter name.
         self.criticals = criticals
-        # The extended key usages.
+        # The extended key usages. Type: List<String>. The following predefined names and custom OIDs are supported:
         self.extended_key_usages = extended_key_usages
         # The key usage.
         self.key_usage = key_usage
-        # The subject alternative names (SANs) of the certificate.
+        # The subject alternative names (SANs). Type: List<Extensions.SubjectAlternativeName>. Each item contains type (GeneralNameType enum) and value (string).
         self.subject_alternative_names = subject_alternative_names
 
     def validate(self):
@@ -461,19 +461,26 @@ class CreateCustomCertificateRequestApiPassthroughExtensionsSubjectAlternativeNa
         type: str = None,
         value: str = None,
     ):
-        # The following values are allowed:
+        # Valid values:
         # 
-        # - rfc822Name - Email address
-        # 
-        # - dNSName - Domain name
-        # 
-        # - uniformResourceIdentifier - Uniform Resource Identifier (URI)
-        # 
-        # - iPAddress - IP address
+        # - otherName: A value starting with # indicates hex-encoded ASN1; otherwise, it is a UTF8String.
+        # - rfc822Name: Email address.
+        # - dNSName: Domain name.
+        # - directoryName: X.500 DN.
+        # - uniformResourceIdentifier: Uniform Resource Identifier (URI).
+        # - iPAddress: IP address.
+        # - registeredID: OID.
         # 
         # This parameter is required.
         self.type = type
-        # A value that matches the specified Type.
+        # The value that conforms to the Type definition.
+        # - otherName: A value starting with # indicates hex-encoded ASN1; otherwise, it is a UTF8String. Special processing for otherName: If the value starts with #, remove # and hex-decode it into an ASN1 structure (ASN1Primitive.fromByteArray). Otherwise, wrap it as DERUTF8String.
+        # - rfc822Name: Email address, such as user@example.com.
+        # - dNSName: Domain name, such as www.example.com.
+        # - directoryName: X.500 DN, such as CN=Test,O=Org.
+        # - uniformResourceIdentifier: URI, such as https://example.com.
+        # - iPAddress: IP address, such as 192.168.1.1.
+        # - registeredID: OID, such as 1.2.3.4.
         self.value = value
 
     def validate(self):
@@ -514,21 +521,21 @@ class CreateCustomCertificateRequestApiPassthroughExtensionsKeyUsage(DaraModel):
         key_encipherment: bool = None,
         non_repudiation: bool = None,
     ):
-        # Content commitment. Formerly known as NonRepudiation. Allows the certificate key to be used for content commitment.
+        # Content commitment (non-repudiation). Originally named NonRepudiation. Allows the certificate key to be used for content commitment.
         self.content_commitment = content_commitment
-        # Data encipherment.
+        # Data encryption. Used to encrypt data.
         self.data_encipherment = data_encipherment
-        # When KeyAgreement is true, this marks that the certificate key can only be used for decryption.
+        # When KeyAgreement is true, used to mark that the certificate key can only be used for decryption.
         self.decipher_only = decipher_only
-        # Digital signature. Allows the private key of the certificate to be used for digital signatures and the public key to be used to verify digital signatures.
+        # Digital signature. Allows the certificate private key to be used for digital signatures and the certificate public key to be used to verify digital signatures.
         self.digital_signature = digital_signature
-        # When KeyAgreement is true, this marks that the certificate key can only be used for encryption.
+        # When KeyAgreement is true, used to mark that the certificate key can only be used for encryption.
         self.encipher_only = encipher_only
         # Key agreement.
         self.key_agreement = key_agreement
-        # Key encipherment. Allows the certificate key to be used to encrypt other keys.
+        # Secret key encryption. Allows the certificate key to encrypt and protect other keys.
         self.key_encipherment = key_encipherment
-        # Non-repudiation. This has been renamed to ContentCommitment in the X.509 standard.
+        # Non-repudiation (equivalent to contentCommitment). Renamed to ContentCommitment in the X.509 standard.
         self.non_repudiation = non_repudiation
 
     def validate(self):

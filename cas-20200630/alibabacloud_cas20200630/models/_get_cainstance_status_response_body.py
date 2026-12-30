@@ -61,49 +61,49 @@ class GetCAInstanceStatusResponseBodyInstanceStatusList(DaraModel):
         cert_total_count: int = None,
         identifier: str = None,
         instance_id: str = None,
+        owner_user_id: int = None,
         status: str = None,
         type: str = None,
         use_expire_time: int = None,
     ):
-        # The expiration date of the private CA certificate. This value is a UNIX timestamp. Unit: milliseconds.
+        # The expiration date of the private CA certificate. The value is a UNIX timestamp in milliseconds.
         # 
-        # > This parameter is returned only if **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
+        # > This parameter is returned only when the **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
         self.after_time = after_time
-        # The issuance date of the private CA certificate. This value is a UNIX timestamp. Unit: milliseconds.
+        # The issuance date of the private CA certificate. The value is a UNIX timestamp in milliseconds.
         # 
-        # > This parameter is returned only if **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
+        # > This parameter is returned only when the **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
         self.before_time = before_time
-        # The number of certificates that the private CA instance has issued.
+        # The number of certificates that have been issued by the private CA instance.
         self.cert_issued_count = cert_issued_count
-        # The number of certificates that the private CA instance can issue.
+        # The total number of certificates that the private CA instance can issue.
         # 
-        # If the private CA is a root CA (**Type** is **ROOT**), this parameter indicates the number of intermediate CA certificates that can be issued. If the private CA is an intermediate CA (**Type** is **SUB_ROOT**), this parameter indicates the total number of client certificates and server-side certificates that can be issued.
+        # For a private root CA instance whose **Type** is **ROOT**, this parameter indicates the number of subordinate CA certificates that can be issued.
+        # For a private subordinate CA instance whose **Type** is **SUB_ROOT**, this parameter indicates the total number of client certificates and server certificates that can be issued.
         self.cert_total_count = cert_total_count
         # The unique identifier of the private CA certificate.
         # 
-        # > This parameter is returned only if **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
+        # > This parameter is returned only when the **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
         self.identifier = identifier
         # The ID of the private CA instance.
         self.instance_id = instance_id
+        # The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+        self.owner_user_id = owner_user_id
         # The status of the private CA instance. Valid values:
         # 
-        # - **BUY**: The instance is purchased but not enabled.
-        # 
-        # - **USED**: The instance is enabled.
-        # 
-        # - **REFUND**: A refund has been issued for the instance.
-        # 
-        # - **REVOKE**: The instance is revoked.
+        # - **BUY**: Purchased but not enabled.
+        # - **USED**: Enabled.
+        # - **REFUND**: Refunded.
+        # - **REVOKE**: Revoked.
         self.status = status
         # The type of the private CA instance. Valid values:
         # 
         # - **ROOT**: Root CA instance.
-        # 
-        # - **SUB_ROOT**: Intermediate CA instance.
+        # - **SUB_ROOT**: Subordinate CA instance.
         self.type = type
-        # The expiration date of the private CA instance. This value is a UNIX timestamp. Unit: milliseconds.
+        # The expiration date of the private CA instance. The value is a UNIX timestamp in milliseconds.
         # 
-        # > This parameter corresponds to the subscription duration that you selected for the Private Certificate Authority (PCA) service when you purchased the instance.
+        # > This parameter corresponds to the subscription duration that you selected when you purchased the private CA instance, which is the validity period of the Private Certificate Authority.
         self.use_expire_time = use_expire_time
 
     def validate(self):
@@ -131,6 +131,9 @@ class GetCAInstanceStatusResponseBodyInstanceStatusList(DaraModel):
 
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
+
+        if self.owner_user_id is not None:
+            result['OwnerUserId'] = self.owner_user_id
 
         if self.status is not None:
             result['Status'] = self.status
@@ -162,6 +165,9 @@ class GetCAInstanceStatusResponseBodyInstanceStatusList(DaraModel):
 
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')
+
+        if m.get('OwnerUserId') is not None:
+            self.owner_user_id = m.get('OwnerUserId')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

@@ -13,7 +13,7 @@ class DescribeClientCertificateResponseBody(DaraModel):
         certificate: main_models.DescribeClientCertificateResponseBodyCertificate = None,
         request_id: str = None,
     ):
-        # The details of the client certificate or server-side certificate.
+        # The details of the client certificate or server certificate.
         self.certificate = certificate
         # The ID of the request.
         self.request_id = request_id
@@ -80,39 +80,36 @@ class DescribeClientCertificateResponseBodyCertificate(DaraModel):
         upload_flag: int = None,
         x_509certificate: str = None,
     ):
-        # The expiration date of the certificate. This value is a UNIX timestamp. Unit: milliseconds.
+        # The expiration date of the certificate. The value is a timestamp in milliseconds.
         self.after_date = after_date
-        # The type of the encryption algorithm. Valid values:
+        # The encryption algorithm type of the certificate. Valid values:
         # 
-        # - **RSA**: the RSA algorithm.
-        # 
-        # - **ECC**: the ECC algorithm.
-        # 
-        # - **SM2**: the SM2 algorithm.
+        # - **RSA**: RSA algorithm
+        # - **ECC**: ECC algorithm
+        # - **SM2**: SM2 algorithm
         self.algorithm = algorithm
-        # The alias of the issued certificate.
+        # The name of the issued certificate.
         self.alias_name = alias_name
-        # The issuance date of the certificate. This value is a UNIX timestamp. Unit: milliseconds.
+        # The issuance date of the certificate. The value is a timestamp in milliseconds.
         self.before_date = before_date
         # The complete certificate chain.
         self.cert_chain = cert_chain
         # The type of the certificate. Valid values:
         # 
-        # - **CLIENT**: a client certificate.
-        # 
-        # - **SERVER**: a server-side certificate.
+        # - **CLIENT**: client certificate
+        # - **SERVER**: server certificate
         self.certificate_type = certificate_type
         # The common name of the certificate.
         self.common_name = common_name
-        # The country code of the subject organization.
+        # The code of the country where the organization that is associated with the intermediate CA certificate that issued the certificate is located.
         # 
-        # For more information about country codes, see the **International codes** section in [Manage company profiles](https://help.aliyun.com/document_detail/198289.html).
+        # For more information about country codes, see the **Country code** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
         self.country_code = country_code
-        # The custom identifier, which is a unique key.
+        # The custom identifier, which serves as a unique key.
         self.custom_identifier = custom_identifier
         # The validity period of the certificate. Unit: days.
         self.days = days
-        # The algorithm and its length.
+        # The algorithm that includes the key length.
         self.full_algorithm = full_algorithm
         # The ID of the data source to which the certificate order belongs.
         self.id = id
@@ -120,33 +117,29 @@ class DescribeClientCertificateResponseBodyCertificate(DaraModel):
         self.identifier = identifier
         # The key length of the certificate.
         self.key_size = key_size
-        # The city where the subject organization is located.
+        # The name of the city where the organization that is associated with the intermediate CA certificate that issued the certificate is located.
         self.locality = locality
         # The MD5 fingerprint of the certificate.
         self.md_5 = md_5
-        # The organization associated with the certificate of the issuing subordinate CA.
+        # The name of the organization that is associated with the intermediate CA certificate that issued the certificate.
         self.organization = organization
-        # The organizational unit of the certificate subject.
+        # The name of the department under the organization that is associated with the intermediate CA certificate that issued the certificate.
         self.organization_unit = organization_unit
-        # The unique identifier of the subordinate CA certificate that issued the certificate.
+        # The unique identifier of the intermediate CA certificate that issued the certificate.
         self.parent_identifier = parent_identifier
         # The ID of the resource group to which the certificate belongs.
         self.resource_group_id = resource_group_id
-        # The Subject Alternative Name (SAN) extension of the certificate. The SAN extension indicates other domain names or IP addresses that are associated with the certificate.
+        # The Subject Alternative Name (SAN) extension attribute of the certificate, which indicates other domain names and IP addresses that are associated with the certificate.
         # 
-        # This parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct contains the following parameters:
+        # The value of this parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension.
+        # Each SAN extension struct includes the following parameters:
         # 
-        # - **Type**: The type of the extension. This parameter is of the Integer type. Valid values:
-        # 
-        #   - **1**: an email address.
-        # 
-        #   - **2**: a domain name.
-        # 
-        #   - **6**: a Uniform Resource Identifier (URI).
-        # 
-        #   - **7**: an IP address.
-        # 
-        # - **Value**: The content of the extension. This parameter is of the String type.
+        # - **Type**: the type of the extension. This parameter is of the INTEGER type. Valid values:
+        # 	- **1**: email address
+        # 	- **2**: domain name
+        # 	- **6**: Uniform Resource Identifier (URI)
+        # 	- **7**: IP address
+        # - **Value**: the content of the extension. This parameter is of the STRING type.
         self.sans = sans
         # The serial number of the certificate.
         self.serial_number = serial_number
@@ -154,43 +147,27 @@ class DescribeClientCertificateResponseBodyCertificate(DaraModel):
         self.sha_2 = sha_2
         # The signature algorithm of the certificate.
         self.sign_algorithm = sign_algorithm
-        # The state or province where the subject organization is located.
+        # <props="china">The name of the province, municipality, or autonomous region where the organization that is associated with the intermediate CA certificate that issued the certificate is located.
+        # <props="intl">The name of the province or state where the organization that is associated with the intermediate CA certificate that issued the certificate is located.
         self.state = state
         # The status of the certificate. Valid values:
         # 
         # - **ISSUE**: The certificate is issued.
-        # 
         # - **REVOKE**: The certificate is revoked.
         self.status = status
-        # The subject Distinguished Name (DN) of the certificate. This value is composed of the following fields:
+        # The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:
         # 
         # - **C**: Country.
-        # 
         # - **O**: Organization.
-        # 
         # - **OU**: Organizational unit.
-        # 
-        # - **CN**: Common name.
-        # 
-        # <props="china">
-        # 
-        # - **ST**: The province, municipality, or autonomous region.
-        # 
-        # 
-        # 
-        # 
-        # <props="intl">
-        # 
-        # - **ST**: Province or state.
-        # 
-        # 
-        # 
-        # 
+        # - **L**: Locality.
+        # <props="china">- **ST**: Province, municipality, or autonomous region.
+        # <props="intl">- **ST**: Province or state.
         # - **CN**: Common name.
         self.subject_dn = subject_dn
         # The list of tags.
         self.tags = tags
-        # Indicates whether the certificate is synchronized to Digital Certificate Management Service.
+        # Indicates whether the synchronization of the digital certificate to the Certificate Service is complete.
         self.upload_flag = upload_flag
         # The content of the certificate.
         self.x_509certificate = x_509certificate

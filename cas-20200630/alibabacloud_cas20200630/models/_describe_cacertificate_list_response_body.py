@@ -17,17 +17,17 @@ class DescribeCACertificateListResponseBody(DaraModel):
         show_size: int = None,
         total_count: int = None,
     ):
-        # The list of CA certificate details.
+        # The details of the CA certificates.
         self.certificate_list = certificate_list
-        # The page number of the current page.
+        # The page number of the returned page.
         self.current_page = current_page
         # The total number of pages returned.
         self.page_count = page_count
         # The ID of the request.
         self.request_id = request_id
-        # The number of CA certificates per page.
+        # The number of CA certificates returned per page.
         self.show_size = show_size
-        # The total number of root CA certificates and subordinate CA certificates.
+        # The total number of root and subordinate CA certificates returned.
         self.total_count = total_count
 
     def validate(self):
@@ -105,6 +105,7 @@ class DescribeCACertificateListResponseBodyCertificateList(DaraModel):
         md_5: str = None,
         organization: str = None,
         organization_unit: str = None,
+        owner_user_id: int = None,
         parent_identifier: str = None,
         resource_group_id: str = None,
         sans: str = None,
@@ -118,33 +119,33 @@ class DescribeCACertificateListResponseBodyCertificateList(DaraModel):
         x_509certificate: str = None,
         years: int = None,
     ):
-        # The expiration date of the CA certificate. The value is a UNIX timestamp. Unit: milliseconds.
+        # The expiration date of the CA certificate. The value is a timestamp in milliseconds.
         self.after_date = after_date
         # The encryption algorithm type of the CA certificate. Valid values:
         # 
-        # - **RSA**: RSA algorithm.
-        # - **ECC**: ECC algorithm.
-        # - **SM2**: SM2 (Chinese national cryptographic) algorithm.
+        # - **RSA**: RSA algorithm
+        # - **ECC**: ECC algorithm
+        # - **SM2**: SM2 algorithm
         self.algorithm = algorithm
-        # The instance alias.
+        # The alias of the instance.
         self.alias = alias
-        # The issuance date of the CA certificate. The value is a UNIX timestamp. Unit: milliseconds.
+        # The issuance date of the CA certificate. The value is a timestamp in milliseconds.
         self.before_date = before_date
         # The type of the CA certificate. Valid values:
         # 
-        # - **ROOT**: root CA certificate.
-        # - **SUB_ROOT**: subordinate CA certificate.
+        # - **ROOT**: root CA certificate
+        # - **SUB_ROOT**: subordinate CA certificate
         self.certificate_type = certificate_type
         # The common name or abbreviation of the organization associated with the CA certificate.
         self.common_name = common_name
         # The country code of the organization associated with the CA certificate.
         # 
-        # For more information about country codes, see the **International codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+        # For more information about country codes, see the **Country codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
         self.country_code = country_code
-        # Indicates whether the instance is a complimentary instance. Valid values:
+        # Specifies whether the instance is a free instance. Valid values:
         # 
-        # - 0: No.
-        # - 1: Yes.
+        # - 0: no
+        # - 1: yes
         self.gift = gift
         # The unique identifier of the CA certificate.
         self.identifier = identifier
@@ -156,15 +157,17 @@ class DescribeCACertificateListResponseBodyCertificateList(DaraModel):
         self.md_5 = md_5
         # The name of the organization associated with the CA certificate.
         self.organization = organization
-        # The name of the department within the organization associated with the CA certificate.
+        # The name of the department under the organization associated with the CA certificate.
         self.organization_unit = organization_unit
-        # The unique identifier of the root CA certificate that issued this CA certificate.
+        # The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+        self.owner_user_id = owner_user_id
+        # The unique identifier of the root CA certificate that issued the CA certificate.
         # 
-        # > This parameter is returned only when **CertificateType** is **SUB_ROOT** (subordinate CA certificate).
+        # > This parameter is returned only when **CertificateType** is set to **SUB_ROOT**, which indicates a subordinate CA certificate.
         self.parent_identifier = parent_identifier
         # The ID of the resource group to which the certificate belongs.
         self.resource_group_id = resource_group_id
-        # The Subject Alternative Names (SANs) of the certificate.
+        # The subject alternative names (SANs) of the certificate.
         self.sans = sans
         # The serial number of the CA certificate.
         self.serial_number = serial_number
@@ -177,21 +180,21 @@ class DescribeCACertificateListResponseBodyCertificateList(DaraModel):
         self.state = state
         # The status of the CA certificate. Valid values:
         # 
-        # - **ISSUE**: The certificate is issued normally.
-        # - **REVOKE**: The certificate has been revoked.
+        # - **ISSUE**: The certificate is normally issued.
+        # - **REVOKE**: The certificate is revoked.
         self.status = status
-        # The Distinguished Name (DN) attribute of the CA certificate, which represents the subject of the certificate. It contains the following information:
+        # The distinguished name (DN) attribute of the CA certificate, which indicates the subject of the certificate. The attribute includes the following information:
         # 
-        # - **C**: The country code of the organization.
-        # - **O**: The name of the organization.
-        # - **OU**: The department within the organization.
-        # - **L**: The city where the organization is located.
-        # - **CN**: The common name or abbreviation of the organization.
+        # - **C**: the country code of the organization.
+        # - **O**: the name of the organization.
+        # - **OU**: the department under the organization.
+        # - **L**: the city where the organization is located.
+        # - **CN**: the common name or abbreviation of the organization.
         self.subject_dn = subject_dn
-        # Indicates whether the instance is a trial instance. Valid values:
+        # Specifies whether the instance is a trial instance. Valid values:
         # 
-        # - 0: No.
-        # - 1: Yes.
+        # - 0: no
+        # - 1: yes
         self.trial = trial
         # The content of the CA certificate.
         self.x_509certificate = x_509certificate
@@ -247,6 +250,9 @@ class DescribeCACertificateListResponseBodyCertificateList(DaraModel):
 
         if self.organization_unit is not None:
             result['OrganizationUnit'] = self.organization_unit
+
+        if self.owner_user_id is not None:
+            result['OwnerUserId'] = self.owner_user_id
 
         if self.parent_identifier is not None:
             result['ParentIdentifier'] = self.parent_identifier
@@ -329,6 +335,9 @@ class DescribeCACertificateListResponseBodyCertificateList(DaraModel):
 
         if m.get('OrganizationUnit') is not None:
             self.organization_unit = m.get('OrganizationUnit')
+
+        if m.get('OwnerUserId') is not None:
+            self.owner_user_id = m.get('OwnerUserId')
 
         if m.get('ParentIdentifier') is not None:
             self.parent_identifier = m.get('ParentIdentifier')

@@ -14,17 +14,23 @@ class ListAllEndEntityInstanceRequest(DaraModel):
         recursive_children: int = None,
         show_size: int = None,
     ):
-        # The page number. Default value: 1.
+        # The page number of the instance list.
         self.current_page = current_page
-        # The maximum number of entries to return for this call.
+        # The maximum number of entries to return in this request.
         self.max_results = max_results
-        # The token that is used to retrieve the next page of results. You can get this token from the \\`NextToken\\` response parameter of the previous query.
+        # The token used to start the next query. If NextToken is empty, no more results are available.
         self.next_token = next_token
         # The ID of the parent instance.
+        # 
+        # This parameter is actually required. If it is not provided, the API returns MissingParameter.ParentId (400).
+        # 
+        # The resource type and acquisition method (console list) corresponding to this integer ID.
         self.parent_id = parent_id
-        # Specifies whether to return information about the billing type in the response. Valid values: -**0**: The information is not returned. -**1**: The information is returned.
+        # Specifies whether to include billing type information in the response. Valid values:
+        # - **0**: Do not include.
+        # - **1**: Include.
         self.recursive_children = recursive_children
-        # The number of entries to return on each page. Default value: 20.
+        # The maximum number of entries to return on each page during a paged query.
         self.show_size = show_size
 
     def validate(self):

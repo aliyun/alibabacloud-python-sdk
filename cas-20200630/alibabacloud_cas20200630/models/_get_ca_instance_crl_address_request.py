@@ -10,9 +10,9 @@ class GetCaInstanceCrlAddressRequest(DaraModel):
         ca_identifier: str = None,
         uuid: str = None,
     ):
-        # The CA certificate identifier.
+        # The identifier of the CA certificate.
         self.ca_identifier = ca_identifier
-        # The zone ID of the China Application Security (CAS) instance.
+        # The ID of the zone where the CAS instance resides.
         self.uuid = uuid
 
     def validate(self):

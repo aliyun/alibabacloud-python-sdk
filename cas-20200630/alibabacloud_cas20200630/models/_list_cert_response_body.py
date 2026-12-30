@@ -21,11 +21,11 @@ class ListCertResponseBody(DaraModel):
     ):
         # The current page number.
         self.current_page = current_page
-        # The data source ID to which the certificates belong.
+        # The ID of the data source to which the certificate belongs.
         self.list = list
-        # The maximum number of entries to return.
+        # The maximum number of entries to return in this request.
         self.max_results = max_results
-        # The token for the next query. If this parameter is empty, no more results exist.
+        # The token used to start the next query. If NextToken is empty, no more results are available.
         self.next_token = next_token
         # The total number of pages.
         self.page_count = page_count
@@ -129,54 +129,54 @@ class ListCertResponseBodyList(DaraModel):
         subject_dn: str = None,
         tags: List[str] = None,
     ):
-        # The expiration time of the certificate in UTC/GMT.
+        # The expiration time of the certificate (UTC/GMT).
         self.after_date = after_date
-        # The service expiration time of the client certificate, in timestamp format. Unit: milliseconds.
-        # >The **BeforeTime** and **AfterTime** parameters must both be empty or both be specified.
+        # The service expiration time of the client certificate. The value is a timestamp. Unit: milliseconds.
+        # >**BeforeTime** and **AfterTime** must be both empty or both specified.
         self.after_time = after_time
         # The algorithm type.
         self.algorithm = algorithm
-        # The name of the issued certificate.
+        # The name set for the issued certificate.
         self.alias_name = alias_name
-        # The issuance time of the certificate in UTC/GMT.
+        # The issuance time of the certificate (UTC/GMT).
         self.before_date = before_date
-        # The issuance time of the client certificate, in timestamp format. The default value is the time when you call this operation. Unit: milliseconds.
+        # The issuance time of the client certificate. The value is a timestamp. Default value: the time when you call this operation. Unit: milliseconds.
         # 
-        # >The **BeforeTime** and **AfterTime** parameters must both be empty or both be specified.
+        # >**BeforeTime** and **AfterTime** must be both empty or both specified.
         self.before_time = before_time
-        # The certificate type. Valid values:
+        # The type of the certificate. Valid values:
         # 
-        # - free: free certificate.
-        # - cas: China Security certificate.
-        # - upload: custom upload.
+        # - free: Free certificate.
+        # - cas: Cloud Shield certificate.
+        # - upload: Custom upload.
         self.certificate_type = certificate_type
         # The primary domain name bound to the certificate.
         self.common_name = common_name
-        # The user-defined identifier, which serves as a unique key.
+        # The custom identifier of the user, which is a unique key.
         self.custom_identifier = custom_identifier
         # The extended field.
         self.extra = extra
-        # The data source ID of the certificate order.
+        # The ID of the data source to which the certificate order belongs.
         self.id = id
         # The certificate identifier.
         self.identifier = identifier
-        # Indicates whether the certificate can be used. Valid values:
+        # Specifies whether the certificate can be used. Valid values:
         # 
         # - true: The certificate can be used.
         # - false: The certificate cannot be used.
         self.key_exportable = key_exportable
         # The organization of the certificate.
         self.organization = organization
-        # The name of the company or organization to which the certificate purchaser belongs.
+        # The name of the company or organization to which the user who purchased the certificate belongs.
         self.organization_unit = organization_unit
         # The certificate serial number.
         self.serial_number = serial_number
-        # The certificate status. Valid values:
+        # The status of the certificate. Valid values:
         # 
         # - ISSUE: Normal.
         # - REVOKE: Revoked.
         self.status = status
-        # The subscription relationship ID.
+        # The ID of the subscription relationship.
         self.subject_dn = subject_dn
         # The certificate tags.
         self.tags = tags

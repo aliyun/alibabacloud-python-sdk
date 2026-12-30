@@ -18,35 +18,35 @@ class DescribeCACertificateListRequest(DaraModel):
     ):
         # The current status of the CA. Valid values:
         # 
-        # - issue: enabled.
-        # - forbidden: disabled.
-        # - revoke: revoked.
+        # - issue: enabled
+        # - forbidden: disabled
+        # - revoke: revoked
         self.ca_status = ca_status
         # The type of the CA. Valid values:
         # 
-        # - root: root CA.
-        # - subRoot: subordinate CA.
-        # - externalCa: externally imported CA.
+        # - root: root CA
+        # - subRoot: subordinate CA
+        # - externalCa: externally imported CA
         self.cert_type = cert_type
-        # The page number of the current page in a paging query. Settings: specify the desired page number. Default value: **1**.
+        # The page number of the current page. Default value: **1**.
         self.current_page = current_page
         # The unique identifier of the CA certificate.
         # 
-        # > You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/328095.html) to query the unique identifiers of all CA certificates.
+        # > You can call the [DescribeCACertificateList](https://help.aliyun.com/document_detail/328095.html) operation to query the unique identifiers of all CA certificates.
         self.identifier = identifier
-        # The issuing authority of the CA. Valid values:
+        # The issuer of the CA. Valid values:
         # 
-        # - local: private certificate.
-        # - iTrusChina: compliance CA.
-        # - external: externally imported.
+        # - local: private certificate
+        # - iTrusChina: compliant CA
+        # - external: externally imported
         self.issuer_type = issuer_type
-        # The resource group ID. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
+        # The ID of the resource group. You can obtain the ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
         self.resource_group_id = resource_group_id
-        # The number of CA certificates per page in a paging query. Settings: specify the desired number of entries per page. Default value: **20**.
+        # The number of CA certificates to return on each page. Default value: **20**.
         self.show_size = show_size
-        # The time-based validity status of the CA. Valid values:
+        # The validity status of the CA. Valid values:
         # 
-        # - valid: The CA is within its validity period.
+        # - valid: The CA is within the validity period.
         # - notValid: The CA has expired.
         self.valid_status = valid_status
 

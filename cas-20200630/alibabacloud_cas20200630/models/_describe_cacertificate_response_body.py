@@ -16,7 +16,7 @@ class DescribeCACertificateResponseBody(DaraModel):
     ):
         # The details of the CA certificate.
         self.certificate = certificate
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The validity period of the CA certificate. Unit: years.
         self.years = years
@@ -82,6 +82,7 @@ class DescribeCACertificateResponseBodyCertificate(DaraModel):
         md_5: str = None,
         organization: str = None,
         organization_unit: str = None,
+        owner_user_id: int = None,
         parent_identifier: str = None,
         resource_group_id: str = None,
         sans: str = None,
@@ -101,54 +102,54 @@ class DescribeCACertificateResponseBodyCertificate(DaraModel):
         # 
         # - **RSA**: RSA algorithm.
         # - **ECC**: ECC algorithm.
-        # - **SM2**: SM2 (Chinese national cryptographic) algorithm.
+        # - **SM2**: SM2 algorithm.
         self.algorithm = algorithm
         # The issuance date of the CA certificate. The value is a timestamp in milliseconds.
         self.before_date = before_date
         # The complete certificate chain.
         self.ca_cert_chain = ca_cert_chain
-        # The number of certificates issued by the private CA instance.
+        # The number of certificates that have been issued by the private CA instance.
         self.cert_issued_count = cert_issued_count
-        # The maximum validity period for certificates issued by the CA, specified by certMaxTime. Unit: days.
+        # The maximum validity period of an issued certificate, which is specified by the certMaxTime parameter of the CA. Unit: days.
         self.cert_max_time = cert_max_time
-        # The number of remaining certificate quotas available for allocation.
+        # The number of remaining certificate quotas that can be allocated.
         self.cert_remaining_count = cert_remaining_count
         # The total number of purchased certificate quotas.
         self.cert_total_count = cert_total_count
         # The type of the CA certificate. Valid values:
         # 
         # - **ROOT**: root CA certificate.
-        # - **SUB_ROOT**: sub-CA certificate.
+        # - **SUB_ROOT**: subordinate CA certificate.
         self.certificate_type = certificate_type
-        # The identifier of the hardware security module (HSM) cluster. (The CA is enabled by using an HSM.)
+        # The identifier of the hardware security module (HSM) cluster. This parameter is returned when the CA is enabled by using an HSM.
         self.cluster_id = cluster_id
         # The common name or abbreviation of the organization associated with the CA certificate.
         self.common_name = common_name
         # The country code of the organization associated with the CA certificate.
         # 
-        # For more information about country codes, see the **International codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+        # For more information about country codes, see the **Country codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
         self.country_code = country_code
-        # The CRL validity period, ranging from 1 to 365 days.
+        # The validity period of the CRL. Valid values: 1 to 365. Unit: days.
         self.crl_day = crl_day
-        # The certificate revocation list (CRL) status (enabling status).
+        # The status of the certificate revocation list (CRL).
         self.crl_status = crl_status
-        # The CRL URL.
+        # The URL of the CRL.
         self.crl_url = crl_url
-        # The algorithm with key length.
+        # The algorithm that includes the key length.
         self.full_algorithm = full_algorithm
         # The unique identifier of the CA certificate.
         self.identifier = identifier
-        # The issuing CA authority. Valid values:
+        # The authority that issued the CA. Valid values:
         # 
         # - local: private certificate.
         # - iTrusChina: compliant CA.
         # - external: externally imported.
         self.issuer_type = issuer_type
-        # The key index position in the HSM. (The CA is enabled by using an HSM.)
+        # The index of the HSM key. This parameter is returned when the CA is enabled by using an HSM.
         self.key_index = key_index
         # The key length of the CA certificate.
         self.key_size = key_size
-        # The city where the organization associated with the CA certificate is located.
+        # The name of the city where the organization associated with the CA certificate is located.
         self.locality = locality
         # The MD5 fingerprint of the CA certificate.
         self.md_5 = md_5
@@ -156,13 +157,15 @@ class DescribeCACertificateResponseBodyCertificate(DaraModel):
         self.organization = organization
         # The name of the department in the organization associated with the CA certificate.
         self.organization_unit = organization_unit
-        # The unique identifier of the root CA certificate that issued this CA certificate.
+        # The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+        self.owner_user_id = owner_user_id
+        # The unique identifier of the root CA certificate that issued the CA certificate.
         # 
-        # > This parameter is returned only when **CertificateType** is **SUB_ROOT** (sub-CA certificate).
+        # > This parameter is returned only when **CertificateType** is set to **SUB_ROOT**, which indicates a subordinate CA certificate.
         self.parent_identifier = parent_identifier
         # The ID of the resource group to which the certificate belongs.
         self.resource_group_id = resource_group_id
-        # **[Deprecated]** This parameter is deprecated.
+        # The subject alternative names (SANs) of the certificate.
         self.sans = sans
         # The serial number of the CA certificate.
         self.serial_number = serial_number
@@ -170,23 +173,23 @@ class DescribeCACertificateResponseBodyCertificate(DaraModel):
         self.sha_2 = sha_2
         # The signature algorithm of the CA certificate.
         self.sign_algorithm = sign_algorithm
-        # <props="china">The province, municipality, or autonomous region where the organization associated with the CA certificate is located.
-        # <props="intl">The province or state where the organization associated with the CA certificate is located.
+        # <props="china">The name of the province, municipality, or autonomous region where the organization associated with the CA certificate is located.
+        # <props="intl">The name of the province or state where the organization associated with the CA certificate is located.
         self.state = state
         # The status of the CA certificate. Valid values:
         # 
-        # - **ISSUE**: issued.
-        # - **REVOKE**: revoked.
+        # - **ISSUE**: The certificate is issued.
+        # - **REVOKE**: The certificate is revoked.
         self.status = status
-        # The subject attributes of the CA certificate, which include the following information:
+        # The subject attributes of the CA certificate. The attributes include the following information:
         # 
-        # - **C**: The country code of the organization.
-        # - **O**: The name of the organization.
-        # - **OU**: The department of the organization.
-        # - **L**: The city where the organization is located.
-        # <props="china">- **ST**: The province, municipality, or autonomous region where the organization is located.
-        # <props="intl">- **ST**: The province or state where the organization is located.
-        # - **CN**: The common name or abbreviation of the organization.
+        # - **C**: the country code of the organization.
+        # - **O**: the name of the organization.
+        # - **OU**: the department in the organization.
+        # - **L**: the city where the organization is located.
+        # <props="china">- **ST**: the province, municipality, or autonomous region where the organization is located.
+        # <props="intl">- **ST**: the province or state where the organization is located.
+        # - **CN**: the common name or abbreviation of the organization.
         self.subject_dn = subject_dn
         # The list of tags.
         self.tags = tags
@@ -277,6 +280,9 @@ class DescribeCACertificateResponseBodyCertificate(DaraModel):
 
         if self.organization_unit is not None:
             result['OrganizationUnit'] = self.organization_unit
+
+        if self.owner_user_id is not None:
+            result['OwnerUserId'] = self.owner_user_id
 
         if self.parent_identifier is not None:
             result['ParentIdentifier'] = self.parent_identifier
@@ -392,6 +398,9 @@ class DescribeCACertificateResponseBodyCertificate(DaraModel):
         if m.get('OrganizationUnit') is not None:
             self.organization_unit = m.get('OrganizationUnit')
 
+        if m.get('OwnerUserId') is not None:
+            self.owner_user_id = m.get('OwnerUserId')
+
         if m.get('ParentIdentifier') is not None:
             self.parent_identifier = m.get('ParentIdentifier')
 
@@ -441,7 +450,7 @@ class DescribeCACertificateResponseBodyCertificateTags(DaraModel):
     ):
         # The tag key.
         self.tag_key = tag_key
-        # The tag value.
+        # The tag.
         self.tag_value = tag_value
 
     def validate(self):

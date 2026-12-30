@@ -1,3 +1,11 @@
+2026-12-30 Version: 2.1.5
+- Update API DescribeCACertificate: add response parameters Body.Certificate.OwnerUserId.
+- Update API DescribeCACertificateList: add response parameters Body.CertificateList.$.OwnerUserId.
+- Update API DescribePcaAndExternalCACertificateList: add response parameters Body.CertificateList.$.OwnerUserId.
+- Update API GetCAInstanceStatus: add response parameters Body.InstanceStatusList.$.OwnerUserId.
+- Update API GetCaInstanceCrlAddress: add response parameters Body.OwnerUserId.
+
+
 2026-10-09 Version: 2.1.4
 - Update API AssignCertificateCount: add request parameters CaIdentifier.
 

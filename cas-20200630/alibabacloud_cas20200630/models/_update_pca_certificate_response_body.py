@@ -11,9 +11,9 @@ class UpdatePcaCertificateResponseBody(DaraModel):
         access_denied_detail: main_models.UpdatePcaCertificateResponseBodyAccessDeniedDetail = None,
         request_id: str = None,
     ):
-        # The error details of the authorization.
+        # The authentication error details.
         self.access_denied_detail = access_denied_detail
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -55,25 +55,24 @@ class UpdatePcaCertificateResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The unauthorized operation that you attempted to perform.
+        # The unauthorized action that is attempted.
         self.auth_action = auth_action
-        # The identity that is used for authorization in the request. Valid values:
-        # 
-        # - RAM user: UID of the RAM user
-        # 
+        # The identity used for authentication in the request. Valid values:
+        # - RAM user: the UID of the RAM user
         # - RAM role: RoleName:RoleSessionName
-        # 
-        # - Federated user: ProviderType/ProviderName
+        # - Federated: ProviderType/ProviderName
         self.auth_principal_display_name = auth_principal_display_name
-        # The ID of the Alibaba Cloud account to which the authorized principal belongs.
+        # AuthPrincipalOwnerId
         self.auth_principal_owner_id = auth_principal_owner_id
-        # The type of the identity.
+        # The identity type.
         self.auth_principal_type = auth_principal_type
-        # The complete diagnostic information that is encrypted.
+        # The encoded complete diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The reason why the authorization failed. Valid values: ExplicitDeny: The authorization is explicitly denied. ImplicitDeny: The authorization is implicitly denied.
+        # The cause of the authentication failure. Valid values:
+        # - ExplicitDeny: explicit denial
+        # - ImplicitDeny: implicit denial
         self.no_permission_type = no_permission_type
-        # The type of the policy.
+        # The policy type.
         self.policy_type = policy_type
 
     def validate(self):

@@ -17,17 +17,17 @@ class ListRevokeCertificateResponseBody(DaraModel):
         show_size: int = None,
         total_count: int = None,
     ):
-        # The details of the revoked client or server-side certificates.
+        # The details of the revoked client certificates or server certificates.
         self.certificate_list = certificate_list
         # The page number of the current page.
         self.current_page = current_page
-        # The total number of pages returned.
+        # The total number of pages.
         self.page_count = page_count
         # The ID of the request.
         self.request_id = request_id
-        # The number of revoked certificates on each page.
+        # The number of revoked certificates returned on each page.
         self.show_size = show_size
-        # The total number of revoked client and server-side certificates.
+        # The total number of revoked client certificates and server certificates.
         self.total_count = total_count
 
     def validate(self):
@@ -116,57 +116,50 @@ class ListRevokeCertificateResponseBodyCertificateList(DaraModel):
     ):
         # The expiration date of the certificate. The format is `yyyy-MM-ddT00:00Z`. For example, `2021-12-31T00:00Z` indicates December 31, 2021.
         self.after_date = after_date
-        # The type of the encryption algorithm of the certificate. Valid values:
+        # The encryption algorithm type of the certificate. Valid values:
         # 
-        # - **RSA**: the RSA algorithm.
-        # 
-        # - **ECC**: the ECC algorithm.
-        # 
-        # - **SM2**: the SM2 algorithm.
+        # - **RSA**: RSA algorithm.
+        # - **ECC**: ECC algorithm.
+        # - **SM2**: SM2 algorithm.
         self.algorithm = algorithm
-        # The date when the certificate was issued. The format is `yyyy-MM-ddT00:00Z`. For example, `2021-01-01T00:00Z` indicates January 1, 2021.
+        # The issuance date of the certificate. The format is `yyyy-MM-ddT00:00Z`. For example, `2021-01-01T00:00Z` indicates January 1, 2021.
         self.before_date = before_date
         # The type of the certificate.
         self.certificate_type = certificate_type
         # The common name of the certificate.
         self.common_name = common_name
-        # The country code of the organization that is associated with the subordinate CA certificate that issued the certificate.
+        # The code of the country where the organization associated with the subordinate CA certificate that issued the certificate is located.
         # 
-        # For more information about country codes, see the "Country codes" section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+        # For more information about country codes, see the **Country code** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
         self.country_code = country_code
-        # The custom identifier. This is a unique key.
+        # The custom user identifier, which is a unique key.
         self.custom_identifier = custom_identifier
         # The unique identifier of the certificate.
         self.identifier = identifier
         # The key length of the certificate.
         self.key_size = key_size
-        # The name of the city where the organization of the subordinate CA certificate that issued the certificate is located.
+        # The name of the city where the organization associated with the subordinate CA certificate that issued the certificate is located.
         self.locality = locality
         # The MD5 fingerprint of the certificate.
         self.md_5 = md_5
-        # The name of the organization that is associated with the subordinate CA certificate that issued the certificate.
+        # The name of the organization associated with the subordinate CA certificate that issued the certificate.
         self.organization = organization
-        # The name of the department of the organization that is associated with the subordinate CA certificate that issued the certificate.
+        # The name of the department in the organization associated with the subordinate CA certificate that issued the certificate.
         self.organization_unit = organization_unit
         # The identifier of the parent certificate.
         self.parent_identifier = parent_identifier
         # The date when the certificate was revoked. The format is `yyyy-MM-ddT00:00Z`. For example, `2021-09-01T00:00Z` indicates September 1, 2021.
         self.revoke_date = revoke_date
-        # The Subject Alternative Name (SAN) extension of the certificate.
+        # The Subject Alternative Name (SAN) extension attribute of the certificate.
         # 
-        # This parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct contains the following parameters:
+        # This parameter is represented by a string converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct includes the following parameters:
         # 
-        # - **Type**: The type of the extension. This parameter is of the integer type. Valid values:
-        # 
-        #   - **1**: an email address.
-        # 
-        #   - **2**: a domain name.
-        # 
-        #   - **6**: a Uniform Resource Identifier (URI).
-        # 
-        #   - **7**: an IP address.
-        # 
-        # - **Value**: The content of the extension. This parameter is of the string type.
+        # - **Type**: The type of the extension. This parameter is of the Integer type. Valid values:
+        # 	- **1**: Email address.
+        # 	- **2**: Domain name.
+        # 	- **6**: Uniform Resource Identifier (URI).
+        # 	- **7**: IP address.
+        # - **Value**: The content of the extension. This parameter is of the String type.
         self.sans = sans
         # The serial number of the certificate.
         self.serial_number = serial_number
@@ -174,35 +167,20 @@ class ListRevokeCertificateResponseBodyCertificateList(DaraModel):
         self.sha_2 = sha_2
         # The signature algorithm of the certificate.
         self.sign_algorithm = sign_algorithm
-        # The name of the province or state of the organization that is associated with the subordinate CA certificate that issued the certificate.
+        # <props="china">The name of the province, municipality, or autonomous region where the organization associated with the subordinate CA certificate that issued the certificate is located.
+        # <props="intl">The name of the province or state where the organization associated with the subordinate CA certificate that issued the certificate is located.
         self.state = state
-        # The status of the certificate.
+        # The status.
         self.status = status
-        # The Distinguished Name (DN) of the certificate. The DN indicates the user of the certificate and contains the following information:
+        # The Distinguished Name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:
         # 
-        # - **C**: The country.
-        # 
-        # - **O**: The organization.
-        # 
-        # - **OU**: The department.
-        # 
-        # - **CN**: The common name.
-        # 
-        # <props="china">
-        # 
-        # - **ST**: The province, municipality, or autonomous region.
-        # 
-        # 
-        # 
-        # 
-        # <props="intl">
-        # 
-        # - **ST**: The province or state.
-        # 
-        # 
-        # 
-        # 
-        # - **CN**: The common name.
+        # - **C**: Country.
+        # - **O**: Organization.
+        # - **OU**: Organizational unit.
+        # - **L**: Locality.
+        # <props="china">- **ST**: Province, municipality, or autonomous region.
+        # <props="intl">- **ST**: Province or state.
+        # - **CN**: Common name.
         self.subject_dn = subject_dn
 
     def validate(self):

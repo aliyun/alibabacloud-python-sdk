@@ -18,7 +18,7 @@ class CreateExternalCACertificateResponseBody(DaraModel):
         self.certificate_chain = certificate_chain
         # The unique identifier of the certificate.
         self.identifier = identifier
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

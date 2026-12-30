@@ -9,9 +9,10 @@ class CreateRevokeClientCertificateRequest(DaraModel):
         self,
         identifier: str = None,
     ):
-        # The unique identifier of the client or server certificate to revoke.
+        # The unique identifier of the client certificate or server certificate to be revoked.
         # 
-        # > Call [ListClientCertificate](https://help.aliyun.com/document_detail/465990.html) to query the unique identifiers of all client and server certificates.
+        # 
+        # > You can call the [ListClientCertificate](https://help.aliyun.com/document_detail/465990.html) operation to query the unique identifiers of all client and server certificates.
         # 
         # This parameter is required.
         self.identifier = identifier

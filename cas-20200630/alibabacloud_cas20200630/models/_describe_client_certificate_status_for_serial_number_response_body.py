@@ -13,9 +13,9 @@ class DescribeClientCertificateStatusForSerialNumberResponseBody(DaraModel):
         certificate_status: List[main_models.DescribeClientCertificateStatusForSerialNumberResponseBodyCertificateStatus] = None,
         request_id: str = None,
     ):
-        # The certificate status details.
+        # The detailed information about the certificate status.
         self.certificate_status = certificate_status
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -59,16 +59,16 @@ class DescribeClientCertificateStatusForSerialNumberResponseBodyCertificateStatu
         serial_number: str = None,
         status: str = None,
     ):
-        # The date when the certificate was revoked. This value is a UNIX timestamp in milliseconds.
+        # The date when the certificate was revoked. The value is a timestamp in milliseconds.
         # 
-        # > This parameter is returned only when **Status** is **revoked** (indicating that the certificate has been revoked).
+        # > This parameter is returned only when **Status** is set to **revoked**, which indicates that the certificate is revoked.
         self.revoke_time = revoke_time
         # The serial number of the certificate.
         self.serial_number = serial_number
         # The current status of the certificate. Valid values:
         # 
-        # - **good**: The certificate has not been revoked.
-        # - **revoked**: The certificate has been revoked.
+        # - **good**: The certificate is not revoked.
+        # - **revoked**: The certificate is revoked.
         # - **unknown**: The server cannot determine the status of the certificate.
         self.status = status
 

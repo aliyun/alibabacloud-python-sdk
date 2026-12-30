@@ -9,9 +9,11 @@ class DeleteClientCertificateRequest(DaraModel):
         self,
         identifier: str = None,
     ):
-        # The unique identifier of the client or server-side certificate to delete. The certificate must be in the **REVOKE** state.
+        # The unique identifier of the client certificate or server certificate to be deleted. The current status of the certificate must be **REVOKE**.
         # 
-        # > Call [ListClientCertificate](https://help.aliyun.com/document_detail/465990.html) to query the unique identifiers and current states of all client and server-side certificates.
+        # 
+        # 
+        # > You can call [ListClientCertificate](https://help.aliyun.com/document_detail/465990.html) to query the unique identifiers and current statuses of all client certificates and server certificates.
         # 
         # This parameter is required.
         self.identifier = identifier

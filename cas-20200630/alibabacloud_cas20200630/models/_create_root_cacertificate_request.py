@@ -22,61 +22,56 @@ class CreateRootCACertificateRequest(DaraModel):
         tags: List[main_models.CreateRootCACertificateRequestTags] = None,
         years: int = None,
     ):
-        # The key algorithm of the root CA certificate. The key algorithm is in the `<encryption algorithm>_<key length>` format. Valid values:
+        # The key algorithm type of the root CA certificate. The key algorithm is represented in the `<Encryption algorithm>_<Key length>` format. Valid values:
         # 
         # - **RSA_1024**: The corresponding signature algorithm is Sha256WithRSA.
-        # 
         # - **RSA_2048**: The corresponding signature algorithm is Sha256WithRSA.
-        # 
         # - **RSA_4096**: The corresponding signature algorithm is Sha256WithRSA.
-        # 
         # - **ECC_256**: The corresponding signature algorithm is Sha256WithECDSA.
-        # 
         # - **ECC_384**: The corresponding signature algorithm is Sha256WithECDSA.
-        # 
         # - **ECC_512**: The corresponding signature algorithm is Sha256WithECDSA.
-        # 
         # - **SM2_256**: The corresponding signature algorithm is SM3WithSM2.
         # 
-        # The encryption algorithm of the root CA certificate must be the same as the **Certificate Algorithm** of the private root CA that you purchased. For example, if you set **Certificate Algorithm** to **RSA** when you purchase a private root CA, the key algorithm of the root CA certificate must be **RSA_1024**, **RSA_2048**, or **RSA_4096**.
+        # The encryption algorithm of the root CA certificate must be the same as the **certificate algorithm** of the private root CA that you purchased. Example: If you select **RSA** as the **certificate algorithm** when you purchase a private root CA, the key algorithm of the root CA certificate must be **RSA_1024**, **RSA_2048**, or **RSA_4096**.
         self.algorithm = algorithm
-        # A client token to ensure the idempotence of the request.
+        # The client token that is used to ensure the idempotence of the request.
         # 
-        # Generate a unique value for this parameter from your client. The token supports only ASCII characters.
+        # You can generate a parameter value from your client to ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system uses the **RequestId** of the request as the **ClientToken**. The **RequestId** may be different for each request.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
         self.client_token = client_token
-        # The common name or abbreviation of the organization. Supports Chinese characters and letters.
+        # The common name or abbreviation of the organization. Chinese and English characters are supported.
         # 
         # This parameter is required.
         self.common_name = common_name
-        # The two-letter uppercase code of the country or region where the organization is located. For example, **CN** indicates China and **US** indicates the United States.
+        # The code of the country or region where the organization is located, represented by a two-letter uppercase English abbreviation. For example, **CN** indicates China, and **US** indicates the United States.
         # 
-        # For more information about country codes, see the **Country codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+        # For more information about country codes, see the **Country code** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
         self.country_code = country_code
-        # The name of the city where the organization is located. Supports Chinese characters and letters.
+        # The name of the city where the organization is located. Chinese and English characters are supported.
         # 
         # This parameter is required.
         self.locality = locality
-        # The name of the organization for the root CA certificate. This is typically your company or enterprise name. Supports Chinese characters and letters.
+        # The name of the organization associated with the root CA certificate, which corresponds to your enterprise or institution. Chinese and English characters are supported.
         # 
         # This parameter is required.
         self.organization = organization
-        # The name of the department or branch in the organization. Supports Chinese characters and letters.
+        # The name of the department or branch under the organization. Chinese and English characters are supported.
         # 
         # This parameter is required.
         self.organization_unit = organization_unit
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # <props="intl">The name of the province or state where the organization is located. Supports Chinese characters and letters.
+        # <props="china">The name of the province, municipality, or autonomous region where the organization is located. Chinese and English characters are supported.
+        # <props="intl">The name of the province or state where the organization is located. Chinese and English characters are supported.
         # 
         # This parameter is required.
         self.state = state
-        # A list of tags.
+        # The list of tags.
         self.tags = tags
         # The validity period of the root CA certificate. Unit: years.
         # 
-        # > Set the validity period to 5 to 10 years.
+        # > Set this parameter to a value from 5 to 10.
         # 
         # This parameter is required.
         self.years = years

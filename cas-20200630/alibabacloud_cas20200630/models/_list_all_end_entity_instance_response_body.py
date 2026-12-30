@@ -22,15 +22,15 @@ class ListAllEndEntityInstanceResponseBody(DaraModel):
         self.current_page = current_page
         # The list of instances.
         self.list = list
-        # The maximum number of entries returned in this call.
+        # The maximum number of entries to return in this request.
         self.max_results = max_results
-        # The token that you can use to retrieve the next page of results. If this parameter is empty, all results have been returned.
+        # The token used to start the next query. If NextToken is empty, no more results are available.
         self.next_token = next_token
         # The total number of pages.
         self.page_count = page_count
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The maximum number of entries displayed on each page of a paged query.
+        # The maximum number of entries to return on each page during a paged query.
         self.show_size = show_size
         # The total number of records.
         self.total_count = total_count
