@@ -1,3 +1,7 @@
+2026-12-30 Version: 1.10.0
+- Support API ListAssumableCloudAccountRoles.
+
+
 2026-12-14 Version: 1.9.1
 - Generated python 2022-02-25 for Eiam-developerapi.
 

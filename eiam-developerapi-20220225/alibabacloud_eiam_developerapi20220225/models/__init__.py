@@ -99,6 +99,10 @@ from ._get_user_id_by_username_response import GetUserIdByUsernameResponse
 from ._get_user_info_headers import GetUserInfoHeaders
 from ._get_user_info_request import GetUserInfoRequest
 from ._get_user_info_response import GetUserInfoResponse
+from ._list_assumable_cloud_account_roles_headers import ListAssumableCloudAccountRolesHeaders
+from ._list_assumable_cloud_account_roles_request import ListAssumableCloudAccountRolesRequest
+from ._list_assumable_cloud_account_roles_response_body import ListAssumableCloudAccountRolesResponseBody
+from ._list_assumable_cloud_account_roles_response import ListAssumableCloudAccountRolesResponse
 from ._list_authentication_tokens_headers import ListAuthenticationTokensHeaders
 from ._list_authentication_tokens_request import ListAuthenticationTokensRequest
 from ._list_authentication_tokens_response_body import ListAuthenticationTokensResponseBody
@@ -193,6 +197,7 @@ from ._generate_jwt_authentication_token_response_body import GenerateJwtAuthent
 from ._get_user_response_body import GetUserResponseBodyCustomFields
 from ._get_user_response_body import GetUserResponseBodyGroups
 from ._get_user_response_body import GetUserResponseBodyOrganizationalUnits
+from ._list_assumable_cloud_account_roles_response_body import ListAssumableCloudAccountRolesResponseBodyEntities
 from ._list_authentication_tokens_response_body import ListAuthenticationTokensResponseBodyEntities
 from ._list_groups_response_body import ListGroupsResponseBodyData
 from ._list_groups_for_user_response_body import ListGroupsForUserResponseBodyData
@@ -308,6 +313,10 @@ __all__ = [
     GetUserInfoHeaders,
     GetUserInfoRequest,
     GetUserInfoResponse,
+    ListAssumableCloudAccountRolesHeaders,
+    ListAssumableCloudAccountRolesRequest,
+    ListAssumableCloudAccountRolesResponseBody,
+    ListAssumableCloudAccountRolesResponse,
     ListAuthenticationTokensHeaders,
     ListAuthenticationTokensRequest,
     ListAuthenticationTokensResponseBody,
@@ -402,6 +411,7 @@ __all__ = [
     GetUserResponseBodyCustomFields,
     GetUserResponseBodyGroups,
     GetUserResponseBodyOrganizationalUnits,
+    ListAssumableCloudAccountRolesResponseBodyEntities,
     ListAuthenticationTokensResponseBodyEntities,
     ListGroupsResponseBodyData,
     ListGroupsForUserResponseBodyData,

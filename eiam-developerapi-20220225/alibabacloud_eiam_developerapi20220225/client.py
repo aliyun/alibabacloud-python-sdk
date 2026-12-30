@@ -2,6 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+import builtins as _builtins
+import importlib as _importlib
+
 from typing import Dict
 
 from alibabacloud_eiam_developerapi20220225 import models as main_models
@@ -13,6 +16,21 @@ from darabonba.core import DaraCore as DaraCore
 from darabonba.runtime import RuntimeOptions
 from darabonba.url import Url as DaraURL
 
+def _get_product_version(package_name):
+  try:
+    return _importlib.import_module('importlib.metadata').version(package_name) or 'u'
+  except ImportError:
+    try:
+      return _importlib.import_module('pkg_resources').get_distribution(package_name).version or 'u'
+    except Exception:
+      pass
+  except Exception:
+    pass
+  try:
+    return _importlib.import_module(__package__).__version__ or 'u'
+  except Exception:
+    return 'u'
+
 """
 """
 class Client(OpenApiClient):
@@ -22,12 +40,23 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        _endpoint_source = _builtins.getattr(self, '_endpoint', None)
         self._product_id = 'Eiam-developerapi'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('eiam-developerapi', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
+        if _builtins.getattr(self, '_attribute_map', None) is not None:
+            if self._attribute_map.key is None:
+                self._attribute_map.key = {}
+            self._attribute_map.key['productVersion'] = _get_product_version("alibabacloud_eiam_developerapi20220225")
+            if not _builtins.getattr(self, '_endpoint', None):
+                self._attribute_map.key['endpointSource'] = 'u'
+            elif _builtins.getattr(self, '_endpoint', None) != _endpoint_source:
+                self._attribute_map.key['endpointSource'] = 'l'
+            else:
+                self._attribute_map.key['endpointSource'] = 'p'
 
     def get_endpoint(
         self,
@@ -2744,6 +2773,104 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.GetUserInfoHeaders()
         return await self.get_user_info_with_options_async(instance_id, application_id, request, headers, runtime)
+
+    def list_assumable_cloud_account_roles_with_options(
+        self,
+        instance_id: str,
+        request: main_models.ListAssumableCloudAccountRolesRequest,
+        headers: main_models.ListAssumableCloudAccountRolesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAssumableCloudAccountRolesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.include_permission_template_roles):
+            query['includePermissionTemplateRoles'] = request.include_permission_template_roles
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.authorization):
+            real_headers['Authorization'] = str(headers.authorization)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAssumableCloudAccountRoles',
+            version = '2022-02-25',
+            protocol = 'HTTPS',
+            pathname = f'/v2/{DaraURL.percent_encode(instance_id)}/cloudAccountRoles/_/actions/listAssumableCloudAccountRoles',
+            method = 'GET',
+            auth_type = 'Anonymous',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAssumableCloudAccountRolesResponse(),
+            self.do_roarequest(params.action, params.version, params.protocol, params.method, params.auth_type, params.pathname, params.body_type, req, runtime)
+        )
+
+    async def list_assumable_cloud_account_roles_with_options_async(
+        self,
+        instance_id: str,
+        request: main_models.ListAssumableCloudAccountRolesRequest,
+        headers: main_models.ListAssumableCloudAccountRolesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAssumableCloudAccountRolesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.include_permission_template_roles):
+            query['includePermissionTemplateRoles'] = request.include_permission_template_roles
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.authorization):
+            real_headers['Authorization'] = str(headers.authorization)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAssumableCloudAccountRoles',
+            version = '2022-02-25',
+            protocol = 'HTTPS',
+            pathname = f'/v2/{DaraURL.percent_encode(instance_id)}/cloudAccountRoles/_/actions/listAssumableCloudAccountRoles',
+            method = 'GET',
+            auth_type = 'Anonymous',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAssumableCloudAccountRolesResponse(),
+            await self.do_roarequest_async(params.action, params.version, params.protocol, params.method, params.auth_type, params.pathname, params.body_type, req, runtime)
+        )
+
+    def list_assumable_cloud_account_roles(
+        self,
+        instance_id: str,
+        request: main_models.ListAssumableCloudAccountRolesRequest,
+    ) -> main_models.ListAssumableCloudAccountRolesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ListAssumableCloudAccountRolesHeaders()
+        return self.list_assumable_cloud_account_roles_with_options(instance_id, request, headers, runtime)
+
+    async def list_assumable_cloud_account_roles_async(
+        self,
+        instance_id: str,
+        request: main_models.ListAssumableCloudAccountRolesRequest,
+    ) -> main_models.ListAssumableCloudAccountRolesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ListAssumableCloudAccountRolesHeaders()
+        return await self.list_assumable_cloud_account_roles_with_options_async(instance_id, request, headers, runtime)
 
     def list_authentication_tokens_with_options(
         self,

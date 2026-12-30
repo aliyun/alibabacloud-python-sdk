@@ -17,13 +17,13 @@ class ObtainCloudAccountRoleAccessCredentialResponseBody(DaraModel):
     ):
         # The cloud account ID.
         self.cloud_account_id = cloud_account_id
-        # The temporary access credential that can be used to assume the cloud role.
+        # The temporary access credentials that can be used to assume the cloud account role.
         self.cloud_account_role_access_credential = cloud_account_role_access_credential
-        # The business identifier of the cloud role.
+        # The business identifier of the cloud account role.
         self.cloud_account_role_external_id = cloud_account_role_external_id
-        # The cloud role ID.
+        # The cloud account role ID.
         self.cloud_account_role_id = cloud_account_role_id
-        # The cloud role name.
+        # The name of the cloud account role.
         self.cloud_account_role_name = cloud_account_role_name
         # The cloud account type. Valid values:
         # - alibaba_cloud: Alibaba Cloud.
@@ -89,10 +89,10 @@ class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCr
         aws_sts_token: main_models.ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialAwsStsToken = None,
         tencent_cloud_sts_token: main_models.ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialTencentCloudStsToken = None,
     ):
-        # The expiration time of the temporary access credential for the cloud role. The value is a UNIX timestamp in seconds.
+        # The expiration time of the temporary access credentials for the cloud account role. The value is a UNIX timestamp in seconds.
         self.access_credential_expires_at = access_credential_expires_at
         # The temporary identity credential (STS token) used to assume the Alibaba Cloud RAM role.
-        # > This parameter is returned only when the cloud account type associated with the cloud role is Alibaba Cloud (alibaba_cloud).
+        # > This parameter is returned only when the cloud account type associated with the cloud account role is Alibaba Cloud (alibaba_cloud).
         self.alibaba_cloud_sts_token = alibaba_cloud_sts_token
         # The STS token for the AWS role.
         self.aws_sts_token = aws_sts_token
@@ -153,13 +153,13 @@ class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCr
         tmp_secret_key: str = None,
         token: str = None,
     ):
-        # The expiration time of the STS token in UTC.
+        # The time when the STS token expires. The time is displayed in UTC.
         self.expiration = expiration
-        # The access key ID.
+        # The AccessKey ID.
         self.tmp_secret_id = tmp_secret_id
         # The secret access key.
         self.tmp_secret_key = tmp_secret_key
-        # The session token of the temporary credential.
+        # The session token.
         self.token = token
 
     def validate(self):
@@ -208,13 +208,13 @@ class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCr
         secret_access_key: str = None,
         session_token: str = None,
     ):
-        # The access key ID.
+        # The AccessKey ID.
         self.access_key_id = access_key_id
-        # The expiration time of the STS token in UTC.
+        # The time when the STS token expires. The time is displayed in UTC.
         self.expiration = expiration
         # The secret access key.
         self.secret_access_key = secret_access_key
-        # The session token of the temporary credential.
+        # The session token.
         self.session_token = session_token
 
     def validate(self):
@@ -267,7 +267,7 @@ class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCr
         self.access_key_id = access_key_id
         # The AccessKey secret.
         self.access_key_secret = access_key_secret
-        # The expiration time of the token in UTC.
+        # The time when the token expires. The time is displayed in UTC.
         self.expiration = expiration
         # The security token.
         self.security_token = security_token
