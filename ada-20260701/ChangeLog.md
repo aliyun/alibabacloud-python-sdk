@@ -1,3 +1,13 @@
+2026-12-30 Version: 1.5.2
+- Update API CreateDashboard: add response parameters Body.Dashboard.ThumbnailUrl.
+- Update API CreateDashboardSourceUpload: add request parameters Purpose.
+- Update API GetDashboard: add response parameters Body.Dashboard.ThumbnailUrl.
+- Update API ListDashboards: add response parameters Body.Dashboards.$.ThumbnailUrl.
+- Update API UpdateDashboard: add request parameters ThumbnailUploadId.
+- Update API UpdateDashboard: add request parameters ThumbnailVersion.
+- Update API UpdateDashboard: add response parameters Body.Dashboard.ThumbnailUrl.
+
+
 2026-12-29 Version: 1.5.1
 - Update API GetAgent: add response parameters Body.Tags.
 - Update API ListAgents: add request parameters Tag.

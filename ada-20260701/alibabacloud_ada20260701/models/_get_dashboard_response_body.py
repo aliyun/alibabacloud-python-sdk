@@ -32,27 +32,27 @@ class GetDashboardResponseBody(DaraModel):
         version: str = None,
         view_mode: str = None,
     ):
-        # The source of the change.
+        # The change source.
         self.change_origin = change_origin
         # The commit message for the version.
         self.commit_message = commit_message
-        # The secure runtime payload compiled by the server, which is returned when IncludeContent=true. The payload includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.
+        # The secure runtime payload compiled by the server, which is returned when IncludeContent=true. It includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.
         self.content = content
-        # The dashboard metadata object, which includes the current permissions and the concurrency control version number Revision.
+        # The dashboard metadata object, including the current permission and the concurrency control revision Revision.
         self.dashboard = dashboard
         # The data update time.
         self.data_update_time = data_update_time
-        # The JSON string of the confirmed filter values.
+        # The JSON string for the confirmed filter values.
         self.filter_values = filter_values
-        # The JSON string of the global filter definition.
+        # The JSON string for the global filter definition.
         self.filters = filters
         # The time when the version was created.
         self.gmt_create = gmt_create
         # Indicates whether unpublished changes exist.
         self.has_unpublished_changes = has_unpublished_changes
-        # The JSON string of the insight slot configuration.
+        # The JSON string for the insight slot configuration.
         self.insight_slots = insight_slots
-        # The current permissions.
+        # The current permission.
         self.permission = permission
         # The current published version number.
         self.published_version = published_version
@@ -66,7 +66,7 @@ class GetDashboardResponseBody(DaraModel):
         self.request_id = request_id
         # The source version number for the restoration.
         self.restored_from_version = restored_from_version
-        # The JSON string of the author source code.
+        # The JSON string for the author source code.
         self.source = source
         # The time zone.
         self.time_zone = time_zone
@@ -246,7 +246,7 @@ class GetDashboardResponseBodyQueries(DaraModel):
         self.data_update_time = data_update_time
         # The SQL dialect.
         self.dialect = dialect
-        # The JSON string of the execution configuration.
+        # The JSON string for the execution configuration.
         self.execution_config = execution_config
         # The list of filter bindings.
         self.filter_bindings = filter_bindings
@@ -347,27 +347,30 @@ class GetDashboardResponseBodyDashboard(DaraModel):
         permission: str = None,
         published_version: str = None,
         revision: str = None,
+        thumbnail_url: str = None,
         title: str = None,
     ):
         # The unique identifier of the dashboard.
         self.dashboard_id = dashboard_id
-        # The description of the dashboard. It can be up to 2,000 characters in length. If not specified, an empty string is returned.
+        # The description of the dashboard. It can be up to 2,000 characters in length. If not set, an empty string is returned.
         self.description = description
         # The time when the dashboard was created. The value is a UNIX timestamp in milliseconds.
         self.gmt_create = gmt_create
         # The time when the dashboard was last modified. The value is a UNIX timestamp in milliseconds.
         self.gmt_modified = gmt_modified
-        # The latest saved version number of the dashboard. The version number monotonically increases starting from 1.
+        # The latest saved version number of the dashboard, which monotonically increases starting from 1.
         self.latest_version = latest_version
         # The URL name of the dashboard. It must be unique within the same tenant, contain only lowercase letters, digits, underscores, and hyphens, and be 1 to 128 characters in length.
         self.name = name
-        # The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override rights of the primary account administrator), EDIT (editable), and READ (read-only).
+        # The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override permission of the primary account administrator), EDIT (editable), and READ (read-only).
         self.permission = permission
         # The currently published version number. This field is not returned if the dashboard has not been published.
         self.published_version = published_version
-        # The concurrency control version number of the dashboard, which is an opaque string. You must pass this value as is to the ExpectedRevision parameter in subsequent write operations.
+        # The concurrency control revision of the dashboard, which is an opaque string. You must pass this value as is to ExpectedRevision when performing subsequent write operations.
         self.revision = revision
-        # The display title of the dashboard. It must be 1 to 128 characters in length.
+        # The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit on the server). This field is not returned if the thumbnail has not been generated. In standard metadata and list queries, the `READ` role only reads the published version, while the `OWNER` or `EDIT` role prioritizes the latest version and falls back to the published version if the image is missing. When `DashboardVersion` is specified in `GetDashboard(IncludeContent=true)`, only the target snapshot is signed (no fallback if the image is missing, and the `READ` role can only read the published version). When a thumbnail is bound in the `UpdateDashboard` response, the bound thumbnail is directly signed.
+        self.thumbnail_url = thumbnail_url
+        # The display title of the dashboard, which is 1 to 128 characters in length.
         self.title = title
 
     def validate(self):
@@ -405,6 +408,9 @@ class GetDashboardResponseBodyDashboard(DaraModel):
         if self.revision is not None:
             result['Revision'] = self.revision
 
+        if self.thumbnail_url is not None:
+            result['ThumbnailUrl'] = self.thumbnail_url
+
         if self.title is not None:
             result['Title'] = self.title
 
@@ -438,6 +444,9 @@ class GetDashboardResponseBodyDashboard(DaraModel):
 
         if m.get('Revision') is not None:
             self.revision = m.get('Revision')
+
+        if m.get('ThumbnailUrl') is not None:
+            self.thumbnail_url = m.get('ThumbnailUrl')
 
         if m.get('Title') is not None:
             self.title = m.get('Title')

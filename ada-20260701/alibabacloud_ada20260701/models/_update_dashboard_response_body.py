@@ -74,9 +74,10 @@ class UpdateDashboardResponseBodyDashboard(DaraModel):
         permission: str = None,
         published_version: str = None,
         revision: str = None,
+        thumbnail_url: str = None,
         title: str = None,
     ):
-        # The dashboard ID.
+        # The ID of the dashboard.
         self.dashboard_id = dashboard_id
         # The dashboard description.
         self.description = description
@@ -94,6 +95,8 @@ class UpdateDashboardResponseBodyDashboard(DaraModel):
         self.published_version = published_version
         # The concurrency control version number.
         self.revision = revision
+        # The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit enforced by the server). Not returned if no thumbnail has been generated. In common metadata and list queries: `READ` only reads the published version; `OWNER` and `EDIT` prioritize reading the latest version and fall back to the published version if the image is missing. In `GetDashboard(IncludeContent=true)` with a specified `DashboardVersion`, only the target snapshot is signed (no fallback if the image is missing, and `READ` can only read the published version). In `UpdateDashboard`, the response for binding a thumbnail directly signs the thumbnail bound in this request.
+        self.thumbnail_url = thumbnail_url
         # The display title.
         self.title = title
 
@@ -132,6 +135,9 @@ class UpdateDashboardResponseBodyDashboard(DaraModel):
         if self.revision is not None:
             result['Revision'] = self.revision
 
+        if self.thumbnail_url is not None:
+            result['ThumbnailUrl'] = self.thumbnail_url
+
         if self.title is not None:
             result['Title'] = self.title
 
@@ -165,6 +171,9 @@ class UpdateDashboardResponseBodyDashboard(DaraModel):
 
         if m.get('Revision') is not None:
             self.revision = m.get('Revision')
+
+        if m.get('ThumbnailUrl') is not None:
+            self.thumbnail_url = m.get('ThumbnailUrl')
 
         if m.get('Title') is not None:
             self.title = m.get('Title')

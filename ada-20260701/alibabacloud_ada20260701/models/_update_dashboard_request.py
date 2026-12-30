@@ -16,17 +16,19 @@ class UpdateDashboardRequest(DaraModel):
         patch: str = None,
         source: str = None,
         source_upload_id: str = None,
+        thumbnail_upload_id: str = None,
+        thumbnail_version: str = None,
         title: str = None,
     ):
-        # The version commit message.
+        # The commit message for the version.
         self.commit_message = commit_message
-        # The dashboard ID.
+        # The ID of the dashboard.
         # 
         # This parameter is required.
         self.dashboard_id = dashboard_id
-        # The new description of the dashboard. The length cannot exceed 2,000 characters. Pass an empty string to clear the description.
+        # The new description of the dashboard. The description can be up to 2,000 characters in length. Pass an empty string to clear the description.
         self.description = description
-        # Pass the current `Revision` of the dashboard as is for optimistic lock validation. If it does not match, a `409 Conflict.ResourceVersion` error is returned.
+        # The current `Revision` of the dashboard, passed as-is for optimistic lock validation. Returns `409 Conflict.ResourceVersion` if the version does not match.
         # 
         # This parameter is required.
         self.expected_revision = expected_revision
@@ -38,9 +40,13 @@ class UpdateDashboardRequest(DaraModel):
         self.patch = patch
         # The inline author source code JSON string.
         self.source = source
-        # The `dsu_` prefixed upload ticket ID returned by `CreateDashboardSourceUpload`. It is used to create a new version for large source code. It is mutually exclusive with `Source` and `Patch` (choose one of the three).
+        # The `dsu_`-prefixed upload ticket ID returned by `CreateDashboardSourceUpload`. Used to create a new version for large source code. Mutually exclusive with `Source` and `Patch` (choose one of the three).
         self.source_upload_id = source_upload_id
-        # The new display title of the dashboard. The length is 1 to 128 characters. It cannot contain only whitespace characters.
+        # The `dsu_`-prefixed upload ticket ID returned by `CreateDashboardSourceUpload` (with `Purpose=THUMBNAIL`). Used to persistently bind a WebP thumbnail to the dashboard. Mutually exclusive with `Source`, `SourceUploadId`, and `Patch`. When passed alone, it requires `EDIT` or `OWNER` permissions and a matching `ExpectedRevision`. It does not increment the `Revision` or create a new version (`ExpectedRevision` only prevents changes to the dashboard body; concurrent double-writes within the same version follow a last-write-wins rule, and cross-version writes do not overwrite each other. If the result is unknown, read back the target version first by calling `GetDashboard(IncludeContent=true, DashboardVersion=...)`). It can be combined with `Name`, `Title`, or `Description` (passing `Name` only increments the `Revision`, while passing `Title` or `Description` creates a new version and increments the `Revision`. If `ThumbnailVersion` is omitted, the former binds to the current latest version, and the latter binds to the newly created version). During the binding phase, the actual object size (≤ 512 KiB) and RIFF/WEBP file header are validated, and the response directly signs the thumbnail bound in this request.
+        self.thumbnail_upload_id = thumbnail_upload_id
+        # The dashboard version number to which the thumbnail is bound. Valid only when `ThumbnailUploadId` is also passed. If omitted: binding alone or combined with `Name` binds to the current latest version, while combined with `Title` or `Description` binds to the newly created version. If explicitly specified, it must be an existing version of the same tenant and dashboard prior to this update.
+        self.thumbnail_version = thumbnail_version
+        # The new display title of the dashboard. The title must be 1 to 128 characters in length and cannot contain only whitespace characters.
         self.title = title
 
     def validate(self):
@@ -78,6 +84,12 @@ class UpdateDashboardRequest(DaraModel):
         if self.source_upload_id is not None:
             result['SourceUploadId'] = self.source_upload_id
 
+        if self.thumbnail_upload_id is not None:
+            result['ThumbnailUploadId'] = self.thumbnail_upload_id
+
+        if self.thumbnail_version is not None:
+            result['ThumbnailVersion'] = self.thumbnail_version
+
         if self.title is not None:
             result['Title'] = self.title
 
@@ -111,6 +123,12 @@ class UpdateDashboardRequest(DaraModel):
 
         if m.get('SourceUploadId') is not None:
             self.source_upload_id = m.get('SourceUploadId')
+
+        if m.get('ThumbnailUploadId') is not None:
+            self.thumbnail_upload_id = m.get('ThumbnailUploadId')
+
+        if m.get('ThumbnailVersion') is not None:
+            self.thumbnail_version = m.get('ThumbnailVersion')
 
         if m.get('Title') is not None:
             self.title = m.get('Title')
