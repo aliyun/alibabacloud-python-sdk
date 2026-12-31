@@ -53,13 +53,13 @@ class CreateIdentityProviderRequestBody(DaraModel):
         self.identity_provider_type = identity_provider_type
         # Specifies whether to allow workspace users to log on through the external identity provider.
         self.login_enabled = login_enabled
-        # The application configuration of the external identity provider. When binding DingTalk, you must provide appKey, appSecret, and corpId. When binding Lark, you must provide appId and appSecret.
+        # The application configuration of the external identity provider. When binding DingTalk, you must provide appKey, appSecret, and corpId. When binding Feishu, you must provide appId and appSecret.
         self.metadata = metadata
         # Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users by the external identity provider.
         self.sync_enabled = sync_enabled
-        # Controls the initial synchronization when DingTalk or Lark is bound. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization is explicitly triggered later. CustomSSO does not use the vendor pull channel.
+        # Controls the initial synchronization when binding DingTalk or Feishu. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization must be explicitly triggered later. CustomSSO does not use the vendor pull pipeline.
         self.sync_on_bind = sync_on_bind
-        # Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
+        # Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
         self.sync_scope = sync_scope
 
     def validate(self):
@@ -123,9 +123,9 @@ class CreateIdentityProviderRequestBodySyncScope(DaraModel):
         department_ids: List[str] = None,
         mode: str = None,
     ):
-        # When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
+        # When the mode is SelectedDepartments, this parameter must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
         self.department_ids = department_ids
-        # AllAuthorized: the full authorized scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
+        # AllAuthorized: the entire authorized scope, limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
         self.mode = mode
 
     def validate(self):
@@ -169,27 +169,27 @@ class CreateIdentityProviderRequestBodyMetadata(DaraModel):
         proxy_url: str = None,
         verification_token: str = None,
     ):
-        # The identifier of the custom application used by WeCom. This parameter is required when creating a WeCom binding.
+        # The identifier of the self-built application used by WeCom. Required when creating a WeCom binding.
         self.agent_id = agent_id
-        # The App ID of the Lark application. This parameter is required when the binding type is Feishu.
+        # The App ID of the Lark application. Required when the binding type is Feishu.
         self.app_id = app_id
-        # The AppKey of the DingTalk application. This parameter is required when the binding type is DingTalk.
+        # The AppKey of the DingTalk application. Required when the binding type is DingTalk.
         self.app_key = app_key
-        # Required. The secret of the external identity provider application. This parameter is used only for writing and is not returned by query operations.
+        # Required. The secret of the external identity provider application. Used only for writing. This field is not returned by query operations.
         self.app_secret = app_secret
-        # The signature verification token for the WeCom address book event server. This parameter is required when WeCom incremental synchronization is enabled. This is a sensitive input and is not echoed in the response.
+        # The signature verification token for the WeCom address book event server. Required when enabling WeCom incremental synchronization. This is a sensitive input and is not echoed in the response.
         self.callback_token = callback_token
-        # The secret for WeCom address book synchronization. This parameter is required when creating a WeCom binding. This is a sensitive input and is not echoed in the response.
+        # The secret for WeCom address book synchronization. Required when creating a WeCom binding. This is a sensitive input and is not echoed in the response.
         self.contact_sync_secret = contact_sync_secret
-        # The CorpId of the DingTalk enterprise. This parameter is required when the binding type is DingTalk.
+        # The CorpId of the DingTalk enterprise. Required when the binding type is DingTalk.
         self.corp_id = corp_id
-        # The 43-character message encryption key for the WeCom address book event server. This parameter is required when WeCom incremental synchronization is enabled. This is a sensitive input and is not echoed in the response.
+        # The 43-character message encryption key for the WeCom address book event server. Required when enabling WeCom incremental synchronization. This is a sensitive input and is not echoed in the response.
         self.encoding_aes_key = encoding_aes_key
-        # The data encryption key for event subscription. The value must be consistent with the configuration in the external identity provider application. This parameter is used only for writing and is not returned by query operations.
+        # The data encryption key for event subscription. The value must be consistent with the configuration in the external identity provider application. Used only for writing. This field is not returned by query operations.
         self.encrypt_key = encrypt_key
-        # The HTTP or HTTPS address of the customer-built proxy used to call the WeCom API. This parameter is required when creating a WeCom binding.
+        # The HTTP or HTTPS address of the customer\"s self-built proxy, used to call WeCom APIs. Required when creating a WeCom binding.
         self.proxy_url = proxy_url
-        # The verification token for event subscription. The value must be consistent with the configuration in the external identity provider application. This parameter is used only for writing and is not returned by query operations.
+        # The verification token for event subscription. The value must be consistent with the configuration in the external identity provider application. Used only for writing. This field is not returned by query operations.
         self.verification_token = verification_token
 
     def validate(self):

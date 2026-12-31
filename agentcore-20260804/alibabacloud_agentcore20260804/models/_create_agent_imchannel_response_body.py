@@ -19,11 +19,11 @@ class CreateAgentIMChannelResponseBody(DaraModel):
     ):
         # The business status code. The value is SUCCESS if the request is successful.
         self.code = code
-        # The IM channel information after creation.
+        # The information about the created IM channel.
         self.data = data
         # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
-        # The request processing result message.
+        # The message about the request processing result.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -98,34 +98,43 @@ class CreateAgentIMChannelResponseBodyData(DaraModel):
         status: str = None,
         status_reason: str = None,
         update_time: str = None,
+        webhook_url: str = None,
         workspace_id: str = None,
     ):
         # The agent ID.
         self.agent_id = agent_id
-        # The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+        # The protocol that is configured for the channel in AppFlow. The value is null if no connection flow is configured.
         self.applied_protocol_type = applied_protocol_type
-        # The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.
+        # The channel behavior configuration.
         self.channel_config = channel_config
         # The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
         self.channel_type = channel_type
         # The creation time in RFC 3339 format.
         self.create_time = create_time
-        # The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
+        # The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
         self.credential_summary = credential_summary
         # Specifies whether to enable the IM channel. Default value: true.
         self.enabled = enabled
-        # The public network access address of the attached ServiceEndpoint.
+        # The public network access address of the attached service endpoint.
         self.endpoint_url = endpoint_url
         # The IM channel ID.
         self.im_channel_id = im_channel_id
-        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
+        # The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
         self.service_endpoint_id = service_endpoint_id
-        # The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
+        # The IM channel status. Valid values:
+        # - CREATING: creating
+        # - READY: ready
+        # - UPDATING: updating
+        # - FAILED: failed
+        # - DELETING: deleting
+        # - DELETE_FAILED: deletion failed
         self.status = status
         # The reason for the current status of the IM channel.
         self.status_reason = status_reason
         # The update time in RFC 3339 format.
         self.update_time = update_time
+        # This parameter is returned only when you call GetAgentIMChannel to query a ready TEAMS channel and the query is successful. Configure this address as the message endpoint for the Teams bot.
+        self.webhook_url = webhook_url
         # The workspace ID.
         self.workspace_id = workspace_id
 
@@ -179,6 +188,9 @@ class CreateAgentIMChannelResponseBodyData(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.webhook_url is not None:
+            result['webhookUrl'] = self.webhook_url
+
         if self.workspace_id is not None:
             result['workspaceId'] = self.workspace_id
 
@@ -227,6 +239,9 @@ class CreateAgentIMChannelResponseBodyData(DaraModel):
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
 
+        if m.get('webhookUrl') is not None:
+            self.webhook_url = m.get('webhookUrl')
+
         if m.get('workspaceId') is not None:
             self.workspace_id = m.get('workspaceId')
 
@@ -272,9 +287,12 @@ class CreateAgentIMChannelResponseBodyDataCredentialSummary(DaraModel):
 class CreateAgentIMChannelResponseBodyDataChannelConfig(DaraModel):
     def __init__(
         self,
+        group_session: bool = None,
         show_thinking: bool = None,
         show_tool_calls: bool = None,
     ):
+        # Specifies whether members in the same group chat share the session context. This feature is disabled by default.
+        self.group_session = group_session
         # Specifies whether to display the thinking process in IM messages. Default value: false.
         self.show_thinking = show_thinking
         # Specifies whether to display the tool calling process in IM messages. Default value: false.
@@ -288,6 +306,9 @@ class CreateAgentIMChannelResponseBodyDataChannelConfig(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.group_session is not None:
+            result['groupSession'] = self.group_session
+
         if self.show_thinking is not None:
             result['showThinking'] = self.show_thinking
 
@@ -298,6 +319,9 @@ class CreateAgentIMChannelResponseBodyDataChannelConfig(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('groupSession') is not None:
+            self.group_session = m.get('groupSession')
+
         if m.get('showThinking') is not None:
             self.show_thinking = m.get('showThinking')
 

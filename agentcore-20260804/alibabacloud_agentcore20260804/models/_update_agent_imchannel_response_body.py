@@ -98,6 +98,7 @@ class UpdateAgentIMChannelResponseBodyData(DaraModel):
         status: str = None,
         status_reason: str = None,
         update_time: str = None,
+        webhook_url: str = None,
         workspace_id: str = None,
     ):
         # The agent ID.
@@ -112,7 +113,7 @@ class UpdateAgentIMChannelResponseBodyData(DaraModel):
         self.create_time = create_time
         # The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
         self.credential_summary = credential_summary
-        # Specifies whether to enable the IM channel. Default value: true.
+        # Specifies whether the IM channel is enabled. Default value: true.
         self.enabled = enabled
         # The public network access address of the attached ServiceEndpoint.
         self.endpoint_url = endpoint_url
@@ -120,12 +121,14 @@ class UpdateAgentIMChannelResponseBodyData(DaraModel):
         self.im_channel_id = im_channel_id
         # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
         self.service_endpoint_id = service_endpoint_id
-        # The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
+        # The IM channel status. Valid values: CREATING, READY, UPDATING, FAILED, DELETING, and DELETE_FAILED.
         self.status = status
         # The reason for the current status of the IM channel.
         self.status_reason = status_reason
         # The update time in RFC 3339 format.
         self.update_time = update_time
+        # Returned only when a ready TEAMS channel is successfully queried by using GetAgentIMChannel. Configure this address as the message endpoint for the Teams bot.
+        self.webhook_url = webhook_url
         # The workspace ID.
         self.workspace_id = workspace_id
 
@@ -179,6 +182,9 @@ class UpdateAgentIMChannelResponseBodyData(DaraModel):
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
+        if self.webhook_url is not None:
+            result['webhookUrl'] = self.webhook_url
+
         if self.workspace_id is not None:
             result['workspaceId'] = self.workspace_id
 
@@ -227,6 +233,9 @@ class UpdateAgentIMChannelResponseBodyData(DaraModel):
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')
 
+        if m.get('webhookUrl') is not None:
+            self.webhook_url = m.get('webhookUrl')
+
         if m.get('workspaceId') is not None:
             self.workspace_id = m.get('workspaceId')
 
@@ -238,7 +247,7 @@ class UpdateAgentIMChannelResponseBodyDataCredentialSummary(DaraModel):
         configured_secret_fields: List[str] = None,
         non_secret_fields: Dict[str, str] = None,
     ):
-        # The list of configured secret field names, excluding secret values.
+        # The list of configured secret field names. Secret values are not included.
         self.configured_secret_fields = configured_secret_fields
         # The non-sensitive credential fields and their values.
         self.non_secret_fields = non_secret_fields
@@ -272,9 +281,12 @@ class UpdateAgentIMChannelResponseBodyDataCredentialSummary(DaraModel):
 class UpdateAgentIMChannelResponseBodyDataChannelConfig(DaraModel):
     def __init__(
         self,
+        group_session: bool = None,
         show_thinking: bool = None,
         show_tool_calls: bool = None,
     ):
+        # Specifies whether members in the same group chat share the session context. Default value: false.
+        self.group_session = group_session
         # Specifies whether to display the thinking process in IM messages. Default value: false.
         self.show_thinking = show_thinking
         # Specifies whether to display the tool calling process in IM messages. Default value: false.
@@ -288,6 +300,9 @@ class UpdateAgentIMChannelResponseBodyDataChannelConfig(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.group_session is not None:
+            result['groupSession'] = self.group_session
+
         if self.show_thinking is not None:
             result['showThinking'] = self.show_thinking
 
@@ -298,6 +313,9 @@ class UpdateAgentIMChannelResponseBodyDataChannelConfig(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('groupSession') is not None:
+            self.group_session = m.get('groupSession')
+
         if m.get('showThinking') is not None:
             self.show_thinking = m.get('showThinking')
 

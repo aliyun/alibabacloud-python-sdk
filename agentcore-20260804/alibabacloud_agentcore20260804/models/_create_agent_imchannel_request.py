@@ -56,21 +56,21 @@ class CreateAgentIMChannelRequestBody(DaraModel):
         protocol_type: str = None,
         service_endpoint_id: str = None,
     ):
-        # The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.
+        # The channel behavior configuration.
         self.channel_config = channel_config
         # The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
         # 
         # This parameter is required.
         self.channel_type = channel_type
-        # The channel credentials. All fields must be provided and their values must be non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
+        # The channel credentials. You must specify all required fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
         # 
         # This parameter is required.
         self.credential = credential
         # Specifies whether to enable the IM channel. Default value: true.
         self.enabled = enabled
-        # Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If not specified, the protocol is automatically selected. If both protocols are supported, AG-UI is preferred.
+        # Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.
         self.protocol_type = protocol_type
-        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
+        # The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
         # 
         # This parameter is required.
         self.service_endpoint_id = service_endpoint_id
@@ -130,9 +130,12 @@ class CreateAgentIMChannelRequestBody(DaraModel):
 class CreateAgentIMChannelRequestBodyChannelConfig(DaraModel):
     def __init__(
         self,
+        group_session: bool = None,
         show_thinking: bool = None,
         show_tool_calls: bool = None,
     ):
+        # Specifies whether members in the same group chat share the session context. This feature is disabled by default.
+        self.group_session = group_session
         # Specifies whether to display the thinking process in IM messages. Default value: false.
         self.show_thinking = show_thinking
         # Specifies whether to display the tool calling process in IM messages. Default value: false.
@@ -146,6 +149,9 @@ class CreateAgentIMChannelRequestBodyChannelConfig(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.group_session is not None:
+            result['groupSession'] = self.group_session
+
         if self.show_thinking is not None:
             result['showThinking'] = self.show_thinking
 
@@ -156,6 +162,9 @@ class CreateAgentIMChannelRequestBodyChannelConfig(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('groupSession') is not None:
+            self.group_session = m.get('groupSession')
+
         if m.get('showThinking') is not None:
             self.show_thinking = m.get('showThinking')
 

@@ -26,7 +26,7 @@ class ListAgentIMChannelsResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The list of IM channels.
         self.items = items
-        # The maximum number of entries returned on a single page for this request.
+        # The maximum number of entries returned on a single page for the current request.
         self.max_results = max_results
         # The message about the request processing result.
         self.message = message
@@ -36,7 +36,7 @@ class ListAgentIMChannelsResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of records that match the query conditions.
+        # The total number of records that meet the specified conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -143,17 +143,17 @@ class ListAgentIMChannelsResponseBodyItems(DaraModel):
         self.channel_type = channel_type
         # The creation time in RFC 3339 format.
         self.create_time = create_time
-        # The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+        # The summary of the channel credentials. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
         self.credential_summary = credential_summary
         # Indicates whether the IM channel is enabled. Default value: true.
         self.enabled = enabled
-        # The public network access URL of the attached ServiceEndpoint.
+        # The public network access address of the attached service endpoint.
         self.endpoint_url = endpoint_url
         # The IM channel ID.
         self.im_channel_id = im_channel_id
-        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public network address.
+        # The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
         self.service_endpoint_id = service_endpoint_id
-        # The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
+        # The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
         self.status = status
         # The reason for the current status of the IM channel.
         self.status_reason = status_reason
@@ -305,9 +305,12 @@ class ListAgentIMChannelsResponseBodyItemsCredentialSummary(DaraModel):
 class ListAgentIMChannelsResponseBodyItemsChannelConfig(DaraModel):
     def __init__(
         self,
+        group_session: bool = None,
         show_thinking: bool = None,
         show_tool_calls: bool = None,
     ):
+        # If enabled, members in the same group chat share the session context. Disabled by default.
+        self.group_session = group_session
         # Indicates whether to display the thinking process in IM messages. Default value: false.
         self.show_thinking = show_thinking
         # Indicates whether to display the tool calling process in IM messages. Default value: false.
@@ -321,6 +324,9 @@ class ListAgentIMChannelsResponseBodyItemsChannelConfig(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.group_session is not None:
+            result['groupSession'] = self.group_session
+
         if self.show_thinking is not None:
             result['showThinking'] = self.show_thinking
 
@@ -331,6 +337,9 @@ class ListAgentIMChannelsResponseBodyItemsChannelConfig(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('groupSession') is not None:
+            self.group_session = m.get('groupSession')
+
         if m.get('showThinking') is not None:
             self.show_thinking = m.get('showThinking')
 

@@ -15,7 +15,7 @@ class UpdateAgentIMChannelCredentialRequest(DaraModel):
     ):
         # The request body.
         self.body = body
-        # The reserved idempotency token. The backend does not provide persistent idempotency guarantees in the current phase.
+        # The reserved idempotence token. The backend does not provide persistent idempotence guarantees in the current phase.
         self.client_token = client_token
 
     def validate(self):
@@ -51,7 +51,7 @@ class UpdateAgentIMChannelCredentialRequestBody(DaraModel):
         self,
         credential: Dict[str, str] = None,
     ):
-        # The channel credentials. All credentials must be provided, and field values must be non-empty strings. DingTalk uses clientID and clientSecret, Lark uses appId and appSecret, and WeCom uses botId and secret.
+        # The channel credentials. You must provide all fields with non-empty string values. Use clientID and clientSecret for DingTalk, appId and appSecret for Lark, and botId and secret for WeCom.
         # 
         # This parameter is required.
         self.credential = credential

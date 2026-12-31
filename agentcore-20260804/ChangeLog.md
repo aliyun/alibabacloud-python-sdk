@@ -1,3 +1,16 @@
+2026-12-31 Version: 4.0.1
+- Update API CreateAgentIMChannel: add request parameters body.channelConfig.groupSession.
+- Update API CreateAgentIMChannel: add response parameters Body.data.webhookUrl.
+- Update API CreateAgentIMChannel: add response parameters Body.data.channelConfig.groupSession.
+- Update API GetAgentIMChannel: add response parameters Body.data.webhookUrl.
+- Update API GetAgentIMChannel: add response parameters Body.data.channelConfig.groupSession.
+- Update API ListAgentIMChannels: add request parameters serviceEndpointId.
+- Update API ListAgentIMChannels: add response parameters Body.items.$.channelConfig.groupSession.
+- Update API UpdateAgentIMChannel: add request parameters body.channelConfig.groupSession.
+- Update API UpdateAgentIMChannel: add response parameters Body.data.webhookUrl.
+- Update API UpdateAgentIMChannel: add response parameters Body.data.channelConfig.groupSession.
+
+
 2026-12-29 Version: 4.0.0
 - Update API BeginAssetUpload: delete request parameters body.tags.
 - Update API CompleteAssetUpload: delete response parameters Body.data.tags.

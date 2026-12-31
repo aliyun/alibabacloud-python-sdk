@@ -54,9 +54,9 @@ class UpdateAgentIMChannelRequestBody(DaraModel):
     ):
         # The channel behavior configuration. If provided, it fully replaces the existing configuration. An empty object restores the default values.
         self.channel_config = channel_config
-        # Specifies whether to enable the IM channel. Default value: true.
+        # Specifies whether the IM channel is enabled. Default value: true.
         self.enabled = enabled
-        # Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.
+        # Optional. If omitted, the original protocol is used. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after the configuration is saved.
         self.protocol_type = protocol_type
         # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
         self.service_endpoint_id = service_endpoint_id
@@ -104,9 +104,12 @@ class UpdateAgentIMChannelRequestBody(DaraModel):
 class UpdateAgentIMChannelRequestBodyChannelConfig(DaraModel):
     def __init__(
         self,
+        group_session: bool = None,
         show_thinking: bool = None,
         show_tool_calls: bool = None,
     ):
+        # Specifies whether members in the same group chat share the session context. Default value: false.
+        self.group_session = group_session
         # Specifies whether to display the thinking process in IM messages. Default value: false.
         self.show_thinking = show_thinking
         # Specifies whether to display the tool calling process in IM messages. Default value: false.
@@ -120,6 +123,9 @@ class UpdateAgentIMChannelRequestBodyChannelConfig(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.group_session is not None:
+            result['groupSession'] = self.group_session
+
         if self.show_thinking is not None:
             result['showThinking'] = self.show_thinking
 
@@ -130,6 +136,9 @@ class UpdateAgentIMChannelRequestBodyChannelConfig(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('groupSession') is not None:
+            self.group_session = m.get('groupSession')
+
         if m.get('showThinking') is not None:
             self.show_thinking = m.get('showThinking')
 
