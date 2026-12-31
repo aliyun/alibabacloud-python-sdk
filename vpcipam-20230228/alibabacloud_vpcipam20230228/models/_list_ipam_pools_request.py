@@ -15,6 +15,7 @@ class ListIpamPoolsRequest(DaraModel):
         ipam_pool_name: str = None,
         ipam_scope_id: str = None,
         ipv_6isp: str = None,
+        ipv_6network_border_group: str = None,
         is_shared: bool = None,
         max_results: int = None,
         next_token: str = None,
@@ -45,19 +46,21 @@ class ListIpamPoolsRequest(DaraModel):
         # The ISP type of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools. Valid values:
         # 
         # - **BGP** (default): Alibaba Cloud BGP IPv6.
-        # - **ChinaMobile**: China Mobile (single ISP).
-        # - **ChinaUnicom**: China Unicom (single ISP).
-        # - **ChinaTelecom**: China Telecom (single ISP).
+        # - **ChinaMobile**: China Mobile (single line).
+        # - **ChinaUnicom**: China Unicom (single line).
+        # - **ChinaTelecom**: China Telecom (single line).
         # 
-        # > If you are added to the whitelist for single-ISP bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
+        # > If you are added to the whitelist for single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
         self.ipv_6isp = ipv_6isp
+        # The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.
+        self.ipv_6network_border_group = ipv_6network_border_group
         # Specifies whether the IPAM pool is shared.
         self.is_shared = is_shared
         # The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # The pagination token for the next query. Valid values:
-        # - If this is the first query or no next query is required, leave this parameter empty.
-        # - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
+        # The token for the next query. Valid values:
+        # - If this is the first query or no next query is required, you do not need to specify this parameter.
+        # - If a next query is required, set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -73,7 +76,7 @@ class ListIpamPoolsRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The instance ID of the source IPAM pool.
         self.source_ipam_pool_id = source_ipam_pool_id
-        # The tags.
+        # The tag list.
         self.tags = tags
 
     def validate(self):
@@ -101,6 +104,9 @@ class ListIpamPoolsRequest(DaraModel):
 
         if self.ipv_6isp is not None:
             result['Ipv6Isp'] = self.ipv_6isp
+
+        if self.ipv_6network_border_group is not None:
+            result['Ipv6NetworkBorderGroup'] = self.ipv_6network_border_group
 
         if self.is_shared is not None:
             result['IsShared'] = self.is_shared
@@ -159,6 +165,9 @@ class ListIpamPoolsRequest(DaraModel):
         if m.get('Ipv6Isp') is not None:
             self.ipv_6isp = m.get('Ipv6Isp')
 
+        if m.get('Ipv6NetworkBorderGroup') is not None:
+            self.ipv_6network_border_group = m.get('Ipv6NetworkBorderGroup')
+
         if m.get('IsShared') is not None:
             self.is_shared = m.get('IsShared')
 
@@ -208,7 +217,7 @@ class ListIpamPoolsRequestTags(DaraModel):
     ):
         # The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
-        # A tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+        # A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
         self.key = key
         # The tag value. You can specify up to 20 tag values. The tag value can be an empty string.
         # 

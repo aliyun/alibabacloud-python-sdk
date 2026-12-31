@@ -1,3 +1,9 @@
+2026-12-31 Version: 2.5.1
+- Update API CreateIpamPool: add request parameters Ipv6NetworkBorderGroup.
+- Update API ListIpamPools: add request parameters Ipv6NetworkBorderGroup.
+- Update API ListIpamPools: add response parameters Body.IpamPools.$.Ipv6NetworkBorderGroup.
+
+
 2026-12-04 Version: 2.5.0
 - Support API UpdateIpamResourceCidr.
 

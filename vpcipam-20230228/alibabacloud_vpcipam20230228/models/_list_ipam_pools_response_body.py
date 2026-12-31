@@ -23,9 +23,9 @@ class ListIpamPoolsResponseBody(DaraModel):
         self.ipam_pools = ipam_pools
         # The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # The pagination token for the next query. Valid values:
+        # The token for the next query. Valid values:
         # - If **NextToken** is empty, no next query is required.
-        # - If **NextToken** returns a value, the value is the token for the next query.
+        # - If **NextToken** returns a value, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -109,6 +109,7 @@ class ListIpamPoolsResponseBodyIpamPools(DaraModel):
         ipam_scope_id: str = None,
         ipam_scope_type: str = None,
         ipv_6isp: str = None,
+        ipv_6network_border_group: str = None,
         is_shared: bool = None,
         owner_id: int = None,
         pool_depth: int = None,
@@ -119,17 +120,17 @@ class ListIpamPoolsResponseBodyIpamPools(DaraModel):
         status: str = None,
         tags: List[main_models.ListIpamPoolsResponseBodyIpamPoolsTags] = None,
     ):
-        # The default network mask to allocate from the IPAM pool.
+        # The default network mask allocated from the IPAM pool.
         self.allocation_default_cidr_mask = allocation_default_cidr_mask
-        # The maximum network mask to allocate from the IPAM pool.
+        # The maximum network mask allocated from the IPAM pool.
         self.allocation_max_cidr_mask = allocation_max_cidr_mask
-        # The minimum network mask to allocate from the IPAM pool.
+        # The minimum network mask allocated from the IPAM pool.
         self.allocation_min_cidr_mask = allocation_min_cidr_mask
-        # Indicates whether the automatic import feature is enabled for the IPAM pool.
+        # Indicates whether the automatic import feature is enabled for the pool.
         self.auto_import = auto_import
-        # The preset CIDR blocks of the IPAM pool.
+        # The preset CIDR blocks of the pool.
         self.cidrs = cidrs
-        # The time when the IPAM pool was created. The time is in ISO 8601 format and in the UTC time zone.
+        # The time when the IPAM pool was created. The time follows the ISO 8601 standard in the UTC time zone.
         self.create_time = create_time
         # Indicates whether the IPAM pool has subpools. Valid values:
         # - **true**: yes.
@@ -156,6 +157,8 @@ class ListIpamPoolsResponseBodyIpamPools(DaraModel):
         self.ipam_scope_type = ipam_scope_type
         # The ISP type of the IPv6 CIDR block.
         self.ipv_6isp = ipv_6isp
+        # The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.
+        self.ipv_6network_border_group = ipv_6network_border_group
         # Specifies whether the IPAM pool is shared.
         self.is_shared = is_shared
         # The Alibaba Cloud account ID of the owner of the IPAM pool.
@@ -164,7 +167,7 @@ class ListIpamPoolsResponseBodyIpamPools(DaraModel):
         self.pool_depth = pool_depth
         # The ID of the region where the queried IPAM pool takes effect.
         self.pool_region_id = pool_region_id
-        # The ID of the current region for the query request.
+        # The region ID of the request.
         self.region_id = region_id
         # The ID of the resource group to which the IPAM pool belongs.
         self.resource_group_id = resource_group_id
@@ -172,13 +175,13 @@ class ListIpamPoolsResponseBodyIpamPools(DaraModel):
         self.source_ipam_pool_id = source_ipam_pool_id
         # The status of the IPAM pool. Valid values:
         # 
-        # - **Creating**: The IPAM pool is being created.
-        # - **Created**: The IPAM pool is created.
-        # - **Modifying**: The IPAM pool is being modified.
-        # - **Deleting**: The IPAM pool is being deleted.
-        # - **Deleted**: The IPAM pool is deleted.
+        # - **Creating**: The pool is being created.
+        # - **Created**: The pool is created.
+        # - **Modifying**: The pool is being modified.
+        # - **Deleting**: The pool is being deleted.
+        # - **Deleted**: The pool is deleted.
         self.status = status
-        # The tags.
+        # The tag list.
         self.tags = tags
 
     def validate(self):
@@ -239,6 +242,9 @@ class ListIpamPoolsResponseBodyIpamPools(DaraModel):
 
         if self.ipv_6isp is not None:
             result['Ipv6Isp'] = self.ipv_6isp
+
+        if self.ipv_6network_border_group is not None:
+            result['Ipv6NetworkBorderGroup'] = self.ipv_6network_border_group
 
         if self.is_shared is not None:
             result['IsShared'] = self.is_shared
@@ -320,6 +326,9 @@ class ListIpamPoolsResponseBodyIpamPools(DaraModel):
 
         if m.get('Ipv6Isp') is not None:
             self.ipv_6isp = m.get('Ipv6Isp')
+
+        if m.get('Ipv6NetworkBorderGroup') is not None:
+            self.ipv_6network_border_group = m.get('Ipv6NetworkBorderGroup')
 
         if m.get('IsShared') is not None:
             self.is_shared = m.get('IsShared')
