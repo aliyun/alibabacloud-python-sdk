@@ -1,3 +1,7 @@
+2026-12-31 Version: 6.25.0
+- Support API UpdateGatewayElasticPolicy.
+
+
 2026-12-09 Version: 6.24.0
 - Support API CreateNacosSkillDraft.
 - Support API DeleteNacosSkill.

@@ -55,17 +55,16 @@ class TrafficPolicyTlsSetting(DaraModel):
         sni: str = None,
         tls_mode: str = None,
     ):
-        # The trusted CA certificate chain. In mTLS, if the backend service certificate is issued by a private certificate authority (CA), you must add its CA certificate to the trusted CA certificate chain.
+        # The trusted CA certificate chain. In mutual TLS, if the backend certificate is issued by a private CA, you must add the CA certificate to this trust chain.
         self.ca_cert_content = ca_cert_content
-        # The ID of the certificate that is managed in Alibaba Cloud Security.
+        # The ID of the certificate hosted in Alibaba Cloud Security.
         self.cert_id = cert_id
-        # The server name indication (SNI) that is used to establish TLS links.
+        # The Server Name Indication (SNI) used when establishing a TLS connection.
         self.sni = sni
-        # The Transport Layer Security (TLS) mode that is used to distribute traffic to backend services. Valid values:
-        # 
-        # *   DISABLE: TLS is disabled. Plaintext is used.
-        # *   SIMPLE: TLS is enabled.
-        # *   MUTUAL: Mutual Transport Layer Security (mTLS) is enabled.
+        # The TLS mode for the backend service. Valid values:
+        # - DISABLE: Plaintext. TLS is not used.
+        # - SIMPLE: TLS is enabled.
+        # - MUTUAL: Mutual TLS.
         # 
         # This parameter is required.
         self.tls_mode = tls_mode
@@ -118,13 +117,12 @@ class TrafficPolicyLoadBalancerSettings(DaraModel):
         # The data structure.
         self.consistent_hash_lbconfig = consistent_hash_lbconfig
         # The load balancing type. Valid values:
-        # 
-        # *       ROUND_ROBIN: round robin 
-        # *       LEAST_CONN: least connection load balancing 
-        # *       RANDOM: random load balancing 
-        # *       CONSISTENT_HASH: consistent hashing load balancing
+        # - ROUND_ROBIN: Polling.
+        # - LEAST_CONN: Least connections.
+        # - RANDOM: Random.
+        # - CONSISTENT_HASH: Consistent hashing.
         self.loadbalancer_type = loadbalancer_type
-        # The prefetch duration. Unit: seconds.
+        # The warm-up duration in seconds.
         self.warmup_duration = warmup_duration
 
     def validate(self):
@@ -168,16 +166,15 @@ class TrafficPolicyLoadBalancerSettingsConsistentHashLBConfig(DaraModel):
         http_cookie: main_models.TrafficPolicyLoadBalancerSettingsConsistentHashLBConfigHttpCookie = None,
         parameter_name: str = None,
     ):
-        # The type of the object based on which consistent hashing is performed. Valid values:
-        # 
-        # *   QUERY_PARAMETER: request parameter
-        # *   COOKIE: cookie
-        # *   SOURCE_IP: the source IP address
-        # *   HEADER: request header
+        # The parameter type used for consistent hashing. Valid values:
+        # - QUERY_PARAMETER: Request parameter.
+        # - COOKIE: Cookie.
+        # - SOURCE_IP: Source IP address.
+        # - HEADER: Request header.
         self.consistent_hash_lbtype = consistent_hash_lbtype
-        # You must specify this parameter only if ConsistentHashLBType is set to COOKIE.
+        # The detailed cookie configuration. This is required only when ConsistentHashLBType is set to COOKIE.
         self.http_cookie = http_cookie
-        # The name of the object based on which consistent hashing is performed. If consistent hashing is performed based on a parameter, set the value to the parameter name. If consistent hashing is performed based on a header, set the value to the header name.
+        # The parameter used for consistent hashing. If the hash is based on a parameter, this is the URL parameter name. If the hash is based on a header, this is the header name.
         self.parameter_name = parameter_name
 
     def validate(self):
@@ -225,7 +222,7 @@ class TrafficPolicyLoadBalancerSettingsConsistentHashLBConfigHttpCookie(DaraMode
         self.name = name
         # The path of the cookie.
         self.path = path
-        # The lifecycle of the cookie.
+        # The time-to-live (TTL) of the cookie.
         self.ttl = ttl
 
     def validate(self):

@@ -2,6 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+import builtins as _builtins
+import importlib as _importlib
+
 from typing import Dict
 
 from alibabacloud_gateway_pop.client import Client as GatewayClientClient
@@ -12,6 +15,21 @@ from alibabacloud_tea_openapi.utils import Utils
 from darabonba.core import DaraCore as DaraCore
 from darabonba.runtime import RuntimeOptions
 
+def _get_product_version(package_name):
+  try:
+    return _importlib.import_module('importlib.metadata').version(package_name) or 'u'
+  except ImportError:
+    try:
+      return _importlib.import_module('pkg_resources').get_distribution(package_name).version or 'u'
+    except Exception:
+      pass
+  except Exception:
+    pass
+  try:
+    return _importlib.import_module(__package__).__version__ or 'u'
+  except Exception:
+    return 'u'
+
 """
 """
 class Client(OpenApiClient):
@@ -21,12 +39,23 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        _endpoint_source = _builtins.getattr(self, '_endpoint', None)
         self._product_id = 'mse'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('mse', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
+        if _builtins.getattr(self, '_attribute_map', None) is not None:
+            if self._attribute_map.key is None:
+                self._attribute_map.key = {}
+            self._attribute_map.key['productVersion'] = _get_product_version("alibabacloud_mse20190531")
+            if not _builtins.getattr(self, '_endpoint', None):
+                self._attribute_map.key['endpointSource'] = 'u'
+            elif _builtins.getattr(self, '_endpoint', None) != _endpoint_source:
+                self._attribute_map.key['endpointSource'] = 'l'
+            else:
+                self._attribute_map.key['endpointSource'] = 'p'
 
     def get_endpoint(
         self,
@@ -21369,6 +21398,116 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateGatewayDomainResponse:
         runtime = RuntimeOptions()
         return await self.update_gateway_domain_with_options_async(request, runtime)
+
+    def update_gateway_elastic_policy_with_options(
+        self,
+        tmp_req: main_models.UpdateGatewayElasticPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateGatewayElasticPolicyResponse:
+        tmp_req.validate()
+        request = main_models.UpdateGatewayElasticPolicyShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.enable_scale_time_policy_list):
+            request.enable_scale_time_policy_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.enable_scale_time_policy_list, 'EnableScaleTimePolicyList', 'json')
+        if not DaraCore.is_null(tmp_req.time_policy_list):
+            request.time_policy_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.time_policy_list, 'TimePolicyList', 'json')
+        query = {}
+        if not DaraCore.is_null(request.accept_language):
+            query['AcceptLanguage'] = request.accept_language
+        if not DaraCore.is_null(request.elastic):
+            query['Elastic'] = request.elastic
+        if not DaraCore.is_null(request.elastic_type):
+            query['ElasticType'] = request.elastic_type
+        if not DaraCore.is_null(request.enable_scale_time_policy_list_shrink):
+            query['EnableScaleTimePolicyList'] = request.enable_scale_time_policy_list_shrink
+        if not DaraCore.is_null(request.gateway_unique_id):
+            query['GatewayUniqueId'] = request.gateway_unique_id
+        if not DaraCore.is_null(request.load_warning_threshold):
+            query['LoadWarningThreshold'] = request.load_warning_threshold
+        if not DaraCore.is_null(request.max_replica):
+            query['MaxReplica'] = request.max_replica
+        if not DaraCore.is_null(request.time_policy_list_shrink):
+            query['TimePolicyList'] = request.time_policy_list_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateGatewayElasticPolicy',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateGatewayElasticPolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_gateway_elastic_policy_with_options_async(
+        self,
+        tmp_req: main_models.UpdateGatewayElasticPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateGatewayElasticPolicyResponse:
+        tmp_req.validate()
+        request = main_models.UpdateGatewayElasticPolicyShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.enable_scale_time_policy_list):
+            request.enable_scale_time_policy_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.enable_scale_time_policy_list, 'EnableScaleTimePolicyList', 'json')
+        if not DaraCore.is_null(tmp_req.time_policy_list):
+            request.time_policy_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.time_policy_list, 'TimePolicyList', 'json')
+        query = {}
+        if not DaraCore.is_null(request.accept_language):
+            query['AcceptLanguage'] = request.accept_language
+        if not DaraCore.is_null(request.elastic):
+            query['Elastic'] = request.elastic
+        if not DaraCore.is_null(request.elastic_type):
+            query['ElasticType'] = request.elastic_type
+        if not DaraCore.is_null(request.enable_scale_time_policy_list_shrink):
+            query['EnableScaleTimePolicyList'] = request.enable_scale_time_policy_list_shrink
+        if not DaraCore.is_null(request.gateway_unique_id):
+            query['GatewayUniqueId'] = request.gateway_unique_id
+        if not DaraCore.is_null(request.load_warning_threshold):
+            query['LoadWarningThreshold'] = request.load_warning_threshold
+        if not DaraCore.is_null(request.max_replica):
+            query['MaxReplica'] = request.max_replica
+        if not DaraCore.is_null(request.time_policy_list_shrink):
+            query['TimePolicyList'] = request.time_policy_list_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateGatewayElasticPolicy',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateGatewayElasticPolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_gateway_elastic_policy(
+        self,
+        request: main_models.UpdateGatewayElasticPolicyRequest,
+    ) -> main_models.UpdateGatewayElasticPolicyResponse:
+        runtime = RuntimeOptions()
+        return self.update_gateway_elastic_policy_with_options(request, runtime)
+
+    async def update_gateway_elastic_policy_async(
+        self,
+        request: main_models.UpdateGatewayElasticPolicyRequest,
+    ) -> main_models.UpdateGatewayElasticPolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.update_gateway_elastic_policy_with_options_async(request, runtime)
 
     def update_gateway_flow_rule_with_options(
         self,

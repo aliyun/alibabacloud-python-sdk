@@ -17,21 +17,21 @@ class GatewayService(DaraModel):
         namespace: str = None,
         source_type: str = None,
     ):
-        # The traffic policy of the service.
+        # The service policy.
         self.gateway_traffic_policy = gateway_traffic_policy
-        # The unique ID of the gateway.
+        # The gateway instance ID.
         self.gateway_unique_id = gateway_unique_id
-        # The name of the group to which the service belongs.
+        # The group to which the service belongs.
         self.group_name = group_name
-        # The ID of the service.
+        # The service ID.
         self.id = id
-        # The metadata of the service.
+        # The service address information when the service source is DNS or a static address.
         self.meta_info = meta_info
-        # The name of the service.
+        # The service name.
         self.name = name
         # The namespace to which the service belongs.
         self.namespace = namespace
-        # The source type of the service.
+        # The service source.
         self.source_type = source_type
 
     def validate(self):

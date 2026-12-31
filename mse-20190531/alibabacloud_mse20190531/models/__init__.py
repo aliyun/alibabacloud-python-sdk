@@ -735,6 +735,10 @@ from ._update_gateway_domain_request import UpdateGatewayDomainRequest
 from ._update_gateway_domain_shrink_request import UpdateGatewayDomainShrinkRequest
 from ._update_gateway_domain_response_body import UpdateGatewayDomainResponseBody
 from ._update_gateway_domain_response import UpdateGatewayDomainResponse
+from ._update_gateway_elastic_policy_request import UpdateGatewayElasticPolicyRequest
+from ._update_gateway_elastic_policy_shrink_request import UpdateGatewayElasticPolicyShrinkRequest
+from ._update_gateway_elastic_policy_response_body import UpdateGatewayElasticPolicyResponseBody
+from ._update_gateway_elastic_policy_response import UpdateGatewayElasticPolicyResponse
 from ._update_gateway_flow_rule_request import UpdateGatewayFlowRuleRequest
 from ._update_gateway_flow_rule_response_body import UpdateGatewayFlowRuleResponseBody
 from ._update_gateway_flow_rule_response import UpdateGatewayFlowRuleResponse
@@ -1210,6 +1214,9 @@ from ._update_gateway_auth_request import UpdateGatewayAuthRequestExternalAuthZJ
 from ._update_gateway_auth_consumer_resource_request import UpdateGatewayAuthConsumerResourceRequestResourceList
 from ._update_gateway_circuit_breaker_rule_response_body import UpdateGatewayCircuitBreakerRuleResponseBodyData
 from ._update_gateway_domain_request import UpdateGatewayDomainRequestTlsCipherSuitesConfigJSON
+from ._update_gateway_elastic_policy_request import UpdateGatewayElasticPolicyRequestEnableScaleTimePolicyList
+from ._update_gateway_elastic_policy_request import UpdateGatewayElasticPolicyRequestTimePolicyList
+from ._update_gateway_elastic_policy_response_body import UpdateGatewayElasticPolicyResponseBodyData
 from ._update_gateway_flow_rule_response_body import UpdateGatewayFlowRuleResponseBodyData
 from ._update_gateway_isolation_rule_response_body import UpdateGatewayIsolationRuleResponseBodyData
 from ._update_gateway_route_request import UpdateGatewayRouteRequestDirectResponseJSON
@@ -1981,6 +1988,10 @@ __all__ = [
     UpdateGatewayDomainShrinkRequest,
     UpdateGatewayDomainResponseBody,
     UpdateGatewayDomainResponse,
+    UpdateGatewayElasticPolicyRequest,
+    UpdateGatewayElasticPolicyShrinkRequest,
+    UpdateGatewayElasticPolicyResponseBody,
+    UpdateGatewayElasticPolicyResponse,
     UpdateGatewayFlowRuleRequest,
     UpdateGatewayFlowRuleResponseBody,
     UpdateGatewayFlowRuleResponse,
@@ -2456,6 +2467,9 @@ __all__ = [
     UpdateGatewayAuthConsumerResourceRequestResourceList,
     UpdateGatewayCircuitBreakerRuleResponseBodyData,
     UpdateGatewayDomainRequestTlsCipherSuitesConfigJSON,
+    UpdateGatewayElasticPolicyRequestEnableScaleTimePolicyList,
+    UpdateGatewayElasticPolicyRequestTimePolicyList,
+    UpdateGatewayElasticPolicyResponseBodyData,
     UpdateGatewayFlowRuleResponseBodyData,
     UpdateGatewayIsolationRuleResponseBodyData,
     UpdateGatewayRouteRequestDirectResponseJSON,
