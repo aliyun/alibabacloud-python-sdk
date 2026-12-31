@@ -91,6 +91,14 @@ from ._check_resource_permission_request import CheckResourcePermissionRequest
 from ._check_resource_permission_shrink_request import CheckResourcePermissionShrinkRequest
 from ._check_resource_permission_response_body import CheckResourcePermissionResponseBody
 from ._check_resource_permission_response import CheckResourcePermissionResponse
+from ._clear_kg_data_request import ClearKgDataRequest
+from ._clear_kg_data_shrink_request import ClearKgDataShrinkRequest
+from ._clear_kg_data_response_body import ClearKgDataResponseBody
+from ._clear_kg_data_response import ClearKgDataResponse
+from ._compare_pipeline_versions_request import ComparePipelineVersionsRequest
+from ._compare_pipeline_versions_shrink_request import ComparePipelineVersionsShrinkRequest
+from ._compare_pipeline_versions_response_body import ComparePipelineVersionsResponseBody
+from ._compare_pipeline_versions_response import ComparePipelineVersionsResponse
 from ._create_ad_hoc_file_request import CreateAdHocFileRequest
 from ._create_ad_hoc_file_shrink_request import CreateAdHocFileShrinkRequest
 from ._create_ad_hoc_file_response_body import CreateAdHocFileResponseBody
@@ -190,6 +198,10 @@ from ._create_kg_relation_request import CreateKgRelationRequest
 from ._create_kg_relation_shrink_request import CreateKgRelationShrinkRequest
 from ._create_kg_relation_response_body import CreateKgRelationResponseBody
 from ._create_kg_relation_response import CreateKgRelationResponse
+from ._create_kg_workspace_request import CreateKgWorkspaceRequest
+from ._create_kg_workspace_shrink_request import CreateKgWorkspaceShrinkRequest
+from ._create_kg_workspace_response_body import CreateKgWorkspaceResponseBody
+from ._create_kg_workspace_response import CreateKgWorkspaceResponse
 from ._create_node_supplement_request import CreateNodeSupplementRequest
 from ._create_node_supplement_shrink_request import CreateNodeSupplementShrinkRequest
 from ._create_node_supplement_response_body import CreateNodeSupplementResponseBody
@@ -346,6 +358,10 @@ from ._delete_kg_entity_response import DeleteKgEntityResponse
 from ._delete_kg_relation_request import DeleteKgRelationRequest
 from ._delete_kg_relation_response_body import DeleteKgRelationResponseBody
 from ._delete_kg_relation_response import DeleteKgRelationResponse
+from ._delete_manage_table_request import DeleteManageTableRequest
+from ._delete_manage_table_shrink_request import DeleteManageTableShrinkRequest
+from ._delete_manage_table_response_body import DeleteManageTableResponseBody
+from ._delete_manage_table_response import DeleteManageTableResponse
 from ._delete_project_request import DeleteProjectRequest
 from ._delete_project_response_body import DeleteProjectResponseBody
 from ._delete_project_response import DeleteProjectResponse
@@ -654,6 +670,9 @@ from ._get_instance_up_down_stream_response import GetInstanceUpDownStreamRespon
 from ._get_kg_authorized_workspaces_request import GetKgAuthorizedWorkspacesRequest
 from ._get_kg_authorized_workspaces_response_body import GetKgAuthorizedWorkspacesResponseBody
 from ._get_kg_authorized_workspaces_response import GetKgAuthorizedWorkspacesResponse
+from ._get_kg_data_clear_result_request import GetKgDataClearResultRequest
+from ._get_kg_data_clear_result_response_body import GetKgDataClearResultResponseBody
+from ._get_kg_data_clear_result_response import GetKgDataClearResultResponse
 from ._get_kg_entity_request import GetKgEntityRequest
 from ._get_kg_entity_response_body import GetKgEntityResponseBody
 from ._get_kg_entity_response import GetKgEntityResponse
@@ -916,6 +935,10 @@ from ._grant_resource_permission_request import GrantResourcePermissionRequest
 from ._grant_resource_permission_shrink_request import GrantResourcePermissionShrinkRequest
 from ._grant_resource_permission_response_body import GrantResourcePermissionResponseBody
 from ._grant_resource_permission_response import GrantResourcePermissionResponse
+from ._handle_approval_task_request import HandleApprovalTaskRequest
+from ._handle_approval_task_shrink_request import HandleApprovalTaskShrinkRequest
+from ._handle_approval_task_response_body import HandleApprovalTaskResponseBody
+from ._handle_approval_task_response import HandleApprovalTaskResponse
 from ._import_kg_schema_request import ImportKgSchemaRequest
 from ._import_kg_schema_shrink_request import ImportKgSchemaShrinkRequest
 from ._import_kg_schema_response_body import ImportKgSchemaResponseBody
@@ -1077,6 +1100,10 @@ from ._list_operation_record_request import ListOperationRecordRequest
 from ._list_operation_record_shrink_request import ListOperationRecordShrinkRequest
 from ._list_operation_record_response_body import ListOperationRecordResponseBody
 from ._list_operation_record_response import ListOperationRecordResponse
+from ._list_pipeline_versions_request import ListPipelineVersionsRequest
+from ._list_pipeline_versions_shrink_request import ListPipelineVersionsShrinkRequest
+from ._list_pipeline_versions_response_body import ListPipelineVersionsResponseBody
+from ._list_pipeline_versions_response import ListPipelineVersionsResponse
 from ._list_pipelines_request import ListPipelinesRequest
 from ._list_pipelines_shrink_request import ListPipelinesShrinkRequest
 from ._list_pipelines_response_body import ListPipelinesResponseBody
@@ -1298,6 +1325,10 @@ from ._query_pipeline_submit_result_request import QueryPipelineSubmitResultRequ
 from ._query_pipeline_submit_result_shrink_request import QueryPipelineSubmitResultShrinkRequest
 from ._query_pipeline_submit_result_response_body import QueryPipelineSubmitResultResponseBody
 from ._query_pipeline_submit_result_response import QueryPipelineSubmitResultResponse
+from ._refresh_table_metadata_request import RefreshTableMetadataRequest
+from ._refresh_table_metadata_shrink_request import RefreshTableMetadataShrinkRequest
+from ._refresh_table_metadata_response_body import RefreshTableMetadataResponseBody
+from ._refresh_table_metadata_response import RefreshTableMetadataResponse
 from ._remove_data_service_app_member_request import RemoveDataServiceAppMemberRequest
 from ._remove_data_service_app_member_shrink_request import RemoveDataServiceAppMemberShrinkRequest
 from ._remove_data_service_app_member_response_body import RemoveDataServiceAppMemberResponseBody
@@ -1417,6 +1448,10 @@ from ._submit_rectify_flow_for_review_request import SubmitRectifyFlowForReviewR
 from ._submit_rectify_flow_for_review_shrink_request import SubmitRectifyFlowForReviewShrinkRequest
 from ._submit_rectify_flow_for_review_response_body import SubmitRectifyFlowForReviewResponseBody
 from ._submit_rectify_flow_for_review_response import SubmitRectifyFlowForReviewResponse
+from ._switch_batch_task_type_request import SwitchBatchTaskTypeRequest
+from ._switch_batch_task_type_shrink_request import SwitchBatchTaskTypeShrinkRequest
+from ._switch_batch_task_type_response_body import SwitchBatchTaskTypeResponseBody
+from ._switch_batch_task_type_response import SwitchBatchTaskTypeResponse
 from ._sync_department_request import SyncDepartmentRequest
 from ._sync_department_shrink_request import SyncDepartmentShrinkRequest
 from ._sync_department_response_body import SyncDepartmentResponseBody
@@ -1567,6 +1602,10 @@ from ._update_pipeline_by_async_request import UpdatePipelineByAsyncRequest
 from ._update_pipeline_by_async_shrink_request import UpdatePipelineByAsyncShrinkRequest
 from ._update_pipeline_by_async_response_body import UpdatePipelineByAsyncResponseBody
 from ._update_pipeline_by_async_response import UpdatePipelineByAsyncResponse
+from ._update_pipeline_incrementally_request import UpdatePipelineIncrementallyRequest
+from ._update_pipeline_incrementally_shrink_request import UpdatePipelineIncrementallyShrinkRequest
+from ._update_pipeline_incrementally_response_body import UpdatePipelineIncrementallyResponseBody
+from ._update_pipeline_incrementally_response import UpdatePipelineIncrementallyResponse
 from ._update_pipeline_incrementally_by_async_request import UpdatePipelineIncrementallyByAsyncRequest
 from ._update_pipeline_incrementally_by_async_shrink_request import UpdatePipelineIncrementallyByAsyncShrinkRequest
 from ._update_pipeline_incrementally_by_async_response_body import UpdatePipelineIncrementallyByAsyncResponseBody
@@ -1736,6 +1775,12 @@ from ._check_data_source_connectivity_on_resource_group_request import CheckData
 from ._check_resource_permission_request import CheckResourcePermissionRequestCheckCommandResourceList
 from ._check_resource_permission_request import CheckResourcePermissionRequestCheckCommand
 from ._check_resource_permission_response_body import CheckResourcePermissionResponseBodyResourcePermissionList
+from ._clear_kg_data_request import ClearKgDataRequestClearCommand
+from ._compare_pipeline_versions_request import ComparePipelineVersionsRequestCompareCommand
+from ._compare_pipeline_versions_request import ComparePipelineVersionsRequestContext
+from ._compare_pipeline_versions_response_body import ComparePipelineVersionsResponseBodyDataLeft
+from ._compare_pipeline_versions_response_body import ComparePipelineVersionsResponseBodyDataRight
+from ._compare_pipeline_versions_response_body import ComparePipelineVersionsResponseBodyData
 from ._create_ad_hoc_file_request import CreateAdHocFileRequestCreateCommand
 from ._create_atomic_index_request import CreateAtomicIndexRequestCommandLogics
 from ._create_atomic_index_request import CreateAtomicIndexRequestCommand
@@ -1820,6 +1865,8 @@ from ._create_kg_entity_response_body import CreateKgEntityResponseBodyCreateRes
 from ._create_kg_relation_request import CreateKgRelationRequestCreateCommandPropertyList
 from ._create_kg_relation_request import CreateKgRelationRequestCreateCommand
 from ._create_kg_relation_response_body import CreateKgRelationResponseBodyCreateResult
+from ._create_kg_workspace_request import CreateKgWorkspaceRequestCreateCommandRefEmbeddingLlm
+from ._create_kg_workspace_request import CreateKgWorkspaceRequestCreateCommand
 from ._create_node_supplement_request import CreateNodeSupplementRequestCreateCommandDownStreamNodeIdList
 from ._create_node_supplement_request import CreateNodeSupplementRequestCreateCommandFilterList
 from ._create_node_supplement_request import CreateNodeSupplementRequestCreateCommandGlobalParamList
@@ -1929,6 +1976,7 @@ from ._delete_derived_index_request import DeleteDerivedIndexRequestCommand
 from ._delete_derived_index_response_body import DeleteDerivedIndexResponseBodyData
 from ._delete_dim_table_response_body import DeleteDimTableResponseBodyData
 from ._delete_fact_table_response_body import DeleteFactTableResponseBodyData
+from ._delete_manage_table_request import DeleteManageTableRequestDeleteCommand
 from ._delete_quality_rules_request import DeleteQualityRulesRequestDeleteCommand
 from ._delete_quality_schedules_request import DeleteQualitySchedulesRequestDeleteCommand
 from ._delete_quality_templates_request import DeleteQualityTemplatesRequestDeleteCommand
@@ -2232,6 +2280,7 @@ from ._get_instance_up_down_stream_response_body import GetInstanceUpDownStreamR
 from ._get_kg_authorized_workspaces_response_body import GetKgAuthorizedWorkspacesResponseBodyDataWorkspaceListRoleList
 from ._get_kg_authorized_workspaces_response_body import GetKgAuthorizedWorkspacesResponseBodyDataWorkspaceList
 from ._get_kg_authorized_workspaces_response_body import GetKgAuthorizedWorkspacesResponseBodyData
+from ._get_kg_data_clear_result_response_body import GetKgDataClearResultResponseBodyData
 from ._get_kg_entity_response_body import GetKgEntityResponseBodyEntityInfoPropertyList
 from ._get_kg_entity_response_body import GetKgEntityResponseBodyEntityInfo
 from ._get_kg_neighbor_request import GetKgNeighborRequestNeighborsQuery
@@ -2469,6 +2518,7 @@ from ._grant_data_service_api_request import GrantDataServiceApiRequestGrantComm
 from ._grant_data_service_api_request import GrantDataServiceApiRequestGrantCommand
 from ._grant_resource_permission_request import GrantResourcePermissionRequestGrantCommandResourceList
 from ._grant_resource_permission_request import GrantResourcePermissionRequestGrantCommand
+from ._handle_approval_task_request import HandleApprovalTaskRequestHandleCommand
 from ._import_kg_schema_request import ImportKgSchemaRequestImportCommand
 from ._import_kg_schema_response_body import ImportKgSchemaResponseBodyImportResult
 from ._list_addable_roles_response_body import ListAddableRolesResponseBodyRoleList
@@ -2683,6 +2733,10 @@ from ._list_nodes_response_body import ListNodesResponseBodyPageResult
 from ._list_operation_record_request import ListOperationRecordRequestListCommand
 from ._list_operation_record_response_body import ListOperationRecordResponseBodyOperationLogListResponseResultData
 from ._list_operation_record_response_body import ListOperationRecordResponseBodyOperationLogListResponse
+from ._list_pipeline_versions_request import ListPipelineVersionsRequestContext
+from ._list_pipeline_versions_request import ListPipelineVersionsRequestQueryId
+from ._list_pipeline_versions_response_body import ListPipelineVersionsResponseBodyDataVersions
+from ._list_pipeline_versions_response_body import ListPipelineVersionsResponseBodyData
 from ._list_pipelines_request import ListPipelinesRequestContext
 from ._list_pipelines_request import ListPipelinesRequestListCommand
 from ._list_pipelines_response_body import ListPipelinesResponseBodyDataList
@@ -2908,6 +2962,7 @@ from ._publish_object_list_response_body import PublishObjectListResponseBodyPub
 from ._publish_standard_request import PublishStandardRequestPublishCommand
 from ._query_pipeline_submit_result_request import QueryPipelineSubmitResultRequestContext
 from ._query_pipeline_submit_result_response_body import QueryPipelineSubmitResultResponseBodyData
+from ._refresh_table_metadata_request import RefreshTableMetadataRequestRefreshCommand
 from ._remove_data_service_app_member_request import RemoveDataServiceAppMemberRequestRemoveCommand
 from ._remove_project_member_request import RemoveProjectMemberRequestRemoveCommand
 from ._remove_quality_rule_schedules_request import RemoveQualityRuleSchedulesRequestRemoveCommand
@@ -2972,6 +3027,7 @@ from ._submit_quality_rule_tasks_response_body import SubmitQualityRuleTasksResp
 from ._submit_quality_watch_tasks_request import SubmitQualityWatchTasksRequestSubmitCommand
 from ._submit_quality_watch_tasks_response_body import SubmitQualityWatchTasksResponseBodySubmitResult
 from ._submit_rectify_flow_for_review_request import SubmitRectifyFlowForReviewRequestSubmitCommand
+from ._switch_batch_task_type_request import SwitchBatchTaskTypeRequestSwitchCommand
 from ._sync_department_request import SyncDepartmentRequestSyncDepartmentCommandDepartmentList
 from ._sync_department_request import SyncDepartmentRequestSyncDepartmentCommand
 from ._sync_department_user_request import SyncDepartmentUserRequestSyncDepartmentUserCommandDeptUserMapping
@@ -3101,6 +3157,13 @@ from ._update_pipeline_by_async_request import UpdatePipelineByAsyncRequestUpdat
 from ._update_pipeline_by_async_request import UpdatePipelineByAsyncRequestUpdateCommandPipelineConfigSteps
 from ._update_pipeline_by_async_request import UpdatePipelineByAsyncRequestUpdateCommandPipelineConfig
 from ._update_pipeline_by_async_request import UpdatePipelineByAsyncRequestUpdateCommand
+from ._update_pipeline_incrementally_request import UpdatePipelineIncrementallyRequestContext
+from ._update_pipeline_incrementally_request import UpdatePipelineIncrementallyRequestUpdateCommandNodeInfo
+from ._update_pipeline_incrementally_request import UpdatePipelineIncrementallyRequestUpdateCommandPipelineConfigHops
+from ._update_pipeline_incrementally_request import UpdatePipelineIncrementallyRequestUpdateCommandPipelineConfigSteps
+from ._update_pipeline_incrementally_request import UpdatePipelineIncrementallyRequestUpdateCommandPipelineConfig
+from ._update_pipeline_incrementally_request import UpdatePipelineIncrementallyRequestUpdateCommand
+from ._update_pipeline_incrementally_response_body import UpdatePipelineIncrementallyResponseBodyData
 from ._update_pipeline_incrementally_by_async_request import UpdatePipelineIncrementallyByAsyncRequestContext
 from ._update_pipeline_incrementally_by_async_request import UpdatePipelineIncrementallyByAsyncRequestUpdateCommandNodeInfo
 from ._update_pipeline_incrementally_by_async_request import UpdatePipelineIncrementallyByAsyncRequestUpdateCommandPipelineConfigHops
@@ -3291,6 +3354,14 @@ __all__ = [
     CheckResourcePermissionShrinkRequest,
     CheckResourcePermissionResponseBody,
     CheckResourcePermissionResponse,
+    ClearKgDataRequest,
+    ClearKgDataShrinkRequest,
+    ClearKgDataResponseBody,
+    ClearKgDataResponse,
+    ComparePipelineVersionsRequest,
+    ComparePipelineVersionsShrinkRequest,
+    ComparePipelineVersionsResponseBody,
+    ComparePipelineVersionsResponse,
     CreateAdHocFileRequest,
     CreateAdHocFileShrinkRequest,
     CreateAdHocFileResponseBody,
@@ -3390,6 +3461,10 @@ __all__ = [
     CreateKgRelationShrinkRequest,
     CreateKgRelationResponseBody,
     CreateKgRelationResponse,
+    CreateKgWorkspaceRequest,
+    CreateKgWorkspaceShrinkRequest,
+    CreateKgWorkspaceResponseBody,
+    CreateKgWorkspaceResponse,
     CreateNodeSupplementRequest,
     CreateNodeSupplementShrinkRequest,
     CreateNodeSupplementResponseBody,
@@ -3546,6 +3621,10 @@ __all__ = [
     DeleteKgRelationRequest,
     DeleteKgRelationResponseBody,
     DeleteKgRelationResponse,
+    DeleteManageTableRequest,
+    DeleteManageTableShrinkRequest,
+    DeleteManageTableResponseBody,
+    DeleteManageTableResponse,
     DeleteProjectRequest,
     DeleteProjectResponseBody,
     DeleteProjectResponse,
@@ -3854,6 +3933,9 @@ __all__ = [
     GetKgAuthorizedWorkspacesRequest,
     GetKgAuthorizedWorkspacesResponseBody,
     GetKgAuthorizedWorkspacesResponse,
+    GetKgDataClearResultRequest,
+    GetKgDataClearResultResponseBody,
+    GetKgDataClearResultResponse,
     GetKgEntityRequest,
     GetKgEntityResponseBody,
     GetKgEntityResponse,
@@ -4116,6 +4198,10 @@ __all__ = [
     GrantResourcePermissionShrinkRequest,
     GrantResourcePermissionResponseBody,
     GrantResourcePermissionResponse,
+    HandleApprovalTaskRequest,
+    HandleApprovalTaskShrinkRequest,
+    HandleApprovalTaskResponseBody,
+    HandleApprovalTaskResponse,
     ImportKgSchemaRequest,
     ImportKgSchemaShrinkRequest,
     ImportKgSchemaResponseBody,
@@ -4277,6 +4363,10 @@ __all__ = [
     ListOperationRecordShrinkRequest,
     ListOperationRecordResponseBody,
     ListOperationRecordResponse,
+    ListPipelineVersionsRequest,
+    ListPipelineVersionsShrinkRequest,
+    ListPipelineVersionsResponseBody,
+    ListPipelineVersionsResponse,
     ListPipelinesRequest,
     ListPipelinesShrinkRequest,
     ListPipelinesResponseBody,
@@ -4498,6 +4588,10 @@ __all__ = [
     QueryPipelineSubmitResultShrinkRequest,
     QueryPipelineSubmitResultResponseBody,
     QueryPipelineSubmitResultResponse,
+    RefreshTableMetadataRequest,
+    RefreshTableMetadataShrinkRequest,
+    RefreshTableMetadataResponseBody,
+    RefreshTableMetadataResponse,
     RemoveDataServiceAppMemberRequest,
     RemoveDataServiceAppMemberShrinkRequest,
     RemoveDataServiceAppMemberResponseBody,
@@ -4617,6 +4711,10 @@ __all__ = [
     SubmitRectifyFlowForReviewShrinkRequest,
     SubmitRectifyFlowForReviewResponseBody,
     SubmitRectifyFlowForReviewResponse,
+    SwitchBatchTaskTypeRequest,
+    SwitchBatchTaskTypeShrinkRequest,
+    SwitchBatchTaskTypeResponseBody,
+    SwitchBatchTaskTypeResponse,
     SyncDepartmentRequest,
     SyncDepartmentShrinkRequest,
     SyncDepartmentResponseBody,
@@ -4767,6 +4865,10 @@ __all__ = [
     UpdatePipelineByAsyncShrinkRequest,
     UpdatePipelineByAsyncResponseBody,
     UpdatePipelineByAsyncResponse,
+    UpdatePipelineIncrementallyRequest,
+    UpdatePipelineIncrementallyShrinkRequest,
+    UpdatePipelineIncrementallyResponseBody,
+    UpdatePipelineIncrementallyResponse,
     UpdatePipelineIncrementallyByAsyncRequest,
     UpdatePipelineIncrementallyByAsyncShrinkRequest,
     UpdatePipelineIncrementallyByAsyncResponseBody,
@@ -4936,6 +5038,12 @@ __all__ = [
     CheckResourcePermissionRequestCheckCommandResourceList,
     CheckResourcePermissionRequestCheckCommand,
     CheckResourcePermissionResponseBodyResourcePermissionList,
+    ClearKgDataRequestClearCommand,
+    ComparePipelineVersionsRequestCompareCommand,
+    ComparePipelineVersionsRequestContext,
+    ComparePipelineVersionsResponseBodyDataLeft,
+    ComparePipelineVersionsResponseBodyDataRight,
+    ComparePipelineVersionsResponseBodyData,
     CreateAdHocFileRequestCreateCommand,
     CreateAtomicIndexRequestCommandLogics,
     CreateAtomicIndexRequestCommand,
@@ -5020,6 +5128,8 @@ __all__ = [
     CreateKgRelationRequestCreateCommandPropertyList,
     CreateKgRelationRequestCreateCommand,
     CreateKgRelationResponseBodyCreateResult,
+    CreateKgWorkspaceRequestCreateCommandRefEmbeddingLlm,
+    CreateKgWorkspaceRequestCreateCommand,
     CreateNodeSupplementRequestCreateCommandDownStreamNodeIdList,
     CreateNodeSupplementRequestCreateCommandFilterList,
     CreateNodeSupplementRequestCreateCommandGlobalParamList,
@@ -5129,6 +5239,7 @@ __all__ = [
     DeleteDerivedIndexResponseBodyData,
     DeleteDimTableResponseBodyData,
     DeleteFactTableResponseBodyData,
+    DeleteManageTableRequestDeleteCommand,
     DeleteQualityRulesRequestDeleteCommand,
     DeleteQualitySchedulesRequestDeleteCommand,
     DeleteQualityTemplatesRequestDeleteCommand,
@@ -5432,6 +5543,7 @@ __all__ = [
     GetKgAuthorizedWorkspacesResponseBodyDataWorkspaceListRoleList,
     GetKgAuthorizedWorkspacesResponseBodyDataWorkspaceList,
     GetKgAuthorizedWorkspacesResponseBodyData,
+    GetKgDataClearResultResponseBodyData,
     GetKgEntityResponseBodyEntityInfoPropertyList,
     GetKgEntityResponseBodyEntityInfo,
     GetKgNeighborRequestNeighborsQuery,
@@ -5669,6 +5781,7 @@ __all__ = [
     GrantDataServiceApiRequestGrantCommand,
     GrantResourcePermissionRequestGrantCommandResourceList,
     GrantResourcePermissionRequestGrantCommand,
+    HandleApprovalTaskRequestHandleCommand,
     ImportKgSchemaRequestImportCommand,
     ImportKgSchemaResponseBodyImportResult,
     ListAddableRolesResponseBodyRoleList,
@@ -5883,6 +5996,10 @@ __all__ = [
     ListOperationRecordRequestListCommand,
     ListOperationRecordResponseBodyOperationLogListResponseResultData,
     ListOperationRecordResponseBodyOperationLogListResponse,
+    ListPipelineVersionsRequestContext,
+    ListPipelineVersionsRequestQueryId,
+    ListPipelineVersionsResponseBodyDataVersions,
+    ListPipelineVersionsResponseBodyData,
     ListPipelinesRequestContext,
     ListPipelinesRequestListCommand,
     ListPipelinesResponseBodyDataList,
@@ -6108,6 +6225,7 @@ __all__ = [
     PublishStandardRequestPublishCommand,
     QueryPipelineSubmitResultRequestContext,
     QueryPipelineSubmitResultResponseBodyData,
+    RefreshTableMetadataRequestRefreshCommand,
     RemoveDataServiceAppMemberRequestRemoveCommand,
     RemoveProjectMemberRequestRemoveCommand,
     RemoveQualityRuleSchedulesRequestRemoveCommand,
@@ -6172,6 +6290,7 @@ __all__ = [
     SubmitQualityWatchTasksRequestSubmitCommand,
     SubmitQualityWatchTasksResponseBodySubmitResult,
     SubmitRectifyFlowForReviewRequestSubmitCommand,
+    SwitchBatchTaskTypeRequestSwitchCommand,
     SyncDepartmentRequestSyncDepartmentCommandDepartmentList,
     SyncDepartmentRequestSyncDepartmentCommand,
     SyncDepartmentUserRequestSyncDepartmentUserCommandDeptUserMapping,
@@ -6301,6 +6420,13 @@ __all__ = [
     UpdatePipelineByAsyncRequestUpdateCommandPipelineConfigSteps,
     UpdatePipelineByAsyncRequestUpdateCommandPipelineConfig,
     UpdatePipelineByAsyncRequestUpdateCommand,
+    UpdatePipelineIncrementallyRequestContext,
+    UpdatePipelineIncrementallyRequestUpdateCommandNodeInfo,
+    UpdatePipelineIncrementallyRequestUpdateCommandPipelineConfigHops,
+    UpdatePipelineIncrementallyRequestUpdateCommandPipelineConfigSteps,
+    UpdatePipelineIncrementallyRequestUpdateCommandPipelineConfig,
+    UpdatePipelineIncrementallyRequestUpdateCommand,
+    UpdatePipelineIncrementallyResponseBodyData,
     UpdatePipelineIncrementallyByAsyncRequestContext,
     UpdatePipelineIncrementallyByAsyncRequestUpdateCommandNodeInfo,
     UpdatePipelineIncrementallyByAsyncRequestUpdateCommandPipelineConfigHops,

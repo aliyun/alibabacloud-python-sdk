@@ -18,7 +18,7 @@ class SubmitBatchTaskRequest(DaraModel):
         # 
         # This parameter is required.
         self.op_tenant_id = op_tenant_id
-        # The ID of the operator.
+        # The ID of the user who performs the operation.
         self.op_user_id = op_user_id
         # The edit request.
         # 
@@ -99,36 +99,36 @@ class SubmitBatchTaskRequestSubmitCommand(DaraModel):
         # 
         # This parameter is required.
         self.code = code
-        # The version number of the code template.
+        # The version of the offline code template.
         self.code_template_version = code_template_version
         # The comment for the submission operation.
         # 
         # This parameter is required.
         self.comment = comment
-        # The conditional scheduling configuration. If this parameter is not specified, the existing configuration is retained. If Enable is set to false, conditional scheduling is disabled and the existing conditions are cleared. This parameter is supported only for periodic nodes.
+        # The conditional scheduling configuration. If this parameter is not specified, the existing configuration is retained. If Enable is set to false, conditional scheduling is disabled and the original conditions are cleared. This parameter is supported only for periodic nodes.
         self.condition_schedule_config = condition_schedule_config
-        # The amount of CPU resources. If this parameter is not specified, the current configuration of the task is retained.
+        # The amount of CPU resources.
         self.cpu_resource = cpu_resource
         # The cron expression for automatic scheduling. You can refer to Linux cron expressions.
         self.cron_expression = cron_expression
-        # Specifies whether to use custom time points for hourly scheduling. This feature is enabled only when this parameter is explicitly set to true. Each segment represents a fixed daily time, and multiple times are separated by a vertical bar (|), such as 0 2 3 * * ?|0 6 5 * * ?. Set this parameter to false to disable the feature. Passing a multi-segment expression alone does not automatically enable this feature.
+        # Specifies whether to use custom time points.
         self.custom_cron_expression = custom_cron_expression
         # The custom schedule interval configuration.
         self.custom_schedule_config = custom_schedule_config
-        # The execution engine of the task. For example, for Python tasks:
+        # The task execution engine. For Python tasks, valid values:
         # - PYTHON2_7
         # - PYTHON3_7
         # - PYTHON3_11
         self.engine = engine
-        # The failure retry configuration. If this parameter is not specified, the current configuration of the task is retained. If this parameter is specified, the entire configuration object is replaced.
+        # The execution rerun configuration.
         self.execute_rerun_config = execute_rerun_config
-        # The execution timeout configuration. If this parameter is not specified, the current configuration of the task is retained. If this parameter is specified, the entire configuration object is replaced.
+        # The custom timeout configuration.
         self.execute_time_out_config = execute_time_out_config
-        # The node ID in the task directory tree.
+        # The ID of the node in the task directory tree.
         # 
         # This parameter is required.
         self.file_id = file_id
-        # The amount of CPU resources. If this parameter is not specified, the current configuration of the task is retained.
+        # The amount of memory resources.
         self.memory_resource = memory_resource
         # The name of the offline task.
         # 
@@ -145,11 +145,11 @@ class SubmitBatchTaskRequestSubmitCommand(DaraModel):
         self.node_status = node_status
         # The ID of the offline code template.
         self.offline_code_template_id = offline_code_template_id
-        # The list of parameters for the offline code template.
+        # The parameters for the offline code template.
         self.offline_code_template_params = offline_code_template_params
         # The list of custom parameters.
         self.param_list = param_list
-        # The scheduling priority of the task. Valid values: 1 to 9. A larger value indicates a lower priority.
+        # The task scheduling priority. Valid values: 1 to 9. A larger value indicates a lower priority.
         self.priority = priority
         # The ID of the project to which the task belongs.
         # 
@@ -157,27 +157,27 @@ class SubmitBatchTaskRequestSubmitCommand(DaraModel):
         self.project_id = project_id
         # The Python third-party packages that the task depends on.
         self.python_module_list = python_module_list
-        # The list of referenced resources. Each element is a resource name. If this parameter is not specified, the existing resource references of the node are used. If a list is passed, the existing references are completely replaced. An empty list clears all references.
+        # The resource names.
         self.resource_reference_list = resource_reference_list
-        # Specifies whether to enable retry on timeout. If this parameter is not specified, the current configuration of the task is retained. If this parameter is explicitly set to false, the feature is disabled.
+        # Specifies whether to retry on timeout.
         self.retry_on_timeout_enable = retry_on_timeout_enable
         # The schedule period. Valid values:
-        # - YEARLY: Year.
-        # - MONTHLY: Month.
-        # - WEEKLY: Week.
-        # - DAILY: Day.
-        # - HOURLY: Hour.
-        # - MINUTELY: Minute.
+        # - YEARLY: Yearly.
+        # - MONTHLY: Monthly.
+        # - WEEKLY: Weekly.
+        # - DAILY: Daily.
+        # - HOURLY: Hourly.
+        # - MINUTELY: Minutely.
         self.schedule_period = schedule_period
-        # The basic scheduling template. If this parameter is not specified, the current configuration is retained. If an empty object is passed, the binding is removed. This parameter is supported only for periodic tasks.
+        # The basic scheduling template. If this parameter is not passed, the original value is retained. If an empty object is passed, the binding is released. This parameter is supported only for periodic tasks.
         self.schedule_template = schedule_template
         # The Spark client.
         self.spark_client_info = spark_client_info
-        # The switch for Spark dynamic resources. If this parameter is not specified, the current configuration of the task is retained. If this parameter is explicitly set to false, the feature is disabled.
+        # The Spark dynamic resource switch.
         self.spark_dynamic_resource_switch = spark_dynamic_resource_switch
-        # The effective scope of the Spark resource configuration. ONLY_PROD indicates only the production environment. PROD_AND_DEV indicates both the production and development environments. If this parameter is not specified, the current configuration of the task is retained.
+        # The effective scope of the Spark resource configuration.
         self.spark_resource_effect_scope = spark_resource_effect_scope
-        # The Spark SQL resource configuration. The key is the configuration item name and the value is a string. If this parameter is not specified, the existing configuration of the node is retained. If an empty map is passed, the configuration is cleared.
+        # The resource configuration for the Spark node. The value is a JSON string, such as {"spark.executor.memory":"2g"}.
         self.spark_sql_resource_config_map = spark_sql_resource_config_map
         # The upstream dependencies.
         self.up_stream_list = up_stream_list
@@ -590,7 +590,7 @@ class SubmitBatchTaskRequestSubmitCommandSparkClientInfo(DaraModel):
         self,
         spark_client_version: str = None,
     ):
-        # The name of the Spark client version.
+        # The version name of the Spark client.
         # 
         # This parameter is required.
         self.spark_client_version = spark_client_version
@@ -620,7 +620,7 @@ class SubmitBatchTaskRequestSubmitCommandScheduleTemplate(DaraModel):
         self,
         template_id: int = None,
     ):
-        # The ID of the basic scheduling template. The value must be a positive number.
+        # The ID of the basic scheduling template.
         self.template_id = template_id
 
     def validate(self):
@@ -745,9 +745,9 @@ class SubmitBatchTaskRequestSubmitCommandExecuteTimeOutConfig(DaraModel):
         custom_values: str = None,
         follow_system: bool = None,
     ):
-        # The custom timeout period.
+        # The custom timeout configuration.
         self.custom_values = custom_values
-        # Specifies whether to follow the system configuration.
+        # Specifies whether to follow the system timeout configuration.
         self.follow_system = follow_system
 
     def validate(self):
@@ -783,11 +783,11 @@ class SubmitBatchTaskRequestSubmitCommandExecuteRerunConfig(DaraModel):
         custom_rerun_times: str = None,
         follow_system: bool = None,
     ):
-        # The custom retry interval upon failure.
+        # The custom retry interval.
         self.custom_rerun_interval = custom_rerun_interval
-        # The custom number of retries upon failure.
+        # The custom number of retries.
         self.custom_rerun_times = custom_rerun_times
-        # Specifies whether to follow the system configuration.
+        # Specifies whether to follow the system retry configuration.
         self.follow_system = follow_system
 
     def validate(self):
@@ -831,7 +831,7 @@ class SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig(DaraModel):
         schedule_period: str = None,
         start_time: str = None,
     ):
-        # The end time. Format: HH:mm.
+        # The end time in the HH:mm format.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -846,16 +846,12 @@ class SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig(DaraModel):
         # This parameter is required.
         self.interval_unit = interval_unit
         # The schedule period. Valid values:
-        # - YEARLY: Year.
-        # - MONTHLY: Month.
-        # - WEEKLY: Week.
-        # - DAILY: Day.
-        # - HOURLY: Hour.
-        # - MINUTELY: Minute.
+        # - DAY: Daily.
+        # - HOUR: Hourly.
         # 
         # This parameter is required.
         self.schedule_period = schedule_period
-        # The start time. Format: HH:mm.
+        # The start time in the HH:mm format.
         # 
         # This parameter is required.
         self.start_time = start_time
@@ -911,11 +907,11 @@ class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig(DaraModel):
         param_list: List[main_models.SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList] = None,
         template_id: int = None,
     ):
-        # Specifies whether to enable conditional scheduling. This parameter is required when the ConditionScheduleConfig object is passed and is verified by the backend. If you set this parameter to false, conditional scheduling is disabled and the existing configuration is cleared.
+        # Specifies whether to enable conditional scheduling.
         self.enable = enable
-        # The list of custom conditions. This parameter is mutually exclusive with TemplateId. An empty list clears the existing conditions.
+        # The list of parameters.
         self.param_list = param_list
-        # The ID of the conditional scheduling template. This parameter is mutually exclusive with ParamList.
+        # The ID of the conditional scheduling template.
         self.template_id = template_id
 
     def validate(self):
@@ -971,20 +967,17 @@ class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList(DaraMo
     ):
         # The name of the condition.
         self.condition_name = condition_name
-        # The CRON expression used after a condition is matched.
+        # The cron expression used after the condition is met.
         self.cron_expression = cron_expression
         # Specifies whether to enable the condition.
         self.enable = enable
         # Specifies whether to follow the primary scheduling parameters.
         self.follow_schedule_param = follow_schedule_param
-        # The scheduling status after a condition is matched. Valid values:
-        # - 1: Normal.
-        # - 2: Paused.
-        # - 3: Dry run.
+        # The scheduling status after the condition is met.
         self.node_status = node_status
-        # The JSON character string of the conditional expression tree. Internal key names use lower camel case.
+        # The JSON character string of the conditional expression tree.
         self.schedule_condition_json = schedule_condition_json
-        # The scheduling time used after a condition is matched.
+        # The scheduling time used after the condition is met.
         self.schedule_time = schedule_time
 
     def validate(self):

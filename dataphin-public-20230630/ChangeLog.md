@@ -1,3 +1,16 @@
+2026-12-31 Version: 2.20.0
+- Support API ClearKgData.
+- Support API ComparePipelineVersions.
+- Support API CreateKgWorkspace.
+- Support API DeleteManageTable.
+- Support API GetKgDataClearResult.
+- Support API HandleApprovalTask.
+- Support API ListPipelineVersions.
+- Support API RefreshTableMetadata.
+- Support API SwitchBatchTaskType.
+- Support API UpdatePipelineIncrementally.
+
+
 2026-12-30 Version: 2.19.0
 - Support API UpdatePipelineIncrementallyByAsync.
 - Update API ApplyResourcePermission: add request parameters ApplyCommand.ResourceEnv.
